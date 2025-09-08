@@ -13,7 +13,7 @@ import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 // this.router.navigate(['/apqtyperelprocessreport'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelProcessReport')])
+// this.router.navigate([this.convertStateToRoute('apqTypeRelProcessReport')])

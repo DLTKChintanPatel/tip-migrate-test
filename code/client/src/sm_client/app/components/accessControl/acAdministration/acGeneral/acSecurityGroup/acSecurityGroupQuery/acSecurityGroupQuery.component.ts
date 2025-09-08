@@ -92,7 +92,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
             });
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
-            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygrouplist')]);
+            this.router.navigate([this.convertStateToRoute('app.accesscontrol.acsecuritygroup.acsecuritygrouplist')]);
         });
     }
 

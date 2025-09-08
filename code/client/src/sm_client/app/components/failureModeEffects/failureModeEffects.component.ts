@@ -379,7 +379,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]);
+                    this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
                 }
             }
         });
@@ -399,7 +399,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]);
+                this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
             }
         });
     }

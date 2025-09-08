@@ -237,7 +237,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.resultList;
-                this.router.navigate([this.navigationService.getRouteForState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
+                this.router.navigate([this.convertStateToRoute(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
             }
         });
     }
@@ -521,7 +521,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.businessUnitList = data.businessUnitList;
                     if (data.businessUnitList.length == 1) {
                         this.domain.originalGridData = data.resultList;
-                        this.router.navigate([this.navigationService.getRouteForState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
+                        this.router.navigate([this.convertStateToRoute(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
                     } else {
                         showModal('#dmViewerBusinessUnitModal');
                     }

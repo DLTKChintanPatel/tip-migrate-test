@@ -65,7 +65,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
-        this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypeformview')]);
+        this.router.navigate([this.convertStateToRoute('app.planningapprovaltype.planningapprovaltypeformview')]);
     }
 
     deleteOrReactiveRecord(btnName) {

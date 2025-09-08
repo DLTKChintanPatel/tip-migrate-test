@@ -13,7 +13,7 @@ import {MtbfReporting} from './mtbfReporting.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {MtbfReporting} from './mtbfReporting.component';
 // this.router.navigate(['/mtbfreporting'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mtbfReporting')])
+// this.router.navigate([this.convertStateToRoute('mtbfReporting')])

@@ -13,7 +13,7 @@ import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component
 // this.router.navigate(['/catypereltaskplantemplate'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelTaskPlanTemplate')])
+// this.router.navigate([this.convertStateToRoute('caTypeRelTaskPlanTemplate')])

@@ -410,7 +410,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     navigateToIdentification(params) {
-        this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceidentification')], { queryParams: params });
     }
 
     // PO Number tab

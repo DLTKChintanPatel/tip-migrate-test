@@ -20,7 +20,7 @@ import { AssetTransactionComponent } from "./assetTransaction.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -33,4 +33,4 @@ import { AssetTransactionComponent } from "./assetTransaction.component";
 // this.router.navigate(['/assettransaction'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetTransaction')])
+// this.router.navigate([this.convertStateToRoute('assetTransaction')])

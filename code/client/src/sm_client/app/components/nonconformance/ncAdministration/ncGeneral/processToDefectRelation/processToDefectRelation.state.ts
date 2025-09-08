@@ -14,7 +14,7 @@ import {ProcessToDefectRelation} from './processToDefectRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {ProcessToDefectRelation} from './processToDefectRelation.component';
 // this.router.navigate(['/processtodefectrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('processToDefectRelation')])
+// this.router.navigate([this.convertStateToRoute('processToDefectRelation')])

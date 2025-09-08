@@ -13,7 +13,7 @@ import { ChTypeListComponent } from "./chTypeList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChTypeListComponent } from "./chTypeList.component";
 // this.router.navigate(['/chtypelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeList')])
+// this.router.navigate([this.convertStateToRoute('chTypeList')])

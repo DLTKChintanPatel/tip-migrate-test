@@ -14,7 +14,7 @@ import {RskVoid} from './rskVoid.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {RskVoid} from './rskVoid.component';
 // this.router.navigate(['/rskvoid'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskVoid')])
+// this.router.navigate([this.convertStateToRoute('rskVoid')])

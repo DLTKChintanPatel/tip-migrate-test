@@ -1243,9 +1243,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     navToFormViewTab( forceReload?: boolean, params? ) {
         let pagePath = 'app.gtmaster.gtmasteridentification';
         if (forceReload) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
         }
     }
 

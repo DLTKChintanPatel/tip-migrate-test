@@ -21,7 +21,7 @@ export const IpInspectIdentState: Ng2StateDeclaration = { // declares that 'cont
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -34,4 +34,4 @@ export const IpInspectIdentState: Ng2StateDeclaration = { // declares that 'cont
 // this.router.navigate(['/ipinspectident'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('IpInspectIdent')])
+// this.router.navigate([this.convertStateToRoute('IpInspectIdent')])

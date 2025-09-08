@@ -93,6 +93,10 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        return '/' + stateName.replace(/\./g, '/');
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -124,7 +128,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -135,7 +139,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
 
@@ -151,7 +155,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -162,7 +166,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
 
@@ -604,7 +608,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     clickCancel(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+        this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
     }
 
     insertRow(): void {
@@ -708,7 +712,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                             TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
+                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

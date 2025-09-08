@@ -118,9 +118,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("sfetraceableconfiguration")) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]);
+                this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
             }
         }
     }

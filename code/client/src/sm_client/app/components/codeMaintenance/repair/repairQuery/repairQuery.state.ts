@@ -13,7 +13,7 @@ import {RepairQuery} from './repairQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RepairQuery} from './repairQuery.component';
 // this.router.navigate(['/repairquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('repairQuery')])
+// this.router.navigate([this.convertStateToRoute('repairQuery')])

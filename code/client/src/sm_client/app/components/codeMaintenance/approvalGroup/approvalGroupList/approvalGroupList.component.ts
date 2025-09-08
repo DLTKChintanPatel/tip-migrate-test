@@ -150,7 +150,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]);
+                    this.router.navigate([this.convertStateToRoute('app.approvalgroup.approvalgroupformview.amloginidrelation')]);
                 }
             }
         };

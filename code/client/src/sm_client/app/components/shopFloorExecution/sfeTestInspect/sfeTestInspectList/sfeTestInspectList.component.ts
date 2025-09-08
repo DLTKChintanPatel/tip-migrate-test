@@ -139,7 +139,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeinstructions')]);
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
@@ -190,7 +190,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeinstructions')]);
             return Promise.resolve();
         }
     }
@@ -214,7 +214,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     createTestInspect(): void {
         let parms = {};
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')], { queryParams: { "data": parms } });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')], { queryParams: { "data": parms } });
     }
 
     checkClockOn(): Promise<void> {

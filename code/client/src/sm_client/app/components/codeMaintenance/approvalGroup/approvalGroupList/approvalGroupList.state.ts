@@ -14,7 +14,7 @@ import { ApprovalGroupListComponent } from "./approvalGroupList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { ApprovalGroupListComponent } from "./approvalGroupList.component";
 // this.router.navigate(['/approvalgrouplist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('approvalGroupList')])
+// this.router.navigate([this.convertStateToRoute('approvalGroupList')])

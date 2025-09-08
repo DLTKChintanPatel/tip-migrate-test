@@ -13,7 +13,7 @@ import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
 // this.router.navigate(['/snparamsdeviceappr'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsDeviceAppr')])
+// this.router.navigate([this.convertStateToRoute('snParamsDeviceAppr')])

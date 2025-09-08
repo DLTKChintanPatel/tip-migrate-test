@@ -16,7 +16,7 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 // this.router.navigate(['/gtnotificationtemplate'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('gtNotificationTemplate')])
+// this.router.navigate([this.convertStateToRoute('gtNotificationTemplate')])

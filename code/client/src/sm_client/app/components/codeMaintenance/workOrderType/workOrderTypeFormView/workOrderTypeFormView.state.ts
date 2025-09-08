@@ -13,7 +13,7 @@ import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
 // this.router.navigate(['/workordertypeformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workOrderTypeFormView')])
+// this.router.navigate([this.convertStateToRoute('workOrderTypeFormView')])

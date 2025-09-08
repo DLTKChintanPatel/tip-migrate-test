@@ -113,7 +113,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
+        this.router.navigate([this.convertStateToRoute('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

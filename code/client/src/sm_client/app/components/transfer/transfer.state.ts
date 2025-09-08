@@ -27,7 +27,7 @@ import { TransferComponent } from "./transfer.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -39,4 +39,4 @@ import { TransferComponent } from "./transfer.component";
 // Navigation usage: // this.router.navigate(['/transfer'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('transfer')])
+// this.router.navigate([this.convertStateToRoute('transfer')])

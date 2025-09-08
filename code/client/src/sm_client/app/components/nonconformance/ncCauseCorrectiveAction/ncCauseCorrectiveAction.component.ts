@@ -138,11 +138,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -170,7 +170,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -654,7 +654,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         }
     }
 
@@ -1492,7 +1492,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 }, 100);
             });
         }
@@ -1753,5 +1753,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     isPopupRequired(): boolean {
         return this.ncType?.frcCmpltCaPop == 'T' && this.ncRecord?.ncStatus == 'WCA';
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
     }
 }

@@ -119,7 +119,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+        this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         this.updateParentDocument();
     }
 
@@ -171,11 +171,11 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
                     }
                 }
             });
@@ -373,7 +373,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

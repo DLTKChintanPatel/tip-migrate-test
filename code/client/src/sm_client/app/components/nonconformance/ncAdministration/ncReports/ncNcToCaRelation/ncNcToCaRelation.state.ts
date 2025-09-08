@@ -13,7 +13,7 @@ import {NcNcToCaRelation} from './ncNcToCaRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {NcNcToCaRelation} from './ncNcToCaRelation.component';
 // this.router.navigate(['/ncnctocarelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncNcToCaRelation')])
+// this.router.navigate([this.convertStateToRoute('ncNcToCaRelation')])

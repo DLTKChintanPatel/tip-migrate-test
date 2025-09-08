@@ -16,7 +16,7 @@ import { FmeListComponent } from "./fmeList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { FmeListComponent } from "./fmeList.component";
 // this.router.navigate(['/fmelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeList')])
+// this.router.navigate([this.convertStateToRoute('fmeList')])

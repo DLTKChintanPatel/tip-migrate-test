@@ -13,7 +13,7 @@ import { CommodityToCommonList } from "./commodityToCommonRelationList.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CommodityToCommonList } from "./commodityToCommonRelationList.component
 // this.router.navigate(['/commoditytocommonlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('commodityToCommonList')])
+// this.router.navigate([this.convertStateToRoute('commodityToCommonList')])

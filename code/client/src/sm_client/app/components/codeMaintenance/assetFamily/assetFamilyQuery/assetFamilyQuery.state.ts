@@ -13,7 +13,7 @@ import {AssetFamilyQuery} from './assetFamilyQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {AssetFamilyQuery} from './assetFamilyQuery.component';
 // this.router.navigate(['/assetfamilyquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetFamilyQuery')])
+// this.router.navigate([this.convertStateToRoute('assetFamilyQuery')])

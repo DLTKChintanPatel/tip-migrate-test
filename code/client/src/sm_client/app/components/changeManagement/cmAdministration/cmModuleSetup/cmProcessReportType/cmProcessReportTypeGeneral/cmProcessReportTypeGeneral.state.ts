@@ -13,7 +13,7 @@ import {CmProcessReportTypeGeneral} from './cmProcessReportTypeGeneral.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CmProcessReportTypeGeneral} from './cmProcessReportTypeGeneral.component
 // this.router.navigate(['/cmprocessreporttypegeneral'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmProcessReportTypeGeneral')])
+// this.router.navigate([this.convertStateToRoute('cmProcessReportTypeGeneral')])

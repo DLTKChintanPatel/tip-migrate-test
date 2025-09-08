@@ -13,7 +13,7 @@ import {ProcessToCommonRelationList} from './processToCommonRelationList.compone
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ProcessToCommonRelationList} from './processToCommonRelationList.compone
 // this.router.navigate(['/processtocommonrelationlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('processToCommonRelationList')])
+// this.router.navigate([this.convertStateToRoute('processToCommonRelationList')])

@@ -13,7 +13,7 @@ import { SampleMethodToSampleSize } from './sampleMethodToSampleSize.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SampleMethodToSampleSize } from './sampleMethodToSampleSize.component';
 // this.router.navigate(['/samplemethodtosamplesize'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sampleMethodToSampleSize')])
+// this.router.navigate([this.convertStateToRoute('sampleMethodToSampleSize')])

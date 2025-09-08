@@ -471,6 +471,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncSerialListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_SERIAL_LIST_GRID_GENERIC_NAME; 
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        return '/' + stateName.replace(/\./g, '/');
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -534,7 +538,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
@@ -543,7 +547,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
@@ -554,7 +558,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
         
         this.cleanupAssocWO();
@@ -662,7 +666,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
-                        this.router.navigate([this.navigationService.getRouteForState("app.nonconformance.ncapprovals")]);
+                        this.router.navigate([this.convertStateToRoute("app.nonconformance.ncapprovals")]);
                     } else {
                         this.stepQty = data.stepQty;
                         this.setAccess();
@@ -5522,7 +5526,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 }, 100);
                 this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
             });
@@ -7717,7 +7721,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     navigateToChildNc(): void {
         if (this.ncRecord.modLinkSn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": this.ncRecord.modLinkSn }});
+            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": this.ncRecord.modLinkSn }});
         }
     }
 
@@ -8066,9 +8070,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
             if (!this.domain.isShopFloorNc) {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": data.ncsn } });
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": data.ncsn } });
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": data.ncsn } });
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": data.ncsn } });
             }
        }
 

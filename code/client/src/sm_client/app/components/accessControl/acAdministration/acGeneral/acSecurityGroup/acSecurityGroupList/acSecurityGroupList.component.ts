@@ -139,7 +139,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]);
+                    this.router.navigate([this.convertStateToRoute('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

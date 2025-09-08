@@ -13,7 +13,7 @@ import {IpInspectIdent} from 'src/sm_client/app/components/ipInspect/ipInspectId
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {IpInspectIdent} from 'src/sm_client/app/components/ipInspect/ipInspectId
 // this.router.navigate(['/ipinspectidentuiconfigidentification'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsUiConfigIdent')])
+// this.router.navigate([this.convertStateToRoute('ipTypeParamsUiConfigIdent')])

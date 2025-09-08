@@ -13,7 +13,7 @@ import { OfflineAuditComponent } from "./offlineAudit.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { OfflineAuditComponent } from "./offlineAudit.component";
 // this.router.navigate(['/offlineaudit'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('offlineAudit')])
+// this.router.navigate([this.convertStateToRoute('offlineAudit')])

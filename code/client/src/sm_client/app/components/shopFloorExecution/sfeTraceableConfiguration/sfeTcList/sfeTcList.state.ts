@@ -16,7 +16,7 @@ import { TcList } from "../../../traceableConfiguration/tcList/tcList.component"
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { TcList } from "../../../traceableConfiguration/tcList/tcList.component"
 // this.router.navigate(['/sfetclist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTcList')])
+// this.router.navigate([this.convertStateToRoute('sfeTcList')])

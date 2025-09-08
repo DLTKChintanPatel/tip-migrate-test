@@ -13,7 +13,7 @@ import { DocumentViewerQuery } from "../../../documentViewer/documentViewerQuery
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -25,4 +25,4 @@ import { DocumentViewerQuery } from "../../../documentViewer/documentViewerQuery
 // Navigation usage: // this.router.navigate(['/unauthorizeddocumentviewerquery'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('unauthorizedDocumentViewerQuery')])
+// this.router.navigate([this.convertStateToRoute('unauthorizedDocumentViewerQuery')])

@@ -176,7 +176,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 
     createNewWorkShift() {
         this.domain.newRecord = true;
-		this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftformview')]);
+		this.router.navigate([this.convertStateToRoute('app.codemaintenance.workshift.workshiftformview')]);
         this.domain.dispatchEvent('CREATE_WORK_SHIFT_RECORD');
     }
 

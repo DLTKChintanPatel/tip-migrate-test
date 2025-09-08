@@ -320,7 +320,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
     }
 
 }

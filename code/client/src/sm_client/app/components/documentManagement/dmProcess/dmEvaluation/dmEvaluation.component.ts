@@ -7,6 +7,7 @@ import { DmProcessDomain } from "../dmProcess.domain";
 import { DmProcessService } from "../dmProcess.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { NavigationService } from "src/sm_client/app/services/navigation.service";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 
 @Component({
@@ -21,7 +22,8 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
-        public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
+        public dmProcessService: DmProcessService, notificationService: NotificationService, 
+        public navigationService: NavigationService, router: Router) {
         super("dmEvaluation", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.dmProcessService = dmProcessService;

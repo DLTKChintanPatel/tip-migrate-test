@@ -18,7 +18,7 @@ import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -30,4 +30,4 @@ import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 // Navigation usage: // this.router.navigate(['/workInstructionQuery'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workInstructionQuery')])
+// this.router.navigate([this.convertStateToRoute('workInstructionQuery')])

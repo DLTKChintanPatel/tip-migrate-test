@@ -13,7 +13,7 @@ import { DmAssociatedCustomers } from './dmAssociatedCustomers.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { DmAssociatedCustomers } from './dmAssociatedCustomers.component';
 // this.router.navigate(['/dmassociatedcustomers'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dmAssociatedCustomers')])
+// this.router.navigate([this.convertStateToRoute('dmAssociatedCustomers')])

@@ -15,7 +15,7 @@ import { AcSecurityGroupRskTypeRelComponent } from "./acSecurityGroupRskTypeRel.
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import { AcSecurityGroupRskTypeRelComponent } from "./acSecurityGroupRskTypeRel.
 // this.router.navigate(['/acsecuritygrouprsktyperel'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupRskTypeRel')])
+// this.router.navigate([this.convertStateToRoute('acSecurityGroupRskTypeRel')])

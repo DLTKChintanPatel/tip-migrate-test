@@ -521,7 +521,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.currentModified = false;
         this.domain.dispatchEvent('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
-            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
         }
     }
 

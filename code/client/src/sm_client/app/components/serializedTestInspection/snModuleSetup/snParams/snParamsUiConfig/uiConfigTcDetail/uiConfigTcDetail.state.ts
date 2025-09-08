@@ -13,7 +13,7 @@ import { TcDetail } from "src/sm_client/app/components/traceableConfiguration/tc
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { TcDetail } from "src/sm_client/app/components/traceableConfiguration/tc
 // this.router.navigate(['/tcdetail'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('uiConfigTcDetail')])
+// this.router.navigate([this.convertStateToRoute('uiConfigTcDetail')])

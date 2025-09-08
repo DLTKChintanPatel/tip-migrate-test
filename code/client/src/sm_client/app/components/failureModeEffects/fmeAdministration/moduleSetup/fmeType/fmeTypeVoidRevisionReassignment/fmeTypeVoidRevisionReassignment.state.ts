@@ -13,7 +13,7 @@ import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionR
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionR
 // this.router.navigate(['/fmeTypeVoidrevisionreassignment'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeVoidRevisionReassignment')])
+// this.router.navigate([this.convertStateToRoute('fmeTypeVoidRevisionReassignment')])

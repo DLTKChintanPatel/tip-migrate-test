@@ -28,7 +28,7 @@ import { Location } from '@angular/common';
  * const params = navigationService.getCurrentParams();
  * 
  * // Legacy state name to route conversion (for compatibility)
- * const route = navigationService.getRouteForState('app.nonconformance.list');
+ * const route = this.convertStateToRoute('app.nonconformance.list');
  * ```
  * 
  * Integration Notes: * - Works with AuthGuard and ModuleAccessGuard for security
@@ -134,8 +134,8 @@ export class NavigationService {
     'app.accesscontrol.loginid.loginidsecuritygrouplist': '/app/access-control/login-id/security-group-list',
     'app.accesscontrol.loginid.loginidsupplieraccess': '/app/access-control/login-id/supplier-access',
     'app.accesscontrol.menuitemaccess': '/app/access-control/menu-item-access',
-    'app.accesscontrol.menuitemaccess.menuitemaccessdetails': '/app/access-control/menuitemaccess/menuitemaccessdetails',
-    'app.accesscontrol.menuitemaccess.securitygrouplist': '/app/access-control/menuitemaccess/securitygrouplist',
+    'app.accesscontrol.menuitemaccess.menuitemaccessdetails': '/app/access-control/menu-item-access/menuitemaccessdetails',
+    'app.accesscontrol.menuitemaccess.securitygrouplist': '/app/access-control/menu-item-access/securitygrouplist',
     'app.accesscontrol.serverlogmaintenance': '/app/access-control/serverlogmaintenance',
     'app.accesscontrol.transactionlog': '/app/access-control/transactionlog',
     'app.accesscontrol.transactionlog.transactionloglist': '/app/access-control/transactionlog/transactionloglist',
@@ -1862,7 +1862,14 @@ export class NavigationService {
     
     // Workordertraveller module
     'app.workordertraveller': '/app/work-order-traveller',
-    'app.workordertraveller.wotlist': '/app/work-order-traveller/list'
+    'app.workordertraveller.wotlist': '/app/work-order-traveller/list',
+    
+    // IP Common Criteria module
+    'app.ipcommoncriteria': '/app/ipcommoncriteria',
+    'app.ipcommoncriteria.ipcommoncriteriaquery': '/app/ipcommoncriteria/ipcommoncriteriaquery',
+    'app.ipcommoncriteria.ipcommoncriterialist': '/app/ipcommoncriteria/ipcommoncriterialist',
+    'app.ipcommoncriteria.ipcommoncriteriadetail': '/app/ipcommoncriteria/ipcommoncriteriadetail',
+    'app.ipcommoncriteria.ipcommoncriteriareview': '/app/ipcommoncriteria/ipcommoncriteriareview'
   };
 
   constructor(

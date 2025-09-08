@@ -775,7 +775,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
                     // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
-                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')], { queryParams: params });
+                    this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceidentification')], { queryParams: params });
                 }
             }
         });

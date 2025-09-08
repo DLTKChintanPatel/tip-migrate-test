@@ -13,7 +13,7 @@ import { RiMasterRelationSkipLot } from "./riMasterRelationSkipLot.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { RiMasterRelationSkipLot } from "./riMasterRelationSkipLot.component";
 // this.router.navigate(['/rimasterrelationskiplot'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riMasterRelationSkipLot')])
+// this.router.navigate([this.convertStateToRoute('riMasterRelationSkipLot')])

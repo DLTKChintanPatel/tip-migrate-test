@@ -13,7 +13,7 @@ import { NcDiscrepancyComponent } from 'src/sm_client/app/components/nonconforma
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NcDiscrepancyComponent } from 'src/sm_client/app/components/nonconforma
 // this.router.navigate(['/discrepancy'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfigDiscrepancy')])
+// this.router.navigate([this.convertStateToRoute('ncTypeSetupUiConfigDiscrepancy')])

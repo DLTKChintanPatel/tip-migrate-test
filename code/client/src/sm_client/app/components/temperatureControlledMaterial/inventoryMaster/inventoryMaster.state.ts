@@ -14,7 +14,7 @@ import { InventoryMasterComponent } from "./inventoryMaster.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { InventoryMasterComponent } from "./inventoryMaster.component";
 // this.router.navigate(['/inventorymaster'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('inventoryMaster')])
+// this.router.navigate([this.convertStateToRoute('inventoryMaster')])

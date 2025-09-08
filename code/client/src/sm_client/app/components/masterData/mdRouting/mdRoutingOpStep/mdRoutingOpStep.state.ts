@@ -15,7 +15,7 @@ import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 // this.router.navigate(['/mdroutingopstep'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdRoutingOpStep')])
+// this.router.navigate([this.convertStateToRoute('mdRoutingOpStep')])

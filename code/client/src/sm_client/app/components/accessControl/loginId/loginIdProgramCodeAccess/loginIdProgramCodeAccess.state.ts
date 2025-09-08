@@ -14,7 +14,7 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
 // this.router.navigate(['/loginidprogramcodeaccess'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('loginIdProgramCodeAccess')])
+// this.router.navigate([this.convertStateToRoute('loginIdProgramCodeAccess')])

@@ -14,7 +14,7 @@ import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 // this.router.navigate(['/nctypesetup/nctypesetupuiconfig'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfig')])
+// this.router.navigate([this.convertStateToRoute('ncTypeSetupUiConfig')])

@@ -14,7 +14,7 @@ import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
 // this.router.navigate(['/tcmnotificationtemplate'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tcmNotificationTemplate')])
+// this.router.navigate([this.convertStateToRoute('tcmNotificationTemplate')])

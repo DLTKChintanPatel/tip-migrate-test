@@ -14,7 +14,7 @@ import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 // this.router.navigate(['/chtypeuiconfig'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfig')])
+// this.router.navigate([this.convertStateToRoute('chTypeUiConfig')])

@@ -84,7 +84,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
         this.parentDmDocRevList = [""];
         
@@ -254,7 +254,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

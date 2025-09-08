@@ -13,7 +13,7 @@ import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.
 // this.router.navigate(['/specificcalibrationdetail'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('specificCalibrationDetail')])
+// this.router.navigate([this.convertStateToRoute('specificCalibrationDetail')])

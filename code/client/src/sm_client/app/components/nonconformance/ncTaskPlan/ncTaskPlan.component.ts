@@ -166,6 +166,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.thisContext = this;
 	}
 
+	protected convertStateToRoute(stateName: string): string {
+		// Convert UI-Router state format to Angular Router paths
+		// app.nonconformance.nctaskplan -> /app/nonconformance/nctaskplan
+		return stateName ? '/' + stateName.replace(/\./g, '/') : '';
+	}
+
 	ngOnInit(): void {
 		super.onInit();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
@@ -786,7 +792,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.router.navigate([this.navigationService.getRouteForState(this.fromState)], { queryParams: params });
+                    this.router.navigate([this.convertStateToRoute(this.fromState)], { queryParams: params });
                 }
             }
 
@@ -796,7 +802,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
+            this.router.navigate([this.convertStateToRoute(this.fromState)]);
         });
     }
 

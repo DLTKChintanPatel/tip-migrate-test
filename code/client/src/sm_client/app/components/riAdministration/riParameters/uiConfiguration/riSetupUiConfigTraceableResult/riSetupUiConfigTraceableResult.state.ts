@@ -13,7 +13,7 @@ import { TraceableResult } from "src/sm_client/app/components/receivingInspectio
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { TraceableResult } from "src/sm_client/app/components/receivingInspectio
 // this.router.navigate(['/traceableresult'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSetupUiConfigTraceableResult')])
+// this.router.navigate([this.convertStateToRoute('riSetupUiConfigTraceableResult')])

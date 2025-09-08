@@ -14,7 +14,7 @@ import {AmAuditTypeToCommonRelation} from './amAuditTypeToCommonRelation.compone
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {AmAuditTypeToCommonRelation} from './amAuditTypeToCommonRelation.compone
 // this.router.navigate(['/amaudittypetocommonrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amAuditTypeToCommonRelation')])
+// this.router.navigate([this.convertStateToRoute('amAuditTypeToCommonRelation')])

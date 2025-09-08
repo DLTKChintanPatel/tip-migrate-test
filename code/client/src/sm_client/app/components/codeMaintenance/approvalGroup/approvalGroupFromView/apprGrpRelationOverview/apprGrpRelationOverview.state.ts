@@ -13,7 +13,7 @@ import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.comp
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.comp
 // this.router.navigate(['/apprgrprelationoverview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apprGrpRelationOverview')])
+// this.router.navigate([this.convertStateToRoute('apprGrpRelationOverview')])

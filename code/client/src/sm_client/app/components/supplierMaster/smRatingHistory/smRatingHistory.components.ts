@@ -89,7 +89,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.router.navigate([this.navigationService.getRouteForState('error')], { queryParams: { "data": this.warningMessage } });
+            this.router.navigate([this.convertStateToRoute('error')], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -118,7 +118,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(self.stateName)]).then(() => window.location.reload());
                 }
             }
 
@@ -179,7 +179,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                             "doNotCalculateRating":  true
                         };
                         if (this.userData.suppliers) {
-                            this.router.navigate([this.navigationService.getRouteForState('app.processmonthlyresults.receivingdelivery')], { queryParams: params });
+                            this.router.navigate([this.convertStateToRoute('app.processmonthlyresults.receivingdelivery')], { queryParams: params });
                         }
                     }
                 }    

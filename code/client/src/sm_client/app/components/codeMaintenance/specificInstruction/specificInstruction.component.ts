@@ -109,6 +109,10 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        return '/' + stateName.replace(/\./g, '/');
+    }
+
     ngOnDestroy(): void {
       super.onDestroy();
     }
@@ -431,7 +435,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: stateParams });
+        this.router.navigate([this.convertStateToRoute(state)], { queryParams: stateParams });
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -490,7 +494,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]);
+        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]);
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -624,7 +628,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
+    //     this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
     // }
 
     // setCurrentOpFilter(flag) {
@@ -698,19 +702,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     goToQuery(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]);
+        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructionquery')]);
     }
 
     goToList(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]);
+        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructionlist')]);
     }
 
     goToDetails(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
+        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
     }
 
     goToApprovals(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]);
+        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructionapprovals')]);
     }
  }
 

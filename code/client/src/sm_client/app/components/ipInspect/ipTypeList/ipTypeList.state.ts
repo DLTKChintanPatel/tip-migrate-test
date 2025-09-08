@@ -15,7 +15,7 @@ export const IpTypeListState: Ng2StateDeclaration = { // declares that 'contacts
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ export const IpTypeListState: Ng2StateDeclaration = { // declares that 'contacts
 // this.router.navigate(['/iptypelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('IpTypeList')])
+// this.router.navigate([this.convertStateToRoute('IpTypeList')])

@@ -14,7 +14,7 @@ import {TmJobToSkill} from './tmJobToSkill.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {TmJobToSkill} from './tmJobToSkill.component';
 // this.router.navigate(['/tmjobtoskill'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmJobToSkill')])
+// this.router.navigate([this.convertStateToRoute('tmJobToSkill')])

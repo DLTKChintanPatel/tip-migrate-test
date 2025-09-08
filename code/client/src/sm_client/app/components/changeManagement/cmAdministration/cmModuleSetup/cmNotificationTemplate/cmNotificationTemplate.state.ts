@@ -14,7 +14,7 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 // this.router.navigate(['/cmnotificationtemplate'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmNotificationTemplate')])
+// this.router.navigate([this.convertStateToRoute('cmNotificationTemplate')])

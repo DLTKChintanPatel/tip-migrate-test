@@ -324,7 +324,7 @@ export const routes: Routes = [
       },
       {
         path: 'failure-mode-effects',
-        loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent)
+        loadChildren: () => import('./components/failureModeEffects/failureModeEffects-routing.module').then(m => m.routes)
       },
       {
         path: 'gage-tool',
@@ -383,7 +383,7 @@ export const routes: Routes = [
       },
       {
         path: 'ip-inspection',
-        loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
+        loadChildren: () => import('./components/ipInspect/ipInspect-routing.module').then(m => m.routes)
       },
       {
         path: 'ip-inspection-administration',
@@ -483,7 +483,7 @@ export const routes: Routes = [
       },
       {
         path: 'ip-inspection',
-        loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
+        loadChildren: () => import('./components/ipInspect/ipInspect-routing.module').then(m => m.routes)
       },
       {
         path: 'ip-inspection-administration',

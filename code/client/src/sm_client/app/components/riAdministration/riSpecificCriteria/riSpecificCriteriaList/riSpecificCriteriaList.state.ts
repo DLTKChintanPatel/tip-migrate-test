@@ -13,7 +13,7 @@ import {RiSpecificCriteriaList} from './riSpecificCriteriaList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiSpecificCriteriaList} from './riSpecificCriteriaList.component';
 // this.router.navigate(['/rispecificcriterialist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSpecificCriteriaList')])
+// this.router.navigate([this.convertStateToRoute('riSpecificCriteriaList')])

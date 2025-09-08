@@ -14,7 +14,7 @@ import {SupplierCommAdmin} from './supplierCommAdmin.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {SupplierCommAdmin} from './supplierCommAdmin.component';
 // this.router.navigate(['/suppliercommadmin'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierCommAdmin')])
+// this.router.navigate([this.convertStateToRoute('supplierCommAdmin')])

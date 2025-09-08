@@ -16,7 +16,7 @@ export const operationToCommonRelationState: Ng2StateDeclaration = { // declares
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ export const operationToCommonRelationState: Ng2StateDeclaration = { // declares
 // this.router.navigate(['/operationtocommonrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('operationToCommonRelation')])
+// this.router.navigate([this.convertStateToRoute('operationToCommonRelation')])

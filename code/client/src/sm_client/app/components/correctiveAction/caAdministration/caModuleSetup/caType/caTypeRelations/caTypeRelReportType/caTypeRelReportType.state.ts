@@ -13,7 +13,7 @@ import { CaTypeRelReportType } from "./caTypeRelReportType.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeRelReportType } from "./caTypeRelReportType.component";
 // this.router.navigate(['/catyperelreporttype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelReportType')])
+// this.router.navigate([this.convertStateToRoute('caTypeRelReportType')])

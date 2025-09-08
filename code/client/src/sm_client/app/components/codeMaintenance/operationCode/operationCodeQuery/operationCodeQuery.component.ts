@@ -257,17 +257,17 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
+                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist')]);
+                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist')]);
                     }
                 } else if (this.navigationService.getCurrentParams().operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedetails')]);
+                    this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodedetails')]);
                     
                 } else {
-                    this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodelist')]);
+                    this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodelist')]);
                 }
             }
         });

@@ -13,7 +13,7 @@ import { CaTypeComments } from "./caTypeComments.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeComments } from "./caTypeComments.component";
 // this.router.navigate(['/catypecomments'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeComments')])
+// this.router.navigate([this.convertStateToRoute('caTypeComments')])

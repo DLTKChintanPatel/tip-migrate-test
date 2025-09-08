@@ -13,7 +13,7 @@ import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 // this.router.navigate(['/catyperelapprovalgroup'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelApprovalGroup')])
+// this.router.navigate([this.convertStateToRoute('caTypeRelApprovalGroup')])

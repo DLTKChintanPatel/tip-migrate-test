@@ -164,18 +164,18 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             this.saveData();
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -189,7 +189,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         });
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -209,7 +209,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
     }
 

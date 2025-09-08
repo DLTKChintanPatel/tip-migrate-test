@@ -128,7 +128,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
-                        this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist')]);
+                        this.router.navigate([this.convertStateToRoute('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist')]);
                     }
                 });
             }

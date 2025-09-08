@@ -14,7 +14,7 @@ import { ComplaintHandlingComponent } from "./complaintHandling.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { ComplaintHandlingComponent } from "./complaintHandling.component";
 // this.router.navigate(['/complainthandling'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('complaintHandling')])
+// this.router.navigate([this.convertStateToRoute('complaintHandling')])

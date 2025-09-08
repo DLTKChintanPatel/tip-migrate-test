@@ -13,7 +13,7 @@ import {ApqTypeList} from './apqTypeList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ApqTypeList} from './apqTypeList.component';
 // this.router.navigate(['/apqtypelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeList')])
+// this.router.navigate([this.convertStateToRoute('apqTypeList')])

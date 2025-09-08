@@ -13,7 +13,7 @@ import { FaiListComponent } from "./faiList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FaiListComponent } from "./faiList.component";
 // this.router.navigate(['/failist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('faiList')])
+// this.router.navigate([this.convertStateToRoute('faiList')])

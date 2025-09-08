@@ -14,7 +14,7 @@ import {SampleAdjust} from './sampleAdjust.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {SampleAdjust} from './sampleAdjust.component';
 // this.router.navigate(['/sampleadjust'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sampleAdjust')])
+// this.router.navigate([this.convertStateToRoute('sampleAdjust')])

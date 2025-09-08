@@ -56,7 +56,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', ( ) => {
-            this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
+            this.router.navigate([this.convertStateToRoute("app.snparams.snparamsvalidation")]);
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( ) => {
@@ -157,7 +157,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     navigateToValidationPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.snparams.snparamsvalidation')]);
+        this.router.navigate([this.convertStateToRoute('app.snparams.snparamsvalidation')]);
     }
 
     getLatestSnSetupSn() {

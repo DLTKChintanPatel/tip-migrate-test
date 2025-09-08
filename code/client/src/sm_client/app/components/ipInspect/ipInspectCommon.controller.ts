@@ -1082,7 +1082,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
             });
         }
     }
@@ -1470,7 +1470,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     default:
                         break;
                 }
-                this.router.navigate([this.navigationService.getRouteForState(dest)]);
+                this.router.navigate([this.convertStateToRoute(dest)]);
             }
         }
     }

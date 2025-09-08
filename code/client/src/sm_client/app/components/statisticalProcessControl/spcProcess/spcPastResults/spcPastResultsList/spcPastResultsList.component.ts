@@ -158,7 +158,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]);
+                    this.router.navigate([this.convertStateToRoute('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -184,7 +184,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')], { queryParams: { 
+                this.router.navigate([this.convertStateToRoute('app.ipinspect.ipinspectident')], { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
@@ -192,7 +192,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                  });
                 break;
             case "RI":
-                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
+                this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,

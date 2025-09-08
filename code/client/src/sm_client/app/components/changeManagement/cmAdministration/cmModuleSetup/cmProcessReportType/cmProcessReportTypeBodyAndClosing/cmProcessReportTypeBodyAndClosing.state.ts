@@ -13,7 +13,7 @@ import {CmProcessReportTypeBodyAndClosing} from "./cmProcessReportTypeBodyAndClo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CmProcessReportTypeBodyAndClosing} from "./cmProcessReportTypeBodyAndClo
 // this.router.navigate(['/cmprocessreporttypebodyandclosing'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmProcessReportTypeBodyAndClosing')])
+// this.router.navigate([this.convertStateToRoute('cmProcessReportTypeBodyAndClosing')])

@@ -13,7 +13,7 @@ import { ReceivingInspectionIdentification } from "src/sm_client/app/components/
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ReceivingInspectionIdentification } from "src/sm_client/app/components/
 // this.router.navigate(['/identification'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSetupUiConfigIdentification')])
+// this.router.navigate([this.convertStateToRoute('riSetupUiConfigIdentification')])

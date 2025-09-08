@@ -182,7 +182,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectquery')]);
+            this.router.navigate([this.convertStateToRoute('app.codemaintenance.project.projectquery')]);
         }
     }
 

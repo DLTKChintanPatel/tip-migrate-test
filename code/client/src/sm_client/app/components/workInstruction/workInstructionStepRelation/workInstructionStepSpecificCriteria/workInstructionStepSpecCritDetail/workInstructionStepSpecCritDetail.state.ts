@@ -13,7 +13,7 @@ import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaint
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -25,4 +25,4 @@ import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaint
 // Navigation usage: // this.router.navigate(['/workinstructionstepspeccritdetail'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('WorkInstructionStepSpecCritDetail')])
+// this.router.navigate([this.convertStateToRoute('WorkInstructionStepSpecCritDetail')])

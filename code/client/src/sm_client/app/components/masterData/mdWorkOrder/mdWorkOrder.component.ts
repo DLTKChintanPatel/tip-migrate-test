@@ -95,11 +95,11 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     navigateToListTab(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.wolist')]);
+        this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.wolist')]);
     }
 
     navigateToWorkOrderTab(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.workorder')]);
+        this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.workorder')]);
     }
     isHidden(){
         if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.wolist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.woquery'){
@@ -381,7 +381,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                                 }
                             }
                             this.domain.selectedListRow = {};
-                            this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.wolist')]);
+                            this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.wolist')]);
                         }
                     });
                 }

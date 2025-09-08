@@ -13,7 +13,7 @@ import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
 // this.router.navigate(['/catyperelprocesscode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelProcessCode')])
+// this.router.navigate([this.convertStateToRoute('caTypeRelProcessCode')])

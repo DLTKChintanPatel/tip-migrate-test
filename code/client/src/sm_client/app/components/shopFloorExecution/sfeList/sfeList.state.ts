@@ -16,7 +16,7 @@ import { SfeListComponent } from "./sfeList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { SfeListComponent } from "./sfeList.component";
 // this.router.navigate(['/sfelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeList')])
+// this.router.navigate([this.convertStateToRoute('sfeList')])

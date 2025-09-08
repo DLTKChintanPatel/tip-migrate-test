@@ -508,7 +508,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.router.navigate([this.navigationService.getRouteForState("app.accesscontrol.loginid." + erroneousTab)]);
+                        this.router.navigate([this.convertStateToRoute("app.accesscontrol.loginid." + erroneousTab)]);
                     }
                 } else {
                     if (data.acIds) {
@@ -651,7 +651,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.router.navigate(['/app/accesscontrol/loginid/loginidlist']);
+                    this.router.navigate(['/app/access-control/login-id/list']);
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1100,7 +1100,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
+                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                         });
                     } 
                 }
@@ -1134,6 +1134,14 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.domain.dispatchEvent("LOGIN_ID_RECORD_CHANGED");
             }
         }
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Uses NavigationService for proper path mapping
+     */
+    protected convertStateToRoute(stateName: string): string {
+        return this.navigationService.getRouteForState(stateName);
     }
 
 }

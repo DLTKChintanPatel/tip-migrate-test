@@ -16,7 +16,7 @@ import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.co
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.co
 // this.router.navigate(['/assettransaction/assettransactiongridview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetTransactionGridview')])
+// this.router.navigate([this.convertStateToRoute('assetTransactionGridview')])

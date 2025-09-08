@@ -13,7 +13,7 @@ import {NcEscalationFormView} from './ncEscalationFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {NcEscalationFormView} from './ncEscalationFormView.component';
 // this.router.navigate(['/ncescalationformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncEscalationFormView')])
+// this.router.navigate([this.convertStateToRoute('ncEscalationFormView')])

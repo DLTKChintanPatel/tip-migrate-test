@@ -16,7 +16,7 @@ import { BidCalculatorComponent } from "./bidCalculator.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { BidCalculatorComponent } from "./bidCalculator.component";
 // this.router.navigate(['/bidcalculator'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('bidCalculator')])
+// this.router.navigate([this.convertStateToRoute('bidCalculator')])

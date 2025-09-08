@@ -14,7 +14,7 @@ import { AdvProductQualityComponent } from "./advProductQuality.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { AdvProductQualityComponent } from "./advProductQuality.component";
 // this.router.navigate(['/advproductquality'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('advProductQuality')])
+// this.router.navigate([this.convertStateToRoute('advProductQuality')])

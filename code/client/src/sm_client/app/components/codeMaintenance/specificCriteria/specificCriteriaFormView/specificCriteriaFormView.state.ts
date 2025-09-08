@@ -13,7 +13,7 @@ import {SpecificCriteriaFormView} from './specificCriteriaFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {SpecificCriteriaFormView} from './specificCriteriaFormView.component';
 // this.router.navigate(['/specificcriteriaformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('specificCriteriaFormView')])
+// this.router.navigate([this.convertStateToRoute('specificCriteriaFormView')])

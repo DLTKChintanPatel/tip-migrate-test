@@ -21,7 +21,7 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -34,4 +34,4 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 // this.router.navigate(['/specificinstructiondetails'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('specificInstructionDetails')])
+// this.router.navigate([this.convertStateToRoute('specificInstructionDetails')])

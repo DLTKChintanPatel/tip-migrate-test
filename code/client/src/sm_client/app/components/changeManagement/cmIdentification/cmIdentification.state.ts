@@ -16,7 +16,7 @@ import { CmIdentificationComponent } from "./cmIdentification.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { CmIdentificationComponent } from "./cmIdentification.component";
 // this.router.navigate(['/cmidentification'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmIdentification')])
+// this.router.navigate([this.convertStateToRoute('cmIdentification')])

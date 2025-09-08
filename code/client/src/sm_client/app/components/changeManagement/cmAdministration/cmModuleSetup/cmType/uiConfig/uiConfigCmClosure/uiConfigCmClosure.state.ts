@@ -14,7 +14,7 @@ import { CmClosureComponent } from "src/sm_client/app/components/changeManagemen
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { CmClosureComponent } from "src/sm_client/app/components/changeManagemen
 // this.router.navigate(['/cmclosure'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeUiConfigCmClosure')])
+// this.router.navigate([this.convertStateToRoute('cmTypeUiConfigCmClosure')])

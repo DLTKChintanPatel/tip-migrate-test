@@ -14,7 +14,7 @@ import { FmeTypeComponent } from './fmeType.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { FmeTypeComponent } from './fmeType.component';
 // this.router.navigate(['/fmetype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeType')])
+// this.router.navigate([this.convertStateToRoute('fmeType')])

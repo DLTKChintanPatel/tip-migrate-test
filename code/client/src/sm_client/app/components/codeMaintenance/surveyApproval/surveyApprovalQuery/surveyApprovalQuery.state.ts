@@ -13,7 +13,7 @@ import {SurveyApprovalQuery} from './surveyApprovalQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {SurveyApprovalQuery} from './surveyApprovalQuery.component';
 // this.router.navigate(['/surveyapprovalquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('surveyApprovalQuery')])
+// this.router.navigate([this.convertStateToRoute('surveyApprovalQuery')])

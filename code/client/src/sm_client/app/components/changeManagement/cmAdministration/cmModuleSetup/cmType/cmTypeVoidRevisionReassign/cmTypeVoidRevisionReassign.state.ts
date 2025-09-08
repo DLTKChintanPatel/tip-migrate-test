@@ -13,7 +13,7 @@ import { CmTypeVoidRevisionReassignComponent } from "./cmTypeVoidRevisionReassig
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CmTypeVoidRevisionReassignComponent } from "./cmTypeVoidRevisionReassig
 // this.router.navigate(['/cmtypevoidrevisionreassign'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeVoidRevisionReassigns')])
+// this.router.navigate([this.convertStateToRoute('cmTypeVoidRevisionReassigns')])

@@ -1001,6 +1001,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.workOrderStatus = '';
     }
 
+    protected convertStateToRoute(state: string): string {
+        if (!state) return '';
+        return state.replace(/^app\./, '/').replace(/\./g, '/');
+    }
+
     shopDataModalOnScroll(): void {
         // TODO Migration need to retest;
         if (this && this.customDataLoadStatus) {
@@ -5662,7 +5667,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params });
     }
 
     clickConfiguration(): void {
@@ -9669,7 +9674,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             hideModal('#sfeGroupManagement');
             this.clearGroupManagementInfo();
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfelist')]);
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
@@ -9677,7 +9682,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementCancelClicked(): void {
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]);
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfelist')]);
         this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 
@@ -11175,9 +11180,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.angularDataService.setCurrentOperationInfo(null);
         let goToState = 'app.shopfloorexecution.sfelist';
         if (this.currentStateName == goToState) {
-            this.router.navigate([this.navigationService.getRouteForState(goToState)], { queryParams: { 'reload': goToState } }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(goToState)], { queryParams: { 'reload': goToState } }).then(() => window.location.reload());
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(goToState)]);
+            this.router.navigate([this.convertStateToRoute(goToState)]);
         }
     }
 

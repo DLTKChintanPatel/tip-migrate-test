@@ -169,7 +169,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             }
         });

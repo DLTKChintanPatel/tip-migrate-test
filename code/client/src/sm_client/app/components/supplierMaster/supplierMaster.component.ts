@@ -103,7 +103,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                     this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                    this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')], { queryParams: {} });
+                    this.router.navigate([this.convertStateToRoute('app.suppliermaster.supplierquery')], { queryParams: {} });
                 }
             });
         } else {
@@ -162,7 +162,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (this.navigationService.getCurrentState().name.includes('smgeneral')) {
             this.domain.dispatchEvent('SR_RECORD_CREATE');
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smgeneral')]);
+            this.router.navigate([this.convertStateToRoute('app.suppliermaster.smgeneral')]);
         }
 
         if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
@@ -201,7 +201,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 showModal('#warningMess');
             } else {
                 this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')], { queryParams: {} });
+                this.router.navigate([this.convertStateToRoute('app.suppliermaster.supplierquery')], { queryParams: {} });
             }
         });
     }

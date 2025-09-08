@@ -101,7 +101,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.router.navigate([this.navigationService.getRouteForState(this.urlNavigateToDetails)]);
+            this.router.navigate([this.convertStateToRoute(this.urlNavigateToDetails)]);
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_UPDATED', () => {
@@ -304,9 +304,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
+                        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]);
+                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]);
                     }
                 } else {
                     this.domain.currentSelectedSpecificInstructionRecord = e.data;

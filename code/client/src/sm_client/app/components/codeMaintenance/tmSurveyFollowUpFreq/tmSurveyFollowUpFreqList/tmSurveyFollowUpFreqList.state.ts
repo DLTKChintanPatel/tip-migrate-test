@@ -13,7 +13,7 @@ import {TmSurveyFollowUpFreqList} from './tmSurveyFollowUpFreqList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TmSurveyFollowUpFreqList} from './tmSurveyFollowUpFreqList.component';
 // this.router.navigate(['/tmsurveyfollowupfreqlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmSurveyFollowUpFreqList')])
+// this.router.navigate([this.convertStateToRoute('tmSurveyFollowUpFreqList')])

@@ -14,7 +14,7 @@ import { RiFai } from "./riFai.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RiFai } from "./riFai.component";
 // this.router.navigate(['/rifai'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riFai')])
+// this.router.navigate([this.convertStateToRoute('riFai')])

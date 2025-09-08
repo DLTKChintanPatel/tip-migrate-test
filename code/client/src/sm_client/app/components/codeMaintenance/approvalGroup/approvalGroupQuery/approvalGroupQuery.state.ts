@@ -13,7 +13,7 @@ import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 // this.router.navigate(['/approvalgroupquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('approvalGroupQuery')])
+// this.router.navigate([this.convertStateToRoute('approvalGroupQuery')])

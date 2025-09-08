@@ -20,7 +20,7 @@ import { SpecificInstructionDetailsComponent } from "src/sm_client/app/component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -33,4 +33,4 @@ import { SpecificInstructionDetailsComponent } from "src/sm_client/app/component
 // this.router.navigate(['/mfgspecificinstructiondetails'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdManufacturingPlanSpecificInstructionsDetails')])
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanSpecificInstructionsDetails')])

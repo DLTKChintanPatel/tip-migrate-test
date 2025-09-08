@@ -136,7 +136,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 this.loadData();
                 if (this.domain.isNew) {
                     this.domain.isNew = false;
-                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
                 }
                 this.setUserAccess();
             });
@@ -157,7 +157,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         this.domain.saveDataDisable = true;
         if (this.domain.isNew) {
             this.domain.isNew = false;
-            this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute('app.approvalgroup.approvalgroupformview.amloginidrelation')]).then(() => window.location.reload());
         }
     }
 

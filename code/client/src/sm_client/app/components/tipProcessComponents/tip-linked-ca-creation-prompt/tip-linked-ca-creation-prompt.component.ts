@@ -35,7 +35,6 @@ import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/
 import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -143,8 +142,28 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	discrepSourceModule: string;
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
+	
+	protected convertStateToRoute(state: string): string {
+		if (!state) {
+			return '/app/corrective-action/identification'; // Default fallback
+		}
+		
+		// Convert corrective action states
+		const stateMap: { [key: string]: string } = {
+			'app.correctiveaction.caidentification': '/app/corrective-action/identification',
+			'app.correctiveaction.cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
+			'app.correctiveaction.cadiscrepancy': '/app/corrective-action/discrepancy',
+			'app.correctiveaction.caapprovals': '/app/corrective-action/approvals',
+			'app.correctiveaction.caclosure': '/app/corrective-action/closure',
+			'app.correctiveaction.cataskplan': '/app/corrective-action/task-plan',
+			'app.correctiveaction.calist': '/app/corrective-action/list'
+		};
+		
+		// Return mapped route or convert dots to slashes as fallback
+		return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
+	}
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, router: Router) {
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private stateInfoService: StateInfoService, router: Router) {
   		this.router = router;
   	}
 
@@ -524,7 +543,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: { 
+		this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { 
 				"caType": caType, 
 				"caReturnState": this.stateInfoService.getCurrentState(),
 				"fromModule": this.parentModule, 

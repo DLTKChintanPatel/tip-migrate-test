@@ -73,7 +73,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevellist')]);
+                    this.router.navigate([this.convertStateToRoute('app.mdriskassessmentlevel.mdriskassessmentlevellist')]);
                 }
             });
     }

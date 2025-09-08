@@ -15,7 +15,7 @@ import {SpcParameters} from './spcParameters.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import {SpcParameters} from './spcParameters.component';
 // this.router.navigate(['/spcparameters'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('spcParameters')])
+// this.router.navigate([this.convertStateToRoute('spcParameters')])

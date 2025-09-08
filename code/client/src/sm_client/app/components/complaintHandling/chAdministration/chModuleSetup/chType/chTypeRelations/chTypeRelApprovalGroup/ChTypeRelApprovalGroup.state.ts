@@ -13,7 +13,7 @@ import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.compon
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChTypeRelApprovalGroupComponent } from './ChTypeRelApprovalGroup.compon
 // this.router.navigate(['/chtyperelapprovalgroup'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelApprovalGroup')])
+// this.router.navigate([this.convertStateToRoute('chTypeRelApprovalGroup')])

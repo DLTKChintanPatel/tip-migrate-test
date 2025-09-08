@@ -9,6 +9,7 @@ import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChCodeUsageService } from './chCodeUsage.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-code-usage',
@@ -22,7 +23,8 @@ import { ChCodeUsageService } from './chCodeUsage.service';
 })
 export class ChCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(public chCodeUsageService: ChCodeUsageService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+    constructor(public chCodeUsageService: ChCodeUsageService, public domain: ChTypeDomain, public chTypeService: ChTypeService, 
+        public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
         super("chCodeUsage", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

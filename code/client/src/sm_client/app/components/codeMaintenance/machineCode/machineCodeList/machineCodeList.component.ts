@@ -136,7 +136,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if(e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]);
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.machinecode.machinecodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

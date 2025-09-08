@@ -173,7 +173,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentslist')]);
+                this.router.navigate([this.convertStateToRoute('app.serialnumassignments.serialnumassignmentslist')]);
             }
         });
     }

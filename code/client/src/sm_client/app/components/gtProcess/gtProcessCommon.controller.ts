@@ -481,9 +481,9 @@ export class GtProcessCommonController extends BaseComponentController {
 
     navigateToState(stateName, params?, reloadPage?) {
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: { ...params, "reload": stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(stateName)], { queryParams: { ...params, "reload": stateName } }).then(() => window.location.reload());
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(stateName)], { queryParams: params });
         }
     }
 
@@ -1000,4 +1000,15 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         });
 }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
+    }
 }

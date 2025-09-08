@@ -13,7 +13,7 @@ import { DayOfWeek } from './dayOfWeek.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { DayOfWeek } from './dayOfWeek.component';
 // this.router.navigate(['/dayofweek'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dayOfWeek')])
+// this.router.navigate([this.convertStateToRoute('dayOfWeek')])

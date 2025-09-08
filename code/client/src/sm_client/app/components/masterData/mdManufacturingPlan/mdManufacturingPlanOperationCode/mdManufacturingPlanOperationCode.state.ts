@@ -16,7 +16,7 @@ import { OperationCodeComponent } from "src/sm_client/app/components/codeMainten
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { OperationCodeComponent } from "src/sm_client/app/components/codeMainten
 // this.router.navigate(['/mdmanufacturingplanoperationcode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdManufacturingPlanOperationCode')])
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanOperationCode')])

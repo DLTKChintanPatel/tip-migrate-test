@@ -13,7 +13,7 @@ import { NonconformanceComponent } from "../../nonconformance/nonconformance.com
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NonconformanceComponent } from "../../nonconformance/nonconformance.com
 // this.router.navigate(['/sfenonconformance'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNonConformance')])
+// this.router.navigate([this.convertStateToRoute('sfeNonConformance')])

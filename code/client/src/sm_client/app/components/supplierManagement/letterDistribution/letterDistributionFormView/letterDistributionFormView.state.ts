@@ -13,7 +13,7 @@ import { LetterDistributionFormViewComponent } from "./letterDistributionFormVie
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { LetterDistributionFormViewComponent } from "./letterDistributionFormVie
 // this.router.navigate(['/letterdistributionformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('letterDistributionFormView')])
+// this.router.navigate([this.convertStateToRoute('letterDistributionFormView')])

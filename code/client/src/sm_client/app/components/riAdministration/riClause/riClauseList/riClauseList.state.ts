@@ -13,7 +13,7 @@ import {RiClauseList} from './riClauseList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiClauseList} from './riClauseList.component';
 // this.router.navigate(['/riclauselist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riClauseList')])
+// this.router.navigate([this.convertStateToRoute('riClauseList')])

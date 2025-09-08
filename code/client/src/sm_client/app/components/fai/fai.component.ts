@@ -189,7 +189,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
-                this.router.navigate([this.navigationService.getRouteForState('app.fai.faiquery')]);
+                this.router.navigate([this.convertStateToRoute('app.fai.faiquery')]);
             } else {
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
             }
@@ -212,7 +212,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             }
         } else {
             this.domain.isNewRecord = true;
-            this.router.navigate([this.navigationService.getRouteForState('app.fai.faiinspect')]);
+            this.router.navigate([this.convertStateToRoute('app.fai.faiinspect')]);
         }
     }
 
@@ -249,9 +249,9 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = null;
                         if ( this.domain.faiListData.length > 0 ) {
-                            this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]);
+                            this.router.navigate([this.convertStateToRoute('app.fai.failist')]);
                         } else {
-                            this.router.navigate([this.navigationService.getRouteForState('app.fai.faiquery')]);
+                            this.router.navigate([this.convertStateToRoute('app.fai.faiquery')]);
                         }
                     }
                 } else {

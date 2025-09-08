@@ -13,7 +13,7 @@ import {RepairList} from './repairList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RepairList} from './repairList.component';
 // this.router.navigate(['/repairlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('repairList')])
+// this.router.navigate([this.convertStateToRoute('repairList')])

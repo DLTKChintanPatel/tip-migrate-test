@@ -16,7 +16,7 @@ import { IpInspectListComponent } from "./ipInspectList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { IpInspectListComponent } from "./ipInspectList.component";
 // this.router.navigate(['/ipinspectlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipInspectList')])
+// this.router.navigate([this.convertStateToRoute('ipInspectList')])

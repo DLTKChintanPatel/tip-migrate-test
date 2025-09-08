@@ -348,6 +348,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.thisContext = this;
 	}
 
+    protected convertStateToRoute(stateName: string): string {
+        return '/' + stateName.replace(/\./g, '/');
+    }
+
 	ngOnInit(): void {
 		super.onInit();
         this.isFromNcUIConfig = false;
@@ -406,7 +410,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
@@ -419,7 +423,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -447,7 +451,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 	}
 
@@ -2359,7 +2363,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         }
     }
 
@@ -3775,7 +3779,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 }, 100);
             });
         }
@@ -3903,7 +3907,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn = getSnFromNumber(this.ncLineItem.canumber);
-            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: { "casn": casn }});
+            this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": casn }});
         } else {
             this.tipSharedService.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -5192,7 +5196,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "parentncsn": this.ncRecord.ncsn }});
+            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "parentncsn": this.ncRecord.ncsn }});
         }
     }
 

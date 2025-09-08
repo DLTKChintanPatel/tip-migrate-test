@@ -1638,7 +1638,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         "casn": caRecord.casn, 
                         "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
                     }
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: this.caIdentificationStateRedirectionParams });
+                    this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: this.caIdentificationStateRedirectionParams });
                 }
             });
     }
@@ -1679,7 +1679,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo: string = this.domain.stateToReturn;
-            this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(stateToGo)], { queryParams: params });
             this.domain.stateToReturn = null;
         }
     }

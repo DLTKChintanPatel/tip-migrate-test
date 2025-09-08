@@ -14,7 +14,7 @@ import { WOPickListComponent } from "./woPickList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { WOPickListComponent } from "./woPickList.component";
 // this.router.navigate(['/wopicklist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('woPickList')])
+// this.router.navigate([this.convertStateToRoute('woPickList')])

@@ -13,7 +13,7 @@ import {StockRoomLocationFormView} from './stockRoomLocationFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {StockRoomLocationFormView} from './stockRoomLocationFormView.component';
 // this.router.navigate(['/stockroomlocationformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('stockRoomLocationFormView')])
+// this.router.navigate([this.convertStateToRoute('stockRoomLocationFormView')])

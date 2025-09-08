@@ -13,7 +13,7 @@ import { IpSkipLotFormView } from "../ipSkipLotFormView/ipSkipLotFormView.compon
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { IpSkipLotFormView } from "../ipSkipLotFormView/ipSkipLotFormView.compon
 // this.router.navigate(['/ipskiplotformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipSkipLotFormView')])
+// this.router.navigate([this.convertStateToRoute('ipSkipLotFormView')])

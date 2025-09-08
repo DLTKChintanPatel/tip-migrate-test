@@ -14,7 +14,7 @@ import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 // this.router.navigate(['/dmsecondarydocument'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dmSecondaryDocument')])
+// this.router.navigate([this.convertStateToRoute('dmSecondaryDocument')])

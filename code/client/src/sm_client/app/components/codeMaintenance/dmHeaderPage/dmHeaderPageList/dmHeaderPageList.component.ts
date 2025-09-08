@@ -172,7 +172,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]);
+                    this.router.navigate([this.convertStateToRoute('app.dmheaderpage.dmheaderpagegeneral')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

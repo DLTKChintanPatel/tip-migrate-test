@@ -14,7 +14,7 @@ import {RiPriorityByInspection} from './riPriorityByInspection.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {RiPriorityByInspection} from './riPriorityByInspection.component';
 // this.router.navigate(['/riprioritybyinspection'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByInspection')])
+// this.router.navigate([this.convertStateToRoute('riPriorityByInspection')])

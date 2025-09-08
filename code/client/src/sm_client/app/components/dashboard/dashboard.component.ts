@@ -423,7 +423,7 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionquery')], { queryParams: { data: data }
+        this.router.navigate([this.convertStateToRoute('app.workinstruction.workinstructionquery')], { queryParams: { data: data }
          });
     }
     getDashBoardMappingValue() {
@@ -802,7 +802,7 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params
+        this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: params
          });
     }
 
@@ -1356,7 +1356,7 @@ export class DashboardComponent
         }
 
         hideModal(this.drillDownModal.nativeElement);
-        this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute(stateToGo)], { queryParams: params });
     }
 
     sortDrillDownTable(index) {
@@ -1720,12 +1720,12 @@ export class DashboardComponent
 
     navToDataManager() {
         let params = {};
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboarddataManager')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.dashboarddataManager')], { queryParams: params });
     }
 
     navToChartWizard() {
         let params = {};
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboardchartWizard')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.dashboardchartWizard')], { queryParams: params });
     }
 
     showDataForCurrentUser() {
@@ -2352,5 +2352,16 @@ export class DashboardComponent
         this.loadActionCountGrid(params).then(() => {
             this.loadApprovalGroupGridData();
         });
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
     }
 }

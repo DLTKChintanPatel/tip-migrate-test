@@ -13,7 +13,7 @@ import {RiSkipLotGeneralQuery} from './riSkipLotGeneralQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiSkipLotGeneralQuery} from './riSkipLotGeneralQuery.component';
 // this.router.navigate(['/riskiplotgeneralquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSkipLotGeneralQuery')])
+// this.router.navigate([this.convertStateToRoute('riSkipLotGeneralQuery')])

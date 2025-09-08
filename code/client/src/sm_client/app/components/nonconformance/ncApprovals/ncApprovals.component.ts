@@ -106,6 +106,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.thisContext = this;
 	}
 
+	protected convertStateToRoute(stateName: string): string {
+		// Convert UI-Router state format to Angular Router paths
+		// app.nonconformance.ncapprovals -> /app/nonconformance/ncapprovals
+		return stateName ? '/' + stateName.replace(/\./g, '/') : '';
+	}
+
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -138,7 +144,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		})
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 	}
 
@@ -1247,11 +1253,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 

@@ -7,6 +7,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'data-segment-export',
@@ -21,7 +22,8 @@ import { DataSegmentExportCommonController } from './DataSegmentExportCommon.con
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {
     constructor(public domain: DataSegmentExportDomain,
         public tipSharedService: TipSharedService,
-        public dataSegmentExportService: DataSegmentExportService, protected router: Router) {
+        public dataSegmentExportService: DataSegmentExportService, 
+        public navigationService: NavigationService, protected router: Router) {
         super("dataSegmentExport", domain, tipSharedService, dataSegmentExportService, router);
     }
 

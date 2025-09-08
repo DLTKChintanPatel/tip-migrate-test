@@ -13,7 +13,7 @@ import {RiClauseFormView} from './riClauseFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiClauseFormView} from './riClauseFormView.component';
 // this.router.navigate(['/riclauseformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riClauseFormView')])
+// this.router.navigate([this.convertStateToRoute('riClauseFormView')])

@@ -13,7 +13,7 @@ import { OperationCustomDataCaptureComponent } from "src/sm_client/app/component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { OperationCustomDataCaptureComponent } from "src/sm_client/app/component
 // this.router.navigate(['/mdmanufacturingplanoperationcodedatacapture'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdManufacturingPlanOperationCodeDataCapture')])
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanOperationCodeDataCapture')])

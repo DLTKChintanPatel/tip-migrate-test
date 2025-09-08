@@ -38,7 +38,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], {});
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], {});
         });
 
         // $scope.$on('tip:logout', () => {

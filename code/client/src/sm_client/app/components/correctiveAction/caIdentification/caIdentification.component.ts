@@ -1292,7 +1292,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									//     this.domain.isCAFromAM = false;
 									//     this.domain.setIsCaCreating(false);
 									//     this.domain.setIsCaUpdating(false);
-									//     this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')], { queryParams: this.stateParams });
+									//     this.router.navigate([this.convertStateToRoute('app.auditprocess.auditresult')], { queryParams: this.stateParams });
 									// }
 
 									this.domain.setIsCaCreating(false);
@@ -4486,7 +4486,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                                 this.router.navigate(['/app/corrective-action/discrepancy']);
                             }
                         });
-                        // this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
+                        // this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
                     }
                 });
         }

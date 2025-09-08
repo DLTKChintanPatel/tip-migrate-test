@@ -14,7 +14,7 @@ import { IpSkipLotList } from "../ipSkipLotList/ipSkipLotList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { IpSkipLotList } from "../ipSkipLotList/ipSkipLotList.component";
 // this.router.navigate(['/ipskiplotlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipSkipLotList')])
+// this.router.navigate([this.convertStateToRoute('ipSkipLotList')])

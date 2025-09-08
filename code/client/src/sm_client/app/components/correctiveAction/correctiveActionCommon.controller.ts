@@ -1633,11 +1633,11 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (destination) {
             this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
-                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: { "casn": this.domain.caReturnStateCasn } }).then(() => window.location.reload());
+                this.router.navigate([this.convertStateToRoute(destination)], { queryParams: { "casn": this.domain.caReturnStateCasn } }).then(() => window.location.reload());
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent()}});
+                this.router.navigate([this.convertStateToRoute(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent()}});
             } else {
-                this.router.navigate([this.navigationService.getRouteForState(destination)]);
+                this.router.navigate([this.convertStateToRoute(destination)]);
             }
             this.domain.setCaReturnState(null);
         }

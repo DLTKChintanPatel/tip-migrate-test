@@ -75,6 +75,12 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         super("smProcessCapability", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        // app.suppliermaster.smprocesscapability -> /app/suppliermaster/smprocesscapability
+        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -116,7 +122,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadProcessCapabilities();
@@ -137,7 +143,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadProcessCapabilities();
@@ -446,7 +452,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     cancelProcessCapability(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+        this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
     }
 
     clickDeleteModal(): void {
@@ -629,7 +635,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelProcessCapability();
-                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
+                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

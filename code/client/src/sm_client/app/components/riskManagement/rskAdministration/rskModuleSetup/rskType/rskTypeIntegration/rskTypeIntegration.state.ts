@@ -13,7 +13,7 @@ import { RskTypeIntegrationComponent } from "./rskTypeIntegration.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { RskTypeIntegrationComponent } from "./rskTypeIntegration.component";
 // this.router.navigate(['/rsktypeintegration'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeIntegration')])
+// this.router.navigate([this.convertStateToRoute('rskTypeIntegration')])

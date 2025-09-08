@@ -16,7 +16,7 @@ import { AuditListComponent } from "./auditList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { AuditListComponent } from "./auditList.component";
 // this.router.navigate(['/auditlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('auditList')])
+// this.router.navigate([this.convertStateToRoute('auditList')])

@@ -13,7 +13,7 @@ import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 // this.router.navigate(['/ncloginidrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncLoginIdRelation')])
+// this.router.navigate([this.convertStateToRoute('ncLoginIdRelation')])

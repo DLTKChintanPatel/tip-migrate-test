@@ -13,7 +13,7 @@ import {TraceElementStatusList} from './traceElementStatusList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TraceElementStatusList} from './traceElementStatusList.component';
 // this.router.navigate(['/traceelementstatuslist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceElementStatusList')])
+// this.router.navigate([this.convertStateToRoute('traceElementStatusList')])

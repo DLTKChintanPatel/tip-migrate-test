@@ -13,7 +13,7 @@ import {TmTrainingTypeFormView} from './tmTrainingTypeFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TmTrainingTypeFormView} from './tmTrainingTypeFormView.component';
 // this.router.navigate(['/tmtrainingtypeformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmTrainingTypeFormView')])
+// this.router.navigate([this.convertStateToRoute('tmTrainingTypeFormView')])

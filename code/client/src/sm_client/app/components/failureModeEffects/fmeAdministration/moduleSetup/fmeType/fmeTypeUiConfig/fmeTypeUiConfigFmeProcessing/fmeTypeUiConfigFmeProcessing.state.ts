@@ -13,7 +13,7 @@ import { FmeProcessingComponent } from "src/sm_client/app/components/failureMode
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FmeProcessingComponent } from "src/sm_client/app/components/failureMode
 // this.router.navigate(['/fmeprocessing'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeUiConfigFmeProcessing')])
+// this.router.navigate([this.convertStateToRoute('fmeTypeUiConfigFmeProcessing')])

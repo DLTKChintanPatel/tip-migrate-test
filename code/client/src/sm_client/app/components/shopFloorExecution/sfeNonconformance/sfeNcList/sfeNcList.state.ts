@@ -13,7 +13,7 @@ import { NcListComponent } from "../../../nonconformance/ncList/ncList.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NcListComponent } from "../../../nonconformance/ncList/ncList.component
 // this.router.navigate(['/sfenclist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcList')])
+// this.router.navigate([this.convertStateToRoute('sfeNcList')])

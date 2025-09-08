@@ -60,7 +60,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.router.navigate([this.navigationService.getRouteForState('app.datasegment.datasegmentdetail')], { queryParams: { 'initNew': true } });
+            this.router.navigate([this.convertStateToRoute('app.datasegment.datasegmentdetail')], { queryParams: { 'initNew': true } });
         });
     }
     ngOnDestroy(): void {

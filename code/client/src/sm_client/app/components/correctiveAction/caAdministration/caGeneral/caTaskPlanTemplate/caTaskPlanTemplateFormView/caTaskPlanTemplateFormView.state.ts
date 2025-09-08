@@ -13,7 +13,7 @@ import { CaTaskPlanTemplateFormView } from "./caTaskPlanTemplateFormView.compone
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTaskPlanTemplateFormView } from "./caTaskPlanTemplateFormView.compone
 // this.router.navigate(['/cataskplantemplateformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTaskPlanTemplateFormView')])
+// this.router.navigate([this.convertStateToRoute('caTaskPlanTemplateFormView')])

@@ -89,7 +89,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]);
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]);
                 }
             });
     }

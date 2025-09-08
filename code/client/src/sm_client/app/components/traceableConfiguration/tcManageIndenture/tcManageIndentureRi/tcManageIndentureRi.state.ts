@@ -13,7 +13,7 @@ import {TcManageIndentureRiComponent} from "./tcManageIndentureRi.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TcManageIndentureRiComponent} from "./tcManageIndentureRi.component";
 // this.router.navigate(['/tcmanageindentureri'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tcManageIndentureRi')])
+// this.router.navigate([this.convertStateToRoute('tcManageIndentureRi')])

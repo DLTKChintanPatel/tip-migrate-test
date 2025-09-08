@@ -13,7 +13,7 @@ import {ApprRejectList} from './apprRejectList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ApprRejectList} from './apprRejectList.component';
 // this.router.navigate(['/apprrejectlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ApprRejectList')])
+// this.router.navigate([this.convertStateToRoute('ApprRejectList')])

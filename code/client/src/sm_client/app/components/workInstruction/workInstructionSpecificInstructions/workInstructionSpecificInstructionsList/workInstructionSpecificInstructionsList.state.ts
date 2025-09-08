@@ -18,7 +18,7 @@ import { WorkInstructionSpecificInstructionsListComponent } from "./workInstruct
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -30,4 +30,4 @@ import { WorkInstructionSpecificInstructionsListComponent } from "./workInstruct
 // Navigation usage: // this.router.navigate(['/workinstructionspecificinstructions'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('WorkInstructionSpecificInstructionsList')])
+// this.router.navigate([this.convertStateToRoute('WorkInstructionSpecificInstructionsList')])

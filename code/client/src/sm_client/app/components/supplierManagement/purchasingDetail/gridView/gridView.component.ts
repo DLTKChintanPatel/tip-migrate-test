@@ -203,7 +203,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.getPurchaseLineData(e.data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.suppliermanagement.purchasingdetail.poline')]);
+                    this.router.navigate([this.convertStateToRoute('app.suppliermanagement.purchasingdetail.poline')]);
                 } else {
                     setTimeout(() => {
                         this.getPurchaseLineData(e.data);

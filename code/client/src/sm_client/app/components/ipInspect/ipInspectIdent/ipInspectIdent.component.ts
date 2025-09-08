@@ -263,7 +263,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
             });
         }
     }

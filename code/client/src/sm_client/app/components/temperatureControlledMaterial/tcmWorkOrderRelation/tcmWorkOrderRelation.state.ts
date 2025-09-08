@@ -14,7 +14,7 @@ import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component'
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component'
 // this.router.navigate(['/tcmworkorderrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tcmWorkOrderRelation')])
+// this.router.navigate([this.convertStateToRoute('tcmWorkOrderRelation')])

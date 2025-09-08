@@ -21,7 +21,7 @@ import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/s
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -33,4 +33,4 @@ import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/s
 // Navigation usage: // this.router.navigate(['/workinstructionstepspecificcriteria'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('WorkInstructionStepSpecificCriteria')])
+// this.router.navigate([this.convertStateToRoute('WorkInstructionStepSpecificCriteria')])

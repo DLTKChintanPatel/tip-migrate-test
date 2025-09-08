@@ -13,7 +13,7 @@ import {ProgramToNcrApprovalRelationResult} from './programToNcrApprovalRelation
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ProgramToNcrApprovalRelationResult} from './programToNcrApprovalRelation
 // this.router.navigate(['/programtoncrapprovalrelationresult'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('programToNcrApprovalRelationResult')])
+// this.router.navigate([this.convertStateToRoute('programToNcrApprovalRelationResult')])

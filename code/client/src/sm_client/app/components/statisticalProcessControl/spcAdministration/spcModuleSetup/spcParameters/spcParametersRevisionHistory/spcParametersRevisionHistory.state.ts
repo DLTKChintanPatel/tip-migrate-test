@@ -14,7 +14,7 @@ import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.compo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.compo
 // this.router.navigate(['/spcparametersrevisionhistory'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('spcParametersRevisionHistory')])
+// this.router.navigate([this.convertStateToRoute('spcParametersRevisionHistory')])

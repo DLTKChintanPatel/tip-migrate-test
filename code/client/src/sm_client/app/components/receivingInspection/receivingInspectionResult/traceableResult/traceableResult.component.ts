@@ -533,7 +533,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() } });
+            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() } });
         }
     }
 
@@ -1141,7 +1141,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "snPwadmin":      this.snPwadmin,
             "accessType":     "E"
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')], { queryParams: params });
     }
 
     clickConfiguration(): void {

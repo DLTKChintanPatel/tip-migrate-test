@@ -17,7 +17,7 @@ import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.co
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -30,4 +30,4 @@ import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.co
 // this.router.navigate(['/assettransaction/assettransactionformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetTransactionFromView')])
+// this.router.navigate([this.convertStateToRoute('assetTransactionFromView')])

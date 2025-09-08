@@ -13,7 +13,7 @@ import {CapabilityCodeFormView} from './capabilityCodeFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CapabilityCodeFormView} from './capabilityCodeFormView.component';
 // this.router.navigate(['/capabilitycodeformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('capabilityCodeFormView')])
+// this.router.navigate([this.convertStateToRoute('capabilityCodeFormView')])

@@ -13,7 +13,7 @@ import { ApqApprovalsComponent } from "./apqApprovals.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ApqApprovalsComponent } from "./apqApprovals.component";
 // this.router.navigate(['/apqapprovals'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqApprovals')])
+// this.router.navigate([this.convertStateToRoute('apqApprovals')])

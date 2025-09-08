@@ -18,7 +18,7 @@ import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.compo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -31,4 +31,4 @@ import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.compo
 // this.router.navigate(['/rimaintenanceidentification'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiMaintenanceIdentification')])
+// this.router.navigate([this.convertStateToRoute('RiMaintenanceIdentification')])

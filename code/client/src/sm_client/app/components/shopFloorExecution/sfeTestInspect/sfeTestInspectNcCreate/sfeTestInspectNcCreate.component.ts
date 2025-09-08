@@ -192,7 +192,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     onclickCancel(): void {
         let fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
-        this.router.navigate([this.navigationService.getRouteForState(fromState)], { queryParams: { "data": this.entryStateParams?.nonconformanceListDto } });
+        this.router.navigate([this.convertStateToRoute(fromState)], { queryParams: { "data": this.entryStateParams?.nonconformanceListDto } });
     }
 
     createNc(): void {
@@ -330,7 +330,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: {
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: {
                     "ncType":               this.domain.getNcType(),
                     "stateToReturn":        "app.testinspect.testinspectcreate",
                     "fromModule":           "SN",
@@ -342,7 +342,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true;
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: {
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: {
                     "ncType":               this.domain.getNcType(),
                     "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
                     "fromModule":           "SN",
@@ -359,7 +359,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
                         this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                         this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
-                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]);
+                        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]);
                     })
                 }
             });

@@ -13,7 +13,7 @@ import {ChVoidComplaintFormView} from './chVoidComplaintFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ChVoidComplaintFormView} from './chVoidComplaintFormView.component';
 // this.router.navigate(['/chvoidcomplaintform'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chVoidComplaintFormView')])
+// this.router.navigate([this.convertStateToRoute('chVoidComplaintFormView')])

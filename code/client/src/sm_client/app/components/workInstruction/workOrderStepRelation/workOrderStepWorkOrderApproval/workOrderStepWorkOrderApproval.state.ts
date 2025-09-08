@@ -15,7 +15,7 @@ import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApp
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApp
 // Navigation usage: // this.router.navigate(['/workorderstepworkorderapproval'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('WorkOrderStepWorkOrderApproval')])
+// this.router.navigate([this.convertStateToRoute('WorkOrderStepWorkOrderApproval')])

@@ -13,7 +13,7 @@ import { NcTypeSetupVoidRevReassign } from './ncTypeSetupVoidRevReassign.compone
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NcTypeSetupVoidRevReassign } from './ncTypeSetupVoidRevReassign.compone
 // this.router.navigate(['/voidrevreassign'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupVoidRevReassign')])
+// this.router.navigate([this.convertStateToRoute('ncTypeSetupVoidRevReassign')])

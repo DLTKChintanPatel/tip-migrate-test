@@ -14,7 +14,7 @@ import {AssetLimitation} from './assetLimitation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {AssetLimitation} from './assetLimitation.component';
 // this.router.navigate(['/assetlimitation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetLimitation')])
+// this.router.navigate([this.convertStateToRoute('assetLimitation')])

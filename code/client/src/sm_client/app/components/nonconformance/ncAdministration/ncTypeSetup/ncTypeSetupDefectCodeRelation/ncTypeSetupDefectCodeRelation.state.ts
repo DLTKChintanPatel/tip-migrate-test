@@ -14,7 +14,7 @@ import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.c
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.c
 // this.router.navigate(['/nctypesetupdefectcoderelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupDefectCodeRelation')])
+// this.router.navigate([this.convertStateToRoute('ncTypeSetupDefectCodeRelation')])

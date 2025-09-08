@@ -1474,7 +1474,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard() {
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
     }
 
     testDefinedQuery() {

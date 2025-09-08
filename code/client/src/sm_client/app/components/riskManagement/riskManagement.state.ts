@@ -14,7 +14,7 @@ import { RiskManagementComponent } from "./riskManagement.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RiskManagementComponent } from "./riskManagement.component";
 // this.router.navigate(['/riskmanagement'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riskManagement')])
+// this.router.navigate([this.convertStateToRoute('riskManagement')])

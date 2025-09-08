@@ -14,7 +14,7 @@ import { SpecificCriteriaReview } from 'src/sm_client/app/components/codeMainten
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SpecificCriteriaReview } from 'src/sm_client/app/components/codeMainten
 // Navigation usage: // this.router.navigate(['/workinstructionspeccritreview'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workInstructionSpecCritReview')])
+// this.router.navigate([this.convertStateToRoute('workInstructionSpecCritReview')])

@@ -14,7 +14,7 @@ import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRel
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRel
 // this.router.navigate(['/locationtoworkCenterrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('locationToWorkCenterRelation')])
+// this.router.navigate([this.convertStateToRoute('locationToWorkCenterRelation')])

@@ -113,7 +113,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]);
+                this.router.navigate([this.convertStateToRoute('app.ipcommoncriteria.ipcommoncriterialist')]);
             }
         } );
     }

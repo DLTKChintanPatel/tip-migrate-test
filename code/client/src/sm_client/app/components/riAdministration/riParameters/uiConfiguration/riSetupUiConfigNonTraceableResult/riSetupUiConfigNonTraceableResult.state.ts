@@ -13,7 +13,7 @@ import { NonTraceableResult } from "src/sm_client/app/components/receivingInspec
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NonTraceableResult } from "src/sm_client/app/components/receivingInspec
 // this.router.navigate(['/nontraceableresult'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSetupUiConfigNonTraceableResult')])
+// this.router.navigate([this.convertStateToRoute('riSetupUiConfigNonTraceableResult')])
