@@ -19,16 +19,16 @@ export class IpSkipLotCommonController extends BaseComponentController {
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.ipskiplot.ipskiplotquery']);
+        this.router.navigate(['/app/ipskiplot/ipskiplotquery']);
     }
 
     navToListTab() {
-        this.router.navigate(['app.ipskiplot.ipskiplotlist']);
+        this.router.navigate(['/app/ipskiplot/ipskiplotlist']);
     }
 
     navToFormViewTab() {
         this.domain.resetAuditTrail();
-        this.router.navigate(['app.ipskiplot.ipskiplotformview']);
+        this.router.navigate(['/app/ipskiplot/ipskiplotformview']);
     }
 
     formatRecordToView(record: IpSkipLot): IpSkipLot {

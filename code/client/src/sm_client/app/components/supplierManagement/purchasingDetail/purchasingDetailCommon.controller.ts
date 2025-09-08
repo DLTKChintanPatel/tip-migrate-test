@@ -81,6 +81,6 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     navigateToListTab() {
-        this.router.navigate(['app.suppliermanagement.purchasingdetail.gridview'], { queryParams: { "reload": 'app.suppliermanagement.purchasingdetail.gridview' } });
+        this.router.navigate(['/app/suppliermanagement/purchasingdetail/gridview'], { queryParams: { "reload": 'app.suppliermanagement.purchasingdetail.gridview' } });
     }
 }

@@ -570,20 +570,20 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['app.failuremodeeffects.fmeidentification'], { queryParams: stateParams });
+            this.router.navigate(['/app/failuremodeeffects/fmeidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing(): void {
-        this.router.navigate(['app.failuremodeeffects.fmeprocessing']);
+        this.router.navigate(['/app/failuremodeeffects/fmeprocessing']);
     }
 
     navigateToApproval(): void {
-        this.router.navigate(['app.failuremodeeffects.fmeapprovals']);
+        this.router.navigate(['/app/failuremodeeffects/fmeapprovals']);
     }
 
     navigateToClosure(): void {
-        this.router.navigate(['app.failuremodeeffects.fmeclosure']);
+        this.router.navigate(['/app/failuremodeeffects/fmeclosure']);
     }
 
     validateRequiredCustomFields(viewList: string[] = []): boolean {

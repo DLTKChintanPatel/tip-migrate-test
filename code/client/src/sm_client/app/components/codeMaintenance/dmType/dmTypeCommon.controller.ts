@@ -51,7 +51,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.router.navigate(['app.dmtype.dmtypelist'], { queryParams: {"reload": 'app.dmtype.dmtypelist'} });
+                    this.router.navigate(['/app/dmtype/dmtypelist'], { queryParams: {"reload": 'app.dmtype.dmtypelist'} });
                 }
             }
         });

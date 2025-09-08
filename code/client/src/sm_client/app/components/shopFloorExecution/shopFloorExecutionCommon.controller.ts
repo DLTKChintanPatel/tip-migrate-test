@@ -761,7 +761,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
             this.setCurrentOperation(rowToBeSelected);
         } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.shopfloorexecution.sfetraceableconfiguration')) {
-            this.router.navigate(['app.shopfloorexecution.sfelist']);
+            this.router.navigate(['/app/shop-floor-execution/list']);
         }
     }
     
@@ -6008,7 +6008,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     !currentName.includes('sfeorderstatus') &&
                     !currentName.includes('sfetransactions')) {
                     //38416: As per JMW take user to instruction screen
-                   this.router.navigate(['app.shopfloorexecution.sfeinstructions']);
+                   this.router.navigate(['/app/shopfloorexecution/sfeinstructions']);
                 }
             }
             return hasSkill;
@@ -9065,7 +9065,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     navigateToListTab(): void {
-        this.router.navigate(["app.shopfloorexecution.sfelist"]);
+        this.router.navigate(["/app/shop-floor-execution/list"]);
     }
 
     // TODO Migration: need to find out how to apply this html string

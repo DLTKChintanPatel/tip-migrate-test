@@ -66,11 +66,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.router.navigate(['app.cmtype.cmtypeactivation']);
+        this.router.navigate(['/app/cmtype/cmtypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.router.navigate(['app.cmtype.cmtypelist']);
+        this.router.navigate(['/app/cmtype/cmtypelist']);
     }
     
     focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {

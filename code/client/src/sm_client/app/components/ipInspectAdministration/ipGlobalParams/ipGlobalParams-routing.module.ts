@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { IpGlobalParams } from './ipGlobalParams.component';
 import { IpGlobalParamsHistory } from './ipGlobalParamsHistory/ipGlobalParamsHistory.component';
+import { IpGlobalParamsValidation } from './ipGlobalParamsValidation/ipGlobalParamsValidation.component';
 
 /**
  * IP Global Params Router configuration
@@ -37,6 +38,14 @@ const routes: Routes = [
         data: { 
           title: 'IP Global Parameters History',
           breadcrumb: 'History'
+        }
+      },
+      {
+        path: 'validation',
+        component: IpGlobalParamsValidation,
+        data: { 
+          title: 'IP Global Parameters Validation',
+          breadcrumb: 'Validation'
         }
       }
     ],

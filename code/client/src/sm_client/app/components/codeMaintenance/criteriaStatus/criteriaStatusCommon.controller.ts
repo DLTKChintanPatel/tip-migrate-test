@@ -44,15 +44,15 @@ export class CriteriaStatusCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatuslist']);
+        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatuslist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatusquery']);
+        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatusquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.criteriastatus.criteriastatusformview']);
+        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatusformview']);
     }
     
 }

@@ -68,15 +68,15 @@ export class ApprRejectCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.apprreject.apprrejectlist']);
+        this.router.navigate(['/app/codemaintenance/apprreject/apprrejectlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.apprreject.apprrejectquery']);
+        this.router.navigate(['/app/codemaintenance/apprreject/apprrejectquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.apprreject.apprrejectformview']);
+        this.router.navigate(['/app/codemaintenance/apprreject/apprrejectformview']);
     }
 
 }

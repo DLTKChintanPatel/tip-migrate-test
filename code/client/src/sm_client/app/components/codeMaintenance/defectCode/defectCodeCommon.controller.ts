@@ -38,15 +38,15 @@ export class DefectCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.defectcode.defectcodelist']);
+        this.router.navigate(['/app/codemaintenance/defectcode/defectcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.defectcode.defectcodequery']);
+        this.router.navigate(['/app/codemaintenance/defectcode/defectcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.defectcode.defectcodeformview']);
+        this.router.navigate(['/app/codemaintenance/defectcode/defectcodeformview']);
     }
 
     setAccess() {

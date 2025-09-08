@@ -23,15 +23,15 @@ export class ProductSubgroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgrouplist']);
+        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgrouplist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgroupquery']);
+        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgroupquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.productsubgroup.productsubgroupformview']);
+        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgroupformview']);
     }
 
 }

@@ -23,15 +23,15 @@ export class WorkOrderTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.workordertype.workordertypelist']);
+        this.router.navigate(['/app/codemaintenance/workordertype/workordertypelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.workordertype.workordertypequery']);
+        this.router.navigate(['/app/codemaintenance/workordertype/workordertypequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.workordertype.workordertypeformview']);
+        this.router.navigate(['/app/codemaintenance/workordertype/workordertypeformview']);
     }
 
 }

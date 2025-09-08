@@ -86,7 +86,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationService = notificationService;
     }
 
-    private convertStateToRoute(stateName: string): string {
+    protected convertStateToRoute(stateName: string): string {
         return stateName.replace(/\./g, '/');
     }
 

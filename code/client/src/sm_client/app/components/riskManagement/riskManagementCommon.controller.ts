@@ -1215,20 +1215,20 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.router.navigate(['app.riskmanagement.rskidentification'], { queryParams: stateParams  });
+            this.router.navigate(['/app/riskmanagement/rskidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.router.navigate(['app.riskmanagement.rskprocessing']);
+        this.router.navigate(['/app/riskmanagement/rskprocessing']);
     }
 
     navigateToApproval(): void {
-        this.router.navigate(['app.riskmanagement.rskapprovals']);
+        this.router.navigate(['/app/riskmanagement/rskapprovals']);
     }
 
     navigateToClosure(): void {
-        this.router.navigate(['app.riskmanagement.rskclosure']);
+        this.router.navigate(['/app/riskmanagement/rskclosure']);
     }
 
     drilldownRevisedBy(): void {

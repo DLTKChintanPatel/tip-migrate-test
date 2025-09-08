@@ -33,14 +33,14 @@ export class FactoryCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.factorycode.factorycodelist']);
+        this.router.navigate(['/app/codemaintenance/factorycode/factorycodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.factorycode.factorycodequery']);
+        this.router.navigate(['/app/codemaintenance/factorycode/factorycodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.factorycode.factorycodeformview']);
+        this.router.navigate(['/app/codemaintenance/factorycode/factorycodeformview']);
     }
 }

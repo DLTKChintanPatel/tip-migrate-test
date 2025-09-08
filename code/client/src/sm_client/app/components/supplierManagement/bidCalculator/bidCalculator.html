@@ -3,11 +3,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermanagement.bidcalculator">{{vari[0].BID_CALCULATOR}}</a>
+            <a [routerLink]="['/suppliermanagement/bidcalculator']">{{vari[0].BID_CALCULATOR}}</a>
         </li>
     </ul>
 </div>

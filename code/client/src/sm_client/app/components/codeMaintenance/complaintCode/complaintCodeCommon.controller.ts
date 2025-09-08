@@ -31,14 +31,14 @@ export class ComplaintCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodelist']);
+        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodequery']);
+        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.complaintcode.complaintcodeformview']);
+        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodeformview']);
     }
 }

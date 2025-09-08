@@ -30,14 +30,14 @@ export class FracasCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.fracas.fracaslist']);
+        this.router.navigate(['/app/codemaintenance/fracas/fracaslist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.fracas.fracasquery']);
+        this.router.navigate(['/app/codemaintenance/fracas/fracasquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.fracas.fracasformview']);
+        this.router.navigate(['/app/codemaintenance/fracas/fracasformview']);
     }
 }

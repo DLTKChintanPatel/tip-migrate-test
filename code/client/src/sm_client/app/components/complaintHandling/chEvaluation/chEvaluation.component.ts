@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
@@ -172,7 +172,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.defectCodeFindFormComponent.componentSetter(element);
     }
 
-    constructor(public chEvaluationService: ChEvaluationService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router) {
+    constructor(public chEvaluationService: ChEvaluationService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public tipSharedService: TipSharedService, router: Router, public route: ActivatedRoute) {
         super("chEvaluation", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
     }
 
@@ -182,7 +182,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();
-        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+        this.stateParams = this.route.snapshot.queryParams;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
         } else {
@@ -205,15 +205,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+                this.router.navigate(['/app/complaint-handling/evaluation']);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+                this.router.navigate(['/app/complaint-handling/evaluation']);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+                this.router.navigate(['/app/complaint-handling/evaluation']);
             });
         }
         this.creatingCH = false;
@@ -255,14 +255,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate(['/app/complaint-handling/evaluation']);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate(['/app/complaint-handling/evaluation']);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -309,7 +309,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate(['/app/complaint-handling/evaluation']);
         });
     }
 
@@ -1280,11 +1280,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate(['/app/source-inspection/results']);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+            this.router.navigate(['/app/shop-floor-execution/test-inspect/create']);
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+            this.router.navigate(['/app/shop-floor-execution/ip-inspect/result']);
         }
     }
 
@@ -2183,7 +2183,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]).then(() => window.location.reload());
+                    this.router.navigate(['/app/complaint-handling/approvals']).then(() => window.location.reload());
                 }
             } );
         }
@@ -2298,13 +2298,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     navigateToNonconformance (): void {
         if (this.chEvaluation.ncsn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName } });
+            this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName } });
         }
     }
 
     navigateToCorrectiveAction () {
         if (this.chEvaluation.casn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: { "casn": this.chEvaluation.casn, "caReturnState": this.stateName } });
+            this.router.navigate(['/app/corrective-action/identification'], { queryParams: { "casn": this.chEvaluation.casn, "caReturnState": this.stateName } });
         }
     }
 
@@ -2312,7 +2312,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let dataGrid = this.serialAssignDataGrid.getGridInstance();
         let row = dataGrid.getKeyByRowIndex(rowIndex);
         if (row && row.ncsn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": row.ncsn, "stateToReturn": this.stateName } });
+            this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": row.ncsn, "stateToReturn": this.stateName } });
         }
     }
 
@@ -2393,4 +2393,30 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
         }
     }
+
+	/**
+	 * Converts UI-Router state names to Angular routes
+	 * @param stateName UI-Router state name (e.g., 'app.complainthandling.chidentification')
+	 * @returns Angular route path (e.g., '/app/complaint-handling/identification')
+	 */
+	protected convertStateToRoute(stateName: string): string {
+		// Convert dots to slashes and handle common state mappings
+		const route = stateName.replace(/\./g, '/');
+		
+		// Handle specific state mappings
+		const mappings: { [key: string]: string } = {
+			'app/complainthandling/chidentification': '/app/complaint-handling/identification',
+			'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
+			'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
+			'app/complainthandling/chclosure': '/app/complaint-handling/closure',
+			'app/correctiveaction/caidentification': '/app/corrective-action/identification',
+			'app/auditprocess/auditresult': '/app/audit-process/result',
+			'app/nonconformance/ncidentification': '/app/nonconformance/identification',
+			'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
+			'app/dashboard': '/app/dashboard',
+			'app/riskmanagement/rsklist': '/app/risk-management/list'
+		};
+		
+		return mappings[route] || ('/' + route.replace(/_/g, '-'));
+	}
 }

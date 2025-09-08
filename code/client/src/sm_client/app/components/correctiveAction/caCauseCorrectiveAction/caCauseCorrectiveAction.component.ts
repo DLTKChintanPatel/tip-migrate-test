@@ -177,7 +177,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				const routePath = this.convertStateToRoute(this.stateName);
+				this.router.navigate([routePath]).then(() => window.location.reload());
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -185,7 +186,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				const routePath = this.convertStateToRoute(this.stateName);
+				this.router.navigate([routePath]).then(() => window.location.reload());
 			});
 
 			this.setLanguageFromUiConfiguration();
@@ -193,7 +195,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.activate();
-			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+			const routePath = this.convertStateToRoute(this.stateName);
+			this.router.navigate([routePath]).then(() => window.location.reload());
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -235,7 +238,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.activate();
-			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+			const routePath = this.convertStateToRoute(this.stateName);
+			this.router.navigate([routePath]).then(() => window.location.reload());
         });
 	}
 
@@ -1719,9 +1723,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                         if(response) {
                             if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
-                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+                                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
+                                this.router.navigate([currentRoute]);
                             } else {
-                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: params });
+                                this.router.navigate(['/app/corrective-action/approvals'], { queryParams: params });
                             }
                         }
                     });
@@ -2346,7 +2351,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                     this.domain.setSelectedListRow(this.caData.caResults);
                     this.domain.setHeaderInfo( this.caData.caResults);
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: params });
+                    this.router.navigate(['/app/corrective-action/approvals'], { queryParams: params });
                 }
             } );
         }
@@ -2361,10 +2366,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         if (this.isEditingRecord()) {
             this.saveData().then(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
+                this.router.navigate(['/app/corrective-action/task-plan'], { queryParams: params });
             });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
+            this.router.navigate(['/app/corrective-action/task-plan'], { queryParams: params });
         }
     }
 
@@ -2560,7 +2565,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                const routePath = this.convertStateToRoute(this.goingToStateWithoutSaving);
+                this.router.navigate([routePath]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -2869,5 +2875,32 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		}
 		return false;
 	}
+
+    /**
+     * Converts UI-Router state names to Angular Router paths
+     * Following the directive: Convert dots to slashes, reference master branch for original states
+     */
+    protected convertStateToRoute(state: string): string {
+        if (!state) {
+            return '/app/corrective-action/cause-corrective-action'; // Default fallback
+        }
+        
+        // Convert common corrective action states
+        const stateMap: { [key: string]: string } = {
+            'app.correctiveaction.cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
+            'app.correctiveaction.caidentification': '/app/corrective-action/identification',
+            'app.correctiveaction.cadiscrepancy': '/app/corrective-action/discrepancy',
+            'app.correctiveaction.caapprovals': '/app/corrective-action/approvals',
+            'app.correctiveaction.caclosure': '/app/corrective-action/closure',
+            'app.correctiveaction.cataskplan': '/app/corrective-action/task-plan',
+            'app.correctiveaction.calist': '/app/corrective-action/list',
+            'app.correctiveaction.cafollowup': '/app/corrective-action/follow-up',
+            'app.correctiveaction.caactionhistory': '/app/corrective-action/action-history',
+            'app.dashboard': '/app/dashboard'
+        };
+        
+        // Return mapped route or convert dots to slashes as fallback
+        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
+    }
 
 }

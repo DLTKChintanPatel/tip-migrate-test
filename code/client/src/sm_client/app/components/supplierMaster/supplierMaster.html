@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermaster.query">{{vari[0].SUPPLIER_MASTER}}</a>
+            <a [routerLink]="['/suppliermaster/query']">{{vari[0].SUPPLIER_MASTER}}</a>
         </li>
     </ul>
 </div>
@@ -53,14 +53,14 @@
 <br>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="supplierquery" role="presentation" uiSrefActive="active" style="max-width:8em">
-            <a id="tab_1" attr.title="{{vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.supplierquery"
+        <li id="supplierquery" role="presentation" routerLinkActive="active" style="max-width:8em">
+            <a id="tab_1" attr.title="{{vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/supplierquery']"
                 aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_QUERY}}
             </a>
         </li>
-        <li id="supplierGeneral" role="presentation" uiSrefActive="active" style="max-width:8em" *ngIf="domain.accessMap.tsGeneralInfo7">
-            <a id="tab_2" attr.title="{{vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smgeneral"
+        <li id="supplierGeneral" role="presentation" routerLinkActive="active" style="max-width:8em" *ngIf="domain.accessMap.tsGeneralInfo7">
+            <a id="tab_2" attr.title="{{vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smgeneral']"
                 *ngIf="domain.supplierSelected || domain.isCreating" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_GENERAL}}
             </a>
@@ -69,8 +69,8 @@
                     {{vari[0].SM_GENERAL}}
             </a>
         </li>
-        <li id="supplierStatusUpdate" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsStatusUpdates7">
-            <a id="tab_10" attr.title="{{vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smstatusupdate"
+        <li id="supplierStatusUpdate" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsStatusUpdates7">
+            <a id="tab_10" attr.title="{{vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smstatusupdate']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_STATUS_UPDATE}}
             </a>
@@ -79,8 +79,8 @@
                     {{vari[0].SM_STATUS_UPDATE}}
             </a>
         </li>
-        <li id="supplierAddress" role="presentation" uiSrefActive="active" style="max-width:9em" *ngIf="domain.accessMap.tsAddress7">
-            <a id="tab_3" attr.title="{{vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smaddress"
+        <li id="supplierAddress" role="presentation" routerLinkActive="active" style="max-width:9em" *ngIf="domain.accessMap.tsAddress7">
+            <a id="tab_3" attr.title="{{vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smaddress']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_ADDRESS}}
             </a>
@@ -89,8 +89,8 @@
                     {{vari[0].SM_ADDRESS}}
             </a>
         </li>
-        <li id="supplierReportSetup" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsReportSetup7">
-            <a id="tab_11" attr.title="{{vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smreportsetup"
+        <li id="supplierReportSetup" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsReportSetup7">
+            <a id="tab_11" attr.title="{{vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smreportsetup']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_REPORT_SETUP}}
             </a>
@@ -99,8 +99,8 @@
                     {{vari[0].SM_REPORT_SETUP}}
             </a>
         </li>
-        <li id="supplierSurvey" role="presentation" uiSrefActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsSurveyResults7">
-            <a id="tab_5" attr.title="{{vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smsurveyresults"
+        <li id="supplierSurvey" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsSurveyResults7">
+            <a id="tab_5" attr.title="{{vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smsurveyresults']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_SURVEY_RESULTS}}
             </a>
@@ -109,8 +109,8 @@
                     {{vari[0].SM_SURVEY_RESULTS}}
             </a>
         </li>
-        <li id="supplierCurrentRating" role="presentation" uiSrefActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsCurrentRatings7">
-            <a id="tab_9" attr.title="{{vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smcurrentrating"
+        <li id="supplierCurrentRating" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsCurrentRatings7">
+            <a id="tab_9" attr.title="{{vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smcurrentrating']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CURRENT_RATING}}
             </a>
@@ -119,8 +119,8 @@
                     {{vari[0].CURRENT_RATING}}
             </a>
         </li>
-        <li id="supplierHistory" role="presentation" uiSrefActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsRatingHistory7">
-            <a id="tab_4" attr.title="{{vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smratinghistory"
+        <li id="supplierHistory" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsRatingHistory7">
+            <a id="tab_4" attr.title="{{vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smratinghistory']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_RATINGHISTORY}}
             </a>
@@ -129,8 +129,8 @@
                     {{vari[0].SM_RATINGHISTORY}}
             </a>
        </li>
-       <li id="supplierPartStatus" role="presentation" uiSrefActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsPartStatus7">
-            <a id="tab_12" attr.title="{{vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smpartstatus"
+       <li id="supplierPartStatus" role="presentation" routerLinkActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsPartStatus7">
+            <a id="tab_12" attr.title="{{vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smpartstatus']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_PART_STATUS}}
             </a>
@@ -139,8 +139,8 @@
                     {{vari[0].SM_PART_STATUS}}
             </a>
         </li>
-        <li id="supplierPartCertification" role="presentation" uiSrefActive="active" style="max-width:15em" *ngIf="domain.accessMap.tsPnCertifications7">
-            <a id="tab_14" attr.title="{{vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smpartcertification"
+        <li id="supplierPartCertification" role="presentation" routerLinkActive="active" style="max-width:15em" *ngIf="domain.accessMap.tsPnCertifications7">
+            <a id="tab_14" attr.title="{{vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smpartcertification']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].PART_CERTIFICATION}}
             </a>
@@ -149,8 +149,8 @@
                     {{vari[0].PART_CERTIFICATION}}
             </a>
         </li>
-        <li id="supplierCommodity" role="presentation" uiSrefActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsCommCodeStatus7">
-            <a id="tab_13" attr.title="{{vari[0].SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smcommodity"
+        <li id="supplierCommodity" role="presentation" routerLinkActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsCommCodeStatus7">
+            <a id="tab_13" attr.title="{{vari[0].SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smcommodity']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_COMMODITY_STATUS}}
             </a>
@@ -159,8 +159,8 @@
                     {{vari[0].SM_COMMODITY_STATUS}}
             </a>
         </li>
-        <li id="supplierProcess" role="presentation" uiSrefActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsProcessCapability7">
-            <a id="tab_8" attr.title="{{vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smprocesscapability"
+        <li id="supplierProcess" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsProcessCapability7">
+            <a id="tab_8" attr.title="{{vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smprocesscapability']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].PROCESS_CAPABILITY}}
             </a>
@@ -169,8 +169,8 @@
                     {{vari[0].PROCESS_CAPABILITY}}
             </a>
         </li>
-        <li id="supplierRecovery" role="presentation" uiSrefActive="active" style="max-width:16em" *ngIf="domain.accessMap.tsSupplierRecovery7">
-            <a id="tab_7" attr.title="{{vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smsupplierrecovery"
+        <li id="supplierRecovery" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.tsSupplierRecovery7">
+            <a id="tab_7" attr.title="{{vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smsupplierrecovery']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_SUPPLIER_RECOVERY}}
             </a>
@@ -179,8 +179,8 @@
                     {{vari[0].SM_SUPPLIER_RECOVERY}}
             </a>
         </li>
-        <li id="qualitativeAnalysis" role="presentation" uiSrefActive="active" style="max-width:16em" *ngIf="domain.accessMap.qic">
-            <a id="tab_6" attr.title="{{vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smqualitativeanalysis"
+        <li id="qualitativeAnalysis" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.qic">
+            <a id="tab_6" attr.title="{{vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smqualitativeanalysis']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_QUALITATIVE_ANALYSIS}}
             </a>
@@ -189,8 +189,8 @@
                     {{vari[0].SM_QUALITATIVE_ANALYSIS}}
             </a>
         </li>
-        <li id="supplierDocuments" role="presentation" uiSrefActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsAssocDox7">
-            <a id="tab_15" attr.title="{{vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smassociateddocuments"
+        <li id="supplierDocuments" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsAssocDox7">
+            <a id="tab_15" attr.title="{{vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smassociateddocuments']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_ASSOCIATED_DOCUMENTS}}
             </a>
@@ -199,8 +199,8 @@
                     {{vari[0].SM_ASSOCIATED_DOCUMENTS}}
              </a>
             </li>
-        <li id="supplierSubtiers" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsSubtierlist7">
-            <a id="tab_16" attr.title="{{vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" uiSref="app.suppliermaster.smassociatedsubtiers"
+        <li id="supplierSubtiers" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsSubtierlist7">
+            <a id="tab_16" attr.title="{{vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" [routerLink]="['/suppliermaster/smassociatedsubtiers']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_ASSOCIATED_SUBTIERS}}
             </a>

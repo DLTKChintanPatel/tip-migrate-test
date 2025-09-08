@@ -273,7 +273,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.router.navigate(['app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist']);
+        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist']);
     }
 
     initStateForManufacturingPlan() {

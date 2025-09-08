@@ -240,7 +240,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig = null;
     }
 
-    private convertStateToRoute(stateName: string): string {
+    protected convertStateToRoute(stateName: string): string {
         return stateName.replace(/\./g, '/');
     }
 

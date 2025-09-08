@@ -14,10 +14,10 @@ export class WorkCenterCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.workcenter.workcenterlist']);
+        this.router.navigate(['/app/codemaintenance/workcenter/workcenterlist']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.workcenter.workcenterformview']);
+        this.router.navigate(['/app/codemaintenance/workcenter/workcenterformview']);
     }
 }

@@ -161,7 +161,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         })
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
@@ -173,7 +173,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 
@@ -1123,11 +1123,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -1204,5 +1204,29 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.commentsAttachmentFormModalComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
             null, "Approval Comments", this.chRecord.chsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
+        
+        // Handle specific state mappings
+        const stateMap: { [key: string]: string } = {
+            '/app/complainthandling/chapprovals': '/app/complaint-handling/approvals',
+            '/app/complainthandling/chclosure': '/app/complaint-handling/closure',
+            '/app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
+            '/app/complainthandling/chidentification': '/app/complaint-handling/identification',
+            '/app/sourceinspection/sourceresults': '/app/source-inspection/results',
+            '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shopfloor-execution/sfe-test-inspect/create',
+            '/app/shopfloorexecution/sfeipinspect/sfeipinspectresult': '/app/shopfloor-execution/sfe-ip-inspect/result'
+        };
+        
+        return stateMap[route] || route;
     }
 }

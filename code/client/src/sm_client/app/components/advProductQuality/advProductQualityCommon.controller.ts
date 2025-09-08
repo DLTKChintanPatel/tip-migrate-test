@@ -114,20 +114,20 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['app.advproductquality.apqidentification'], { queryParams: stateParams });
+            this.router.navigate(['/app/advproductquality/apqidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing() {
-        this.router.navigate(['app.advproductquality.apqprocessing']);
+        this.router.navigate(['/app/advproductquality/apqprocessing']);
     }
 
     navigateToApproval() {
-        this.router.navigate(['app.advproductquality.apqapprovals']);
+        this.router.navigate(['/app/advproductquality/apqapprovals']);
     }
 
     navigateToClosure() {
-        this.router.navigate(['app.advproductquality.apqclosure']);
+        this.router.navigate(['/app/advproductquality/apqclosure']);
     }
 
     setApqDataInScreen(apqData: ApqData) {

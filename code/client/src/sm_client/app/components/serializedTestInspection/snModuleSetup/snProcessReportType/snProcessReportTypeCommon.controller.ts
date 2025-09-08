@@ -46,15 +46,15 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['app.snprocreporttype.snprocreporttypelist']);
+        this.router.navigate(['/app/snprocreporttype/snprocreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.snprocreporttype.snprocreporttypegeneral']);
+        this.router.navigate(['/app/snprocreporttype/snprocreporttypegeneral']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.snprocreporttype.snprocreporttypebody']);
+        this.router.navigate(['/app/snprocreporttype/snprocreporttypebody']);
     }
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {

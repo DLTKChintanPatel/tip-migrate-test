@@ -46,7 +46,7 @@ export const routes: Routes = [
       },
       {
         path: 'work-order',
-        loadComponent: () => import('./mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent)
+        loadChildren: () => import('./mdWorkOrder/mdWorkOrder-routing.module').then(m => m.routes)
       },
       {
         path: 'routing',

@@ -46,19 +46,19 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypelist']);
+        this.router.navigate(['/app/apqprocessreporttype/apqprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypegeneral']);
+        this.router.navigate(['/app/apqprocessreporttype/apqprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypeintroduction']);
+        this.router.navigate(['/app/apqprocessreporttype/apqprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypebodyandclosing']);
+        this.router.navigate(['/app/apqprocessreporttype/apqprocessreporttypebodyandclosing']);
     }
 
     loadApqProcessReportTypeMemoText(memoType, mtsn) {

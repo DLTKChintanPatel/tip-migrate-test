@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.iptypeparams.iptypeparamslist">{{vari[0].IP_TYPE_PARAMS}}</a>
+            <a [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-list']">{{vari[0].IP_TYPE_PARAMS}}</a>
         </li>
     </ul>
 </div>
@@ -50,63 +50,63 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="ipTypeList" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_1" attr.title="{{vari[0].IP_TYPE_LIST}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamslist" aria-controls="tab_disposition"
+        <li id="ipTypeList" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_1" attr.title="{{vari[0].IP_TYPE_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-list']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].IP_TYPE_LIST}}
             </a>
         </li>
-        <li id="ipTypeActivation" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsactivation" aria-controls="tab_disposition"
+        <li id="ipTypeActivation" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-activation']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].ACTIVATION}}
             </a>
         </li>
-        <li id="ipTypeIntegration" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsintegration" aria-controls="tab_disposition"
+        <li id="ipTypeIntegration" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-integration']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].INTEGRATION}}
             </a>
         </li>
-       <li id="ipTypeCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_4" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamscodeusage" aria-controls="tab_disposition"
+       <li id="ipTypeCodeUsage" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_4" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-code-usage']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].CODE_USAGE}}
             </a>
         </li>
-        <li id="ipTypeValidation" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_5" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsvalidation" aria-controls="tab_disposition"
+        <li id="ipTypeValidation" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_5" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-validation']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].VALIDATION}}
             </a>
         </li>
-        <li id="ipTypeCriteria" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_6" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamscriteria" aria-controls="tab_disposition"
+        <li id="ipTypeCriteria" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_6" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-criteria']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].CRITERIA}}
             </a>
         </li>
-        <li id="ipTypeDefault" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_7" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsdefault" aria-controls="tab_disposition"
+        <li id="ipTypeDefault" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_7" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-default']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].DEFAULT}}
             </a>
         </li>
-       <li id="ipTypeCommentsTab" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_8" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamscomments" aria-controls="tab_disposition"
+       <li id="ipTypeCommentsTab" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_8" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-comments']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].COMMENTS}}
             </a>
         </li>
-        <li id="ipTypeReportSetup" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_9" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsreportsetup" aria-controls="tab_disposition"
+        <li id="ipTypeReportSetup" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_9" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-report-setup']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].REPORT_SETUP}}
             </a>
         </li>
-         <li id="ipTypeUiConfig" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <span uiSref="app.iptypeparams.iptypeparamsuiconfig" style="display: none"></span>
-            <a id="tab_10" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification" aria-controls="tab_disposition"
+         <li id="ipTypeUiConfig" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <span [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-ui-config']" style="display: none"></span>
+            <a id="tab_10" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-type-params/ip-type-params-ui-config/ip-inspect-ident-ui-config-identification']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].UI_CONFIG}}
             </a>

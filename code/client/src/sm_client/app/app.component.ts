@@ -285,7 +285,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.vari[0].WORKLIST = "LOADING...";
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.firstUpdatePwAdminForGt = false;
-        this.getFavoriteTreeView();
+        this.getFavoriteTreeView(this.selectedModule);
 
         this.buHomeScreenAttachSettings = {
             "isViewOnly":          true,
@@ -6354,11 +6354,26 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     navigateToMenuItem(menuItem) {
         if (menuItem && menuItem.url) {
+            const route = this.navigationService.getRouteForState(menuItem.url);
             const params = {
                 "accessType": menuItem.accessType,
                 "module": menuItem.module
             };
-            this.router.navigate([this.navigationService.getRouteForState(menuItem.url)], { queryParams: params });
+            
+            // Enhanced error handling for route navigation
+            this.router.navigate([route], { queryParams: params }).catch(error => {
+                console.warn(`Navigation failed for route: ${route}`, error);
+                console.log(`Original state: ${menuItem.url}`);
+                
+                // Show user-friendly message instead of crash
+                this.warningMessage = `This feature is currently under development. Route: ${menuItem.url}`;
+                if (this.messageDialogBoxService) {
+                    this.messageDialogBoxService.show(this.warningMessage, 'OK');
+                }
+                
+                // Optionally navigate to a fallback route
+                // this.router.navigate(['/app/not-found'], { queryParams: { originalUrl: menuItem.url } });
+            });
         }
     }
 

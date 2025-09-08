@@ -60,6 +60,11 @@ export class NavigationService {
     'app.accesscontrol.acsecuritygroup.acsecuritygrouprsktyperel': '/app/access-control/acsecuritygroup/acsecuritygrouprsktyperel',
     'app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview': '/app/access-control/acsecuritygroup/acsecuritygroupsecurityview',
     'app.accesscontrol.acsecuritygroup.acsecuritygroupsprtyperel': '/app/access-control/acsecuritygroup/acsecuritygroupsprtyperel',
+    'app.accesscontrol.acsecuritygroup.acsecuritygroupamtyperel': '/app/access-control/acsecuritygroup/acsecuritygroupamtyperel',
+    'app.accesscontrol.acsecuritygroup.acsecuritygroupapprovalrel': '/app/access-control/acsecuritygroup/acsecuritygroupapprovalrel',
+    'app.accesscontrol.acsecuritygroup.acsecuritygroupapqtyperel': '/app/access-control/acsecuritygroup/acsecuritygroupapqtyperel',
+    'app.accesscontrol.acsecuritygroup.acsecuritygroupcatyperel': '/app/access-control/acsecuritygroup/acsecuritygroupcatyperel',
+    'app.accesscontrol.acsecuritygroup.acsecuritygroupchtyperel': '/app/access-control/acsecuritygroup/acsecuritygroupchtyperel',
     'app.accesscontrol.acsecuritygroup.itemmasteruiconfig': '/app/access-control/acsecuritygroup/itemmasteruiconfig',
     'app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber': '/app/access-control/acsecuritygroup/itemmasteruiconfig/partnumber',
     'app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query': '/app/access-control/acsecuritygroup/itemmasteruiconfig/query',
@@ -1956,7 +1961,21 @@ export class NavigationService {
    * @returns The corresponding Angular Router path
    */
   getRouteForState(stateName: string): string {
-    return this.stateToRouteMap[stateName] || stateName;
+    // First check if we have a direct mapping
+    if (this.stateToRouteMap[stateName]) {
+      return this.stateToRouteMap[stateName];
+    }
+    
+    // If no direct mapping, convert UI-Router format to Angular Router format
+    // Convert dots to slashes: app.dashboard -> app/dashboard -> /app/dashboard
+    let route = stateName.replace(/\./g, '/');
+    
+    // Ensure route starts with /
+    if (!route.startsWith('/')) {
+      route = '/' + route;
+    }
+    
+    return route;
   }
 
 }

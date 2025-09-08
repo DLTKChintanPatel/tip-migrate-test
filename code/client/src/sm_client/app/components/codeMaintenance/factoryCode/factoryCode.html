@@ -22,20 +22,20 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.factorycode.factorycodequery" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/factory-code/factory-code-query']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.factorycode.factorycodelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/factory-code/factory-code-list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.factorycode.factorycodeformview" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/factory-code/factory-code-form-view']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].FORM_VIEW}}
                 </a>

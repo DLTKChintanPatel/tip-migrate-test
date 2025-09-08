@@ -14,14 +14,14 @@ export class ProcessCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.processcode.processcodelist']);
+        this.router.navigate(['/app/codemaintenance/processcode/processcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.processcode.processcodequery']);
+        this.router.navigate(['/app/codemaintenance/processcode/processcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.processcode.processcodeformview']);
+        this.router.navigate(['/app/codemaintenance/processcode/processcodeformview']);
     }
 }

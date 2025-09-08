@@ -401,7 +401,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params, reload?: boolean) {
-        // this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: params });
+        // this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: params });
         this.navigateToPage('ncidentification', params, reload);
     }
 
@@ -414,26 +414,26 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
         if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
             return;
         }
         if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
             return;
         }
         if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
             return;
         }
         if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
             return;
         }
         //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
         }
     }
     
@@ -2399,9 +2399,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     navigateToChildNc(stateName: string): void {
 	    this.domain.parentncsn = this.domain.getNcData().ncsn;
         if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn } });
+            this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn } });
         } else if (this.ncLineItem.childDocNcsn) {
-            this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn } });
+            this.router.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn } });
         }
     }
 
@@ -2464,7 +2464,39 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     ncRecordChangedEvent(): void {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
+    }
+
+    /**
+     * Converts UI-Router state names to Angular route paths
+     * @param state - UI-Router state name (e.g., 'app.nonconformance.ncidentification')
+     * @returns Angular route path (e.g., '/app/nonconformance/ncidentification')
+     */
+    protected convertStateToRoute(state: string): string {
+        if (!state) return '/';
+        
+        // Convert dots to slashes and handle common state mappings
+        const route = state.replace(/\./g, '/');
+        
+        // Handle specific nonconformance state mappings
+        const mappings: { [key: string]: string } = {
+            'app/nonconformance/nclist': '/app/nonconformance/list',
+            'app/nonconformance/ncidentification': '/app/nonconformance/identification',
+            'app/nonconformance/ncdiscrepancy': '/app/nonconformance/discrepancy',
+            'app/nonconformance/ncdisposition': '/app/nonconformance/disposition',
+            'app/nonconformance/nccausecorrectiveaction': '/app/nonconformance/cause-corrective-action',
+            'app/nonconformance/ncapprovals': '/app/nonconformance/approvals',
+            'app/nonconformance/ncclosure': '/app/nonconformance/closure',
+            'app/nonconformance/nctaskplan': '/app/nonconformance/task-plan',
+            'app/nonconformance/ncactionhistory': '/app/nonconformance/action-history',
+            'app/sourceinspection/sourceresults': '/app/source-inspection/results',
+            'app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shop-floor-execution/test-inspect/create',
+            'app/shopfloorexecution/sfenonconformance/sfenctaskplan': '/app/shop-floor-execution/nonconformance/task-plan',
+            'app/correctiveaction/caidentification': '/app/corrective-action/identification',
+            'app/dashboard': '/app/dashboard'
+        };
+        
+        return mappings[route] || ('/' + route.replace(/_/g, '-'));
     }
 }

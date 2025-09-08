@@ -2,14 +2,14 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="gageRRAppraise" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" uiSref="app.gagerr.gagerranalysis.gagerrappraiser" 
+        <li id="gageRRAppraise" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" [routerLink]="['/gage-rr/gage-rr-analysis/gage-rr-appraiser']" 
                 role="tab">
                 {{vari[0].APPRAISER}}
             </a>
         </li>
-        <li id="gageRRSummary" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_21" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel" uiSref="app.gagerr.gagerranalysis.gagerrsummary"
+        <li id="gageRRSummary" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_21" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel" [routerLink]="['/gage-rr/gage-rr-analysis/gage-rr-summary']"
                 role="tab">
                 {{vari[0].SUMMARY}}
             </a>

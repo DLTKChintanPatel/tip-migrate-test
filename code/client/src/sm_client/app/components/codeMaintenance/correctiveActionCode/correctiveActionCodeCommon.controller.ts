@@ -14,10 +14,10 @@ export class CorrectiveActionCodeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodelist']);
+        this.router.navigate(['/app/codemaintenance/correctiveactioncode/correctiveactioncodelist']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodeformview']);
+        this.router.navigate(['/app/codemaintenance/correctiveactioncode/correctiveactioncodeformview']);
     }
 }

@@ -89,7 +89,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.shelfLifeUpdateModalData = {};
     }
 
-    private convertStateToRoute(stateName: string): string {
+    protected convertStateToRoute(stateName: string): string {
         return stateName.replace(/\./g, '/');
     }
 

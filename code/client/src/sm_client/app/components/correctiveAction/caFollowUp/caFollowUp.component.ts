@@ -145,7 +145,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -153,7 +153,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.setLanguageFromUiConfiguration();
@@ -164,7 +164,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+			this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			this.activate();
 		});
 
@@ -190,7 +190,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			this.activate();
         });
 	}
@@ -1005,9 +1005,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                     if(response) {
                         if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
-                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: {}, state: { "reload": this.tipSharedService.stateInfoService.getCurrentState() } });
+                            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: {}, state: { "reload": this.tipSharedService.stateInfoService.getCurrentState() } });
                         } else {
-                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caclosure')]);
+                            this.router.navigate([this.convertStateToRoute('app.correctiveaction.caclosure')]);
                         }
                     }
                 });
@@ -1561,7 +1561,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
             "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.correctiveaction.cataskplan')], { queryParams: params });
     }
 
 	setResetPca () {
@@ -1641,7 +1641,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1709,7 +1709,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	reassignInfoOkClick () {
-        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]).then(() => window.location.reload());
+        this.router.navigate([this.convertStateToRoute('app.correctiveaction.cafollowup')]).then(() => window.location.reload());
     }
 
 	showFlwPopUp() {
@@ -1854,6 +1854,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             return true;
         }
         return false;
+    }
+
+    /**
+     * Converts UI-Router state names to Angular route paths
+     * @param state - UI-Router state name (e.g., 'app.correctiveaction.cafollowup')
+     * @returns Angular route path (e.g., '/app/correctiveaction/cafollowup')
+     */
+    protected convertStateToRoute(state: string): string {
+        if (!state) return '/';
+        return '/' + state.replace(/\./g, '/');
     }
 }
 export class Ca6mPopUpModule {}

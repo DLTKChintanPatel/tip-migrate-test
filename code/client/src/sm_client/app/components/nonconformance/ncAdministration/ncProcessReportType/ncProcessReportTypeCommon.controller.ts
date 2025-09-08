@@ -46,19 +46,19 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypelist']);
+        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypegeneral']);
+        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypeintroduction']);
+        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypebodyandclosing']);
+        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypebodyandclosing']);
     }
 
     loadNcProcessReportTypeMemoText(memoType, mtsn) {

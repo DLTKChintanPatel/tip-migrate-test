@@ -46,19 +46,19 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypelist']);
+        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypegeneral']);
+        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypeintroduction']);
+        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypebodyandclosing']);
+        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypebodyandclosing']);
     }
 
     loadCmProcessReportTypeMemoText(memoType, mtsn) {

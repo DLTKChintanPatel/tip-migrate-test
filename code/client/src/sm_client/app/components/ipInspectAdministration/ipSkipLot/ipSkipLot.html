@@ -23,18 +23,18 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotquery" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-skip-lot/ip-skip-lot-query']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotlist" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-skip-lot/ip-skip-lot-list']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7_clause_id" [attr.title]="vari[0].SKIP_LOT" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotformview" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7_clause_id" [attr.title]="vari[0].SKIP_LOT" class="inner_tab wrap-lablel" [routerLink]="['/ip-inspect-administration/ip-skip-lot/ip-skip-lot-form-view']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SKIP_LOT}}
                 </a>
             </li>

@@ -838,7 +838,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
-                        this.router.navigate(['app.gtprocess.gtprocesslist'], { queryParams: { "reload": 'app.gtprocess.gtprocesslist' } });
+                        this.router.navigate(['/app/gtprocess/gtprocesslist'], { queryParams: { "reload": 'app.gtprocess.gtprocesslist' } });
                     }
                 }
             });
