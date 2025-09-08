@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1426,6 +1427,11 @@ public class ReceivingDAO extends BaseDAO {
         String filterString = "";
         String lockString = "";
         String currentDate = "";
+
+        List<SelectDTO> selects = qOptions.getSelects();
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
