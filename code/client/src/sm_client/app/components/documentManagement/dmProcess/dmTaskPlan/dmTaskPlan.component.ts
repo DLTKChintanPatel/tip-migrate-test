@@ -477,7 +477,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     saveButtonClick(): void {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
+            this.router.navigate([this.fromState.replace(/\./g, '/')]);
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
@@ -502,7 +502,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     cancelAndNavBack(): void {
         this.isRowUpdated = false;
-        this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
+        this.router.navigate([this.fromState.replace(/\./g, '/')]);
     }
 
     closeAndNavBack(): void {
@@ -510,9 +510,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
+                this.router.navigate(['app/documentmanagement/dmprocess/dmrelease']);
             } else {
-                this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
+                this.router.navigate([this.fromState.replace(/\./g, '/')]);
             }  
         }
     }
@@ -1147,7 +1147,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                        this.router.navigate([this.goingToStateWithoutSaving.replace(/\./g, '/')]);
                                     }
                                 }
                             });

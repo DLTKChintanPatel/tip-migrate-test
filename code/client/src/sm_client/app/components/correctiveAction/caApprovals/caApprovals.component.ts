@@ -132,6 +132,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 	}
 
+    private convertStateToRoute(stateName: string): string {
+        return stateName.replace(/\./g, '/');
+    }
+
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -145,7 +149,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.getHistory();
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 			this.activate();
 		});
 
@@ -159,7 +163,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 			this.activate();
         });
 
@@ -484,7 +488,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caData.caResults = data.caRecord;
 				this.domain.setHeaderInfo(this.caData.caResults);
 				super.unlockCa(this.caRecord.casn);
-				this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: {} });
+				this.router.navigate([this.convertStateToRoute('app.correctiveaction.caapprovals')], { queryParams: {} });
 			}
 		});
 	}
@@ -574,10 +578,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
-							this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+							this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 						} else {
 							this.domain.canLoadFollowUpCommentData = true;
-							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')], { queryParams: params });
+							this.router.navigate([this.convertStateToRoute('app.correctiveaction.cafollowup')], { queryParams: params });
 						}
 					}
 				});
@@ -681,7 +685,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.convertStateToRoute('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' } });
 				}
 			});
 	}
@@ -878,7 +882,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.convertStateToRoute('app.correctiveaction.caapprovals')], { queryParams: { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' } });
 				}
 			});
 	}
@@ -924,7 +928,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: {} });
+					this.router.navigate([this.convertStateToRoute('app.correctiveaction.caapprovals')], { queryParams: {} });
 				}
 			});
 	}

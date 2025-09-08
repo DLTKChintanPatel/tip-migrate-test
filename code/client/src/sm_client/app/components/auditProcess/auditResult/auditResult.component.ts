@@ -240,6 +240,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig = null;
     }
 
+    private convertStateToRoute(stateName: string): string {
+        return stateName.replace(/\./g, '/');
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
@@ -318,7 +322,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -637,7 +641,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   rowData.casn,
                         "amIdentificationParams": this.params
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params });
+                    this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: params });
                 }
             }
         };
@@ -653,7 +657,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   this.auditToCaListGridData[i].casn,
                         "amIdentificationParams": this.params
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params });
+                    this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: params });
                 }
             }
         }
@@ -916,7 +920,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "returnDest": "app.auditprocess.auditresult",
             "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smstatusupdate')], { queryParams: { "data": { "params": params } } });
+        this.router.navigate([this.convertStateToRoute('app.suppliermaster.smstatusupdate')], { queryParams: { "data": { "params": params } } });
      }
 
     passFailWarnNo() {
@@ -1892,7 +1896,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.loadCriteriaIndexeddb(this.params);
             this.loadAuditIdentificationDataIndexeddb(this.params);
             $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-            this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.offlineaudit')]);
+            this.router.navigate([this.convertStateToRoute('app.auditprocess.offlineaudit')]);
         }
     }
 
@@ -2575,7 +2579,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     "caParams":               data,
                                     "amIdentificationParams": this.params
                                 };
-                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: stateParams });
+                                this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: stateParams });
                             }
                         });
                     }
