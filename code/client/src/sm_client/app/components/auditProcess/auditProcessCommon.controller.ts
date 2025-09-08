@@ -96,7 +96,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params) {
-        this.router.navigate(['app.auditprocess.auditidentification'], { queryParams: params });
+        this.router.navigate(['/app/auditprocess/auditidentification'], { queryParams: params });
     }
 
     setRecord(record) {

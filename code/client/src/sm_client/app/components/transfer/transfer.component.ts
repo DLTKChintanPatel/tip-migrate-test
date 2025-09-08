@@ -345,7 +345,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         //}
 
-        this.stateParams = this.tipSharedService.navigationService.getCurrentParams() || {};
+        this.stateParams = this.route.snapshot.queryParams || {};
 
         //SAML SETUP
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
@@ -362,7 +362,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToNC, skipLocationChange: false });
+                            this.router.navigate(['/app/nonconformance/identification'], { queryParams: paramsToNC, skipLocationChange: false });
                             return;
                         }
                     } else {
@@ -375,7 +375,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
                             //Clear the url-params by setting inherit to false
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                            this.router.navigate(['/app/nonconformance/identification'], { queryParams: params, skipLocationChange: false });
                             return;
                         }
                     }
@@ -391,7 +391,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToRI, skipLocationChange: false });
+                            this.router.navigate(['/app/receiving-inspection/identification'], { queryParams: paramsToRI, skipLocationChange: false });
                             return;
                         }
                     }
@@ -407,18 +407,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToIP, skipLocationChange: false });
+                            this.router.navigate(['/app/ip-inspection/identification'], { queryParams: paramsToIP, skipLocationChange: false });
                             return;
                         }
                     } else if (state.includes("app.ipinspect.ipinspectlist")) {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: {}, skipLocationChange: false });
+                        this.router.navigate(['/app/ip-inspection/list'], { queryParams: {}, skipLocationChange: false });
                         return;
                     }
                 }
             }
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && !objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
-                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectlist')], { queryParams: {} });
+                this.router.navigate(['/app/ip-inspection/list'], { queryParams: {} });
                 return;
             }
 
@@ -430,7 +430,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "casn": this.stateParams.casn
                     };
                     if (state !== "" && params.casn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                        this.router.navigate(['/app/corrective-action/identification'], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -443,7 +443,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "chsn": this.stateParams.chsn
                     };
                     if (state !== "" && params.chsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                        this.router.navigate(['/app/complaint-handling/identification'], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -457,12 +457,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                            this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: params, skipLocationChange: false });
                             return;
                         }
                     } else {
 						showModal('#warningBasicModal');
-                        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+                        this.router.navigate(['/app/dashboard']);
                         return;
                     }
                 }
@@ -478,7 +478,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "amsn": this.stateParams.amsn
                     };
                     if (state !== "" && params.amsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                        this.router.navigate(['/app/audit-process/identification'], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -492,14 +492,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "apqsn": this.stateParams.apqsn
                     };
                     if (state !== "" && params.apqsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
+                        this.router.navigate(['/app/advanced-product-quality/identification'], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
             }
         }
         if (this.userData.dmViewerOnly) {
-            this.router.navigate([this.navigationService.getRouteForState('app.documentviewer.documentviewerquery')]);
+            this.router.navigate(['/app/document-viewer/query']);
             return;
         }
         // new tab will not allow params so session storage will be used
@@ -782,7 +782,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "ncsn":          localStorage.getItem('moduleSn'),
                                 "goToApprovals": true
                             };
-							this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params, skipLocationChange: false });
+							this.router.navigate(['/app/nonconformance/identification'], { queryParams: params, skipLocationChange: false });
 							hideModal('#approvalSuccessfulModal');
                         }
                     }
@@ -922,7 +922,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')], { queryParams: sParams, skipLocationChange: false });
+                        this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: sParams, skipLocationChange: false });
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {
@@ -1013,7 +1013,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "goToApprovals": true
                             };
 							hideModal('#approvalSuccessfulModal');
-                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params, skipLocationChange: false });
+                            this.router.navigate(['/app/corrective-action/identification'], { queryParams: params, skipLocationChange: false });
                         }
                     }
                 } );
@@ -1109,7 +1109,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
-                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')], { queryParams: params, skipLocationChange: false });
+                this.router.navigate(['/app/complaint-handling/identification'], { queryParams: params, skipLocationChange: false });
             }
         }
     }
@@ -1340,4 +1340,30 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
         }
     }
+
+	/**
+	 * Converts UI-Router state names to Angular routes
+	 * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
+	 * @returns Angular route path (e.g., '/app/shop-floor-execution/list')
+	 */
+	protected convertStateToRoute(stateName: string): string {
+		// Convert dots to slashes and handle common state mappings
+		const route = stateName.replace(/\./g, '/');
+		
+		// Handle specific state mappings
+		const mappings: { [key: string]: string } = {
+			'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
+			'app/correctiveaction/caidentification': '/app/corrective-action/identification',
+			'app/auditprocess/auditresult': '/app/audit-process/result',
+			'app/complainthandling/chidentification': '/app/complaint-handling/identification',
+			'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
+			'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
+			'app/complainthandling/chclosure': '/app/complaint-handling/closure',
+			'app/nonconformance/ncidentification': '/app/nonconformance/identification',
+			'app/dashboard': '/app/dashboard',
+			'app/riskmanagement/rsklist': '/app/risk-management/list'
+		};
+		
+		return mappings[route] || ('/' + route.replace(/_/g, '-'));
+	}
 }// Missing CommonModule export

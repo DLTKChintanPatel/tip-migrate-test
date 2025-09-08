@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.changemanagement.cmlist">{{vari[0].CHANGE_MANAGEMENT}}</a>
+            <a [routerLink]="['/change-management/list']">{{vari[0].CHANGE_MANAGEMENT}}</a>
         </li>
     </ul>
 </div>
@@ -74,36 +74,36 @@
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="cmList" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a id="tab_7" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmlist" aria-controls="tab_disposition" role="tab">
+            <li id="cmList" role="presentation" routerLinkActive="active" style="max-width:7em">
+                <a id="tab_7" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/list']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="cmIdentification" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmidentification" 
+            <li id="cmIdentification" role="presentation" routerLinkActive="active" style="max-width:10em">
+                <a id="tab_7" title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/identification']" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li id="cmProcessing" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{vari[0].PROCESSING}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmprocessing" 
+            <li id="cmProcessing" role="presentation" routerLinkActive="active" style="max-width:10em">
+                <a id="tab_7" title="{{vari[0].PROCESSING}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/processing']" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].PROCESSING}}
                 </a>
             </li>
-            <li id="cmList" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmapprovals" aria-controls="tab_disposition" role="tab">
+            <li id="cmList" role="presentation" routerLinkActive="active" style="max-width:10em">
+                <a id="tab_7" title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/approvals']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].APPROVALS}}
                 </a>
             </li>
-            <li id="cmClosure" role="presentation" uiSrefActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmclosure" 
+            <li id="cmClosure" role="presentation" routerLinkActive="active" style="max-width:10em">
+                <a id="tab_7" title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/closure']" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CLOSURE}}
                 </a>
             </li>
-            <li id="cmActionHistory" role="presentation" uiSrefActive="active" style="max-width:11em">
-                <a id="tab_7" title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.changemanagement.cmactionhistory" 
+            <li id="cmActionHistory" role="presentation" routerLinkActive="active" style="max-width:11em">
+                <a id="tab_7" title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/change-management/action-history']" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ACTION_HISTORY}}
                 </a>

@@ -132,7 +132,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 	}
 
-    private convertStateToRoute(stateName: string): string {
+    protected convertStateToRoute(stateName: string): string {
         return stateName.replace(/\./g, '/');
     }
 

@@ -254,7 +254,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.router.navigate(["app.accesscontrol.loginid.loginiddetails"]);
+        this.router.navigate(["/app/access-control/login-id/details"]);
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
@@ -317,7 +317,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.router.navigate(["app.accesscontrol.loginid.loginiddetails"]);
+                this.router.navigate(["/app/access-control/login-id/details"]);
             }
         });
     }
@@ -651,7 +651,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.router.navigate(['app.accesscontrol.loginid.loginidlist']);
+                    this.router.navigate(['/app/accesscontrol/loginid/loginidlist']);
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

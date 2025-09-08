@@ -245,7 +245,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             let warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipglobalparams.ipglobalparamsvalidation")) {
-                this.router.navigate(["app.ipglobalparams.ipglobalparamsvalidation"]);
+                this.router.navigate(["/app/ip-inspection-administration/global-params/validation"]);
             } 
             return;
         }

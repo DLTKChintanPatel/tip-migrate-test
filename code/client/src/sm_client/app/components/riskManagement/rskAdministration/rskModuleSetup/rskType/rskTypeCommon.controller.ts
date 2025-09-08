@@ -89,11 +89,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.router.navigate(['app.rsktype.rsktypeactivation']);
+        this.router.navigate(['/app/rsktype/rsktypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.router.navigate(['app.rsktype.rsktypelist']);
+        this.router.navigate(['/app/rsktype/rsktypelist']);
     }
 
     validateNotificationTemplate(field: string): void {

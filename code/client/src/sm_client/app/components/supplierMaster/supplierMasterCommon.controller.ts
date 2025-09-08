@@ -131,15 +131,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
-            this.router.navigate(['app.suppliermaster.smgeneral'], { queryParams: params });
+            this.router.navigate(['/app/suppliermaster/smgeneral'], { queryParams: params });
         } else if (this.domain.accessMap.tsAddress7 ) {
-            this.router.navigate(['app.suppliermaster.smaddress'], { queryParams: params });
+            this.router.navigate(['/app/suppliermaster/smaddress'], { queryParams: params });
         } else if (this.domain.accessMap.tsRatingHistory7 ) {
-            this.router.navigate(['app.suppliermaster.smratinghistory'], { queryParams: params });
+            this.router.navigate(['/app/suppliermaster/smratinghistory'], { queryParams: params });
         } else if (this.domain.accessMap.tsSurveyResults7 ) {
-            this.router.navigate(['app.suppliermaster.smsurveyresults'], { queryParams: params });
+            this.router.navigate(['/app/suppliermaster/smsurveyresults'], { queryParams: params });
         } else {
-            this.router.navigate(['app.suppliermaster.smqualitativeanalysis'], { queryParams: params });
+            this.router.navigate(['/app/suppliermaster/smqualitativeanalysis'], { queryParams: params });
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
@@ -170,7 +170,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             if (this.domain.supplierSelected) {
                 this.domain.dispatchEvent('SR_RECORD_CANCEL');
             } else {
-                this.router.navigate(['app.suppliermaster.supplierquery']);
+                this.router.navigate(['/app/suppliermaster/supplierquery']);
             }
         });
     }
@@ -730,7 +730,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
-        this.router.navigate(['app.suppliermaster.smaddress']);
+        this.router.navigate(['/app/suppliermaster/smaddress']);
     }
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {

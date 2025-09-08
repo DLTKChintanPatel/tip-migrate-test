@@ -23,7 +23,7 @@ export class EndUsePartModelCommonController extends BaseComponentController {
 
     createNewEndUsePartModel() {
         this.domain.newRecord = true;
-        this.router.navigate(['app.codemaintenance.endusepartmodel.endusepartmodelformview']);
+        this.router.navigate(['/app/codemaintenance/endusepartmodel/endusepartmodelformview']);
         this.domain.dispatchEvent('CREATE_END_USE_PART_MODEL_RECORD');
     }
 

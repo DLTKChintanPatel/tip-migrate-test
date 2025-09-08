@@ -14,6 +14,6 @@ export class RiskAssessmentLevelCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['app.mdriskassessmentlevel.mdriskassessmentlevellist']);
+        this.router.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevellist']);
     }
 }

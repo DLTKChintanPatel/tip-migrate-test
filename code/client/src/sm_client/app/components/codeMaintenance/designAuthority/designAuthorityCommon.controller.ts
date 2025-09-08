@@ -17,10 +17,10 @@ export class DesignAuthorityCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.designauthority.designauthoritylist']);
+        this.router.navigate(['/app/codemaintenance/designauthority/designauthoritylist']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.designauthority.designauthorityformview']);
+        this.router.navigate(['/app/codemaintenance/designauthority/designauthorityformview']);
     }
 }

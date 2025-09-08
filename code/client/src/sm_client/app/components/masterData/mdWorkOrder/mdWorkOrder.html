@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.masterdata.mdworkorder.woquery">{{vari[0].WORK_ORDER}}</a>
+            <a [routerLink]="['/master-data/md-work-order/wo-query']">{{vari[0].WORK_ORDER}}</a>
         </li>
     </ul>
 </div>
@@ -60,62 +60,62 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tabquery">
-        <li id="woQuery" role="presentation" uiSrefActive="active" style="max-width:7em">
-            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.woquery"
+        <li id="woQuery" role="presentation" routerLinkActive="active" style="max-width:7em">
+            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-query']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].QUERY}}
             </a>
         </li>
-        <li id="woList" role="presentation" uiSrefActive="active" style="max-width:7em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.wolist"
+        <li id="woList" role="presentation" routerLinkActive="active" style="max-width:7em">
+            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-list']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].LIST}}
             </a>
         </li>
-        <li id="workOrderTab" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_2" attr.title="{{vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.workorder"
+        <li id="workOrderTab" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/work-order']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].WORK_ORDER}}
             </a>
         </li>
-        <li id="woPriority" role="presentation" uiSrefActive="active" style="max-width:13em">
-            <a id="tab_6" attr.title="{{vari[0].PRIORITY_PROJECT}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.wopriority"
+        <li id="woPriority" role="presentation" routerLinkActive="active" style="max-width:13em">
+            <a id="tab_6" attr.title="{{vari[0].PRIORITY_PROJECT}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-priority']"
                aria-controls="tab_disposition" role="tab">
                 {{vari[0].PRIORITY_PROJECT}}
             </a>
         </li>
-        <li id="woNotes" role="presentation" uiSrefActive="active" style="max-width:13em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_3" attr.title="{{vari[0].WO_NOTES}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.wonotes"
+        <li id="woNotes" role="presentation" routerLinkActive="active" style="max-width:13em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_3" attr.title="{{vari[0].WO_NOTES}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-notes']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].NOTES}}
             </a>
         </li>
-        <li id="woSerialNumbers" role="presentation" uiSrefActive="active" style="max-width:10em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_4" attr.title="{{vari[0].SERIAL_NUMBERS}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.woserialnumbers"
+        <li id="woSerialNumbers" role="presentation" routerLinkActive="active" style="max-width:10em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_4" attr.title="{{vari[0].SERIAL_NUMBERS}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-serial-numbers']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].SERIAL_NUMBERS}}
             </a>
         </li>
-        <li id="woPickList" role="presentation" uiSrefActive="active" style="max-width:10em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_5" attr.title="{{vari[0].PICK_LIST}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.wopicklist"
+        <li id="woPickList" role="presentation" routerLinkActive="active" style="max-width:10em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_5" attr.title="{{vari[0].PICK_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-pick-list']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].PICK_LIST}}
             </a>
         </li>
-        <li id="woBOM" role="presentation" uiSrefActive="active" style="max-width:13em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_6" attr.title="{{vari[0].WO_BOM}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.wobom"
+        <li id="woBOM" role="presentation" routerLinkActive="active" style="max-width:13em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_6" attr.title="{{vari[0].WO_BOM}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-bom']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].BOM}}
             </a>
         </li>
-        <li id="woOpStepRel" role="presentation" uiSrefActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_7" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.woopsteprel"
+        <li id="woOpStepRel" role="presentation" routerLinkActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_7" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/wo-op-step-rel']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].OPERATION_STEP_RELATION}}
             </a>
         </li>
-        <li *ngIf="allowApprovalTab()" id="mdWoAppr" role="presentation" uiSrefActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
-            <a id="tab_8" attr.title="{{vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdworkorder.mdworkorderapprovals"
+        <li *ngIf="allowApprovalTab()" id="mdWoAppr" role="presentation" routerLinkActive="active" style="max-width:15em" [hidden]="domain.fromSfeWoPriorty">
+            <a id="tab_8" attr.title="{{vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" [routerLink]="['/master-data/md-work-order/md-work-order-approvals']"
                aria-controls="tab_disposition" role="tab">
                 {{vari[0].WORK_ORDER_APPROVAL}}
             </a>

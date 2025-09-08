@@ -23,20 +23,20 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7"  class="inner_tab wrap-lablel" uiSref="app.codemaintenance.causecode.causecodequery" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/cause-code/cause-code-query']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7"  class="inner_tab wrap-lablel" uiSref="app.codemaintenance.causecode.causecodelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/cause-code/cause-code-list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_7"  class="inner_tab wrap-lablel" uiSref="app.codemaintenance.causecode.causecodeformview" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_7"  class="inner_tab wrap-lablel" [routerLink]="['/code-maintenance/cause-code/cause-code-form-view']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].CAUSE_CODE}}
                 </a>

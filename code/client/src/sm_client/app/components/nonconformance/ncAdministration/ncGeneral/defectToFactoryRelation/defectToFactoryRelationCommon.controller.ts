@@ -33,10 +33,10 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     }
 
     navigateToListTab() {
-        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationlist']);
+        this.router.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationlist']);
     }
 
     navigateToFactoryCodeRelTab() {
-        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationfactorycode']);
+        this.router.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationfactorycode']);
     }
 }

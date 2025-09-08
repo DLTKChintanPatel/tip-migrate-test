@@ -15,12 +15,12 @@ export class DataSegmentCommonController extends BaseComponentController {
     }
 
     navToQuery(){
-        this.router.navigate(['app.datasegment.datasegmentquery']);
+        this.router.navigate(['/app/datasegment/datasegmentquery']);
     }
     navToList(){
-        this.router.navigate(['app.datasegment.datasegmentlist']);
+        this.router.navigate(['/app/datasegment/datasegmentlist']);
     }
     navToDetail(){
-        this.router.navigate(['app.datasegment.datasegmentdetail']);
+        this.router.navigate(['/app/datasegment/datasegmentdetail']);
     }
 }

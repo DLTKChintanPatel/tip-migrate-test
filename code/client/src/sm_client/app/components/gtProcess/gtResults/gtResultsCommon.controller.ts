@@ -205,7 +205,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentCalibRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentCalibRec.ncNumber);
                 if (ncsn) {
-                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn } });
+                    this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: { "ncsn": ncsn } });
                 }
             }
         } else {
@@ -219,7 +219,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentPrevMaintRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentPrevMaintRec.ncNumber);
                 if (ncsn) {
-                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn } });
+                    this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: { "ncsn": ncsn } });
                 }
             }
         } else {

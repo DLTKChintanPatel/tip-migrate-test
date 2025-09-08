@@ -84,7 +84,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        // this.router.navigate(['app.nonconformance.nclist'], { queryParams: { "data": { "params": params } }  });
+        // this.router.navigate(['/app/nonconformance/nclist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
@@ -104,7 +104,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        // this.router.navigate(['app.receivinginspection.receivinginspectionlist'], { queryParams: { "data": { "params": params } }  });
+        // this.router.navigate(['/app/receivinginspection/receivinginspectionlist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
@@ -124,7 +124,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        // this.router.navigate(['app.ipinspect.ipinspectlist'], { queryParams: { "data": { "params": params } }  });
+        // this.router.navigate(['/app/ipinspect/ipinspectlist'], { queryParams: { "data": { "params": params } }  });
         this.openInNewWindow('app.ipinspect.ipinspectlist', params);
     }
 

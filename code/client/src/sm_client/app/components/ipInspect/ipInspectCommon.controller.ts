@@ -1226,9 +1226,9 @@ export class IpInspectCommonController extends BaseComponentController {
     navigateToIdentTab (isInitiating?: boolean) {
         let params = { isInitiating: isInitiating};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectident'], { queryParams: params  });
+            this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], { queryParams: params  });
         } else {
-            this.router.navigate(['app.ipinspect.ipinspectident'], { queryParams: params  });
+            this.router.navigate(['/app/ipinspect/ipinspectident'], { queryParams: params  });
         }
     }
 
@@ -3669,12 +3669,12 @@ export class IpInspectCommonController extends BaseComponentController {
             "stateToReturn": null
         };
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-            this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencdiscrepancy'], { queryParams: params  });
+            this.router.navigate(['/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy'], { queryParams: params  });
             // this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
             this.domain.dispatchEvent('UPDATE_STEP_NC_STATUS');
         } else {
             params.stateToReturn = this.tipSharedService.stateInfoService.stateInfo.currentState;
-            this.router.navigate(['app.nonconformance.ncdiscrepancy'], { queryParams: params });
+            this.router.navigate(['/app/nonconformance/ncdiscrepancy'], { queryParams: params });
         }
     }
 
@@ -3784,11 +3784,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     };
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
                         setTimeout(() => {
-                            this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  } });
+                            this.router.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { queryParams: { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  } });
                         }, 0);
                     } else {
                         setTimeout(() => {
-                            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  } });
+                            this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  } });
                         }, 0);
                     }
                 });

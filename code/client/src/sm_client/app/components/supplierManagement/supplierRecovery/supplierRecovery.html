@@ -2,11 +2,11 @@
 <div class="page-bar" [hidden]="isFromSupplierMaster">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermanagement.supplierrecovery">{{vari[0].SM_SUPPLIER_RECOVERY}}</a>
+            <a [routerLink]="['/suppliermanagement/supplierrecovery']">{{vari[0].SM_SUPPLIER_RECOVERY}}</a>
         </li>
     </ul>
 </div>

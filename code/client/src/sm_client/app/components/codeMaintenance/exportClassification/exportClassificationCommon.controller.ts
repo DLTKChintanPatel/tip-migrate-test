@@ -24,14 +24,14 @@ export class ExportClassificationCommonController extends BaseComponentControlle
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationquery']);
+        this.router.navigate(['/app/codemaintenance/exportclassification/exportclassificationquery']);
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationlist']);
+        this.router.navigate(['/app/codemaintenance/exportclassification/exportclassificationlist']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationformview']);
+        this.router.navigate(['/app/codemaintenance/exportclassification/exportclassificationformview']);
     }
 }

@@ -791,7 +791,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params: any, reload?: boolean): void {
-        // this.router.navigate(['app.complainthandling.chidentification'], { queryParams: params });
+        // this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params });
         this.navigateToPage('chidentification', params, reload);
     }
 

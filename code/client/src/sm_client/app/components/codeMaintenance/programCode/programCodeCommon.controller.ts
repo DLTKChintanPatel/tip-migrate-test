@@ -25,15 +25,15 @@ export class ProgramCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.programcode.programcodelist']);
+        this.router.navigate(['/app/codemaintenance/programcode/programcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.programcode.programcodequery']);
+        this.router.navigate(['/app/codemaintenance/programcode/programcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.programcode.programcodeformview']);
+        this.router.navigate(['/app/codemaintenance/programcode/programcodeformview']);
     }
 
 }

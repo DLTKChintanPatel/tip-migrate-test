@@ -524,7 +524,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
                if (this.domain.isShopFloorTc) {
-               this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]);
+               this.router.navigate(['/app/shop-floor-execution/traceable-configuration/list']);
            }
        });
 
@@ -2221,9 +2221,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     this.domain.manageIndenturedList = data;
                     if ( this.domain.isShopFloorTc ) {
-                        this.router.navigate([this.navigationService.getRouteForState("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig")]);
+                        this.router.navigate(['/app/shop-floor-execution/traceable-configuration/manage-indenture/config']);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig")]);
+                        this.router.navigate(['/app/traceable-configuration/manage-indenture/config']);
                     }
                 }
             } );
@@ -2560,9 +2560,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 ($(this.forcePasswordModal.nativeElement) as any).modal('show');
             } else {
                 if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]);
+                    this.router.navigate(['/app/shop-floor-execution/traceable-configuration/device-approval']);
                 } else {
-                    this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]);
+                    this.router.navigate(['/app/traceable-configuration/device-approval']);
                 }
             }
         }
@@ -2588,9 +2588,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     ($(this.forcePasswordModal.nativeElement) as any).modal('hide');
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval')]);
+                        this.router.navigate(['/app/shop-floor-execution/traceable-configuration/device-approval']);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.deviceapproval')]);
+                        this.router.navigate(['/app/traceable-configuration/device-approval']);
                     }
                 }
             } );
@@ -3398,7 +3398,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     reloadTcDetail() {
-        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
+        this.router.navigate(['/app/traceable-configuration/detail']).then(() => window.location.reload());
     }
 
     validateModifyKeyData() {
@@ -3976,7 +3976,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]);
+                    this.router.navigate(['/app/traceable-configuration/list']);
                 } else {
                     if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
                         this.domain.partNumberList = [];
@@ -3995,7 +3995,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                            // "partDesc": data.snUpperLevelList[0].partDescription  //TODO
                         });
                         setTimeout(() => {
-                            this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
+                            this.router.navigate(['/app/traceable-configuration/detail']).then(() => window.location.reload());
                         }, 0);
                     }
                     hideModal('#tcCreateModal');
@@ -4315,7 +4315,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
                     this.domain.allSelectedListRows = [];
                 
-                    this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tclist")]);
+                    this.router.navigate(['/app/traceable-configuration/list']);
                 }
             });
         }
@@ -4713,7 +4713,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     onDoneClick() {
-        this.router.navigate([this.navigationService.getRouteForState(this.domain.stateToReturn)]);
+        // Convert UI-Router state to Angular route path
+        const stateToRoutePath = this.convertStateToRoute(this.domain.stateToReturn);
+        this.router.navigate([stateToRoutePath]);
         this.domain.navigatingFromTcCompletionApprovalModal = false;
         this.domain.snUpperLevelFromModal = this.snUpperLevel;
         this.domain.stateToReturn = null;
@@ -6121,6 +6123,32 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.snUpperLevel = lodash.cloneDeep(this.domain.snUpperLevel);
             this.initializeUILayout();
         })
+    }
+
+    /**
+     * Converts UI-Router state names to Angular Router paths
+     * Following the directive: Convert dots to slashes, reference master branch for original states
+     */
+    protected convertStateToRoute(state: string): string {
+        if (!state) {
+            return '/app/traceable-configuration/list'; // Default fallback
+        }
+        
+        // Convert common traceable configuration states
+        const stateMap: { [key: string]: string } = {
+            'app.traceableconfiguration.tclist': '/app/traceable-configuration/list',
+            'app.traceableconfiguration.tcdetail': '/app/traceable-configuration/detail',
+            'app.traceableconfiguration.deviceapproval': '/app/traceable-configuration/device-approval',
+            'app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig': '/app/traceable-configuration/manage-indenture/config',
+            'app.shopfloorexecution.sfetraceableconfiguration.sfetclist': '/app/shop-floor-execution/traceable-configuration/list',
+            'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval': '/app/shop-floor-execution/traceable-configuration/device-approval',
+            'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig': '/app/shop-floor-execution/traceable-configuration/manage-indenture/config',
+            'app.ipinspection': '/app/ip-inspection',
+            'app.dashboard': '/app/dashboard'
+        };
+        
+        // Return mapped route or convert dots to slashes as fallback
+        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
     }
 }
 

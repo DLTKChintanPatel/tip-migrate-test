@@ -249,7 +249,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.angularDataService = angularDataService;
     }
 
-    private convertStateToRoute(stateName: string): string {
+    protected convertStateToRoute(stateName: string): string {
         return stateName.replace(/\./g, '/');
     }
 

@@ -55,7 +55,7 @@ export class IpMainCommonController extends BaseComponentController {
     }
 
     navToFormViewTab(): void {
-        this.router.navigate(["app.ipmain.ipmainident"]);
+        this.router.navigate(["/app/ip-inspection-administration/main/identification"]);
     }
 
     allowPrevIP() {
@@ -269,15 +269,15 @@ export class IpMainCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("shopfloorexecution.sfeipinspect")) {
-                        this.router.navigate(["app.shopfloorexecution.sfeipinspect.sfeipinspectident"]).then(() => window.location.reload());
+                        this.router.navigate(["/app/shop-floor-execution"]).then(() => window.location.reload());
                     } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.router.navigate(["app.ipinspect.ipinspectident"]).then(() => window.location.reload());
+                        this.router.navigate(["/app/ip-inspection"]).then(() => window.location.reload());
                     } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipmain")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.router.navigate(["app.ipmain.ipmainident"]).then(() => window.location.reload());
+                        this.router.navigate(["/app/ip-inspection-administration/main/identification"]).then(() => window.location.reload());
                     }
                 }
             });

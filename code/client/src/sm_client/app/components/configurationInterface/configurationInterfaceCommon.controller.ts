@@ -137,9 +137,9 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         if (!this.domain.recordEdited) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.router.navigate(['app.configurationinterface.agentlog']);
+                this.router.navigate(['/app/configurationinterface/agentlog']);
             } else {
-                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface']);
+                this.router.navigate(['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']);
             }
         }
     }
@@ -147,7 +147,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.router.navigate(['app.configurationinterface.hostmapping']);
+            this.router.navigate(['/app/configurationinterface/hostmapping']);
         }
     }
 

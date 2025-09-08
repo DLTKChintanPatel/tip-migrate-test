@@ -32,7 +32,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     createRecord() {
         this.domain.isNew = true;
         this.domain.dispatchEvent('CREATE_RECORD');
-        this.router.navigate(['app.codemaintenance.mdcategorycode.mdcategorycodeformview']);
+        this.router.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodeformview']);
     }
     prevRecord() {
         if (this.domain.currentMDCategoryCodeGridResults && this.domain.currentMDCategoryCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {

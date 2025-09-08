@@ -19,11 +19,11 @@ export class ManufacturerCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.manufacturer.manufacturerlist']);
+        this.router.navigate(['/app/codemaintenance/manufacturer/manufacturerlist']);
     }
 
     navToFormView() {
-        this.router.navigate(['app.codemaintenance.manufacturer.manufacturerformview']);
+        this.router.navigate(['/app/codemaintenance/manufacturer/manufacturerformview']);
     }
 
     recordIsEdited() {

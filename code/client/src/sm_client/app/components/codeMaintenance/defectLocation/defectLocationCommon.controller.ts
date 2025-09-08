@@ -35,14 +35,14 @@ export class DefectLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationlist']);
+        this.router.navigate(['/app/codemaintenance/defectlocation/defectlocationlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationquery']);
+        this.router.navigate(['/app/codemaintenance/defectlocation/defectlocationquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationformview']);
+        this.router.navigate(['/app/codemaintenance/defectlocation/defectlocationformview']);
     }
 }

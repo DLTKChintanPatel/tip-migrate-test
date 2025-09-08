@@ -35,15 +35,15 @@ export class CauseCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.causecode.causecodelist']);
+        this.router.navigate(['/app/codemaintenance/causecode/causecodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.causecode.causecodequery']);
+        this.router.navigate(['/app/codemaintenance/causecode/causecodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.causecode.causecodeformview']);
+        this.router.navigate(['/app/codemaintenance/causecode/causecodeformview']);
     }
 
     setAccess() {

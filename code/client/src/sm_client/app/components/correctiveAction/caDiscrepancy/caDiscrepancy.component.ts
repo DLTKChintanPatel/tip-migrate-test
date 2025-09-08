@@ -174,7 +174,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+				this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -182,13 +182,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+				this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 			});
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.domain.clearMemoText();
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -217,7 +217,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.domain.clearMemoText();
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 	}
 
@@ -1665,11 +1665,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
-							this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+							this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
 						} else {
 							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 							params.autoDisplayPopup82 = isautoDisplayPopup82;
-							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')], { queryParams: params });
+							this.router.navigate([this.convertStateToRoute('app.correctiveaction.cacausecorrectiveaction')], { queryParams: params });
 						}
 					}
 				});
@@ -1818,7 +1818,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setSelectedListRow(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
 											this.domain.setIsCaUpdating(false);
-											this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]);
+											this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')]);
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
@@ -1911,7 +1911,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -2927,5 +2927,25 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	canEditDateContainmentDue(): boolean {
 		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
+	}
+
+	/**
+	 * Convert UI-Router state names to Angular Router paths
+	 * Converts dots to slashes following the directive pattern
+	 */
+	protected convertStateToRoute(stateName: string): string {
+		if (!stateName) return '';
+		
+		// Convert dots to slashes and ensure it starts with /
+		const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
+		
+		// Handle specific state mappings
+		const stateMap: { [key: string]: string } = {
+			'/app/correctiveaction/cadiscrepancy': '/app/corrective-action/discrepancy',
+			'/app/correctiveaction/cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
+			'/app/correctiveaction/caidentification': '/app/corrective-action/identification'
+		};
+		
+		return stateMap[route] || route;
 	}
 }

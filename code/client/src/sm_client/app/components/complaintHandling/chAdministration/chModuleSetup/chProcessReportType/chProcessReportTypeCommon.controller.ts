@@ -46,19 +46,19 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['app.chprocessreporttype.chprocessreporttypelist']);
+        this.router.navigate(['/app/chprocessreporttype/chprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.chprocessreporttype.chprocessreporttypegeneral']);
+        this.router.navigate(['/app/chprocessreporttype/chprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['app.chprocessreporttype.chprocessreporttypeintroduction']);
+        this.router.navigate(['/app/chprocessreporttype/chprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.chprocessreporttype.chprocessreporttypebodyandclosing']);
+        this.router.navigate(['/app/chprocessreporttype/chprocessreporttypebodyandclosing']);
     }
 
     loadChProcessReportTypeMemoText(memoType, mtsn) {

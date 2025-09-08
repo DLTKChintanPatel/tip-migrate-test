@@ -103,7 +103,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
                     }
-                    this.router.navigate(['app.approvalgroup.approvalgrouplist']).then(() => window.location.reload());
+                    this.router.navigate(['/app/approvalgroup/approvalgrouplist']).then(() => window.location.reload());
                 }
             }
         });
@@ -127,7 +127,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.isNew = true;
         if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.approvalgroup.approvalgroupformview') {
-            this.router.navigate(['app.approvalgroup.approvalgroupformview'], { queryParams: { "redirectToState": 'new' } }).then(() => window.location.reload());
+            this.router.navigate(['/app/approvalgroup/approvalgroupformview'], { queryParams: { "redirectToState": 'new' } }).then(() => window.location.reload());
         } else {
             this.domain.dispatchEvent('CREATE_RECORD');
         }

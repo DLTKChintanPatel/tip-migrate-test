@@ -23,7 +23,7 @@ export class ProjectCommonController extends BaseComponentController {
     }
     createNewProject() {
         this.domain.newRecord = true;
-        this.router.navigate(['app.codemaintenance.project.projectformview']);
+        this.router.navigate(['/app/codemaintenance/project/projectformview']);
         this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
     }
     setRecord(record) {

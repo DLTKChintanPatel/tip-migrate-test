@@ -69,71 +69,71 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CA_TYPE_LIST}}" class="inner_tab wrap-label" uiSref="app.catype.catypelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CA_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypelist']" aria-controls="tab_disposition"
                     role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].CA_TYPE_LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.catype.activation" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/activation']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" uiSref="app.catype.integration" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/integration']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_cude_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" uiSref="app.catype.codeusage" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_cude_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/codeusage']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].CODE_USAGE}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_pop_up" attr.title="{{vari[0].POP_UP}}" class="inner_tab wrap-label" uiSref="app.catype.capopup" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_pop_up" attr.title="{{vari[0].POP_UP}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/capopup']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].POP_UP}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.catype.canotifications" style="display: none"></span>
-                <a id="nav_tab_notification" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" uiSref="app.catype.canotifications.notification" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/catype/canotifications']" style="display: none"></span>
+                <a id="nav_tab_notification" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/canotifications/notification']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" uiSref="app.catype.validation" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_integration" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/validation']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.catype.catypeuiconfig" style="display: none"></span>
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.catype.catypeuiconfig.caidentification"
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/catype/catypeuiconfig']" style="display: none"></span>
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/catype/catypeuiconfig/caidentification']"
                     aria-controls="" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.catype.voidrevisionreassignment" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/voidrevisionreassignment']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.catype.catyperelations" style="display: none"></span>
-                <a id="nav_tab_ca_type_relations" attr.title="{{vari[0].CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.catype.catyperelations.catyperelapprovalgroup" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/catype/catyperelations']" style="display: none"></span>
+                <a id="nav_tab_ca_type_relations" attr.title="{{vari[0].CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catyperelations/catyperelapprovalgroup']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].CA_TYPE_RELATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" uiSref="app.catype.catypecomments" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypecomments']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].COMMENTS}}
                 </a>

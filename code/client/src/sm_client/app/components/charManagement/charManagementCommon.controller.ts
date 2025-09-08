@@ -179,16 +179,16 @@ export class CharManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['app.charmanagement.charmanagementformview']);
+            this.router.navigate(['/app/charmanagement/charmanagementformview']);
         }
     }
 
     navigateToList () : void {
-        this.router.navigate(['app.charmanagement.charmanagementlist']);
+        this.router.navigate(['/app/charmanagement/charmanagementlist']);
     }
 
     navigateToQuery () : void {
-        this.router.navigate(['app.charmanagement.charmanagementquery']);
+        this.router.navigate(['/app/charmanagement/charmanagementquery']);
     }
 
     allowPrev() {

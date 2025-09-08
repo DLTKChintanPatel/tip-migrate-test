@@ -68,15 +68,15 @@ export class TaskCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.taskcode.taskcodelist']);
+        this.router.navigate(['/app/codemaintenance/taskcode/taskcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.taskcode.taskcodequery']);
+        this.router.navigate(['/app/codemaintenance/taskcode/taskcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.taskcode.taskcodeformview']);
+        this.router.navigate(['/app/codemaintenance/taskcode/taskcodeformview']);
     }
 
 }

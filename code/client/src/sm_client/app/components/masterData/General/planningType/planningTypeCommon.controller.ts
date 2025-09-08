@@ -74,7 +74,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord = null;
                     if (this.domain.jumpToListTab == 1) {
                         this.domain.jumpToListTab = 0;
-                        this.router.navigate(['app.masterdata.planningtype.planningtypelist']);
+                        this.router.navigate(['/app/masterdata/planningtype/planningtypelist']);
                     }
                 }
             });

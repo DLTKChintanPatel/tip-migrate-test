@@ -35,7 +35,22 @@ export const routes: Routes = [
       },
       {
         path: 'manage-indenture',
-        loadComponent: () => import('./tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent)
+        loadComponent: () => import('./tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'config',
+            pathMatch: 'full'
+          },
+          {
+            path: 'config',
+            loadComponent: () => import('./tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.component').then(m => m.TcManageIndentureConfigComponent),
+            data: { 
+              title: 'TC Manage Indenture Config',
+              breadcrumb: 'Manage Indenture Config'
+            }
+          }
+        ]
       },
       {
         path: 'session-variables',

@@ -46,19 +46,19 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypelist']);
+        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypegeneral']);
+        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypeintroduction']);
+        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing']);
+        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypebodyandclosing']);
     }
 
     loadFmeProcessReportTypeMemoText(memoType, mtsn) {

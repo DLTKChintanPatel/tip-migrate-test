@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a routerLink="/app/dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.riparameters.revisionhistory">{{vari[0].RI_PARAMETERS}}</a>
+            <a routerLink="/app/riparameters/revisionhistory">{{vari[0].RI_PARAMETERS}}</a>
         </li>
     </ul>
 </div>
@@ -47,74 +47,74 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="activationTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.activation"
+        <li id="activationTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_2" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/activation"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].ACTIVATION}}
             </a>
         </li>
-        <li id="integrationTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.integration"
+        <li id="integrationTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/integration"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].INTEGRATION}}
             </a>
         </li>
-        <li id="codeusageTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.codeusage"
+        <li id="codeusageTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/codeusage"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].CODE_USAGE}}
             </a>
         </li>
-        <li id="criteriaTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.criteria"
+        <li id="criteriaTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/criteria"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].CRITERIA}}
             </a>
         </li>
-        <li id="skiplotTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.skiplot"
+        <li id="skiplotTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].SKIP_LOT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/skiplot"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].SKIP_LOT}}
             </a>
         </li>
-        <li id="validationTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.validation"
+        <li id="validationTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/validation"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].VALIDATION}}
             </a>
         </li>
-        <li id="uiConfigTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.uiconfiguration.identification"
+        <li id="uiConfigTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/identification"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].UI_CONFIG}}
             </a>
         </li>
         <li id="samplingTab" role="presentation" [ngClass]="{active: tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.sampling')}" >
-            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.sampling.general"
+            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/sampling/general"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].SAMPLING}}
             </a>
         </li>
-        <li id="defaultTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.default"
+        <li id="defaultTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].DEFAULT}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/default"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].DEFAULT}}
             </a>
         </li>
-        <li id="commentsTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.comments"
+        <li id="commentsTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/comments"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].COMMENTS}}
             </a>
         </li>
-        <li id="reportsetupTab" role="presentation" uiSrefActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.reportsetup"
+        <li id="reportsetupTab" role="presentation" routerLinkActive="active" >
+            <a id="tab_3" attr.title="{{vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/reportsetup"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].REPORT_SETUP}}
             </a>
         </li>
-        <li id="revisionHistory" role="presentation" uiSrefActive="active" >
-            <a id="tab_1" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.revisionhistory"
+        <li id="revisionHistory" role="presentation" routerLinkActive="active" >
+            <a id="tab_1" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/revisionhistory"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].REVISION_HISTORY}}
             </a>

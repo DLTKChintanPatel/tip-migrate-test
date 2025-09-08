@@ -1480,7 +1480,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentification () {
-        this.router.navigate(['app.correctiveaction.caidentification']);
+        this.router.navigate(['/app/correctiveaction/caidentification']);
     }
 
     navigateToIdentificationTab ( caRecord ) {
@@ -1496,7 +1496,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (this.navigationService.getCurrentState().name.includes('app.correctiveaction.caidentification')) {
 			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
         } else {
-            this.router.navigate(['app.correctiveaction.caidentification']);
+            this.router.navigate(['/app/correctiveaction/caidentification']);
         }
     }
 
@@ -1648,7 +1648,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             let params = {
                 "amIdentificationParams": this.domain.amIdentificationParams
             };
-            this.router.navigate(['app.auditprocess.auditresult'], { queryParams: params });
+            this.router.navigate(['/app/auditprocess/auditresult'], { queryParams: params });
         }
         this.domain.clearPreviousStateData();
     }

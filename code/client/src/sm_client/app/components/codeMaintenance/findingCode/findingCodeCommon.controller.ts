@@ -136,7 +136,7 @@ export class FindingCodeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
-        this.router.navigate(['app.codemaintenance.findingcode.findingcodeformview']);
+        this.router.navigate(['/app/codemaintenance/findingcode/findingcodeformview']);
     }
 
     cancelChanges() {

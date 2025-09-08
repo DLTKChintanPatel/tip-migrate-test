@@ -192,11 +192,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            const routePath = this.convertStateToRoute(this.stateName);
+            this.router.navigate([routePath]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            const routePath = this.convertStateToRoute(this.stateName);
+            this.router.navigate([routePath]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
@@ -233,7 +235,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            const routePath = this.convertStateToRoute(this.stateName);
+            this.router.navigate([routePath]).then(() => window.location.reload());
         });
     }
 
@@ -866,7 +869,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate(['/app/source-inspection/results']);
         }
     }
 
@@ -993,9 +996,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.clearSelectedLetterAndLine();
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false }, true );
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+                this.router.navigate(['/app/source-inspection/results']);
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+                this.router.navigate(['/app/shop-floor-execution/test-inspect/create']);
             }
             if (this.domain.isShopFloorNc) {
                 this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
@@ -1307,9 +1310,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfenctaskplan')], { queryParams: params });
+                this.router.navigate(['/app/shop-floor-execution/nonconformance/task-plan'], { queryParams: params });
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.nctaskplan')], { queryParams: params });
+                this.router.navigate(['/app/nonconformance/task-plan'], { queryParams: params });
             }
         });
     }
@@ -1801,7 +1804,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                    const routePath = this.convertStateToRoute(this.goingToStateWithoutSaving);
+                    this.router.navigate([routePath]);
                 }, 100);
             });
         }
@@ -2222,5 +2226,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             return Promise.resolve([]);
         } );
     }
+
 
 }

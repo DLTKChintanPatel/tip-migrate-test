@@ -134,15 +134,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -171,12 +171,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -227,7 +227,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 
@@ -701,11 +701,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -858,9 +858,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
+                this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
             }
         }
     }
@@ -1364,5 +1364,26 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             };
             TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
         }
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
+        
+        // Handle specific state mappings
+        const stateMap: { [key: string]: string } = {
+            '/app/complainthandling/chclosure': '/app/complaint-handling/closure',
+            '/app/sourceinspection/sourceresults': '/app/source-inspection/results',
+            '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shopfloor-execution/sfe-test-inspect/create',
+            '/app/shopfloorexecution/sfeipinspect/sfeipinspectresult': '/app/shopfloor-execution/sfe-ip-inspect/result'
+        };
+        
+        return stateMap[route] || route;
     }
 }

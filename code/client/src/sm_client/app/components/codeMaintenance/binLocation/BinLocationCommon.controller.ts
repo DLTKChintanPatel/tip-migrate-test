@@ -69,15 +69,15 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.binlocation.binlocationlist']);
+        this.router.navigate(['/app/codemaintenance/binlocation/binlocationlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.binlocation.binlocationquery']);
+        this.router.navigate(['/app/codemaintenance/binlocation/binlocationquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.codemaintenance.binlocation.binlocationformview']);
+        this.router.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
     }
 
 }
