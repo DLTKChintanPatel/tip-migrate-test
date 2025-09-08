@@ -1144,6 +1144,7 @@ public class NonconformanceReportService {
             try {
                 return memoService.getMemoTextHtml(dispMtsn, "NC", "A", businessUnit);
             } catch (Exception e) {
+                logger.warn("Could not retrieve disp desc from memo for DISP_MTSN: " + dispMtsn, e);
                 return "";
             }
         }
