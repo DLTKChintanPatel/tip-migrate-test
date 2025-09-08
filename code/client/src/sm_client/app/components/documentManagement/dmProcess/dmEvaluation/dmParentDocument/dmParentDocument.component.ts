@@ -249,6 +249,10 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.angularDataService = angularDataService;
     }
 
+    private convertStateToRoute(stateName: string): string {
+        return stateName.replace(/\./g, '/');
+    }
+
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -266,11 +270,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         });
         
         this.subscribeToEventQueueService(this.dmTypeDomain, "RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
         
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
@@ -439,11 +443,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
+                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
                     }
                 }
             });
@@ -1716,7 +1720,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]);
+        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmprocess.dmtaskplan')]);
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -3262,7 +3266,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                                 this.domain.saveDataDisable = true;
                                                 this.domain.resetDmData();
-                                                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                             });
                                         }
                                     }

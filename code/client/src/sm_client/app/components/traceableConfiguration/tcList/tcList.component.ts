@@ -89,6 +89,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.shelfLifeUpdateModalData = {};
     }
 
+    private convertStateToRoute(stateName: string): string {
+        return stateName.replace(/\./g, '/');
+    }
+
     ngOnInit(): void {
        super.onInit();
        
@@ -481,9 +485,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
+            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]);
+            this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
         }
     }
 
@@ -811,7 +815,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
+                                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
                             }, 100);
                         });
                     }
@@ -877,7 +881,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
-            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: params });
        
        }
 
