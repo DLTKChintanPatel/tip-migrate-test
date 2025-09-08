@@ -1758,6 +1758,7 @@ public class ReportService {
     /**
      * Retrieves memo text as structured rich content with images and formatting preserved.
      * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     * This is a wrapper method that always fetches latest record.
      *
      * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
      * @param businessUnit business unit context
@@ -1765,10 +1766,24 @@ public class ReportService {
      * @return list of rich content DTOs, or null if mtsn is null/0
      */
     public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        return this.getPrintableMemoTextDtoFromMtsn(moduleType, businessUnit, mtsn, "F");
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @param useHistory "T" to use historical memo text, "F" for current text
+     * @return list of rich content DTOs, or null if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn, String useHistory) {
         if(isNull(mtsn) || mtsn.equals(0L)) {
             return null;
         }
-        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
