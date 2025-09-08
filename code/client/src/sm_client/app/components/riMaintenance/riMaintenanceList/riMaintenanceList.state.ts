@@ -15,7 +15,7 @@ export const RiMaintenanceListState: Ng2StateDeclaration = { // declares that 'c
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ export const RiMaintenanceListState: Ng2StateDeclaration = { // declares that 'c
 // this.router.navigate(['/rimaintenancelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiMaintenanceList')])
+// this.router.navigate([this.convertStateToRoute('RiMaintenanceList')])

@@ -13,7 +13,7 @@ import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 // this.router.navigate(['/apqloginidrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqLoginIdRelation')])
+// this.router.navigate([this.convertStateToRoute('apqLoginIdRelation')])

@@ -13,7 +13,7 @@ import { FactoryToDispositionRelationList } from './factoryToDispositionRelation
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FactoryToDispositionRelationList } from './factoryToDispositionRelation
 // this.router.navigate(['/factorytodispositionrelationlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('factoryToDispositionRelationList')])
+// this.router.navigate([this.convertStateToRoute('factoryToDispositionRelationList')])

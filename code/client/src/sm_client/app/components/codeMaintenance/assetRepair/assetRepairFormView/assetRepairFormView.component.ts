@@ -490,7 +490,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name } });
+            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name } });
         }
     }
 

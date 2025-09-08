@@ -18,7 +18,7 @@ export class WarehouseCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
+            this.router.navigate([this.convertStateToRoute(tab.url)]);
         }
     }
 }

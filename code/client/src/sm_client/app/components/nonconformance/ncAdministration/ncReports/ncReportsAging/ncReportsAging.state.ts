@@ -13,7 +13,7 @@ import {NcReportsAging} from './ncReportsAging.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {NcReportsAging} from './ncReportsAging.component';
 // this.router.navigate(['/ncreportsaging'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncReportsAging')])
+// this.router.navigate([this.convertStateToRoute('ncReportsAging')])

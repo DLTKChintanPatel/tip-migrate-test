@@ -13,7 +13,7 @@ import {WorkShiftFormView} from "./workShiftFormView.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {WorkShiftFormView} from "./workShiftFormView.component";
 // this.router.navigate(['/workshiftformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workShiftFormView')])
+// this.router.navigate([this.convertStateToRoute('workShiftFormView')])

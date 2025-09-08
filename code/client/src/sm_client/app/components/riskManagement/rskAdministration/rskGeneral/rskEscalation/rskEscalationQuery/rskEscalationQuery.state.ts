@@ -13,7 +13,7 @@ import {RskEscalationQuery} from './rskEscalationQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RskEscalationQuery} from './rskEscalationQuery.component';
 // this.router.navigate(['/rskescalationquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskEscalationQuery')])
+// this.router.navigate([this.convertStateToRoute('rskEscalationQuery')])

@@ -13,7 +13,7 @@ import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 // this.router.navigate(['/fmeloginidrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeLoginIdRelation')])
+// this.router.navigate([this.convertStateToRoute('fmeLoginIdRelation')])

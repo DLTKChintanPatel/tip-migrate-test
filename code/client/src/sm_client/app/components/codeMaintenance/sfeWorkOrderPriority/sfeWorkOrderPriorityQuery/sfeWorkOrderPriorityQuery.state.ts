@@ -13,7 +13,7 @@ import {SfeWorkOrderPriorityQuery} from './sfeWorkOrderPriorityQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {SfeWorkOrderPriorityQuery} from './sfeWorkOrderPriorityQuery.component';
 // this.router.navigate(['/sfeworkorderpriorityquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeWorkOrderPriorityQuery')])
+// this.router.navigate([this.convertStateToRoute('sfeWorkOrderPriorityQuery')])

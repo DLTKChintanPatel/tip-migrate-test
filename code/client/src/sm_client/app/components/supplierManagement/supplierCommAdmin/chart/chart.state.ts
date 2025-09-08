@@ -13,7 +13,7 @@ import {Chart} from './chart.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {Chart} from './chart.component';
 // this.router.navigate(['/chart'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chart')])
+// this.router.navigate([this.convertStateToRoute('chart')])

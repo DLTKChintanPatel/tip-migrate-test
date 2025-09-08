@@ -14,7 +14,7 @@ import { IpTypeParams } from './ipTypeParams.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { IpTypeParams } from './ipTypeParams.component';
 // this.router.navigate(['/iptypeparams'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParams')])
+// this.router.navigate([this.convertStateToRoute('ipTypeParams')])

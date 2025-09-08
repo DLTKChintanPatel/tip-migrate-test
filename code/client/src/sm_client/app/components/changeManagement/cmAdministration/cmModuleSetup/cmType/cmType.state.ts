@@ -14,7 +14,7 @@ import { CmTypeComponent } from "./cmType.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { CmTypeComponent } from "./cmType.component";
 // this.router.navigate(['/cmtype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmType')])
+// this.router.navigate([this.convertStateToRoute('cmType')])

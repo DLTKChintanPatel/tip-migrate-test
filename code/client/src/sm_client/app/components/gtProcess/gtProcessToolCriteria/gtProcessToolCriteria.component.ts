@@ -210,7 +210,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocesstoolcriteria')], { queryParams: {} });
+            this.router.navigate([this.convertStateToRoute('app.gtprocess.gtprocesstoolcriteria')], { queryParams: {} });
         } );
     }
 
@@ -1569,7 +1569,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.domain.recordEdited = false;
-                                this.router.navigate([this.navigationService.getRouteForState(goingTo)]);
+                                this.router.navigate([this.convertStateToRoute(goingTo)]);
                                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                                 }

@@ -14,7 +14,7 @@ import {CaReportsToNcRelation} from './caReportsToNcRelation.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {CaReportsToNcRelation} from './caReportsToNcRelation.component';
 // this.router.navigate(['/careportstoncrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caReportsToNcRelation')])
+// this.router.navigate([this.convertStateToRoute('caReportsToNcRelation')])

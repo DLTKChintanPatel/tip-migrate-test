@@ -19,7 +19,7 @@ export const ReceivingInspectionListState: Ng2StateDeclaration = { // declares t
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -32,4 +32,4 @@ export const ReceivingInspectionListState: Ng2StateDeclaration = { // declares t
 // this.router.navigate(['/receivinginspectionlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ReceivingInspectionList')])
+// this.router.navigate([this.convertStateToRoute('ReceivingInspectionList')])

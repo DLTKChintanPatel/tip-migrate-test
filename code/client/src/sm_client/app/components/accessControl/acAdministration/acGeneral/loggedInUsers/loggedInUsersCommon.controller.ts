@@ -12,7 +12,7 @@ export class LoggedInUsersCommonController extends BaseComponentController{
     }
 
     navToTab(url: string): void {
-        this.router.navigate([this.navigationService.getRouteForState(url)]);
+        this.router.navigate([this.convertStateToRoute(url)]);
     }
 
     showWarningMessage(msg: string) {

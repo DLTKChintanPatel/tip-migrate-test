@@ -21,9 +21,9 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params, skipLocationChange: false });
+            this.router.navigate([this.convertStateToRoute(url)], { queryParams: params, skipLocationChange: false });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(url)], { queryParams: params });
         }
 
     }

@@ -894,7 +894,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]);
+                        this.router.navigate([this.convertStateToRoute('app.fai.failist')]);
                     }
                 } );
             } else {
@@ -1156,7 +1156,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.currentModified = false;
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
             });
         }
     }

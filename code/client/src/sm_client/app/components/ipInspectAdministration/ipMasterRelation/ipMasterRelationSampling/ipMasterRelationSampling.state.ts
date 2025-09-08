@@ -13,7 +13,7 @@ import {IpMasterRelationSampling} from './ipMasterRelationSampling.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {IpMasterRelationSampling} from './ipMasterRelationSampling.component';
 // this.router.navigate(['/ipmasterrelationsampling'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipMasterRelationSampling')])
+// this.router.navigate([this.convertStateToRoute('ipMasterRelationSampling')])

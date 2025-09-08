@@ -1730,7 +1730,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                             }
                         }
                     });
-                    //this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')], { queryParams: {} });
+                    //this.router.navigate([this.convertStateToRoute('app.correctiveaction.cacausecorrectiveaction')], { queryParams: {} });
                 }
             }
         } );

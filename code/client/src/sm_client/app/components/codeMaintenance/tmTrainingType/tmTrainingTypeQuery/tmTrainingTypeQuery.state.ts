@@ -13,7 +13,7 @@ import {TmTrainingTypeQuery} from './tmTrainingTypeQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TmTrainingTypeQuery} from './tmTrainingTypeQuery.component';
 // this.router.navigate(['/tmtrainingtypequery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmTrainingTypeQuery')])
+// this.router.navigate([this.convertStateToRoute('tmTrainingTypeQuery')])

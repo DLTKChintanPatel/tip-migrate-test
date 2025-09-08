@@ -14,7 +14,7 @@ import {AssetCategory} from './assetCategory.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {AssetCategory} from './assetCategory.component';
 // this.router.navigate(['/assetcategory'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetCategory')])
+// this.router.navigate([this.convertStateToRoute('assetCategory')])

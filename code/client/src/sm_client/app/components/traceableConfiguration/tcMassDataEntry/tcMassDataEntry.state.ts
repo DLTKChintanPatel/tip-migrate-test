@@ -15,7 +15,7 @@ import { TcMassDataEntry } from "./tcMassDataEntry.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import { TcMassDataEntry } from "./tcMassDataEntry.component";
 // this.router.navigate(['/tcmassdataentry'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('TcMassDataEntry')])
+// this.router.navigate([this.convertStateToRoute('TcMassDataEntry')])

@@ -13,7 +13,7 @@ import {TitleOccupationQuery} from './titleOccupationQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TitleOccupationQuery} from './titleOccupationQuery.component';
 // this.router.navigate(['/titleoccupationquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('titleOccupationQuery')])
+// this.router.navigate([this.convertStateToRoute('titleOccupationQuery')])

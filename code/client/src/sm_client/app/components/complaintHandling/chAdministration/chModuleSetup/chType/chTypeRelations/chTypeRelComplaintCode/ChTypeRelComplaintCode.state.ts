@@ -13,7 +13,7 @@ import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.compon
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.compon
 // this.router.navigate(['/chtyperelcomplaintcode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelComplaintCode')])
+// this.router.navigate([this.convertStateToRoute('chTypeRelComplaintCode')])

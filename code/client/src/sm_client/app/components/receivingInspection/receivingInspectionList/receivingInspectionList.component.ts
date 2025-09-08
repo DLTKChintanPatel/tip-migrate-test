@@ -235,7 +235,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                         this.messageDialogBoxService.show("WARNING_ABOUT_TO_DISCARD_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.shouldPreventStateChange = false;
-                                this.router.navigate([this.navigationService.getRouteForState(goingTo)]);
+                                this.router.navigate([this.convertStateToRoute(goingTo)]);
                             }
                         });
                         return false;
@@ -387,7 +387,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]);
+                        this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')]);
                     } else {
                         self.changeSelectedRow();
                     }
@@ -599,7 +599,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
                         self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]);
+                        this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')]);
                     }
 
                     let keys = e.component.getSelectedRowKeys();

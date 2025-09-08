@@ -102,7 +102,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
                 }
             });
     }
@@ -129,7 +129,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
+                this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
             }
         });
     }
@@ -154,7 +154,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
+        this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
     }
 
     cancelChanges() {

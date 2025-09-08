@@ -14,7 +14,7 @@ import { PlanningApprovalTypeComponent } from "./planningApprovalType.component"
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { PlanningApprovalTypeComponent } from "./planningApprovalType.component"
 // this.router.navigate(['/planningapprovaltype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('PlanningApprovalType')])
+// this.router.navigate([this.convertStateToRoute('PlanningApprovalType')])

@@ -14,7 +14,7 @@ import {SourceCode} from './sourceCode.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {SourceCode} from './sourceCode.component';
 // this.router.navigate(['/sourcecode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sourceCode')])
+// this.router.navigate([this.convertStateToRoute('sourceCode')])

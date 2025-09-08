@@ -162,7 +162,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationdetail')]);
+                    this.router.navigate([this.convertStateToRoute('app.specificcalibration.specificcalibrationdetail')]);
                 } else {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];

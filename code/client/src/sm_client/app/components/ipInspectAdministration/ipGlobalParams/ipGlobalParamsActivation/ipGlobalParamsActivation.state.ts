@@ -13,7 +13,7 @@ import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 // this.router.navigate(['/ipglobalparamsactivation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsActivation')])
+// this.router.navigate([this.convertStateToRoute('ipGlobalParamsActivation')])

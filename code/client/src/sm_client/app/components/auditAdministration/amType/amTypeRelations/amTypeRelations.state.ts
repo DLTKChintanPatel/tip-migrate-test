@@ -13,7 +13,7 @@ import { AmTypeRelations } from "./amTypeRelations.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { AmTypeRelations } from "./amTypeRelations.component";
 // this.router.navigate(['/amtyperelations'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amTypeRelations')])
+// this.router.navigate([this.convertStateToRoute('amTypeRelations')])

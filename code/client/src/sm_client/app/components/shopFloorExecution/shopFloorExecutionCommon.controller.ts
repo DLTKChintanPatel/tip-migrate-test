@@ -481,7 +481,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
 
         if (newPath) {
-            this.router.navigate([this.navigationService.getRouteForState(newPath)]);
+            this.router.navigate([this.convertStateToRoute(newPath)]);
         }
 
         return Promise.resolve();
@@ -7742,7 +7742,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
         if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.router.navigate([this.navigationService.getRouteForState(this.domain.stateChangeGoingState)], { queryParams: this.domain.stateChangeParam });
+            this.router.navigate([this.convertStateToRoute(this.domain.stateChangeGoingState)], { queryParams: this.domain.stateChangeParam });
         } else if (this.domain.clockMode == "multiOn") {
             if (fromMutliOpClocModal) {
                 this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
@@ -9353,5 +9353,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getCustomElementAttachmentComponents(customElementList: SfeTipQaUiElement[]): TipAttachmentBarComponent[] {
         return customElementList.filter(element => element.attachmentBarComponent).map(element => element.attachmentBarComponent);
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
     }
 }

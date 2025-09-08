@@ -14,7 +14,7 @@ import { FaiComponent } from "./fai.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { FaiComponent } from "./fai.component";
 // this.router.navigate(['/fai'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fai')])
+// this.router.navigate([this.convertStateToRoute('fai')])

@@ -60,6 +60,12 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         super("smCommodity", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        // app.suppliermaster.smcommodity -> /app/suppliermaster/smcommodity
+        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -92,7 +98,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -103,7 +109,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();
@@ -114,7 +120,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -125,7 +131,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();

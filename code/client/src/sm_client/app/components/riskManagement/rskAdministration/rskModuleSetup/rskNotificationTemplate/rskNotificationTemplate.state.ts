@@ -13,7 +13,7 @@ import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.comp
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.comp
 // this.router.navigate(['/rskNotificationTemplate'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskNotificationTemplate')])
+// this.router.navigate([this.convertStateToRoute('rskNotificationTemplate')])

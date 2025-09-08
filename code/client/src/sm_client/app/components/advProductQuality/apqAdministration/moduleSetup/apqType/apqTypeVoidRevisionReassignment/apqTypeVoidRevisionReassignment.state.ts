@@ -13,7 +13,7 @@ import {ApqTypeVoidRevisionReassignment} from './apqTypeVoidRevisionReassignment
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ApqTypeVoidRevisionReassignment} from './apqTypeVoidRevisionReassignment
 // this.router.navigate(['/apqtypevoidrevisionreassignment'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeVoidRevisionReassignment')])
+// this.router.navigate([this.convertStateToRoute('apqTypeVoidRevisionReassignment')])

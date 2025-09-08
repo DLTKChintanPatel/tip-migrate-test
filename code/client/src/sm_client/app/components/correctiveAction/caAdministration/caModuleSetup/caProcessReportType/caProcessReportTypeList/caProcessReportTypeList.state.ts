@@ -13,7 +13,7 @@ import {CaProcessReportTypeList} from './caProcessReportTypeList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CaProcessReportTypeList} from './caProcessReportTypeList.component';
 // this.router.navigate(['/caprocessreporttypelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caProcessReportTypeList')])
+// this.router.navigate([this.convertStateToRoute('caProcessReportTypeList')])

@@ -478,7 +478,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
                                 let state =  this.navigationService.getCurrentState().name;
                                 if (state != null) {
-                                    this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: {'reload': state} }).then(() => window.location.reload());
+                                    this.router.navigate([this.convertStateToRoute(state)], { queryParams: {'reload': state} }).then(() => window.location.reload());
                                 }
                                 this.domain.setProcessEnabled();
                             }
@@ -531,7 +531,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.calist')]);
+						this.router.navigate([this.convertStateToRoute('app.correctiveaction.calist')]);
                     }
                 });
             } else {

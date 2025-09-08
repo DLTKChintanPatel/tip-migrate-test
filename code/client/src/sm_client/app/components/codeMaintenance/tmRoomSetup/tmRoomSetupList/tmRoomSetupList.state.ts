@@ -13,7 +13,7 @@ import {TmRoomSetupList} from './tmRoomSetupList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TmRoomSetupList} from './tmRoomSetupList.component';
 // this.router.navigate(['/tmroomsetuplist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmRoomSetupList')])
+// this.router.navigate([this.convertStateToRoute('tmRoomSetupList')])

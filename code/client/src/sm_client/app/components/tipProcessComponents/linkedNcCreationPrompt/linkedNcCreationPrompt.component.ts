@@ -659,30 +659,30 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
             //For GT REPAIR
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
             }, 0);
         } else  if (this.parentModule == 'CH') {
-            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { 
+            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { 
                 ncType: ncType }});
         } else {
             //TODO - Need to handle other module similar to RI
@@ -921,5 +921,16 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             }
         }
         return translatedi18nPropertyValue;
+    }
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
     }
 }// Missing CommonModule export

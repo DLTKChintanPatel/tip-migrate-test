@@ -201,7 +201,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.catype.activation')]);
+                    this.router.navigate([this.convertStateToRoute('app.catype.activation')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

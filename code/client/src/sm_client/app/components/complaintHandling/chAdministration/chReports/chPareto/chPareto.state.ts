@@ -13,7 +13,7 @@ import { ChPareto } from "./chPareto.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChPareto } from "./chPareto.component";
 // this.router.navigate(['/chpareto'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chPareto')])
+// this.router.navigate([this.convertStateToRoute('chPareto')])

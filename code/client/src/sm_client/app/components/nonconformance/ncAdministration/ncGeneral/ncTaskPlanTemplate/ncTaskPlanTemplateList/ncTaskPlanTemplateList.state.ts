@@ -13,7 +13,7 @@ import {NcTaskPlanTemplateList} from './ncTaskPlanTemplateList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {NcTaskPlanTemplateList} from './ncTaskPlanTemplateList.component';
 // this.router.navigate(['/nctaskplantemplatelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTaskPlanTemplateList')])
+// this.router.navigate([this.convertStateToRoute('ncTaskPlanTemplateList')])

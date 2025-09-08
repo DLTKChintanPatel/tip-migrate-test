@@ -13,7 +13,7 @@ import {CapabilityCodeList} from './capabilityCodeList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CapabilityCodeList} from './capabilityCodeList.component';
 // this.router.navigate(['/capabilitycodelist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('capabilityCodeList')])
+// this.router.navigate([this.convertStateToRoute('capabilityCodeList')])

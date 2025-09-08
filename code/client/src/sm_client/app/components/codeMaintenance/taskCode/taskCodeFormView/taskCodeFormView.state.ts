@@ -13,7 +13,7 @@ import {TaskCodeFormView} from './taskCodeFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TaskCodeFormView} from './taskCodeFormView.component';
 // this.router.navigate(['/taskcodeformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('TaskCodeFormView')])
+// this.router.navigate([this.convertStateToRoute('TaskCodeFormView')])

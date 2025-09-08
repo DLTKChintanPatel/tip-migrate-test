@@ -1045,7 +1045,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     clickOkWarnModal (): void {
         hideModal("#warningMessChCause");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1120,15 +1119,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     changeState (): void {
         if ( this.chRecord.chStatus == 'WPD' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chdiscrepancy')]);
             super.navigateToPage( 'chdiscrepancy' );
         } else if ( this.chRecord.chStatus == 'WD' ) {
             super.navigateToPage( 'chdisposition' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
             super.navigateToPage( 'chapprovals' );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -1329,7 +1325,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "currentLetter": this.chLineItem.chLetter,
             "fromState":     this.stateName
         };
-        // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chtaskplan')], { queryParams: params });
         super.navigateToPage( 'chtaskplan', params );
     }
 

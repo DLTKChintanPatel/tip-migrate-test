@@ -15,7 +15,7 @@ import { OutToSupplierComponent } from "./outToSupplier.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import { OutToSupplierComponent } from "./outToSupplier.component";
 // this.router.navigate(['/outtosupplier'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('outToSupplier')])
+// this.router.navigate([this.convertStateToRoute('outToSupplier')])

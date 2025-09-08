@@ -13,7 +13,7 @@ import { GtProcessListComponent } from "./gtProcessList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { GtProcessListComponent } from "./gtProcessList.component";
 // this.router.navigate(['/gtprocesslist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('gtProcessList')])
+// this.router.navigate([this.convertStateToRoute('gtProcessList')])

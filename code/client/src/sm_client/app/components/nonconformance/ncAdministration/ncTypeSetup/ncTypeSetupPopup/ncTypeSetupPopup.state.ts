@@ -13,7 +13,7 @@ import { NcTypeSetupPopup } from './ncTypeSetupPopup.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { NcTypeSetupPopup } from './ncTypeSetupPopup.component';
 // this.router.navigate(['/popup'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupPopup')])
+// this.router.navigate([this.convertStateToRoute('ncTypeSetupPopup')])

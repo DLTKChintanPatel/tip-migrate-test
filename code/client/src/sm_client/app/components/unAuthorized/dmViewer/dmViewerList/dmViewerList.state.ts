@@ -13,7 +13,7 @@ import { DocumentViewerList } from "../../../documentViewer/documentViewerList/d
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -25,4 +25,4 @@ import { DocumentViewerList } from "../../../documentViewer/documentViewerList/d
 // Navigation usage: // this.router.navigate(['/unauthorizeddocumentviewerlist'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('unauthorizedDocumentViewerList')])
+// this.router.navigate([this.convertStateToRoute('unauthorizedDocumentViewerList')])

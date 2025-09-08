@@ -13,7 +13,7 @@ import {TraceableElementTransactionsList} from './traceableElementTransactionsLi
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {TraceableElementTransactionsList} from './traceableElementTransactionsLi
 // this.router.navigate(['/traceableelementtransactionslist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceableElementTransactionsList')])
+// this.router.navigate([this.convertStateToRoute('traceableElementTransactionsList')])

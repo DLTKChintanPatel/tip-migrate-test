@@ -13,7 +13,7 @@ import { SubscriptionIdentifierQuery } from './subscriptionIdentifierQuery.compo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SubscriptionIdentifierQuery } from './subscriptionIdentifierQuery.compo
 // this.router.navigate(['/subscriptionidentifierquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('subscriptionIdentifierQuery')])
+// this.router.navigate([this.convertStateToRoute('subscriptionIdentifierQuery')])

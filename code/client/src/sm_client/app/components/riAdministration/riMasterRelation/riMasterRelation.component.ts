@@ -136,7 +136,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
+        this.router.navigate([this.convertStateToRoute(this.domain.newRecordNavigationState)], { queryParams: { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {

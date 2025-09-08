@@ -13,7 +13,7 @@ import { IpTypeParamsReportSetup } from './ipTypeParamsReportSetup.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { IpTypeParamsReportSetup } from './ipTypeParamsReportSetup.component';
 // this.router.navigate(['/iptypeparamsreportsetup'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsReportSetup')])
+// this.router.navigate([this.convertStateToRoute('ipTypeParamsReportSetup')])

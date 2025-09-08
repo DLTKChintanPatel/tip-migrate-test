@@ -330,9 +330,9 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {reload:url} });
+            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(url)]);
+            this.router.navigate([this.convertStateToRoute(url)]);
         }
 
     }

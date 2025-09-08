@@ -14,7 +14,7 @@ import {Stockroom} from './stockroom.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {Stockroom} from './stockroom.component';
 // this.router.navigate(['/stockroom'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('stockroom')])
+// this.router.navigate([this.convertStateToRoute('stockroom')])

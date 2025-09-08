@@ -125,7 +125,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 "hostMapping":       'app.configurationinterface.hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {
+            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {
                 'listData':  this.domain.originalGridDataFromInterface }});
 
         } else {
@@ -139,7 +139,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 this.domain.hostOrganizationMapOpen = false;
                 this.router.navigate(['/app/configurationinterface/agentlog']);
             } else {
-                this.router.navigate(['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']);
+                this.router.navigate(['/app/access-control/business-unit-setup/businessunitinterface/businessunitgeneralinterface']);
             }
         }
     }

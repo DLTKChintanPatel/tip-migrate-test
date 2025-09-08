@@ -172,7 +172,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             this.activate();
         });
 
@@ -922,7 +922,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
         });
     }
 
@@ -1270,9 +1270,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //this.domain.clearSIdata(); //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
-        //     this.router.navigate([this.navigationService.getRouteForState('app.ipinspection.ipinspectionlist')], { queryParams: { data: this.entryStateParameters } });
+        //     this.router.navigate([this.convertStateToRoute('app.ipinspection.ipinspectionlist')], { queryParams: { data: this.entryStateParameters } });
         // } else {
-        //     this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
+        //     this.router.navigate([this.convertStateToRoute(this.fromState)]);
         // }
     }
 

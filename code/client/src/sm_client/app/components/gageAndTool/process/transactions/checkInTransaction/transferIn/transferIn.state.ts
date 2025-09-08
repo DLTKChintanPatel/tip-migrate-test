@@ -13,7 +13,7 @@ import { CheckInTranssactionTransferInComponent } from "./transferIn.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CheckInTranssactionTransferInComponent } from "./transferIn.component";
 // this.router.navigate(['/transactionintransferin'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('checkIntransactionTransferIn')])
+// this.router.navigate([this.convertStateToRoute('checkIntransactionTransferIn')])

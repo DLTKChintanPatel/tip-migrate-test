@@ -13,7 +13,7 @@ import {ApqTypeComments} from './apqTypeComments.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ApqTypeComments} from './apqTypeComments.component';
 // this.router.navigate(['/apqtypecomments'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeComments')])
+// this.router.navigate([this.convertStateToRoute('apqTypeComments')])

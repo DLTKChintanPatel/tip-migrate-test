@@ -338,7 +338,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]);
+        this.router.navigate([this.convertStateToRoute('app.configurationinterface.agentlog')]);
     }
 
 }

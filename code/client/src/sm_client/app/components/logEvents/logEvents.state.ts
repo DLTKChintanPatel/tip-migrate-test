@@ -17,7 +17,7 @@ import { LogEvents } from "./logEvents.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -30,4 +30,4 @@ import { LogEvents } from "./logEvents.component";
 // this.router.navigate(['/logevents'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('logEvents')])
+// this.router.navigate([this.convertStateToRoute('logEvents')])

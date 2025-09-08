@@ -105,7 +105,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     navToSpecificInstructions(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.detailsState)]);
+        this.router.navigate([this.convertStateToRoute(this.detailsState)]);
     }
 
     //navigation
@@ -190,7 +190,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState())], {});
+            this.router.navigate([this.convertStateToRoute(this.tipSharedService.navigationService.getCurrentState())], {});
         });
     }
 

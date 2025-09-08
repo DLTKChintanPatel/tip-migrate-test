@@ -14,7 +14,7 @@ import {AssetFamily} from './assetFamily.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {AssetFamily} from './assetFamily.component';
 // this.router.navigate(['/assetfamily'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetFamily')])
+// this.router.navigate([this.convertStateToRoute('assetFamily')])

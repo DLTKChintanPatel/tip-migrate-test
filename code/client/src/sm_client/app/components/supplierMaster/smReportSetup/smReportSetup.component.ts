@@ -1,6 +1,5 @@
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
-import { NavigationService } from 'src/sm_client//app//services//navigation.service';
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -93,7 +92,13 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService, router: Router) {
         super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService, router);
-        this.stateName = this.navigationService.getCurrentState().name;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+    }
+
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        // app.suppliermaster.smreportsetup -> /app/suppliermaster/smreportsetup
+        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
     }
 
     ngOnInit(): void {
@@ -166,7 +171,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(self.stateName)]).then(() => window.location.reload());
                 }
             }
             this.getReportSetup();
@@ -184,7 +189,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(self.stateName)]).then(() => window.location.reload());
                 }
             }
             this.getReportSetup();
@@ -641,7 +646,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     navigateToReportSetup(params: any) {
-        this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smreportsetup')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.suppliermaster.smreportsetup')], { queryParams: params });
     }
 
     saveData(): void {
@@ -1054,7 +1059,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }

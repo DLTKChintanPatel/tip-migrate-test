@@ -13,7 +13,7 @@ import { CmTypeValidationComponent } from "./cmTypeValidation.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CmTypeValidationComponent } from "./cmTypeValidation.component";
 // this.router.navigate(['/cmtypevalidation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeValidation')])
+// this.router.navigate([this.convertStateToRoute('cmTypeValidation')])

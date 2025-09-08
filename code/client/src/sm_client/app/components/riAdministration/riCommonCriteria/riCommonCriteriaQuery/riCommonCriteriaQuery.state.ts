@@ -14,7 +14,7 @@ import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
 // this.router.navigate(['/ricommoncriteriaquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riCommonCriteriaQuery')])
+// this.router.navigate([this.convertStateToRoute('riCommonCriteriaQuery')])

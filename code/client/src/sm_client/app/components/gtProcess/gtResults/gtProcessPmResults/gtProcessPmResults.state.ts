@@ -13,7 +13,7 @@ import { GtProcessPmResultsComponent } from "./gtProcessPmResults.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { GtProcessPmResultsComponent } from "./gtProcessPmResults.component";
 // this.router.navigate(['/gtprocesspmresults'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('gtProcessPmResults')])
+// this.router.navigate([this.convertStateToRoute('gtProcessPmResults')])

@@ -756,7 +756,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
+        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -787,7 +787,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate')], { queryParams: { "data": params } });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate')], { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -1339,7 +1339,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]);
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]);
     }
     
     selectDefectCode(): void {
@@ -2634,7 +2634,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 doLogout = false;
                 TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                     this.hasCanceledAttachmentBars = true;
-                    this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
+                    this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                 });
             } else {
                 setTimeout(() => {

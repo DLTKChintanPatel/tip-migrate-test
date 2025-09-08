@@ -1419,7 +1419,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "serials":   this.dataObject.selectedSerials
         };
         // TODO: Fix hlog usage - $log.info('navigateToTCList');
-        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
+        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -1606,7 +1606,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.saveCurrentState();
         //this.saveCurrentState();
         // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.router.navigate([this.navigationService.getRouteForState('app.testinspect.testinspectnccreate')], { queryParams: { "data": params } });
+        this.router.navigate([this.convertStateToRoute('app.testinspect.testinspectnccreate')], { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -3082,7 +3082,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams })
+                        this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams })
                     });
                     return false;
                 } else {

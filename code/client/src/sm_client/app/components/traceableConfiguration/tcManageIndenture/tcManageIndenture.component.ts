@@ -126,7 +126,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]);
+                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]);
             }
         });
 
@@ -147,6 +147,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         if (this.tcIndenturedNodeList) {
             this.ncNodeView(this.showNc);
         }
+    }
+
+    protected convertStateToRoute(state: string): string {
+        if (!state) return '';
+        return state.replace(/^app\./, '/').replace(/\./g, '/');
     }
 
     getSnSetup(): void {
@@ -186,7 +191,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.showEventIntervalSegments = false;
-            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]);
+            this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
         });
     }
 
@@ -268,7 +273,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                         "ncsn":          e.selectedRowsData[0].ncsn,
                         "stateToReturn": this.navigationService.getCurrentState().name
                     };
-                   this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params });
+                   this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: params });
                 }
             }
         };
@@ -732,11 +737,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcManageIndentureTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.router.navigate([this.navigationService.getRouteForState(stateUrl)]);
+            this.router.navigate([this.convertStateToRoute(stateUrl)]);
         }
     }
 
     navigateToEventHistory(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory')]);
+        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory')]);
     }
 }

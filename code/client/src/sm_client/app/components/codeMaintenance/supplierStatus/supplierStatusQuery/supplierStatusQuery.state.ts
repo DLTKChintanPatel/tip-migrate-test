@@ -13,7 +13,7 @@ import {SupplierStatusQuery} from './supplierStatusQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {SupplierStatusQuery} from './supplierStatusQuery.component';
 // this.router.navigate(['/supplierstatusquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierStatusQuery')])
+// this.router.navigate([this.convertStateToRoute('supplierStatusQuery')])

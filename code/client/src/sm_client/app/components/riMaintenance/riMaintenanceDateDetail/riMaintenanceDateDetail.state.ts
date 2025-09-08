@@ -15,7 +15,7 @@ export const RiMaintenanceDateDetailState: Ng2StateDeclaration = { // declares t
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ export const RiMaintenanceDateDetailState: Ng2StateDeclaration = { // declares t
 // this.router.navigate(['/rimaintenancedatedetail'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiMaintenanceDateDetail')])
+// this.router.navigate([this.convertStateToRoute('RiMaintenanceDateDetail')])

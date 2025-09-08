@@ -1202,7 +1202,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')], { queryParams: { 
+                this.router.navigate([this.convertStateToRoute('app.ipinspect.ipinspectident')], { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn
@@ -1210,7 +1210,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                  });
                 break;
             case "RI":
-                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
+                this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,

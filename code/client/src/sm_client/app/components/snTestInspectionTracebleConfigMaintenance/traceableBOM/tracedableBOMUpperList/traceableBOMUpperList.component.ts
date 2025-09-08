@@ -49,6 +49,11 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         super.activate();
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        return stateName ? "/" + stateName.replace(/\./g, "/") : "";
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.setState(false, true, false);
@@ -161,7 +166,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomlowerrel')]);
+                    this.router.navigate([this.convertStateToRoute('app.traceablebom.traceablebomlowerrel')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

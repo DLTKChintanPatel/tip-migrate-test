@@ -14,7 +14,7 @@ import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelatio
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelatio
 // Navigation usage: // this.router.navigate(['/tmpersonneltoskillrelation'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelToSkillRelation')])
+// this.router.navigate([this.convertStateToRoute('tmPersonnelToSkillRelation')])

@@ -195,7 +195,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
+                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -302,7 +302,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.router.navigate(['error'], { queryParams: {'data': data.message} });
                 } else {
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
+                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -466,7 +466,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')], { queryParams: newAuditParams });
+        this.router.navigate([this.convertStateToRoute('app.auditprocess.auditidentification')], { queryParams: newAuditParams });
     }
 
     //unlockAudit
@@ -641,7 +641,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             } else {
                 this.clearRecordChanged();
                 this.clearHeaderInfo();
-                this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
+                this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
             }
         });
     }
@@ -766,7 +766,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo = this.domain.stateToReturn;
-            this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(stateToGo)], { queryParams: params });
             this.domain.stateToReturn = null;
         }
     }

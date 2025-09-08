@@ -276,9 +276,9 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
+                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState('app.operationcode.operationcodedetails')]);
+                        this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodedetails')]);
                     }
                 } else {
                     this.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.data);

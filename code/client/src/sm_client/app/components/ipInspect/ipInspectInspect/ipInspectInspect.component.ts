@@ -489,7 +489,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
         }
     }
 

@@ -13,7 +13,7 @@ import { ChIdentificationComponent } from "src/sm_client/app/components/complain
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChIdentificationComponent } from "src/sm_client/app/components/complain
 // this.router.navigate(['/identification'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfigIdentification')])
+// this.router.navigate([this.convertStateToRoute('chTypeUiConfigIdentification')])

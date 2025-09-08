@@ -14,7 +14,7 @@ import {ReceivingQuality} from "./receivingQuality.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {ReceivingQuality} from "./receivingQuality.component";
 // this.router.navigate(['/receivingquality'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ReceivingQuality')])
+// this.router.navigate([this.convertStateToRoute('ReceivingQuality')])

@@ -14,7 +14,7 @@ import { TmPersonnelClassComponent } from './tmPersonnelClass.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { TmPersonnelClassComponent } from './tmPersonnelClass.component';
 // this.router.navigate(['/tmpersonnelclass'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelClass')])
+// this.router.navigate([this.convertStateToRoute('tmPersonnelClass')])

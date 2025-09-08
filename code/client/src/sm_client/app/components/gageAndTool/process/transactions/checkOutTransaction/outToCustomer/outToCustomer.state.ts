@@ -13,7 +13,7 @@ import { OutToCustomerComponent } from "./outToCustomer.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { OutToCustomerComponent } from "./outToCustomer.component";
 // this.router.navigate(['/outtocustomer'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('outToCustomer')])
+// this.router.navigate([this.convertStateToRoute('outToCustomer')])

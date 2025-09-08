@@ -69,6 +69,11 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
 
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        return stateName ? "/" + stateName.replace(/\./g, "/") : "";
+    }
+
     ngOnInit(): void {
         super.onInit();
 
@@ -121,7 +126,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomupperlist')]);
+                this.router.navigate([this.convertStateToRoute('app.traceablebom.traceablebomupperlist')]);
                 this.loadTraceableConfiguration();
             }
         });

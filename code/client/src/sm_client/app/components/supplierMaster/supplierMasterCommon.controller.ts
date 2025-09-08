@@ -95,7 +95,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let sn = this.domain.fromSn;
         let to = this.domain.doneReturn;
         this.clearDone();
-        this.router.navigate([this.navigationService.getRouteForState(to)], { queryParams: { "sn": sn } });
+        this.router.navigate([this.convertStateToRoute(to)], { queryParams: { "sn": sn } });
     }
 
     clearDone(): void {

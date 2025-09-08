@@ -13,7 +13,7 @@ import {StandardClosureFormView} from './standardClosureFormView.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {StandardClosureFormView} from './standardClosureFormView.component';
 // this.router.navigate(['/standardclosureformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('standardClosureFormView')])
+// this.router.navigate([this.convertStateToRoute('standardClosureFormView')])

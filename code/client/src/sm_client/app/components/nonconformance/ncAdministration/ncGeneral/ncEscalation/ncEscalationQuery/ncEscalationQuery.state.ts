@@ -13,7 +13,7 @@ import {NcEscalationQuery} from './ncEscalationQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {NcEscalationQuery} from './ncEscalationQuery.component';
 // this.router.navigate(['/ncescalationquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncEscalationQuery')])
+// this.router.navigate([this.convertStateToRoute('ncEscalationQuery')])

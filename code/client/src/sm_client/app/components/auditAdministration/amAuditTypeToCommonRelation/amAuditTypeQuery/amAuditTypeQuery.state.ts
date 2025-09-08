@@ -13,7 +13,7 @@ import {AmAuditTypeQuery} from './amAuditTypeQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {AmAuditTypeQuery} from './amAuditTypeQuery.component';
 // this.router.navigate(['/amaudittypequery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amAuditTypeQuery')])
+// this.router.navigate([this.convertStateToRoute('amAuditTypeQuery')])

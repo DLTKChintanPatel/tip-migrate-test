@@ -9,6 +9,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmCommodityToCommoncritCommonController } from './amCommdityToCommonCritCommon.controller';
 import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation.domain';
 import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'am-commodity-to-common-relation',
@@ -28,6 +29,7 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
         tipSharedService: TipSharedService,
         domain: AmCommodityToCommonRealtionDomain,
         amCommodityToCommonRelationService: AmCommodityToCommonRelationService,
+        public navigationService: NavigationService,
         router: Router
     ) {
         super("amCommodityToCommonRelation", domain, tipSharedService, router);

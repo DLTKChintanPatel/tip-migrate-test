@@ -13,7 +13,7 @@ import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 // this.router.navigate(['/apqtaskplan'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTaskPlan')])
+// this.router.navigate([this.convertStateToRoute('apqTaskPlan')])

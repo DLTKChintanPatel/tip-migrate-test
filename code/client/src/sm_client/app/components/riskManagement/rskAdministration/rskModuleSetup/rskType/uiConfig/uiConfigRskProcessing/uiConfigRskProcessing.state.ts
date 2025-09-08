@@ -14,7 +14,7 @@ import { RskProcessingComponent } from "src/sm_client/app/components/riskManagem
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RskProcessingComponent } from "src/sm_client/app/components/riskManagem
 // this.router.navigate(['/rskprocessing'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfigRskProcessing')])
+// this.router.navigate([this.convertStateToRoute('rskTypeUiConfigRskProcessing')])

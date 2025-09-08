@@ -13,7 +13,7 @@ import { FaiQueryComponent } from "./faiQuery.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { FaiQueryComponent } from "./faiQuery.component";
 // this.router.navigate(['/faiquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('faiQuery')])
+// this.router.navigate([this.convertStateToRoute('faiQuery')])

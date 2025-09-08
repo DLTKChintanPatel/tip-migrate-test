@@ -15,7 +15,7 @@ import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 // this.router.navigate(['/acsecuritygrouplist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupList')])
+// this.router.navigate([this.convertStateToRoute('acSecurityGroupList')])

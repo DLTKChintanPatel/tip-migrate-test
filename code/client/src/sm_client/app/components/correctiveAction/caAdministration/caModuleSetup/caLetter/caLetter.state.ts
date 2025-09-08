@@ -14,7 +14,7 @@ import {CaLetter} from './caLetter.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {CaLetter} from './caLetter.component';
 // this.router.navigate(['/caletter'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caLetter')])
+// this.router.navigate([this.convertStateToRoute('caLetter')])

@@ -96,7 +96,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.navigationService.getCurrentState())], { queryParams: { "reload": this.navigationService.getCurrentState() } });
+                    this.router.navigate([this.convertStateToRoute(this.navigationService.getCurrentState())], { queryParams: { "reload": this.navigationService.getCurrentState() } });
                 }
             }
             if (this.suppliermasterSelectedRow) {
@@ -397,7 +397,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
+                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

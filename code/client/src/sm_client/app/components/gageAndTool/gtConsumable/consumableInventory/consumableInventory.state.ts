@@ -14,7 +14,7 @@ import {ConsumableInventory} from './consumableInventory.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {ConsumableInventory} from './consumableInventory.component';
 // this.router.navigate(['/consumableinventory'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('consumableInventory')])
+// this.router.navigate([this.convertStateToRoute('consumableInventory')])

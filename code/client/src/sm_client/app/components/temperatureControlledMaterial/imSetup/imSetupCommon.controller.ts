@@ -19,10 +19,15 @@ export class ImSetupCommonController extends BaseComponentController {
         this.setAccess();
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        return stateName ? "/" + stateName.replace(/\./g, "/") : "";
+    }
+
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
+            this.router.navigate([this.convertStateToRoute(tab.url)]);
         }
     }
 

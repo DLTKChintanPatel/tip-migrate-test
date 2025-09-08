@@ -14,7 +14,7 @@ import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.comp
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.comp
 // this.router.navigate(['/rimaintenanceclausecode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiMaintenanceClauseCode')])
+// this.router.navigate([this.convertStateToRoute('RiMaintenanceClauseCode')])

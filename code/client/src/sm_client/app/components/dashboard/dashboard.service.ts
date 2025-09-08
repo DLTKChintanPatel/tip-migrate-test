@@ -29,12 +29,27 @@ export class DashboardService {
     dashboardGridData: any[];
     enums: Enums;
     router: Router;
-    navigationService: any;
+    
+    protected convertStateToRoute(state: string): string {
+        if (!state) {
+            return '/app/dashboard'; // Default fallback
+        }
+        
+        // Convert common dashboard states
+        const stateMap: { [key: string]: string } = {
+            'app.dashboard': '/app/dashboard',
+            'app.dashboard.worklist': '/app/dashboard/worklist',
+            'app.dashboard.trends': '/app/dashboard/trends',
+            'app.dashboard.supplier': '/app/dashboard/supplier'
+        };
+        
+        // Return mapped route or convert dots to slashes as fallback
+        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
+    }
     
     constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, router: Router) {
         this.enums = new Enums();
         this.router = router;
-        // Note: navigationService needs to be injected if needed
     }
 
     getSupplierDashboard(params: SupplierDashboardRequestDTO) {
@@ -147,7 +162,7 @@ export class DashboardService {
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: { "data": { "params": params } } });
+            this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: { "data": { "params": params } } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             // angular.element('#warningMess').modal('show');

@@ -14,7 +14,7 @@ import { ViewTransactionsListComponent } from "./viewTransactionsList.component"
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { ViewTransactionsListComponent } from "./viewTransactionsList.component"
 // this.router.navigate(['/viewTransactionsList'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('viewTransactionsList')])
+// this.router.navigate([this.convertStateToRoute('viewTransactionsList')])

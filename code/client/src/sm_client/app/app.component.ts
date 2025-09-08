@@ -265,6 +265,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.vari = [{}];
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Use NavigationService for proper state to route conversion
+        return this.navigationService.getRouteForState(stateName);
+    }
+
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM", "SFE" ];
         this.selectedModule = this.module[0];
@@ -397,7 +402,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.router.navigate([this.navigationService.getRouteForState('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')])
+            this.router.navigate([this.convertStateToRoute('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')])
         } else {
             this.waitForUserData();
         }
@@ -704,8 +709,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                 }
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
-                this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
-                // this.router.navigate([this.navigationService.getRouteForState(app.dashboard)], { queryParams: {}, { reload: 'app.dashboard' } });
+                this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+                // this.router.navigate([this.convertStateToRoute('app.dashboard')], { queryParams: {}, { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -729,7 +734,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
         hideModal('#warnEmptySerials');
         this.angularDataService.getUser().getUserData().serials = [];
-        this.router.navigate([this.navigationService.getRouteForState('app.wostatus')]);
+        this.router.navigate([this.convertStateToRoute('app.wostatus')]);
     }
 
     warningNo () {
@@ -863,7 +868,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
-            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute('app.wostatus')], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
             hideModal("#selectSerials");
             $('#woStatus').addClass('active');
             $('#dashboard').removeClass('active');
@@ -1010,7 +1015,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
-                        this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: navigateWithStateParams });
+                        this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: navigateWithStateParams });
                     } else {
                         let workFlowTab = this.userData.moduleId;
                         let sfeLoadUrl = null;
@@ -1138,7 +1143,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
     }
 
     switchApplication(fromFavorite?: boolean) {
@@ -1230,7 +1235,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
-                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, skipLocationChange: false }).then(() => window.location.reload());
+                this.router.navigate([this.convertStateToRoute('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, skipLocationChange: false }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
             }
         });
@@ -1454,9 +1459,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         let url = new URL(originalUrl);
         if (!isNullOrEmptyString(url.searchParams.toString())) {
-            this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: getJsonObjFromUrl(url.searchParams.toString()) });
+            this.router.navigate([this.convertStateToRoute('app.transfer')], { queryParams: getJsonObjFromUrl(url.searchParams.toString()) });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.transfer')])
+            this.router.navigate([this.convertStateToRoute('app.transfer')])
         }
     }
 
@@ -2044,7 +2049,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
-                this.router.navigate([this.navigationService.getRouteForState(getActiveMenuObj.singleActiveMenupath)], { queryParams: { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule } });
+                this.router.navigate([this.convertStateToRoute(getActiveMenuObj.singleActiveMenupath)], { queryParams: { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule } });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
@@ -6349,12 +6354,12 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     navigateTo(stateUri, accessType) {
-        this.router.navigate([this.navigationService.getRouteForState(stateUri)], { queryParams: { "accessType": accessType } });
+        this.router.navigate([this.convertStateToRoute(stateUri)], { queryParams: { "accessType": accessType } });
     }
 
     navigateToMenuItem(menuItem) {
         if (menuItem && menuItem.url) {
-            const route = this.navigationService.getRouteForState(menuItem.url);
+            const route = this.convertStateToRoute(menuItem.url);
             const params = {
                 "accessType": menuItem.accessType,
                 "module": menuItem.module
@@ -6462,12 +6467,12 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtPwadmin(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.router.navigate([this.navigationService.getRouteForState('error')], { queryParams: { "data": data.message } });
+                this.router.navigate([this.convertStateToRoute('error')], { queryParams: { "data": data.message } });
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
                 if(this.firstUpdatePwAdminForGt && !noSelect) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
+                    this.router.navigate([this.convertStateToRoute('app.dashboard')]);
                 }
                 this.firstUpdatePwAdminForGt = true;
             }
@@ -6482,7 +6487,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtMenuItemAccess(request)
             .subscribe(data => {
                 if (data?.message) {
-                    this.router.navigate([this.navigationService.getRouteForState('error')], { queryParams: { "data": data?.message } });
+                    this.router.navigate([this.convertStateToRoute('error')], { queryParams: { "data": data?.message } });
                 } else {
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;

@@ -703,9 +703,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
         }
     }
 

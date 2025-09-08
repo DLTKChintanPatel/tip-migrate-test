@@ -149,7 +149,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]);
+                    this.router.navigate([this.convertStateToRoute('app.dmtype.dmtypeactivation')]);
                 }
             }
         };

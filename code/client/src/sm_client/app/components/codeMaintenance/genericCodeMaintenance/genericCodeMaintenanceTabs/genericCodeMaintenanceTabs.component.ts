@@ -39,4 +39,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 		return (!tabInfo.isVisible || tabInfo.isVisible());
 	}
 
+	convertStateToRoute(state: string): string {
+		return this.navigationService.getRouteForState(state);
+	}
+
 }

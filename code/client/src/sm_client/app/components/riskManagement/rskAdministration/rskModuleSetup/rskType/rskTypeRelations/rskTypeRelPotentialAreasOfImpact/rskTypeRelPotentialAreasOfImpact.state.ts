@@ -13,7 +13,7 @@ import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfIm
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfIm
 // this.router.navigate(['/rsktyperelpotentialareasofimpact'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelPotentialAreasOfImpact')])
+// this.router.navigate([this.convertStateToRoute('rskTypeRelPotentialAreasOfImpact')])

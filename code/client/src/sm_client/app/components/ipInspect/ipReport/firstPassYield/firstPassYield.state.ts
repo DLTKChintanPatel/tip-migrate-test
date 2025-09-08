@@ -14,7 +14,7 @@ import {FirstPassYield} from './firstPassYield.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {FirstPassYield} from './firstPassYield.component';
 // this.router.navigate(['/firstpassyield'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('firstPassYield')])
+// this.router.navigate([this.convertStateToRoute('firstPassYield')])

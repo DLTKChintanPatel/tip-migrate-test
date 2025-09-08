@@ -13,7 +13,7 @@ import {PlanningTypeQuery} from './planningTypeQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {PlanningTypeQuery} from './planningTypeQuery.component';
 // this.router.navigate(['/planningtypequery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('planningTypeQuery')])
+// this.router.navigate([this.convertStateToRoute('planningTypeQuery')])

@@ -23,7 +23,7 @@ export const NonTraceableResultState: Ng2StateDeclaration = { // declares that '
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -36,4 +36,4 @@ export const NonTraceableResultState: Ng2StateDeclaration = { // declares that '
 // this.router.navigate(['/nontraceableresult'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NonTraceableResult')])
+// this.router.navigate([this.convertStateToRoute('NonTraceableResult')])

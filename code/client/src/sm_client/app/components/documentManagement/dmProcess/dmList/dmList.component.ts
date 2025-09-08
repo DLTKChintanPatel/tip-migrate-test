@@ -390,7 +390,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

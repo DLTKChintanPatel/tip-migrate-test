@@ -1331,7 +1331,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     navigateToInstruction(params: any): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')], { queryParams: params });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeinstructions')], { queryParams: params });
     }
 
     changeSelectedRow(): void {

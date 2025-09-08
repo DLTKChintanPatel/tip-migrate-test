@@ -167,6 +167,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]);
+        this.router.navigate([this.convertStateToRoute('app.ricommoncriteria.ricommoncriteriadetail')]);
     }
 }

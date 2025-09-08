@@ -14,7 +14,7 @@ import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 // this.router.navigate(['/pmrcorrectiveaction'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('PmrCorrectiveAction')])
+// this.router.navigate([this.convertStateToRoute('PmrCorrectiveAction')])

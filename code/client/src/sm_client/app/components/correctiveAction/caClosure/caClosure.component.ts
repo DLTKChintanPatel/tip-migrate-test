@@ -119,7 +119,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -127,14 +127,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.setLanguageFromUiConfiguration();
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+			this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			this.domain.clearMemoText();
 			this.activate();
 		});
@@ -159,7 +159,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_REASSIGNED", () => {
-			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+			this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 		});
 
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -167,7 +167,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
 			this.domain.clearMemoText();
 			this.activate();
         });
@@ -1441,7 +1441,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1583,5 +1583,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		return false;
 	}
+
+    /**
+     * Convert UI-Router state names to Angular Router paths
+     * Converts dots to slashes following the directive pattern
+     */
+    protected convertStateToRoute(stateName: string): string {
+        if (!stateName) return '';
+        
+        // Convert dots to slashes and ensure it starts with /
+        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
+    }
 
 }// Missing CommonModule export

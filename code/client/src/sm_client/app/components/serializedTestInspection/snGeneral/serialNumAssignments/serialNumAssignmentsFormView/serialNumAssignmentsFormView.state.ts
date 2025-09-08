@@ -13,7 +13,7 @@ import {SerialNumAssignmentsFormView} from './serialNumAssignmentsFormView.compo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {SerialNumAssignmentsFormView} from './serialNumAssignmentsFormView.compo
 // this.router.navigate(['/serialnumassignmentsformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('SerialNumAssignmentsFormView')])
+// this.router.navigate([this.convertStateToRoute('SerialNumAssignmentsFormView')])

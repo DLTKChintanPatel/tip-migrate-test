@@ -13,7 +13,7 @@ import {GlobalProductParametersActivationComponent} from './globalProductParamet
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {GlobalProductParametersActivationComponent} from './globalProductParamet
 // this.router.navigate(['/globalproductparametersactivation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('globalProductParametersActivation')])
+// this.router.navigate([this.convertStateToRoute('globalProductParametersActivation')])

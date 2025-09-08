@@ -13,7 +13,7 @@ import {CaHumanFactoryCategoryQuery} from './caHumanFactoryCategoryQuery.compone
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CaHumanFactoryCategoryQuery} from './caHumanFactoryCategoryQuery.compone
 // this.router.navigate(['/cahumanfactorycategoryquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caHumanFactoryCategoryQuery')])
+// this.router.navigate([this.convertStateToRoute('caHumanFactoryCategoryQuery')])

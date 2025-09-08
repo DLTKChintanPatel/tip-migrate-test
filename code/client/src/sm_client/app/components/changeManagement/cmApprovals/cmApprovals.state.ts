@@ -13,7 +13,7 @@ import { CmApprovalsComponent } from "./cmApprovals.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CmApprovalsComponent } from "./cmApprovals.component";
 // this.router.navigate(['/cmapprovals'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmApprovals')])
+// this.router.navigate([this.convertStateToRoute('cmApprovals')])

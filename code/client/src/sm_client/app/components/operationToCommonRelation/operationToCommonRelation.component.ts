@@ -99,7 +99,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     }
 
     navToRelTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]);
+        this.router.navigate([this.convertStateToRoute('app.operationtocommonrelation.operationtocommoncriteria')]);
     }
 
 }

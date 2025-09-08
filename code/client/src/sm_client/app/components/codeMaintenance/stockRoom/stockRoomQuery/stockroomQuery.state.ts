@@ -13,7 +13,7 @@ import {StockroomQuery} from './stockroomQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {StockroomQuery} from './stockroomQuery.component';
 // this.router.navigate(['/stockroomquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('stockroomQuery')])
+// this.router.navigate([this.convertStateToRoute('stockroomQuery')])

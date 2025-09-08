@@ -145,7 +145,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
-            this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
+            this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
         
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -155,7 +155,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
-            //this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            //this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 
@@ -1214,7 +1214,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     navigateToRouteTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute')]);
+        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute')]);
     }
 
     canAddToPlan(): boolean {

@@ -87,7 +87,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -383,7 +383,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

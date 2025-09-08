@@ -13,7 +13,7 @@ import {RiPriorityByInspectionFormView} from './riPriorityByInspectionFormView.c
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiPriorityByInspectionFormView} from './riPriorityByInspectionFormView.c
 // this.router.navigate(['/riprioritybyinspectionformview'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByInspectionFormView')])
+// this.router.navigate([this.convertStateToRoute('riPriorityByInspectionFormView')])

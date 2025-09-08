@@ -2228,28 +2228,12 @@ class BaseComponentController {
 
     /**
      * Converts UI-Router state names to Angular routes
+     * Uses NavigationService for comprehensive mapping
      * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
      * @returns Angular route path (e.g., '/app/shop-floor-execution/list')
      */
     protected convertStateToRoute(stateName: string): string {
-        // Convert dots to slashes and handle common state mappings
-        const route = stateName.replace(/\./g, '/');
-        
-        // Handle specific state mappings
-        const mappings: { [key: string]: string } = {
-            'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
-            'app/correctiveaction/caidentification': '/app/corrective-action/identification',
-            'app/auditprocess/auditresult': '/app/audit-process/result',
-            'app/complainthandling/chidentification': '/app/complaint-handling/identification',
-            'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
-            'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-            'app/complainthandling/chclosure': '/app/complaint-handling/closure',
-            'app/nonconformance/ncidentification': '/app/nonconformance/identification',
-            'app/dashboard': '/app/dashboard',
-            'app/riskmanagement/rsklist': '/app/risk-management/list'
-        };
-        
-        return mappings[route] || ('/' + route.replace(/_/g, '-'));
+        return this.navigationService.getRouteForState(stateName);
     }
 }
 

@@ -13,7 +13,7 @@ import { WorkCenterQuery } from './workCenterQuery.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { WorkCenterQuery } from './workCenterQuery.component';
 // this.router.navigate(['/workcenterquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workCenterQuery')])
+// this.router.navigate([this.convertStateToRoute('workCenterQuery')])

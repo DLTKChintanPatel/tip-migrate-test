@@ -18,7 +18,7 @@ import { MdRoutingComponent } from "./mdRouting.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -31,4 +31,4 @@ import { MdRoutingComponent } from "./mdRouting.component";
 // this.router.navigate(['/mdrouting'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdRouting')])
+// this.router.navigate([this.convertStateToRoute('mdRouting')])

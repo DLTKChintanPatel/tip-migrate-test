@@ -13,7 +13,7 @@ import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component
 // this.router.navigate(['/catyperelcorrectiveaction'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeRelCorrectiveAction')])
+// this.router.navigate([this.convertStateToRoute('caTypeRelCorrectiveAction')])

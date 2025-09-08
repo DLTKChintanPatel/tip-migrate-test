@@ -285,7 +285,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickIPInspectRecordDetail(row: WOIPRecordsExtendedDTO): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect')], { queryParams: { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } } });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect')], { queryParams: { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } } });
     }
 
     clickTestInspectRecordDetail(row: WOTIRecordsExtendedDTO): void {
@@ -294,11 +294,11 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickNonconformance(row: WONCRecordsDTO): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": row.ncsn } });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": row.ncsn } });
     }
 
     clickTraceableConfiguration(row: WOTCRecordsDTO) {
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: { "ulsn": row.ulsn }  });
+        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: { "ulsn": row.ulsn }  });
     }
 
 }

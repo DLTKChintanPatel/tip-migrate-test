@@ -114,6 +114,12 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        // Convert UI-Router state format to Angular Router paths
+        // app.suppliermaster.smgeneral -> /app/suppliermaster/smgeneral
+        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.navigationService.getCurrentState().name;
@@ -168,7 +174,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             }
         });
@@ -186,7 +192,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
                 }
             }
         });
@@ -1563,7 +1569,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         } else if (this.domain.currentSupplierNumber) {
             this.loadGVendor();
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]);
+            this.router.navigate([this.convertStateToRoute('app.suppliermaster.supplierquery')]);
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
@@ -1611,7 +1617,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
+                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

@@ -13,7 +13,7 @@ import {RiPriorityByPartNumberList} from './riPriorityByPartNumberList.component
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiPriorityByPartNumberList} from './riPriorityByPartNumberList.component
 // this.router.navigate(['/riprioritybypartnumberlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPartNumberList')])
+// this.router.navigate([this.convertStateToRoute('riPriorityByPartNumberList')])

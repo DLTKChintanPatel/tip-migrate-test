@@ -17,6 +17,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import * as lodash from 'lodash';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
@@ -68,7 +69,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
 
     @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-    constructor(public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService, router: Router) {
+    constructor(public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService, 
+        public navigationService: NavigationService, router: Router) {
         super( "riFai", riFaiDomain, tipSharedService, riFaiService, router);
         this.domain = riFaiDomain;
     }
@@ -173,7 +175,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
                 this.domain.currentRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
+                this.router.navigate([this.convertStateToRoute('app.rifai.rifaiquery')]);
             } else {
                 this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
@@ -195,7 +197,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.isNewRecord = true;
             this.domain.siteCodeList = [];
-            this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]);
+            this.router.navigate([this.convertStateToRoute('app.rifai.rifaiinspect')]);
         }
     }
 
@@ -229,9 +231,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                             this.domain.riFaiListIdx = -1;
                             this.domain.selectedRow = null;
                             if ( this.domain.riFaiListData.length > 0 ) {
-                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]);
+                                this.router.navigate([this.convertStateToRoute('app.rifai.rifailist')]);
                             } else {
-                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]);
+                                this.router.navigate([this.convertStateToRoute('app.rifai.rifaiquery')]);
                             }
                         }
                     } else {

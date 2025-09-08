@@ -77,7 +77,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             this.activate();
         } );
     }

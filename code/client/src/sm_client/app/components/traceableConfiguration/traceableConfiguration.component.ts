@@ -75,7 +75,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.router.navigate([this.navigationService.getRouteForState(stateUrl)]);
+            this.router.navigate([this.convertStateToRoute(stateUrl)]);
         }
     }
    

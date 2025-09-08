@@ -13,7 +13,7 @@ import { SmAssociatedDocumentsComponent } from './smAssociatedDocuments.componen
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SmAssociatedDocumentsComponent } from './smAssociatedDocuments.componen
 // this.router.navigate(['/smassociateddocuments'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smAssociatedDocuments')])
+// this.router.navigate([this.convertStateToRoute('smAssociatedDocuments')])

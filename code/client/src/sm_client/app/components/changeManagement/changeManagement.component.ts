@@ -446,7 +446,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
+                    this.router.navigate([this.convertStateToRoute('app.changemanagement.cmlist')]);
                 }
             }
         });
@@ -731,7 +731,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
+                this.router.navigate([this.convertStateToRoute('app.changemanagement.cmlist')]);
             }
         });
     }

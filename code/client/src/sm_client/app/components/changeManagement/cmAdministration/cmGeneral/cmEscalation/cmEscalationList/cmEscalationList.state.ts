@@ -13,7 +13,7 @@ import {CmEscalationList} from './cmEscalationList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {CmEscalationList} from './cmEscalationList.component';
 // this.router.navigate(['/cmescalationlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmEscalationList')])
+// this.router.navigate([this.convertStateToRoute('cmEscalationList')])

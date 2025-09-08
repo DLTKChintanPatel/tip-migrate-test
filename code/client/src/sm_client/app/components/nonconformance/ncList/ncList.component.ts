@@ -1036,7 +1036,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                         this.getClockState();
                                     }
                                     setTimeout(() => {
-                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
+                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
                                     }, 100);
                                 });
                             });

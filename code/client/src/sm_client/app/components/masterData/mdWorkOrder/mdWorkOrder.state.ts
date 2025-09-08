@@ -18,7 +18,7 @@ import { MdWorkOrderComponent } from "./mdWorkOrder.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -31,4 +31,4 @@ import { MdWorkOrderComponent } from "./mdWorkOrder.component";
 // this.router.navigate(['/mdworkorder'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdWorkOrder')])
+// this.router.navigate([this.convertStateToRoute('mdWorkOrder')])

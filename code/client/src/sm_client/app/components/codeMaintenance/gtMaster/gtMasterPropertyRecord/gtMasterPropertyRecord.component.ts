@@ -105,7 +105,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -118,11 +118,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -131,7 +131,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         } );
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -143,7 +143,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
         });
     }
 
@@ -164,6 +164,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         if (lang) {
             this.vari = [ lang ];
         }
+    }
+
+    protected convertStateToRoute(state: string): string {
+        if (!state) return '';
+        return state.replace(/^app\./, '/').replace(/\./g, '/');
     }
 
     activate() {
@@ -282,7 +287,6 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.updateViews();
-        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]);
         // super.navigateToPage('chlist');
     }
 

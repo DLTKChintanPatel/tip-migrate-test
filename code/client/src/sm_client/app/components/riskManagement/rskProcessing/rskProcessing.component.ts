@@ -678,7 +678,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]);
+        this.router.navigate([this.convertStateToRoute('app.riskmanagement.rsktaskplan')]);
     }
 
     disableTaskPlanButton(): boolean {

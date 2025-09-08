@@ -13,7 +13,7 @@ import {RiPriorityByPoLineNumberList} from './riPriorityByPoLineNumberList.compo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {RiPriorityByPoLineNumberList} from './riPriorityByPoLineNumberList.compo
 // this.router.navigate(['/riprioritybypolinenumberlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPoLineNumberList')])
+// this.router.navigate([this.convertStateToRoute('riPriorityByPoLineNumberList')])

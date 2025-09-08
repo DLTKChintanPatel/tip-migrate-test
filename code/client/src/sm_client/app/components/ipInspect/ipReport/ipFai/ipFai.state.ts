@@ -14,7 +14,7 @@ import {IpFai} from './ipFai.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {IpFai} from './ipFai.component';
 // this.router.navigate(['/ipfai'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipFai')])
+// this.router.navigate([this.convertStateToRoute('ipFai')])

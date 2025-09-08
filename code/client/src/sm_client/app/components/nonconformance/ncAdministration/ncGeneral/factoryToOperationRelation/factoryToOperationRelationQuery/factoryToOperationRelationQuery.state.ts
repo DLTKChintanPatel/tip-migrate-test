@@ -13,7 +13,7 @@ import {FactoryToOperationRelationQuery} from './factoryToOperationRelationQuery
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {FactoryToOperationRelationQuery} from './factoryToOperationRelationQuery
 // this.router.navigate(['/factorytooperationrelationquery'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('factoryToOperationRelationQuery')])
+// this.router.navigate([this.convertStateToRoute('factoryToOperationRelationQuery')])

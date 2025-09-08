@@ -171,7 +171,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
+                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false;
                     }

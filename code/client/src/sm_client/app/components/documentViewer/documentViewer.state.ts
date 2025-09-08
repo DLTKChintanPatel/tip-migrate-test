@@ -14,7 +14,7 @@ import {DocumentViewer} from './documentViewer.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {DocumentViewer} from './documentViewer.component';
 // this.router.navigate(['/documentviewer'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('documentViewer')])
+// this.router.navigate([this.convertStateToRoute('documentViewer')])

@@ -13,7 +13,7 @@ import { TraceableConfiguration } from "../../traceableConfiguration/traceableCo
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { TraceableConfiguration } from "../../traceableConfiguration/traceableCo
 // this.router.navigate(['/sfetraceableconfiguration'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableConfiguration')])
+// this.router.navigate([this.convertStateToRoute('sfeTraceableConfiguration')])

@@ -20,7 +20,7 @@ import { NcDispositionComponent } from "./ncDisposition.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -33,4 +33,4 @@ import { NcDispositionComponent } from "./ncDisposition.component";
 // this.router.navigate(['/ncdisposition'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NcDisposition')])
+// this.router.navigate([this.convertStateToRoute('NcDisposition')])

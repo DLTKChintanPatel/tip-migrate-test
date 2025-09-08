@@ -14,7 +14,7 @@ import {CaReportsActionPending} from './caReportsActionPending.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {CaReportsActionPending} from './caReportsActionPending.component';
 // this.router.navigate(['/careportsactionpending'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caReportsActionPending')])
+// this.router.navigate([this.convertStateToRoute('caReportsActionPending')])

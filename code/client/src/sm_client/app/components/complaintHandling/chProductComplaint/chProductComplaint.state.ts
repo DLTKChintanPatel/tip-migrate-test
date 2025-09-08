@@ -16,7 +16,7 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
 // this.router.navigate(['/chproductcomplaint'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chProductComplaint')])
+// this.router.navigate([this.convertStateToRoute('chProductComplaint')])

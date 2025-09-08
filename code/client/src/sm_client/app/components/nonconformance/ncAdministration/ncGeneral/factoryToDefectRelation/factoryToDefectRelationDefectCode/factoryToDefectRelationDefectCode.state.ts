@@ -13,7 +13,7 @@ import {FactoryToDefectRelationDefectCode} from './factoryToDefectRelationDefect
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {FactoryToDefectRelationDefectCode} from './factoryToDefectRelationDefect
 // this.router.navigate(['/factorytodefectrelationdefectcode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('factoryToDefectRelationDefectCode')])
+// this.router.navigate([this.convertStateToRoute('factoryToDefectRelationDefectCode')])

@@ -169,7 +169,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     let goingToStateParams = transitionInfo.goingToStateParams;
                     TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
+                        this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
                     });
                     doLogout = false;
                 } else {

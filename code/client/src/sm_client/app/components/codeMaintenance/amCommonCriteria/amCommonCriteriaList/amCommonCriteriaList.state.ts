@@ -13,7 +13,7 @@ import {AmCommonCriteriaList} from './amCommonCriteriaList.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {AmCommonCriteriaList} from './amCommonCriteriaList.component';
 // this.router.navigate(['/amcommoncriterialist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amCommonCriteriaList')])
+// this.router.navigate([this.convertStateToRoute('amCommonCriteriaList')])

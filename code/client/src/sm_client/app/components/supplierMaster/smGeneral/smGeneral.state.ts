@@ -13,7 +13,7 @@ import { SmGeneralComponent } from "./smGeneral.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { SmGeneralComponent } from "./smGeneral.component";
 // this.router.navigate(['/smgeneral'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smGeneral')])
+// this.router.navigate([this.convertStateToRoute('smGeneral')])

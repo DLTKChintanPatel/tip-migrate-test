@@ -13,7 +13,7 @@ import { DmRelease } from "./dmRelease.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { DmRelease } from "./dmRelease.component";
 // this.router.navigate(['/dmrelease'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dmRelease')])
+// this.router.navigate([this.convertStateToRoute('dmRelease')])

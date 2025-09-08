@@ -13,7 +13,7 @@ import {GlobalProductParametersCommentComponent} from './globalProductParameters
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {GlobalProductParametersCommentComponent} from './globalProductParameters
 // this.router.navigate(['/globalproductparameterscomment'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('globalProductParametersComment')])
+// this.router.navigate([this.convertStateToRoute('globalProductParametersComment')])

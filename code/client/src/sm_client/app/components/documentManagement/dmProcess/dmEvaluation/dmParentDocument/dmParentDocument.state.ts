@@ -18,7 +18,7 @@ import { DmParentDocumentComponent } from "./dmParentDocument.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -31,4 +31,4 @@ import { DmParentDocumentComponent } from "./dmParentDocument.component";
 // this.router.navigate(['/dmparentdocument'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('dmParentDocument')])
+// this.router.navigate([this.convertStateToRoute('dmParentDocument')])

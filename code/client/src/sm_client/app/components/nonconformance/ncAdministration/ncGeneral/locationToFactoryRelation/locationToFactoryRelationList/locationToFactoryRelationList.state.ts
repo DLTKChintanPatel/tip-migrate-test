@@ -13,7 +13,7 @@ import { LocationToFactoryRelationListComponent } from './locationToFactoryRelat
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { LocationToFactoryRelationListComponent } from './locationToFactoryRelat
 // this.router.navigate(['/locationtofactoryrelationlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('locationToFactoryRelationList')])
+// this.router.navigate([this.convertStateToRoute('locationToFactoryRelationList')])

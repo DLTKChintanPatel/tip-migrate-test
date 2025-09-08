@@ -17,7 +17,7 @@ import { MdManufacturingPlanListComponent } from "./mdManufacturingPlanList.comp
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -30,4 +30,4 @@ import { MdManufacturingPlanListComponent } from "./mdManufacturingPlanList.comp
 // this.router.navigate(['/mdmanufacturingplanlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('mdManufacturingPlanList')])
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanList')])

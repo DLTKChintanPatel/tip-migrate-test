@@ -13,7 +13,7 @@ import {ProgramToProjectRelationProjectCode} from './programToProjectRelationPro
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import {ProgramToProjectRelationProjectCode} from './programToProjectRelationPro
 // this.router.navigate(['/programtoprojectrelationprojectcode'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('programToProjectRelationProjectCode')])
+// this.router.navigate([this.convertStateToRoute('programToProjectRelationProjectCode')])

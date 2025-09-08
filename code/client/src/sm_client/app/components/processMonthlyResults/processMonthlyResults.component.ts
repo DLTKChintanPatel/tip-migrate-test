@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
     selector: 'process-monthly-results',
     templateUrl: './processMonthlyResults.html',
@@ -47,7 +48,7 @@ export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController
         this.commodityFindForm.componentSetter(e);
     }
     constructor(processMonthlyResultsService: ProcessMonthlyResultsService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService, protected router: Router) {
+                tipSharedService: TipSharedService, public navigationService: NavigationService, protected router: Router) {
         super("processmonthlyresults", processMonthlyResultsDomain, tipSharedService, router);
 
         this.domain = processMonthlyResultsDomain;

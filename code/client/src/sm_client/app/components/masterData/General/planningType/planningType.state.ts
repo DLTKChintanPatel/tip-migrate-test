@@ -14,7 +14,7 @@ import { PlanningType }  from './planningType.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { PlanningType }  from './planningType.component';
 // this.router.navigate(['/planningtype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('planningType')])
+// this.router.navigate([this.convertStateToRoute('planningType')])

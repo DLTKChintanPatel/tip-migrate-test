@@ -148,7 +148,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 self.domain.setSupplierReadOnly(false);
                 self.isSmViewOnly = !self.userCanEdit;
                 if (self.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
+                    this.router.navigate([this.convertStateToRoute(self.stateName)]).then(() => window.location.reload());
                 }
             }
             self.loadSurveyResults();
@@ -1062,7 +1062,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }

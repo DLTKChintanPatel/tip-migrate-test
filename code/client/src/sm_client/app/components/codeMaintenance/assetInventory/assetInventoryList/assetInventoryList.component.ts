@@ -150,7 +150,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     cancelChanges() {
         this.domain.newRecord = false;
-        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
     }
 
     removeNewRow() {
@@ -506,7 +506,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
-                                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
+                                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                 }
                             });
                         return false;

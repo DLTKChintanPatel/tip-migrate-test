@@ -14,7 +14,7 @@ import {RskProcessReportType} from './rskProcessReportType.component';
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import {RskProcessReportType} from './rskProcessReportType.component';
 // this.router.navigate(['/rskprocessreporttype'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskProcessReportType')])
+// this.router.navigate([this.convertStateToRoute('rskProcessReportType')])

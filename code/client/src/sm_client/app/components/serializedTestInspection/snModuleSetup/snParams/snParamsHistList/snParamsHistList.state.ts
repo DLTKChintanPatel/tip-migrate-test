@@ -16,7 +16,7 @@ import { SnParamsHistList } from "./snParamsHistList.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -29,4 +29,4 @@ import { SnParamsHistList } from "./snParamsHistList.component";
 // this.router.navigate(['/snparamshistlist'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsHistList')])
+// this.router.navigate([this.convertStateToRoute('snParamsHistList')])

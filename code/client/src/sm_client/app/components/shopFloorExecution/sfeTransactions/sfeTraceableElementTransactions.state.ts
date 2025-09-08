@@ -14,7 +14,7 @@ import { TraceableElementTransactions } from "../../serializedTestInspection/snG
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { TraceableElementTransactions } from "../../serializedTestInspection/snG
 // this.router.navigate(['/sfetransactions'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableElementTransactions')])
+// this.router.navigate([this.convertStateToRoute('sfeTraceableElementTransactions')])

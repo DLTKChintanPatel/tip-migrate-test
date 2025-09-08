@@ -13,7 +13,7 @@ import { CaTypeActivation } from "./activation.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { CaTypeActivation } from "./activation.component";
 // this.router.navigate(['/activation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeActivation')])
+// this.router.navigate([this.convertStateToRoute('caTypeActivation')])

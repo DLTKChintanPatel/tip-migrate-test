@@ -79,7 +79,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-					this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftlist')]);
+					this.router.navigate([this.convertStateToRoute('app.codemaintenance.workshift.workshiftlist')]);
                 }
             });
     }

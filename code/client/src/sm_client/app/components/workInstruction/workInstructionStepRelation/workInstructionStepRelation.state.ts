@@ -14,7 +14,7 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 // Navigation usage: // this.router.navigate(['/workinstructionsteprelation'])
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('WorkInstructionStepRelation')])
+// this.router.navigate([this.convertStateToRoute('WorkInstructionStepRelation')])

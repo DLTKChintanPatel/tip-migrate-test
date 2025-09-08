@@ -19,7 +19,7 @@ import { ConfigurationInterfaceComponent } from "./configurationInterface.compon
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -32,4 +32,4 @@ import { ConfigurationInterfaceComponent } from "./configurationInterface.compon
 // this.router.navigate(['/configurationinterface'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('configurationInterface')])
+// this.router.navigate([this.convertStateToRoute('configurationInterface')])

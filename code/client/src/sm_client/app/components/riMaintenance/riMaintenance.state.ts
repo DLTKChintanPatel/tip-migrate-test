@@ -14,7 +14,7 @@ import { RiMaintenanceComponent } from "./riMaintenance.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -27,4 +27,4 @@ import { RiMaintenanceComponent } from "./riMaintenance.component";
 // this.router.navigate(['/rimaintenance'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiMaintenance')])
+// this.router.navigate([this.convertStateToRoute('RiMaintenance')])

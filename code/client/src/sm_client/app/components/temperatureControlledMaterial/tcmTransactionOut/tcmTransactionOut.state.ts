@@ -13,7 +13,7 @@ import { TcmTransactionOutComponent } from "./tcmTransactionOut.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { TcmTransactionOutComponent } from "./tcmTransactionOut.component";
 // this.router.navigate(['/tcmtransactionout'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tcmTransactionOut')])
+// this.router.navigate([this.convertStateToRoute('tcmTransactionOut')])

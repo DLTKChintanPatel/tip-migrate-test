@@ -13,7 +13,7 @@ import { ChToNcRelation } from "./chToNcRelation.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -26,4 +26,4 @@ import { ChToNcRelation } from "./chToNcRelation.component";
 // this.router.navigate(['/chtoncrelation'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chToNcRelation')])
+// this.router.navigate([this.convertStateToRoute('chToNcRelation')])

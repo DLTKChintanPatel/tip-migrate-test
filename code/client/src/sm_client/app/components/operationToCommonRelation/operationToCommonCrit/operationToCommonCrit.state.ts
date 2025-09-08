@@ -15,7 +15,7 @@ export const OperationToCommonCritState: Ng2StateDeclaration = { // declares tha
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy compatibility: this.convertStateToRoute(stateName)
 
 // Angular Router equivalent:
 // {
@@ -28,4 +28,4 @@ export const OperationToCommonCritState: Ng2StateDeclaration = { // declares tha
 // this.router.navigate(['/operationtocommoncriteria'])
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('OperationToCommonCrit')])
+// this.router.navigate([this.convertStateToRoute('OperationToCommonCrit')])
