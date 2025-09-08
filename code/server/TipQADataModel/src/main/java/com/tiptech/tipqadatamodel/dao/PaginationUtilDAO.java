@@ -721,7 +721,17 @@ public class PaginationUtilDAO extends BaseDAO {
                 // Handle NULL values properly in case-insensitive sorting
                 columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
             }
-            sql.append(columnExpression + " " + sortOrder + "\n");
+            sql.append(columnExpression + " " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
+            sql.append("\n");
         } else {
             List<String> sortColStrList = new ArrayList<>();
             for (int idx = 0; idx < sortingColumn.size(); idx++) {
@@ -746,6 +756,15 @@ public class PaginationUtilDAO extends BaseDAO {
                 sql.append(concatExpression);
             }
             sql.append(" " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior  
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
         }
         return sql.toString();
     }
