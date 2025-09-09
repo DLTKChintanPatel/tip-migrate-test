@@ -1134,6 +1134,56 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
     ]
   },
   
+  // APQ Escalation routes
+  {
+    path: 'apqescalation',
+    loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation),
+    children: [
+      {
+        path: 'apqescalationlist',
+        loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+      },
+      {
+        path: 'apqescalationquery',
+        loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+      },
+      {
+        path: 'apqescalationresult',
+        loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+      }
+    ]
+  },
+
+  // APQ Notification Template routes
+  {
+    path: 'apqnotificationtemplate',
+    loadComponent: () => import('./components/advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.component').then(m => m.ApqNotificationTemplate)
+  },
+
+  // APQ Process Report Type routes
+  {
+    path: 'apqprocessreporttype',
+    loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.component').then(m => m.ApqProcessReportType),
+    children: [
+      {
+        path: 'apqprocessreporttypebodyandclosing',
+        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeBodyAndClosing/apqProcessReportTypeBodyAndClosing.component').then(m => m.ApqProcessReportTypeBodyAndClosing)
+      },
+      {
+        path: 'apqprocessreporttypegeneral',
+        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeGeneral/apqProcessReportTypeGeneral.component').then(m => m.ApqProcessReportTypeGeneral)
+      },
+      {
+        path: 'apqprocessreporttypeintroduction',
+        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeIntroduction/apqProcessReportTypeIntroduction.component').then(m => m.ApqProcessReportTypeIntroduction)
+      },
+      {
+        path: 'apqprocessreporttypelist',
+        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeList/apqProcessReportTypeList.component').then(m => m.ApqProcessReportTypeList)
+      }
+    ]
+  },
+  
   // APQ Type routes
   {
     path: 'apqtype', 
