@@ -131,7 +131,7 @@ loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.
         children: [
           {
             path: 'apqtrackingreport',
-            loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReportComponent)
+            loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
           }
         ]
       },
