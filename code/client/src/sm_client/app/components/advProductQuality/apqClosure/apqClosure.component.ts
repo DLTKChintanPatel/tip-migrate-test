@@ -16,7 +16,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { AdvProductQualityDomain, ExtendedApqRecord } from '../advProductQuality.domain';
 import { AdvProductQualityService } from '../advProductQuality.svc';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
@@ -43,7 +43,12 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         CommonModule,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipInfoDrilldownComponent
     ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
