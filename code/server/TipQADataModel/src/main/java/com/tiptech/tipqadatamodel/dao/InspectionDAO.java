@@ -80,8 +80,13 @@ import jakarta.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
-import java.util.*;
-import java.util.function.BinaryOperator;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Iterator;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
@@ -1439,7 +1444,7 @@ public class InspectionDAO extends BaseDAO {
         return getIpTransactionData ( businessUnit, ipsn, sessionFactory.getCurrentSession());
     }
 
-    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn , Session session) {
+    public List<IpTransact> getIpTransactionData (List<String> businessUnit, List<Long> ipsn , Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "ipsn", ipsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));

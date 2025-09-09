@@ -1332,26 +1332,6 @@ public class NonconformanceListDAO extends BaseDAO {
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
-    public BinaryOperator<String> getNcAdditionalFilterApplier() {
-        return (currentCteName, newCteName) -> String.format("""
-        
-        %s AS (
-            SELECT RankedQuery.* FROM (
-                SELECT alias.*,
-                    CASE
-                    WHEN 'T' = :showLine THEN 1
-                    ELSE
-                        ROW_NUMBER() OVER (
-                            PARTITION BY alias.NCSN
-                            ORDER BY alias.NCSN
-                        )
-                    END rn
-                FROM %s alias
-            ) RankedQuery
-            WHERE RankedQuery.rn = 1
-        )
-        """, newCteName, currentCteName);
-    }
 
     private String getCompositeKeyExpression(Boolean showLine) {
         List<String> pkList = new ArrayList<>();

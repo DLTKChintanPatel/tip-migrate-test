@@ -82,7 +82,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
-    dataGrid: GridComponent;
     riSetup: RiSetup;
     riPwAdmin: RiPwadmin; // SI
     riPwadmin: RiPwadmin; // RI
