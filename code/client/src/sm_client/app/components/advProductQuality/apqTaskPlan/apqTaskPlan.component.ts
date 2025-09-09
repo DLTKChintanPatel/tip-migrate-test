@@ -202,7 +202,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();
         this.initializeScreen(false);
-        this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+        
+        // Check if vari exists before using it in grid configuration
+        if (this.vari) {
+            this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+        } else {
+            // Wait for language to be ready, then initialize
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+            });
+        }
     }
 
     initializeScreen(loadGridData: boolean) {
@@ -936,8 +946,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (dataGrid) {
             dataGrid.deselectAll();
         }
-        this.apqTaskCodeGridConfig = this.getApqTaskCodeGridConfig();
-        showModal('#ApqTaskCodeModal');
+        const gridConfig = this.getApqTaskCodeGridConfig();
+        if (gridConfig) {
+            this.apqTaskCodeGridConfig = gridConfig;
+            showModal('#ApqTaskCodeModal');
+        } else {
+            console.warn('Unable to open APQ Task Code Modal - language variables not loaded');
+            return;
+        }
         if (this.apqTaskCodeGridData && this.apqTaskCodeGridData.length > 0) {
             dataGrid.selectRows([this.apqTaskCodeGridData[0]], false ).then(() => {
                 setTimeout(()=> {
@@ -949,6 +965,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getApqTaskCodeGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTaskCodeGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for APQ Task Code Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
             "mode": "multiple",
@@ -1124,8 +1147,16 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     // Task Plan Template Grid Section
     openTaskPlanTemplateGrid() {
         if (this.taskPlanTemplateUpper.length == 0) {
-            this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-            this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+            const upperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+            const lowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+            
+            if (!upperGridConfig || !lowerGridConfig) {
+                console.warn('Unable to initialize Task Plan Template Grid - language variables not loaded');
+                return;
+            }
+            
+            this.taskPlanTemplateUpperGridConfig = upperGridConfig;
+            this.taskPlanTemplateLowerGridConfig = lowerGridConfig;
             let params: GTaskPLanTemplateListRequestDTO = {
                 "RStatus":      "A",
                 "appliesToAPQ": "T",
@@ -1146,6 +1177,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getTaskPlanTemplateUpperGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for Task Plan Template Upper Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1162,6 +1200,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getTaskPlanTemplateLowerGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for Task Plan Template Lower Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         gridConfig.paging = {
             "pageSize": 5
