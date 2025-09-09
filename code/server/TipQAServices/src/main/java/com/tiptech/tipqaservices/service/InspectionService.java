@@ -135,6 +135,7 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcForLotCertLetterReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -7287,19 +7288,19 @@ public class InspectionService {
 
     private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList) throws Exception {
 
-        long ipsn = Long.valueOf(rec.getSn());
+        long ipsn = Long.parseLong(rec.getSn());
         IpRecord ipRecord = inspectionDAO.getIpRecord(rec.getBusinessUnit(), ipsn);
         IpType ipTypeObj = null;
         if (ipRecord != null) {
             ipTypeObj = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         }
 
-        if (printAttach && ipRecord.getAttachmentGrp() > 0) {
+        if (printAttach && !isNull(ipRecord) && ipRecord.getAttachmentGrp() > 0) {
             AttachmentRequestDTO attachReq = new AttachmentRequestDTO("IP", "A", ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit());
             reportService.getAttachmentList(attachMgr, attachReq, true);
         }
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("partNumber", rec.getPartNumber());
         parameters.put("partDesc", rec.getPartDesc());
         parameters.put("serialNum", rec.getSerialNum());
@@ -7325,25 +7326,21 @@ public class InspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
-        String faiScopeText = reportService.getTextForReport(rec.getFaiScopeMtsn(), rec.getBusinessUnit(), true, "IP", "A");
-
-        parameters.put("f1Comments", removeTrailingBrTagsFromText(faiScopeText));
+        parameters.put("f1Comments", reportService.getPrintableMemoTextDtoFromMtsn("IP", rec.getBusinessUnit(), rec.getFaiScopeMtsn()));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
         parameters.put("form1Source", form1Source);
 
+        List<MemoTextForReportDTO> f2CommentsContent = null;
+        if (!isNull(ipRecord)) {
+            f2CommentsContent = reportService.getPrintableMemoTextDtoFromMtsn("IP", ipRecord.getBusinessUnit(), ipRecord.getLotResultMtsn());
+        }
+        parameters.put("f2Comments", f2CommentsContent);
+
         List<IpResult> ipResultList = inspectionDAO.getIpResultList ( rec.getBusinessUnit(), ipsn );
         List<as9102form2DTO> form2List = new ArrayList<>();
         List<as9102form3DTO> form3List = new ArrayList<>();
-
-        String memoText = "";
-        if (ipRecord.getLotResultMtsn() != null && ipRecord.getLotResultMtsn() > 0) {
-            MemoRequestDTO memoReq = new MemoRequestDTO("IP", null, ipRecord.getLotResultMtsn(), ipRecord.getBusinessUnit());
-            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, ipRecord.getBusinessUnit());
-            memoText = memoDTO.getMemoHtml();
-        }
-        parameters.put("f2Comments", memoText);
 
         // for items 11 and 12 in form2
         String functionalTest = null;
@@ -7484,10 +7481,7 @@ public class InspectionService {
         JRBeanCollectionDataSource form3Source = new JRBeanCollectionDataSource(form3List);
         parameters.put("form3Source", form3Source);
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-
-        return jasperPrint;
+        return JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
     }
 
     public String getCriteriaFaiReportString(long ipsn, String critDesc, BigDecimal target, IpResult res) {
