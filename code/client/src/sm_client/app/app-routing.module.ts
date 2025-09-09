@@ -127,19 +127,19 @@ loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.
           // Code Maintenance section
           {
             path: 'categorycode',
-            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MdCategoryCode),
+            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MDCategoryCode),
             children: [
               {
                 path: 'categorycodequery',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MdCategoryCodeQuery)
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
               },
               {
                 path: 'categorycodelist',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MdCategoryCodeList)
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MDCategoryCodeList)
               },
               {
                 path: 'categorycodeformview',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MdCategoryCodeFormView)
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MDCategoryCodeFormView)
               }
             ]
           },
