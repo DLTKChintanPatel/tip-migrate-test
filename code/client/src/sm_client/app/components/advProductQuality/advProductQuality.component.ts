@@ -221,22 +221,28 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     canProcessApqRecord() {
+        const record = this.getApqRecordToRead();
         return !this.isEditingRecord() &&
             !this.isScreenReadOnly() &&
+            record &&
             (
                 (this.domain.currentTab == "apqProcessing" && this.canProcessApqRecordOnProcessingTab()) ||
-                (this.domain.currentTab == "apqApproval" && this.getApqRecordToRead().apqStatus == "WA") ||
+                (this.domain.currentTab == "apqApproval" && record.apqStatus == "WA") ||
                 (this.domain.currentTab == "apqClosure" && this.canProcessApqRecordOnClosureTab())
             );
     }
 
     canProcessApqRecordOnProcessingTab() {
-        return (this.getApqRecordToRead().apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T")
-            || (this.getApqRecordToRead().apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T");
+        const record = this.getApqRecordToRead();
+        return record && (
+            (record.apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T") ||
+            (record.apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T")
+        );
     }
 
     canProcessApqRecordOnClosureTab() {
-        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
+        const record = this.getApqRecordToRead();
+        return record && (record.apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(record, this.domain.getApqType()));
     }
 
     saveOrCancelEnabled() {
@@ -674,9 +680,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     navigateToTabBasedOnStatus() {
-        if (this.getApqRecordToRead().apqStatus == "WA") {
+        const record = this.getApqRecordToRead();
+        if (record && record.apqStatus == "WA") {
             this.navigateToApproval();
-        } else if (this.getApqRecordToRead().apqStatus == "WCL") {
+        } else if (record && record.apqStatus == "WCL") {
             this.navigateToClosure();
         }
     }
