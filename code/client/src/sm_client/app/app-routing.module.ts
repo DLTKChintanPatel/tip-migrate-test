@@ -1909,6 +1909,41 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
     loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
   },
 
+  // Missing APQ Administration routes from NavigationService
+  {
+    path: 'codemaintenance',
+    children: [
+      {
+        path: 'mdcategorycode',
+        children: [
+          {
+            path: 'mdcategorycodequery',
+            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
+          }
+        ]
+      },
+      {
+        path: 'mdtaskcode',
+        children: [
+          {
+            path: 'mdtaskcodequery', 
+            loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    path: 'dmtaskplantemplate',
+    children: [
+      {
+        path: 'dmtaskplantemplatequery',
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate)
+      }
+    ]
+  },
+
   // Generic Notification Template
   {
     path: 'genericnotificationtemplate',
