@@ -2611,6 +2611,7 @@ public class ReceivingInspectionService {
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
         session.evict(riRecord);
+        Long originalSrcsn = riRecord.getSrcsn();
         setRiRecordProperties(req, riRecord, riSetup, buList, isFromInterface);
 
         if (req.isInitialize()) {
@@ -2639,6 +2640,11 @@ public class ReceivingInspectionService {
                         riTransactDAO.saveRiTransact(session, rt);
                     }
                 }
+            }
+        } else {
+            boolean srcsnWasSet = !java.util.Objects.equals(originalSrcsn, riRecord.getSrcsn());
+            if (srcsnWasSet && !req.isPreview()) {
+                receivingDAO.saveRiRecord(session, riRecord);
             }
         }
 
@@ -2820,6 +2826,14 @@ public class ReceivingInspectionService {
 
     private void setRiRecordProperties(RICriteriaRequestDTO req, RiRecord riRecord, RiSetup riSetup,
                                        List<String> buList, boolean isFromInterface) {
+        if (req.getSelectedSourceInspection() != null && req.getSelectedSourceInspection() != 0) {
+            RiRecord sourceInspection = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getSelectedSourceInspection(), null);
+            if (sourceInspection != null) {
+                riRecord.setSrcsn(sourceInspection.getRisn());
+                riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
+            }
+        }
+
         if (!req.isPreview() && !req.isInitialize()) {
             return;
         }
@@ -2913,13 +2927,6 @@ public class ReceivingInspectionService {
         riRecord.setStartedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
         riRecord.setInspBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
         riRecord.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
-        if (req.getSelectedSourceInspection() != null && req.getSelectedSourceInspection() != 0) {
-            RiRecord sourceInspection = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getSelectedSourceInspection(), null);
-            if (sourceInspection != null) {
-                riRecord.setSrcsn(sourceInspection.getRisn());
-                riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
-            }
-        }
         if ("T".equals(riRecord.getFromHost()) && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
