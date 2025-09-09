@@ -1405,7 +1405,8 @@ public final class EnumTypes {
         SUPPLIER_RECOVERY_POPUP (78),
         CA_6M_POPUP(81),
         CA_FIVE_WHY_POPUP(82),
-        NC_DEVICE_HISTORY_POPUP(45);
+        NC_DEVICE_HISTORY_POPUP(45),
+        CA_ENVIRONMENTAL_POPUP(56);
 
         private final long value;
         private TIP_POPUPS_TYPES(long value) {

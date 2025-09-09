@@ -51,7 +51,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                 "subElements":          [
                     {
                         "id":                   "personnelId",
-                        "elementType":          "tippopupsearchableinput",
+                        "elementType":          "tippopupsearchableinputwithdescription",
                         "displayLabelID":       "PERSONNEL_ID",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
@@ -59,7 +59,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "personnelId",
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "ngClickEvent":         self.openLoginIdFindForm.bind(self, "personnelId"),
+                        "ngClickEvent":         self.openPersonnelIdFindForm.bind(self, {
+                            "personnelId": "personnelId", 
+                            "firstname": "firstname", 
+                            "lastname": "lastname", 
+                            "workShift": "workShift", 
+                            "jobCode": "jobCode"
+                        }),
                         "cssClass":             "col-sm-6 tip-pop-up-box-width-130px form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-4 margin-b-10",
@@ -111,17 +117,23 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                     },
                     {
                         "id":                   "jobCode",
-                        "elementType":          "tippopupinput",
+                        "elementType":          "tippopupsearchableinputwithdescription",
                         "displayLabelID":       "JOB_CODE",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "jobCode",
+                        "bindValue2":           "jobCodeDesc",
                         "ngChangeEvent":        self.dataModified.bind(self),
+                        "ngClickEvent":         self.openJobCodeFindForm.bind(self, {
+                            "jobCode": "jobCode", 
+                            "jobCodeDesc": "jobCodeDesc"
+                        }),
                         "cssClass":             "col-sm-6 form-control",
                         "cssClassLabel":        "col-sm-5",
-                        "cssClassParent":       "col-sm-6 margin-b-10"
+                        "cssClassParent":       "col-sm-6 margin-b-10",
+                        "iconPosition":         "icon-position-5"
                     },
                     {
                         "id":                   "firstname",
@@ -325,17 +337,23 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                     },
                     {
                         "id":                   "reportedToJobCode",
-                        "elementType":          "tippopupinput",
+                        "elementType":          "tippopupsearchableinputwithdescription",
                         "displayLabelID":       "JOB_CODE",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedToJobCode",
+                        "bindValue2":           "reportedToJobCodeDesc",
                         "ngChangeEvent":        self.dataModified.bind(self),
+                        "ngClickEvent":         self.openJobCodeFindForm.bind(self, {
+                            "jobCode": "reportedToJobCode", 
+                            "jobCodeDesc": "reportedToJobCodeDesc"
+                        }),
                         "cssClass":             "col-sm-6 form-control",
                         "cssClassLabel":        "col-sm-5",
-                        "cssClassParent":       "col-sm-6 margin-b-10"
+                        "cssClassParent":       "col-sm-6 margin-b-10",
+                        "iconPosition":         "icon-position-5"
                     }
                 ]
             },
@@ -356,6 +374,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                             "editable": true,
                             "showCrudButtons": true,
                             "enableNavigation": true,
+                            "autoSave": true,
                             "selectedIndex": 0,
                             "originalGridData": [],
                             "currentGridData": [],
@@ -363,7 +382,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                             "newGridRecord": false,
                             "saveDataDisable": true,
                             "selectedRecordCopy": null,
-                            "selectedRecordIndex": -1,
+                            "editedRecordIndex": -1,
                             "createNewRecord": (self: TipPopupComponent) => ({
                                 personnelId: '',
                                 firstname: '',
@@ -379,7 +398,12 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                                 "firstname": "firstname", 
                                 "lastname": "lastname",
                                 "deptNum": "deptNum"
-                            }
+                            },
+                            "jobCodeFieldMapping": {
+                                "jobCode": "jobCode",
+                                "jobCodeDesc": "jobCodeDesc"
+                            },
+                            "pkFieldName": "caEnvironmentWitnessPk"
                         }
                     }
                 ]
@@ -428,7 +452,9 @@ function getWitnessGridColumns(lang: Map<string, string>): TipGridColumn[] {
             "alignment": 'center',
             "dataField": 'jobCode',
             "caption": lang['JOB_CODE'],
-            "allowEditing": true
+            "allowEditing": true,
+            "editCellTemplate": 'jobCodeEditTemplate',
+            "cellTemplate": "jobCodeViewTemplate",
         }
     ];
 }
