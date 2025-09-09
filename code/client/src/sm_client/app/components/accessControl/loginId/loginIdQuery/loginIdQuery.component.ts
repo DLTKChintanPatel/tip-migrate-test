@@ -136,9 +136,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         };
         this.domain.savedQuery = lodash.cloneDeep(params);
         this.domain.gridRefreshClicked = false;
-        
-        // Initialize grid state with composite key for loginid + businessUnit
-        this.domain.initGridStateInfo(["loginid", "businessUnit"]);
+        this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         console.log('LOGIN ID: Query initialized with composite key');
         if (this.domain.gridRefreshClicked) {
