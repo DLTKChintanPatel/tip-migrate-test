@@ -1102,6 +1102,50 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
     ]
   },
   
+  // Code Maintenance routes
+  {
+    path: 'code-maintenance',
+    loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent),
+    children: [
+      {
+        path: 'taskcode',
+        loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
+      }
+    ]
+  },
+  
+  // APQ Void routes  
+  {
+    path: 'apqvoid',
+    loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoid.component').then(m => m.ApqVoidComponent),
+    children: [
+      {
+        path: 'apqvoidform',
+        loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidForm/apqVoidForm.component').then(m => m.ApqVoidFormComponent)
+      },
+      {
+        path: 'apqvoidlist', 
+        loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidList/apqVoidList.component').then(m => m.ApqVoidListComponent)
+      },
+      {
+        path: 'apqvoidquery',
+        loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidQuery/apqVoidQuery.component').then(m => m.ApqVoidQueryComponent)
+      }
+    ]
+  },
+  
+  // APQ Type routes
+  {
+    path: 'apqtype', 
+    loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqType.component').then(m => m.ApqTypeComponent),
+    children: [
+      {
+        path: 'apqtypevoidrevisionreassignment',
+        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.component').then(m => m.ApqTypeVoidRevisionReassignmentComponent)
+      }
+    ]
+  },
+  
   // Not Found route for unimplemented features
   {
     path: 'not-found',
