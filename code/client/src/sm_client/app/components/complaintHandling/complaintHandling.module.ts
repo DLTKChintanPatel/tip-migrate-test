@@ -6,7 +6,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { ComplaintHandlingRoutingModule } from './complaintHandling-routing.module';
+// import { ComplaintHandlingRoutingModule } from './complaintHandling-routing.module';
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -64,7 +64,7 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
         TipSfeClockModule,
         Popup5WhyModule,
         // MIGRATION: Angular Router will be configured separately
-        ComplaintHandlingRoutingModule,
+        // ComplaintHandlingRoutingModule,
         ComplaintHandlingComponent
     ],
 })

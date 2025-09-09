@@ -42,39 +42,39 @@ export const routes: Routes = [
       },
       {
         path: 'nonconformance',
-        loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent)
       },
       {
         path: 'corrective-action', 
-        loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent)
       },
       {
         path: 'complaint-handling',
-        loadChildren: () => import('./components/complaintHandling/complaintHandling-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent)
       },
       {
         path: 'document-management',
-        loadChildren: () => import('./components/documentManagement/documentManagement-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement)
       },
       {
         path: 'master-data',
-        loadChildren: () => import('./components/masterData/masterData-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/masterData/masterData.component').then(m => m.MasterDataComponent)
       },
       {
         path: 'traceable-configuration',
-        loadChildren: () => import('./components/traceableConfiguration/traceableConfiguration-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration)
       },
       {
         path: 'work-instruction',
-        loadChildren: () => import('./components/workInstruction/workInstruction-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/workInstruction/workInstruction.component').then(m => m.WorkInstructionController)
       },
       {
         path: 'ca-void',
-        loadChildren: () => import('./components/caVoid/caVoid-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/caVoid/caVoid.component').then(m => m.CaVoid)
       },
       {
         path: 'nc-void',
-        loadChildren: () => import('./components/ncVoid/ncVoid-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
       },
       {
         path: 'advanced-product-quality',
@@ -253,7 +253,7 @@ export const routes: Routes = [
           },
           {
             path: 'operation-code',
-            loadChildren: () => import('./components/codeMaintenance/operationCode/operationCode-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/codeMaintenance/operationCode/operationCode.component').then(m => m.OperationCodeComponent)
           },
           {
             path: 'specific-instruction',
@@ -324,7 +324,7 @@ export const routes: Routes = [
       },
       {
         path: 'failure-mode-effects',
-        loadChildren: () => import('./components/failureModeEffects/failureModeEffects-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent)
       },
       {
         path: 'gage-tool',
@@ -383,11 +383,11 @@ export const routes: Routes = [
       },
       {
         path: 'ip-inspection',
-        loadChildren: () => import('./components/ipInspect/ipInspect-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
       },
       {
         path: 'ip-inspection-administration',
-        loadChildren: () => import('./components/ipInspectAdministration/ipInspectAdministration-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/ipInspectAdministration/ipMain/ipMain.component').then(m => m.IpMainComponent)
       },
       {
         path: 'log-events',
@@ -395,7 +395,7 @@ export const routes: Routes = [
       },
       {
         path: 'process-monthly-results',
-        loadChildren: () => import('./components/processMonthlyResults/processMonthlyResults-routing.module').then(m => m.ProcessMonthlyResultsRoutingModule)
+loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
         path: 'process-common-relation',
@@ -419,7 +419,7 @@ export const routes: Routes = [
       },
       {
         path: 'risk-management',
-        loadChildren: () => import('./components/riskManagement/riskManagement-routing.module').then(m => m.RiskManagementRoutingModule)
+loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
         path: 'serial-assign',
@@ -431,11 +431,11 @@ export const routes: Routes = [
       },
       {
         path: 'serial-number-assignments',
-        loadChildren: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
         path: 'shop-floor-execution',
-        loadChildren: () => import('./components/shopFloorExecution/shopFloorExecution-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent)
       },
       {
         path: 'sn-reports',
@@ -451,23 +451,23 @@ export const routes: Routes = [
       },
       {
         path: 'supplier-category',
-        loadChildren: () => import('./components/supplierCategory/supplierCategory-routing.module').then(m => m.SupplierCategoryRoutingModule)
+loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
         path: 'supplier-management',
-        loadChildren: () => import('./components/supplierManagement/supplierManagement-routing.module').then(m => m.SupplierManagementRoutingModule)
+loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
       },
       {
         path: 'supplier-master',
-        loadChildren: () => import('./components/supplierMaster/supplierMaster-routing.module').then(m => m.SupplierMasterRoutingModule)
+loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
       {
         path: 'training-management',
-        loadChildren: () => import('./components/trainingManagement/trainingManagement-routing.module').then(m => m.TrainingManagementRoutingModule)
+loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent)
       },
       {
         path: 'temperature-controlled-material',
-        loadChildren: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial-routing.module').then(m => m.TemperatureControlledMaterialRoutingModule)
+loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
         path: 'transfer',
@@ -483,11 +483,11 @@ export const routes: Routes = [
       },
       {
         path: 'ip-inspection',
-        loadChildren: () => import('./components/ipInspect/ipInspect-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
       },
       {
         path: 'ip-inspection-administration',
-        loadChildren: () => import('./components/ipInspectAdministration/ipInspectAdministration-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/ipInspectAdministration/ipMain/ipMain.component').then(m => m.IpMainComponent)
       },
       {
         path: 'log-events',
@@ -495,7 +495,7 @@ export const routes: Routes = [
       },
       {
         path: 'process-monthly-results',
-        loadChildren: () => import('./components/processMonthlyResults/processMonthlyResults-routing.module').then(m => m.ProcessMonthlyResultsRoutingModule)
+loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
         path: 'process-common-relation',
@@ -519,7 +519,7 @@ export const routes: Routes = [
       },
       {
         path: 'risk-management',
-        loadChildren: () => import('./components/riskManagement/riskManagement-routing.module').then(m => m.RiskManagementRoutingModule)
+loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
         path: 'serial-assign',
@@ -531,11 +531,11 @@ export const routes: Routes = [
       },
       {
         path: 'serial-number-assignments',
-        loadChildren: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
         path: 'shop-floor-execution',
-        loadChildren: () => import('./components/shopFloorExecution/shopFloorExecution-routing.module').then(m => m.routes)
+loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent)
       },
       {
         path: 'sn-reports',
@@ -551,23 +551,23 @@ export const routes: Routes = [
       },
       {
         path: 'supplier-category',
-        loadChildren: () => import('./components/supplierCategory/supplierCategory-routing.module').then(m => m.SupplierCategoryRoutingModule)
+loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
         path: 'supplier-management',
-        loadChildren: () => import('./components/supplierManagement/supplierManagement-routing.module').then(m => m.SupplierManagementRoutingModule)
+loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
       },
       {
         path: 'supplier-master',
-        loadChildren: () => import('./components/supplierMaster/supplierMaster-routing.module').then(m => m.SupplierMasterRoutingModule)
+loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
       {
         path: 'training-management',
-        loadChildren: () => import('./components/trainingManagement/trainingManagement-routing.module').then(m => m.TrainingManagementRoutingModule)
+loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent)
       },
       {
         path: 'temperature-controlled-material',
-        loadChildren: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial-routing.module').then(m => m.TemperatureControlledMaterialRoutingModule)
+loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
         path: 'transfer',

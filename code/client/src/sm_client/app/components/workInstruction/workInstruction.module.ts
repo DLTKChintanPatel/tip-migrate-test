@@ -8,7 +8,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 //, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { WorkInstructionRoutingModule } from './workInstruction-routing.module'; 
+// import { WorkInstructionRoutingModule } from './workInstruction-routing.module'; 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -65,7 +65,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         TipAttachmentBarModule,
         // TipZoomMemoFormModule removed - not exported from component
         // MIGRATION: Angular Router will be configured separately
-        WorkInstructionRoutingModule
+        // WorkInstructionRoutingModule
     ],
 })
 
