@@ -13586,6 +13586,14 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<BaseDTO>('saveTipPopupData', params);
     }
 
+    saveTipPopupGridData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('saveTipPopupGridData', params);
+    }
+
+    deleteTipPopupGridData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('deleteTipPopupGridData', params);
+    }
+
     getTipPopupData(params: TipPopupRequestDTO) {
         return this.doPut<TipPopupRequestResponseDTO>('getTipPopupData', params);
     }
