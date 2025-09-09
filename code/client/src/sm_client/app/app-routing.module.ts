@@ -365,7 +365,7 @@ loadComponent: () => import('./components/codeMaintenance/operationCode/operatio
           // Task Plan Template Routes
           {
             path: 'taskplantemplate',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DMTaskPlanTemplate),
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
             children: [
               {
                 path: '',
@@ -374,15 +374,15 @@ loadComponent: () => import('./components/codeMaintenance/operationCode/operatio
               },
               {
                 path: 'taskplantemplatequery',
-                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DMTaskPlanTemplateQuery)
+                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
               },
               {
                 path: 'taskplantemplatelist',
-                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DMTaskPlanTemplateList)
+                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
               },
               {
                 path: 'taskplantemplateformview',
-                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DMTaskPlanTemplateFormView)
+                loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
               }
             ]
           },
@@ -396,7 +396,7 @@ loadComponent: () => import('./components/codeMaintenance/operationCode/operatio
           // Program to Notification Relation Route
           {
             path: 'programtonotificationrelation',
-            loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelation.component').then(m => m.ProgramToNotificationRelation),
+            loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelation.component').then(m => m.ProgramToNotificationRelationComponent),
             children: [
               {
                 path: '',
@@ -405,15 +405,15 @@ loadComponent: () => import('./components/codeMaintenance/operationCode/operatio
               },
               {
                 path: 'programtonotificationrelationquery',
-                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationQuery/programToNotificationRelationQuery.component').then(m => m.ProgramToNotificationRelationQuery)
+                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationQuery/programToNotificationRelationQuery.component').then(m => m.ProgramToNotificationRelationQueryComponent)
               },
               {
                 path: 'programtonotificationrelationlist',
-                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationList/programToNotificationRelationList.component').then(m => m.ProgramToNotificationRelationList)
+                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationList/programToNotificationRelationList.component').then(m => m.ProgramToNotificationRelationListComponent)
               },
               {
                 path: 'programtonotificationrelationformview',
-                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationFormView/programToNotificationRelationFormView.component').then(m => m.ProgramToNotificationRelationFormView)
+                loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationFormView/programToNotificationRelationFormView.component').then(m => m.ProgramToNotificationRelationFormViewComponent)
               }
             ]
           },
@@ -1554,7 +1554,7 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // Failure Mode Effects Notification Template
   {
     path: 'fmenotificationtemplate',
-    loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.component').then(m => m.FmeNotificationTemplate)
+    loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.component').then(m => m.FmeNotificationTemplateComponent)
   },
 
   // Gage and Tool Notification Template
@@ -1566,7 +1566,7 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // Risk Management Notification Template
   {
     path: 'rsknotificationtemplate',
-    loadComponent: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.component').then(m => m.RskNotificationTemplate)
+    loadComponent: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.component').then(m => m.RskNotificationTemplateComponent)
   },
 
   // Serialized Test Inspection Notification Template
@@ -1647,19 +1647,19 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // Category Code routes (Code Maintenance)
   {
     path: 'categorycode',
-    loadComponent: () => import('./components/codeMaintenance/categoryCode/categoryCode.component').then(m => m.CategoryCode),
+    loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MDCategoryCode),
     children: [
       {
         path: 'categorycodequery',
-        loadComponent: () => import('./components/codeMaintenance/categoryCode/categoryCodeQuery/categoryCodeQuery.component').then(m => m.CategoryCodeQuery)
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
       },
       {
         path: 'categorycodelist',
-        loadComponent: () => import('./components/codeMaintenance/categoryCode/categoryCodeList/categoryCodeList.component').then(m => m.CategoryCodeList)
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MDCategoryCodeList)
       },
       {
         path: 'categorycodeformview',
-        loadComponent: () => import('./components/codeMaintenance/categoryCode/categoryCodeFormView/categoryCodeFormView.component').then(m => m.CategoryCodeFormView)
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MDCategoryCodeFormView)
       }
     ]
   },
@@ -1667,19 +1667,19 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // Task Plan Template routes
   {
     path: 'taskplantemplate',
-    loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DMTaskPlanTemplate),
+    loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
     children: [
       {
         path: 'taskplantemplatequery',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DMTaskPlanTemplate)
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
       },
       {
         path: 'taskplantemplatelist',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DMTaskPlanTemplate)
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
       },
       {
         path: 'taskplantemplateformview',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DMTaskPlanTemplate)
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
       }
     ]
   },
@@ -1687,19 +1687,19 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // CA (Corrective Action) Routes
   {
     path: 'caescalation',
-    loadComponent: () => import('./components/codeMaintenance/caEscalation/caEscalation.component').then(m => m.CAEscalation),
+    loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.component').then(m => m.CaEscalation),
     children: [
       {
         path: 'caescalationformview',
-        loadComponent: () => import('./components/codeMaintenance/caEscalation/caEscalation.component').then(m => m.CAEscalation)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationFormView/caEscalationFormView.component').then(m => m.CaEscalationFormView)
       },
       {
         path: 'caescalationlist',
-        loadComponent: () => import('./components/codeMaintenance/caEscalation/caEscalation.component').then(m => m.CAEscalation)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationList/caEscalationList.component').then(m => m.CaEscalationList)
       },
       {
         path: 'caescalationquery',
-        loadComponent: () => import('./components/codeMaintenance/caEscalation/caEscalation.component').then(m => m.CAEscalation)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationQuery/caEscalationQuery.component').then(m => m.CaEscalationQuery)
       }
     ]
   },
@@ -1711,19 +1711,19 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
 
   {
     path: 'cataskplantemplate',
-    loadComponent: () => import('./components/codeMaintenance/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CATaskPlanTemplate),
+    loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CaTaskPlanTemplate),
     children: [
       {
         path: 'cataskplantemplateformview',
-        loadComponent: () => import('./components/codeMaintenance/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CATaskPlanTemplate)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CaTaskPlanTemplate)
       },
       {
         path: 'cataskplantemplatelist',
-        loadComponent: () => import('./components/codeMaintenance/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CATaskPlanTemplate)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CaTaskPlanTemplate)
       },
       {
         path: 'cataskplantemplatequery',
-        loadComponent: () => import('./components/codeMaintenance/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CATaskPlanTemplate)
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CaTaskPlanTemplate)
       }
     ]
   },
@@ -1731,19 +1731,19 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // NC (Nonconformance) Routes
   {
     path: 'ncescalation',
-    loadComponent: () => import('./components/codeMaintenance/ncEscalation/ncEscalation.component').then(m => m.NCEscalation),
+    loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.component').then(m => m.NcEscalation),
     children: [
       {
         path: 'ncescalationformview',
-        loadComponent: () => import('./components/codeMaintenance/ncEscalation/ncEscalation.component').then(m => m.NCEscalation)
+        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalationFormView/ncEscalationFormView.component').then(m => m.NcEscalationFormView)
       },
       {
         path: 'ncescalationlist',
-        loadComponent: () => import('./components/codeMaintenance/ncEscalation/ncEscalation.component').then(m => m.NCEscalation)
+        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalationList/ncEscalationList.component').then(m => m.NcEscalationList)
       },
       {
         path: 'ncescalationquery',
-        loadComponent: () => import('./components/codeMaintenance/ncEscalation/ncEscalation.component').then(m => m.NCEscalation)
+        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalationQuery/ncEscalationQuery.component').then(m => m.NcEscalationQuery)
       }
     ]
   },
@@ -1756,69 +1756,69 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
   // CM (Change Management) Routes
   {
     path: 'cmescalation',
-    loadComponent: () => import('./components/codeMaintenance/cmEscalation/cmEscalation.component').then(m => m.CMEscalation),
+    loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.component').then(m => m.CmEscalation),
     children: [
       {
         path: 'cmescalationformview',
-        loadComponent: () => import('./components/codeMaintenance/cmEscalation/cmEscalation.component').then(m => m.CMEscalation)
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.component').then(m => m.CmEscalation)
       },
       {
         path: 'cmescalationlist',
-        loadComponent: () => import('./components/codeMaintenance/cmEscalation/cmEscalation.component').then(m => m.CMEscalation)
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.component').then(m => m.CmEscalation)
       },
       {
         path: 'cmescalationquery',
-        loadComponent: () => import('./components/codeMaintenance/cmEscalation/cmEscalation.component').then(m => m.CMEscalation)
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.component').then(m => m.CmEscalation)
       }
     ]
   },
 
   {
     path: 'cmnotificationtemplate',
-    loadComponent: () => import('./components/changeManagement/cmAdministration/cmNotificationTemplate/cmNotificationTemplate.component').then(m => m.CmNotificationTemplate)
+    loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate.component').then(m => m.CmNotificationTemplate)
   },
 
   // CH (Complaint Handling) Routes
   {
     path: 'chescalation',
-    loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalation.component').then(m => m.CHEscalation)
+    loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalation.component').then(m => m.ChEscalation)
   },
 
   {
     path: 'chnotificationtemplate',
-    loadComponent: () => import('./components/complaintHandling/chAdministration/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
+    loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
   },
 
   // DM (Document Management) Routes
   {
     path: 'dmescalation',
-    loadComponent: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.component').then(m => m.DMEscalation)
+    loadComponent: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.component').then(m => m.DmEscalation)
   },
 
   {
     path: 'dmnotificationtemplate',
-    loadComponent: () => import('./components/documentManagement/dmAdministration/dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
+    loadComponent: () => import('./components/documentManagement/dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
   },
 
   // AM (Asset Management) Routes
   {
     path: 'amescalation',
-    loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AMEscalation),
+    loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AmEscalation),
     children: [
       {
         path: 'amescalationformview',
-        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AMEscalation)
+        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AmEscalation)
       },
       {
         path: 'amescalationlist',
-        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AMEscalation)
+        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AmEscalation)
       }
     ]
   },
 
   {
     path: 'amnotificationtemplate',
-    loadComponent: () => import('./components/assetManagement/amAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
+    loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
   },
 
   // Generic Notification Template
