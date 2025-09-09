@@ -122,6 +122,94 @@ loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.
                 loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
               }
             ]
+          },
+          // Administration routes directly as children (no parent administration component)
+          // Code Maintenance section
+          {
+            path: 'categorycode',
+            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MdCategoryCode),
+            children: [
+              {
+                path: 'categorycodequery',
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MdCategoryCodeQuery)
+              },
+              {
+                path: 'categorycodelist',
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MdCategoryCodeList)
+              },
+              {
+                path: 'categorycodeformview',
+                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MdCategoryCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'taskcode',
+            loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
+          },
+          // General section
+          {
+            path: 'voidapq',
+            loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoid.component').then(m => m.ApqVoid),
+            children: [
+              {
+                path: 'apqvoidform',
+                loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidForm/apqVoidForm.component').then(m => m.ApqVoidForm)
+              },
+              {
+                path: 'apqvoidlist', 
+                loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidList/apqVoidList.component').then(m => m.ApqVoidList)
+              },
+              {
+                path: 'apqvoidquery',
+                loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidQuery/apqVoidQuery.component').then(m => m.ApqVoidQuery)
+              }
+            ]
+          },
+          {
+            path: 'taskplantemplate',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate)
+          },
+          {
+            path: 'escalation',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+          },
+          // Module Setup section
+          {
+            path: 'apqtype',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqType.component').then(m => m.ApqType),
+            children: [
+              {
+                path: 'apqtypevoidrevisionreassignment',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.component').then(m => m.ApqTypeVoidRevisionReassignment)
+              }
+            ]
+          },
+          {
+            path: 'notificationtemplate',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.component').then(m => m.ApqNotificationTemplate)
+          },
+          {
+            path: 'apqprocessreporttype',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.component').then(m => m.ApqProcessReportType),
+            children: [
+              {
+                path: 'apqprocessreporttypebodyandclosing',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeBodyAndClosing/apqProcessReportTypeBodyAndClosing.component').then(m => m.ApqProcessReportTypeBodyAndClosing)
+              },
+              {
+                path: 'apqprocessreporttypegeneral',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeGeneral/apqProcessReportTypeGeneral.component').then(m => m.ApqProcessReportTypeGeneral)
+              },
+              {
+                path: 'apqprocessreporttypeintroduction',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeIntroduction/apqProcessReportTypeIntroduction.component').then(m => m.ApqProcessReportTypeIntroduction)
+              },
+              {
+                path: 'apqprocessreporttypelist',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeList/apqProcessReportTypeList.component').then(m => m.ApqProcessReportTypeList)
+              }
+            ]
           }
         ]
       },
