@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 
 import { RouterModule } from "@angular/router";
-import { MasterDataRoutingModule } from './masterData-routing.module';
+// import { MasterDataRoutingModule } from './masterData-routing.module';
 import { CommonModule } from '@angular/common';
 import { PlanningApprovalTypeModule } from './General/planningApprovalType/planningApprovalType.module';
 import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module';
@@ -19,7 +19,7 @@ import { MasterDataComponent  } from './masterData.component';
     imports: [
         CommonModule,
         RouterModule,
-        MasterDataRoutingModule,
+        // MasterDataRoutingModule,
         PlanningApprovalTypeModule,
         ProjectToPlanApprovalRelationModule,
         ProgramToPlanApprovalRelationModule,

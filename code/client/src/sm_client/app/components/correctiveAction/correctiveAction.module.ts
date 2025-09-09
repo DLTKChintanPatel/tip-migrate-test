@@ -14,7 +14,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { CorrectiveActionRoutingModule } from './correctiveAction-routing.module';
+// import { CorrectiveActionRoutingModule } from './correctiveAction-routing.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -60,7 +60,7 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
     Popup5WhyModule,
     TipPopupModule,
     // MIGRATION: Import the routing module
-    CorrectiveActionRoutingModule,
+    // CorrectiveActionRoutingModule,
     CorrectiveActionComponent
 ],
 })

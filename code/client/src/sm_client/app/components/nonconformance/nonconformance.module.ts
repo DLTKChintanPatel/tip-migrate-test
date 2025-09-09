@@ -6,7 +6,7 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { NonconformanceRoutingModule } from './nonconformance-routing.module';
+// import { NonconformanceRoutingModule } from './nonconformance-routing.module';
 
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
@@ -81,7 +81,7 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         TipNavigationBarModule,
         NcTypeListModalModule,
         // MIGRATION: Import the routing module
-        NonconformanceRoutingModule,
+        // NonconformanceRoutingModule,
         NonconformanceComponent
     ],
 })
