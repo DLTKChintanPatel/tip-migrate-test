@@ -440,8 +440,17 @@ public class GtReportService {
             certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
             parameters.put("certReportMemoText", certReportMemoText);
         }
-        
-        parameters.put("inspectorRemarks", gtsnRecord.getInspectorRemarks());
+        String inpectorRemarksText = gtsnRecord.getInspectorRemarks();
+        if (inpectorRemarksText.startsWith("{\\rtf1")) {
+            inpectorRemarksText = memoService.convertRTFToHTMLText(inpectorRemarksText);
+            inpectorRemarksText = StringHelper.filterMemoTextForPdf(inpectorRemarksText);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we replace that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            inpectorRemarksText = inpectorRemarksText.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        parameters.put("inspectorRemarks", inpectorRemarksText);
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){

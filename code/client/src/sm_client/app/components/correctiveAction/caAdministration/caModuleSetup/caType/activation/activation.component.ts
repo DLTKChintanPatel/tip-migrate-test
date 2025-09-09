@@ -131,4 +131,23 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     enableTabOption() {
         return this.domain.currentSelectedRecord.typeStyle == 'T' ? true : this.domain.currentSelectedRecord.containment == 'T';
     }
+
+    allowOnlyNumbers(event: KeyboardEvent): boolean {
+        const charCode = (event.which) ? event.which : event.keyCode;
+        // Allow backspace, delete, tab, escape, enter
+        if (charCode === 8 || charCode === 9 || charCode === 27 || charCode === 13 || charCode === 46) {
+            return true;
+        }
+        // Allow Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+        if (event.ctrlKey && (charCode === 65 || charCode === 67 || charCode === 86 || charCode === 88)) {
+            return true;
+        }
+        // Allow numbers 0-9
+        if (charCode >= 48 && charCode <= 57) {
+            return true;
+        }
+        // Prevent all other characters
+        event.preventDefault();
+        return false;
+    }
 }
