@@ -115,7 +115,23 @@ loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.
           },
           {
             path: 'reports',
-            loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports)
+            loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports),
+            children: [
+              {
+                path: 'apqtrackingreport',
+                loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: 'apqreports',
+        loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports),
+        children: [
+          {
+            path: 'apqtrackingreport',
+            loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReportComponent)
           }
         ]
       },
