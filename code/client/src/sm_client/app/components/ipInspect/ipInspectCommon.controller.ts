@@ -3330,6 +3330,7 @@ export class IpInspectCommonController extends BaseComponentController {
             if (rowData[0].appliesToIp == 'T') {
                 this.newRec.operationCode = rowData[0].operationCode;
                 this.autoFillProcessCodes();
+                this.populateStepSubStep();
             } else {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_IP'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
