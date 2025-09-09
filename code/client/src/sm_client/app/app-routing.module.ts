@@ -1909,34 +1909,56 @@ loadComponent: () => import('./components/temperatureControlledMaterial/temperat
     loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
   },
 
-  // Missing APQ Administration routes from NavigationService
+  // APQ Administration routes following Nonconformance pattern
   {
-    path: 'codemaintenance',
+    path: 'mdcategorycode',
+    loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MDCategoryCode),
     children: [
       {
-        path: 'mdcategorycode',
-        children: [
-          {
-            path: 'mdcategorycodequery',
-            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
-          }
-        ]
+        path: '',
+        redirectTo: 'mdcategorycodequery',
+        pathMatch: 'full'
       },
       {
-        path: 'mdtaskcode',
-        children: [
-          {
-            path: 'mdtaskcodequery', 
-            loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
-          }
-        ]
+        path: 'mdcategorycodequery',
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
+      },
+      {
+        path: 'mdcategorycodelist',
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MDCategoryCodeList)
+      },
+      {
+        path: 'mdcategorycodeformview',
+        loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MDCategoryCodeFormView)
+      }
+    ]
+  },
+
+  {
+    path: 'mdtaskcode',
+    loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode),
+    children: [
+      {
+        path: '',
+        redirectTo: 'mdtaskcodequery',
+        pathMatch: 'full'
+      },
+      {
+        path: 'mdtaskcodequery',
+        loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
       }
     ]
   },
 
   {
     path: 'dmtaskplantemplate',
+    loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
     children: [
+      {
+        path: '',
+        redirectTo: 'dmtaskplantemplatequery',
+        pathMatch: 'full'
+      },
       {
         path: 'dmtaskplantemplatequery',
         loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate)

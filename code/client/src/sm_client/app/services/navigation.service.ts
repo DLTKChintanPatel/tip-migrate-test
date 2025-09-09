@@ -709,11 +709,11 @@ export class NavigationService {
     'app.codemaintenance.workshift.workshiftlist': '/app/code-maintenance/workshift/workshiftlist',
     'app.codemaintenance.workshift.workshiftquery': '/app/code-maintenance/workshift/workshiftquery',
     
-    // Missing APQ Administration Code Maintenance mappings
-    'app.codemaintenance.mdcategorycode': '/app/codemaintenance/mdcategorycode',
-    'app.codemaintenance.mdcategorycode.mdcategorycodequery': '/app/codemaintenance/mdcategorycode/mdcategorycodequery',
-    'app.codemaintenance.mdtaskcode': '/app/codemaintenance/mdtaskcode',
-    'app.codemaintenance.mdtaskcode.mdtaskcodequery': '/app/codemaintenance/mdtaskcode/mdtaskcodequery',
+    // APQ Administration Code Maintenance mappings (following Nonconformance pattern)
+    'app.codemaintenance.mdcategorycode': '/app/mdcategorycode',
+    'app.codemaintenance.mdcategorycode.mdcategorycodequery': '/app/mdcategorycode/mdcategorycodequery',
+    'app.codemaintenance.mdtaskcode': '/app/mdtaskcode',
+    'app.codemaintenance.mdtaskcode.mdtaskcodequery': '/app/mdtaskcode/mdtaskcodequery',
     
     // APQ Administration Task Plan Template
     'app.dmtaskplantemplate': '/app/dmtaskplantemplate',
