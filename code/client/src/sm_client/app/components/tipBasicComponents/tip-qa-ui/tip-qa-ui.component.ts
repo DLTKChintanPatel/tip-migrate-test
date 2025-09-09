@@ -14,6 +14,8 @@ import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -26,7 +28,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent
     ]
 })
 

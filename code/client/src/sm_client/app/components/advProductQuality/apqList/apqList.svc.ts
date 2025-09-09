@@ -468,7 +468,9 @@ export class ApqListService {
                 "dataField":    'taskPlanScheduleStatus',
                 "caption":      lang.TASK + " - " + lang.SCHEDULE_STATUS,
                 "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.taskPlanScheduleStatus;
+                    if (container && container[0]) {
+                        container[0].innerText = options.data.taskPlanScheduleStatus;
+                    }
                     if (options.data.taskPlanScheduleStatus == 'Pending') {
                         container.addClass('tip-yellow-background');
                     } else if (isNullOrEmpty(options.data.dateCompleted)

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -154,7 +154,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router,
+        private cdr: ChangeDetectorRef) {
         super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         let url = new URL(window.location.href);
@@ -170,8 +171,17 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.domain.currentTab = this.name;
     }
 
+    // TrackBy function to help Angular track array changes
+    trackByElementId(index: number, element: TipQaUiElement): any {
+        return element ? element.id : index;
+    }
+
     ngOnInit(): void {
         super.onInit();
+        
+        // Initialize language variables - this was missing and causing vari[0] to be undefined
+        this.vari = this.angularDataService.returnLanguage();
+        
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -230,7 +240,16 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.initializeApqIdentificationFields();
+        // Check if vari is initialized before proceeding
+        if (this.vari) {
+            this.initializeApqIdentificationFields();
+        } else {
+            // Wait for language to be ready, then initialize
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                this.initializeApqIdentificationFields();
+            });
+        }
     }
 
     setLanguageFromUiConfiguration() {
@@ -242,6 +261,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
+            // Force Angular change detection after arrays are populated
+            this.cdr.detectChanges();
+            
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);

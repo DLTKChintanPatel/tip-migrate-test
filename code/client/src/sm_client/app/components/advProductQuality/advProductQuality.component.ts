@@ -152,7 +152,21 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
-        this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        
+        // Check if vari exists before using it in grid configuration
+        if (this.vari) {
+            this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        } else {
+            // Wait for language to be ready, then initialize
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                const gridConfig = this.getApqTypeListGrid();
+                if (gridConfig) {
+                    this.apqTypeListGridConfig = gridConfig;
+                }
+            });
+        }
+        
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
     }
@@ -262,6 +276,13 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     getApqTypeListGrid() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for APQ Type List Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.advProductQualityService.getApqTypeListGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'row'
