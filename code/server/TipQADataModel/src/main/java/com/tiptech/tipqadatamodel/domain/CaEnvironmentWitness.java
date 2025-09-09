@@ -26,6 +26,9 @@ public class CaEnvironmentWitness extends DomainBase {
     private String phoneNum;
     private String jobCode;
 
+    // non db fields
+    private String jobCodeDesc;
+
     public long getCaEnvironmentWitnessPk() {
         return caEnvironmentWitnessPk;
     }
@@ -128,5 +131,13 @@ public class CaEnvironmentWitness extends DomainBase {
 
     public void setJobCode(String jobCode) {
         this.jobCode = jobCode;
+    }
+
+    public String getJobCodeDesc() {
+        return jobCodeDesc;
+    }
+
+    public void setJobCodeDesc(String jobCodeDesc) {
+        this.jobCodeDesc = jobCodeDesc;
     }
 }

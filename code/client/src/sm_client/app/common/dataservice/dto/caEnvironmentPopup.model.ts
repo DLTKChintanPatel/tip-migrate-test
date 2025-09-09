@@ -27,4 +27,8 @@ export interface CaEnvironmentPopup extends DomainBase {
     reportedToDeptNum?: string;
     reportedToPhoneNum?: string;
     reportedToJobCode?: string;
+    
+    // non db fields
+    jobCodeDesc?: string;
+    reportedToJobCodeDesc?: string;
 }

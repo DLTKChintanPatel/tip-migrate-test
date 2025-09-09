@@ -12,6 +12,7 @@ import { TipQaUiDropDownModule } from "../tip-qa-ui/tip-qa-ui-drop-down/tip-qa-u
 import { ValidationSetupModule } from "../tip-qa-ui/validation-setup/validation-setup.module";
 import { GridModule } from "../grid/grid.module";
 import { PersonnelIdFindFormModule } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
+import { JobCodeFindFormModule } from "../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.module";
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { PersonnelIdFindFormModule } from "../../common/findFormAngular/personne
         DxTextBoxModule,
         GridModule,
         PersonnelIdFindFormModule,
+        JobCodeFindFormModule,
     ],
     declarations: [ TipPopupUiElements ],
     exports: [
