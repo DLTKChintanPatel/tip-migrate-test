@@ -3407,7 +3407,7 @@ public class InspectionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit,"ipSampLevelId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode,"ipSampLevelId"));
         conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", masterPk,"ipSampLevelId"));
-        IpSampLevel response = querySingle(IpSampLevel.class, conditions);
+        IpSampLevel response = querySingle(session, IpSampLevel.class, conditions);
 
         return response;
     }
