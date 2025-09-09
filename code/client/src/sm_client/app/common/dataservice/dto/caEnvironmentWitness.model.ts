@@ -14,4 +14,7 @@ export interface CaEnvironmentWitness extends DomainBase {
     deptNum?: string;
     phoneNum?: string;
     jobCode?: string;
+    
+    // non db fields
+    jobCodeDesc?: string;
 }

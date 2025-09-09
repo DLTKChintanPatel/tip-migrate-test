@@ -60,6 +60,8 @@ import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentPopup;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentWitness;
 import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
@@ -118,6 +120,7 @@ import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -4912,6 +4915,7 @@ public class CorrectiveActionService extends BaseDAO {
         return new BaseDTO();
     }
 
+
     public CaTypesResponseDTO getCaTypesToGenerateCa(CaTypesRequestDTO req) {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -4963,5 +4967,147 @@ public class CorrectiveActionService extends BaseDAO {
             caTypes = caTypes.stream().filter(caType -> caTypeSet.contains(caType.getType())).toList();
         }
         return caTypes;
+    }
+
+    public TipPopupRequestResponseDTO getCaEnvironmentalPopupData(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+
+        // Get main popup data
+        List<CaEnvironmentPopup> caEnvironmentPopupList = codeMaintenanceUtilDAO.getTipPopupData(CaEnvironmentPopup.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        
+        // Get witness data  
+        List<CaEnvironmentWitness> caEnvironmentWitnessList = codeMaintenanceUtilDAO.getTipPopupData(CaEnvironmentWitness.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        
+        // Create empty record ONLY if not from report and no data exists
+        if (ListUtils.isListNullOrEmpty(caEnvironmentPopupList) && !request.isFromReport()) {
+            CaEnvironmentPopup caEnvironmentPopup = new CaEnvironmentPopup();
+            caEnvironmentPopup.setCasn(request.getModuleSn());
+            caEnvironmentPopup.setCaLetter(request.getLetter());
+            caEnvironmentPopup.setBusinessUnit(request.getBusinessUnit());
+            caEnvironmentPopupList.add(caEnvironmentPopup);
+        }
+        // Populate job code descriptions
+        populateJobCodeDescriptions(caEnvironmentPopupList, caEnvironmentWitnessList, request.getBusinessUnit());
+        response.setCaEnvironmentPopupList(caEnvironmentPopupList);
+        response.setCaEnvironmentWitnessList(caEnvironmentWitnessList);
+        return response;
+    }
+
+    public BaseDTO saveCaEnvironmentalPopupData(TipPopupRequestResponseDTO request) {
+        // Save main popup data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentPopupList())) {
+            for (CaEnvironmentPopup caEnvironmentPopup : request.getCaEnvironmentPopupList()) {
+                caEnvironmentPopup.setDateModified(dateUtils.getCurrentUTCDate());
+                caEnvironmentPopup.setWhoModified(userInfo.getLoginId());
+            }
+            codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaEnvironmentPopupList());
+        }
+        // Save witness data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            for (CaEnvironmentWitness caEnvironmentWitness : request.getCaEnvironmentWitnessList()) {
+                caEnvironmentWitness.setDateModified(dateUtils.getCurrentUTCDate());
+                caEnvironmentWitness.setWhoModified(userInfo.getLoginId());
+            }
+            codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaEnvironmentWitnessList());
+        }
+        
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO saveCaEnvironmentalWitnessGridData(TipPopupRequestResponseDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            List<CaEnvironmentWitness> savedRecords = new ArrayList<>();
+            for (CaEnvironmentWitness witness : request.getCaEnvironmentWitnessList()) {
+                witness.setDateModified(dateUtils.getCurrentUTCDate());
+                witness.setWhoModified(userInfo.getLoginId());
+                codeMaintenanceUtilDAO.saveOrUpdate(witness);
+                savedRecords.add(witness);
+            }
+            // Populate job code descriptions for saved records
+            if (!savedRecords.isEmpty()) {
+                populateJobCodeDescriptions(null, savedRecords, savedRecords.get(0).getBusinessUnit());
+            }
+            response.setCaEnvironmentWitnessList(savedRecords);
+        }
+        return response;
+    }
+
+    public BaseDTO deleteCaEnvironmentalWitnessData(TipPopupRequestResponseDTO request) {
+        // Delete witness data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            codeMaintenanceUtilDAO.deleteObjects(request.getCaEnvironmentWitnessList());
+        }
+        return new BaseDTO();
+    }
+    
+    private void populateJobCodeDescriptions(List<CaEnvironmentPopup> caEnvironmentPopupList, 
+                                           List<CaEnvironmentWitness> caEnvironmentWitnessList, 
+                                           String businessUnit) {
+        
+        // Collect all unique job codes
+        Set<String> jobCodes = new HashSet<>();
+        // Collect job codes from main popup data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentPopupList)) {
+            for (CaEnvironmentPopup popup : caEnvironmentPopupList) {
+                if (!isNullorEmpty(popup.getJobCode())) {
+                    jobCodes.add(popup.getJobCode());
+                }
+                if (!isNullorEmpty(popup.getReportedToJobCode())) {
+                    jobCodes.add(popup.getReportedToJobCode());
+                }
+            }
+        }
+        // Collect job codes from witness data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentWitnessList)) {
+            for (CaEnvironmentWitness witness : caEnvironmentWitnessList) {
+                if (!isNullorEmpty(witness.getJobCode())) {
+                    jobCodes.add(witness.getJobCode());
+                }
+            }
+        }
+        // If no job codes found, return early
+        if (jobCodes.isEmpty()) {
+            return;
+        }
+        // Fetch job code descriptions
+        Map<String, String> jobCodeToDescriptionMap = new HashMap<>();
+        for (String jobCode : jobCodes) {
+            try {
+                TmJobCode tmJobCode = codeMaintenanceUtilDAO.querySingleCode(TmJobCode.class, 
+                                                                            "jobCode", 
+                                                                            jobCode, 
+                                                                            businessUnit);
+                if (tmJobCode != null && !isNullorEmpty(tmJobCode.getJobCodeDesc())) {
+                    jobCodeToDescriptionMap.put(jobCode, tmJobCode.getJobCodeDesc());
+                }
+            } catch (Exception e) {
+                // Log error but continue processing other job codes
+                logger.error("Error fetching job code description for: " + jobCode, e);
+            }
+        }
+        // Populate descriptions in main popup data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentPopupList)) {
+            for (CaEnvironmentPopup popup : caEnvironmentPopupList) {
+                if (!isNullorEmpty(popup.getJobCode()) && jobCodeToDescriptionMap.containsKey(popup.getJobCode())) {
+                    popup.setJobCodeDesc(jobCodeToDescriptionMap.get(popup.getJobCode()));
+                }
+                if (!isNullorEmpty(popup.getReportedToJobCode()) && jobCodeToDescriptionMap.containsKey(popup.getReportedToJobCode())) {
+                    popup.setReportedToJobCodeDesc(jobCodeToDescriptionMap.get(popup.getReportedToJobCode()));
+                }
+            }
+        }
+        // Populate descriptions in witness data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentWitnessList)) {
+            for (CaEnvironmentWitness witness : caEnvironmentWitnessList) {
+                if (!isNullorEmpty(witness.getJobCode()) && jobCodeToDescriptionMap.containsKey(witness.getJobCode())) {
+                    witness.setJobCodeDesc(jobCodeToDescriptionMap.get(witness.getJobCode()));
+                }
+            }
+        }
     }
 }

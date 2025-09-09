@@ -9,6 +9,8 @@ import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { JobCodeFindFormComponent } from '../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 
 @Component({
   selector: 'tip-popup-ui-elements',
@@ -34,6 +36,10 @@ export class TipPopupUiElements implements AfterViewInit {
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(element: PersonnelIdFindFormComponent) {
         this.personnelIdFindForm.componentSetter(element);
+    }
+    jobCodeFindForm = new LazyLoadedChildHelper<JobCodeFindFormComponent>();
+    @ViewChild(JobCodeFindFormComponent) set jobCodeFindFormInit(element: JobCodeFindFormComponent) {
+        this.jobCodeFindForm.componentSetter(element);
     }
     gridKey: any;
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
@@ -207,15 +213,115 @@ export class TipPopupUiElements implements AfterViewInit {
                     this.gridKey[gridField] = findFormData[findFormField];
                 }
             });
-            // Set editing flags
-            this.element.gridPopup.gridDataEdited = true;
-            this.element.gridPopup.saveDataDisable = false;
+            // Update edited record index and set editing flags
+            this.setEditingState();
         }
     }
 
     onPersonnelIdValueChanged(event: any, options: any): void {
-        // Set editing flags when user manually types
+        // Update grid data when user manually types
+        if (options.data && event.value !== undefined) {
+            options.data.personnelId = event.value;
+        }
+        
+        // Set editing flags and update edited record index
+        this.setEditingState();
+    }
+
+
+    openJobCodeFindForm(index: number): void {
+        if (this.element.dataGrid) {
+            const datagrid = this.element.dataGrid.getGridInstance();
+            this.gridKey = datagrid.getKeyByRowIndex(index);
+            this.jobCodeFindForm.loadComponent().then(element => {
+                element.showFindForm();
+            });
+        }
+    }
+
+    onJobCodeValueChanged(event: any, options: any): void {
+        // Transform to uppercase and update grid data
+        if (options.data && event.value !== undefined) {
+            const originalValue = options.data.jobCode || '';
+            const newValue = event.value.toUpperCase();
+            
+            options.data.jobCode = newValue;
+            
+            // Only clear job code description if value actually changed
+            if (originalValue !== newValue) {
+                options.data.jobCodeDesc = '';
+            }
+        }
+        
+        // Set editing flags and update edited record index
+        this.setEditingState();
+    }
+
+    jobCodeFindFormGridClickOK(rows: TmJobCode[]): void {
+        if (rows && rows[0] && this.gridKey && this.element.gridPopup?.jobCodeFieldMapping) {
+            const mapping = this.element.gridPopup.jobCodeFieldMapping;
+            const findFormData = rows[0];
+            Object.keys(mapping).forEach(gridField => {
+                const findFormField = mapping[gridField];
+                if (findFormData[findFormField] !== undefined) {
+                    this.gridKey[gridField] = findFormData[findFormField];
+                }
+            });
+            // Update edited record index and set editing flags
+            this.setEditingState();
+        }
+    }
+
+    getFormattedDisplayValue(element: TipQaUiElement): string {
+        if (element.elementType === 'tippopupsearchableinputwithdescription') {
+            // Check if element is in edit mode
+            if (element['isEditing']) {
+                return element.dataSource[element.bindValue] || '';
+            }
+            
+            // View mode - show formatted display
+            const mainValue = element.dataSource[element.bindValue];
+            const descValue = element.bindValue2 ? element.dataSource[element.bindValue2] : '';
+            
+            if (mainValue && descValue) {
+                return `${mainValue} - ${descValue}`;
+            }
+            return mainValue || '';
+        }
+        return element.dataSource[element.bindValue] || '';
+    }
+
+    onFormattedValueChange(value: string, element: TipQaUiElement): void {
+        if (element.elementType === 'tippopupsearchableinputwithdescription') {
+            element.dataSource[element.bindValue] = value;
+            // Clear description field when value is manually changed
+            if (element.bindValue2) {
+                element.dataSource[element.bindValue2] = '';
+            }
+            if (element.ngChangeEvent) {
+                element.ngChangeEvent(new Event('change'), element);
+            }
+        }
+    }
+
+    onFormattedInputFocus(element: TipQaUiElement): void {
+        if (element.elementType === 'tippopupsearchableinputwithdescription') {
+            element['isEditing'] = true;
+        }
+    }
+
+    onFormattedInputBlur(element: TipQaUiElement, event: any): void {
+        if (element.elementType === 'tippopupsearchableinputwithdescription') {
+            element['isEditing'] = false;
+            if (element.ngBlurEvent) {
+                element.ngBlurEvent(event, element);
+            }
+        }
+    }
+
+    setEditingState(): void {
         if (this.element.gridPopup) {
+            this.element.gridPopup.editedRecordIndex = this.element.gridPopup.selectedIndex;
             this.element.gridPopup.gridDataEdited = true;
             this.element.gridPopup.saveDataDisable = false;
         }

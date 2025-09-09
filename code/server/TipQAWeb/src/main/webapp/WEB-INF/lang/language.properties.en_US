@@ -12377,3 +12377,4 @@ DATE_REPORTED=Date Reported
 INCIDENT_LOCATION=Incident Location
 EQUIPMENT_INVOLVED=Equipment Involved
 REPORTED_TO=Reported To
+DUPLICATE_WITNESS_WARNING=A duplicate Witness already exists in the database. Please re-enter.
