@@ -1,6 +1,6 @@
 // LINT_TAG E1F051AB6A63756B85329B346DDD881362690210E8E0D9F6B4941D24199990EE
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -16,7 +16,8 @@ import $log from 'hlog';
 @Component({
     selector: 'defect-code-form-view',
     templateUrl: './defectCodeFormView.html',
-    standalone: false
+    standalone: false,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;
@@ -25,8 +26,21 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newDefectCodeRecord: any;
-    record: any;
+    record = signal<any>({});
     vari: any[];
+    
+    // Computed signals for disabled states
+    isDefectCodeDisabled = computed(() => 
+        this.domain.viewOnly || this.record()?.RStatus == 'I' || this.domain.newRecord != true
+    );
+    
+    isDescriptionDisabled = computed(() => 
+        this.domain.viewOnly || this.record()?.RStatus == 'I' || this.record().businessUnit != this.userData.businessUnit
+    );
+    
+    isFieldsetDisabled = computed(() => 
+        this.domain.viewOnly || this.record()?.RStatus == 'I' || this.record().businessUnit != this.userData.businessUnit
+    );
 
     constructor(defectCodeFormViewService: DefectCodeFormViewService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -38,13 +52,13 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
         this.domain = defectCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        this.record = {};
+        this.record.set({});
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
         }
 
         if (this.domain.recordEdited) {
-            this.record = this.getNewDefectCodeRecord();
+            this.record.set(this.getNewDefectCodeRecord());
         }
     }
 
@@ -59,8 +73,8 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
         });
 
         this.subscribeToEventQueueService(this.domain, "VALIDATE_SAVE_DATA", () => {
-            if (this.record.defectCode && this.record.defectCode != "") {
-                this.domain.dispatchEvent('SAVE_DATA', this.record);
+            if (this.record().defectCode && this.record().defectCode != "") {
+                this.domain.dispatchEvent('SAVE_DATA', this.record());
             } else {
                 this.messageDialogBoxService.show(
                     this.getVariMessage(this.vari[0].ENTER_DEFECT_CODE), MESSAGE_DIALOG_BOX.OK);
@@ -70,7 +84,7 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
             this.changeRecordTo(this.domain.currentSelectedRecord);
         });
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
-            this.record = this.getNewDefectCodeRecord();
+            this.record.set(this.getNewDefectCodeRecord());
         });
     }
 
@@ -101,7 +115,19 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     }
 
     changeRecordTo(record) {
-        this.record = record ? lodash.cloneDeep(record) : {};
+        this.record.set(record ? lodash.cloneDeep(record) : {});
+    }
+
+    updateRecordProperty(property: string, value: any): void {
+        this.record.update(r => {
+            r[property] = value;
+            return r;
+        });
+        this.domain.recordIsEdited();
+    }
+
+    onRecordChange(property: string, value: any): void {
+        this.updateRecordProperty(property, value);
     }
 
     cleanup(eventType, transitionInfo?) {

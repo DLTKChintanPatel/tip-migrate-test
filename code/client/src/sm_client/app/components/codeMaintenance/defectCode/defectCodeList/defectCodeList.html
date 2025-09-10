@@ -4,8 +4,8 @@
         <div class='col-xs-12'>
             <tip-grid 
                 [gridContainer]="gridListContainer"
-                [gridConfig]="gridListConfig"
-                [results]="domain.originalGridData"
+                [gridConfig]="gridListConfig()"
+                [results]="gridDataResults()"
                 [stateGenericName]="gridListGenericName"
                 [gridHelper]="defectCodeGridHelper"
                 [lang]="vari[0]">

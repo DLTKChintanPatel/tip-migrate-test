@@ -1,7 +1,7 @@
 // LINT_TAG B4F528567738F48E5A0EE356B20DF5856AA42E38A3C86263FDC03A476767E967
 'use strict';
 import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, Inject, OnInit, OnDestroy, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -15,7 +15,8 @@ import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto
 @Component({
     selector: 'defect-code-query',
     templateUrl: './defectCodeQuery.html',
-    standalone: false
+    standalone: false,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
@@ -24,6 +25,9 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    
+    queryData = signal<any>({ usingChildren: false });
+    active = signal<boolean>(true);
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
@@ -37,6 +41,8 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
+        this.queryData.set(this.domain.queryData || { usingChildren: false });
+        this.active.set(this.domain.active !== undefined ? this.domain.active : true);
     }
 
     ngOnDestroy(): void {
@@ -45,14 +51,18 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     clearQuery(): void {
         $log.info( 'clearQuery' );
-        this.domain.active = true;
-        this.domain.queryData = {
+        this.active.set(true);
+        this.queryData.set({
             "usingChildren": false
-        }
+        });
+        this.domain.active = this.active();
+        this.domain.queryData = this.queryData();
     }
 
-    queryData(): void {
+    queryDataClicked(): void {
         $log.info( 'queryData' );
+        this.domain.active = this.active();
+        this.domain.queryData = this.queryData();
         let params : DefectCodeFindFormRequestDTO = {
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "defectCode":               this.domain.queryData.defectCode,
@@ -99,5 +109,22 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.queryData.update(q => { q[property] = value });
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.active.set(value);
+    }
+
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
     }
 }
