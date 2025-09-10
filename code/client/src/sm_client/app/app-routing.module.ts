@@ -469,6 +469,29 @@ export const routes: Routes = [
           {
             path: 'apqtypenotifications',
             loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqTypeNotifications.component').then(m => m.ApqTypeNotifications)
+          },
+          {
+            path: 'apqtypeuiconfig',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.UiConfig),
+            children: [
+              {
+                path: '',
+                redirectTo: 'apqidentification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'apqidentification',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.UiConfig)
+              },
+              {
+                path: 'apqprocessing',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.UiConfig)
+              },
+              {
+                path: 'apqclosure',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.UiConfig)
+              }
+            ]
           }
         ]
       },
