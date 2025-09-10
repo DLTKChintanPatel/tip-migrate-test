@@ -408,6 +408,184 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeFormView/taskCodeFormView.component').then(m => m.TaskCodeFormView)
               }
             ]
+          },
+          {
+            path: 'countrycode',
+            loadComponent: () => import('./components/codeMaintenance/countryCode/countryCode.component').then(m => m.CountryCode),
+            children: [
+              {
+                path: '',
+                redirectTo: 'countrycodequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'countrycodequery',
+                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeQuery/countryCodeQuery.component').then(m => m.CountryCodeQuery)
+              },
+              {
+                path: 'countrycodelist',
+                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeList/countryCodeList.component').then(m => m.CountryCodeList)
+              },
+              {
+                path: 'countrycodeformview',
+                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeFormView/countryCodeFormView.component').then(m => m.CountryCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'department',
+            loadComponent: () => import('./components/codeMaintenance/department/department.component').then(m => m.Department),
+            children: [
+              {
+                path: '',
+                redirectTo: 'departmentquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'departmentquery',
+                loadComponent: () => import('./components/codeMaintenance/department/departmentQuery/departmentQuery.component').then(m => m.DepartmentQuery)
+              },
+              {
+                path: 'departmentlist',
+                loadComponent: () => import('./components/codeMaintenance/department/departmentList/departmentList.component').then(m => m.DepartmentList)
+              },
+              {
+                path: 'departmentformview',
+                loadComponent: () => import('./components/codeMaintenance/department/departmentFormView/departmentFormView.component').then(m => m.DepartmentFormView)
+              }
+            ]
+          },
+          {
+            path: 'exportclassification',
+            loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassification.component').then(m => m.ExportClassification),
+            children: [
+              {
+                path: '',
+                redirectTo: 'exportclassificationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'exportclassificationquery',
+                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationQuery/exportClassificationQuery.component').then(m => m.ExportClassificationQuery)
+              },
+              {
+                path: 'exportclassificationlist',
+                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationList/exportClassificationList.component').then(m => m.ExportClassificationList)
+              },
+              {
+                path: 'exportclassificationformview',
+                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationFormView/exportClassificationFormView.component').then(m => m.ExportClassificationFormView)
+              }
+            ]
+          },
+          {
+            path: 'subscriptionidentifier',
+            loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifier.component').then(m => m.SubscriptionIdentifier),
+            children: [
+              {
+                path: '',
+                redirectTo: 'subscriptionidentifierquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'subscriptionidentifierquery',
+                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierQuery/subscriptionIdentifierQuery.component').then(m => m.SubscriptionIdentifierQuery)
+              },
+              {
+                path: 'subscriptionidentifierlist',
+                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierList/subscriptionIdentifierList.component').then(m => m.SubscriptionIdentifierList)
+              },
+              {
+                path: 'subscriptionidentifierformview',
+                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierFormView/subscriptionIdentifierFormView.component').then(m => m.SubscriptionIdentifierFormView)
+              }
+            ]
+          },
+          {
+            path: 'titleoccupation',
+            loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupation.component').then(m => m.TitleOccupation),
+            children: [
+              {
+                path: '',
+                redirectTo: 'titleoccupationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'titleoccupationquery',
+                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationQuery/titleOccupationQuery.component').then(m => m.TitleOccupationQuery)
+              },
+              {
+                path: 'titleoccupationlist',
+                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationList/titleOccupationList.component').then(m => m.TitleOccupationList)
+              },
+              {
+                path: 'titleoccupationdetails',
+                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationDetails/titleOccupationDetails.component').then(m => m.TitleOccupationDetails)
+              }
+            ]
+          },
+          {
+            path: 'workshift',
+            loadComponent: () => import('./components/codeMaintenance/workShift/workShift.component').then(m => m.WorkShift),
+            children: [
+              {
+                path: '',
+                redirectTo: 'workshiftquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'workshiftquery',
+                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftQuery/workShiftQuery.component').then(m => m.WorkShiftQuery)
+              },
+              {
+                path: 'workshiftlist',
+                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftList/workShiftList.component').then(m => m.WorkShiftList)
+              },
+              {
+                path: 'workshiftformview',
+                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftFormView/workShiftFormView.component').then(m => m.WorkShiftFormView)
+              }
+            ]
+          }
+        ]
+      },
+      
+      // Approval Group - Standalone route accessed via /app/approvalgroup/
+      {
+        path: 'approvalgroup',
+        loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroup.component').then(m => m.ApprovalGroupComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'approvalgroupquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'approvalgroupquery',
+            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupQuery/approvalGroupQuery.component').then(m => m.ApprovalGroupQueryComponent)
+          },
+          {
+            path: 'approvalgrouplist',
+            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupList/approvalGroupList.component').then(m => m.ApprovalGroupListComponent)
+          },
+          {
+            path: 'approvalgroupformview',
+            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/approvalGroupFormView.component').then(m => m.ApprovalGroupFormViewComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'amloginidrelation',
+                pathMatch: 'full'
+              },
+              {
+                path: 'amloginidrelation',
+                loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/amLoginIdRelation/amLoginIdRelation.component').then(m => m.AmLoginIdRelationComponent)
+              }
+            ]
+          },
+          {
+            path: 'approvalgroupsupplieraccess',
+            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupSupplierAccess/approvalGroupSupplierAccess.component').then(m => m.ApprovalGroupSupplierAccessComponent)
           }
         ]
       },
@@ -1443,207 +1621,6 @@ export const routes: Routes = [
               {
                 path: 'motdpopup',
                 loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
-              }
-            ]
-          },
-
-          // Code Maintenance - Critical Business Administration
-          {
-            path: 'approvalgroup',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroup.component').then(m => m.ApprovalGroupComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'approvalgroupformview',
-                pathMatch: 'full'
-              },
-              {
-                path: 'approvalgroupformview',
-                loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/approvalGroupFormView.component').then(m => m.ApprovalGroupFormViewComponent)
-              },
-              {
-                path: 'approvalgroupsupplieraccess',
-                loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupSupplierAccess/approvalGroupSupplierAccess.component').then(m => m.ApprovalGroupSupplierAccessComponent)
-              }
-            ]
-          },
-          
-          {
-            path: 'countrycode',
-            loadComponent: () => import('./components/codeMaintenance/countryCode/countryCode.component').then(m => m.CountryCode),
-            children: [
-              {
-                path: '',
-                redirectTo: 'countrycodequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'countrycodequery',
-                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeQuery/countryCodeQuery.component').then(m => m.CountryCodeQuery)
-              },
-              {
-                path: 'countrycodelist',
-                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeList/countryCodeList.component').then(m => m.CountryCodeList)
-              },
-              {
-                path: 'countrycodeformview',
-                loadComponent: () => import('./components/codeMaintenance/countryCode/countryCodeFormView/countryCodeFormView.component').then(m => m.CountryCodeFormView)
-              }
-            ]
-          },
-          
-          {
-            path: 'department',
-            loadComponent: () => import('./components/codeMaintenance/department/department.component').then(m => m.Department),
-            children: [
-              {
-                path: '',
-                redirectTo: 'departmentquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'departmentquery',
-                loadComponent: () => import('./components/codeMaintenance/department/departmentQuery/departmentQuery.component').then(m => m.DepartmentQuery)
-              },
-              {
-                path: 'departmentlist',
-                loadComponent: () => import('./components/codeMaintenance/department/departmentList/departmentList.component').then(m => m.DepartmentList)
-              },
-              {
-                path: 'departmentformview',
-                loadComponent: () => import('./components/codeMaintenance/department/departmentFormView/departmentFormView.component').then(m => m.DepartmentFormView)
-              }
-            ]
-          },
-          
-          {
-            path: 'exportclassification',
-            loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassification.component').then(m => m.ExportClassification),
-            children: [
-              {
-                path: '',
-                redirectTo: 'exportclassificationquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'exportclassificationquery',
-                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationQuery/exportClassificationQuery.component').then(m => m.ExportClassificationQuery)
-              },
-              {
-                path: 'exportclassificationlist',
-                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationList/exportClassificationList.component').then(m => m.ExportClassificationList)
-              },
-              {
-                path: 'exportclassificationformview',
-                loadComponent: () => import('./components/codeMaintenance/exportClassification/exportClassificationFormView/exportClassificationFormView.component').then(m => m.ExportClassificationFormView)
-              }
-            ]
-          },
-          
-          {
-            path: 'exportlicense',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicense.component').then(m => m.ExportLicense),
-            children: [
-              {
-                path: '',
-                redirectTo: 'exportlicensequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'exportlicensequery',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
-              },
-              {
-                path: 'exportlicenselist',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
-              },
-              {
-                path: 'exportlicenseformview',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
-              },
-              {
-                path: 'exportlicensepartnumberrel',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
-              },
-              {
-                path: 'exportlicenseloginidrel',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
-              },
-              {
-                path: 'exportlicensecountrycoderel',
-                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
-              }
-            ]
-          },
-          
-          {
-            path: 'subscriptionidentifier',
-            loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifier.component').then(m => m.SubscriptionIdentifier),
-            children: [
-              {
-                path: '',
-                redirectTo: 'subscriptionidentifierquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'subscriptionidentifierquery',
-                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierQuery/subscriptionIdentifierQuery.component').then(m => m.SubscriptionIdentifierQuery)
-              },
-              {
-                path: 'subscriptionidentifierlist',
-                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierList/subscriptionIdentifierList.component').then(m => m.SubscriptionIdentifierList)
-              },
-              {
-                path: 'subscriptionidentifierformview',
-                loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifierFormView/subscriptionIdentifierFormView.component').then(m => m.SubscriptionIdentifierFormView)
-              }
-            ]
-          },
-          
-          {
-            path: 'titleoccupation',
-            loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupation.component').then(m => m.TitleOccupation),
-            children: [
-              {
-                path: '',
-                redirectTo: 'titleoccupationquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'titleoccupationquery',
-                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationQuery/titleOccupationQuery.component').then(m => m.TitleOccupationQuery)
-              },
-              {
-                path: 'titleoccupationlist',
-                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationList/titleOccupationList.component').then(m => m.TitleOccupationList)
-              },
-              {
-                path: 'titleoccupationdetails',
-                loadComponent: () => import('./components/codeMaintenance/titleOccupation/titleOccupationDetails/titleOccupationDetails.component').then(m => m.TitleOccupationDetails)
-              }
-            ]
-          },
-          
-          {
-            path: 'workshift',
-            loadComponent: () => import('./components/codeMaintenance/workShift/workShift.component').then(m => m.WorkShift),
-            children: [
-              {
-                path: '',
-                redirectTo: 'workshiftquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'workshiftquery',
-                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftQuery/workShiftQuery.component').then(m => m.WorkShiftQuery)
-              },
-              {
-                path: 'workshiftlist',
-                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftList/workShiftList.component').then(m => m.WorkShiftList)
-              },
-              {
-                path: 'workshiftformview',
-                loadComponent: () => import('./components/codeMaintenance/workShift/workShiftFormView/workShiftFormView.component').then(m => m.WorkShiftFormView)
               }
             ]
           },
