@@ -581,7 +581,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                             "ncLotQty":             this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
                             "ncQtyInsp":            this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
                             "ncLn":                 this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number
-                            "releaseNum":           this.parentRecord[this.propertyMap.get("releaseNum")] ? this.parentRecord[this.propertyMap.get("vreleaseNum")] : 0,
+                            "releaseNum":           this.parentRecord[this.propertyMap.get("releaseNum")] ? this.parentRecord[this.propertyMap.get("releaseNum")] : 0,
                             "mslLevel":             this.parentRecord[this.propertyMap.get("mslLevel")] ? this.parentRecord[this.propertyMap.get("mslLevel")] : '',
                             "ncPartCriticality":    this.parentRecord[this.propertyMap.get("ncPartCriticality")] ? this.parentRecord[this.propertyMap.get("ncPartCriticality")] : '',
                             "ncPriority":           this.parentRecord[this.propertyMap.get("ncPriority")] ? this.parentRecord[this.propertyMap.get("ncPriority")] : '',
