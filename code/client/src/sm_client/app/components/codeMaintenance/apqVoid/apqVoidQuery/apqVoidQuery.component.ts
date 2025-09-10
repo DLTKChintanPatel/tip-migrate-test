@@ -13,6 +13,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
 	selector: 'apq-void-query',
@@ -34,22 +35,26 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("apqVoidQuery", apqVoidQueryService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
         this.apqVoidQueryService = apqVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
+        this.vari = this.angularDataService.returnLanguage();
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         this.setAccess();
     }
 
     ngOnInit(): void {
-        this.initialize();
         super.onInit();
+        this.initialize();
+        // Initialize language variables - this ensures vari[0] is available for UI elements
+        this.vari = this.angularDataService.returnLanguage();
+        // Trigger change detection to update UI elements with language data
+        this.cdr.detectChanges();
     }
 
     ngOnDestroy(): void {

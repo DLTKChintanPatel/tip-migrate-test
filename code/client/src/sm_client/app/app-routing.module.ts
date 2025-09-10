@@ -77,6 +77,15 @@ export const routes: Routes = [
         loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
       },
       {
+        path: 'apqreports',
+        children: [
+          {
+            path: 'apqtrackingreport',
+            loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
+          }
+        ]
+      },
+      {
         path: 'advanced-product-quality',
         loadComponent: () => import('./components/advProductQuality/advProductQuality.component').then(m => m.AdvProductQualityComponent),
         children: [
@@ -115,7 +124,18 @@ export const routes: Routes = [
           },
           {
             path: 'reports',
-            loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports)
+            loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports),
+            children: [
+              {
+                path: '',
+                redirectTo: 'apqtrackingreport',
+                pathMatch: 'full'
+              },
+              {
+                path: 'apqtrackingreport',
+                loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
+              }
+            ]
           }
         ]
       },
@@ -496,6 +516,10 @@ export const routes: Routes = [
               },
               {
                 path: 'apqnotification',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqNotification/apqNotification.component').then(m => m.ApqNotification)
+              },
+              {
+                path: 'apqtypeescalation',
                 loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
               }
             ]

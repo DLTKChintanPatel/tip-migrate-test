@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -66,6 +66,11 @@ import {RiskAssessmentLevelListRequestDTO} from "src/sm_client/app/common/datase
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 
 @Component({
     selector: 'apq-tracking-report',
@@ -87,7 +92,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ModelNumberFindFormComponent,
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipAttributeDirectivesModule,
+        TipQaUiDropDownComponent
     ],    
 })
 
@@ -162,16 +172,28 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     }
 
     constructor(private apqTrackingReportService: ApqTrackingReportService, apqReportsService: ApqReportsService,
-                apqReportsDomain: ApqReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+                apqReportsDomain: ApqReportsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("apqTrackingReport", apqReportsService, navigationService, apqReportsDomain, tipSharedService, router);
 
         this.domain = apqReportsDomain;
+        // Initialize record object to prevent undefined errors in template
+        this.record = {};
+        // Initialize domain properties to prevent undefined errors in template
+        if (!this.domain.supplierRestrictionObj) {
+            this.domain.supplierRestrictionObj = { supplierRestricted: false };
+        }
     }
 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        // Initialize language variables - this ensures vari[0] is available for UI elements
+        this.vari = this.angularDataService.returnLanguage();
+        // Trigger change detection to update UI elements with language data
+        this.cdr.detectChanges();
         this.activate();
+        // Trigger another change detection after activate() to ensure all async data is reflected
+        setTimeout(() => this.cdr.detectChanges(), 0);
     }
 
     ngOnDestroy(): void {
