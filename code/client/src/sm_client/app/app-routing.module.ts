@@ -502,7 +502,26 @@ export const routes: Routes = [
           },
           {
             path: 'apqtypeuiconfig',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig),
+            children: [
+              {
+                path: '',
+                redirectTo: 'apqidentification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'apqidentification',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+              },
+              {
+                path: 'apqprocessing', 
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+              },
+              {
+                path: 'apqclosure',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+              }
+            ]
           }
         ]
       },
