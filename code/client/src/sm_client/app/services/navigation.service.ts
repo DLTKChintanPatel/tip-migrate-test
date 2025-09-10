@@ -141,6 +141,24 @@ export class NavigationService {
     'app.accesscontrol.transactionlog.transactionloglist': '/app/access-control/transactionlog/transactionloglist',
     'app.accesscontrol.transactionlog.transactionlogquery': '/app/access-control/transactionlog/transactionlogquery',
     
+    // Job Code module (Access Control - redirects to Training Management)
+    'app.jobcode': '/app/training-management/tmjobtype',
+    'app.jobcode.jobcodequery': '/app/training-management/tmjobtype/tmjobtypequery',
+    'app.jobcode.jobcodelist': '/app/training-management/tmjobtype/tmjobtypelist',
+    'app.jobcode.jobcodeformview': '/app/training-management/tmjobtype/tmjobtypeformview',
+    
+    // Personnel Class module (Access Control - redirects to Training Management)
+    'app.personnelclass': '/app/training-management/tmpersonnelclass',
+    'app.personnelclass.personnelclassquery': '/app/training-management/tmpersonnelclass/tmpersonnelclassquery',
+    'app.personnelclass.personnelclasslist': '/app/training-management/tmpersonnelclass/tmpersonnelclasslist',
+    'app.personnelclass.personnelclassformview': '/app/training-management/tmpersonnelclass/tmpersonnelclassformview',
+    
+    // Personnel Type module (Access Control - redirects to Training Management)
+    'app.personneltype': '/app/training-management/tmpersonneltype',
+    'app.personneltype.personneltypequery': '/app/training-management/tmpersonneltype/tmpersonneltypequery',
+    'app.personneltype.personneltypelist': '/app/training-management/tmpersonneltype/tmpersonneltypelist',
+    'app.personneltype.personneltypeformview': '/app/training-management/tmpersonneltype/tmpersonneltypeformview',
+    
     // Advproductquality module
     'app.advproductquality': '/app/advanced-product-quality',
     'app.advproductquality.apqactionhistory': '/app/advanced-product-quality/action-history',
