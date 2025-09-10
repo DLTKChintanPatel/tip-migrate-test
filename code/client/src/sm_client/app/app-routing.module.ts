@@ -354,7 +354,15 @@ export const routes: Routes = [
               },
               {
                 path: 'taskcodequery',
-                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode)
+                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeQuery/taskCodeQuery.component').then(m => m.TaskCodeQuery)
+              },
+              {
+                path: 'taskcodelist',
+                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeList/taskCodeList.component').then(m => m.TaskCodeList)
+              },
+              {
+                path: 'taskcodeformview',
+                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeFormView/taskCodeFormView.component').then(m => m.TaskCodeFormView)
               }
             ]
           }
