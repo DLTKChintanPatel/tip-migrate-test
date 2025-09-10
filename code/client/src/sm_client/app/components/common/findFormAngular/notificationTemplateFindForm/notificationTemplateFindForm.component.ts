@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef, signal, computed, effect, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -20,7 +20,8 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 @Component({
     selector: 'tip-notification-template-find-form',
     templateUrl: './notificationTemplateFindForm.html',
-    standalone: false
+    standalone: false,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class NotificationTemplateFindFormComponent implements OnInit {
@@ -29,6 +30,10 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @Input() templateDescriptionFromParent: string;
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<NotificationTemplateFindFormEvent>();
+    
+    // Signal-based ready state pattern
+    private activated = signal<boolean>(false);
+    private showRequested = signal<boolean>(false);
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
@@ -44,7 +49,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     currentSelectedTemplate: GNotificationTemplate;
     notificationTemplate: {};
-    templateList: GNotificationTemplate[];
+    templateList = signal<GNotificationTemplate[]>([]);
     template: GNotificationTemplate;
     insertFieldList: { displayKey: string; displayValue: string; }[];
     readOnly: boolean;
@@ -54,18 +59,25 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     currentFocusElement: any;
     selectedField: string;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private cdr: ChangeDetectorRef) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
+        
+        // Effect to handle activation timing
+        effect(() => {
+            if (this.activated() && this.showRequested()) {
+                this.showRequested.set(false);
+                this.actualShowModal();
+            }
+        });
 	}
 
     ngOnInit(): void {
         this.prepareGridInfo();
         this.currentSelectedTemplate = {};
-        this.templateList = this.templateList ? this.templateList : [];
         this.insertFieldList = this.insertFieldList ? this.insertFieldList : [];
     }
 
@@ -94,7 +106,10 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     }
 
     activate() {
-        this.templateList = this.templateList ? this.templateList : [];
+        // Initialize templateList signal if empty
+        if (!this.templateList().length) {
+            this.templateList.set([]);
+        }
         this.insertFieldList = this.getInsertFieldList(this.moduleType);
         if (this.moduleType == 'CA') {
             this.readOnly = !this.userData.menuAccessMap["CAfrmNotificationTemplate416"] || this.userData.menuAccessMap["CAfrmNotificationTemplate416"].accessType !== 'E';
@@ -120,13 +135,15 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         this.contentEdited = false;
         this.getNotificationTemplates().then(() => {
             this.setEditorConfig();
-            if (this.templateList.length > 0) {
-                let alreadySelectedTemplate = this.templateDescriptionFromParent ? this.templateList.find(element => element.description === this.templateDescriptionFromParent) : this.templateList[0];
+            if (this.templateList().length > 0) {
+                let alreadySelectedTemplate = this.templateDescriptionFromParent ? this.templateList().find(element => element.description === this.templateDescriptionFromParent) : this.templateList()[0];
                 if(isNullOrUndefined(alreadySelectedTemplate)) {
-                    alreadySelectedTemplate = this.templateList[0];
+                    alreadySelectedTemplate = this.templateList()[0];
                 }
                 this.clickOnTemplate(alreadySelectedTemplate);
             }
+            // Set activated signal when activation is complete
+            this.activated.set(true);
         });
     }
 
@@ -191,15 +208,19 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 .then((updatedTemplate: any) => {
                     if (this.newRecord) {
                         setTimeout(() => {
-                            this.templateList.push(updatedTemplate);
+                            const currentList = this.templateList();
+                            this.templateList.set([...currentList, updatedTemplate]);
                             this.currentSelectedTemplate = lodash.cloneDeep(updatedTemplate);
                         }, 0);
                     } else {
-                        this.templateList.forEach(template => {
+                        const currentList = this.templateList();
+                        const updatedList = currentList.map(template => {
                             if (template.description == updatedTemplate.description && template.moduleType == updatedTemplate.moduleType) {
-                                merge(template, updatedTemplate);
+                                return merge(template, updatedTemplate);
                             }
+                            return template;
                         });
+                        this.templateList.set(updatedList);
                     }
                     this.cancelEditTemplate();
                 }).catch(err => {
@@ -243,7 +264,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
         if (this.newRecord) {
             this.currentSelectedTemplate = {};
         } else {
-            this.templateList.forEach(row => {
+            this.templateList().forEach(row => {
                 if (row.description == this.currentSelectedTemplate.description) {
                     this.currentSelectedTemplate = lodash.cloneDeep(this.currentSelectedTemplate);
                 }
@@ -341,7 +362,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                    this.templateList.set(data.notificationTemplateList ? data.notificationTemplateList : []);
                 }
                 resolve('');
             });
@@ -908,9 +929,14 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean) {
         this.multiSelect = multiSelect ? multiSelect : false;
         if (this.moduleType) {
+            this.showRequested.set(true);
+            this.activated.set(false); // Reset activation state
             this.activate();
-            ($(this.notificationTemplateFindForm.nativeElement) as any).modal('show');
         }
+    }
+    
+    private actualShowModal() {
+        ($(this.notificationTemplateFindForm.nativeElement) as any).modal('show');
     }
 
     isOkDisable() {

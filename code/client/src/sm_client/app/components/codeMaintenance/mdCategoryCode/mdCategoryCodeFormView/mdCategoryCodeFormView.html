@@ -4,21 +4,22 @@
         <div class="col-md-5 col-sm-6">
             <div class="equal-margin form-group">
                 <label>{{vari[0].CATEGORY_CODE}}</label>
-                <input id='mdCategoryCodeFormView1' type="text" class="form-control" [disabled]="domain.screenIsViewOnly || !domain.isNew" [(ngModel)]="segmentRecord.category"
+                <input id='mdCategoryCodeFormView1' type="text" class="form-control" [disabled]="isCategoryDisabled()" [ngModel]="getSegmentRecordField('category')"
                     maxlength="5" capitalize="true" (ngModelChange)="dataModified();" name="none" autocomplete="off"
+                    (ngModelChange)="updateSegmentRecordField('category', $event); dataModified();"
                     (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:0')" >
             </div>
             <div class="equal-margin form-group">
                 <label>{{vari[0].DESCRIPTION}}</label>
-                <input id='mdCategoryCodeFormView2' type="text" class="form-control" [(ngModel)]="segmentRecord.categoryDesc" [disabled]="viewOnly || segmentRecord.businessUnit != userData.businessUnit" maxlength="40"
-                    (ngModelChange)="dataModified();" name="none" autocomplete="off"
+                <input id='mdCategoryCodeFormView2' type="text" class="form-control" [ngModel]="getSegmentRecordField('categoryDesc')" [disabled]="isFormDisabled()" maxlength="40"
+                    (ngModelChange)="updateSegmentRecordField('categoryDesc', $event); dataModified();" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:1')" >
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label>{{vari[0].BUSINESS_UNIT}}</label>
-                    <input id='mdCategoryCodeFormView3' type="text" class="form-control" [(ngModel)]="segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                    <input id='mdCategoryCodeFormView3' type="text" class="form-control" [ngModel]="getSegmentRecordField('businessUnit')" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:2')" >
                 </div>
             </div>
@@ -26,7 +27,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin">
                         <label>{{vari[0].REVISED_BY}}</label>
-                        <input id='mdCategoryCodeFormView4' type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.revisedBy" readonly name="none"
+                        <input id='mdCategoryCodeFormView4' type="text" class="form-control input-sm" [ngModel]="getSegmentRecordField('revisedBy')" readonly name="none"
                         (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:3')" />
                     </div>
                 </div>
@@ -35,7 +36,7 @@
                 <div class="col-md-12 col-sm-12">
                     <div class="equal-margin">
                         <label>{{vari[0].DATE_REVISED}}</label>
-                        <input id='mdCategoryCodeFormView5' type="text" class="form-control input-sm" [(ngModel)]="segmentRecord.dateRevised" readonly name="none"
+                        <input id='mdCategoryCodeFormView5' type="text" class="form-control input-sm" [ngModel]="getSegmentRecordField('dateRevised')" readonly name="none"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '48590fb36706b0fd8a9b80bc086b3acae931f9cf2c2b48b230b6c49a06ac6608:4')" />
                     </div>
                 </div>
@@ -44,42 +45,48 @@
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_CA}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCaViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToCa"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCaViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToCa')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToCa', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_APQ}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToApqViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToApq"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToApqViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToApq')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToApq', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_FME}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToFmeViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToFme"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToFmeViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToFme')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToFme', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_RSK}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToRskViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToRsk"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToRskViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToRsk')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToRsk', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:8')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_CM}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCmViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToCm"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToCmViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToCm')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToCm', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="equal-margin form-group-checkbox pl128 active-box">
                         <label> {{vari[0].APPLIES_TO_SFE}} </label>
-                        <input type="checkbox" (change)="dataModified()" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToSfeViewer" [disabled]=" viewOnly || segmentRecord.businessUnit != userData.businessUnit" [(ngModel)]="segmentRecord.appliesToSfe"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="appliesToSfeViewer" [disabled]="isFormDisabled()" [ngModel]="getSegmentRecordField('appliesToSfe')"
+                        (ngModelChange)="updateSegmentRecordField('appliesToSfe', $event); dataModified()"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:9')">
                     </div>
                 </div>
