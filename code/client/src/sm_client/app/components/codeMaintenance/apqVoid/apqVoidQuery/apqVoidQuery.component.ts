@@ -12,6 +12,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
 	selector: 'apq-void-query',
@@ -19,7 +20,8 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipQaUiComponent
     ],  })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
