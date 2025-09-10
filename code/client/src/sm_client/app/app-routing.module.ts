@@ -468,6 +468,10 @@ export const routes: Routes = [
           {
             path: 'apqprocessreporttypeintroduction',
             loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeIntroduction/apqProcessReportTypeIntroduction.component').then(m => m.ApqProcessReportTypeIntroduction)
+          },
+          {
+            path: 'apqprocessreporttypebodyandclosing',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeBodyAndClosing/apqProcessReportTypeBodyAndClosing.component').then(m => m.ApqProcessReportTypeBodyAndClosing)
           }
         ]
       },
