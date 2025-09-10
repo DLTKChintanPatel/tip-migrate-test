@@ -16,6 +16,7 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
+import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -30,7 +31,8 @@ import { ValidationSetupComponent } from './validation-setup/validation-setup.co
         TipAttachmentBarComponent,
         TipAttributeDirectivesModule,
         TipQaUiLabelComponent,
-        ValidationSetupComponent
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent
     ]
 })
 
