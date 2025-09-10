@@ -1029,6 +1029,23 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassFormView/tmPersonnelClassFormView.component').then(m => m.TmPersonnelClassFormView)
               }
             ]
+          },
+          {
+            path: 'tmpersonneltype',
+            children: [
+              {
+                path: 'tmpersonneltypequery',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeQuery/tmPersonnelTypeQuery.component').then(m => m.TmPersonnelTypeQuery)
+              },
+              {
+                path: 'tmpersonneltypelist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeList/tmPersonnelTypeList.component').then(m => m.TmPersonnelTypeList)
+              },
+              {
+                path: 'tmpersonneltypeformview',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeFormView/tmPersonnelTypeFormView.component').then(m => m.TmPersonnelTypeFormView)
+              }
+            ]
           }
         ]
       },
