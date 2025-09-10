@@ -457,6 +457,18 @@ export const routes: Routes = [
           {
             path: 'apqtypecomments',
             loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeComments/apqTypeComments.component').then(m => m.ApqTypeComments)
+          },
+          {
+            path: 'apqtypevoidrevisionreassignment',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.component').then(m => m.ApqTypeVoidRevisionReassignment)
+          },
+          {
+            path: 'apqtyperelations',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelations.component').then(m => m.ApqTypeRelations)
+          },
+          {
+            path: 'apqtypenotifications',
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqTypeNotifications.component').then(m => m.ApqTypeNotifications)
           }
         ]
       },
