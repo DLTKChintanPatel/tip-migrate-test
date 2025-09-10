@@ -511,15 +511,15 @@ export const routes: Routes = [
               },
               {
                 path: 'apqidentification',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+                loadComponent: () => import('./components/advProductQuality/apqIdentification/apqIdentification.component').then(m => m.ApqIdentificationComponent)
               },
               {
                 path: 'apqprocessing', 
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+                loadComponent: () => import('./components/advProductQuality/apqProcessing/apqProcessing.component').then(m => m.ApqProcessingComponent)
               },
               {
                 path: 'apqclosure',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig)
+                loadComponent: () => import('./components/advProductQuality/apqClosure/apqClosure.component').then(m => m.ApqClosureComponent)
               }
             ]
           }
