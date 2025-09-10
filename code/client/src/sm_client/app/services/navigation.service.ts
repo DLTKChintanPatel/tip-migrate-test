@@ -1067,11 +1067,16 @@ export class NavigationService {
     'app.logevents.logeventsquery': '/app/log-events/logeventsquery',
     'app.logevents.logeventsviewevent': '/app/log-events/logeventsviewevent',
     
+    // Logged In Users module
+    'app.loggedinusers': '/app/access-control/loggedinusers',
+    'app.loggedinusers.loggedinuserslist': '/app/access-control/loggedinusers/loggedinuserslist',
+    'app.loggedinusers.loggedinuserschart': '/app/access-control/loggedinusers/loggedinuserschart',
+
     // Massdocreassignment module
-    'app.massdocreassignment': '/app/massdocreassignment',
-    'app.massdocreassignment.massdocreassignmentformview': '/app/massdocreassignment/massdocreassignmentformview',
-    'app.massdocreassignment.massdocreassignmentlist': '/app/massdocreassignment/massdocreassignmentlist',
-    'app.massdocreassignment.massdocreassignmentquery': '/app/massdocreassignment/massdocreassignmentquery',
+    'app.massdocreassignment': '/app/access-control/massdocreassignment',
+    'app.massdocreassignment.massdocreassignmentformview': '/app/access-control/massdocreassignment/massdocreassignmentformview',
+    'app.massdocreassignment.massdocreassignmentlist': '/app/access-control/massdocreassignment/massdocreassignmentlist',
+    'app.massdocreassignment.massdocreassignmentquery': '/app/access-control/massdocreassignment/massdocreassignmentquery',
     
     // Masterdata module
     'app.masterdata': '/app/master-data',
@@ -1132,10 +1137,10 @@ export class NavigationService {
     'app.mdriskassessmentlevel.mdriskassessmentlevelquery': '/app/mdriskassessmentlevel/mdriskassessmentlevelquery',
     
     // Motd module
-    'app.motd': '/app/motd',
-    'app.motd.motddetail': '/app/motd/motddetail',
-    'app.motd.motdlist': '/app/motd/motdlist',
-    'app.motd.motdquery': '/app/motd/motdquery',
+    'app.motd': '/app/access-control/motd',
+    'app.motd.motddetail': '/app/access-control/motd/motddetail',
+    'app.motd.motdlist': '/app/access-control/motd/motdlist',
+    'app.motd.motdquery': '/app/access-control/motd/motdquery',
     
     // Ncescalation module
     'app.ncescalation': '/app/ncescalation',
