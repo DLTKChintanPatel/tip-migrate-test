@@ -30,7 +30,35 @@
   - Check `export class ComponentName` matches import expectation
   - Example: `ApqIdentificationComponent` vs `ApqIdentification`
 
-### ✅ 1.2 Fix Route Structure
+### ✅ 1.2 Systematic Missing Route Discovery (Critical New Pattern)
+- [ ] **Find routes referenced in HTML but missing from routing module**
+  ```bash
+  # 1. Find all HTML template routerLink references
+  grep -r "\[routerLink\]" --include="*.html" src/
+  
+  # 2. Find all NavigationService state mappings
+  grep -r "uiRouterStateMap" --include="*.ts" src/
+  
+  # 3. Cross-reference with actual routes in app-routing.module.ts
+  # Look for patterns like: components exist but routes missing
+  ```
+
+- [ ] **Verify components exist BEFORE adding routes**
+  ```bash
+  # Use Glob tool to find component files
+  find . -name "*ComponentName*.component.ts"
+  
+  # Verify export names match import expectations
+  # Check that export class ComponentName matches import expectation
+  ```
+
+- [ ] **Systematic component-to-route mapping verification**
+  1. List all components in module directory
+  2. Check which components have corresponding routes
+  3. Add missing routes for existing components
+  4. Remove routes for non-existent components
+
+### ✅ 1.3 Fix Route Structure
 - [ ] **Add comprehensive child routes**
   ```typescript
   {
@@ -236,6 +264,24 @@
   3. Check NavigationService calls: `grep -r "navigateToPage" --include="*.ts"`
   4. Map EVERY discovered state - don't skip any
 
+- [ ] **CRITICAL: NavigationService Path Mismatch Resolution (Access Control Pattern)**
+  ```typescript
+  // Routes exist but NavigationService expects different paths - COMMON ISSUE
+  
+  // Example from Access Control migration:
+  // Route defined as: massdocumentreassignment
+  // NavigationService expects: massdocreassignment
+  
+  // FIX STRATEGY:
+  // 1. Compare NavigationService uiRouterStateMap paths with actual routes
+  // 2. Either update routes to match NavigationService OR update NavigationService
+  // 3. Prefer updating routes to match NavigationService for consistency
+  
+  'app.massdocreassignment': '/app/access-control/massdocreassignment',  // NOT massdocumentreassignment
+  'app.motd': '/app/access-control/motd',  // NOT messageoftheday
+  'app.loggedinusers': '/app/access-control/loggedinusers',  // ADD missing mappings
+  ```
+
 - [ ] **Ensure NavigationService handles all parameter patterns**
   ```typescript
   navigateToPage(routeName: string, params?: any): void {
@@ -257,7 +303,41 @@
   this.navigationService.navigateToPage('routeName', params);
   ```
 
-### ✅ 4.2 Route Parameter Handling
+### ✅ 4.2 HTML Template routerLink Path Corrections (Critical Pattern)
+- [ ] **Fix ALL HTML template routerLink paths to use /app prefix**
+  ```html
+  <!-- ❌ WRONG: Missing /app prefix (causes 404s) -->
+  <a [routerLink]="['/codemaintenance/recordlock/recordlockquery']">Query</a>
+  
+  <!-- ✅ CORRECT: Include /app prefix -->
+  <a [routerLink]="['/app/code-maintenance/recordlock/recordlockquery']">Query</a>
+  ```
+
+- [ ] **Convert old uiSref directives to routerLink**
+  ```html
+  <!-- ❌ OLD UI-Router directive -->
+  <a uiSref="app.accesscontrol.acsecuritygroup.acsecuritygroupsprtyperel">SPR Type</a>
+  
+  <!-- ✅ NEW Angular Router directive -->
+  <a [routerLink]="['/app/access-control/acsecuritygroup/acsecuritygroupsprtyperel']">SPR Type</a>
+  ```
+
+- [ ] **Update routerLinkActive directives**
+  ```html
+  <!-- ❌ OLD: uiSrefActive -->
+  <li uiSrefActive="active">
+  
+  <!-- ✅ NEW: routerLinkActive -->
+  <li routerLinkActive="active">
+  ```
+
+- [ ] **Systematic HTML template fix process**
+  1. Search for all HTML files: `find . -name "*.html"`
+  2. Search for old directives: `grep -r "uiSref" --include="*.html"`
+  3. Search for incorrect routerLink paths: `grep -r "\[routerLink\]" --include="*.html" | grep -v "/app/"`
+  4. Fix ALL occurrences systematically - don't skip any
+
+### ✅ 4.3 Route Parameter Handling
 - [ ] **Update parameter extraction**
   ```typescript
   // Use Angular Router params instead of UI-Router
@@ -274,15 +354,47 @@
 
 ## 🔍 Phase 5: Testing & Validation
 
-### ✅ 5.1 Routing Verification
-- [ ] **Test all navigation paths**
+### ✅ 5.1 Systematic Route Testing (Access Control Pattern)
+- [ ] **Test EVERY route systematically - don't assume anything works**
+  ```bash
+  # Create a test matrix of all routes
+  # Test each URL individually in browser
+  # Look for: 404s, 202s, component loading errors, tab navigation issues
+  ```
+
+- [ ] **Tab navigation verification (Critical for complex modules)**
+  - [ ] Click every tab in every component
+  - [ ] Verify all tabs load without 404s
+  - [ ] Check for mixed uiSref/routerLink issues
+  - [ ] Look for tabs that show "some work, some don't" pattern
+
+- [ ] **Parent-child route relationship testing**
   - [ ] Parent module landing pages load correctly
   - [ ] Child routes navigate without 404 errors
   - [ ] Deep nested routes (6+ levels) work properly
   - [ ] Back/forward browser navigation works
   - [ ] Query parameters preserved correctly
 
-### ✅ 5.2 UI Component Verification
+### ✅ 5.2 Cross-Reference Verification (New Critical Step)
+- [ ] **NavigationService mapping verification**
+  ```typescript
+  // Compare NavigationService paths with actual routes
+  // Look for mismatches like: massdocumentreassignment vs massdocreassignment
+  // Verify EVERY NavigationService mapping has corresponding route
+  ```
+
+- [ ] **HTML template audit**
+  ```bash
+  # Find old directives
+  grep -r "uiSref" --include="*.html" src/
+  
+  # Find incorrect routerLink paths (missing /app)
+  grep -r "\[routerLink\]" --include="*.html" | grep -v "/app/"
+  
+  # Fix ALL occurrences - don't leave any mixed old/new patterns
+  ```
+
+### ✅ 5.3 UI Component Verification
 - [ ] **Test form functionality**
   - [ ] All field labels display correctly (not gray boxes)
   - [ ] Dropdown components render and function
@@ -290,19 +402,21 @@
   - [ ] Date pickers and input fields functional
   - [ ] Validation messages appear correctly
 
-### ✅ 5.3 Error Resolution
-- [ ] **Fix TypeScript compilation errors**
+### ✅ 5.4 Error Resolution
+- [ ] **Fix TypeScript compilation errors BEFORE testing**
   ```bash
   npx tsc --noEmit --skipLibCheck
   ```
   - [ ] Resolve TS2551 (Property does not exist)
   - [ ] Fix TS2304 (Cannot find name)
   - [ ] Address TS2554 (Expected X arguments, got Y)
+  - [ ] Verify component export names match import expectations
 
-- [ ] **Check console for runtime errors**
+- [ ] **Runtime error checking**
   - [ ] No "Cannot read properties of undefined" errors
   - [ ] No missing component import errors
-  - [ ] No routing-related errors
+  - [ ] No routing-related errors in console
+  - [ ] No NavigationService mapping errors
 
 ---
 
@@ -392,7 +506,27 @@ Use APQ as template for:
 **Solution:** Always use [routerLink]="['/app/module/route']" pattern
 **Prevention:** Search and replace all routerLink occurrences systematically
 
-### ❌ **CRITICAL Pitfall 7: Assumptions About Existing Functionality**
+### ❌ **CRITICAL Pitfall 7: NavigationService Path Mismatches**
+**Symptoms:** Routes exist and components load, but navigation from menus gives 404s
+**Root Cause:** NavigationService expects different path names than what's defined in routing
+**Solution:** Compare NavigationService uiRouterStateMap with actual route paths, fix mismatches
+**Prevention:** Always verify NavigationService mappings match route definitions exactly
+**Example:** Route defined as `massdocumentreassignment` but NavigationService expects `massdocreassignment`
+
+### ❌ **CRITICAL Pitfall 8: HTML Template routerLink Path Issues**
+**Symptoms:** Tab navigation gives 404s despite routes existing
+**Root Cause:** HTML templates use relative paths without /app prefix
+**Solution:** Search and replace ALL routerLink paths to include /app prefix
+**Prevention:** Use systematic search approach: `grep -r "\[routerLink\]" --include="*.html" | grep -v "/app/"`
+**Example:** `[routerLink]="['/codemaintenance/recordlock/']"` should be `[routerLink]="['/app/code-maintenance/recordlock/']"`
+
+### ❌ **CRITICAL Pitfall 9: Old uiSref Directives Still Present**
+**Symptoms:** Some tabs work, others don't - intermittent navigation failures
+**Root Cause:** HTML templates contain mix of new routerLink and old uiSref directives
+**Solution:** Search and replace ALL uiSref with routerLink, update uiSrefActive to routerLinkActive
+**Prevention:** Search entire codebase: `grep -r "uiSref" --include="*.html"` and fix ALL occurrences
+
+### ❌ **CRITICAL Pitfall 10: Assumptions About Existing Functionality**
 **Symptoms:** Features that worked before migration now fail
 **Root Cause:** Assuming components/services work the same way in Angular 20
 **Solution:** Test every single feature, don't assume anything still works
