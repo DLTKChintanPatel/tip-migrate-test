@@ -464,11 +464,41 @@ export const routes: Routes = [
           },
           {
             path: 'apqtyperelations',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelations.component').then(m => m.ApqTypeRelations)
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelations.component').then(m => m.ApqTypeRelations),
+            children: [
+              {
+                path: '',
+                redirectTo: 'apqtyperelapprovalgroup',
+                pathMatch: 'full'
+              },
+              {
+                path: 'apqtyperelapprovalgroup',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelApprovalGroup/apqTypeRelApprovalGroup.component').then(m => m.ApqTypeRelApprovalGroup)
+              },
+              {
+                path: 'apqtyperelprocessreport',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelProcessReport/apqTypeRelProcessReport.component').then(m => m.ApqTypeRelProcessReport)
+              },
+              {
+                path: 'apqtypereltaskplantemplate',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelTaskPlanTemplate/apqTypeRelTaskPlanTemplate.component').then(m => m.ApqTypeRelTaskPlanTemplate)
+              }
+            ]
           },
           {
             path: 'apqtypenotifications',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqTypeNotifications.component').then(m => m.ApqTypeNotifications)
+            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqTypeNotifications.component').then(m => m.ApqTypeNotifications),
+            children: [
+              {
+                path: '',
+                redirectTo: 'apqnotification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'apqnotification',
+                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+              }
+            ]
           },
           {
             path: 'apqtypeuiconfig',
