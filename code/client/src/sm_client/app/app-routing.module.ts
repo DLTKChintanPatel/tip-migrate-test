@@ -425,15 +425,15 @@ export const routes: Routes = [
           },
           {
             path: 'apqescalationquery',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationQuery/apqEscalationQuery.component').then(m => m.ApqEscalationQuery)
           },
           {
             path: 'apqescalationlist',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationList/apqEscalationList.component').then(m => m.ApqEscalationList)
           },
           {
             path: 'apqescalationresult',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
+            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationFormView/apqEscalationFormView.component').then(m => m.ApqEscalationFormView)
           }
         ]
       },
