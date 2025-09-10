@@ -1509,7 +1509,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
-        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+        if(!fromCreateNc && this.inspectionData.ipRec.isSerialized == 'T' && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
             let isValid = true;
             for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
                 if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
