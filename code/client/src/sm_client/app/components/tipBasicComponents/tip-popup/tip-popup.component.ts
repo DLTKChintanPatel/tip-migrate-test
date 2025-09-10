@@ -31,6 +31,7 @@ import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../comm
 import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
+import { ExtendedNonconform, NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
 
 @Component({
     selector: 'tip-popup',
@@ -1212,7 +1213,7 @@ export type TipPopupParamsType = {
     popupId: number;
     screenIsViewOnly: boolean; 
     letter?: string; 
-    record?: any;
+    record?: ExtendedNonconform;
     isPreview?: boolean; 
     isRequired?: boolean; 
     moduleSn?: number; 
