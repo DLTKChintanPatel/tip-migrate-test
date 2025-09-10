@@ -65,9 +65,6 @@ public class SourceInspectionReportService {
     private SourceInspectionService sourceInspectionService;
     
     @Autowired
-    private AuditProcessReportService auditProcessReportService;
-    
-    @Autowired
     private UserInfo userInfo;
     
     @Autowired
@@ -94,7 +91,7 @@ public class SourceInspectionReportService {
 
         String webAppContextPath = context.getRealPath("");
         String filePath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"siProcessReport"+File.separator + "siProcessReport.properties";
-        Map<String,String> languageMap = auditProcessReportService.getAuditProcessReportProperties(filePath);
+        Map<String,String> languageMap = reportService.getProcessReportProperties(filePath);
         
         //SI Identification Data
         ArrayList<LabelValuePairDTO> identificationData = new ArrayList<>();
