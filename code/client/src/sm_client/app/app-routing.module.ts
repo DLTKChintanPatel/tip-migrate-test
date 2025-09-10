@@ -479,6 +479,41 @@ export const routes: Routes = [
             ]
           },
           {
+            path: 'exportlicense',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicense.component').then(m => m.ExportLicense),
+            children: [
+              {
+                path: '',
+                redirectTo: 'exportlicensequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'exportlicensequery',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
+              },
+              {
+                path: 'exportlicenselist',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
+              },
+              {
+                path: 'exportlicenseformview',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
+              },
+              {
+                path: 'exportlicensepartnumberrel',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
+              },
+              {
+                path: 'exportlicenseloginidrel',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
+              },
+              {
+                path: 'exportlicensecountrycoderel',
+                loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
+              }
+            ]
+          },
+          {
             path: 'subscriptionidentifier',
             loadComponent: () => import('./components/codeMaintenance/subscriptionIdentifier/subscriptionIdentifier.component').then(m => m.SubscriptionIdentifier),
             children: [
@@ -586,6 +621,43 @@ export const routes: Routes = [
           {
             path: 'approvalgroupsupplieraccess',
             loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupSupplierAccess/approvalGroupSupplierAccess.component').then(m => m.ApprovalGroupSupplierAccessComponent)
+          }
+        ]
+      },
+      
+      // Export License - Standalone route accessed via /app/exportlicense/
+      {
+        path: 'exportlicense',
+        loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicense.component').then(m => m.ExportLicense),
+        children: [
+          {
+            path: '',
+            redirectTo: 'exportlicensequery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'exportlicensequery',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
+          },
+          {
+            path: 'exportlicenselist',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
+          },
+          {
+            path: 'exportlicenseformview',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
+          },
+          {
+            path: 'exportlicensepartnumberrel',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
+          },
+          {
+            path: 'exportlicenseloginidrel',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
+          },
+          {
+            path: 'exportlicensecountrycoderel',
+            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
           }
         ]
       },
@@ -922,7 +994,43 @@ export const routes: Routes = [
       },
       {
         path: 'training-management',
-        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent)
+        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
+        children: [
+          {
+            path: 'tmjobtype',
+            children: [
+              {
+                path: 'tmjobtypequery',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQuery)
+              },
+              {
+                path: 'tmjobtypelist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeList/tmJobTypeList.component').then(m => m.TmJobTypeList)
+              },
+              {
+                path: 'tmjobtypeformview',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeFormView/tmJobTypeFormView.component').then(m => m.TmJobTypeFormView)
+              }
+            ]
+          },
+          {
+            path: 'tmpersonnelclass',
+            children: [
+              {
+                path: 'tmpersonnelclassquery',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassQuery/tmPersonnelClassQuery.component').then(m => m.TmPersonnelClassQuery)
+              },
+              {
+                path: 'tmpersonnelclasslist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassList/tmPersonnelClassList.component').then(m => m.TmPersonnelClassList)
+              },
+              {
+                path: 'tmpersonnelclassformview',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassFormView/tmPersonnelClassFormView.component').then(m => m.TmPersonnelClassFormView)
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'temperature-controlled-material',
@@ -1022,7 +1130,43 @@ export const routes: Routes = [
       },
       {
         path: 'training-management',
-        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent)
+        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
+        children: [
+          {
+            path: 'tmjobtype',
+            children: [
+              {
+                path: 'tmjobtypequery',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQuery)
+              },
+              {
+                path: 'tmjobtypelist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeList/tmJobTypeList.component').then(m => m.TmJobTypeList)
+              },
+              {
+                path: 'tmjobtypeformview',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeFormView/tmJobTypeFormView.component').then(m => m.TmJobTypeFormView)
+              }
+            ]
+          },
+          {
+            path: 'tmpersonnelclass',
+            children: [
+              {
+                path: 'tmpersonnelclassquery',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassQuery/tmPersonnelClassQuery.component').then(m => m.TmPersonnelClassQuery)
+              },
+              {
+                path: 'tmpersonnelclasslist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassList/tmPersonnelClassList.component').then(m => m.TmPersonnelClassList)
+              },
+              {
+                path: 'tmpersonnelclassformview',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassFormView/tmPersonnelClassFormView.component').then(m => m.TmPersonnelClassFormView)
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'temperature-controlled-material',
