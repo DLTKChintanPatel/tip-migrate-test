@@ -10,6 +10,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { AuditProcessDomain } from '../../../auditProcess/auditProcess.domain';
+import { AuditProcessService } from '../../../auditProcess/auditProcess.service';
 
 @Component({
 	selector: 'am-type-ui-config',
@@ -20,6 +22,10 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
+    ],
+    providers: [
+        AuditProcessDomain,
+        AuditProcessService
     ]
 })
 
@@ -28,8 +34,21 @@ export class AmTypeUiConfigComponent extends AmTypeCommonController implements O
     generalUiConfig: string;
     autoAssign: string;
 
-    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+    constructor(
+        public domain: AmTypeDomain, 
+        public auditProcessDomain: AuditProcessDomain,
+        public auditProcessService: AuditProcessService,
+        public tipSharedService: TipSharedService, 
+        public amTypeService: AmTypeService, 
+        public navigationService: NavigationService, 
+        public router: Router
+    ) {
         super("amTypeUiConfig", domain, tipSharedService, amTypeService, navigationService, router);
+        
+        // Initialize audit process domain with user data from amtype domain
+        if (this.domain.userData) {
+            this.auditProcessDomain.onBusinessUnitUpdated(this.domain.userData);
+        }
     }
 
     ngOnInit(): void {
