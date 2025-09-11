@@ -2289,21 +2289,10 @@ export const routes: Routes = [
     ]
   },
   
-  // CM Reports - Change Management Reports
+  // CM Reports - Change Management Reports (Test direct route)
   {
-    path: 'cmreports',
-    loadComponent: () => import('./components/changeManagement/cmReports/cmReports.component').then(m => m.CmReports),
-    children: [
-      {
-        path: '',
-        redirectTo: 'cmtrackingreport',
-        pathMatch: 'full'
-      },
-      {
-        path: 'cmtrackingreport',
-        loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
-      }
-    ]
+    path: 'cmreports/cmtrackingreport',
+    loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
   },
   
   // Not Found route for unimplemented features
