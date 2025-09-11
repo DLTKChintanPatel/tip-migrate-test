@@ -649,6 +649,56 @@ Use APQ as template for:
 **Prevention:** Create test matrix covering: menu navigation → parent component loads → tabs work → child components load
 **Example:** Added tmsetup routes but didn't verify TmSetupComponent parent had proper tab navigation structure
 
+### ❌ **CRITICAL Pitfall 16: Sub Tab Parent-Child Route Hierarchy Issues (NEW)**
+**Symptoms:** Parent component loads fine but sub tabs give 404 errors when clicked
+**Root Cause:** HTML template routerLink paths missing complete parent route hierarchy
+**Solution:** Ensure HTML template routerLink includes ALL parent route segments
+**Prevention:** For nested routes, always use complete path from root: `/app/parent/child/grandchild`
+**Real Example from AmType UI Configuration:**
+```html
+<!-- ❌ WRONG: Missing parent route segment -->
+<a routerLink="/app/amtypeuiconfig/identification">Audit Identification</a>
+<a routerLink="/app/amtypeuiconfig/result">Audit Results</a>
+
+<!-- ✅ CORRECT: Complete parent-child hierarchy -->
+<a routerLink="/app/amtype/amtypeuiconfig/identification">Audit Identification</a>
+<a routerLink="/app/amtype/amtypeuiconfig/result">Audit Results</a>
+```
+**Key Pattern:** When component has nested sub tabs, the routerLink must include the complete route hierarchy from `/app/` root, not just the immediate parent
+
+### ❌ **CRITICAL Pitfall 17: Cross-Module Service Dependencies in Sub Routes (NEW)**
+**Symptoms:** Sub tabs load placeholder content instead of real forms/functionality
+**Root Cause:** Child components require services from different modules (e.g., AuditProcess components need AuditProcessDomain but loaded in AmType context)
+**Solution:** Either create module-specific components OR provide missing services in parent component
+**Prevention:** Check child component constructor dependencies before implementing routes
+**Real Example from AmType UI Configuration:**
+```typescript
+// ❌ WRONG: Loading cross-module components without required services
+{
+  path: 'identification',
+  loadComponent: () => import('./components/auditProcess/auditIdentification/auditIdentification.component')
+  // ^ This needs AuditProcessDomain but parent only provides AmTypeDomain
+}
+
+// ✅ SOLUTION 1: Provide missing services in parent
+@Component({
+  providers: [AuditProcessDomain, AuditProcessService]  // Add missing services
+})
+export class AmTypeUiConfigComponent {
+  constructor(
+    public auditProcessDomain: AuditProcessDomain,  // Inject required service
+    // ... other services
+  ) {
+    // Initialize cross-domain services
+    this.auditProcessDomain.onBusinessUnitUpdated(this.domain.userData);
+  }
+}
+
+// ✅ SOLUTION 2: Create module-specific components (if cross-domain approach too complex)
+// Create AmTypeUiConfigIdentificationComponent that extends AmTypeCommonController instead
+```
+**Critical Decision Point:** Choose real components with service fixes over placeholder components - users expect full functionality
+
 ---
 
 ## ✅ Success Criteria Checklist
