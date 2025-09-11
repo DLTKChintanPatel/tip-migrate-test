@@ -1170,6 +1170,29 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'amaudittypetocommonrelation',
+        loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.component').then(m => m.AmAuditTypeToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'amaudittypequery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'amaudittypequery',
+            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeQuery/amAuditTypeQuery.component').then(m => m.AmAuditTypeQuery)
+          },
+          {
+            path: 'amaudittypelist',
+            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeList/amAuditTypeList.component').then(m => m.AmAuditTypeList)
+          },
+          {
+            path: 'amaudittypetocommoncrit',
+            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.component').then(m => m.AmAuditTypeToCommonCrit)
+          }
+        ]
+      },
+      {
         path: 'characteristic-management',
         loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
       },
