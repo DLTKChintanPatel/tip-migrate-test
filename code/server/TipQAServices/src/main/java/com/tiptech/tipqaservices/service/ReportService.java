@@ -72,11 +72,9 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRPrintElement;
 import net.sf.jasperreports.engine.JRPrintPage;
 import net.sf.jasperreports.engine.JRPrintText;
-import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.SimpleJasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporter;
@@ -126,6 +124,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
@@ -1761,6 +1760,7 @@ public class ReportService {
     /**
      * Retrieves memo text as structured rich content with images and formatting preserved.
      * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     * This is a wrapper method that always fetches latest record.
      *
      * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
      * @param businessUnit business unit context
@@ -1768,10 +1768,24 @@ public class ReportService {
      * @return list of rich content DTOs, or null if mtsn is null/0
      */
     public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        return this.getPrintableMemoTextDtoFromMtsn(moduleType, businessUnit, mtsn, "F");
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @param useHistory "T" to use historical memo text, "F" for current text
+     * @return list of rich content DTOs, or null if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn, String useHistory) {
         if(isNull(mtsn) || mtsn.equals(0L)) {
             return null;
         }
-        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
@@ -1808,5 +1822,33 @@ public class ReportService {
         SnCustomData result = (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
         
         return result;
+    }
+
+    /**
+     * Loads properties from a file and converts them to a String key-value map.
+     * Used primarily for loading language/localization properties for report generation.
+     */
+    public Map<String, String> getProcessReportProperties(String filePath) throws IOException {
+        logger.info("Loading language properties from: {}", filePath);
+
+        File file = new File(filePath);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Properties file not found: " + filePath);
+        }
+        if (!file.canRead()) {
+            throw new IOException("Cannot read properties file: " + filePath);
+        }
+        
+        Properties properties = new Properties();
+        try (FileInputStream fileInput = new FileInputStream(file)) {
+            properties.load(fileInput);
+        }
+
+        Map<String, String> propertyMap = new HashMap<>();
+        for (String key : properties.stringPropertyNames()) {
+            propertyMap.put(key, properties.getProperty(key));
+        }
+
+        return propertyMap;
     }
 }
