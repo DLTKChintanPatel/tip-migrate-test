@@ -199,10 +199,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         
-        // // ADD: Composite key configuration for loginid + businessUnit
-        // gridConfig.keyExpr = ["loginid", "businessUnit"];
-        // console.log('LOGIN ID: Grid configuration set with composite keyExpr:', gridConfig.keyExpr);
-
         const superOnIninitialized = gridConfig.onInitialized;
         gridConfig.onInitialized = (e) => {
             superOnIninitialized(e);

@@ -98,7 +98,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.headerData = {};
         this.recordCreationInProcess = false;
     }
-    initGridStateInfo(keyOverride?: string | string[]) {
+    initGridStateInfo() {
         this.resetGridStateInfo(KEY_NAME);
     }
 
