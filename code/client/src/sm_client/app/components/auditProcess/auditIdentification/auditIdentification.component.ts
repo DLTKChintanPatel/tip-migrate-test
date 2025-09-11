@@ -49,6 +49,7 @@ import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
@@ -87,9 +88,25 @@ type SetParamsType = {
         CommonModule,
         GridComponent,
         FormsModule,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        CommodityFindFormComponent,
+        CustomerFindFormComponent,
+        DataSegmentFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        PartGroupFindFormComponent,
+        PartNumberFindFormComponent,
+        ProcessFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        ReassigneeFindFormComponent,
+        SupplierFindFormComponent,
+        MemoTextFindFormComponent,
+        TipAdminUiDrawerComponent
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
