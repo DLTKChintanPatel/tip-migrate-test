@@ -2289,10 +2289,10 @@ export const routes: Routes = [
     ]
   },
   
-  // CM Reports - Change Management Reports (Test direct route)
+  // TEST: Simple component to verify routing works
   {
     path: 'cmreports/cmtrackingreport',
-    loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
+    loadComponent: () => import('./components/test-component').then(m => m.TestComponent)
   },
   
   // Not Found route for unimplemented features
