@@ -980,31 +980,31 @@ export const routes: Routes = [
           },
           {
             path: 'amtypelist',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeList/amTypeList.component').then(m => m.AmTypeList)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeList/amTypeList.component').then(m => m.AmTypeListComponent)
           },
           {
             path: 'amtypecomments',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeComments/amTypeComments.component').then(m => m.AmTypeComments)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeComments/amTypeComments.component').then(m => m.AmTypeCommentsComponent)
           },
           {
             path: 'amtypeactivation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeActivation/amTypeActivation.component').then(m => m.AmTypeActivation)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeActivation/amTypeActivation.component').then(m => m.AmTypeActivationComponent)
           },
           {
             path: 'amtypeintegration',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeIntegration/amTypeIntegration.component').then(m => m.AmTypeIntegration)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeIntegration/amTypeIntegration.component').then(m => m.AmTypeIntegrationComponent)
           },
           {
             path: 'amtypecriteria',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeCriteria/amTypeCriteria.component').then(m => m.AmTypeCriteria)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeCriteria/amTypeCriteria.component').then(m => m.AmTypeCriteriaComponent)
           },
           {
             path: 'amtypeescalation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeEscalation/amTypeEscalation.component').then(m => m.AmTypeEscalation)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeEscalation/amTypeEscalation.component').then(m => m.AmTypeEscalationComponent)
           },
           {
             path: 'amtypevalidation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeValidation/amTypeValidation.component').then(m => m.AmTypeValidation)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeValidation/amTypeValidation.component').then(m => m.AmTypeValidationComponent)
           },
           {
             path: 'amtyperelations',
@@ -1017,17 +1017,17 @@ export const routes: Routes = [
               },
               {
                 path: 'amtypecatyperelation',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/amTypeCATypeRelation/amTypeCATypeRelation.component').then(m => m.AmTypeCATypeRelation)
+                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/amTypeCATypeRelation/amTypeCATypeRelation.component').then(m => m.AmTypeCATypeRelationComponent)
               },
               {
                 path: 'passorfailcoderelation',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/passOrFailCodeRelation/passOrFailCodeRelation.component').then(m => m.PassOrFailCodeRelation)
+                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/passOrFailCodeRelation/passOrFailCodeRelation.component').then(m => m.PassOrFailCodeRelationComponent)
               }
             ]
           },
           {
             path: 'amtypeuiconfig',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeUiConfig/amTypeUiConfig.component').then(m => m.AmTypeUiConfig)
+            loadComponent: () => import('./components/auditAdministration/amType/amTypeUiConfig/amTypeUiConfig.component').then(m => m.AmTypeUiConfigComponent)
           }
         ]
       },
@@ -1111,7 +1111,7 @@ export const routes: Routes = [
           },
           {
             path: 'ampartgroupquery',
-            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery.component').then(m => m.AmPartGroupQuery)
+            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery.component').then(m => m.PartGroupToCommonCritQuery)
           },
           {
             path: 'ampartgrouplist',
@@ -1119,7 +1119,7 @@ export const routes: Routes = [
           },
           {
             path: 'ampartgrouptocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupToCommonCrit/amPartGroupToCommonCrit.component').then(m => m.AmPartGroupToCommonCrit)
+            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupToCommonCrit/amPartGroupToCommonCrit.component').then(m => m.PartGroupToCommonCritFormView)
           }
         ]
       },
@@ -1134,15 +1134,38 @@ export const routes: Routes = [
           },
           {
             path: 'amprocessquery',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessQuery/amProcessToCommonRelationQuery.component').then(m => m.AmProcessToCommonRelationQuery)
+            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessQuery/amProcessToCommonRelationQuery.component').then(m => m.ProcessToCommonRelationQuery)
           },
           {
             path: 'amprocesscodelist',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessCodeList/amProcessToCommonRelationList.component').then(m => m.AmProcessToCommonRelationList)
+            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessCodeList/amProcessToCommonRelationList.component').then(m => m.ProcessToCommonRelationList)
           },
           {
             path: 'amprocesstocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit.component').then(m => m.AmProcessToCommonCrit)
+            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit.component').then(m => m.amProcessToCommonCritComponent)
+          }
+        ]
+      },
+      {
+        path: 'auditobjectivecomments',
+        loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveComments.component').then(m => m.AuditObjectiveComments),
+        children: [
+          {
+            path: '',
+            redirectTo: 'auditobjectivecommentsquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'auditobjectivecommentsquery',
+            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsQuery/auditObjectiveCommentsQuery.component').then(m => m.AuditObjectiveCommentsQuery)
+          },
+          {
+            path: 'auditobjectivecommentslist',
+            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsList/auditObjectiveCommentsList.component').then(m => m.AuditObjectiveCommentsList)
+          },
+          {
+            path: 'auditobjectivecommentsformview',
+            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsForm/auditObjectiveCommentsFormView.component').then(m => m.AuditObjectiveCommentsFormView)
           }
         ]
       },
