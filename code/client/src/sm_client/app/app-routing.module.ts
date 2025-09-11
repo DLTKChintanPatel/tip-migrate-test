@@ -998,7 +998,13 @@ export const routes: Routes = [
         children: [
           {
             path: 'tmjobtype',
+            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.component').then(m => m.TmJobType),
             children: [
+              {
+                path: '',
+                redirectTo: 'tmjobtypequery',
+                pathMatch: 'full'
+              },
               {
                 path: 'tmjobtypequery',
                 loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQuery)
@@ -1015,7 +1021,13 @@ export const routes: Routes = [
           },
           {
             path: 'tmpersonnelclass',
+            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.component').then(m => m.TmPersonnelClassComponent),
             children: [
+              {
+                path: '',
+                redirectTo: 'tmpersonnelclassquery',
+                pathMatch: 'full'
+              },
               {
                 path: 'tmpersonnelclassquery',
                 loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassQuery/tmPersonnelClassQuery.component').then(m => m.TmPersonnelClassQuery)
@@ -1032,7 +1044,13 @@ export const routes: Routes = [
           },
           {
             path: 'tmpersonneltype',
+            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.component').then(m => m.TmPersonnelType),
             children: [
+              {
+                path: '',
+                redirectTo: 'tmpersonneltypequery',
+                pathMatch: 'full'
+              },
               {
                 path: 'tmpersonneltypequery',
                 loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeQuery/tmPersonnelTypeQuery.component').then(m => m.TmPersonnelTypeQuery)
@@ -1044,6 +1062,33 @@ export const routes: Routes = [
               {
                 path: 'tmpersonneltypeformview',
                 loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeFormView/tmPersonnelTypeFormView.component').then(m => m.TmPersonnelTypeFormView)
+              }
+            ]
+          },
+          {
+            path: 'tmsetup',
+            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetup.component').then(m => m.TmSetupComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'tmsetuplist',
+                pathMatch: 'full'
+              },
+              {
+                path: 'tmsetuplist',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupList/tmSetupList.component').then(m => m.TmSetupList)
+              },
+              {
+                path: 'tmsetupcomments',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupComments/tmSetupComments.component').then(m => m.TmSetupComments)
+              },
+              {
+                path: 'tmsetupescalation',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupEscalation/tmSetupEscalation.component').then(m => m.TmSetupEscalation)
+              },
+              {
+                path: 'tmsetupvalidation',
+                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupValidation/tmSetupValidation.component').then(m => m.TmSetupValidation)
               }
             ]
           }
@@ -1144,46 +1189,6 @@ export const routes: Routes = [
       {
         path: 'supplier-master',
         loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
-      },
-      {
-        path: 'training-management',
-        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
-        children: [
-          {
-            path: 'tmjobtype',
-            children: [
-              {
-                path: 'tmjobtypequery',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQuery)
-              },
-              {
-                path: 'tmjobtypelist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeList/tmJobTypeList.component').then(m => m.TmJobTypeList)
-              },
-              {
-                path: 'tmjobtypeformview',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeFormView/tmJobTypeFormView.component').then(m => m.TmJobTypeFormView)
-              }
-            ]
-          },
-          {
-            path: 'tmpersonnelclass',
-            children: [
-              {
-                path: 'tmpersonnelclassquery',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassQuery/tmPersonnelClassQuery.component').then(m => m.TmPersonnelClassQuery)
-              },
-              {
-                path: 'tmpersonnelclasslist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassList/tmPersonnelClassList.component').then(m => m.TmPersonnelClassList)
-              },
-              {
-                path: 'tmpersonnelclassformview',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassFormView/tmPersonnelClassFormView.component').then(m => m.TmPersonnelClassFormView)
-              }
-            ]
-          }
-        ]
       },
       {
         path: 'temperature-controlled-material',
