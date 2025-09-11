@@ -4678,8 +4678,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.formatDate();
         this.loadUILayoutIdentification();
+        // Fix: Preserve release number when creating NC from linked modules (RI, etc.)
+        // The original code was resetting releaseNum to 0, but it should preserve the value
+        // passed from the creating module when isNcCreating is true
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
-            this.ncRecord.releaseNum = 0;
+            // this.ncRecord.releaseNum = 0; // Removed - was overwriting correct release number
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
