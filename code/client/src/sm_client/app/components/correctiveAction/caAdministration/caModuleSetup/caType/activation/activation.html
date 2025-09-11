@@ -309,24 +309,24 @@
                         <label>{{vari[0].DEFAULT_CONTAINMENT_DAYS}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='activation27' type="text" validate-number max="9999999999" min="-9999999999" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
-                        [(ngModel)]="domain.currentSelectedRecord.defaultContainDays"
+                        <input id='activation27' type="text" maxlength="8" max="99999999" min="0" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.defaultContainDays" (keypress)="allowOnlyNumbers($event)"
                         (focus)="helpModalListener(vari[0].DEFAULT_CONTAINMENT_DAYS, 'Default_Containment_Days', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:25')">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vari[0].DEFAULT_FOLLOW_UP_DAYS}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='activation28' type="text" validate-number max="9999999999" min="-9999999999" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
-                        [(ngModel)]="domain.currentSelectedRecord.dfltFollowupDays"
+                        <input id='activation28' type="text" maxlength="8" max="99999999" min="0" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.dfltFollowupDays" (keypress)="allowOnlyNumbers($event)"
                         (focus)="helpModalListener(vari[0].DEFAULT_FOLLOW_UP_DAYS, 'Default_Follow_Up_Days', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:26')" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label>{{vari[0].DEFAULT_RESPONSE_DAYS}}</label>
+                        <label>{{vari[0].DEFAULT_RESPONSE_DAYS}} </label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='activation29' type="text" validate-number max="9999999999" min="-9999999999" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
-                        [(ngModel)]="domain.currentSelectedRecord.dfltRespDays"
+                        <input id='activation29' type="text" maxlength="8" max="99999999" min="0" [disabled]="domain.isScreenReadOnly" class="form-control"(ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.dfltRespDays" (keypress)="allowOnlyNumbers($event)"
                         (focus)="helpModalListener(vari[0].DEFAULT_RESPONSE_DAYS, 'Default_Response_Days', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:27')">
                     </div>
                 </div>

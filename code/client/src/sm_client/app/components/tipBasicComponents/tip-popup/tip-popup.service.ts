@@ -103,6 +103,16 @@ export class TipPopupService {
             map(response => response.body));
     }
 
+    saveTipPopupGridData(params: TipPopupRequestResponseDTO): Observable<TipPopupRequestResponseDTO> {
+        return this.angularDataService.saveTipPopupGridData(params).pipe(
+            map(response => response.body));
+    }
+
+    deleteTipPopupGridData(params: TipPopupRequestResponseDTO): Observable<BaseDTO> {
+        return this.angularDataService.deleteTipPopupGridData(params).pipe(
+            map(response => response.body));
+    }
+
     getPopupView(self: TipPopupComponent, fromAuditTrail: boolean = false) {
         const popupView = lodash.cloneDeep(this.popupViewList.find((element) => element.popupId === self.popupId));
         popupView.prepareElements(self, fromAuditTrail);

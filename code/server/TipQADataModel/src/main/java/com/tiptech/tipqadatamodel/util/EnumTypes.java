@@ -1406,6 +1406,7 @@ public final class EnumTypes {
         CA_6M_POPUP(81),
         CA_FIVE_WHY_POPUP(82),
         NC_DEVICE_HISTORY_POPUP(45),
+        CA_ENVIRONMENTAL_POPUP(56),
         NC_GENERIC_POPUP_4(44);
 
         private final long value;
