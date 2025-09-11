@@ -2290,7 +2290,7 @@ export const routes: Routes = [
       // CM Reports - Change Management Reports
       {
         path: 'cmreports/cmtrackingreport',
-        loadComponent: () => import('./components/test-component').then(m => m.TestComponent)
+        loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
       }
     ]
   },
