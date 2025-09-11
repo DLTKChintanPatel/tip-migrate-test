@@ -1040,11 +1040,11 @@ export const routes: Routes = [
               },
               {
                 path: 'identification',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeUiConfig/amTypeUiConfigAmIdentification/amTypeUiConfigAmIdentification.component').then(m => m.AmTypeUiConfigAmIdentificationComponent)
+                loadComponent: () => import('./components/auditProcess/auditIdentification/auditIdentification.component').then(m => m.AuditIdentificationComponent)
               },
               {
                 path: 'result',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeUiConfig/amTypeUiConfigAmResult/amTypeUiConfigAmResult.component').then(m => m.AmTypeUiConfigAmResultComponent)
+                loadComponent: () => import('./components/auditProcess/auditResult/auditResult.component').then(m => m.AuditResultComponent)
               }
             ]
           }
