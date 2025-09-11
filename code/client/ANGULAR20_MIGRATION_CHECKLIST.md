@@ -313,6 +313,17 @@
   <a [routerLink]="['/app/code-maintenance/recordlock/recordlockquery']">Query</a>
   ```
 
+- [ ] **Verify path naming consistency within same template (NEW)**
+  ```html
+  <!-- ❌ WRONG: Mixed naming in same template -->
+  <a [routerLink]="['/app/access-control/businessunitsetup/tab1']">Tab 1</a>
+  <a [routerLink]="['/app/access-control/business-unit-setup/tab2']">Tab 2</a>
+  
+  <!-- ✅ CORRECT: Consistent naming throughout -->
+  <a [routerLink]="['/app/access-control/business-unit-setup/tab1']">Tab 1</a>
+  <a [routerLink]="['/app/access-control/business-unit-setup/tab2']">Tab 2</a>
+  ```
+
 - [ ] **Convert old uiSref directives to routerLink**
   ```html
   <!-- ❌ OLD UI-Router directive -->
@@ -337,7 +348,78 @@
   3. Search for incorrect routerLink paths: `grep -r "\[routerLink\]" --include="*.html" | grep -v "/app/"`
   4. Fix ALL occurrences systematically - don't skip any
 
-### ✅ 4.3 Route Parameter Handling
+### ✅ 4.3 TypeScript Controller Navigation Path Updates (NEW)
+- [ ] **Update router.navigate() calls in controller files**
+  ```typescript
+  // ❌ OLD: Incorrect path format
+  this.router.navigate(['/app/trainingmanagement/tmjobtype/tmjobtypequery']);
+  
+  // ✅ NEW: Updated path format
+  this.router.navigate(['/app/training-management/tmjobtype/tmjobtypequery']);
+  ```
+
+- [ ] **Systematic controller fix process**
+  ```bash
+  # Find all TypeScript controller files with navigation
+  grep -r "router.navigate" --include="*.ts" src/
+  
+  # Look for path format inconsistencies
+  grep -r "navigate.*trainingmanagement" --include="*.ts" src/
+  
+  # Update ALL navigation paths to match HTML template patterns
+  ```
+
+### ✅ 4.4 Cross-Module Component Redirects (NEW)
+- [ ] **Identify components that belong to different modules than their menu location**
+  ```typescript
+  // Example: Access Control menu contains Training Management components
+  // Job Code, Personnel Class, Personnel Type are in Access Control menu
+  // but actual components are in Training Management module
+  
+  // Solution: Add NavigationService redirects
+  'app.jobcode.jobcodequery': '/app/training-management/tmjobtype/tmjobtypequery',
+  'app.personnelclass.personnelclassquery': '/app/training-management/tmpersonnelclass/tmpersonnelclassquery',
+  'app.personneltype.personneltypequery': '/app/training-management/tmpersonneltype/tmpersonneltypequery'
+  ```
+
+- [ ] **Component location verification process**
+  1. Check if components exist in expected module directory
+  2. Search master branch for component location if not found
+  3. Add NavigationService redirects instead of creating duplicate components
+  4. Test navigation from original menu location works properly
+
+### ✅ 4.5 Parent Component Loading for Tab Navigation (NEW)
+- [ ] **Ensure routing structure loads parent components with tab navigation**
+  ```typescript
+  // ❌ WRONG: Direct route to child bypasses parent with tabs
+  { path: 'tmjobtype', loadComponent: () => import('./tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQueryComponent) }
+  
+  // ✅ CORRECT: Load parent component with tab navigation, then children
+  {
+    path: 'tmjobtype',
+    loadComponent: () => import('./tmJobType/tmJobType.component').then(m => m.TmJobTypeComponent),
+    children: [
+      { path: '', redirectTo: 'tmjobtypequery', pathMatch: 'full' },
+      { path: 'tmjobtypequery', loadComponent: () => import('./tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQueryComponent) }
+    ]
+  }
+  ```
+
+- [ ] **Verify parent component contains tab navigation structure**
+  ```html
+  <!-- Parent component should have tab navigation -->
+  <ul class="nav nav-tabs">
+    <li routerLinkActive="active">
+      <a [routerLink]="['./tmjobtypequery']">Query</a>
+    </li>
+    <li routerLinkActive="active">  
+      <a [routerLink]="['./tmjobtypelist']">List</a>
+    </li>
+  </ul>
+  <router-outlet></router-outlet>
+  ```
+
+### ✅ 4.6 Route Parameter Handling
 - [ ] **Update parameter extraction**
   ```typescript
   // Use Angular Router params instead of UI-Router
@@ -531,6 +613,41 @@ Use APQ as template for:
 **Root Cause:** Assuming components/services work the same way in Angular 20
 **Solution:** Test every single feature, don't assume anything still works
 **Prevention:** Create comprehensive test matrix before starting migration
+
+### ❌ **CRITICAL Pitfall 11: Mixed Path Naming in Same Template (NEW)**
+**Symptoms:** Some tabs work, others in same component don't - inconsistent navigation behavior
+**Root Cause:** HTML template uses mixed naming conventions (e.g., `/businessunitsetup/` and `/business-unit-setup/` in same file)
+**Solution:** Audit every HTML template for consistent path naming throughout
+**Prevention:** Search for mixed patterns: `grep -r "businessunitsetup" --include="*.html" | grep -v "business-unit-setup"`
+**Example:** Business Unit Setup had 3 tabs using `/business-unit-setup/` and 3 tabs using `/businessunitsetup/`
+
+### ❌ **CRITICAL Pitfall 12: Bypassing Tab-Enabled Parent Components (NEW)**
+**Symptoms:** Routes load components but tabs are missing - "Where are the tabs?" issue
+**Root Cause:** Routing goes directly to child components without loading parent that contains tab structure
+**Solution:** Restructure routing to load parent component first, then child components via router-outlet
+**Prevention:** Always verify parent component has `<ul class="nav nav-tabs">` and `<router-outlet></router-outlet>`
+**Example:** Training Management tmjobtype went directly to TmJobTypeQueryComponent instead of loading TmJobTypeComponent parent
+
+### ❌ **CRITICAL Pitfall 13: Cross-Module Component Assumptions (NEW)**
+**Symptoms:** Components missing despite being listed in module menu
+**Root Cause:** Assuming components belong to module where menu appears (e.g., Access Control menu has Training Management components)
+**Solution:** Search master branch for actual component location, add NavigationService redirects instead of duplicating
+**Prevention:** Always verify component existence in expected module directory before creating new components
+**Example:** Job Code, Personnel Class, Personnel Type appear in Access Control but are actually Training Management components
+
+### ❌ **CRITICAL Pitfall 14: Incomplete Controller Navigation Updates (NEW)**
+**Symptoms:** HTML tab navigation works but programmatic navigation in controllers fails
+**Root Cause:** Updated HTML template paths but forgot TypeScript controller `router.navigate()` calls
+**Solution:** Search all controller files for `router.navigate()` and update paths to match HTML template patterns
+**Prevention:** Use systematic approach: `grep -r "router.navigate" --include="*.ts"` and audit ALL navigation calls
+**Example:** HTML uses `/app/training-management/` but controller still uses `/app/trainingmanagement/`
+
+### ❌ **CRITICAL Pitfall 15: Incomplete Route Structure Testing (NEW)**
+**Symptoms:** Routes exist and load but functionality is broken (no tabs, wrong parent component)
+**Root Cause:** Testing only that route loads, not that full component hierarchy loads correctly
+**Solution:** Test complete user workflow - navigation, tabs, forms, not just initial page load
+**Prevention:** Create test matrix covering: menu navigation → parent component loads → tabs work → child components load
+**Example:** Added tmsetup routes but didn't verify TmSetupComponent parent had proper tab navigation structure
 
 ---
 
