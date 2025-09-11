@@ -2285,14 +2285,14 @@ export const routes: Routes = [
             loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.component').then(m => m.ImportExportBuSettingsComponent)
           }
         ]
+      },
+      
+      // CM Reports - Change Management Reports
+      {
+        path: 'cmreports/cmtrackingreport',
+        loadComponent: () => import('./components/test-component').then(m => m.TestComponent)
       }
     ]
-  },
-  
-  // TEST: Simple component to verify routing works
-  {
-    path: 'cmreports/cmtrackingreport',
-    loadComponent: () => import('./components/test-component').then(m => m.TestComponent)
   },
   
   // Not Found route for unimplemented features
