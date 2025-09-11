@@ -1193,6 +1193,29 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'amcommoncriteria',
+        loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteria.component').then(m => m.AmCommonCriteria),
+        children: [
+          {
+            path: '',
+            redirectTo: 'amcommoncriteriaquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'amcommoncriteriaquery',
+            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaQuery/amCommonCriteriaQuery.component').then(m => m.AmCommonCriteriaQuery)
+          },
+          {
+            path: 'amcommoncriterialist',
+            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaList/amCommonCriteriaList.component').then(m => m.AmCommonCriteriaList)
+          },
+          {
+            path: 'amcommoncriteriadetail',
+            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaFormView/amCommonCriteriaFormView.component').then(m => m.AmCommonCriteriaFormView)
+          }
+        ]
+      },
+      {
         path: 'characteristic-management',
         loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
       },
