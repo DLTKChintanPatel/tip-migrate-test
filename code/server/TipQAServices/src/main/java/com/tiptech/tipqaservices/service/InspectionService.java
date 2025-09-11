@@ -572,29 +572,6 @@ public class InspectionService {
                 ipRec.getBusinessUnit() );
         response.setIpTypeObj( ipTypeDBObj );
 
-        // lock record?
-        boolean lockRecord = isNull( req.getLockRecord() ) || req.getLockRecord(); //If opening the IP in read-only mode do not lock.
-        boolean canEdit = !"C".equals( ipRec.getInspStatus() ) || ( ipPwadmin != null && "T".equals( ipPwadmin.getEditClosedInsp() ) && "C".equals( ipRec.getInspStatus() ) );
-//        if ( lockRecord && canEdit ) {
-//            boolean isActivateTimeTrac = false;
-//            if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
-//                isActivateTimeTrac = true;
-//            }
-//            RecordLockingResponseDTO recordLockingResponseDTO
-//                    = recordLockingService.lockRecord(
-//                            ipRec.getIpsn(),
-//                            "IP",
-//                            userInfo.getLoginId(),
-//                            ipRec.getBusinessUnit(), isActivateTimeTrac );
-//
-//            boolean recordLockOk = recordLockingResponseDTO.isSuccess();
-//            if ( !recordLockOk ) {
-//                response.setMessage( recordLockingResponseDTO.getMessage() );
-//                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
-//                return response;
-//            }
-//        }
-
         // Should I comment this out, as this functionality has been added to createIpRecord()? -tab 9/26/2019
         if ( ipRec.getPartGroup() == null || ipRec.getCommRefNum() == null ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster( ipRec.getPartNumber(), businessUnits );
