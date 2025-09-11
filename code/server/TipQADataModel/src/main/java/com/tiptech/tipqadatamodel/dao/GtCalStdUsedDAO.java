@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import static java.util.Objects.isNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -173,7 +175,11 @@ public class GtCalStdUsedDAO extends BaseDAO{
         }
     }
 
-    public List<GtCalStdUsedReport> getGtStdToolUsedForReport(String businessUnit, long gtsn){
+    public List<GtCalStdUsedReport> getGtStdToolUsedForReport(String businessUnit, Long gtsn){
+        List<GtCalStdUsedReport> standardToolUsedList = new ArrayList<>();
+        if (isNull(gtsn)) {
+            return standardToolUsedList;
+        }
         StringBuilder sql = new StringBuilder(256);
         sql.append("  SELECT CAL.GTSN, CAL.TOOL_NUM, BU.BUSINESS_UNIT_DESC, CAL.DATE_USED, MAST.LAST_CAL_DATE, MAST.CAL_DUE_DATE, CAL.WHO_MODIFIED, CAL.DATE_MODIFIED \n" +
                 "     FROM GT_CAL_STD_USED CAL LEFT JOIN GT_MASTER MAST ON(MAST.TOOL_NUM = CAL.TOOL_NUM \n" +
@@ -187,7 +193,6 @@ public class GtCalStdUsedDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("gtsn", gtsn);
 
-        List<GtCalStdUsedReport> standardToolUsedList = new ArrayList<>();
         List<Object[]> queryResponse = query.list();
         for(Object[] element : queryResponse){
             GtCalStdUsedReport record = new GtCalStdUsedReport(element);
