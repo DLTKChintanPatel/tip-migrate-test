@@ -203,4 +203,46 @@ public final class TipUtils {
     public static Boolean isNumberNullOrZero(Long number) {
         return number == null || number == 0;
     }
+
+    public static Long convertToLong(Object object) {
+        return convertToLong(object, null);
+    }
+
+    public static Long convertToLong(Object object, Long defaultValue) {
+        if(object == null) {
+            return defaultValue;
+        }
+        Long result = null;
+        try {
+            result = Long.valueOf(String.valueOf(object));
+        } catch (Exception ex) {
+            if(defaultValue != null) {
+                result = defaultValue;
+            } else {
+                throw ex;
+            }
+        }
+        return result;
+    }
+
+    public static BigDecimal convertToBigDecimal(Object object) {
+        return convertToBigDecimal(object, null);
+    }
+
+    public static BigDecimal convertToBigDecimal(Object object, BigDecimal defaultValue) {
+        if(object == null) {
+            return defaultValue;
+        }
+        BigDecimal result = null;
+        try {
+            result = new BigDecimal(String.valueOf(object));
+        } catch (Exception ex) {
+            if(defaultValue != null) {
+                result = defaultValue;
+            } else {
+                throw ex;
+            }
+        }
+        return result;
+    }
 }
