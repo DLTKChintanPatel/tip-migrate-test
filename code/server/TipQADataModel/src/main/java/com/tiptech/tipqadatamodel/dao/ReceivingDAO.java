@@ -1417,9 +1417,10 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public Map<Long, List<ReceivingInspectionRecordDTO>> queryRiListPagination(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2, String customer, String rStatus,
-                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId, String skippable) {
+                                                                  Map<String, String> loadOptions, Boolean exportingData, String loginId, String skippable, Boolean showTrace) {
         Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = new HashMap<>();
         Session session = sessionFactory.getCurrentSession();
+        String compositeKeyExpression = getCompositeKeyExpression(showTrace);
         Long skipRows = 0L;
         Long takeRows = 0L;
         Long totalCount = 0L;
@@ -1468,7 +1469,7 @@ public class ReceivingDAO extends BaseDAO {
         CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
         sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         CteQueryResponseDTO finalRiListCTE = new CteQueryResponseDTO();
-        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionRIListCTE("InitialRIListCTE", lockString, qOptions, def1, def2, buList.get(0), customer, rStatus, filterString);
+        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionRIListCTE("InitialRIListCTE", lockString, qOptions, def1, def2, buList.get(0), customer, rStatus, filterString, compositeKeyExpression);
         sql.append(initialInspectionListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         finalRiListCTE = initialInspectionListCTE;
 
@@ -1484,10 +1485,6 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(skippableFilteredRiListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             finalRiListCTE = skippableFilteredRiListCTE;
         }
-
-
-
-
 
         CteQueryResponseDTO exportUnrestrictedInspectionListCte = getRiListAfterFilteringExportUnrestrictedCTE(lockString, finalRiListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                 securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
@@ -1547,7 +1544,7 @@ public class ReceivingDAO extends BaseDAO {
         List<ReceivingInspectionRecordDTO> records = new ArrayList<>();
         Date d = dateUtils.getCurrentUTCDate();
         for(Object item[] : queryResponse) {
-            ReceivingInspectionRecordDTO newRec = arrayToRIRecord( item, qOptions.getSelects(), d );
+            ReceivingInspectionRecordDTO newRec = arrayToRIRecord( item, qOptions.getSelects(), d , showTrace);
             records.add( newRec );
         }
 
@@ -1557,7 +1554,7 @@ public class ReceivingDAO extends BaseDAO {
         return  resultMap;
     }
 
-    public CteQueryResponseDTO getBaseSelectionRIListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,  String def1, String def2, String businessUnit, String customer, String rStatus, String filterString) {
+    public CteQueryResponseDTO getBaseSelectionRIListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,  String def1, String def2, String businessUnit, String customer, String rStatus, String filterString, String compositeKeyExpression) {
         String defVal = def1 == null ? "N/A" : def1;
         String defRevVal = def2 == null ? "N/A" : def2;
         RiSetupResponseDTO riSetup = getRiSetup(businessUnit);
@@ -1566,8 +1563,9 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append(" " + cteName + " AS (\n");
 
-        riSelect( sql );
-
+        riSelect(sql);
+        sql.append( ", \n" );
+        sql.append(compositeKeyExpression).append(" AS compositeKey \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1859,11 +1857,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.PURCHASING_UOM, \n");                           //100
         sql.append("  RI_RECORD.BUSINESS_UNIT, \n");
         sql.append("  RI_RECORD.RECEIPT_NUM, \n");
-        sql.append("  G_CUSTOMER.CUSTOMER_NAME \n");
-        return ;
+        sql.append("  G_CUSTOMER.CUSTOMER_NAME \n");                            //103
     }
 
-    private ReceivingInspectionRecordDTO arrayToRIRecord ( Object item[], List<SelectDTO> selects, Date d) {
+    private ReceivingInspectionRecordDTO arrayToRIRecord ( Object item[], List<SelectDTO> selects, Date d, Boolean showTrace) {
         ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
         int i = 0;
         dto.setReceiverNum((String)item[i++]);                                              // 0
@@ -2045,23 +2042,40 @@ public class ReceivingDAO extends BaseDAO {
         dto.setrStatus((String)item[i++]);
         dto.setWdsProjectDesc((String)item[i++]);
         dto.setPurchasingUom((String) item[i++]);                                           // 100
-        dto.setBusinessUnit((String) item[i++]);
-        dto.setReceiptNum((String) item[i++]);
-        dto.setCustomerName((String) item[i++]);
-        // additional fields
+        dto.setBusinessUnit((String) item[i++]);                               // 101
+        dto.setReceiptNum((String) item[i++]);                                  // 102
+        dto.setCustomerName((String) item[i++]);                               // 103
+
+        if(i < item.length && !isNull(item[i])) {
+            if (showTrace != null && showTrace) {
+                dto.setCompositeKey((String) (item[i]));
+            } else {
+                dto.setCompositeKey(item[i].toString());
+            }
+        }
+
+        // Process custom fields
         List<CustomDataDTO> additionalFields = new ArrayList<>();
-        for (SelectDTO s: selects) {
-            CustomDataDTO data = new CustomDataDTO();
-            data.setName(s.getSelectAs());
-            data.setDisplayName(s.getDisplayKey());
-            data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
-            i++;
-            additionalFields.add(data);
+        if (selects != null && selects.size() > 0) {
+            for (SelectDTO s: selects) {
+                i++;
+                if (i < item.length) {
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], dto.getBusinessUnit()));
+                    additionalFields.add(data);
+                }
+            }
         }
         dto.setAdditionalFields(additionalFields);
 
-        if(!isNull(item[i])){
-            dto.setTotalCount(((Number) item[i]).longValue());
+        // TotalCount is always at the last array position
+        int totalCountIndex = item.length - 1;
+        if (totalCountIndex >= 0 && !isNull(item[totalCountIndex])) {
+            dto.setTotalCount(((Number) item[totalCountIndex]).longValue());
+        } else {
+            dto.setTotalCount(0L);
         }
 
         boolean skipQualified = false;
@@ -4597,5 +4611,15 @@ public class ReceivingDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
         return queryList(RiRecord.class, conditions);
+    }
+
+    private String getCompositeKeyExpression(Boolean showTrace) {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("RI_RECORD.RI_RECORD_PK");
+
+        if (showTrace != null && showTrace) {
+            pkList.add("RI_TRANSACT.RI_TRANSACT_SN");
+        }
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 }

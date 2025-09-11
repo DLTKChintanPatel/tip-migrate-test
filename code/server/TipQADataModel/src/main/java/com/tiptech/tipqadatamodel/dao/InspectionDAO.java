@@ -84,9 +84,9 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Iterator;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
@@ -1008,10 +1008,10 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN, \n" );
         sb.append( "G_PROJECT.PROJECT_DESC, \n" );
         sb.append( "G_CUSTOMER.CUSTOMER_NAME \n" );
-        return;
     }
 
-    private IPInspectRecord arrayToIPInspectRecord ( Object item[], List<SelectDTO> selects ) {
+
+    private IPInspectRecord arrayToIPInspectRecord ( Object item[], List<SelectDTO> selects , Boolean showTrace) {
         IPInspectRecord newRec = new IPInspectRecord();
 
         newRec.setDateInsp( (Date) item[0] );
@@ -1116,8 +1116,16 @@ public class InspectionDAO extends BaseDAO {
         }
         newRec.setProjectDesc((String) item[74]);
         newRec.setCustomerName((String) item[75]);
-        List<CustomDataDTO> addFields = new ArrayList<>();
         int i = 75;
+        i++;
+        if(i < item.length && !isNull(item[i])) {
+            if (showTrace != null && showTrace) {
+                newRec.setCompositeKey((String) (item[76]));
+            } else {
+                newRec.setCompositeKey(item[76].toString());
+            }
+        }
+        List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
             for ( SelectDTO s : selects ) {
                 i++;
@@ -1167,12 +1175,11 @@ public class InspectionDAO extends BaseDAO {
         if(!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }
-
         List<Object[]> qList = query.list();
 
         IPInspectRecord newRec = null;
         if ( qList != null && !qList.isEmpty() ) {
-            newRec = arrayToIPInspectRecord( qList.get( 0 ), null );
+            newRec = arrayToIPInspectRecord( qList.get( 0 ), null , false);
         }
         return newRec;
     }
@@ -1240,7 +1247,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item, null );
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, null, false );
             records.add( newRec );
         }
 
@@ -1275,7 +1282,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item, null );
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, null,false );
             records.add( newRec );
         }
 
@@ -1437,7 +1444,7 @@ public class InspectionDAO extends BaseDAO {
         return getIpTransactionData ( businessUnit, ipsn, sessionFactory.getCurrentSession());
     }
 
-    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn , Session session) {
+    public List<IpTransact> getIpTransactionData (List<String> businessUnit, List<Long> ipsn , Session session) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "ipsn", ipsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
@@ -3184,8 +3191,9 @@ public class InspectionDAO extends BaseDAO {
 
     public Map<Long, List<IPInspectRecord>> queryIpListPagination(List<String> buList, QueryOptionsDTO qOptions, String rStatus,
                                                                   Map<String, String> loadOptions, Boolean exportingData,
-                                                                  String loginId) {
+                                                                  String loginId, Boolean showTrace) {
         Session session = sessionFactory.getCurrentSession();
+        String compositeKeyExpression = getCompositeKeyExpression(showTrace);
         Map<Long, List<IPInspectRecord>> resultMap = new HashMap<>();
         Long skipRows = 0L;
         Long takeRows = 0L;
@@ -3236,7 +3244,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(exportControlActiveCte.getQueryString() + ",");
         CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
         sql.append(exportLicenseCte.getQueryString() + ",");
-        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionInspectionListCTE("InitialIpListCTE", lockString, qOptions, rStatus, filterString);
+        CteQueryResponseDTO initialInspectionListCTE = getBaseSelectionInspectionListCTE("InitialIpListCTE", lockString, qOptions, rStatus, filterString, compositeKeyExpression);
         sql.append(initialInspectionListCTE.getQueryString() + ",");
 
         CteQueryResponseDTO exportUnrestrictedInspectionListCte = getInspectionListAfterFilteringExportUnrestrictedCTE(lockString, initialInspectionListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
@@ -3245,7 +3253,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append(exportUnrestrictedInspectionListCte.getQueryString() + "\n");
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialInspectionListCTE.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(exportUnrestrictedInspectionListCte.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY " + queryAlias + ".IP_RECORD_PK DESC \n");
@@ -3295,7 +3303,7 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> queryResponse = query.list();
         List<IPInspectRecord> records = new ArrayList<>();
         for(Object item[] : queryResponse) {
-            IPInspectRecord newRec = arrayToIPInspectRecord( item, selects );
+            IPInspectRecord newRec = arrayToIPInspectRecord( item, selects, showTrace );
             records.add( newRec );
         }
 
@@ -3305,7 +3313,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public CteQueryResponseDTO getBaseSelectionInspectionListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,
-                                                                 String rStatus, String filterString
+                                                                 String rStatus, String filterString, String compositeKeyExpression
     ) {
 
         List<SelectDTO> selects = qOptions.getSelects();
@@ -3313,6 +3321,8 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" " + cteName + " AS (\n");
 
         ipInspectSelect( sql );
+        sql.append( ", \n" );
+        sql.append(compositeKeyExpression).append(" AS compositeKey \n");
 
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -4320,6 +4330,16 @@ public class InspectionDAO extends BaseDAO {
 
         int result = query.executeUpdate();
         return result;
+    }
+
+    private String getCompositeKeyExpression(Boolean showTrace) {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("IP_RECORD.IP_RECORD_PK");   // Main NC record PK
+
+        if (showTrace != null && showTrace) {
+            pkList.add("IP_TRANSACT.IP_TRANSACT_SN");
+        }
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 
     public int clearNcsnInIpResult(Session session, long ncsn, String businessUnit) {

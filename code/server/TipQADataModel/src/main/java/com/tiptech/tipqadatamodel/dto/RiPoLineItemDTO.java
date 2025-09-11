@@ -22,6 +22,7 @@ public class RiPoLineItemDTO {
     private String partGroup;
     private String siteCode;
     private String partRevision;
+    private String compositeKey;
 
     
 
@@ -111,5 +112,13 @@ public class RiPoLineItemDTO {
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }
