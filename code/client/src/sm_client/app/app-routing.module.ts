@@ -2291,6 +2291,81 @@ export const routes: Routes = [
       {
         path: 'cmreports/cmtrackingreport',
         loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
+      },
+      
+      // Code Maintenance - Change Classification
+      {
+        path: 'codemaintenance/changeclassification',
+        loadComponent: () => import('./components/codeMaintenance/changeClassification/changeClassification.component').then(m => m.ChangeClassification),
+        children: [
+          {
+            path: '',
+            redirectTo: 'changeclassificationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'changeclassificationquery',
+            loadComponent: () => import('./components/codeMaintenance/changeClassification/changeClassificationQuery/changeClassificationQuery.component').then(m => m.ChangeClassificationQuery)
+          },
+          {
+            path: 'changeclassificationlist',
+            loadComponent: () => import('./components/codeMaintenance/changeClassification/changeClassificationList/changeClassificationList.component').then(m => m.ChangeClassificationList)
+          },
+          {
+            path: 'changeclassificationformview',
+            loadComponent: () => import('./components/codeMaintenance/changeClassification/changeClassificationFormView/changeClassificationFormView.component').then(m => m.ChangeClassificationFormView)
+          }
+        ]
+      },
+      
+      // Code Maintenance - Change Disposition  
+      {
+        path: 'codemaintenance/changedisposition',
+        loadComponent: () => import('./components/codeMaintenance/changeDisposition/changeDisposition.component').then(m => m.ChangeDisposition),
+        children: [
+          {
+            path: '',
+            redirectTo: 'changedispositionquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'changedispositionquery',
+            loadComponent: () => import('./components/codeMaintenance/changeDisposition/changeDispositionQuery/changeDispositionQuery.component').then(m => m.ChangeDispositionQuery)
+          },
+          {
+            path: 'changedispositionlist',
+            loadComponent: () => import('./components/codeMaintenance/changeDisposition/changeDispositionList/changeDispositionList.component').then(m => m.ChangeDispositionList)
+          },
+          {
+            path: 'changedispositionformview',
+            loadComponent: () => import('./components/codeMaintenance/changeDisposition/changeDispositionFormView/changeDispositionFormView.component').then(m => m.ChangeDispositionFormView)
+          }
+        ]
+      },
+      
+      // Code Maintenance - Change Priority
+      {
+        path: 'codemaintenance/changepriority', 
+        loadComponent: () => import('./components/codeMaintenance/changePriority/changePriority.component').then(m => m.ChangePriority),
+        children: [
+          {
+            path: '',
+            redirectTo: 'changepriorityquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'changepriorityquery',
+            loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityQuery/changePriorityQuery.component').then(m => m.ChangePriorityQuery)
+          },
+          {
+            path: 'changeprioritylist',
+            loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityList/changePriorityList.component').then(m => m.ChangePriorityList)
+          },
+          {
+            path: 'changepriorityformview',
+            loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityFormView/changePriorityFormView.component').then(m => m.ChangePriorityFormView)
+          }
+        ]
       }
     ]
   },
