@@ -217,9 +217,27 @@ public class PoLineItemDAO extends BaseDAO{
                     }
                     
                     sql.append(columnExpression).append(" ").append(sortOrder);
+                    
+                    // Add Oracle-specific NULL handling to match SQL Server behavior
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        if ("ASC".equalsIgnoreCase(sortOrder)) {
+                            sql.append(" NULLS FIRST");  // Blanks first in ascending
+                        } else {
+                            sql.append(" NULLS LAST");   // Blanks last in descending  
+                        }
+                    }
                 } else {
                     // If no mapping found, fallback to a safe default with case-insensitive sorting
                     sql.append("UPPER(COALESCE(PR.PO_NUMBER, ''))").append(" ").append(sortOrder);
+                    
+                    // Add Oracle-specific NULL handling to match SQL Server behavior
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        if ("ASC".equalsIgnoreCase(sortOrder)) {
+                            sql.append(" NULLS FIRST");  // Blanks first in ascending
+                        } else {
+                            sql.append(" NULLS LAST");   // Blanks last in descending  
+                        }
+                    }
                 }
             }
         } else {
