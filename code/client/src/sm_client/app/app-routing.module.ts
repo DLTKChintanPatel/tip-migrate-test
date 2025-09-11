@@ -1216,6 +1216,25 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'amescalation',
+        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AmEscalation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'amescalationlist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'amescalationlist',
+            loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalationList/amEscalationList.component').then(m => m.AmEscalationList)
+          },
+          {
+            path: 'amescalationform',
+            loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalationFormView/amEscalationFormView.component').then(m => m.AmEscalationFormView)
+          }
+        ]
+      },
+      {
         path: 'characteristic-management',
         loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
       },
