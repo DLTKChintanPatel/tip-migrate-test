@@ -1007,6 +1007,10 @@ export const routes: Routes = [
             loadComponent: () => import('./components/auditAdministration/amType/amTypeValidation/amTypeValidation.component').then(m => m.AmTypeValidationComponent)
           },
           {
+            path: 'amtypepopup',
+            loadComponent: () => import('./components/auditAdministration/amType/amTypePopUp/amTypePopUp.component').then(m => m.AmTypePopUpComponent)
+          },
+          {
             path: 'amtyperelations',
             loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/amTypeRelations.component').then(m => m.AmTypeRelations),
             children: [
