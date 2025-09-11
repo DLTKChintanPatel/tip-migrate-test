@@ -889,7 +889,9 @@ public class ReportService {
 
     public List<Long> getCustomId(LayoutObjectDTO lay, String excludeView) {
         Set<Long> set = new HashSet<>();
-
+        if (lay == null || lay.getViews() == null || lay.getViews().isEmpty()) {
+            return new ArrayList<>();
+        }
         for (LayoutViewDTO view : lay.getViews()) {
             if (StringUtils.isNotEmpty(excludeView) && excludeView.equals(view.getName()) ) {
                 continue;
