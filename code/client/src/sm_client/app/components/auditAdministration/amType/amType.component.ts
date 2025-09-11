@@ -153,6 +153,18 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                         }
                         this.domain.currentSelectedRecord = data.amType;
+                        
+                        // ANGULAR 20 FIX: Ensure amTypeExt is initialized with required properties
+                        if (!this.domain.currentSelectedRecord.amTypeExt) {
+                            this.domain.currentSelectedRecord.amTypeExt = {};
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('useAmTypePassFailCodeRel')) {
+                            this.domain.currentSelectedRecord.amTypeExt.useAmTypePassFailCodeRel = 'F';
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('notiTempltAssigned')) {
+                            this.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned = '';
+                        }
+                        
                         this.updateDmWhereUsedList();
                         this.setScreenAccess();
                         this.domain.dispatchEvent("SAVE_CONFIGURATION");

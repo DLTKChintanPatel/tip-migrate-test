@@ -124,6 +124,18 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                     this.amTypeRowData = e.component.getSelectedRowsData()[0];
                     if (this.amTypeRowData) {
                         this.domain.currentSelectedRecord = this.amTypeRowData;
+                        
+                        // ANGULAR 20 FIX: Ensure amTypeExt is initialized with required properties
+                        if (!this.domain.currentSelectedRecord.amTypeExt) {
+                            this.domain.currentSelectedRecord.amTypeExt = {};
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('useAmTypePassFailCodeRel')) {
+                            this.domain.currentSelectedRecord.amTypeExt.useAmTypePassFailCodeRel = 'F';
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('notiTempltAssigned')) {
+                            this.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned = '';
+                        }
+                        
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
