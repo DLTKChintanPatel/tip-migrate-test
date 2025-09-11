@@ -10,6 +10,8 @@ import { LocationFindFormModule } from "../../common/findFormAngular/locationFin
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { PersonnelIdFindFormModule } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
+import { JobCodeFindFormModule } from "../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DefectCodeFindFormModule } from "../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
 import { CauseCodeFindFormModule } from "../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
@@ -33,6 +35,8 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
         DefectCodeFindFormModule,
         CauseCodeFindFormModule,
         PartNumberFindFormModule,
+        PersonnelIdFindFormModule,
+        JobCodeFindFormModule
     ],
     declarations: [ TipPopupComponent ],
     exports: [

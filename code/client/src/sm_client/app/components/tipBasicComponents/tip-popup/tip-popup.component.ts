@@ -24,6 +24,9 @@ import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { JobCodeFindFormComponent } from '../../common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
 import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
@@ -74,6 +77,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     additionalParams: PopupAdditionalParamsType;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
+    jobCodeFindForm = new LazyLoadedChildHelper<JobCodeFindFormComponent>();
     moduleSn: any;
     dropDownStaticValues: any[];
     isDataSaveEnabled: boolean;
@@ -88,6 +93,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindFormInit(element:   LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
+    }
+    @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(element: PersonnelIdFindFormComponent) {
+        this.personnelIdFindForm.componentSetter(element);
+    }
+    @ViewChild(JobCodeFindFormComponent) set jobCodeFindFormInit(element: JobCodeFindFormComponent) {
+        this.jobCodeFindForm.componentSetter(element);
     }
     @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
         this.defectCodeFindForm.componentSetter(element);
@@ -106,6 +117,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     selectedFieldForFindForm: string;
     selectedFieldDesc: string;
     selectedFieldForLoginIdFindForm: string;
+    currentPersonnelIdFieldMapping: {[key: string]: string};
+    currentJobCodeFieldMapping: {[key: string]: string};
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
@@ -1052,6 +1065,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 element.gridPopup.originalGridData = lodash.cloneDeep(gridData);
                 // Current working copy for filtering/sorting
                 element.gridPopup.currentGridData = lodash.cloneDeep(gridData);
+                // Initialize grid backup for cancel operations
+                element.gridPopup.gridBackup = lodash.cloneDeep(gridData);
                 if (element.gridPopup.enableNavigation) {
                     element.gridPopup.selectedIndex = gridData.length > 0 ? 0 : -1;
                 }
@@ -1106,8 +1121,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     if (filteredData.length > 0) {
                         dataGrid.selectRowsByIndexes([0]);
                     }
-                } else if (keys.length === 0 && filteredData.length > 0) {
-                    // No filter, just auto-select first row if none selected
+                } else if (keys.length === 0 && filteredData.length > 0 && !element.gridPopup.newGridRecord) {
+                    //No filter, just auto-select first row if none selected
                     dataGrid.selectRowsByIndexes([0]);
                     element.gridPopup.selectedIndex = 0;
                 }
@@ -1123,12 +1138,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             // Handle cell click to create backup and enable editing
             gridConfig.onCellClick = (e) => {
                 if (e.data && e.rowType === 'data') {
-                    // Create backup copy for cancel operation
-                    element.gridPopup.selectedRecordCopy = lodash.cloneDeep(e.data);
                     // Update selected record index
                     const dataSource = e.component.getDataSource();
                     const currentData = dataSource ? dataSource.items() : element.gridPopup.currentGridData || [];
-                    element.gridPopup.selectedRecordIndex = currentData.indexOf(e.data);
+                    //element.gridPopup.editedRecordIndex = currentData.indexOf(e.data);
+                    element.gridPopup.selectedIndex = currentData.indexOf(e.data);
                     // Select and highlight the clicked row
                     e.component.selectRows(e.data, false);
                     e.component.navigateToRow(e.data);
@@ -1137,6 +1151,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             // Handle editing start to set editing flags
             gridConfig.onEditorPreparing = (e) => {
                 if (e.parentType === 'dataRow') {
+                    element.gridPopup.editedRecordIndex = element.gridPopup.selectedIndex;
                     // Only mark popup as modified if this popup saves grid data on OK
                     if (this.currentPopupInfo.saveGridDataOnOk) {
                         this.dataModified();
@@ -1146,13 +1161,21 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     element.gridPopup.saveDataDisable = false;
                 }
             };
-            // Prevent selection change during editing
+            // Handle selection changes and auto-select first row if none selected
             gridConfig.onSelectionChanged = (e) => {
                 if (element.gridPopup?.gridDataEdited && e.selectedRowsData.length > 0) {
                     // If editing, maintain current selection
-                    const currentIndex = element.gridPopup.selectedRecordIndex;
-                    if (currentIndex >= 0) {
-                        e.component.selectRowsByIndexes([currentIndex]);
+                    const editedIndex = element.gridPopup.editedRecordIndex;
+                    if (editedIndex >= 0) {
+                        e.component.selectRowsByIndexes([editedIndex]);
+                    }
+                    if (element.gridPopup?.autoSave && editedIndex >= 0 && editedIndex != element.gridPopup.selectedIndex) {
+                        const visibleRows = e.component.getVisibleRows();
+                        const editedRecord = visibleRows[editedIndex]?.data;
+                        if (editedRecord) {
+                            this.saveGridRecord(element, editedRecord);
+                            element.gridPopup.editedRecordIndex = element.gridPopup.selectedIndex;
+                        }
                     }
                 }
             };
@@ -1162,19 +1185,248 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     // Grid CRUD Operations
     addGridRecord(element: TipQaUiElement): void {
-        // TODO: Will be implemented in next subtask
+        if (element.gridPopup && element.gridPopup.createNewRecord) {
+            // Clear sorting and filtering to ensure new record is visible
+            if (element.dataGrid) {
+                const gridInstance = element.dataGrid.getGridInstance();
+                if (gridInstance) {
+                    gridInstance.clearFilter();
+                    gridInstance.clearSorting();
+                }
+            }
+            // Create new record using configured function
+            const newRecord = element.gridPopup.createNewRecord(this);
+            // Add to original grid data (master data source)
+            element.gridPopup.originalGridData = element.gridPopup.originalGridData || [];
+            element.gridPopup.originalGridData.push(newRecord);
+            // Regenerate current grid data from original
+            element.gridPopup.currentGridData = lodash.cloneDeep(element.gridPopup.originalGridData);
+            // Set editing flags
+            element.gridPopup.gridDataEdited = true;
+            element.gridPopup.newGridRecord = true;
+            element.gridPopup.saveDataDisable = false;
+            // Select the new record (last index)
+            element.gridPopup.selectedIndex = element.gridPopup.originalGridData.length - 1;
+            element.gridPopup.editedRecordIndex = element.gridPopup.originalGridData.length - 1;
+            // Refresh grid to show new record
+            if (element.dataGrid) {
+                const gridInstance = element.dataGrid.getGridInstance();
+                if (gridInstance) {
+                    gridInstance.refresh();
+                    // Select and navigate to the new row
+                    const selectedIndex = element.gridPopup.selectedIndex;
+                    gridInstance.selectRowsByIndexes([selectedIndex]);
+                    // Navigate using originalGridData
+                    const rowData = element.gridPopup.originalGridData[selectedIndex];
+                    if (rowData) {
+                        gridInstance.navigateToRow(rowData);
+                    }
+                }
+            }
+        }
     }
 
     deleteGridRecord(element: TipQaUiElement): void {
-        // TODO: Will be implemented in next subtask
+        // Use grid's native selection instead of tracking indexes
+        if (element.dataGrid && element.gridPopup) {
+            const gridInstance = element.dataGrid.getGridInstance();
+            const selectedRows = gridInstance.getSelectedRowsData();
+            // Check if a record is selected
+            if (selectedRows.length === 0) {
+                return; // No record selected, nothing to delete
+            }
+            const recordToDelete = selectedRows[0];
+            // Show confirmation dialog
+            const warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response === MESSAGE_DIALOG_BOX.YES) {
+                        // Prepare delete parameters - minimal required fields
+                        const popupParams: TipPopupRequestResponseDTO = {
+                            popupId: this.popupId,
+                            moduleType: this.moduleType
+                        };
+                        // Add record to delete parameters
+                        if (element.gridPopup.resultsPropertyName) {
+                            popupParams[element.gridPopup.resultsPropertyName] = [recordToDelete];
+                        }
+                        // Call delete API
+                        this.tipPopupService.deleteTipPopupGridData(popupParams).subscribe(data => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                            } else {
+                                // Remove record from local grid data using PK
+                                if (element.gridPopup.pkFieldName) {
+                                    const pkField = element.gridPopup.pkFieldName;
+                                    const recordPk = recordToDelete[pkField];
+                                    // Find and remove from currentGridData
+                                    const currentIndex = element.gridPopup.currentGridData.findIndex(record => record[pkField] === recordPk);
+                                    if (currentIndex > -1) {
+                                        element.gridPopup.currentGridData.splice(currentIndex, 1);
+                                    }
+                                    // Find and remove from originalGridData
+                                    const originalIndex = element.gridPopup.originalGridData.findIndex(record => record[pkField] === recordPk);
+                                    if (originalIndex > -1) {
+                                        element.gridPopup.originalGridData.splice(originalIndex, 1);
+                                    }
+                                    // Update grid backup after successful delete
+                                    element.gridPopup.gridBackup = lodash.cloneDeep(element.gridPopup.originalGridData);
+                                }
+                                // Refresh grid to show updated data
+                                element.gridPopup.selectedIndex = 0;
+                                gridInstance.refresh();
+                            }
+                        });
+                    }
+                });
+        }
     }
 
-    saveGridRecord(element: TipQaUiElement): void {
-        // TODO: Will be implemented in next subtask
+    saveGridRecord(element: TipQaUiElement, editedRecord?: any): void {
+        if (element.gridPopup && element.gridPopup.gridDataEdited && element.dataGrid) {
+            let recordToSave;
+            if (editedRecord) {
+                // Use provided edited record (for auto-save scenarios)
+                recordToSave = editedRecord;
+            } else {
+                // Get the selected record to save from grid (for manual save)
+                const gridInstance = element.dataGrid.getGridInstance();
+                const selectedRows = gridInstance.getSelectedRowsData();
+                if (selectedRows.length === 0) return;
+                recordToSave = selectedRows[0];
+            }
+            // Validation
+            const validationResult = this.validateGridRecord(element, recordToSave);
+            if (!validationResult.isValid) {
+                // Navigate to the edited record index
+                element.gridPopup.selectedIndex = element.gridPopup.editedRecordIndex;
+                this.showWarningMessage(this.getVariMessage(validationResult.messageKey));
+                return;
+            }
+            // Prepare save parameters following popup pattern
+            let popupParams: TipPopupRequestResponseDTO = {
+                popupId: this.popupId,
+                moduleType: this.moduleType,
+            };
+            // Add single record to save parameters
+            if (element.gridPopup.resultsPropertyName) {
+                popupParams[element.gridPopup.resultsPropertyName] = [recordToSave];
+            }
+            // Call grid save API
+            this.tipPopupService.saveTipPopupGridData(popupParams).subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    // Update the edited record with returned data
+                    if (data[element.gridPopup.resultsPropertyName] && data[element.gridPopup.resultsPropertyName].length > 0) {
+                        const savedRecord = data[element.gridPopup.resultsPropertyName][0];
+                        Object.assign(recordToSave, savedRecord);
+                    }
+                    // Reset editing flags after successful save
+                    element.gridPopup.gridDataEdited = false;
+                    element.gridPopup.newGridRecord = false;
+                    element.gridPopup.saveDataDisable = true;
+                    // Update grid backup after successful save
+                    element.gridPopup.gridBackup = lodash.cloneDeep(element.gridPopup.originalGridData);
+                    // Refresh grid to show saved data
+                    if (element.dataGrid) {
+                        const gridInstance = element.dataGrid.getGridInstance();
+                        if (gridInstance) {
+                            gridInstance.refresh();
+                        }
+                    }
+                }
+            });
+        }
     }
 
     cancelGridChanges(element: TipQaUiElement): void {
-        // TODO: Will be implemented in next subtask
+        if (element.gridPopup && element.gridPopup.gridDataEdited && element.dataGrid) {
+            const gridInstance = element.dataGrid.getGridInstance();
+            const selectedRows = gridInstance.getSelectedRowsData();
+            if (selectedRows.length === 0) return;
+            const selectedRecord = selectedRows[0];
+            const pkFieldName = element.gridPopup.pkFieldName;
+            const recordPk = selectedRecord[pkFieldName];
+            // Find indexes in both arrays once
+            let originalIndex = element.gridPopup.originalGridData.findIndex(record => record[pkFieldName] === recordPk);
+            let currentIndex = element.gridPopup.currentGridData.findIndex(record => record[pkFieldName] === recordPk);
+            if (element.gridPopup.newGridRecord) {
+                // Remove the newly added record
+                if (originalIndex >= 0) element.gridPopup.originalGridData.splice(originalIndex, 1);
+                if (currentIndex >= 0) element.gridPopup.currentGridData.splice(currentIndex, 1);
+                element.gridPopup.selectedIndex = 0;
+            } else {
+                // Restore existing record from grid backup
+                if (element.gridPopup.gridBackup) {
+                    const backupRecord = element.gridPopup.gridBackup.find(record => record[pkFieldName] === recordPk);
+                    if (backupRecord) {
+                        if (originalIndex >= 0) {
+                            element.gridPopup.originalGridData[originalIndex] = lodash.cloneDeep(backupRecord);
+                        }
+                        if (currentIndex >= 0) {
+                            element.gridPopup.currentGridData[currentIndex] = lodash.cloneDeep(backupRecord);
+                        }
+                    }
+                }
+            }
+            // Reset editing flags
+            element.gridPopup.gridDataEdited = false;
+            element.gridPopup.newGridRecord = false;
+            element.gridPopup.saveDataDisable = true;
+            // Refresh grid - onContentReady will handle selection automatically
+            if (element.dataGrid) {
+                const gridInstance = element.dataGrid.getGridInstance();
+                if (gridInstance) {
+                    gridInstance.refresh();
+                }
+            }
+        }
+    }
+
+    validateGridRecord(element: TipQaUiElement, recordToSave: any): { isValid: boolean, messageKey?: string } {
+        // CA Environmental popup validation
+        if (this.popupId === TIP_POPUP_IDS.CA_ENVIRONMENTAL_POPUP) {
+            const isDuplicate = element.gridPopup.gridBackup?.some(witness => 
+                witness[element.gridPopup.pkFieldName] !== recordToSave[element.gridPopup.pkFieldName] &&
+                witness.personnelId === recordToSave.personnelId
+            );
+            if (isDuplicate) {
+                return { isValid: false, messageKey: "DUPLICATE_WITNESS_WARNING" };
+            }
+        }
+        // Add other popup validations here
+        return { isValid: true };
+    }
+
+    openPersonnelIdFindForm(fieldMapping: {[key: string]: string}): void {
+        this.personnelIdFindForm.loadComponent().then(element => {
+            this.currentPersonnelIdFieldMapping = fieldMapping;
+            element.showFindForm();
+        });
+    }
+
+    personnelIdFindFormGridClickOK(rows: PersonnelIdFindFormEvent): void {
+        const selectedRecord = rows[0];
+        Object.entries(this.currentPersonnelIdFieldMapping).forEach(([sourceField, targetField]) => {
+            this.currentPopupData[targetField] = selectedRecord[sourceField];
+        });
+        this.dataModified();
+    }
+
+    openJobCodeFindForm(fieldMapping: {[key: string]: string}): void {
+        this.jobCodeFindForm.loadComponent().then(element => {
+            this.currentJobCodeFieldMapping = fieldMapping;
+            element.showFindForm();
+        });
+    }
+
+    jobCodeFindFormGridClickOK(rows: TmJobCode[]): void {
+        const selectedRecord = rows[0];
+        Object.entries(this.currentJobCodeFieldMapping).forEach(([sourceField, targetField]) => {
+            this.currentPopupData[targetField] = selectedRecord[sourceField];
+        });
+        this.dataModified();
     }
 }
 
