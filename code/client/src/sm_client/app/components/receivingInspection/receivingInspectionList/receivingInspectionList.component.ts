@@ -172,6 +172,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngAfterViewInit(): void {
+       // this.domain.dataGrid = this.dataGrid;
         this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
@@ -353,7 +354,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
-
+        
         if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
             params.showTrace = true;
         }
@@ -376,7 +377,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.riListGridCustomStore = this.dataGrid.setupCustomStoreForQuery("risn", params, (params) => this.performRiListQuery(params));
+        this.riListGridCustomStore = this.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performRiListQuery(params));
+        console.log('RI CustomStore: Using keyName:', this.domain.getKeyName());
         console.log(this.riListGridCustomStore);
     }
 
@@ -611,7 +613,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.export = {
             "enabled": true
         };
-
+        
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);

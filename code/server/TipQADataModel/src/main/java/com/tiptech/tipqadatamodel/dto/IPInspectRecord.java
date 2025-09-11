@@ -115,6 +115,7 @@ public class IPInspectRecord {
     private String comments;
     private Long auditCommentsMtsn;
     private String projectDesc;
+    private String compositeKey;
     private Long totalCount;
 
     @JsonIgnore
@@ -785,4 +786,13 @@ public class IPInspectRecord {
     public void setLotResultContent(List<MemoTextForReportDTO> lotResultContent) {
         this.lotResultContent = lotResultContent;
     }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
+
 }

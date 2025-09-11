@@ -1401,8 +1401,8 @@ public class ReceivingInspectionService {
                 req.getLoadOptions(),
                 req.getExportingData(),
                 userInfo.getLoginId(),
-                skippable
-
+                skippable,
+                req.getShowTrace()
         );
 
         List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();

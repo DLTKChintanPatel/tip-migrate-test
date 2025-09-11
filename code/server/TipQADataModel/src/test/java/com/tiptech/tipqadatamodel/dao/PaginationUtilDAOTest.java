@@ -397,7 +397,7 @@ class PaginationUtilDAOTest extends BaseDAOTest {
     class PaginatedResultsQueryStringTests {
 
         @Test
-        @DisplayName("should generate paginated query string with CTE, COUNT and NOLOCK")
+        @DisplayName("should generate paginated query string with CTE, COUNT and database-appropriate locking")
         void shouldGeneratePaginatedQueryStringWithCteCountAndNolock() {
             // Arrange
             String finalResultCte = "final_results";
@@ -406,14 +406,22 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             // Act
             String result = paginationUtilDAO.getPaginatedResultsQueryString(finalResultCte, aliasName);
 
-            // Assert - Implementation generates complex SQL with COUNT() OVER() and NOLOCK
+            // Assert - Implementation generates complex SQL with COUNT() OVER() and database-specific locking
             assertThat(result).contains("SELECT " + aliasName + ".*");
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
-            assertThat(result).contains("FROM " + finalResultCte + " " + aliasName + " WITH (NOLOCK)");
+            assertThat(result).contains("FROM " + finalResultCte + " " + aliasName);
+            
+            // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
+            if (paginationUtilDAO.isMSSQLDatabase()) {
+                assertThat(result).contains("FROM " + finalResultCte + " " + aliasName + " WITH (NOLOCK)");
+            } else {
+                // Oracle database - should not contain WITH (NOLOCK)
+                assertThat(result).doesNotContain("WITH (NOLOCK)");
+            }
         }
 
         @Test
-        @DisplayName("should handle null alias name and generate SQL with COUNT and NOLOCK")
+        @DisplayName("should handle null alias name and generate SQL with COUNT and database-appropriate locking")
         void shouldHandleNullAliasNameAndGenerateSqlWithCountAndNolock() {
             // Arrange
             String finalResultCte = "final_results";
@@ -421,10 +429,18 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             // Act
             String result = paginationUtilDAO.getPaginatedResultsQueryString(finalResultCte, null);
 
-            // Assert - Implementation generates complex SQL with COUNT() OVER() and NOLOCK
+            // Assert - Implementation generates complex SQL with COUNT() OVER() and database-specific locking
             assertThat(result).contains("SELECT null.*");
             assertThat(result).contains("COUNT(*) OVER () AS TotalCount");
-            assertThat(result).contains("FROM " + finalResultCte + " null WITH (NOLOCK)");
+            assertThat(result).contains("FROM " + finalResultCte + " null");
+            
+            // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
+            if (paginationUtilDAO.isMSSQLDatabase()) {
+                assertThat(result).contains("FROM " + finalResultCte + " null WITH (NOLOCK)");
+            } else {
+                // Oracle database - should not contain WITH (NOLOCK)
+                assertThat(result).doesNotContain("WITH (NOLOCK)");
+            }
         }
     }
 

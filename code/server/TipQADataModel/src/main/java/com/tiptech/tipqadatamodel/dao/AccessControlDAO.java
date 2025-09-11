@@ -336,12 +336,13 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
 //new enhance code
-public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request) {
+public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request, Boolean showBusinessUnit) {
     Map<Long, List<LoginIdDTO>> result = new HashMap<>();
     List<LoginIdDTO> loginIdDTOs = new ArrayList<>();
     Long totalCount = 0L;
 
     try {
+        String compositeKeyExpression = getCompositeKeyExpression(showBusinessUnit);
         StringBuilder sql = new StringBuilder(2048);
         ObjectMapper objectMapper = new ObjectMapper();
         String lockString = "";
@@ -370,7 +371,8 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                         .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
                                         .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
-                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS ")
+                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS, ")
+                                                        .append(compositeKeyExpression).append(" AS compositeKey ")
                                                         .append(" FROM AC_IDS ").append(lockString)
                                                         .append(" LEFT OUTER JOIN AC_IDS_BUM ").append(lockString).append(" ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
                                                         .append(" LEFT OUTER JOIN G_CUSTOMER ").append(lockString).append(" ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
@@ -3848,4 +3850,14 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         return result;
     }
 
+    private String getCompositeKeyExpression(Boolean showBusinessUnit) {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("AC_IDS.LOGINID");  // Always include loginid
+        
+        if (showBusinessUnit != null && showBusinessUnit) {
+            pkList.add("AC_IDS_BUM.BUSINESS_UNIT");  // Add business unit when showing details
+        }
+        
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
 }

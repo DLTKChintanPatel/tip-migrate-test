@@ -346,8 +346,11 @@ public class AccessControlService {
 //                        loadOptions.containsKey("requireTotalCount"));
 
         //if (isPaginationRequested) {
+            // Determine showBusinessUnit based on request business unit property
+            Boolean showBusinessUnit = isNullorEmpty(request.getAccesToBusinessUnit());
+            
             // Use pagination approach
-            Map<Long, List<LoginIdDTO>> resultMap = accessControlDAO.getLoginIdListQueryResultWithPagination(request);
+            Map<Long, List<LoginIdDTO>> resultMap = accessControlDAO.getLoginIdListQueryResultWithPagination(request, showBusinessUnit);
 
             // Extract results and total count
             Long totalCount = 0L;
