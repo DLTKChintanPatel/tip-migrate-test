@@ -401,56 +401,58 @@ public class GtReportService {
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
         Map parameters = new HashMap();
-        parameters.put("reportHeader", "Certificate Of Calibration");
-        parameters.put("gtsn", gtsnRecord.getGtsn());
-        parameters.put("gType", gtsnRecord.getgType());
-        parameters.put("toolNum", gtsnRecord.getToolNum());
-        parameters.put("toolDesc", gtsnRecord.getToolNumDesc());
-        parameters.put("manufacturer", gtsnRecord.getManufacturer());
-        parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
-        parameters.put("commonRefNum", gtsnRecord.getCommRefNum());
-        parameters.put("poNumber", gtsnRecord.getPoNumber());
-        //drawingNum will populated from column INV_REF_DOC of table GT_MASTER
-        parameters.put("drawingNum", gtsnRecord.getInvRefDoc());
-        parameters.put("endLogin", gtsnRecord.getLoginId());
-        parameters.put("completeDate", gtsnRecord.getCompleteDate());
-        parameters.put("calPassFail", gtsnRecord.getCalPassFail());
-        parameters.put("manufacturerSn", gtsnRecord.getManufacturerSn());
-        parameters.put("modelNumber", gtsnRecord.getModelNum());
-        parameters.put("temperature", gtsnRecord.getTempature());
-        parameters.put("humidity", gtsnRecord.getHumidity());
-        parameters.put("frequency", getReportFrequeny(gtsnRecord.getFrequency(), gtsnRecord.getFrequencyType()));
-        parameters.put("nextCalDate", gtsnRecord.getNextCalDate());
-        parameters.put("certNumber", gtsnRecord.getCertificateNum());
-        parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
-        parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
-        parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
-        parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
-        parameters.put("standardAssetHeader", "Equipment Used to Calibrate Asset");
+        if (!isNull(gtsnRecord)) {
+            String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+            gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
+            parameters.put("reportHeader", "Certificate Of Calibration");
+            parameters.put("gtsn", gtsnRecord.getGtsn());
+            parameters.put("gType", gtsnRecord.getgType());
+            parameters.put("toolNum", gtsnRecord.getToolNum());
+            parameters.put("toolDesc", gtsnRecord.getToolNumDesc());
+            parameters.put("manufacturer", gtsnRecord.getManufacturer());
+            parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
+            parameters.put("commonRefNum", gtsnRecord.getCommRefNum());
+            parameters.put("poNumber", gtsnRecord.getPoNumber());
+            //drawingNum will populated from column INV_REF_DOC of table GT_MASTER
+            parameters.put("drawingNum", gtsnRecord.getInvRefDoc());
+            parameters.put("endLogin", gtsnRecord.getLoginId());
+            parameters.put("completeDate", gtsnRecord.getCompleteDate());
+            parameters.put("calPassFail", gtsnRecord.getCalPassFail());
+            parameters.put("manufacturerSn", gtsnRecord.getManufacturerSn());
+            parameters.put("modelNumber", gtsnRecord.getModelNum());
+            parameters.put("temperature", gtsnRecord.getTempature());
+            parameters.put("humidity", gtsnRecord.getHumidity());
+            parameters.put("frequency", getReportFrequeny(gtsnRecord.getFrequency(), gtsnRecord.getFrequencyType()));
+            parameters.put("nextCalDate", gtsnRecord.getNextCalDate());
+            parameters.put("certNumber", gtsnRecord.getCertificateNum());
+            parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
+            parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
+            parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
+            parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+            parameters.put("standardAssetHeader", "Equipment Used to Calibrate Asset");
 
-        if(gtsnRecord.getCertReportMtsn() != null) {
-            MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
-            certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
-            certReportMemoReq.setModuleType("GT");
-            certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-            String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
-            certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
-            parameters.put("certReportMemoText", certReportMemoText);
-        }
-        String inpectorRemarksText = gtsnRecord.getInspectorRemarks();
-        if (inpectorRemarksText.startsWith("{\\rtf1")) {
-            inpectorRemarksText = memoService.convertRTFToHTMLText(inpectorRemarksText);
-            inpectorRemarksText = StringHelper.filterMemoTextForPdf(inpectorRemarksText);
+            if(gtsnRecord.getCertReportMtsn() != null) {
+                MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+                certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+                certReportMemoReq.setModuleType("GT");
+                certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+                String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+                certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+                parameters.put("certReportMemoText", certReportMemoText);
+            }
+            String inpectorRemarksText = gtsnRecord.getInspectorRemarks();
+            if (!isNull(inpectorRemarksText) && inpectorRemarksText.startsWith("{\\rtf1")) {
+                inpectorRemarksText = memoService.convertRTFToHTMLText(inpectorRemarksText);
             /*
                 ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
-                For better formatting in report we replace that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
             */
-            inpectorRemarksText = inpectorRemarksText.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+                inpectorRemarksText = inpectorRemarksText.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+            }
+            inpectorRemarksText = StringHelper.filterMemoTextForPdf(inpectorRemarksText);
+            parameters.put("inspectorRemarks", inpectorRemarksText);
         }
-        parameters.put("inspectorRemarks", inpectorRemarksText);
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
