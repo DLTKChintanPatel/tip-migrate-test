@@ -1126,10 +1126,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(join);
             sql.append("\n");
         }
-//        // Always include NCLINE join for composite key (following CA pattern)
-//        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE ")) {
-//            sql.append("LEFT JOIN NCLINE " + lockString + " ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT \n");
-//        }
+
         sql.append("LEFT JOIN G_WORK_CENTER " + lockString + " ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
         sql.append("LEFT JOIN AC_IDS AC_IDS1 " + lockString + " ON (NONCONFORM.NC_WHO_RESP ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {

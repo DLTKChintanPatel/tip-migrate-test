@@ -519,12 +519,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
          return this.KEY_NAME;
     }
 
-    private hasCompositeKeys(): boolean {
-        // Check if current grid data has composite keys
-        return this.currentReceivingInspectionGridResults && 
-               this.currentReceivingInspectionGridResults.length > 0 &&
-               this.currentReceivingInspectionGridResults.some(item => !!item.compositeKey);
-    }
+    
 }
 
 

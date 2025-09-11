@@ -3346,11 +3346,6 @@ public class InspectionDAO extends BaseDAO {
             sql.append(join);
             sql.append(" \n");
         }
-        
-//        // Always include IP_TRANSACT join for composite key (following NC pattern)
-//        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN IP_TRANSACT ")) {
-//            sql.append("LEFT JOIN IP_TRANSACT " + lockString + " ON IP_TRANSACT.IPSN = IP_RECORD.IPSN AND IP_TRANSACT.BUSINESS_UNIT = IP_RECORD.BUSINESS_UNIT \n");
-//        }
 
         sql.append( "WHERE IP_RECORD.BUSINESS_UNIT = :busUnit \n" );
         if (!isNullorEmpty(rStatus) && ("I").equals(rStatus)) {
