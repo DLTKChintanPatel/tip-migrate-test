@@ -43,6 +43,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { getSnFromNumber } from "src/sm_client/app/utils/stringUtils";
@@ -89,7 +90,10 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         FormsModule,
         TipDownloadFileComponent,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent
     ],    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
