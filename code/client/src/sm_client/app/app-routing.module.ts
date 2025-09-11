@@ -889,6 +889,33 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'audit-administration',
+        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'amtocarelationreport',
+            pathMatch: 'full'
+          },
+          {
+            path: 'amtocarelationreport',
+            loadComponent: () => import('./components/auditAdministration/amToCaRelationReport/amToCaRelationReport.component').then(m => m.AmToCaRelationReport)
+          },
+          {
+            path: 'auditcompletionreport',
+            loadComponent: () => import('./components/auditAdministration/auditCompletionReport/auditCompletionReport.component').then(m => m.AuditCompletionReport)
+          },
+          {
+            path: 'auditschedulereport',
+            loadComponent: () => import('./components/auditAdministration/auditScheduleReport/auditScheduleReport.component').then(m => m.AuditScheduleReport)
+          },
+          {
+            path: 'auditschedulecalendarreport',
+            loadComponent: () => import('./components/auditAdministration/auditScheduleCalendarReport/auditScheduleCalendarReport.component').then(m => m.AuditScheduleCalendarReport)
+          }
+        ]
+      },
+      {
         path: 'characteristic-management',
         loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
       },
