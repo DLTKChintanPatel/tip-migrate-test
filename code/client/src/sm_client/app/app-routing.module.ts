@@ -194,6 +194,125 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'cmtype',
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.component').then(m => m.CmTypeComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'cmtypelist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'cmtypeactivation',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeActivation/cmTypeActivation.component').then(m => m.CmTypeActivationComponent)
+          },
+          {
+            path: 'cmtypecomments',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeComments/cmTypeComments.component').then(m => m.CmTypeCommentsComponent)
+          },
+          {
+            path: 'cmtypeintegration',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeIntegration/cmTypeIntegration.component').then(m => m.CmTypeIntegrationComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'cmtypeintegrationintegration',
+                pathMatch: 'full'
+              },
+              {
+                path: 'cmtypeintegrationintegration',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeIntegration/cmTypeIntegrationIntegration/cmTypeIntegrationIntegration.component').then(m => m.CmTypeIntegrationIntegrationComponent)
+              },
+              {
+                path: 'cmtypemoduleintegration',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeIntegration/cmTypeModuleIntegration/cmTypeModuleIntegration.component').then(m => m.CmTypeModuleIntegrationComponent)
+              }
+            ]
+          },
+          {
+            path: 'cmtypelist',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeList/cmTypeList.component').then(m => m.CmTypeListComponent)
+          },
+          {
+            path: 'cmtypenotifications',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeNotifications/cmTypeNotifications.component').then(m => m.CmTypeNotificationsComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'cmtypenotification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'cmtypeescalation',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeNotifications/cmTypeEscalation/cmTypeEscalation.component').then(m => m.CmTypeEscalationComponent)
+              },
+              {
+                path: 'cmtypenotification',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeNotifications/cmTypeNotification/cmTypeNotification.component').then(m => m.CmTypeNotificationComponent)
+              }
+            ]
+          },
+          {
+            path: 'cmtyperelations',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeRelations/cmTypeRelations.component').then(m => m.CmTypeRelationsComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'cmtyperelapprovalgroup',
+                pathMatch: 'full'
+              },
+              {
+                path: 'cmtyperelapprovalgroup',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeRelations/cmTypeRelApprovalGroup/cmTypeRelApprovalGroup.component').then(m => m.CmTypeRelApprovalGroupComponent)
+              },
+              {
+                path: 'cmtyperelcatype',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeRelations/cmTypeRelCaType/cmTypeRelCaType.component').then(m => m.CmTypeRelCaTypeComponent)
+              },
+              {
+                path: 'cmtyperelprocessreport',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeRelations/cmTypeRelProcessReport/cmTypeRelProcessReport.component').then(m => m.CmTypeRelProcessReportComponent)
+              },
+              {
+                path: 'cmtypereltaskplantemplate',
+                loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeRelations/cmTypeRelTaskPlanTemplate/cmTypeRelTaskPlanTemplate.component').then(m => m.CmTypeRelTaskPlanTemplateComponent)
+              }
+            ]
+          },
+          {
+            path: 'cmtypeuiconfig',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/uiConfig/uiConfig.component').then(m => m.CmTypeUiConfig),
+            children: [
+              {
+                path: '',
+                redirectTo: 'cmidentification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'cmclosure',
+                loadComponent: () => import('./components/changeManagement/cmClosure/cmClosure.component').then(m => m.CmClosureComponent)
+              },
+              {
+                path: 'cmidentification',
+                loadComponent: () => import('./components/changeManagement/cmIdentification/cmIdentification.component').then(m => m.CmIdentificationComponent)
+              },
+              {
+                path: 'cmprocessing',
+                loadComponent: () => import('./components/changeManagement/cmProcessing/cmProcessing.component').then(m => m.CmProcessingComponent)
+              }
+            ]
+          },
+          {
+            path: 'cmtypevalidation',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeValidation/cmTypeValidation.component').then(m => m.CmTypeValidationComponent)
+          },
+          {
+            path: 'cmtypevoidrevisionreassign',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmType/cmTypeVoidRevisionReassign/cmTypeVoidRevisionReassign.component').then(m => m.CmTypeVoidRevisionReassignComponent)
+          }
+        ]
+      },
+      {
         path: 'code-maintenance',
         loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent),
         children: [
