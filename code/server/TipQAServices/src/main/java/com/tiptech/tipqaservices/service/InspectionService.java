@@ -524,10 +524,8 @@ public class InspectionService {
         return dto;
     }
 
-    public IPInspectionResponseDTO getIPInspectDetail ( IPInspectDetailRequestDTO req ) throws Exception {
-
+    public IPInspectionResponseDTO getIPInspectDetail(IPInspectDetailRequestDTO req) throws Exception {
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
-
         List<String> businessUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
 
         if(req.getIpRecordPk() == null || req.getIpRecordPk() == 0){
@@ -577,7 +575,7 @@ public class InspectionService {
         // lock record?
         boolean lockRecord = isNull( req.getLockRecord() ) || req.getLockRecord(); //If opening the IP in read-only mode do not lock.
         boolean canEdit = !"C".equals( ipRec.getInspStatus() ) || ( ipPwadmin != null && "T".equals( ipPwadmin.getEditClosedInsp() ) && "C".equals( ipRec.getInspStatus() ) );
-        if ( lockRecord && canEdit ) {
+//        if ( lockRecord && canEdit ) {
 //            boolean isActivateTimeTrac = false;
 //            if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
 //                isActivateTimeTrac = true;
@@ -595,7 +593,7 @@ public class InspectionService {
 //                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
 //                return response;
 //            }
-        }
+//        }
 
         // Should I comment this out, as this functionality has been added to createIpRecord()? -tab 9/26/2019
         if ( ipRec.getPartGroup() == null || ipRec.getCommRefNum() == null ) {
@@ -621,25 +619,24 @@ public class InspectionService {
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
-        response.setSpecificCriteriaDTOList( transformIpResults( ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn() ) );
+        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn()));
 
-        if(response.getSpecificCriteriaDTOList() != null && response.getSpecificCriteriaDTOList().size() > 0) {
-            List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
+        if(response.getSpecificCriteriaDTOList() != null && !response.getSpecificCriteriaDTOList().isEmpty()) {
+            List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList<>();
             List<IpCritRequiredTools> critRequiredTools = new ArrayList<>();
             for(InspectionCriteriaDTO item : response.getSpecificCriteriaDTOList()) {
                 if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
-                                && item.getCritSN().longValue() == item2.getCritSn()
+                                && item.getCritSN() == item2.getCritSn()
                                 && item.getCritRev().equals(item2.getCritRev())
                                 && item.getBusinessUnit().equals(item2.getBusinessUnit()))
-                        .collect(Collectors.toList())
-                        .size() < 1) {
+                        .collect(Collectors.toList()).isEmpty()) {
                     criteriaRequiredTolsRequestDTO.add(new IpCritRequiredTools(item.getCritSN(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
                 }
             }
 
             for(IpCritRequiredTools item : criteriaRequiredTolsRequestDTO) {
                 List<IpCritRequiredTools> requiredTools = inspectionDAO.getIpCriteriaReqToolList(item.getCritCode(), item.getCritRev(), item.getCritSn(), item.getBusinessUnit());
-                if(requiredTools != null && requiredTools.size() > 0) {
+                if(requiredTools != null && !requiredTools.isEmpty()) {
                     critRequiredTools.addAll(requiredTools);
                 }
             }
@@ -680,7 +677,7 @@ public class InspectionService {
                 ipTypeDBObj.getUseDefectLocRel(),
                 processCodeStringList );  //mob 10/4/2016 #33271
 
-        List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
+        List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList<>();
         for ( GDefectCodes dto : gDefectCodeList ) {
             DefectCodeSubsetDTO defectCodeSubsetDTO = new DefectCodeSubsetDTO();
             defectCodeSubsetDTO.setBusinessUnit( dto.getBusinessUnit() );
@@ -2115,11 +2112,11 @@ public class InspectionService {
         return resultMap;
     }
 
-    private List<InspectionCriteriaDTO> transformIpResults ( List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn ) throws Exception {
+    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn) throws Exception {
         if ( isNull( ipType ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipType, IpType.class ) );
         }
-        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList();
+        List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList<>();
 
         for ( IpResult ipResult : ipResultList ) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
@@ -2165,13 +2162,8 @@ public class InspectionService {
                 }
 
                 if ( ipResult.getBlankInstMtsn() != null && ipResult.getBlankInstMtsn() > 0) {
-                    MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-                    memoRequestDTO.setModuleType( "IP" );
-                    memoRequestDTO.setrStatus( "A" );
-
-                    memoRequestDTO.setMtsn( inspectionCriteriaDTO.getBlankInstructionsMTSN() );
-                    inspectionCriteriaDTO.setBlankInstructions( memoService.getMemoText( memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false ).getMemoHtml() );
-                    inspectionCriteriaDTO.setInstructions(inspectionCriteriaDTO.getBlankInstructions());
+                    inspectionCriteriaDTO.setBlankInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn("IP", inspectionCriteriaDTO.getBusinessUnit(), inspectionCriteriaDTO.getBlankInstructionsMTSN()));
+                    inspectionCriteriaDTO.setInstructionsContent(inspectionCriteriaDTO.getBlankInstructionsContent());
                 }
                 //JPC 3/11/16 Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
                 inspectionCriteriaDTO.setToleranceType( "T" );
@@ -2274,14 +2266,17 @@ public class InspectionService {
                 }
             }
 
-            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() > 0){
-                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getResultMtsn());
-                inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
-            }
-            if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() > 0){
-                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getInstructionsMTSN());
-                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit(), usingHist).getMemoHtml());
-            }
+            inspectionCriteriaDTO.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                    "IP",
+                    inspectionCriteriaDTO.getBusinessUnit(),
+                    inspectionCriteriaDTO.getResultMtsn()
+            ));
+            inspectionCriteriaDTO.setInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                    "IP",
+                    inspectionCriteriaDTO.getBusinessUnit(),
+                    inspectionCriteriaDTO.getInstructionsMTSN(),
+                    usingHist ? "T" : "F"
+            ));
             /**
              * load viewable Attachment, if available
              */

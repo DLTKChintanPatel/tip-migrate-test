@@ -31,8 +31,7 @@ public class IPInspectDetailRequestDTO {
     }
     
 
-    public IPInspectDetailRequestDTO () {
-    }
+    public IPInspectDetailRequestDTO () {}
 
     public String getBusinessUnit() {
         return businessUnit;
