@@ -1292,7 +1292,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
         for (var i = 0; i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence;
+            let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence + i;
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
