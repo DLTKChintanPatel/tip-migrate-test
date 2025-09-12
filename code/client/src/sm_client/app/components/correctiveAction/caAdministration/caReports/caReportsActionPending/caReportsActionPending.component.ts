@@ -42,7 +42,19 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CommodityFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        WorkCenterFindFormComponent,
+        ReassigneeFindFormComponent
     ],    
   })
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{
