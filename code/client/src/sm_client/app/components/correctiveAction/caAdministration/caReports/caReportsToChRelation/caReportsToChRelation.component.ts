@@ -23,7 +23,8 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        LocationFindFormComponent
     ],    
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{

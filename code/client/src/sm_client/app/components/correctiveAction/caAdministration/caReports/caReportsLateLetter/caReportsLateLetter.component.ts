@@ -31,9 +31,16 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        SupplierFindFormComponent,
+        ReassigneeFindFormComponent
     ],    
   })
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{

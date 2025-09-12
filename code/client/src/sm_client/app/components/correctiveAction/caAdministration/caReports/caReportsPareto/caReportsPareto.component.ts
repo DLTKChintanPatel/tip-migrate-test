@@ -41,10 +41,23 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CommodityFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        WorkCenterFindFormComponent,
+        ReassigneeFindFormComponent,
+        ReceiverFindFormComponent,
+        DepartmentFindFormComponent
     ],    
   })
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {

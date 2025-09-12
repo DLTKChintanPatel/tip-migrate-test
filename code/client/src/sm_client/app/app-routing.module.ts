@@ -91,6 +91,52 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'careports',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReports.component').then(m => m.CaReports),
+        children: [
+          {
+            path: 'careportsactionpending',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.component').then(m => m.CaReportsActionPending)
+          },
+          {
+            path: 'careportsaging',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsAging/caReportsAging.component').then(m => m.CaReportsAging)
+          },
+          {
+            path: 'careportshistory',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsHistory/caReportsHistory.component').then(m => m.CaReportsHistory)
+          },
+          {
+            path: 'careportslateletter',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsLateLetter/caReportsLateLetter.component').then(m => m.CaReportsLateLetter)
+          },
+          {
+            path: 'careportslisting',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsListing/caReportsListing.component').then(m => m.CaReportsListing)
+          },
+          {
+            path: 'careportspareto',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsPareto/caReportsPareto.component').then(m => m.CaReportsPareto)
+          },
+          {
+            path: 'careportstoamrelation',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsToAmRelation/caReportsToAmRelation.component').then(m => m.CaReportsToAmRelation)
+          },
+          {
+            path: 'careportstochrelation',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsToChRelation/caReportsToChRelation.component').then(m => m.CaReportsToChRelation)
+          },
+          {
+            path: 'careportstoncrelation',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsToNcRelation/caReportsToNcRelation.component').then(m => m.CaReportsToNcRelation)
+          },
+          {
+            path: 'caresponsepending',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReportsCaResponsePending/caResponsePending.component').then(m => m.CaResponsePending)
+          }
+        ]
+      },
+      {
         path: 'complaint-handling',
         loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent)
       },
