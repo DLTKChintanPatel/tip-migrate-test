@@ -16,6 +16,7 @@ import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipA
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
@@ -51,12 +52,16 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,              // CRITICAL - most commonly missed
         ReassigneeFindFormComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipTaskPlanCommonComponent
     ],    
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

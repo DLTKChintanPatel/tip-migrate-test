@@ -36,10 +36,14 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,
-        TipZoomMemoFormComponent,        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipQaUiComponent,              // CRITICAL - most commonly missed
+        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAttachmentBarComponent,
+        DataSegmentFindFormComponent   // For find form functionality
     ],    
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -56,11 +56,17 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,              // CRITICAL - most commonly missed
+        TipAdminUiDrawerComponent,     // For drawer functionality
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        ReassigneeFindFormComponent,
+        Ca6mPopUpComponent,
+        CaSupplierRecoveryPopUpComponent
     ],    
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

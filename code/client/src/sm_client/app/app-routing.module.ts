@@ -46,7 +46,49 @@ export const routes: Routes = [
       },
       {
         path: 'corrective-action', 
-        loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent)
+        loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
+        children: [
+          {
+            path: 'action-history',
+            loadComponent: () => import('./components/correctiveAction/caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
+          },
+          {
+            path: 'administration',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReports.component').then(m => m.CaReports)
+          },
+          {
+            path: 'approvals',
+            loadComponent: () => import('./components/correctiveAction/caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
+          },
+          {
+            path: 'cause-corrective-action',
+            loadComponent: () => import('./components/correctiveAction/caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
+          },
+          {
+            path: 'closure',
+            loadComponent: () => import('./components/correctiveAction/caClosure/caClosure.component').then(m => m.CaClosureComponent)
+          },
+          {
+            path: 'discrepancy',
+            loadComponent: () => import('./components/correctiveAction/caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
+          },
+          {
+            path: 'follow-up',
+            loadComponent: () => import('./components/correctiveAction/caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
+          },
+          {
+            path: 'identification',
+            loadComponent: () => import('./components/correctiveAction/caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
+          },
+          {
+            path: 'list',
+            loadComponent: () => import('./components/correctiveAction/caList/caList.component').then(m => m.CaListComponent)
+          },
+          {
+            path: 'task-plan',
+            loadComponent: () => import('./components/correctiveAction/caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
+          }
+        ]
       },
       {
         path: 'complaint-handling',

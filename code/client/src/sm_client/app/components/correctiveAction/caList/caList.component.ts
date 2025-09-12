@@ -33,7 +33,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -43,13 +45,15 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     templateUrl: './caList.html',
     standalone: true,
     imports: [
-    TipPivotGridComponent,
-    QueryBuilderComponent,
-    CommonModule,
-    GridComponent,
-    TipConditionFormatComponent,
-    MassReassCommForNcCaComponent
-  ],
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,              // CRITICAL - most commonly missed
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        GridComponent,
+        TipConditionFormatComponent,
+        MassReassCommForNcCaComponent
+    ],
     selector: 'ca-list',
     
 })
