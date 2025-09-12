@@ -1179,6 +1179,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     }
                 }
             };
+            
+            // Add onRowUpdating handler if configured in gridPopup
+            if (element.gridPopup?.onRowUpdating) {
+                gridConfig.onRowUpdating = element.gridPopup.onRowUpdating;
+            }
         }
         return gridConfig;
     }
@@ -1465,7 +1470,7 @@ export type TipPopupParamsType = {
     popupId: number;
     screenIsViewOnly: boolean; 
     letter?: string; 
-    record?: ExtendedNonconform;
+    record?: any;
     isPreview?: boolean; 
     isRequired?: boolean; 
     moduleSn?: number; 

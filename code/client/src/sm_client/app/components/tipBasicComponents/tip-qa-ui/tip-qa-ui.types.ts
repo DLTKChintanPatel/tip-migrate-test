@@ -1,5 +1,6 @@
 import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
 import { TipGridConfig, TipGridColumn } from "../grid/grid.types";
+import { RowUpdatingEvent } from "devextreme/ui/data_grid";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
@@ -34,6 +35,7 @@ export type TipPopupGrid = {
     personnelIdFieldMapping?: { [gridField: string]: string };
     jobCodeFieldMapping?: { [gridField: string]: string };
     pkFieldName?: string;
+    onRowUpdating?: (e: RowUpdatingEvent) => void;
 };
 
 export type TipQaUiElement = {

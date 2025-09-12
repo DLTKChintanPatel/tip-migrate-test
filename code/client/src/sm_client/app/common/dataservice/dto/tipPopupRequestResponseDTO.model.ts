@@ -20,6 +20,7 @@ import { NcGenericPop7 } from '../domain/ncGenericPop7.model';
 import { NcDeviceHistoryPopup } from '../domain/ncDeviceHistoryPopup.model';
 import { CaEnvironmentPopup } from './caEnvironmentPopup.model';
 import { CaEnvironmentWitness } from './caEnvironmentWitness.model';
+import { NcGenericPop4DTO } from '../domain/ncGenericPop4.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
@@ -46,5 +47,5 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncDeviceHistoryPopupList?: NcDeviceHistoryPopup[];
     caEnvironmentPopupList?: CaEnvironmentPopup[];
     caEnvironmentWitnessList?: CaEnvironmentWitness[];
-    ncGenericPop4List?: NcGenericPop1[]; // Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+    ncGenericPop4List?: NcGenericPop4DTO[];
 }

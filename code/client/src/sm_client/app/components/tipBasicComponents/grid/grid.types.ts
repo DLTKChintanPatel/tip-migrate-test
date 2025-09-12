@@ -6,7 +6,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, 
+    FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
 import { QueryBuilderQueryType } from "../query-builder/query-builder.types";

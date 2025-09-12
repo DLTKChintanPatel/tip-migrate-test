@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -59,7 +60,7 @@ public class NcClosureReportDTO {
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
     private List<NcDisPopup> ncDisPopupDataList;
-    private List<NcGenericPop1> ncGenericPop4List; /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -259,11 +260,11 @@ public class NcClosureReportDTO {
         this.ncDisPopupDataList = ncDisPopupDataList;
     }
 
-    public List<NcGenericPop1> getNcGenericPop4List() {
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
         return ncGenericPop4List;
     }
 
-    public void setNcGenericPop4List(List<NcGenericPop1> ncGenericPop4List) {
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
         this.ncGenericPop4List = ncGenericPop4List;
     }
 }

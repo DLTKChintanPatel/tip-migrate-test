@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -71,7 +72,7 @@ public class NcDispositionReportDTO {
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcGenericPop7> ncGenericPop7List;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
-    private List<NcGenericPop1> ncGenericPop4List; /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -544,11 +545,11 @@ public class NcDispositionReportDTO {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
     }
 
-    public List<NcGenericPop1> getNcGenericPop4List() {
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
         return ncGenericPop4List;
     }
 
-    public void setNcGenericPop4List(List<NcGenericPop1> ncGenericPop4List) {
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
         this.ncGenericPop4List = ncGenericPop4List;
     }
 }
