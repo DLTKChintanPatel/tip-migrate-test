@@ -286,4 +286,6 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController {
         }
         return true;
     }
-}// Missing CommonModule export
+}
+
+export { ChLetterTypeComponent as ChLetterType };

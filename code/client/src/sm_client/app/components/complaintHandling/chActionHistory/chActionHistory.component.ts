@@ -273,3 +273,5 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         this.domain.isChUpdating = true;
     }
 }
+
+export { ChActionHistoryComponent as ChActionHistory };

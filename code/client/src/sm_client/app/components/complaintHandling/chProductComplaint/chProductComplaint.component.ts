@@ -4273,3 +4273,5 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         TipAttachmentBarComponent.updateDmWhereUsedList([this.closureAttachmentBarComponent]);
     }
 }
+
+export { ChProductComplaintComponent as ChProductComplaint };

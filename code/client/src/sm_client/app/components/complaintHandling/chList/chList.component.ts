@@ -309,4 +309,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.domain.externalCreateFlag = (this.domain.externalDomain.currentOperationInfo?.woOperationStepRecord?.launchExternalType == 'N' 
             && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C');
     }
-}// Missing CommonModule export
+}
+
+export { ChListComponent as ChList };

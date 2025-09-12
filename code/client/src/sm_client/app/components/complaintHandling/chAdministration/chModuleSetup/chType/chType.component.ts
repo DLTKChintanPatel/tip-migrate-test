@@ -563,3 +563,5 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         return doLogout;
     }
 }
+
+export { ChTypeComponent as ChType };

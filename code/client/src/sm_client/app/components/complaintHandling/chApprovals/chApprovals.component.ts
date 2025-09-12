@@ -1230,3 +1230,5 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         return stateMap[route] || route;
     }
 }
+
+export { ChApprovalsComponent as ChApprovals };

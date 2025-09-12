@@ -2414,3 +2414,5 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 		return mappings[route] || ('/' + route.replace(/_/g, '-'));
 	}
 }
+
+export { ChEvaluationComponent as ChEvaluation };

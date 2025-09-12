@@ -502,7 +502,7 @@ export class NavigationService {
     
     // Chvoidcomplaint module
     'app.chvoidcomplaint': '/app/chvoidcomplaint',
-    'app.chvoidcomplaint.chvoidcomplaintform': '/app/chvoidcomplaint/chvoidcomplaintform',
+    'app.chvoidcomplaint.chvoidcomplaintform': '/app/chvoidcomplaint/chvoidcomplaintformview',
     'app.chvoidcomplaint.chvoidcomplaintlist': '/app/chvoidcomplaint/chvoidcomplaintlist',
     'app.chvoidcomplaint.chvoidcomplaintquery': '/app/chvoidcomplaint/chvoidcomplaintquery',
     
@@ -788,7 +788,7 @@ export class NavigationService {
     'app.complainthandling.chclosure': '/app/complaint-handling/chclosure',
     'app.complainthandling.chevaluation': '/app/complaint-handling/chevaluation',
     'app.complainthandling.chidentification': '/app/complaint-handling/chidentification',
-    'app.complainthandling.chlist': '/app/complaint-handling/list',
+    'app.complainthandling.chlist': '/app/complaint-handling/chlist',
     'app.complainthandling.chproductcomplaint': '/app/complaint-handling/chproductcomplaint',
     
     // Configurationinterface module
