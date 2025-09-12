@@ -344,6 +344,38 @@ export const routes: Routes = [
           }
         ]
       },
+      // ===== CH REPORTS MODULE =====
+      {
+        path: 'chreports',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chReports.component').then(m => m.ChReports),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chletter',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chletter',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chLetter/chLetter.component').then(m => m.ChLetter)
+          },
+          {
+            path: 'chlisting',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chListing/chListing.component').then(m => m.ChListing)
+          },
+          {
+            path: 'chpareto',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chPareto/chPareto.component').then(m => m.ChPareto)
+          },
+          {
+            path: 'chtocarelation',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToCaRelation/chToCaRelation.component').then(m => m.ChToCaRelation)
+          },
+          {
+            path: 'chtoncrelation',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToNcRelation/chToNcRelation.component').then(m => m.ChToNcRelation)
+          }
+        ]
+      },
       // ===== COMPLAINT HANDLING MODULE =====
       {
         path: 'complaint-handling',
@@ -387,27 +419,6 @@ export const routes: Routes = [
             loadComponent: () => import('./components/complaintHandling/chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaint)
           }
         ]
-      },
-      // ===== CH REPORTS MODULE =====
-      {
-        path: 'chletter',
-        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chLetter/chLetter.component').then(m => m.ChLetter)
-      },
-      {
-        path: 'chlisting',
-        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chListing/chListing.component').then(m => m.ChListing)
-      },
-      {
-        path: 'chpareto',
-        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chPareto/chPareto.component').then(m => m.ChPareto)
-      },
-      {
-        path: 'chtocaRelation',
-        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToCaRelation/chToCaRelation.component').then(m => m.ChToCaRelation)
-      },
-      {
-        path: 'chtoncRelation',
-        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToNcRelation/chToNcRelation.component').then(m => m.ChToNcRelation)
       },
       // ===== CH ADMINISTRATION MODULE =====
       {
