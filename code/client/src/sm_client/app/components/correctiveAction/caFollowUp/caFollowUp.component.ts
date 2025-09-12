@@ -46,9 +46,16 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,              // CRITICAL - most commonly missed
+        TipAdminUiDrawerComponent,     // For drawer functionality
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        DataSegmentFindFormComponent,
+        ReassigneeFindFormComponent,
+        Ca6mPopUpComponent
     ],    
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

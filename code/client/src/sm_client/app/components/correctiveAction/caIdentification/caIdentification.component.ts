@@ -99,12 +99,14 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
     standalone: true,
     imports: [
         CommonModule,
-        WorkOrderFindFormComponent,
-        TipUiSortableComponent,
-        TipZoomMemoFormComponent,
-        GridComponent,
         FormsModule,
+        TipQaUiComponent,              // CRITICAL - most commonly missed
+        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipUiSortableComponent,
+        GridComponent,
+        TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
+        WorkOrderFindFormComponent,
         AuditFindFormComponent
     ],    
 })
