@@ -344,9 +344,284 @@ export const routes: Routes = [
           }
         ]
       },
+      // ===== COMPLAINT HANDLING MODULE =====
       {
         path: 'complaint-handling',
-        loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent)
+        loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chidentification',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chidentification',
+            loadComponent: () => import('./components/complaintHandling/chIdentification/chIdentification.component').then(m => m.ChIdentification)
+          },
+          {
+            path: 'chevaluation',
+            loadComponent: () => import('./components/complaintHandling/chEvaluation/chEvaluation.component').then(m => m.ChEvaluation)
+          },
+          {
+            path: 'chcausecorrectiveaction',
+            loadComponent: () => import('./components/complaintHandling/chCauseCorrectiveAction/chCauseCorrectiveAction.component').then(m => m.ChCauseCorrectiveAction)
+          },
+          {
+            path: 'chclosure',
+            loadComponent: () => import('./components/complaintHandling/chClosure/chClosure.component').then(m => m.ChClosure)
+          },
+          {
+            path: 'chapprovals',
+            loadComponent: () => import('./components/complaintHandling/chApprovals/chApprovals.component').then(m => m.ChApprovals)
+          },
+          {
+            path: 'chlist',
+            loadComponent: () => import('./components/complaintHandling/chList/chList.component').then(m => m.ChList)
+          },
+          {
+            path: 'chactionhistory',
+            loadComponent: () => import('./components/complaintHandling/chActionHistory/chActionHistory.component').then(m => m.ChActionHistory)
+          },
+          {
+            path: 'chproductcomplaint',
+            loadComponent: () => import('./components/complaintHandling/chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaint)
+          }
+        ]
+      },
+      // ===== CH REPORTS MODULE =====
+      {
+        path: 'chletter',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chLetter/chLetter.component').then(m => m.ChLetter)
+      },
+      {
+        path: 'chlisting',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chListing/chListing.component').then(m => m.ChListing)
+      },
+      {
+        path: 'chpareto',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chPareto/chPareto.component').then(m => m.ChPareto)
+      },
+      {
+        path: 'chtocaRelation',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToCaRelation/chToCaRelation.component').then(m => m.ChToCaRelation)
+      },
+      {
+        path: 'chtoncRelation',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chReports/chToNcRelation/chToNcRelation.component').then(m => m.ChToNcRelation)
+      },
+      // ===== CH ADMINISTRATION MODULE =====
+      {
+        path: 'chpersonorapprovalgroup',
+        loadComponent: () => import('./components/complaintHandling/chPersonOrApprovalGroup/chPersonOrApprovalGroup.component').then(m => m.ChPersonOrApprovalGroup),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chpersonorapprovalgroupquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chpersonorapprovalgroupquery',
+            loadComponent: () => import('./components/complaintHandling/chPersonOrApprovalGroup/chPersonOrApprovalGroupQuery/chPersonOrApprovalGroupQuery.component').then(m => m.ChPersonOrApprovalGroupQuery)
+          },
+          {
+            path: 'chpersonorapprovalgrouplist',
+            loadComponent: () => import('./components/complaintHandling/chPersonOrApprovalGroup/chPersonOrApprovalGroupList/chPersonOrApprovalGroupList.component').then(m => m.ChPersonOrApprovalGroupList)
+          }
+        ]
+      },
+      {
+        path: 'chvoidcomplaint',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint.component').then(m => m.ChVoidComplaint),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chvoidcomplaintquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chvoidcomplaintquery',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaintQuery/chVoidComplaintQuery.component').then(m => m.ChVoidComplaintQuery)
+          },
+          {
+            path: 'chvoidcomplaintlist',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaintList/chVoidComplaintList.component').then(m => m.ChVoidComplaintList)
+          },
+          {
+            path: 'chvoidcomplaintformview',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaintFormView/chVoidComplaintFormView.component').then(m => m.ChVoidComplaintFormView)
+          }
+        ]
+      },
+      {
+        path: 'chlettertype',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.component').then(m => m.ChLetterType),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chlettertypelist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chlettertypelist',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterTypeList/chLetterTypeList.component').then(m => m.ChLetterTypeList)
+          },
+          {
+            path: 'chlettertypegeneral',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterTypeGeneral/chLetterTypeGeneral.component').then(m => m.ChLetterTypeGeneral)
+          },
+          {
+            path: 'chlettertypeintroduction',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterTypeIntroduction/chLetterTypeIntroduction.component').then(m => m.ChLetterTypeIntroduction)
+          },
+          {
+            path: 'chlettertypeclosing',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterTypeClosing/chLetterTypeClosing.component').then(m => m.ChLetterTypeClosing)
+          }
+        ]
+      },
+      {
+        path: 'chprocessreporttype',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.component').then(m => m.ChProcessReportType),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chprocessreporttypelist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chprocessreporttypelist',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportTypeList/chProcessReportTypeList.component').then(m => m.ChProcessReportTypeList)
+          },
+          {
+            path: 'chprocessreporttypegeneral',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportTypeGeneral/chProcessReportTypeGeneral.component').then(m => m.ChProcessReportTypeGeneral)
+          },
+          {
+            path: 'chprocessreporttypeintroduction',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportTypeIntroduction/chProcessReportTypeIntroduction.component').then(m => m.ChProcessReportTypeIntroduction)
+          },
+          {
+            path: 'chprocessreporttypebodyandclosing',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportTypeBodyAndClosing/chProcessReportTypeBodyAndClosing.component').then(m => m.ChProcessReportTypeBodyAndClosing)
+          }
+        ]
+      },
+      {
+        path: 'chtype',
+        loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chType.component').then(m => m.ChType),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chtypelist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chtypelist',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeList/chTypeList.component').then(m => m.ChTypeListComponent)
+          },
+          {
+            path: 'chactivation',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chActivation/chActivation.component').then(m => m.ChActivationComponent)
+          },
+          {
+            path: 'chcodeusage',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chCodeUsage/chCodeUsage.component').then(m => m.ChCodeUsageComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'chgeneralcodeusage',
+                pathMatch: 'full'
+              },
+              {
+                path: 'chgeneralcodeusage',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chCodeUsage/chGeneralCodeUsage/chGeneralCodeUsage.component').then(m => m.ChGeneralCodeUsageComponent)
+              },
+              {
+                path: 'chforcecodeusage',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chCodeUsage/chForceCodeUsage/chForceCodeUsage.component').then(m => m.ChForceCodeUsageComponent)
+              }
+            ]
+          },
+          {
+            path: 'chdefaults',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)
+          },
+          {
+            path: 'chescalation',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)
+          },
+          {
+            path: 'chintegration',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chIntegration/chIntegration.component').then(m => m.ChIntegrationComponent)
+          },
+          {
+            path: 'chtypecomments',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeComments/chTypeComments.component').then(m => m.ChTypeCommentsComponent)
+          },
+          {
+            path: 'chtypepopup',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypePopup/chTypePopup.component').then(m => m.ChTypePopup)
+          },
+          {
+            path: 'chtyperelations',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelations.component').then(m => m.ChTypeRelationsComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'chtyperelapprovalgroup',
+                pathMatch: 'full'
+              },
+              {
+                path: 'chtyperelapprovalgroup',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelApprovalGroup/ChTypeRelApprovalGroup.component').then(m => m.ChTypeRelApprovalGroupComponent)
+              },
+              {
+                path: 'chtyperelcatype',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelCaType/ChTypeRelCaType.component').then(m => m.ChTypeRelCaTypeComponent)
+              },
+              {
+                path: 'chtyperelcausecode',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelCauseCode/ChTypeRelCauseCode.component').then(m => m.ChTypeRelCauseCodeComponent)
+              },
+              {
+                path: 'chtyperelcomplaintcode',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelComplaintCode/ChTypeRelComplaintCode.component').then(m => m.ChTypeRelComplaintCodeComponent)
+              },
+              {
+                path: 'chtyperelprocessreporttype',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelProcessReportType/ChTypeRelProcessReportType.component').then(m => m.ChTypeRelProcessReportTypeComponent)
+              },
+              {
+                path: 'chtyperelproductgroup',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelProductGroup/ChTypeRelProductGroup.component').then(m => m.ChTypeRelProductGroupComponent)
+              },
+              {
+                path: 'chtyperelproductsubgroup',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelProductSubGroup/ChTypeRelProductSubGroup.component').then(m => m.ChTypeRelProductSubgroupComponent)
+              },
+              {
+                path: 'chtyperelprogramcode',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelProgramCode/ChTypeRelProgramCode.component').then(m => m.ChTypeRelProgramCodeComponent)
+              },
+              {
+                path: 'chtyperelsourcecode',
+                loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeRelations/chTypeRelSourceCode/ChTypeRelSourceCode.component').then(m => m.ChTypeRelSourceCodeComponent)
+              }
+            ]
+          },
+          {
+            path: 'chtypeuiconfig',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeUiConfig/chTypeUiConfig.component').then(m => m.ChTypeUiConfigComponent)
+          },
+          {
+            path: 'chvoidrevisionreassignment',
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chVoidRevisionReassignment/chVoidRevisionReassignment.component').then(m => m.ChVoidRevisionReassignmentComponent)
+          }
+        ]
+      },
+      {
+        path: 'chnotificationtemplate',
+        loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
         path: 'document-management',

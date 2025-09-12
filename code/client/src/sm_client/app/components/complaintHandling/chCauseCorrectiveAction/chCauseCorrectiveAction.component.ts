@@ -1684,3 +1684,5 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
     }
 }
+
+export { ChCauseCorrectiveActionComponent as ChCauseCorrectiveAction };

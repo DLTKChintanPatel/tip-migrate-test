@@ -1387,3 +1387,5 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         return stateMap[route] || route;
     }
 }
+
+export { ChClosureComponent as ChClosure };
