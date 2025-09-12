@@ -622,7 +622,34 @@ export const routes: Routes = [
           },
           {
             path: 'chtypeuiconfig',
-            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeUiConfig/chTypeUiConfig.component').then(m => m.ChTypeUiConfigComponent)
+            loadComponent: () => import('./components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeUiConfig/chTypeUiConfig.component').then(m => m.ChTypeUiConfigComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'identification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'identification',
+                loadComponent: () => import('./components/complaintHandling/chIdentification/chIdentification.component').then(m => m.ChIdentificationComponent)
+              },
+              {
+                path: 'productcomplaint',
+                loadComponent: () => import('./components/complaintHandling/chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaintComponent)
+              },
+              {
+                path: 'evaluation',
+                loadComponent: () => import('./components/complaintHandling/chEvaluation/chEvaluation.component').then(m => m.ChEvaluationComponent)
+              },
+              {
+                path: 'causecorrectiveaction',
+                loadComponent: () => import('./components/complaintHandling/chCauseCorrectiveAction/chCauseCorrectiveAction.component').then(m => m.ChCauseCorrectiveActionComponent)
+              },
+              {
+                path: 'closure',
+                loadComponent: () => import('./components/complaintHandling/chClosure/chClosure.component').then(m => m.ChClosureComponent)
+              }
+            ]
           },
           {
             path: 'chvoidrevisionreassignment',
@@ -1294,6 +1321,145 @@ export const routes: Routes = [
               {
                 path: 'workshiftformview',
                 loadComponent: () => import('./components/codeMaintenance/workShift/workShiftFormView/workShiftFormView.component').then(m => m.WorkShiftFormView)
+              }
+            ]
+          },
+          // CH Administration Code Maintenance modules
+          {
+            path: 'sourcecode',
+            loadComponent: () => import('./components/codeMaintenance/sourceCode/sourceCode.component').then(m => m.SourceCode),
+            children: [
+              {
+                path: '',
+                redirectTo: 'sourcecodequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'sourcecodequery',
+                loadComponent: () => import('./components/codeMaintenance/sourceCode/sourceCodeQuery/sourceCodeQuery.component').then(m => m.SourceCodeQuery)
+              },
+              {
+                path: 'sourcecodelist',
+                loadComponent: () => import('./components/codeMaintenance/sourceCode/sourceCodeList/sourceCodeList.component').then(m => m.SourceCodeList)
+              },
+              {
+                path: 'sourcecodeformview',
+                loadComponent: () => import('./components/codeMaintenance/sourceCode/sourceCodeFormView/sourceCodeFormView.component').then(m => m.SourceCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'customertype',
+            loadComponent: () => import('./components/codeMaintenance/customerType/customerType.component').then(m => m.CustomerType),
+            children: [
+              {
+                path: '',
+                redirectTo: 'customertypequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'customertypequery',
+                loadComponent: () => import('./components/codeMaintenance/customerType/customerTypeQuery/customerTypeQuery.component').then(m => m.CustomerTypeQuery)
+              },
+              {
+                path: 'customertypelist',
+                loadComponent: () => import('./components/codeMaintenance/customerType/customerTypeList/customerTypeList.component').then(m => m.CustomerTypeList)
+              },
+              {
+                path: 'customertypeformview',
+                loadComponent: () => import('./components/codeMaintenance/customerType/customerTypeFormView/customerTypeFormView.component').then(m => m.CustomerTypeFormView)
+              }
+            ]
+          },
+          {
+            path: 'environment',
+            loadComponent: () => import('./components/codeMaintenance/environment/environment.component').then(m => m.Environment),
+            children: [
+              {
+                path: '',
+                redirectTo: 'environmentquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'environmentquery',
+                loadComponent: () => import('./components/codeMaintenance/environment/environmentQuery/environmentQuery.component').then(m => m.EnvironmentQuery)
+              },
+              {
+                path: 'environmentlist',
+                loadComponent: () => import('./components/codeMaintenance/environment/environmentList/environmentList.component').then(m => m.EnvironmentList)
+              },
+              {
+                path: 'environmentformview',
+                loadComponent: () => import('./components/codeMaintenance/environment/environmentFormView/environmentFormView.component').then(m => m.EnvironmentFormView)
+              }
+            ]
+          },
+          {
+            path: 'eventlocation',
+            loadComponent: () => import('./components/codeMaintenance/eventLocation/eventLocation.component').then(m => m.EventLocation),
+            children: [
+              {
+                path: '',
+                redirectTo: 'eventlocationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'eventlocationquery',
+                loadComponent: () => import('./components/codeMaintenance/eventLocation/eventLocationQuery/eventLocationQuery.component').then(m => m.EventLocationQuery)
+              },
+              {
+                path: 'eventlocationlist',
+                loadComponent: () => import('./components/codeMaintenance/eventLocation/eventLocationList/eventLocationList.component').then(m => m.EventLocationList)
+              },
+              {
+                path: 'eventlocationformview',
+                loadComponent: () => import('./components/codeMaintenance/eventLocation/eventLocationFormView/eventLocationFormView.component').then(m => m.EventLocationFormView)
+              }
+            ]
+          },
+          {
+            path: 'manufacturersite',
+            loadComponent: () => import('./components/codeMaintenance/manufacturerSite/manufacturerSite.component').then(m => m.ManufacturerSite),
+            children: [
+              {
+                path: '',
+                redirectTo: 'manufacturersitequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'manufacturersitequery',
+                loadComponent: () => import('./components/codeMaintenance/manufacturerSite/manufacturerSiteQuery/manufacturerSiteQuery.component').then(m => m.ManufacturerSiteQuery)
+              },
+              {
+                path: 'manufacturersitelist',
+                loadComponent: () => import('./components/codeMaintenance/manufacturerSite/manufacturerSiteList/manufacturerSiteList.component').then(m => m.ManufacturerSiteList)
+              },
+              {
+                path: 'manufacturersiteformview',
+                loadComponent: () => import('./components/codeMaintenance/manufacturerSite/manufacturerSiteFormView/manufacturerSiteFormView.component').then(m => m.ManufacturerSiteFormView)
+              }
+            ]
+          },
+          {
+            path: 'costworktype',
+            loadComponent: () => import('./components/codeMaintenance/costWorkType/costWorkType.component').then(m => m.CostWorkType),
+            children: [
+              {
+                path: '',
+                redirectTo: 'costworktypequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'costworktypequery',
+                loadComponent: () => import('./components/codeMaintenance/costWorkType/costWorkTypeQuery/costWorkTypeQuery.component').then(m => m.CostWorkTypeQuery)
+              },
+              {
+                path: 'costworktypelist',
+                loadComponent: () => import('./components/codeMaintenance/costWorkType/costWorkTypeList/costWorkTypeList.component').then(m => m.CostWorkTypeList)
+              },
+              {
+                path: 'costworktypeformview',
+                loadComponent: () => import('./components/codeMaintenance/costWorkType/costWorkTypeFormView/costWorkTypeFormView.component').then(m => m.CostWorkTypeFormView)
               }
             ]
           }
