@@ -11903,8 +11903,8 @@ public class NonconformanceService {
                     "ncsn", ncsn);
             
             // Step 4: Process based on status - WD uses NCLINE_D, others use NCLINE
-            if ("WD".equals(status)) {
-                ncGenericPop4List = processWdStatus(ncsn, businessUnit, allNcGenericPop1List, nclineList);
+            if ("WD".equals(status) || "WCL".equals(status)) {
+                ncGenericPop4List = processWdWclStatus(ncsn, businessUnit, allNcGenericPop1List, nclineList);
             } else {
                 ncGenericPop4List = processOtherStatuses(status, ncsn, businessUnit, allNcGenericPop1List, nclineList);
             }
@@ -11942,7 +11942,7 @@ public class NonconformanceService {
         return response;
     }
     
-    private List<NcGenericPop4DTO> processWdStatus(Long ncsn, String businessUnit, 
+    private List<NcGenericPop4DTO> processWdWclStatus(Long ncsn, String businessUnit,
                                                    List<NcGenericPop1> allNcGenericPop1List, 
                                                    List<Ncline> nclineList) {
         List<NcGenericPop4DTO> result = new ArrayList<>();
@@ -11956,19 +11956,24 @@ public class NonconformanceService {
             for (Ncline ncline : nclineList) {
                 if (nclineD.getNcLetter().equals(ncline.getNcLetter())) {
                     defectCode =  ncline.getDefectCode();
+                    break;
                 }
             }
             
             // Find matching NC_GENERIC_POP1 records by ncsn, letter and line
+            NcGenericPop4DTO dto = new NcGenericPop4DTO();
             for (NcGenericPop1 pop1 : allNcGenericPop1List) {
                 if (nclineD.getNcLetter().equals(pop1.getNcLetter()) && nclineD.getLineNumber() == pop1.getNcLine()) {
-                    NcGenericPop4DTO dto = new NcGenericPop4DTO();
                     copyProperties(pop1, dto);
-                    dto.setDefectCode(defectCode);
-                    dto.setCauseCode(nclineD.getCauseCode()); // Cause code from NCLINE_D
-                    result.add(dto);
                 }
             }
+            dto.setNcsn(ncsn);
+            dto.setBusinessUnit(nclineD.getBusinessUnit());
+            dto.setNcLetter(nclineD.getNcLetter());
+            dto.setNcLine(nclineD.getLineNumber());
+            dto.setCauseCode(nclineD.getCauseCode()); // Cause code from NCLINE_D
+            dto.setDefectCode(defectCode);
+            result.add(dto);
         }
         
         return result;
@@ -11982,18 +11987,21 @@ public class NonconformanceService {
         // For other statuses, loop on NCLINE table and match only letter
         for (Ncline ncline : nclineList) {
             String causeCode = getCauseCodeByStatus(status, ncsn, businessUnit, ncline.getNcLetter());
-            
             // Find matching NC_GENERIC_POP1 records by ncsn and letter only
+            NcGenericPop4DTO dto = new NcGenericPop4DTO();
             for (NcGenericPop1 pop1 : allNcGenericPop1List) {
                 if (ncline.getNcLetter().equals(pop1.getNcLetter())) {
-                    NcGenericPop4DTO dto = new NcGenericPop4DTO();
                     copyProperties(pop1, dto);
-                    dto.setNcLine(0L); // Set line to 0 when looping on NCLINE
-                    dto.setDefectCode(ncline.getDefectCode());
-                    dto.setCauseCode(causeCode);
-                    result.add(dto);
+                    break;
                 }
             }
+            dto.setNcsn(ncsn);
+            dto.setBusinessUnit(ncline.getBusinessUnit());
+            dto.setNcLetter(ncline.getNcLetter());
+            dto.setNcLine(0L); // Set line to 0 when looping on NCLINE
+            dto.setDefectCode(ncline.getDefectCode());
+            dto.setCauseCode(causeCode);
+            result.add(dto);
         }
         
         return result;
@@ -12035,8 +12043,11 @@ public class NonconformanceService {
         /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
         List<NcGenericPop4DTO> ncGenericPop4List = request.getNcGenericPop4List();
 
-        for (NcGenericPop4DTO ncGenericPop4 : ncGenericPop4List) {
-            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop4);
+        for (NcGenericPop4DTO ncGenericPop4DTO : ncGenericPop4List) {
+            // Convert NcGenericPop4DTO back to NcGenericPop1 for saving
+            NcGenericPop1 ncGenericPop1 = new NcGenericPop1();
+            copyProperties(ncGenericPop4DTO, ncGenericPop1);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop1);
         }
         return new BaseDTO();
     }

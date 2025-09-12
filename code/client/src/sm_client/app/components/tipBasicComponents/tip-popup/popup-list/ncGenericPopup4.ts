@@ -4,10 +4,10 @@ import { TipGridColumn } from "../../grid/grid.types";
 export const ncGenericPopup4: TipPopupUiElement = {
     "popupId": 44,
     "popupTitle": "NC_GENERIC_POPUP_4",
-    "model": "ncGenericPop4List",
+    "model": "",
     "moduleType": "NC",
     "auditTrail": false,
-    "saveGridDataOnOk": false,
+    "saveGridDataOnOk": true,
     "elements": [],
 
     prepareElements(self: TipPopupComponent) {
@@ -37,17 +37,9 @@ export const ncGenericPopup4: TipPopupUiElement = {
                 "gridPopup": {
                     "resultsPropertyName": "ncGenericPop4List",
                     "getGridColumns": getNcGenericPop4GridColumns,
-                    "editable": false,
-                    "showCrudButtons": false,
+                    "editable": true,
                     "enableNavigation": true,
-                    "selectedIndex": 0,
-                    "originalGridData": [],
-                    "currentGridData": [],
-                    "gridDataEdited": false,
-                    "newGridRecord": false,
                     "saveDataDisable": true,
-                    "selectedRecordCopy": null,
-                    "selectedRecordIndex": -1
                 },
             }
         ];
@@ -88,46 +80,67 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'operIdRemove',
             "caption": lang['OPERATOR_STAMP_1'] || 'Operator Stamp 1',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "120px"
         },
         {
             "alignment": 'center',
             "dataField": 'hours1',
             "caption": lang['HOURS_1'] || 'Hours 1',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "80px",
-            "dataType": "number"
+            "dataType": "number",
+            "setCellValue": function(rowData, value, currentRowData) {
+                const hours1 = value || 0;
+                const hours2 = rowData.hours2 || 0;
+                const hours3 = rowData.hours3 || 0;
+                rowData.reworkHrs = hours1 + hours2 + hours3;
+                this.defaultSetCellValue(rowData, value, currentRowData);
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'operIdFailure',
             "caption": lang['OPERATOR_STAMP_2'] || 'Operator Stamp 2',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "120px"
         },
         {
             "alignment": 'center',
             "dataField": 'hours2',
             "caption": lang['HOURS_2'] || 'Hours 2',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "80px",
-            "dataType": "number"
+            "dataType": "number",
+            "setCellValue": function(rowData, value, currentRowData) {
+                const hours1 = rowData.hours1 || 0;
+                const hours2 = value || 0;
+                const hours3 = rowData.hours3 || 0;
+                rowData.reworkHrs = hours1 + hours2 + hours3;
+                this.defaultSetCellValue(rowData, value, currentRowData);
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'operId3',
             "caption": lang['OPERATOR_STAMP_3'] || 'Operator Stamp 3',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "120px"
         },
         {
             "alignment": 'center',
             "dataField": 'hours3',
             "caption": lang['HOURS_3'] || 'Hours 3',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "80px",
-            "dataType": "number"
+            "dataType": "number",
+            "setCellValue": function(rowData, value, currentRowData) {
+                const hours1 = rowData.hours1 || 0;
+                const hours2 = rowData.hours2 || 0;
+                const hours3 = value || 0;
+                rowData.reworkHrs = hours1 + hours2 + hours3;
+                this.defaultSetCellValue(rowData, value, currentRowData);
+            }
         },
         {
             "alignment": 'center',
@@ -141,14 +154,20 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'qualIdFailure',
             "caption": lang['QUALITY_STAMP'] || 'Quality Stamp',
-            "allowEditing": false,
-            "width": "120px"
+            "allowEditing": true,
+            "width": "120px",
+            "setCellValue": function(rowData, value, currentRowData) {
+                if (value) {
+                    rowData.qualDateFailure = new Date();
+                }
+                this.defaultSetCellValue(rowData, value, currentRowData);
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'qualDateFailure',
             "caption": lang['CLOSE_DATE'] || 'Close Date',
-            "allowEditing": false,
+            "allowEditing": true,
             "width": "100px",
             "dataType": "date",
             "format": "shortDate"
