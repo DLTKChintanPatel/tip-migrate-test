@@ -366,7 +366,21 @@ export const routes: Routes = [
       },
       {
         path: 'ca-void',
-        loadComponent: () => import('./components/caVoid/caVoid.component').then(m => m.CaVoid)
+        loadComponent: () => import('./components/caVoid/caVoid.component').then(m => m.CaVoid),
+        children: [
+          {
+            path: 'cavoidform',
+            loadComponent: () => import('./components/caVoid/caVoidFormView/caVoidFormView.component').then(m => m.CaVoidFormView)
+          },
+          {
+            path: 'list',
+            loadComponent: () => import('./components/caVoid/caVoidList/caVoidList.component').then(m => m.CaVoidList)
+          },
+          {
+            path: 'cavoidquery',
+            loadComponent: () => import('./components/caVoid/caVoidQuery/caVoidQuery.component').then(m => m.CaVoidQuery)
+          }
+        ]
       },
       {
         path: 'nc-void',
