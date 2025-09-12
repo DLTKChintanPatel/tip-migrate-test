@@ -137,6 +137,214 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'caescalation',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.component').then(m => m.CaEscalation),
+        children: [
+          {
+            path: 'caescalationformview',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationFormView/caEscalationFormView.component').then(m => m.CaEscalationFormView)
+          },
+          {
+            path: 'caescalationlist',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationList/caEscalationList.component').then(m => m.CaEscalationList)
+          },
+          {
+            path: 'caescalationquery',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caEscalation/caEscalationQuery/caEscalationQuery.component').then(m => m.CaEscalationQuery)
+          }
+        ]
+      },
+      {
+        path: 'cataskplantemplate',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.component').then(m => m.CaTaskPlanTemplate),
+        children: [
+          {
+            path: 'cataskplantemplateformview',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplateFormView/caTaskPlanTemplateFormView.component').then(m => m.CaTaskPlanTemplateFormView)
+          },
+          {
+            path: 'cataskplantemplatelist',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplateList/caTaskPlanTemplateList.component').then(m => m.CaTaskPlanTemplateList)
+          },
+          {
+            path: 'cataskplantemplatequery',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplateQuery/caTaskPlanTemplateQuery.component').then(m => m.CaTaskPlanTemplateQuery)
+          }
+        ]
+      },
+      {
+        path: 'caletter',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caLetter/caLetter.component').then(m => m.CaLetter)
+      },
+      {
+        path: 'caprocessreporttype',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caProcessReportType/caProcessReportType.component').then(m => m.CaProcessReportType),
+        children: [
+          {
+            path: 'caprocessreporttypebodyandclosing',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caProcessReportType/caProcessReportTypeBodyAndClosing/caProcessReportTypeBodyAndClosing.component').then(m => m.CaProcessReportTypeBodyAndClosing)
+          },
+          {
+            path: 'caprocessreporttypegeneral',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caProcessReportType/caProcessReportTypeGeneral/caProcessReportTypeGeneral.component').then(m => m.CaProcessReportTypeGeneral)
+          },
+          {
+            path: 'caprocessreporttypeintroduction',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caProcessReportType/caProcessReportTypeIntroduction/caProcessReportTypeIntroduction.component').then(m => m.CaProcessReportTypeIntroduction)
+          },
+          {
+            path: 'caprocessreporttypelist',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caProcessReportType/caProcessReportTypeList/caProcessReportTypeList.component').then(m => m.CaProcessReportTypeList)
+          }
+        ]
+      },
+      {
+        path: 'canotificationtemplate',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.component').then(m => m.CaNotificationTemplate)
+      },
+      {
+        path: 'catype',
+        loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caType.component').then(m => m.CaType),
+        children: [
+          {
+            path: 'activation',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/activation/activation.component').then(m => m.CaTypeActivation)
+          },
+          {
+            path: 'canotifications',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caNotifications/caNotifications.component').then(m => m.CaTypeNotifications),
+            children: [
+              {
+                path: 'escalation',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caNotifications/escalation/escalation.component').then(m => m.CaEscalation)
+              },
+              {
+                path: 'notification',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caNotifications/notification/notification.component').then(m => m.CaNotification)
+              }
+            ]
+          },
+          {
+            path: 'capopup',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caPopUp/caPopUp.component').then(m => m.CaTypeCaPopUp)
+          },
+          {
+            path: 'catypecomments',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeComments/caTypeComments.component').then(m => m.CaTypeComments)
+          },
+          {
+            path: 'catypelist',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeList/caTypeList.component').then(m => m.CaTypeList)
+          },
+          {
+            path: 'catyperelations',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelations.component').then(m => m.CaTypeRelations),
+            children: [
+              {
+                path: 'catyperelapprovalgroup',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelApprovalGroup/caTypeRelApprovalGroup.component').then(m => m.CaTypeRelApprovalGroup)
+              },
+              {
+                path: 'catyperelcategorycode',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode.component').then(m => m.CaTypeRelCategoryCode)
+              },
+              {
+                path: 'catyperelcausecode',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelCauseCode/caTypeRelCauseCode.component').then(m => m.CaTypeRelCauseCode)
+              },
+              {
+                path: 'catyperelcorrectiveaction',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelCorrectiveAction/caTypeRelCorrectiveAction.component').then(m => m.CaTypeRelCorrectiveAction)
+              },
+              {
+                path: 'catypereldefectlocation',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelDefectLocation/caTypeRelDefectLocation.component').then(m => m.CaTypeRelDefectLocation)
+              },
+              {
+                path: 'catyperelfactorycode',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelFactoryCode/caTypeRelFactoryCode.component').then(m => m.CaTypeRelFactoryCode)
+              },
+              {
+                path: 'catyperelprocesscode',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelProcessCode/caTypeRelProcessCode.component').then(m => m.CaTypeRelProcessCode)
+              },
+              {
+                path: 'catyperelreporttype',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelReportType/caTypeRelReportType.component').then(m => m.CaTypeRelReportType)
+              },
+              {
+                path: 'catyperelstandardtext',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelStandardText/caTypeRelStandardText.component').then(m => m.CaTypeRelStandardText)
+              },
+              {
+                path: 'catypereltaskplantemplate',
+                loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate.component').then(m => m.CaTypeRelTaskPlanTemplate)
+              }
+            ]
+          },
+          {
+            path: 'catypeuiconfig',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeUiConfig/caTypeUiConfig.component').then(m => m.CaTypeUiConfig),
+            children: [
+              {
+                path: 'cacausecorrectiveaction',
+                loadComponent: () => import('./components/correctiveAction/caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
+              },
+              {
+                path: 'caclosure',
+                loadComponent: () => import('./components/correctiveAction/caClosure/caClosure.component').then(m => m.CaClosureComponent)
+              },
+              {
+                path: 'cadiscrepancy',
+                loadComponent: () => import('./components/correctiveAction/caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
+              },
+              {
+                path: 'cafollowup',
+                loadComponent: () => import('./components/correctiveAction/caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
+              },
+              {
+                path: 'caidentification',
+                loadComponent: () => import('./components/correctiveAction/caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
+              }
+            ]
+          },
+          {
+            path: 'codeusage',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/codeUsage/codeUsage.component').then(m => m.CaTypeCodeUsage)
+          },
+          {
+            path: 'integration',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/integration/integration.component').then(m => m.CaTypeIntegration)
+          },
+          {
+            path: 'validation',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/validation/validation.component').then(m => m.CaTypeValidation)
+          },
+          {
+            path: 'voidrevisionreassignment',
+            loadComponent: () => import('./components/correctiveAction/caAdministration/caModuleSetup/caType/voidRevisionReassignment/voidRevisionReassignment.component').then(m => m.CaTypeVoidRevisionReassignment)
+          }
+        ]
+      },
+      {
+        path: 'cahumanfactorycategory',
+        loadComponent: () => import('./components/codeMaintenance/caHumanFactoryCategory/caHumanFactoryCategory.component').then(m => m.CaHumanFactoryCategory),
+        children: [
+          {
+            path: 'cahumanfactorycategoryformview',
+            loadComponent: () => import('./components/codeMaintenance/caHumanFactoryCategory/caHumanFactoryCategoryFormView/caHumanFactoryCategoryFormView.component').then(m => m.CaHumanFactoryCategoryFormView)
+          },
+          {
+            path: 'cahumanfactorycategorylist',
+            loadComponent: () => import('./components/codeMaintenance/caHumanFactoryCategory/caHumanFactoryCategoryList/caHumanFactoryCategoryList.component').then(m => m.CaHumanFactoryCategoryList)
+          },
+          {
+            path: 'cahumanfactorycategoryquery',
+            loadComponent: () => import('./components/codeMaintenance/caHumanFactoryCategory/caHumanFactoryCategoryQuery/caHumanFactoryCategoryQuery.component').then(m => m.CaHumanFactoryCategoryQuery)
+          }
+        ]
+      },
+      {
         path: 'complaint-handling',
         loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent)
       },
