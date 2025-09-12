@@ -2366,6 +2366,68 @@ export const routes: Routes = [
             loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityFormView/changePriorityFormView.component').then(m => m.ChangePriorityFormView)
           }
         ]
+      },
+      
+      // CM Escalation
+      {
+        path: 'cmescalation',
+        loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalation.component').then(m => m.ChEscalation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'cmescalationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'cmescalationquery',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationQuery/chEscalationQuery.component').then(m => m.ChEscalationQuery)
+          },
+          {
+            path: 'cmescalationlist',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationList/chEscalationList.component').then(m => m.ChEscalationList)
+          },
+          {
+            path: 'cmescalationformview',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationFormView/chEscalationFormView.component').then(m => m.ChEscalationFormView)
+          }
+        ]
+      },
+      
+      // CM Void
+      {
+        path: 'cmvoid',
+        loadComponent: () => import('./components/codeMaintenance/cmVoid/cmVoid.component').then(m => m.CmVoid),
+        children: [
+          {
+            path: '',
+            redirectTo: 'cmvoidquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'cmvoidquery',
+            loadComponent: () => import('./components/codeMaintenance/cmVoid/cmVoidQuery/cmVoidQuery.component').then(m => m.CmVoidQuery)
+          },
+          {
+            path: 'cmvoidlist',
+            loadComponent: () => import('./components/codeMaintenance/cmVoid/cmVoidList/cmVoidList.component').then(m => m.CmVoidList)
+          },
+          {
+            path: 'cmvoidformview',
+            loadComponent: () => import('./components/codeMaintenance/cmVoid/cmVoidFormView/cmVoidFormView.component').then(m => m.CmVoidFormView)
+          }
+        ]
+      },
+      
+      // Code Maintenance - General (TEST)
+      {
+        path: 'codemaintenance/general',
+        loadComponent: () => import('../../test-component').then(m => m.TestComponent)
+      },
+      
+      // Code Maintenance - Notification Template
+      {
+        path: 'codemaintenance/notificationtemplate',
+        loadComponent: () => import('./components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component').then(m => m.GenericNotificationTemplate)
       }
     ]
   },

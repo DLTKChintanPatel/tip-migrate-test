@@ -651,20 +651,36 @@ Use APQ as template for:
 
 ### ❌ **CRITICAL Pitfall 16: Sub Tab Parent-Child Route Hierarchy Issues (NEW)**
 **Symptoms:** Parent component loads fine but sub tabs give 404 errors when clicked
-**Root Cause:** HTML template routerLink paths missing complete parent route hierarchy
-**Solution:** Ensure HTML template routerLink includes ALL parent route segments
-**Prevention:** For nested routes, always use complete path from root: `/app/parent/child/grandchild`
-**Real Example from AmType UI Configuration:**
+**Root Cause:** NavigationService state mappings don't match what domain's `getDefaultTabInfoList()` generates
+**Solution:** Ensure NavigationService state keys EXACTLY match domain-generated state names
+**Prevention:** Check domain's `getDefaultTabInfoList()` call and align NavigationService mappings
+
+**Real Example from CM Escalation:**
+```typescript
+// ❌ WRONG: NavigationService keys don't match domain expectation
+// Domain generates: 'app.chescalation.chescalationquery' 
+// But NavigationService has: 'app.chescalation.cmescalationquery'
+
+// ✅ CORRECT: NavigationService keys match domain exactly
+// Domain calls: GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chescalation", "ESCALATION")
+// Domain generates: 'app.chescalation.chescalationquery', 'app.chescalation.chescalationlist'
+// NavigationService maps:
+'app.chescalation.chescalationquery': '/app/cmescalation/cmescalationquery',
+'app.chescalation.chescalationlist': '/app/cmescalation/cmescalationlist',
+```
+
+**Critical Pattern:** `getDefaultTabInfoList(baseUrl, title)` generates `baseUrl.baseScreenName + query/list/formview`
+- Input: "app.chescalation" → Generates: "app.chescalation.chescalationquery"  
+- NavigationService MUST have exact key: `'app.chescalation.chescalationquery'`
+
+**HTML Template Pattern for Manual Routes:**
 ```html
 <!-- ❌ WRONG: Missing parent route segment -->
 <a routerLink="/app/amtypeuiconfig/identification">Audit Identification</a>
-<a routerLink="/app/amtypeuiconfig/result">Audit Results</a>
 
 <!-- ✅ CORRECT: Complete parent-child hierarchy -->
 <a routerLink="/app/amtype/amtypeuiconfig/identification">Audit Identification</a>
-<a routerLink="/app/amtype/amtypeuiconfig/result">Audit Results</a>
 ```
-**Key Pattern:** When component has nested sub tabs, the routerLink must include the complete route hierarchy from `/app/` root, not just the immediate parent
 
 ### ❌ **CRITICAL Pitfall 17: Cross-Module Service Dependencies in Sub Routes (NEW)**
 **Symptoms:** Sub tabs load placeholder content instead of real forms/functionality
