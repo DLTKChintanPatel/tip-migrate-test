@@ -1913,26 +1913,18 @@ public class CorrectiveActionReportService {
         return map;
     }
 
-    public ReportResponseDTO generateLateLetterReport(
-            CaLateLetterRequestDTO request) throws JRException, IOException, Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
+    public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws Exception {
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath;
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caLateLetter" + File.separator;
         if (!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
-            compiledReportFilePath =
-            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-             "caLateLetter" + File.separator + "caLateLetter.jasper";
+            compiledReportFilePath += "caLateLetter.jasper";
         } else {
-            compiledReportFilePath =
-            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-             "caLateLetter" + File.separator + "caLateLetterWithImage.jasper";
+            compiledReportFilePath += "caLateLetterWithImage.jasper";
         }
-        response = this.fillLateLetter(compiledReportFilePath, request);
-        return response;
+        return this.fillLateLetter(compiledReportFilePath, request);
     }
 
-    public ReportResponseDTO fillLateLetter(String compiledReportFilePath,
-                                            CaLateLetterRequestDTO request) throws Exception {
+    public ReportResponseDTO fillLateLetter(String compiledReportFilePath, CaLateLetterRequestDTO request) throws Exception {
         CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE",
                 request.getBusinessUnit());
 
@@ -1943,16 +1935,14 @@ public class CorrectiveActionReportService {
             return response;
         }
 
-//        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         boolean activeBySiteCode = userInfo != null && userInfo.isActivateSupplierBySiteCode();
         List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit(), activeBySiteCode);
         timeZoneConvertService.convertTimeZoneForCorrect(correctData);
-        List<Correct> correctFilteredList = filterCaRecordsListByReportType(
-                request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
+        List<Correct> correctFilteredList = filterCaRecordsListByReportType(request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);
 
-        Map parameters = new HashMap();
-        byte dearr[] = userInfo.getReportHeaderImage();
+        Map<String, Object> parameters = new HashMap<>();
+        byte[] dearr = userInfo.getReportHeaderImage();
         if (request.isIncludeImage() && dearr != null) {
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);
             BufferedImage image = ImageIO.read(companyLogoStream);
@@ -1967,13 +1957,13 @@ public class CorrectiveActionReportService {
         parameters.put("attention", caLetter.getAttention());
         parameters.put("subjectLine", caLetter.getSubjectLine());
         parameters.put("salutation", caLetter.getSalutation());
-        parameters.put("introMemoText", fillMemoTextForCaLateLetterReport(getCaLetterMemo(caLetter.getIntroMtsn(), caLetter.getBusinessUnit())));
+        parameters.put("introMemoText", fillMemoTextForCaLateLetterReport(caLetter.getIntroMtsn(), caLetter.getBusinessUnit()));
         parameters.put("columnHeader1", "CA Number");
         parameters.put("columnHeader2", "CA Summary");
         parameters.put("columnHeader3", "Date Created");
         parameters.put("columnHeader4", "Due Date");
         parameters.put("columnHeader5", "NC Number");
-        parameters.put("closeMemoText", fillMemoTextForCaLateLetterReport(getCaLetterMemo(caLetter.getCloseMtsn(), caLetter.getBusinessUnit())));
+        parameters.put("closeMemoText", fillMemoTextForCaLateLetterReport(caLetter.getCloseMtsn(), caLetter.getBusinessUnit()));
         parameters.put("compClose", caLetter.getCompClose());
         parameters.put("author", caLetter.getAuthor());
         parameters.put("authTitle", caLetter.getAuthTitle());
@@ -2503,15 +2493,9 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 
-    private MemoResponseDTO getCaLetterMemo(Long mtsn, String businessUnit) {
-        return memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(mtsn) ? 0 : mtsn), businessUnit);
-    }
-
-    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(MemoResponseDTO memo) throws Exception {
+    private JRBeanCollectionDataSource fillMemoTextForCaLateLetterReport(Long mtsn, String businessUnit) throws Exception {
         JRBeanCollectionDataSource response = null;
-        String memoHtml = StringHelper.filterMemoTextForPdf(memo.getMemoHtml());
-        memo.setMemoHtml(memoHtml);
-        List<MemoTextForReportDTO> memoTextForReportDtoData = utilService.getMemoTextForReportDTO(memo.getMemoHtml());
+        List<MemoTextForReportDTO> memoTextForReportDtoData = reportService.getPrintableMemoTextDtoFromMtsn("CA", businessUnit, mtsn);
         if(!memoTextForReportDtoData.isEmpty()){
             response = new JRBeanCollectionDataSource(memoTextForReportDtoData);
         }
