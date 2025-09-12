@@ -2424,6 +2424,41 @@ export const routes: Routes = [
         loadComponent: () => import('../../test-component').then(m => m.TestComponent)
       },
       
+      // CM Process Report Type
+      {
+        path: 'cmprocessreporttype',
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType.component').then(m => m.CmProcessReportType),
+        children: [
+          {
+            path: '',
+            redirectTo: 'cmprocessreporttypegeneral',
+            pathMatch: 'full'
+          },
+          {
+            path: 'cmprocessreporttypegeneral',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportTypeGeneral/cmProcessReportTypeGeneral.component').then(m => m.CmProcessReportTypeGeneral)
+          },
+          {
+            path: 'cmprocessreporttypelist',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportTypeList/cmProcessReportTypeList.component').then(m => m.CmProcessReportTypeList)
+          },
+          {
+            path: 'cmprocessreporttypebodyandclosing',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportTypeBodyAndClosing/cmProcessReportTypeBodyAndClosing.component').then(m => m.CmProcessReportTypeBodyAndClosing)
+          },
+          {
+            path: 'cmprocessreporttypeintroduction',
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportTypeIntroduction/cmProcessReportTypeIntroduction.component').then(m => m.CmProcessReportTypeIntroduction)
+          }
+        ]
+      },
+      
+      // CM Notification Template
+      {
+        path: 'cmnotificationtemplate',
+        loadComponent: () => import('./components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component').then(m => m.GenericNotificationTemplate)
+      },
+      
       // Code Maintenance - Notification Template
       {
         path: 'codemaintenance/notificationtemplate',
