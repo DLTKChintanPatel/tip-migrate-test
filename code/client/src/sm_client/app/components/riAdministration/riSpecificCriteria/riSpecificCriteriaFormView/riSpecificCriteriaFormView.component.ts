@@ -673,7 +673,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                tarr = this.levelList.filter( item => item.planCode == pcode || !this.isPlanCodeSpecial());
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
