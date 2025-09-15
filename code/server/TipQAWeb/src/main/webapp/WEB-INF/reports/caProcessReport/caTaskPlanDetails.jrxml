@@ -18,16 +18,14 @@
 	<field name="extendedBy" class="java.lang.String"/>
 	<field name="dateVerified" class="java.util.Date"/>
 	<field name="verifiedBy" class="java.lang.String"/>
-	<field name="taskPlanText" class="java.lang.String"/>
-	<field name="followUpText" class="java.lang.String"/>
 	<field name="taskPlanAttachmentNames" class="java.util.List"/>
 	<field name="followUpAttachmentsNames" class="java.util.List"/>
 	<field name="taskPlanMemoText" class="java.util.List"/>
 	<field name="followUpMemoText" class="java.util.List"/>
 	<columnHeader>
-		<band height="29" splitType="Prevent">
+		<band height="30" splitType="Prevent">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="0" width="60" height="29" isPrintWhenDetailOverflows="true" uuid="040f2936-39f5-4801-a5c7-d6c01f42f6be">
+				<reportElement positionType="Float" x="0" y="0" width="60" height="30" isPrintWhenDetailOverflows="true" uuid="040f2936-39f5-4801-a5c7-d6c01f42f6be">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -39,7 +37,7 @@
 				<textFieldExpression><![CDATA["Corrective Action Code"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="60" y="0" width="110" height="29" isPrintWhenDetailOverflows="true" uuid="e84e6536-fed4-4b8d-8d0d-cfbe94bfba12">
+				<reportElement positionType="Float" x="60" y="0" width="110" height="30" isPrintWhenDetailOverflows="true" uuid="e84e6536-fed4-4b8d-8d0d-cfbe94bfba12">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -51,7 +49,7 @@
 				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="170" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="d7815af5-61de-46cc-b4bf-80029022f003">
+				<reportElement positionType="Float" x="170" y="0" width="40" height="30" isPrintWhenDetailOverflows="true" uuid="d7815af5-61de-46cc-b4bf-80029022f003">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -63,7 +61,7 @@
 				<textFieldExpression><![CDATA["Sequence"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="210" y="0" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="64ad526e-5e4b-4b53-83cb-7596569cef29">
+				<reportElement positionType="Float" x="210" y="0" width="30" height="30" isPrintWhenDetailOverflows="true" uuid="64ad526e-5e4b-4b53-83cb-7596569cef29">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -75,7 +73,7 @@
 				<textFieldExpression><![CDATA["CA Letter"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="240" y="0" width="50" height="29" isPrintWhenDetailOverflows="true" uuid="5758b969-098b-41b2-9ff3-b6acd76366ce">
+				<reportElement positionType="Float" x="240" y="0" width="50" height="30" isPrintWhenDetailOverflows="true" uuid="5758b969-098b-41b2-9ff3-b6acd76366ce">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -87,7 +85,7 @@
 				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="290" y="0" width="60" height="29" isPrintWhenDetailOverflows="true" uuid="10bd6d8e-5edf-4ab4-b1e1-d62991f7b86b">
+				<reportElement positionType="Float" x="290" y="0" width="60" height="30" isPrintWhenDetailOverflows="true" uuid="10bd6d8e-5edf-4ab4-b1e1-d62991f7b86b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -99,7 +97,7 @@
 				<textFieldExpression><![CDATA["Action Due"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="350" y="0" width="60" height="29" isPrintWhenDetailOverflows="true" uuid="4844a782-d7fe-4a4c-9b67-35dc090f1068">
+				<reportElement positionType="Float" x="350" y="0" width="60" height="30" isPrintWhenDetailOverflows="true" uuid="4844a782-d7fe-4a4c-9b67-35dc090f1068">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -111,7 +109,7 @@
 				<textFieldExpression><![CDATA["Extended"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="410" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="30a7220b-4412-460a-a063-00940c5f6995">
+				<reportElement positionType="Float" x="410" y="0" width="40" height="30" isPrintWhenDetailOverflows="true" uuid="30a7220b-4412-460a-a063-00940c5f6995">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -123,7 +121,7 @@
 				<textFieldExpression><![CDATA["Ext By"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="450" y="0" width="60" height="29" isPrintWhenDetailOverflows="true" uuid="be681ca8-3678-4d04-adc2-cf69ac80eac1">
+				<reportElement positionType="Float" x="450" y="0" width="60" height="30" isPrintWhenDetailOverflows="true" uuid="be681ca8-3678-4d04-adc2-cf69ac80eac1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -135,8 +133,9 @@
 				<textFieldExpression><![CDATA["Dates Completed"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="510" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="a42718ad-cf65-4e8a-b798-05a89e1218e2">
+				<reportElement positionType="Float" x="510" y="0" width="45" height="30" isPrintWhenDetailOverflows="true" uuid="a42718ad-cf65-4e8a-b798-05a89e1218e2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -149,52 +148,64 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="144" splitType="Stretch">
+		<band height="180" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="20" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="20" width="555" height="20" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{taskPlanMemoText} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Corrective/Preventive Action Description"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="50" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="60" width="555" height="20" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{taskPlanAttachmentNames} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Description Attachments"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="65" width="530" height="15" isRemoveLineWhenBlank="true" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="80" width="530" height="20" isRemoveLineWhenBlank="true" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{taskPlanAttachmentNames})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="80" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="100" width="555" height="20" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{followUpMemoText} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Follow Up Comments"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="110" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="140" width="555" height="20" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{followUpAttachmentsNames} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Follow Up Attachments"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="125" width="530" height="15" isRemoveLineWhenBlank="true" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="160" width="530" height="20" isRemoveLineWhenBlank="true" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{followUpAttachmentsNames})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
@@ -307,8 +318,9 @@
 				<textFieldExpression><![CDATA[$F{dateVerified}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="510" y="5" width="40" height="15" isPrintWhenDetailOverflows="true" uuid="b14ab353-ad20-4d44-a1d6-43cf859530e6">
+				<reportElement positionType="Float" x="510" y="5" width="45" height="15" isPrintWhenDetailOverflows="true" uuid="b14ab353-ad20-4d44-a1d6-43cf859530e6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.25"/>
@@ -319,14 +331,24 @@
 				<textFieldExpression><![CDATA[$F{verifiedBy}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="35" width="530" height="15" isRemoveLineWhenBlank="true" uuid="0f5e0b69-21bc-4772-a3b4-fd9d34097520"/>
+				<reportElement positionType="Float" x="0" y="40" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{taskPlanMemoText} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{taskPlanMemoText})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="95" width="530" height="15" isRemoveLineWhenBlank="true" uuid="fc45298a-542a-45d8-8e73-4094ea882c11"/>
+				<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{followUpMemoText} != null]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{followUpMemoText})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
