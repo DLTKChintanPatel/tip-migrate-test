@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.sql.Clob;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -50,7 +49,6 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -2917,6 +2915,20 @@ public class WorkOrderService {
                 List<ShopDataBatchForReportDTO> shopDataBatchList = getShopDataBatchListForTravelerReport(detailReport, businessUnit, sfeInstructions);
                 detailReport.setShopDataBatchList(shopDataBatchList);
 
+                //Do not print an empty Data Segment in Specific Instruction when a completed one exists
+                if(!shopDataBatchList.isEmpty()) {
+                    List<SnSpecInstructionsDTO> instructionList = detailReport.getSpecInstructionList();
+                    if(instructionList != null && !instructionList.isEmpty()) {
+                        for(SnSpecInstructionsDTO specInstruction : instructionList) {
+                            List<SpecificInstructionEditorDTO> specInstructionEditorDTO = specInstruction.getSpecInstructionEditorDTO();
+                            for(SpecificInstructionEditorDTO item : specInstructionEditorDTO) {
+                                if(item.getDataSegmentTypesDTO() != null && !item.getDataSegmentTypesDTO().isEmpty()) {
+                                    item.setDataSegmentTypesDTO(null);
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             if(request.isIncludeTimeCharges()) {
@@ -2942,9 +2954,7 @@ public class WorkOrderService {
             SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
-                long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
-                    detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
-                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, minStepSn);
+                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, detailReport.getStepSn());
                 response.setInstructionData(sfeInstructionData.getInstructionData());
             }
         }
@@ -3626,14 +3636,16 @@ public class WorkOrderService {
         List<String> allAttachmentFileNames = new ArrayList<>();
         
         try {
+            // 1. Shop Floor Tab Attachments
             attachmentsDAO.getAttachmentList(new AttachmentRequestDTO("G", "A", sfeOperationNotesResponseDTO.getAttachmentGrp(), businessUnit))
                 .stream().map(AttachmentResponseDTO::getFilename).forEach(allAttachmentFileNames::add);
             
+            // 2. Get step info for other attachments
             long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
                 detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
             List<String> buList = Arrays.asList(businessUnit);
             
-  
+            // 3. Specific Instruction Attachments  
             GWorkOrderOperationSteps operationStep = shopFloorDAO.getOperationSteps(detailReport.getStepSn(), businessUnit);
             GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(workOrder, buList);
             SFEInstructionDataRequestDTO instructionRequest = prepareInstructionDataRequestDTO(operationStep, workOrderObj);
@@ -3660,6 +3672,7 @@ public class WorkOrderService {
                 });
             }
             
+            // 4. Data Segment Attachments
             if (!shopFloorDAO.getBatchRecordsBySnsn(minStepSn, buList).isEmpty()) {
                 getCustomDataForStep(minStepSn, businessUnit).stream()
                     .filter(customData -> !isNull(customData.getAttachmentGrp()) && customData.getAttachmentGrp() > 0)
@@ -3674,7 +3687,6 @@ public class WorkOrderService {
                         }
                     });
             }
-            
             
         } catch (Exception e) {
             logger.error("Error collecting all attachments for operation notes display", e);
