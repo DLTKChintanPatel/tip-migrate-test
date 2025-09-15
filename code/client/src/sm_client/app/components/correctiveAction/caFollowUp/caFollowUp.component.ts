@@ -84,7 +84,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
@@ -102,7 +102,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, 
+		public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService,
         private changeDetectorRef: ChangeDetectorRef) {
 		super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService);
 
@@ -964,7 +964,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         if(result){
                             this.processToWCL(reassignTo);
                         }
-                    })   
+                    })
             });
         }
 		return Promise.resolve();
@@ -1133,10 +1133,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			let d6PermanentCorrectiveView = uiLayoutUtils.getViewWithoutDataSources(this.d6PermanentCorrectiveView, true);
 			let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 			let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
-	
+
 			let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 			let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
-	
+
 			let params = {
 				"loginId":      this.userData.loginId,
 				"screenName":   this.name,
@@ -1175,7 +1175,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             } else {
                 return Promise.resolve();
             }
-        })   
+        })
     }
 	 saveDatatoDB ( cleanup: boolean = false ): Promise<void> {
                 return this.saveCustomElementsData().then(() => {
@@ -1189,9 +1189,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
                         coRecordParams.businessUnit = this.userData.businessUnit;
                         coRecordParams.followupText = this.caRecord.followupText;
-    
+
                         this.domain.clearMemoText();
-    
+
                         if ( cleanup ) {
                             super.saveAndCleanup( coRecordParams, cleanup );
                             return Promise.resolve();
@@ -1200,13 +1200,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                                 .then(data => {
                                     let message = data.message;
                                     if ( message ) {
-                                        if (this.vari[0][message]) {
-                                            this.warningMessage = this.vari[0][message];
-                                        } else {
-                                            this.warningMessage = message;
-                                        }
+                                        // Bug 2474460: Handle validation errors consistently with Identification tab
+                                        this.handleValidationErrors(message);
                                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage , this.enums.MESSAGE_DIALOG_BOX.OK);
-                                        
+
                                     } else {
                                         this.updateDmWhereUsedList();
                                         this.domain.setIsCaCreating( false );
@@ -1221,13 +1218,13 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                                         this.updateViews();
                                         return Promise.resolve();
                                     }
-                                } ); 
-                        }  
-                    }); 
-            
+                                } );
+                        }
+                    });
+
     }
 
-	 validateRequiredFields () { 
+	 validateRequiredFields () {
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
 
@@ -1253,7 +1250,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         if ( this.savedDataWarningMsgs.length > 0 ) {
              this.showNextWarningMessage();
              resolve(false);
-        }  
+        }
          resolve(true);
         });
     }
@@ -1273,11 +1270,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         this.savedDataWarningMsgs.splice( index, 1 );
                     }
                     this.showNextWarningMessage();
-                } 
+                }
                })
-            }, 0); 
+            }, 0);
             return false;
-          
+
         } else {
             this.userAcceptedClientWarnings = true;
             if(!this.comingfromProcess){
@@ -1296,16 +1293,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
 
        this.closeModal().then((result: void) => {
-        this.showNextWarningMessage(); 
+        this.showNextWarningMessage();
        });
-        
+
     }
 
     closeModal() : Promise<void> {
         return new Promise<void>((resolve) => {
             hideModal('#warningMessYesNoCaFlw');
             resolve();
-        });   
+        });
     }
 
     clickWarningNo () {
@@ -1439,7 +1436,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.lockCaRecord(this.caRecord.casn);
     }
 
-	
+
     showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
 		this.standardTextModalValue = '';
@@ -1754,7 +1751,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
-							} 
+							}
 						});
                         break;
                     } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
@@ -1835,7 +1832,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         if (followupAttachment) {
             followupAttachment.settings.prevAttachGrp = this.prevFollowUpAttachGrp;
             followupAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-            null, "Follow Up Comments", this.domain.getCaRecord().casn);   
+            null, "Follow Up Comments", this.domain.getCaRecord().casn);
             TipAttachmentBarComponent.updateDmWhereUsedList([followupAttachment]);
         }
     }
@@ -1852,5 +1849,69 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             return true;
         }
         return false;
+    }
+
+    /**
+     * Bug 2474460: Handle validation errors consistently with Identification tab
+     * Parse JSON error responses and create user-friendly error messages
+     */
+    handleValidationErrors(message: string): void {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            // Handle non-JSON messages (exceptions, plain text errors)
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+        } else {
+            try {
+                // Parse JSON validation errors and create proper error messages
+                let errors = JSON.parse(message);
+                let errorMsg = '';
+                let self = this;
+                let str = '';
+
+                Object.keys(errors).forEach(key => {
+                    if (errors[key] == 'V' || errors[key] == 'N') {
+                        // Get proper error message template
+                        str = self.vari[0].ENTER_VALID_VARIABLE;
+                        // Handle specific field mappings and get display label
+                        let fieldLabel = '';
+
+                        if (key === 'caPo' || key === 'CaPo') {
+                            // Special handling for PO Number field
+                            fieldLabel = self.vari[0].PO_NUMBER || 'PO Number';
+                        } else {
+                            // Try to get field display label from UI configuration
+                            let element = self.lookUpUIElementById?.get(key);
+                            if (element && element.displayLabelID && self.vari[0][element.displayLabelID]) {
+                                fieldLabel = self.vari[0][element.displayLabelID];
+                            } else {
+                                fieldLabel = key;
+                            }
+                        }
+
+                        errorMsg += str.replace("%1%", fieldLabel) + '\n';
+                    }
+                });
+
+                this.warningMessage = errorMsg.trim() || message;
+            } catch (error) {
+                console.warn('Error parsing validation JSON:', error);
+                this.warningMessage = message;
+            }
+        }
+    }
+
+    /**
+     * Bug 2474460: Helper method to check if string is valid JSON
+     */
+    IsJsonString(str: string): boolean {
+        try {
+            JSON.parse(str);
+        } catch (e) {
+            return false;
+        }
+        return true;
     }
 }
