@@ -1642,26 +1642,31 @@ public class WorkOrderService {
             BeanUtils.copyProperties(request, reportRequest, "workOrderList");
 
             for (String workOrder : request.getWorkOrderList()) {
-                reportRequest.setWorkOrder(workOrder);
-                List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
-                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                try {
+                    reportRequest.setWorkOrder(workOrder);
+                    List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
+                    ReportResponseDTO responsePdf = new ReportResponseDTO();
 
-                String reportName = workOrder + " Traveler Report.pdf";
-                reportName = reportService.removeSpecialCharacters(reportName);
+                    String reportName = workOrder + " Traveler Report.pdf";
+                    reportName = reportService.removeSpecialCharacters(reportName);
 
-                if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
-                    reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                    Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                        stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                    if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
+                        reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                            stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                        }
+                        if (stepToAttachmentsMap.size() > 0) {
+                            fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                            String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                            reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
+                        } else {
+                            reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                        }
                     }
-                    if (stepToAttachmentsMap.size() > 0) {
-                        fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
-                        String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
-                        reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
-                    } else {
-                        reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
-                    }
+                } finally {
+                    // Clean up ThreadLocal to prevent memory leaks
+                    reportService.clearCollectedCustomDataAttachments();
                 }
             }
         }
@@ -1684,27 +1689,32 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        long start = System.currentTimeMillis();
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        String reportName;
-        if(reportList != null && reportList.size() == 1) {
-            reportName = request.getWorkOrder() + " Traveler Report.pdf";
-        } else {
-            reportName = "Traveler Report.pdf";
-        }
+        try {
+            List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+            long start = System.currentTimeMillis();
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            String reportName;
+            if(reportList != null && reportList.size() == 1) {
+                reportName = request.getWorkOrder() + " Traveler Report.pdf";
+            } else {
+                reportName = "Traveler Report.pdf";
+            }
 
-        if (reportList.size() == 0) {
-            throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
-        }
-        reportName = reportService.removeSpecialCharacters(reportName);
-        reportService.exportToPdf(reportList, response, reportName);
-        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-            stepToAttachmentsMap = getStepToAttachmentsMap(request);
-        }
-        if (stepToAttachmentsMap.size() > 0) {
-            fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+            if (reportList.size() == 0) {
+                throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
+            }
+            reportName = reportService.removeSpecialCharacters(reportName);
+            reportService.exportToPdf(reportList, response, reportName);
+            Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+            if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                stepToAttachmentsMap = getStepToAttachmentsMap(request);
+            }
+            if (stepToAttachmentsMap.size() > 0) {
+                fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+            }
+        } finally {
+            // Clean up ThreadLocal to prevent memory leaks
+            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
@@ -2841,6 +2851,7 @@ public class WorkOrderService {
 
     private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
                                                                                          String workOrder, String businessUnit, String serialNumber, WorkOrderQueryRequestDTO request) throws Exception {
+        reportService.startCollectingCustomDataAttachments();
         List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
@@ -2918,6 +2929,7 @@ public class WorkOrderService {
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
                 long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
                         detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
+                reportService.setCurrentStepForCustomDataCollection(detailReport.getStepOrder());
                 travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, minStepSn);
                 response.setInstructionData(sfeInstructionData.getInstructionData());
             }
@@ -3065,6 +3077,7 @@ public class WorkOrderService {
             }
             long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), businessUnit);
+            reportService.setCurrentStepForCustomDataCollection(operationStep.getStepOrder());
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnitList);
 
             if (!isNull(operation) && !isNull(batchRecords) && !batchRecords.isEmpty()) {
@@ -3853,6 +3866,13 @@ public class WorkOrderService {
                         putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment);
                     });
                 }
+            }
+
+            // Add collected custom data attachments for this step
+            List<AttachmentRequestDTO> collectedAttachments = reportService.getCollectedCustomDataAttachmentsForStep(operationStep.getStepOrder());
+            for (AttachmentRequestDTO attachmentRequest : collectedAttachments) {
+                List<AttachmentResponseDTO> attachments = attachmentsDAO.getFatAttachmentList(attachmentRequest);
+                attachments.forEach(attachment -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment));
             }
         }
 
