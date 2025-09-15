@@ -183,6 +183,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
+    gridSettings: any;
+    currentRIIndex: number;
 
     constructor() {
         super();
@@ -483,10 +485,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    initGridStateInfo() {
-		this.resetGridStateInfo(this.getKeyName());
     }
 
     setSelectedListRow(selectedListRow: any): void {
