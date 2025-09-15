@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqaservices.util.CustomDataAttachmentCollector;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CheckboxAndSectionHeaderTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataCalculationTypeDTO;
@@ -1232,6 +1233,7 @@ public class ReportService {
                             fileNames.add(attachmentResponse.getFilename());
                         }
                         textBoxAndAttachmentTypeDTO.setFileNames(fileNames);
+                        collectCustomDataAttachmentGroup(attachmentRequest);
                     }
                 } catch (SQLException ex) {
                     logger.error(ex.getMessage(), ex);
@@ -1828,5 +1830,26 @@ public class ReportService {
         }
 
         return propertyMap;
+    }
+
+    // Custom data attachment collection is now handled by CustomDataAttachmentCollector utility class
+    public void startCollectingCustomDataAttachments() {
+        CustomDataAttachmentCollector.initializeCollection();
+    }
+
+    public void setCurrentStepForCustomDataCollection(Long stepOrder) {
+        CustomDataAttachmentCollector.setCurrentStep(stepOrder);
+    }
+
+    public List<AttachmentRequestDTO> getCollectedCustomDataAttachmentsForStep(Long stepOrder) {
+        return CustomDataAttachmentCollector.getAttachmentsForStep(stepOrder);
+    }
+
+    public void clearCollectedCustomDataAttachments() {
+        CustomDataAttachmentCollector.clearAll();
+    }
+
+    private void collectCustomDataAttachmentGroup(AttachmentRequestDTO attachmentRequest) {
+        CustomDataAttachmentCollector.collectAttachment(attachmentRequest);
     }
 }
