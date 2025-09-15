@@ -31,6 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LoadResultObject } from 'devextreme/common/data';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
