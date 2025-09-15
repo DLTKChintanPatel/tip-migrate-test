@@ -577,7 +577,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
+        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly() && this.domain.getSelectedListRow()) {
             if ((this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") 
                 || (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S")) {
                 canView = true;
@@ -587,6 +587,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     clickReverse() {
+        if (!this.domain.getSelectedListRow()) return;
         if (this.domain.getSelectedListRow().auditStatus == "S") {
             showModal('#AmRevFromS');
         } else {
