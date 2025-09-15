@@ -916,8 +916,7 @@ public class ComplaintHandlingReportService {
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
-        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, buList);
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, businessUnitList);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 

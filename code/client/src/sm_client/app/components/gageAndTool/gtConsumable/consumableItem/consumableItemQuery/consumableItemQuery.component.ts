@@ -58,7 +58,7 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     }
 
     assetCategoryFindFormClickOK(data) : void {
-        this.domain.queryData.category = data[0].caCategory;
+        this.domain.queryData.category = data[0].category;
     }
 
     openManufacturerFindForm() : void {

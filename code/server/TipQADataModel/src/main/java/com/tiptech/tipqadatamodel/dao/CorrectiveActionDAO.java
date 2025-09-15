@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -632,6 +633,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         String filterString = "";
         String lockString = "";
         String currentDate = "";
+
+        List<SelectDTO> selects = qOptions.getSelects();
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if(loadOptions == null) {
             loadOptions = new HashMap<>();

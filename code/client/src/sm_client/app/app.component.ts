@@ -37,6 +37,7 @@ import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
+import { NotificationService } from './common/notification/notification.service';
 
  let context1: AppComponent;
 @Component({
@@ -231,7 +232,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
-            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef){
+            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, public notificationService: NotificationService){
         super("app", olddataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -363,6 +364,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         $(document).on("shown.bs.modal", "#timeoutWarning", function () { 
             context1.startSessionTimoutCountdown();
         });
+
+        this.manageSubscription("signout", this, this.domain.topicSubscribers, this.notificationService);
     }
 
     ngOnDestroy(): void {
@@ -1009,6 +1012,13 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     activate() {
         $log.info("Activate");
+    }
+
+    //Notification
+    onNotificationArrived(data) {
+        if(this.userData && data && this.userData.sessionId != data.sessionId && data.action == "signout") {
+               this.actuallyLogout(true);
+        }
     }
 
     initiateChangeBU()  {
@@ -6433,6 +6443,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
+            this.userData.gtData.gtTypeChanged = true;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
             this.updatePwAdminForGt(gtStockRoom?.noSelect);

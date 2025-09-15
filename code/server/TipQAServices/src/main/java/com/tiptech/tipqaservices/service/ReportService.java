@@ -808,7 +808,7 @@ public class ReportService {
                 break;
             case "customDataCalculation":
             case "number":
-                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
+                if (!isNull(cres) && !isNull(cres.getNumberValue()) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
                     dval = cres.getNumberValue().toString();
                     svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                             "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
