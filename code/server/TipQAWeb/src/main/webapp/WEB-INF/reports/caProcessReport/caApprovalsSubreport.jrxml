@@ -159,7 +159,7 @@
 		</band>
 	</detail>
 	<summary>
-		<band height="68">
+		<band height="70">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -168,20 +168,23 @@
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="40" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="30" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{caApprovalText} != null]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{caApprovalText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="45" width="555" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$P{caApprovalAttachments} != null]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{caApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
-			</subreport>
-			<subreport>
-				<reportElement positionType="Float" x="1" y="20" width="554" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[$P{caApprovalText} != null]]></printWhenExpression>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{caApprovalText})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["descriptionSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</summary>
