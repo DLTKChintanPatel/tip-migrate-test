@@ -2916,7 +2916,9 @@ public class WorkOrderService {
             SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStepsRecord, workOrderRecord);
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
-                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, detailReport.getStepSn());
+                long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
+                        detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
+                travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, minStepSn);
                 response.setInstructionData(sfeInstructionData.getInstructionData());
             }
         }
