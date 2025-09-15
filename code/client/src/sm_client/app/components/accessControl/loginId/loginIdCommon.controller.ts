@@ -990,6 +990,9 @@ export class LoginIdCommonController extends BaseComponentController {
     
 
     personnelIdValidate() {
+         if (this.domain.headerData.personelId) {
+                this.domain.currentSelectedLoginIdDetail.personnelId = this.domain.headerData.personelId;
+            }
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
             let params: PersonnelIdFindFormRequestDTO = {
                 "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
