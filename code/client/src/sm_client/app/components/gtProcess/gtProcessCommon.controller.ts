@@ -301,12 +301,9 @@ export class GtProcessCommonController extends BaseComponentController {
                     pmType: this.domain.gtSelectRow.pmType
                 });
                 console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
-               console.log('DEBUG_INITIATION_FIX: - Current query keyExpr should be:', this.getDynamicKeyConfiguration());
                 this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 
-                // if (data.toolCriteria.length > 0) {
-                //     this.reloadData(data.toolCriteria[0]);
-                // }
+               
                 this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 if (this.isInit) {
                     this.isInit = false;
@@ -1334,7 +1331,7 @@ export class GtProcessCommonController extends BaseComponentController {
      */
     protected compareRowKeys(rowKey: any, targetKey: any): boolean {
         // Handle null/undefined cases
-        if (rowKey === targetKey) return true;
+        if (rowKey == targetKey) return true;
         if (!rowKey || !targetKey) return false;
         
         // Both are arrays (composite keys)
@@ -1347,11 +1344,10 @@ export class GtProcessCommonController extends BaseComponentController {
         if (Array.isArray(rowKey) || Array.isArray(targetKey)) return false;
         
         // Both are single values
-        return rowKey === targetKey;
+        return rowKey == targetKey;
     }
 
     /**
-     * Generate the current record key using existing getDynamicKeyConfiguration logic
      * @param record Record object containing key fields
      * @returns Single value or composite array key
      */
@@ -1398,16 +1394,6 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     /**
-     * Check if a key exists in an array of keys (handles composite keys)
-     * @param targetKey Key to search for
-     * @param keyArray Array of keys to search in
-     * @returns true if key is found
-     */
-    protected keyExistsInArray(targetKey: any, keyArray: any[]): boolean {
-        return keyArray.some(key => this.compareRowKeys(key, targetKey));
-    }
-
-    /**
      * Convert key to string for logging purposes
      * @param key Key to convert (single value or array)
      * @returns String representation of the key
@@ -1419,22 +1405,4 @@ export class GtProcessCommonController extends BaseComponentController {
         return String(key);
     }
 
-    getDynamicKeyConfiguration(): string | string[] {
-        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
-        
-        if (currentStatus === 'W') { // Waiting status
-            if (this.domain.processChoice === 'P') { // PM process
-                // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
-                // GT_PM_SN is auto-generated unique identifier for each PM record
-                return "gtPmSn"; 
-                
-                // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
-                // return ["toolNum", "pmType"]; // Composite key for PM (same tool, different PM types)
-            } else { // Calibration process  
-                return "toolNum"; // Single key for Calibration
-            }
-        } else { // Started/Completed status
-            return "gtsn"; // Single key for Started/Completed records
-        }
-    }
 }
