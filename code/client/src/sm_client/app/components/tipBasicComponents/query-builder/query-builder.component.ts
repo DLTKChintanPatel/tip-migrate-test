@@ -78,6 +78,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @Output() query = new EventEmitter<QueryParamsType>();
     @Output() barCodeHandle = new EventEmitter();
     @Output() assetTypeChanged = new EventEmitter();
+    @Output() assetTypeFilterChanged = new EventEmitter();
 
 	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
 	@ViewChild('quickFindTab', { static: false }) quickFindTabElement: ElementRef;
@@ -2415,7 +2416,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     changeGTAssetType() {
+        // First, emit the asset type change event for any listeners who need to handle it
         this.assetTypeChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType, "stockroom": this.queryBuilderConfig.addCol.gtTypeStockroom.stockroom});
+    }
+
+    /**
+     * Handles Asset Type dropdown change for filtering Stock Room options
+     * This emits a separate event that can be used to filter options without triggering full navigation
+     */
+    onAssetTypeFilterChange() {
+        this.assetTypeFilterChanged.emit({"gtype": this.queryBuilderConfig.addCol.gtTypeStockroom.gtType});
     }
 
     isRiCustomField(fieldId: number): boolean {
