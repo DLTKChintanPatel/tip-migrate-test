@@ -986,6 +986,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.dataModified();
         if (value == 'F') {
             this.operationRecord.allowGroupOpCompletion = 'F';
+            this.operationRecord.cloneAssociatedSpecInst= 'F';
         }
     }
 
