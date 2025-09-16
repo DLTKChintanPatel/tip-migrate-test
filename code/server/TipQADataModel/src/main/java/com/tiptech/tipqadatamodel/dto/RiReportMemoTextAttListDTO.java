@@ -4,15 +4,15 @@ package com.tiptech.tipqadatamodel.dto;
 import java.util.List;
 
 public class RiReportMemoTextAttListDTO {
-    private String memoText;
+    private List<MemoTextForReportDTO> memoTextContent;
     private List<ReceivingInspectionAttachmentReportDTO> attList;
 
-    public String getMemoText() {
-        return memoText;
+    public List<MemoTextForReportDTO> getMemoTextContent() {
+        return memoTextContent;
     }
 
-    public void setMemoText(String memoText) {
-        this.memoText = memoText;
+    public void setMemoTextContent(List<MemoTextForReportDTO> memoTextContent) {
+        this.memoTextContent = memoTextContent;
     }
 
     public List<ReceivingInspectionAttachmentReportDTO> getAttList() {

@@ -55,17 +55,19 @@ public class ProjectDAO extends BaseDAO {
     private PaginationUtilDAO paginationUtilDAO; // *** NEW: Add this dependency ***
 
     // *** NEW: Internal enum for column mapping (similar to ItemDAO.ItemMasterListColumns) ***
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Field types verified from GProject.java domain entity
     private static enum ProjectFindFromColumns {
-        contract(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT")),
-        project(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT")),
-        dateModified(Map.of("dbName", "G_PROJECT", "columnName1", "DATE_MODIFIED")),
-        businessUnit(Map.of("dbName", "G_PROJECT", "columnName1", "BUSINESS_UNIT")),
-        priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING")),
-        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
-        appliesToFracas(Map.of("dbName", "G_PROJECT", "columnName1", "APPLIES_TO_FRACAS")),
-        contractType(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT_TYPE")),
-        rStatus(Map.of("dbName", "G_PROJECT", "columnName1", "R_STATUS")),
-        programCode(Map.of("dbName", "G_PROJECT", "columnName1", "PROGRAM_CODE"));
+        contract(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT", "dataType", "string")),
+        project(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT", "dataType", "string")),
+        dateModified(Map.of("dbName", "G_PROJECT", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+        businessUnit(Map.of("dbName", "G_PROJECT", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING", "dataType", "string")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
+        appliesToFracas(Map.of("dbName", "G_PROJECT", "columnName1", "APPLIES_TO_FRACAS", "dataType", "string")),
+        contractType(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT_TYPE", "dataType", "string")),
+        rStatus(Map.of("dbName", "G_PROJECT", "columnName1", "R_STATUS", "dataType", "string")),
+        programCode(Map.of("dbName", "G_PROJECT", "columnName1", "PROGRAM_CODE", "dataType", "string"));
 
         private Map<String, String> projectListColumnIndicator;
 

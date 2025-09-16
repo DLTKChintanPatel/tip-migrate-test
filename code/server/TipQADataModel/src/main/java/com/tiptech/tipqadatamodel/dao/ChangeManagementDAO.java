@@ -176,7 +176,8 @@ public class ChangeManagementDAO extends BaseDAO{
                 sql.append("    CM_TASK_PLAN.DATE_COMPLETED, \n");
                 sql.append("    CM_TASK_PLAN.DATE_EXTENDED, \n");
                 sql.append("    CM_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
-                sql.append("    CM_TASK_PLAN.LAST_ESC_LOGINID AS TASK_PLAN_LAST_ESC_LOGINID \n");
+                sql.append("    CM_TASK_PLAN.LAST_ESC_LOGINID AS TASK_PLAN_LAST_ESC_LOGINID, \n");
+                sql.append("    CM_TASK_PLAN.TASK_SEQUENCE \n");
             }
 
             // handle selection additions here

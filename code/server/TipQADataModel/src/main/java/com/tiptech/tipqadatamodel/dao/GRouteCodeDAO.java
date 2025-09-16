@@ -54,45 +54,45 @@ public class GRouteCodeDAO extends BaseDAO{
     PaginationUtilDAO paginationUtilDAO;
 
     private static enum RouteCodeListColumns {
-        routeCode(Map.of("dbName", "rc", "columnName1", "ROUTE_CODE")),
-        routeDesc(Map.of("dbName", "rc", "columnName1", "ROUTE_DESC")),
-        routeRev(Map.of("dbName", "rc", "columnName1", "ROUTE_REV")),
-        rStatus(Map.of("dbName", "rc", "columnName1", "R_STATUS")),
-        whoModified(Map.of("dbName", "rc", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "rc", "columnName1", "DATE_MODIFIED")),
-        businessUnit(Map.of("dbName", "rc", "columnName1", "BUSINESS_UNIT")),
-        ncsn(Map.of("dbName", "rc", "columnName1", "NCSN")),
-        ncNumber(Map.of("dbName", "rc", "columnName1", "NCNUMBER")),
-        ncLetter(Map.of("dbName", "rc", "columnName1", "NC_LETTER")),
-        lineNumber(Map.of("dbName", "rc", "columnName1", "LINE_NUMBER")),
-        origRouteCode(Map.of("dbName", "rc", "columnName1", "ORIG_ROUTE_CODE")),
-        workOrder(Map.of("dbName", "rc", "columnName1", "WORK_ORDER")),
-        mrpRouteRev(Map.of("dbName", "rc", "columnName1", "MRP_ROUTE_REV")),
-        supersedePrev(Map.of("dbName", "rc", "columnName1", "SUPERSEDE_PREV")),
-        hostMrpType(Map.of("dbName", "rc", "columnName1", "HOST_MRP_TYPE")),
-        hostOrganization(Map.of("dbName", "rc", "columnName1", "HOST_ORGANIZATION")),
-        hostLastImportDate(Map.of("dbName", "rc", "columnName1", "HOST_LAST_IMPORT_DATE")),
-        routeType(Map.of("dbName", "rc", "columnName1", "ROUTE_TYPE")),
-        routeReleased(Map.of("dbName", "rc", "columnName1", "ROUTE_RELEASED")),
-        routeNumber(Map.of("dbName", "rc", "columnName1", "ROUTE_NUMBER")),
-        routingSequenceId(Map.of("dbName", "rc", "columnName1", "ROUTING_SEQUENCE_ID")),
-        alternate(Map.of("dbName", "rc", "columnName1", "ALTERNATE")),
-        grouteCodePk(Map.of("dbName", "rc", "columnName1", "G_ROUTE_CODE_PK")),
-        planNumber(Map.of("dbName", "rc", "columnName1", "PLAN_NUMBER")),
-        planRevision(Map.of("dbName", "rc", "columnName1", "PLAN_REVISION")),
-        partNumber(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_NUMBER")),
-        partRevision(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_REVISION")),
+        routeCode(Map.of("dbName", "rc", "columnName1", "ROUTE_CODE", "dataType", "string")),
+        routeDesc(Map.of("dbName", "rc", "columnName1", "ROUTE_DESC", "dataType", "string")),
+        routeRev(Map.of("dbName", "rc", "columnName1", "ROUTE_REV", "dataType", "number")),
+        rStatus(Map.of("dbName", "rc", "columnName1", "R_STATUS", "dataType", "string")),
+        whoModified(Map.of("dbName", "rc", "columnName1", "WHO_MODIFIED", "dataType", "string")),
+        dateModified(Map.of("dbName", "rc", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+        businessUnit(Map.of("dbName", "rc", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        ncsn(Map.of("dbName", "rc", "columnName1", "NCSN", "dataType", "number")),
+        ncNumber(Map.of("dbName", "rc", "columnName1", "NCNUMBER", "dataType", "string")),
+        ncLetter(Map.of("dbName", "rc", "columnName1", "NC_LETTER", "dataType", "string")),
+        lineNumber(Map.of("dbName", "rc", "columnName1", "LINE_NUMBER", "dataType", "number")),
+        origRouteCode(Map.of("dbName", "rc", "columnName1", "ORIG_ROUTE_CODE", "dataType", "string")),
+        workOrder(Map.of("dbName", "rc", "columnName1", "WORK_ORDER", "dataType", "string")),
+        mrpRouteRev(Map.of("dbName", "rc", "columnName1", "MRP_ROUTE_REV", "dataType", "string")),
+        supersedePrev(Map.of("dbName", "rc", "columnName1", "SUPERSEDE_PREV", "dataType", "string")),
+        hostMrpType(Map.of("dbName", "rc", "columnName1", "HOST_MRP_TYPE", "dataType", "string")),
+        hostOrganization(Map.of("dbName", "rc", "columnName1", "HOST_ORGANIZATION", "dataType", "string")),
+        hostLastImportDate(Map.of("dbName", "rc", "columnName1", "HOST_LAST_IMPORT_DATE", "dataType", "date", "skipDateConversion", "true")),
+        routeType(Map.of("dbName", "rc", "columnName1", "ROUTE_TYPE", "dataType", "string")),
+        routeReleased(Map.of("dbName", "rc", "columnName1", "ROUTE_RELEASED", "dataType", "string")),
+        routeNumber(Map.of("dbName", "rc", "columnName1", "ROUTE_NUMBER", "dataType", "number")),
+        routingSequenceId(Map.of("dbName", "rc", "columnName1", "ROUTING_SEQUENCE_ID", "dataType", "number")),
+        alternate(Map.of("dbName", "rc", "columnName1", "ALTERNATE", "dataType", "string")),
+        grouteCodePk(Map.of("dbName", "rc", "columnName1", "G_ROUTE_CODE_PK", "dataType", "number")),
+        planNumber(Map.of("dbName", "rc", "columnName1", "PLAN_NUMBER", "dataType", "number")),
+        planRevision(Map.of("dbName", "rc", "columnName1", "PLAN_REVISION", "dataType", "number")),
+        partNumber(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_NUMBER", "dataType", "string")),
+        partRevision(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_REVISION", "dataType", "string")),
 
         // Operation Step related columns with table prefix 'op'
-        operationCode(Map.of("dbName", "op", "columnName1", "OPERATION_CODE", "tableAlias", "op")),
-        workCenter(Map.of("dbName", "op", "columnName1", "WORK_CENTER", "tableAlias", "op")),
-        departmentCode(Map.of("dbName", "op", "columnName1", "DEPT_CODE", "tableAlias", "op")),
-        processCode(Map.of("dbName", "op", "columnName1", "PROCESS_CODE", "tableAlias", "op")),
-        toolNumber(Map.of("dbName", "op", "columnName1", "TOOL_NUM", "tableAlias", "op")),
-        skillLevel(Map.of("dbName", "op", "columnName1", "SKILL_LEVEL", "tableAlias", "op")),
+        operationCode(Map.of("dbName", "op", "columnName1", "OPERATION_CODE", "tableAlias", "op", "dataType", "string")),
+        workCenter(Map.of("dbName", "op", "columnName1", "WORK_CENTER", "tableAlias", "op", "dataType", "string")),
+        departmentCode(Map.of("dbName", "op", "columnName1", "DEPT_CODE", "tableAlias", "op", "dataType", "string")),
+        processCode(Map.of("dbName", "op", "columnName1", "PROCESS_CODE", "tableAlias", "op", "dataType", "string")),
+        toolNumber(Map.of("dbName", "op", "columnName1", "TOOL_NUM", "tableAlias", "op", "dataType", "string")),
+        skillLevel(Map.of("dbName", "op", "columnName1", "SKILL_LEVEL", "tableAlias", "op", "dataType", "string")),
 
         // Work Center related columns
-        workCenterDesc(Map.of("dbName", "G_WORK_CENTER", "columnName1", "WC_DESC"));
+        workCenterDesc(Map.of("dbName", "G_WORK_CENTER", "columnName1", "WC_DESC", "dataType", "string"));
 
         private Map<String, String> routeCodeListColumnIndicator;
 
@@ -782,7 +782,23 @@ public class GRouteCodeDAO extends BaseDAO{
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
                 Map<String,String> mappedColumn = RouteCodeListColumns.getMappedColumn(sortSelector);
-                sql.append(mappedColumn.get("columnName1")).append(" ").append(sortOrder);
+                String selectoString = mappedColumn != null ?
+                    mappedColumn.get("columnName1") :
+                    sortSelector.toUpperCase();
+                // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                if (mappedColumn != null && "string".equals(mappedColumn.get("dataType"))) {
+                    selectoString = "UPPER(COALESCE(" + selectoString + ", ''))";
+                }
+                sql.append(selectoString).append(" ").append(sortOrder);
+                
+                // Add Oracle-specific NULL handling to match SQL Server behavior
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("ASC".equalsIgnoreCase(sortOrder)) {
+                        sql.append(" NULLS FIRST");  // Blanks first in ascending
+                    } else {
+                        sql.append(" NULLS LAST");   // Blanks last in descending  
+                    }
+                }
             }
         } else {
             sql.append(" ORDER BY G_ROUTE_CODE_PK DESC ");

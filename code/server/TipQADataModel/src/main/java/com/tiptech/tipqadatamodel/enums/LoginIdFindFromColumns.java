@@ -3,16 +3,18 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 public enum LoginIdFindFromColumns {
-    loginId(Map.of("dbName", "AC", "columnName1", "LOGINID")),
-    firstName(Map.of("dbName", "AC", "columnName1", "FIRSTNAME")),
-    lastName(Map.of("dbName", "AC", "columnName1", "LASTNAME")),
-    inspStamp(Map.of("dbName", "AC", "columnName1", "INSP_STAMP_ID")),
-    phone(Map.of("dbName", "AC", "columnName1", "PHONE")),
-    phoneExtension(Map.of("dbName", "AC", "columnName1", "PHONE_EXTENSION")),
-    email(Map.of("dbName", "AC", "columnName1", "EMAIL")),
-    partBuyer(Map.of("dbName", "AC", "columnName1", "PART_BUYER")),
-    partPlanner(Map.of("dbName", "AC", "columnName1", "PART_PLANNER")),
-    deptNum(Map.of("dbName", "AB", "columnName1", "DEPT_NUM"));
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // All fields verified as String type from AcIds.java and AcIdsBum.java domain entities
+    loginId(Map.of("dbName", "AC", "columnName1", "LOGINID", "dataType", "string")),
+    firstName(Map.of("dbName", "AC", "columnName1", "FIRSTNAME", "dataType", "string")),
+    lastName(Map.of("dbName", "AC", "columnName1", "LASTNAME", "dataType", "string")),
+    inspStamp(Map.of("dbName", "AC", "columnName1", "INSP_STAMP_ID", "dataType", "string")),
+    phone(Map.of("dbName", "AC", "columnName1", "PHONE", "dataType", "string")),
+    phoneExtension(Map.of("dbName", "AC", "columnName1", "PHONE_EXTENSION", "dataType", "string")),
+    email(Map.of("dbName", "AC", "columnName1", "EMAIL", "dataType", "string")),
+    partBuyer(Map.of("dbName", "AC", "columnName1", "PART_BUYER", "dataType", "string")),
+    partPlanner(Map.of("dbName", "AC", "columnName1", "PART_PLANNER", "dataType", "string")),
+    deptNum(Map.of("dbName", "AB", "columnName1", "DEPT_NUM", "dataType", "string"));
     private  Map<String, String> loginIdlistColumnIndicator;
     private LoginIdFindFromColumns( Map<String, String> loginIdlistColumnIndicator) {
         this.loginIdlistColumnIndicator = loginIdlistColumnIndicator;

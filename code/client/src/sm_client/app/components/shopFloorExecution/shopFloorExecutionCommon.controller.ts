@@ -6478,7 +6478,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let reqToolUsage = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.reqToolUsage : groupManagementInfo.reqToolUsage;
         let minToolsRequired = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.minToolsRequired : groupManagementInfo.minToolsRequired;
         if (reqToolUsage == 'T' && minToolsRequired) {
-            return this.loadShopRecordToolsData(false, groupManagementInfo).then(data => {
+            return this.loadAssetUsageData(false, groupManagementInfo).then(data => {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
                     this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
                     if (!objectIsEmpty(groupManagementInfo)) {

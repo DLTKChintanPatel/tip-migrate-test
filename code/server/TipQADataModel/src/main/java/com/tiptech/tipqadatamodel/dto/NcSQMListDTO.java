@@ -136,6 +136,7 @@ public class NcSQMListDTO {
     private String appliesToMassProcess;
     private String appliesToMassReverse;
     private String assetNumber;
+    private String compositeKey;
 
     public String getNcEndItemSn() { return ncEndItemSn; }
 
@@ -847,4 +848,12 @@ public class NcSQMListDTO {
     public String getAssetNumber() { return assetNumber; }
 
     public void setAssetNumber(String assetNumber) { this.assetNumber = assetNumber; }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
 }

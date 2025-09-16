@@ -34,6 +34,7 @@ import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
 import { UserData } from '../../common/user/user';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -74,6 +75,7 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     providedIn: 'root'
 })
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
+     private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
@@ -181,6 +183,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
+    gridSettings: any;
+    currentRIIndex: number;
 
     constructor() {
         super();
@@ -274,6 +278,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
         // Initiation Modal
         this.initiationData = {};
+        this.initGridStateInfo();
 
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
@@ -293,6 +298,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.queryCheckBoxData.startedSourceInspection = false;
         this.queryCheckBoxData.completedSourceInspection = false;
         this.queryCheckBoxData.skippable = undefined;
+        this.queryCheckBoxData.showTrace = false;
     }
 
     clearIdentificationTab() {
@@ -477,9 +483,28 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 		this.resetGridStateInfo(this.getKeyName());
     }
 
-    getKeyName(): string {
-        return "risn";
+    setGridSetting(gridSetting) {
+        this.gridSettings = gridSetting;
     }
+
+    setSelectedListRow(selectedListRow: any): void {
+        this.currentSelectedRI = selectedListRow;
+		this.setSelectedHeaderRowIndex(this.currentRIIndex);
+    }
+
+    getSelectedListRow(): any {
+            return this.currentSelectedRI;
+    }
+
+    getAllSelectedListRows(): any[] {
+        return super.getAllSelectedListRows();
+    }
+
+    getKeyName(): string {
+         return this.KEY_NAME;
+    }
+
+    
 }
 
 

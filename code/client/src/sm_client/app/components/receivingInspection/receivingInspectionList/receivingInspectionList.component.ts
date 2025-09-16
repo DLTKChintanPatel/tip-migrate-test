@@ -31,6 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LoadResultObject } from 'devextreme/common/data';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -133,6 +134,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngAfterViewInit(): void {
+       // this.domain.dataGrid = this.dataGrid;
         this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
@@ -261,7 +263,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
 
         params.allowViewRecordsInpectedByOthers = (this.domain.riPwAdmin.allowViewEditInspections === 'T');
-
+        
         if (!params.showTrace && this.addCol.showTraceQueryTab.val == true) {
             params.showTrace = true;
         }
@@ -280,7 +282,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.riListGridCustomStore = this.dataGrid.setupCustomStoreForQuery("risn", params, (params) => this.performRiListQuery(params));
+        this.riListGridCustomStore = this.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performRiListQuery(params));
+        console.log('RI CustomStore: Using keyName:', this.domain.getKeyName());
         console.log(this.riListGridCustomStore);
     }
 
@@ -408,6 +411,53 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
+    
+    checkRiRecordLockStatus() {
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                if (!objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                    }
+                }
+            });
+        }
+    }
+
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage: boolean = false) {
+        let dataGrid = this.dataGrid.getGridInstance();
+        const allSelectedRows = this.domain.getAllSelectedListRows();
+        if (dataGrid && shouldUpdateDatagrid) {
+            if (allSelectedRows && allSelectedRows.length > 1) {
+                dataGrid.selectRows(allSelectedRows, false);
+            } else {
+                dataGrid.selectRows([this.domain.getSelectedListRow()], false);
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
+        }
+        // TFS-2463316: Pass navigateToPage parameter for double-click navigation
+        this.initializeRiIdentificationFields(navigateToPage);
+    }
+
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
+            if (rowIndex >= 0) {
+                let pgSize = dataGrid.pageSize();
+                let pageIndex = Math.floor(rowIndex / pgSize);
+                let gridPageIndex = dataGrid.pageIndex();
+                if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
+                    dataGrid.pageIndex(pageIndex);
+                }
+            }
+        }
+
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
@@ -446,7 +496,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.export = {
             "enabled": true
         };
-
+        
         gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
@@ -501,9 +551,29 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         return gridConfig;
     }
 
-    initializeRiIdentificationFields(): Promise<void> {
-        if (!this.domain?.currentSelectedRI?.risn) {
-            return Promise.resolve();
+    initializeRiIdentificationFields(navigateToPage: boolean = false) {
+        if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            let params = {
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.receivingInspectionListService.getRIIdent(params).subscribe(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (!objectIsEmpty(this.domain.currentSelectedRI)) {
+                        this.formatDate(data.riRecord);
+                        this.domain.riIdentRec = data;
+                        this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                        
+                        // TFS-2463316: Navigate to identification screen on double-click after data is loaded
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
+                            this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+                        }
+                    }
+                }
+            });
         }
         const params: RIIdentificationRequestDTO = {
             "risn":         this.domain.currentSelectedRI.risn,

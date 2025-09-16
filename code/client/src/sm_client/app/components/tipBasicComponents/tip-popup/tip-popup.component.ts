@@ -76,7 +76,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     moduleSn: any;
     dropDownStaticValues: any[];
     isDataSaveEnabled: boolean;
-    logInIdFoRespForDefect: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
@@ -105,6 +104,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
     selectedFieldForFindForm: string;
     selectedFieldDesc: string;
+    selectedFieldForLoginIdFindForm: string;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
@@ -447,9 +447,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         });
     }
 
-    openLoginIdFindForm(loginIdFromRespForDefect : number): void{
+    openLoginIdFindForm(fieldName: string): void{
         this.loginIdFindForm.loadComponent().then(element => {
-            this.logInIdFoRespForDefect = loginIdFromRespForDefect;
+            this.selectedFieldForLoginIdFindForm = fieldName;
             element.showFindForm();
         })
     }
@@ -457,12 +457,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
-        if(this.logInIdFoRespForDefect == 1){
-            this.currentPopupData.respForDefect1 = rows[0].loginId;
-        }else{
-            this.currentPopupData.respForDefect2 = rows[0].loginId;
-        }
-        
+        this.currentPopupData[this.selectedFieldForLoginIdFindForm] = rows[0].loginId;
         this.dataModified();
     }
 
@@ -645,6 +640,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.validateNcGenericPopup1DataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7){
             return this.validateNcPredsipPopup7DataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP){
+            return this.validateNcDeviceHistoryPopupDataBeforeSaving();
         } else {
             return Promise.resolve(true);
         }
@@ -1002,6 +999,26 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 return false;
             });
         }
+    }
+
+    validateNcDeviceHistoryPopupDataBeforeSaving(): Promise<boolean> {
+        if (this.currentPopupData["investRequired"] === "T") {
+            if(isNullOrEmpty(this.currentPopupData["investAssignedTo"]) || 
+               isNullOrEmpty(this.currentPopupData["dateInvestAssigned"])) {
+                let errorMessage = this.getVariMessage("INVESTIGATION_REQUIRED_ENTER_ASSIGNED_TO_DATE_ASSIGNED");
+                return this.showWarningMessage(errorMessage).then(() => {
+                    return false;
+                });
+            }
+        } else {
+            if(isNullOrUndefinedOrOnlySpaces(this.currentPopupData["commentsText"])) {
+                let errorMessage = this.getVariMessage("INVESTIGATION_NOT_REQUIRED_ENTER_COMMENT");
+                return this.showWarningMessage(errorMessage).then(() => {
+                    return false;
+                });
+            }
+        }
+        return Promise.resolve(true);
     }
 }
 

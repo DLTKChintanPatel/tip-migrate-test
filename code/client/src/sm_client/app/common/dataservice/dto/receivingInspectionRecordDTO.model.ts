@@ -101,4 +101,5 @@ export interface ReceivingInspectionRecordDTO {
     purchasingUom?: string;
     receiptNum?: string;
     totalCount?: number;
+    compositeKey?: string;
 }

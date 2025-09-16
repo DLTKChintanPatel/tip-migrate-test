@@ -99,8 +99,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     
     }
     setupGrid() {
-    this.domain.dataGrid = this.dataGrid;
-      this.loadData();
+        this.domain.dataGrid = this.dataGrid;
+        this.loadData();
     }
 
     setPivotGridConfig() {
@@ -168,8 +168,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         };
         return params;
     }
-  setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
-      this.customStore = this.dataGrid.setupCustomStoreForQuery("loginid", params,
+  setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+      this.customStore = this.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params,
           (queryParams) => this.performQuery(queryParams));
   }
       listGridSelect(rowData: LoginIdDTO, navigateToPage: boolean): void {
@@ -198,7 +198,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
-
+        
         const superOnIninitialized = gridConfig.onInitialized;
         gridConfig.onInitialized = (e) => {
             superOnIninitialized(e);
