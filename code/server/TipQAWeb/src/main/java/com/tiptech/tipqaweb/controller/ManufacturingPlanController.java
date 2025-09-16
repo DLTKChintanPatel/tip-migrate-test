@@ -527,7 +527,7 @@ public class ManufacturingPlanController {
     public ManufacturingPlanResponseDTO getManufacturingPlan(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
         ManufacturingPlanResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSfeProcess822"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
