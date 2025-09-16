@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ProjectDomain } from './project.domain';
+import { ProjectDomain } from './Project.domain';
 import {ProjectService} from './project.service';
 import { ProjectCommonController } from './projectCommon.controller';
 import $log from 'hlog';

@@ -16,12 +16,13 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'defect-code-list',
     templateUrl: './defectCodeList.html',
-    standalone: false,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [GridModule]
 })
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;

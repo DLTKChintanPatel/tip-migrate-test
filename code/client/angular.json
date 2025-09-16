@@ -19,13 +19,13 @@
       "prefix": "",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "dist/tipiframe",
             "baseHref": "/TipQAWeb/views/",
             "index": "src/sm_client/index.spa.html",
-            "main": "src/sm_client/main.ts",
-            "polyfills": "src/sm_client/polyfills.ts",
+            "browser": "src/sm_client/main.ts",
+            "polyfills": ["src/sm_client/polyfills.ts"],
             "tsConfig": "tsconfig.json",
             "assets": [
               {
@@ -129,7 +129,7 @@
           },
           "configurations": {
             "production": {
-              "optimization": false,
+              "optimization": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -151,9 +151,7 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimizer": false,
               "optimization": false,
-              "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true,

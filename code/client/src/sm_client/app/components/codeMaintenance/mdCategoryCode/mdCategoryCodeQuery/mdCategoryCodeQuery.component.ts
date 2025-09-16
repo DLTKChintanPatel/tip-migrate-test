@@ -9,11 +9,15 @@ import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'mdcategory-code-query',
     templateUrl: './mdCategoryCodeQuery.html',
-    standalone: false
+    imports: [DxCheckBoxModule, TipTrimSpaceModule, FormsModule, TipAttributeDirectivesModule]
 })
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;

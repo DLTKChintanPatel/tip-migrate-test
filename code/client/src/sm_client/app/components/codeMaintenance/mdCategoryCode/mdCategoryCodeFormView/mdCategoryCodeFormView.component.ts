@@ -12,13 +12,16 @@ import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controll
 import $log from 'hlog';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module'; 
 
 @Component({
     selector: 'md-category-code-form-view',
     templateUrl: './mdCategoryCodeFormView.html',
-    standalone: false,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [TipTrimSpaceModule, FormsModule, TipAttributeDirectivesModule]
 })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;

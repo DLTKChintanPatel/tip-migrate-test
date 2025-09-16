@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectFormViewService } from './projectFormView.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from '../Project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { ProjectCommonController } from '../projectCommon.controller';

@@ -9,7 +9,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from '../Project.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import $log from 'hlog';
 import { showModal } from '../../../../utils/htmlComponentUtils';

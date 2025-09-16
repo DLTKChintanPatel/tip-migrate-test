@@ -3,9 +3,11 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='defectCodeQueryCheckbox1' [value]="queryData().usingChildren" (onValueChanged)="onQueryDataChange('usingChildren', $event, true)" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
-                </span>
+                @if (showChildBUCheckBox()) {
+                    <span>
+                        <dx-check-box id='defectCodeQueryCheckbox1' [value]="queryData().usingChildren" (onValueChanged)="onQueryDataChange('usingChildren', $event, true)" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                    </span>
+                }
                 <dx-check-box id='defectCodeQueryCheckbox2' [value]="active()" (onValueChanged)="updateActiveStatus($event.value)" class="dx-check-box-font-fix" 
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'c0ef6bec685bc7dc16a0c145bd62ec8e9b3daa7fd3979183536d9e3013d57605:0')"></dx-check-box>
                 <label> {{vari[0].ACTIVE}}</label>

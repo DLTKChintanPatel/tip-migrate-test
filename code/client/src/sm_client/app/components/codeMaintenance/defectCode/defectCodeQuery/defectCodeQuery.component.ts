@@ -12,11 +12,14 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module'; 
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'defect-code-query',
     templateUrl: './defectCodeQuery.html',
-    standalone: false,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [DxCheckBoxModule, TipAttributeDirectivesModule, FormsModule]
 })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;

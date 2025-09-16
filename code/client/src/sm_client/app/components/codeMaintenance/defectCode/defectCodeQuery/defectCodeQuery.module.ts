@@ -9,19 +9,19 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        defectCodeQueryState
-      ]
-    }),
-  ],
-  declarations: [DefectCodeQuery]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                defectCodeQueryState
+            ]
+        }),
+        DefectCodeQuery,
+    ]
 })
 class DefectCodeQueryModule { }
 

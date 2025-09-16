@@ -21,12 +21,13 @@ import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controll
 import { MDCategoryCodeListService } from './mdCategoryCodeList.service';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import lodash from 'lodash';
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 
 @Component({
     selector: 'md-category-code-list',
     templateUrl: './mdCategoryCodeList.html',
-    standalone: false
+    imports: [GridModule]
 })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;

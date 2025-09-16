@@ -12,12 +12,16 @@ import lodash from 'lodash';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 import $log from 'hlog';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module'; 
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'defect-code-form-view',
     templateUrl: './defectCodeFormView.html',
-    standalone: false,
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [TipTrimSpaceModule, FormsModule, TipAttributeDirectivesModule, DatePipe]
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;

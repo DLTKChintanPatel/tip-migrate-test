@@ -8,18 +8,18 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        defectCodeFormViewState
-      ]
-    }),
-  ],
-  declarations: [DefectCodeFormView]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                defectCodeFormViewState
+            ]
+        }),
+        DefectCodeFormView,
+    ]
 })
 class DefectCodeFormViewModule { }
 

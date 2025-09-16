@@ -6,15 +6,15 @@ import { DefectCodeList } from './defectCodeList.component';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
-  imports: [
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        defectCodeListState
-      ]
-    }),
-  ],
-  declarations: [DefectCodeList]
+    imports: [
+        GridModule,
+        UIRouterModule.forChild({
+            states: [
+                defectCodeListState
+            ]
+        }),
+        DefectCodeList,
+    ]
 })
 class DefectCodeListModule { }
 

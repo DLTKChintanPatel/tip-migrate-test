@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { UIRouter, UISrefStatus, UISrefActive, AnchorUISref, UISref, UIView } from '@uirouter/angular';
 import {DefectCodeService} from './defectCode.service';
 import {DefectCodeDomain} from './defectCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -16,7 +16,7 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 @Component({
     selector: 'defect-code',
     templateUrl: './defectCode.html',
-    standalone: false
+    imports: [UISrefStatus, UISrefActive, AnchorUISref, UISref, UIView]
 })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
     domain : DefectCodeDomain;

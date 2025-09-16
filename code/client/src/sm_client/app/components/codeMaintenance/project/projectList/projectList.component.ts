@@ -5,7 +5,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from '../Project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'

@@ -8,19 +8,18 @@ import { DefectCodeFormViewModule } from './defectCodeFormView/defectCodeFormVie
 import { DefectCode }  from './defectCode.component';
 import { defectCodeState } from './defectCode.state';
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        defectCodeState
-      ]
-    }),
-    DefectCodeQueryModule,
-    DefectCodeListModule,
-    DefectCodeFormViewModule
-  ],
-  declarations: [ DefectCode ],
-  
+    imports: [
+        CommonModule,
+        UIRouterModule.forChild({
+            states: [
+                defectCodeState
+            ]
+        }),
+        DefectCodeQueryModule,
+        DefectCodeListModule,
+        DefectCodeFormViewModule,
+        DefectCode
+    ],
 })
 class DefectCodeModule { }
 

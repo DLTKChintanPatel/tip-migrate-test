@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { RskListComponent } from "./rskList.component";
+import { RskListComponent } from './rskList.component';
 import { rskListState } from "./rskList.state";
 
 @NgModule({

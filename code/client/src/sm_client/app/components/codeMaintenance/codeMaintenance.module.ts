@@ -6,7 +6,6 @@ import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
 import { ActionModule } from "./action/action.module";
 import { DefectCodeModule } from "./defectCode/defectCode.module";
-import { MDCategoryCodeModule } from "./mdCategoryCode/mdCategoryCode.module";
 import { ComplaintCodeModule } from "./complaintCode/complaintCode.module";
 import { FindingCodeModule } from "./findingCode/findingCode.module";
 import { DesignAuthorityModule } from "./designAuthority/designAuthority.module";
@@ -127,9 +126,15 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
-import { codeMaintenanceState } from "./codeMaintenance.state";
+import { codeMaintenanceStates } from "./codeMaintenance.states";
 import { UIRouterModule } from "@uirouter/angular";
 import { CodeMaintenanceComponent } from "./codeMaintenance.component";
+
+// Import mdCategoryCode standalone components
+import { MDCategoryCode } from "./mdCategoryCode/mdCategoryCode.component";
+import { MDCategoryCodeList } from "./mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component";
+import { MDCategoryCodeFormView } from "./mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component";
+import { MDCategoryCodeQuery } from "./mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component";
 
 @NgModule({
   imports: [
@@ -140,7 +145,6 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
     PartCriticalityCodeModule,
     ActionModule,
     DefectCodeModule,
-    MDCategoryCodeModule,
     StandardTextModule,
     ComplaintCodeModule,
     FindingCodeModule,
@@ -261,10 +265,14 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
     SpecificInstructionModule,
     DataSegmentModule,
     UIRouterModule.forChild({
-      states: [
-          codeMaintenanceState
-      ]
-  }),
+      states: codeMaintenanceStates
+    }),
+    
+    // Import mdCategoryCode standalone components
+    MDCategoryCode,
+    MDCategoryCodeList,
+    MDCategoryCodeFormView,
+    MDCategoryCodeQuery,
   ],
   
   declarations: [CodeMaintenanceComponent],

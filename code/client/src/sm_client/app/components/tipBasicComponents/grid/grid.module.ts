@@ -9,7 +9,6 @@ import { TipListCommonConfigModule } from "../tip-list-common-config/tip-list-co
 
 @NgModule({
     imports: [
-        BrowserModule,
         CommonModule,
         FormsModule,
         DxDataGridModule,

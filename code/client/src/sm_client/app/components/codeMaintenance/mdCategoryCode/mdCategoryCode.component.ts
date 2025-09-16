@@ -9,11 +9,12 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { MDCategoryCodeDomain } from './mdCategoryCode.domain';
 import {MDCategoryCodeService} from './mdCategoryCode.service';
 import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controller';
+import { UISrefStatus, UISrefActive, AnchorUISref, UISref, UIView } from '@uirouter/angular';
 
 @Component({
     selector: 'md-category-code',
     templateUrl: './mdCategoryCode.html',
-    standalone: false
+    imports: [UISrefStatus, UISrefActive, AnchorUISref, UISref, UIView]
 })
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;
