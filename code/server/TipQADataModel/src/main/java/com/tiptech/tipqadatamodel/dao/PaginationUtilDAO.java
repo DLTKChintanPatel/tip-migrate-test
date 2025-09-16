@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -148,8 +149,11 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
+        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false);
+    }
+
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean shouldSkipDateConversion) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
@@ -169,7 +173,7 @@ public class PaginationUtilDAO extends BaseDAO {
 
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
             String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
@@ -189,6 +193,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
         StringBuilder filterString = new StringBuilder();
         filterOptions = removeNullFromFilterOption(filterOptions);
+        shouldSkipDateConversion = shouldSkipDateConversionForDatetimeFilter(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
@@ -197,11 +202,39 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion)).append(")");
+                shouldSkipDateConversion = false;
             }
         }
 
         return filterString.toString();
+    }
+
+    /**
+        Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+        When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+        like this: [[\"columnName\",\">=\",\"01/01/1970 00:00:00\"],\"and\",[\"columnName\",\"<\",\"01/01/1970 00:01:00\"]]
+    */
+
+    private boolean shouldSkipDateConversionForDatetimeFilter(JsonNode filterOptions) {
+        if (filterOptions.isArray()
+                && filterOptions.size() == 3
+                && filterOptions.get(1).isTextual()
+                && "and".equals(filterOptions.get(1).asText())
+                && filterOptions.get(0).isArray()
+                && filterOptions.get(0).size() == 3
+                && DateUtils.isValidDate(filterOptions.get(0).get(2).asText())
+                && filterOptions.get(2).isArray()
+                && filterOptions.get(2).size() == 3
+                && DateUtils.isValidDate(filterOptions.get(2).get(2).asText())
+        ) {
+            Date date1 = dateUtils.parseToUserTimeZone(filterOptions.get(0).get(2).asText());
+            Date date2 = dateUtils.parseToUserTimeZone(filterOptions.get(2).get(2).asText());
+            if (!isNull(date1) && !isNull(date2)) {
+                return DateUtils.removeTime(date1).compareTo(date1) == 0 && DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date2), date2) == 1;
+            }
+        }
+        return false;
     }
     /**
      * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]] -> [['amsn', '=', 105]]
@@ -272,6 +305,15 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
+            /*
+                Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+                When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+                like this: "00:00:00" >= column and column < "00:01:00"
+            */
+            if ("<".equals(operator)) {
+                Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
+                skipDateConversion = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;
+            }
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
@@ -673,7 +715,23 @@ public class PaginationUtilDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(firstOrder ? "ORDER BY " : ", ");
         if (sortingColumn.size() == 1) {
-            sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
+            String columnExpression = mainResultAlias + "." + sortingColumn.get(0);
+            // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+            if (columnInfo != null && "string".equals(columnInfo.get("dataType"))) {
+                // Handle NULL values properly in case-insensitive sorting
+                columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
+            }
+            sql.append(columnExpression + " " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
+            sql.append("\n");
         } else {
             List<String> sortColStrList = new ArrayList<>();
             for (int idx = 0; idx < sortingColumn.size(); idx++) {
@@ -688,8 +746,25 @@ public class PaginationUtilDAO extends BaseDAO {
                 }
             }
 
-            sql.append(getNestedConcatString(sortColStrList));
+            StringBuilder concatExpression = getNestedConcatString(sortColStrList);
+            // Bug 2441819: Apply case-insensitive sorting for concatenated firstname/lastname columns
+            boolean hasNameColumns = sortingColumn.stream().anyMatch(colName -> 
+                "FIRSTNAME".equalsIgnoreCase(colName) || "LASTNAME".equalsIgnoreCase(colName));
+            if (hasNameColumns) {
+                sql.append("UPPER(").append(concatExpression).append(")");
+            } else {
+                sql.append(concatExpression);
+            }
             sql.append(" " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior  
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
         }
         return sql.toString();
     }

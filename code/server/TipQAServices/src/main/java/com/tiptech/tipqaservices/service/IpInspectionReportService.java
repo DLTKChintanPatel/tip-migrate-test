@@ -112,8 +112,7 @@ public class IpInspectionReportService {
             String actualFolderPath = reportTempFolder + File.separator + folderName;
             File file = new File(actualFolderPath);
             String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
-                    "reports" + File.separator + "ipInspectionReport" + File.separator;//
-            // "IPInProcessInspectionReport.jasper";
+                    "reports" + File.separator + "ipInspectionReport" + File.separator;
             if ("abbreviatedSummeryReport".equals(request.getReportLayout())) {
                 compiledReportFilePath += "IPInProcessInspectionAbbreviatedReport.jasper";
                 request.setIncludeCriteria(true);
@@ -157,7 +156,7 @@ public class IpInspectionReportService {
                 }
 
                 ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualFolderPath + ".zip"));
-                reportService.convertToZipIncludingSubFolders(file, reportZip, actualFolderPath);
+                ReportService.convertToZipIncludingSubFolders(file, reportZip, actualFolderPath);
                 reportZip.close();
                 File zipFile = new File(actualFolderPath + ".zip");
                 byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
@@ -205,7 +204,7 @@ public class IpInspectionReportService {
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilepath, IpReportRequestDTO request,
                                                      AttachmentManager attachMgr) throws Exception {
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         List<IPInspectRecord> ipRecordDataSource = new ArrayList<>();
         this.fillDataSourceAndParametersForIpReport(request, ipRecordDataSource, parameters, attachMgr);
 
@@ -227,9 +226,8 @@ public class IpInspectionReportService {
         return response;
     }
 
-    private void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request,
-                                                        List<IPInspectRecord> ipRecordDataSource, Map parameters,
-                                                        AttachmentManager attachMgr) throws Exception {
+    private void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request, List<IPInspectRecord> ipRecordDataSource,
+                                                        Map<String, Object> parameters, AttachmentManager attachMgr) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         IPInspectDetailRequestDTO requestDTO = new IPInspectDetailRequestDTO();
         requestDTO.setIpsn(request.getIpsn());
@@ -250,6 +248,11 @@ public class IpInspectionReportService {
             ipRecord.setDateCompleted(dateUtils.convertToBuTimeZone(ipRecord.getDateCompleted(), buTimeZoneId));
             ipRecord.setDateInsp(dateUtils.convertToBuTimeZone(ipRecord.getDateInsp(), buTimeZoneId));
             ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
+            List<String> attachmentFileNames = reportService.getAttachmentList(attachMgr,
+                    new AttachmentRequestDTO("IP", "A", ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit()),
+                    request.isPrintAttachment());
+            ipRecord.setAttachFileNames(attachmentFileNames);
+            ipRecord.setLotResultContent(reportService.getPrintableMemoTextDtoFromMtsn("IP", ipRecord.getBusinessUnit(), ipRecord.getLotResultMtsn()));
             ipRecordDataSource.add(ipRecord);
 
             //for the report settings, we need to use the latest IP Type revision instead of the revision used when
@@ -259,46 +262,10 @@ public class IpInspectionReportService {
                 addPageHeader = ipType.getAddPageHeader();
                 addPageFooter = ipType.getAddPageFooter();
                 if (!isNull(ipType.getPageHeaderMtsn())) {
-                    MemoRequestDTO memoRequest = new MemoRequestDTO();
-                    memoRequest.setModuleType("IP");
-                    memoRequest.setMtsn(ipType.getPageHeaderMtsn());
-                    memoRequest.setrStatus("A");
-                    memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
-                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
-                            false);
-                    if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
-                        pageHeaderText = memoResponseDTO.getText();
-                    }
+                    pageHeaderText = reportService.getPrintableTextFromMtsn("IP", ipRecord.getBusinessUnit(), ipType.getPageHeaderMtsn());
                 }
                 if (!isNull(ipType.getPageFooterMtsn())) {
-                    MemoRequestDTO memoRequest = new MemoRequestDTO();
-                    memoRequest.setModuleType("IP");
-                    memoRequest.setMtsn(ipType.getPageFooterMtsn());
-                    memoRequest.setrStatus("A");
-                    memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
-                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
-                            false);
-                    if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
-                        pageFooterText = memoResponseDTO.getText();
-                    }
-                }
-            }
-
-            List<String> attachmentFileNames = reportService.getAttachmentList(attachMgr,
-                    new AttachmentRequestDTO("IP", "A", ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit()),
-                    request.isPrintAttachment());
-            ipRecord.setAttachFileNames(attachmentFileNames);
-            if (!isNull(ipRecord.getLotResultMtsn())) {
-                MemoRequestDTO memoRequest = new MemoRequestDTO();
-                memoRequest.setModuleType("IP");
-                memoRequest.setMtsn(ipRecord.getLotResultMtsn());
-                memoRequest.setrStatus("A");
-                memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
-                MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequest, ipRecord.getBusinessUnit(),
-                        false);
-                if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
-                    inspectorRemarks = memoResponseDTO.getText();
-                    ipRecord.setLotResultText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(inspectorRemarks)));
+                    pageFooterText = reportService.getPrintableTextFromMtsn("IP", ipRecord.getBusinessUnit(), ipType.getPageFooterMtsn());
                 }
             }
 
@@ -319,26 +286,21 @@ public class IpInspectionReportService {
                         request.isPrintAttachment());
                 attachmentFileNamesForInstructions.addAll(temp);
                 ipCriteriaRecord.setInstAttachmentList(attachmentFileNamesForInstructions);
-                String memoTxt = null;
+
+                // Criteria Instructions
                 if ("X".equalsIgnoreCase(ipCriteria.getCritType())) {
-                    memoTxt = ipCriteria.getBlankInstructions();
+                    ipCriteriaRecord.setInstructionsContent(ipCriteria.getBlankInstructionsContent());
                 } else {
-                    memoTxt = ipCriteria.getInstructions();
+                    ipCriteriaRecord.setInstructionsContent(ipCriteria.getInstructionsContent());
                 }
-                if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
-                    ipCriteriaRecord.setInstructions(memoTxt);
-                }
-                // Results
+
+                // Result Remarks
                 List<String> attachmentFileNamesForCriteriaSubReport = reportService.getAttachmentList(attachMgr,
                         new AttachmentRequestDTO("IP", "A", ipCriteria.getResultAttachmentGrp(), ipRecord.getBusinessUnit()),
                         request.isPrintAttachment());
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
-                memoTxt = ipCriteria.getResult();
-                if ( StringUtils.isNotBlank(memoTxt)) {
-                    memoTxt = StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoTxt));
-                    ipCriteriaRecord.setResult(memoTxt);
-                }
+                ipCriteriaRecord.setResultContent(ipCriteria.getResultContent());
+
                 // num results
                 List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(),
                         ipRecord.getBusinessUnit(), ipCriteria.getCritCode(), ipCriteria.getCritSN(),
@@ -399,18 +361,13 @@ public class IpInspectionReportService {
                         request.getBusinessUnit());
             }
 
-            JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(
-                    ipCriteriaSubReportList);
-            JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(
-                    ipLotResultRecords);
+            JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(ipCriteriaSubReportList);
+            JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(ipLotResultRecords);
             JRBeanCollectionDataSource ipTraceabilityDataSource = new JRBeanCollectionDataSource(
                    convertDateTransactToBuTimeZone(ipRecordDetail.getSerialList(), buTimeZoneId));
-            JRBeanCollectionDataSource ipMeasurementDetailDataSource = new JRBeanCollectionDataSource(
-                    ipMeasurementDetailRecords);
-            JRBeanCollectionDataSource ipResultToolUsageDataSource = new JRBeanCollectionDataSource(
-                    ipResultToolUsageList);
-            JRBeanCollectionDataSource ipAbbreviatedCriteriaDataSource = new JRBeanCollectionDataSource(
-                    abbreviatedCriteriaDTO);
+            JRBeanCollectionDataSource ipMeasurementDetailDataSource = new JRBeanCollectionDataSource(ipMeasurementDetailRecords);
+            JRBeanCollectionDataSource ipResultToolUsageDataSource = new JRBeanCollectionDataSource(ipResultToolUsageList);
+            JRBeanCollectionDataSource ipAbbreviatedCriteriaDataSource = new JRBeanCollectionDataSource(abbreviatedCriteriaDTO);
 
             byte dearr[] = userInfo.getReportHeaderImage();
             if (dearr != null && request.isIncludeGraphicImage()) {
@@ -445,27 +402,5 @@ public class IpInspectionReportService {
         }
 
         return  serialList;
-    }
-
-
-    public List<AttachmentResponseDTO> getAttachmentListForIpReport(AttachmentRequestDTO aRequest) throws SQLException {
-        List<AttachmentResponseDTO> responseList = new ArrayList<>();
-        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
-            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
-            if (responses != null && responses.size() > 0) {
-                for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
-                }
-            }
-        }
-        return responseList;
     }
 }

@@ -301,7 +301,7 @@ public class LoginController {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""), request.getSession().getId());
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
-                if(userLoginRequestDTO.getSignOutFromOtherDevice()) {
+                if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice()) {
                     record NotificationPayload(String sessionId, String action) {}
                     NotificationPayload payload = new NotificationPayload(request.getSession().getId(), "signout");
                     pushNotificationService.publish("signout", payload);

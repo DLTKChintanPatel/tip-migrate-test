@@ -123,6 +123,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
 import { NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
+import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -517,6 +518,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+            this.popupDataOkclicked();
         });
         
         this.cleanupAssocWO();
@@ -4666,8 +4671,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.formatDate();
         this.loadUILayoutIdentification();
+        // Fix: Preserve release number when creating NC from linked modules (RI, etc.)
+        // The original code was resetting releaseNum to 0, but it should preserve the value
+        // passed from the creating module when isNcCreating is true
         if (this.ncType.lockPoFld == 'F' && this.domain.isNcCreating == true) {
-            this.ncRecord.releaseNum = 0;
+            // this.ncRecord.releaseNum = 0; // Removed - was overwriting correct release number
         }
         this.serialTracebilityBtn();
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T") ? true : false;
@@ -5898,8 +5906,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openBinLocationFindForm(): void {
         this.binLocationFindForm.loadComponent().then(element => {
-            // NO way to send location in migrated implementation.
-            // openBinLocationFindForm(this, this.ncRecord.ncLocation);
+            // Pass location code to filter bin locations based on USE_LOC_TO_BIN_LOC_REL
+            element.locationCode = this.ncRecord.ncLocation;
             element.showFindForm();
         });
     }
@@ -8036,6 +8044,42 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             });
         }
+        
+        // Check for bin location auto-population when location code changes
+        this.checkLocationToBinLocationAutoPopulation(locateCode);
+    }
+    
+    private checkLocationToBinLocationAutoPopulation(locateCode: string): void {
+        // Only check if location code is provided
+        if (!isNullOrEmptyString(locateCode)) {
+            // Get related bin locations for this location code to check auto-population
+            let binLocationParams = {
+                locationCode: locateCode,
+                binLocationCode: '',
+                binLocationCodeDesc: ''
+            };
+            
+            this.angularDataService.findBinLocList(binLocationParams).subscribe(binData => {
+                if (binData && binData.list) {
+                    // If exactly one bin location is related, auto-populate it
+                    if (binData.list.length === 1) {
+                        this.ncRecord.binLocationCode = binData.list[0].binLocationCode;
+                        this.dataModified();
+                    } else if (binData.list.length === 0) {
+                        // If no related bin locations found, clear bin location field
+                        this.ncRecord.binLocationCode = '';
+                        this.dataModified();
+                    }
+                    // If multiple bin locations exist, leave bin location field as-is for user selection
+                }
+            });
+        } else {
+            // If location code is cleared, clear bin location as well
+            if (!isNullOrEmptyString(this.ncRecord.binLocationCode)) {
+                this.ncRecord.binLocationCode = '';
+                this.dataModified();
+            }
+        }
     }
 
     goToNCSelectedFromPartSerialCombModal(row?: any) {
@@ -8401,5 +8445,45 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                this.domain.isNcCreateInit || 
                this.ncRecord?.ncStatus == 'VD' || 
                !this.domain.relatedNcTypeAllowsEdit;
+    }
+
+    openPopup(popupVal: number): void {
+        let additionalParams: PopupAdditionalParamsType = {};
+        let letter: string = 'A';
+        let lineNumber: number =  this.getLineIfPopupDisplaysMultiTabs(popupVal);
+        if (lineNumber == -1) {
+            lineNumber = null;
+        }
+        this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, this.isPopupRequiredIdn(), letter, lineNumber, additionalParams);
+    }
+
+    isPopupDetailsDisabled(): boolean {
+        return !this.ncType?.typeIdnPopup 
+            || this.isFromNcUIConfig
+            || !this.domain.relatedNcTypeAllowsEdit
+            || !this.ncRecord || !this.ncRecord.ncsn;
+    }
+
+    canEditPopup(): boolean {
+        return !this.isStatusViewOnly 
+            && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
+    }
+
+    canEditPopupInStatus(status: string): boolean {
+        return status === 'NEW';
+    }
+
+    canEditPopupWithoutrevesing(status: string): boolean {
+        return this.ncType.editPopupWoReverseId === 'T' 
+            && this.doesPwAdminAllowEditWithoutRevese(status);
+    }
+
+    popupDataOkclicked(): void {
+        if (this.isPopupRequiredIdn()) {
+            let ncRecord = this.ncData.ncRecord;
+            ncRecord.popupComplete = 'T';
+            this.domain.isNcUpdating = true;
+            this.saveData();
+        }
     }
 }

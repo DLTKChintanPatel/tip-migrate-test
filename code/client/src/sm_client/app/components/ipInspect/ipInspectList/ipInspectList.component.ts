@@ -462,7 +462,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.ipListGridCustomStore = this.domain.dataGrid.setupCustomStoreForQuery("ipsn", params, (params) => this.performIpListQuery(params));
+        this.ipListGridCustomStore = this.domain.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performIpListQuery(params));
     }
 
     performIpListQuery (params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {

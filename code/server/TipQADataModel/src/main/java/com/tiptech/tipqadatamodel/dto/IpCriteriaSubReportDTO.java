@@ -1,6 +1,7 @@
 // LINT_TAG 7F0258FE9FD8AE4C101F19423D001AD7E0E5ACA755CE45BC5E9EDFA1F75F460A
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -42,6 +43,11 @@ public class IpCriteriaSubReportDTO {
     private List<String> attachmentList;
     private List<String> instAttachmentList;
     private List<IpMeasurementDetailSubReportDTO> ipMeasurementDetailRecords;
+
+    @JsonIgnore
+    private List<MemoTextForReportDTO> instructionsContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> resultContent;
 
     public String getCritCode() {
         return critCode;
@@ -273,5 +279,21 @@ public class IpCriteriaSubReportDTO {
 
     public void setInstAttachmentList(List<String> instAttachmentList) {
         this.instAttachmentList = instAttachmentList;
+    }
+
+    public List<MemoTextForReportDTO> getInstructionsContent() {
+        return instructionsContent;
+    }
+
+    public void setInstructionsContent(List<MemoTextForReportDTO> instructionsContent) {
+        this.instructionsContent = instructionsContent;
+    }
+
+    public List<MemoTextForReportDTO> getResultContent() {
+        return resultContent;
+    }
+
+    public void setResultContent(List<MemoTextForReportDTO> resultContent) {
+        this.resultContent = resultContent;
     }
 }

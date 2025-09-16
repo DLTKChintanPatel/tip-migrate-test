@@ -133,6 +133,7 @@ public class ReceivingInspectionRecordDTO {
     private String purchasingUom;
     private String receiptNum;
     private Long totalCount;
+    private String compositeKey;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -939,5 +940,13 @@ public class ReceivingInspectionRecordDTO {
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }
