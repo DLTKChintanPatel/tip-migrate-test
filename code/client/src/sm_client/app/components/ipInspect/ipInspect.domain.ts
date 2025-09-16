@@ -85,6 +85,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
     providedIn: "root"
 })
 export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDomainEvents> implements DomainInterface {
+    private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
     sessionSn: number;
     ipsn: number;
@@ -416,7 +417,11 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     }
 
     initGridStateInfo() {
-		this.resetGridStateInfo("ipsn");
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
 
 }

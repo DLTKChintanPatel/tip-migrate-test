@@ -903,28 +903,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
     }
 
-    getSiteCode(supplier) {
-        if (this.userData.restrictSupplier) {
-            let siteCodeList = [];
-            for (let i in this.userData.supplierSiteCodeMap[supplier]) {
-                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
-            }
-            return siteCodeList;
-        } else {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "supplier":     supplier
-            };
-            this.receivingInspectionService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
-                    this.domain.query.siteCode = "";
-                }
-            });
-        }
-        return [];
-    }
-
     isSerialized() {
         //return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
         //currently have incorrect data (40204 - jmw said just to look at is serialized for now - rjs)

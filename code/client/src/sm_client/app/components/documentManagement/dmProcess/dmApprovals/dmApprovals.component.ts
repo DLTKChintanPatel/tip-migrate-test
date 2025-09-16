@@ -641,6 +641,9 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     setApprovalData(): void {
+        if (!this.domain.dmData?.dmRecord?.dmsn) {
+            return;
+        }
         this.commentsAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
         let descriptionMemoReqDto: MemoRequestDTO = {
             "moduleType":   "DM",
@@ -656,10 +659,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         } else {
             this.descriptionText = '';
         }
-        if (this.domain.dmData) {
-            this.assignOrder();
-            this.sortApprovals();
-        }
+        this.assignOrder();
+        this.sortApprovals();
     }
     assignOrder(): void {
         for (let i = 0; i < this.domain.dmData.approvals.length; i++ ) {

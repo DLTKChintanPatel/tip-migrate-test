@@ -375,18 +375,24 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		// GT Process composite key handling - ONLY for actual composite keys
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			const keyExpr = e.component.option('keyExpr');
-			console.log('GRID COMPONENT DEBUG: gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
-			
-			if (Array.isArray(keyExpr)) {
-				console.log('GRID COMPONENT: Detected GT Process composite key mode in content ready handler - keyExpr:', keyExpr);
-				this.handleCompositeKeyContentReady(e, keyExpr, superOnContentReady);
-				return;
-			} else {
-				console.log('GRID COMPONENT: GT Process using single key mode - falling through to standard logic, keyExpr:', keyExpr);
-			}
+		// Generic composite key handling - supports any component with composite keys
+		const keyExpr = e.component.option('keyExpr');
+		const hasCompositeKeyConfig = this.currentGridState?.compositeKeyProperty && Array.isArray(this.currentGridState.compositeKeyProperty);
+		
+		console.log('GRID COMPONENT DEBUG: gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
+		console.log('GRID COMPONENT DEBUG: hasCompositeKeyConfig:', hasCompositeKeyConfig, 'compositeKeyProperty:', this.currentGridState?.compositeKeyProperty);
+		
+		if (Array.isArray(keyExpr) && hasCompositeKeyConfig) {
+			console.log('GRID COMPONENT: Detected composite key mode in content ready handler - keyExpr:', keyExpr);
+			this.handleCompositeKeyContentReady(e, keyExpr, superOnContentReady);
+			return;
+		} else if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER && Array.isArray(keyExpr)) {
+			// Fallback for GT Process that might not have compositeKeyProperty set correctly
+			console.log('GRID COMPONENT: GT Process fallback composite key mode - keyExpr:', keyExpr);
+			this.handleCompositeKeyContentReady(e, keyExpr, superOnContentReady);
+			return;
+		} else {
+			console.log('GRID COMPONENT: Using standard single key mode - keyExpr:', keyExpr);
 		}
 
 		superOnContentReady(e);
@@ -530,18 +536,24 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
 
-		// GT Process composite key handling - ONLY for actual composite keys  
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			const keyExpr = e.component.option('keyExpr');
-			console.log('GRID COMPONENT DEBUG: Selection change - gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
-			
-			if (Array.isArray(keyExpr)) {
-				console.log('GRID COMPONENT: Detected GT Process composite key mode in selection change handler - keyExpr:', keyExpr);
-				this.handleCompositeKeySelectionChange(e, keyExpr);
-				return;
-			} else {
-				console.log('GRID COMPONENT: GT Process using single key mode - falling through to standard selection logic, keyExpr:', keyExpr);
-			}
+		// Generic composite key handling - supports any component with composite keys
+		const keyExpr = e.component.option('keyExpr');
+		const hasCompositeKeyConfig = this.currentGridState?.compositeKeyProperty && Array.isArray(this.currentGridState.compositeKeyProperty);
+		
+		console.log('GRID COMPONENT DEBUG: Selection change - gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
+		console.log('GRID COMPONENT DEBUG: hasCompositeKeyConfig:', hasCompositeKeyConfig, 'compositeKeyProperty:', this.currentGridState?.compositeKeyProperty);
+		
+		if (Array.isArray(keyExpr) && hasCompositeKeyConfig) {
+			console.log('GRID COMPONENT: Detected composite key mode in selection change handler - keyExpr:', keyExpr);
+			this.handleCompositeKeySelectionChange(e, keyExpr);
+			return;
+		} else if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER && Array.isArray(keyExpr)) {
+			// Fallback for GT Process that might not have compositeKeyProperty set correctly
+			console.log('GRID COMPONENT: GT Process fallback composite key mode - keyExpr:', keyExpr);
+			this.handleCompositeKeySelectionChange(e, keyExpr);
+			return;
+		} else {
+			console.log('GRID COMPONENT: Using standard single key selection logic - keyExpr:', keyExpr);
 		}
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
@@ -737,20 +749,23 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!exists) {
 				let rowIndex = -1;
 				
-				// GT Process composite key handling for row index finding
-				if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-					const keyExpr = this.getGridInstance()?.option('keyExpr');
-					if (Array.isArray(keyExpr)) {
-						console.log('GRID COMPONENT: Finding row index with composite key comparison');
-						rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => 
-							this.compareCompositeKeys(row, keyExpr, newSelectedRow.rowKey)
-						);
-					} else {
-						// Standard single key handling for GT Process
-						rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
-					}
+				// Generic composite key handling - supports any component with composite keys
+				const keyExpr = this.getGridInstance()?.option('keyExpr');
+				const hasCompositeKeyConfig = this.currentGridState?.compositeKeyProperty && Array.isArray(this.currentGridState.compositeKeyProperty);
+				
+				if (Array.isArray(keyExpr) && hasCompositeKeyConfig) {
+					console.log('GRID COMPONENT: Finding row index with composite key comparison for generic composite key');
+					rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => 
+						this.compareCompositeKeys(row, keyExpr, newSelectedRow.rowKey)
+					);
+				} else if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER && Array.isArray(keyExpr)) {
+					// Fallback for GT Process that might not have compositeKeyProperty set correctly
+					console.log('GRID COMPONENT: Finding row index with GT Process fallback composite key handling');
+					rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => 
+						this.compareCompositeKeys(row, keyExpr, newSelectedRow.rowKey)
+					);
 				} else {
-					// Standard single key handling for other modules
+					// Standard single key handling for all other cases
 					rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
 				}
 				
@@ -1115,6 +1130,11 @@ export class GridComponent implements OnInit, OnChanges {
 		const uniqueNewRows = newSelectedRows.filter(newRow => 
 			!existingKeys.some(existingKey => this.compareCompositeKeys(newRow.rowData, keyExpr, existingKey))
 		);
+		
+		console.log('GRID COMPONENT: Processing composite key row selection:');
+		console.log('GRID COMPONENT: - newSelectedRows count:', newSelectedRows.length);
+		console.log('GRID COMPONENT: - uniqueNewRows count:', uniqueNewRows.length);
+		console.log('GRID COMPONENT: - existing allSelectedRows count:', allSelectedRows.length);
 		
 		this.currentGridState.allSelectedRows = [...allSelectedRows, ...uniqueNewRows];
 
