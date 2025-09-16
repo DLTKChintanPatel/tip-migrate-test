@@ -689,7 +689,7 @@ public class CorrectiveActionReportService {
         //
         parameters.put("closingAuthor", "T".equals(reportType.getShowAuthor()) ? reportType.getAuthor() : "");
         parameters.put("closingTitle", "T".equals(reportType.getShowAuthTile()) ? reportType.getAuthTitle() : "");
-        parameters.put("closingText", "T".equals(reportType.getShowCloseMtsn()) ? reportType.getCloseText() : "");
+        parameters.put("closingText", "T".equals(reportType.getShowCloseMtsn()) ? reportType.getClosingContent() : new ArrayList<>());
         parameters.put("reportFooter", "T".equals(reportType.getAddPageFooter()) ? reportType.getPageFooterText() : "");
         //
         parameters.put("caNumber", caRecord.getCanumber());
