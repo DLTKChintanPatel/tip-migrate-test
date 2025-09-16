@@ -16,24 +16,22 @@ export type TipPopupGrid = {
     editable?: boolean;
     showCrudButtons?: boolean;
     enableNavigation?: boolean;
-    autoSave?: boolean;
     selectedIndex?: number;
     originalGridData?: any[];
     currentGridData?: any[];
     gridDataEdited?: boolean;
     newGridRecord?: boolean;
     saveDataDisable?: boolean;
-    selectedRecordCopy?: any;
+    selectedRecord?: any;
     gridBackup?: any[];
     editedRecordIndex?: number;
     templates?: { templateName: string; template: string }[];
-    templateNames?: string[];
     createNewRecord?: (context?: any) => any;
-    selectedRowIndex?: number;
-    selectedFieldName?: string;
     personnelIdFieldMapping?: { [gridField: string]: string };
     jobCodeFieldMapping?: { [gridField: string]: string };
     pkFieldName?: string;
+    fieldTransformations?: {[fieldName: string]: (value: any) => any};
+    fieldCssClasses?: {[fieldName: string]: string};
 };
 
 export type TipQaUiElement = {
