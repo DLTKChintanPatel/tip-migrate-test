@@ -27,6 +27,7 @@ export class TipPopupUiElements implements AfterViewInit {
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
+    angularDataService: AngularDataService;
      
     // CRUD Event Emitters
     @Output() addRecordClicked = new EventEmitter<TipQaUiElement>();
@@ -46,6 +47,7 @@ export class TipPopupUiElements implements AfterViewInit {
         this.name = 'tipPopupUi';
         this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
+        this.angularDataService = angularDataService;
     }
 
     ngAfterViewInit(): void {
@@ -174,11 +176,12 @@ export class TipPopupUiElements implements AfterViewInit {
 
     // CRUD Button State Methods
     canAddRecord(gridElement: TipQaUiElement): boolean {
-        return !gridElement.gridPopup?.gridDataEdited;
+        return gridElement.gridPopup?.editable && !gridElement.gridPopup?.gridDataEdited;
     }
 
     canDeleteRecord(gridElement: TipQaUiElement): boolean {
-        return !gridElement.gridPopup?.gridDataEdited &&
+        return gridElement.gridPopup?.editable &&
+               !gridElement.gridPopup?.gridDataEdited &&
                gridElement.gridPopup?.selectedIndex >= 0 &&
                gridElement.gridPopup?.currentGridData?.length > 0;
     }
@@ -224,8 +227,38 @@ export class TipPopupUiElements implements AfterViewInit {
             options.data.personnelId = event.value;
         }
         
+        if (this.element.dataGrid && options.rowIndex !== undefined) {
+            const datagrid = this.element.dataGrid.getGridInstance();
+            this.gridKey = datagrid.getKeyByRowIndex(options.rowIndex);
+        }
         // Set editing flags and update edited record index
         this.setEditingState();
+        const personnelId = event.value;
+        if (personnelId && personnelId.trim() && this.gridKey && this.element.gridPopup?.personnelIdFieldMapping) {
+            const requestDTO = {
+                personnelId: personnelId.trim(),
+                businessUnit: this.angularDataService.getUser().getUserData().businessUnit
+            };
+
+            this.angularDataService.findPersonnelIdList(requestDTO).subscribe({
+                next: (data) => {
+                    if (data && data.personnelIdList && data.personnelIdList.length > 0) {
+                        const selectedRecord = data.personnelIdList[0];
+                        const mapping = this.element.gridPopup.personnelIdFieldMapping;
+                        Object.keys(mapping).forEach(gridField => {
+                            const findFormField = mapping[gridField];
+                            if (selectedRecord[findFormField] !== undefined) {
+                                this.gridKey[gridField] = selectedRecord[findFormField];
+                            }
+                        });
+                        this.setEditingState();
+                    }
+                },
+                error: (error) => {
+                    console.error('Error fetching personnel data:', error);
+                }
+            });
+        }
     }
 
 
