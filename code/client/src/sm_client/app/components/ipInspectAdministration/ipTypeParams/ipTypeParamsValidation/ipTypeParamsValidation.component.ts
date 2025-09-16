@@ -38,6 +38,10 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
                 'invokeTraceabilityControlIp': 'P'
             };
         }
+        // Set default value for warnIpCantComplete dropdown
+        if (!this.domain.selectedListRow.warnIpCantComplete) {
+            this.domain.selectedListRow.warnIpCantComplete = 'P';
+        }
     }
 
     cleanup ( eventType, event ) {

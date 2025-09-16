@@ -1513,7 +1513,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         }
 
-        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+        if(!fromCreateNc && this.inspectionData.ipRec.isSerialized == 'T' && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
             let isValid = true;
             for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
                 if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
@@ -2568,21 +2568,61 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     createNCFromIP () {
         if (this.domain.inspectDetails &&
-            this.domain.inspectDetails.ipTypeObj &&
-            this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
+            this.domain.inspectDetails.ipTypeObj) {
+            
+            const warnParam = this.domain.inspectDetails.ipTypeObj.warnIpCantComplete;
+            
+            // N = No validation/warning required
+            if (warnParam === 'N') {
+                this.continueNcCreate();
+                return;
+            }
+            
             // Do not remove flag from this.completionValidations call
             if (!this.completionValidations(true)) {
-                this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        return;
+                const validationFailures = this.formatValidationFailuresAsList(this.warningMessage);
+                
+                // M = Mandatory validation with Yes/No prompt
+                if (warnParam === 'M') {
+                    const confirmMessage = validationFailures + "\n\n" + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+                    
+                    this.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                        if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.continueNcCreate();
+                        }
+                        // Selecting 'No' cancels NC creation (no action needed)
                     });
-                });
+                }
+                // P = Prevent validation with OK prompt (existing functionality)
+                else if (warnParam === 'P') {
+                    const warningMessage = this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED + "\n\n" + validationFailures;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return; // Selecting 'Ok' cancels NC creation
+                    });
+                }
             } else {
                 this.continueNcCreate();
             }
         } else {
             this.continueNcCreate();
         }
+    }
+
+    formatValidationFailuresAsList(warningMessage: string): string {
+        if (!warningMessage || warningMessage.trim() === '') {
+            return '';
+        }
+        
+        // Split the warning message by double newlines to get individual failures
+        const failures = warningMessage.split('\n\n').filter(msg => msg.trim() !== '');
+        
+        // Format as a bulleted list
+        let formattedList = 'Validation Failures:\n';
+        failures.forEach((failure, index) => {
+            formattedList += `• ${failure.trim()}\n`;
+        });
+        
+        return formattedList;
     }
 
     continueNcCreate() {
