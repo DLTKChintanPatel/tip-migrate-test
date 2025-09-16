@@ -60,11 +60,11 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.as9102DTO;
 import com.tiptech.tipqadatamodel.enums.InspectionRecordColumns;
-import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -3203,6 +3203,10 @@ public class InspectionDAO extends BaseDAO {
         String currentDate = "";
 
         List<SelectDTO> selects = qOptions.getSelects();
+
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if(loadOptions == null) {
             loadOptions = new HashMap<>();

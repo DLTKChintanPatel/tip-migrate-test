@@ -805,7 +805,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     assetCategoryFindFormGridClickOK(rows) {
-        this.findFormData.category = rows[0].caCategory;
+        this.findFormData.category = rows[0].category;
     }
 
     openSupplierFindForm () {

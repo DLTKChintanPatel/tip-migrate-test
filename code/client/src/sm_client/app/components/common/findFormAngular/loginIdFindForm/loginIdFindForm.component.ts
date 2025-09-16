@@ -198,9 +198,10 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
         } else {
             this.additionalParams = null;
         }
-
-        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
-        this.multiSelect = multiSelect ? multiSelect : false;
+        if (this.findFormComponent && this.findFormGridComponent?.dataGrid) {
+            this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
+            this.multiSelect = multiSelect ? multiSelect : false;
+        }
     }
 
     isOkDisable() {

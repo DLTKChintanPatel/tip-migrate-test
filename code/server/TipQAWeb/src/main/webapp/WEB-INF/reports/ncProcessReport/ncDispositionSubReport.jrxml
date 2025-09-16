@@ -210,7 +210,7 @@
 			<textField>
 				<reportElement stretchType="ElementGroupHeight" x="248" y="0" width="302" height="28" uuid="5df363da-1f4a-44d1-878e-039b4f8989fd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{dispositionCode}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{dispositionDesc}]]></textFieldExpression>

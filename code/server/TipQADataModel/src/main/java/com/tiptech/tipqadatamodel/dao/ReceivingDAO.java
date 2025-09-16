@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1034,7 +1035,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".UNITS2 AS UOM2, \n");
         sql.append("  RI_CRITERIA.MIN_DECIMAL_PRECISION AS DECPREC, \n");
         sql.append("  " + riCommCritTable + ".MIN_DECIMAL_PRECISION AS DECPREC2, \n"); // 50
-        sql.append("  RI_NUM_RESULT.MEASUREMENT_TYPE, \n");
+        sql.append("  RI_CRITERIA.MEASUREMENT_TYPE, \n");
         sql.append("  RI_NUM_RESULT.ATTRIBUTE, \n");
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
         sql.append("  RI_NUM_RESULT.FINDING_CODE, \n");
@@ -1427,6 +1428,11 @@ public class ReceivingDAO extends BaseDAO {
         String filterString = "";
         String lockString = "";
         String currentDate = "";
+
+        List<SelectDTO> selects = qOptions.getSelects();
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if(loadOptions == null) {
             loadOptions = new HashMap<>();

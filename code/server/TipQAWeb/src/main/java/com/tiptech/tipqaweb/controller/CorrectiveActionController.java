@@ -1470,7 +1470,6 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaCategoryListResponseDTO getCaCategoryList(@RequestBody CaCategoryListRequestDTO req) {
         CaCategoryListResponseDTO response = null;
-        //this end-point is being called from find-form component tip-asset-category-find-form
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.getCaCategories(req);
