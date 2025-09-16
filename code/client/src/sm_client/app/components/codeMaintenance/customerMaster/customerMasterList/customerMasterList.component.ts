@@ -1,7 +1,6 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {CustomerMasterDomain} from "../customerMaster.domain";
@@ -10,7 +9,7 @@ import {CustomerMasterCommonController} from "../customerMasterCommon.controller
 import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import $log from "hlog";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 
@@ -21,7 +20,6 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerMasterListService: CustomerMasterListService;
     domain: CustomerMasterDomain;
-    gridInfo: CodeMaintenanceGridInfo<GCustomer> = {};
 
     gridContainer: string;
     gridGenericName: string;
@@ -83,11 +81,15 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.customerMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.keyExpr = 'gcustomerPk';
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.paging = {
-            "pageSize": 15
+            "enabled": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -125,22 +127,12 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
                 if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        this.navToTab('generalTab');
-                    }
+                    // Double click - navigate to general tab
+                    this.navToTab('generalTab');
                 } else {
-                    this.clickTimer = setTimeout(() => {
-                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            this.domain.currentSelectedRecord = e.data;
-                            this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.data.gcustomerPk);
-                        }
-                    }, 350);
+                    this.clickTimer = setTimeout(() => {}, 350);
                 }
                 this.lastRowCLickedId = e.rowIndex;
-                this.setRecord(this.domain.currentSelectedRecord);
-                this.changeSelectedRow();
             }
         };
 
@@ -150,6 +142,5 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     changeSelectedRow() : void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 }
