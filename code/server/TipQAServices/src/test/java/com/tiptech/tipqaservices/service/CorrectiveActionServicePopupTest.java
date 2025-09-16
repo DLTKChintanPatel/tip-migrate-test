@@ -10,9 +10,12 @@ import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -51,6 +54,9 @@ class CorrectiveActionServicePopupTest extends BaseServiceTest {
     @Mock
     private TipPopupMapUtilService tipPopupMapUtilService;
 
+    @Mock
+    private ValidationService validationService;
+
     @InjectMocks
     private CorrectiveActionService correctiveActionService;
 
@@ -63,6 +69,18 @@ class CorrectiveActionServicePopupTest extends BaseServiceTest {
         lenient().when(userInfo.getLoginId()).thenReturn("TEST_USER");
         lenient().when(tipPopupMapUtilService.getCommonCaPopupDataFetchMap(any(TipPopupRequestDTO.class)))
                 .thenReturn(new java.util.HashMap<>());
+        // Mock ValidationService methods
+        ResultAndMessage successResult = new ResultAndMessage();
+        successResult.setIsSuccessful(true);
+        successResult.setMessage("");
+        lenient().when(validationService.validatePersonnelId(anyString(), eq(ValidationType.NullAllow)))
+                .thenReturn(successResult);
+        lenient().when(validationService.validatePersonnelId(anyString(), eq(ValidationType.Validation)))
+                .thenReturn(successResult);
+        lenient().when(validationService.validateJobCode(anyString(), anyString(), eq(ValidationType.NullAllow)))
+                .thenReturn(successResult);
+        lenient().when(validationService.validateJobCode(anyString(), anyString(), eq(ValidationType.Validation)))
+                .thenReturn(successResult);
     }
 
     @Nested
@@ -330,6 +348,7 @@ class CorrectiveActionServicePopupTest extends BaseServiceTest {
             witness.setDeptNum("DEPT001");
             witness.setPhoneNum("555-1234");
             witness.setJobCode("JOB001");
+            witness.setBusinessUnit("TEST_BU");
             return witness;
         }
 

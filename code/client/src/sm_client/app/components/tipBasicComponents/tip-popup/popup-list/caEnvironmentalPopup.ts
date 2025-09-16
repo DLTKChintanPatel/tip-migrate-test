@@ -19,6 +19,14 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
         let dataSource = self.currentPopupData;
         let dataSourceName = "currentPopupData";
         let isReadOnly = self.screenIsViewOnly;
+        let personnelFieldMapping = {
+            "personnelId": "personnelId", 
+            "firstname": "firstname", 
+            "lastname": "lastname", 
+            "workShift": "workShift", 
+            "jobCode": "jobCode",
+            "deptNum": "deptNum"
+        };
         let elementList: TipQaUiElement[] = [
             {
                 "id":                   "lineItemNumber",
@@ -51,21 +59,17 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                 "subElements":          [
                     {
                         "id":                   "personnelId",
-                        "elementType":          "tippopupsearchableinputwithdescription",
+                        "elementType":          "tippopupsearchableinput",
                         "displayLabelID":       "PERSONNEL_ID",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "personnelId",
+                        "maxlength":            50,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "ngClickEvent":         self.openPersonnelIdFindForm.bind(self, {
-                            "personnelId": "personnelId", 
-                            "firstname": "firstname", 
-                            "lastname": "lastname", 
-                            "workShift": "workShift", 
-                            "jobCode": "jobCode"
-                        }),
+                        "ngBlurEvent":          self.onPersonnelIdBlur.bind(self, personnelFieldMapping),
+                        "ngClickEvent":         self.openPersonnelIdFindForm.bind(self, personnelFieldMapping),
                         "cssClass":             "col-sm-6 tip-pop-up-box-width-130px form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-4 margin-b-10",
@@ -81,6 +85,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSourceName":       dataSourceName,
                         "dropdownselection":    "genderList",
                         "bindValue":            "gender",
+                        "maxlength":            1,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-6",
@@ -92,10 +97,12 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "WORK_SHIFT",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "dropdownselection":    "workShiftList",
                         "bindValue":            "workShift",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         "cssClass":             "col-sm-6 tip-pop-up-box-width-130px form-control",
                         "cssClassLabel":        "col-sm-6",
@@ -107,11 +114,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "DEPARTMENT_NUMBER",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "deptNum",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -121,16 +130,18 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "JOB_CODE",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "jobCode",
                         "bindValue2":           "jobCodeDesc",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         "ngClickEvent":         self.openJobCodeFindForm.bind(self, {
                             "jobCode": "jobCode", 
                             "jobCodeDesc": "jobCodeDesc"
                         }),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10",
                         "iconPosition":         "icon-position-5"
@@ -144,8 +155,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "firstname",
+                        "maxlength":            80,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -159,7 +171,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "dateOfIncident",
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -172,8 +184,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "lastname",
+                        "maxlength":            80,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -183,11 +196,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "INCIDENT_LOCATION",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "incidentLocation",
+                        "maxlength":            35,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -201,7 +216,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "dateOfBirth",
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -211,11 +226,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "EQUIPMENT_INVOLVED",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "equipmentInvolved",
+                        "maxlength":            30,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     }
@@ -237,8 +254,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedBy",
+                        "maxlength":            50,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -251,8 +269,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedByPhoneNum",
+                        "maxlength":            25,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -262,11 +281,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "DEPARTMENT_NUMBER",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedByDeptNum",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -280,7 +301,7 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "dateReported",
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     }
@@ -302,8 +323,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedTo",
+                        "maxlength":            50,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -316,8 +338,9 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedToPhoneNum",
+                        "maxlength":            25,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -327,11 +350,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "DEPARTMENT_NUMBER",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedToDeptNum",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     },
@@ -341,16 +366,18 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "displayLabelID":       "JOB_CODE",
                         "isVisible":            true,
                         "isReadOnly":           isReadOnly,
+                        "isCapitalized":        true,
                         "dataSource":           dataSource,
                         "dataSourceName":       dataSourceName,
                         "bindValue":            "reportedToJobCode",
                         "bindValue2":           "reportedToJobCodeDesc",
+                        "maxlength":            20,
                         "ngChangeEvent":        self.dataModified.bind(self),
                         "ngClickEvent":         self.openJobCodeFindForm.bind(self, {
                             "jobCode": "reportedToJobCode", 
                             "jobCodeDesc": "reportedToJobCodeDesc"
                         }),
-                        "cssClass":             "col-sm-6 form-control",
+                        "cssClass":             "col-sm-6 tip-pop-up-box-width-220px form-control",
                         "cssClassLabel":        "col-sm-5",
                         "cssClassParent":       "col-sm-6 margin-b-10",
                         "iconPosition":         "icon-position-5"
@@ -370,18 +397,17 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "isVisible":            true,
                         "gridPopup": {
                             "resultsPropertyName": "caEnvironmentWitnessList",
-                            "getGridColumns": getWitnessGridColumns,
-                            "editable": true,
+                            "getGridColumns": (lang) => getWitnessGridColumns(lang, isReadOnly),
+                            "editable": !isReadOnly,
                             "showCrudButtons": true,
                             "enableNavigation": true,
-                            "autoSave": true,
                             "selectedIndex": 0,
                             "originalGridData": [],
                             "currentGridData": [],
                             "gridDataEdited": false,
                             "newGridRecord": false,
                             "saveDataDisable": true,
-                            "selectedRecordCopy": null,
+                            "selectedRecord": null,
                             "editedRecordIndex": -1,
                             "createNewRecord": (self: TipPopupComponent) => ({
                                 personnelId: '',
@@ -403,7 +429,13 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                                 "jobCode": "jobCode",
                                 "jobCodeDesc": "jobCodeDesc"
                             },
-                            "pkFieldName": "caEnvironmentWitnessPk"
+                            "pkFieldName": "caEnvironmentWitnessPk",
+                            "fieldTransformations": {
+                                "deptNum": (value) => value ? value.toUpperCase() : ''
+                            },
+                            "fieldCssClasses": {
+                                "deptNum": "uppercase"
+                            }
                         }
                     }
                 ]
@@ -414,47 +446,65 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
     }
 }
 
-function getWitnessGridColumns(lang: Map<string, string>): TipGridColumn[] {
+function getWitnessGridColumns(lang: Map<string, string>, isReadOnly: boolean = false): TipGridColumn[] {
     return [
         {
             "alignment": 'center',
             "dataField": 'personnelId',
             "caption": lang['PERSONNEL_ID'],
-            "allowEditing": true,
+            "allowEditing": !isReadOnly,
             "editCellTemplate": 'personnelIdEditTemplate',
             "cellTemplate": "personnelIdViewTemplate",
+            "editorOptions": {
+                "maxLength": 50
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'firstname',
             "caption": lang['FIRST_NAME'],
-            "allowEditing": true
+            "allowEditing": !isReadOnly,
+            "editorOptions": {
+                "maxLength": 80
+            }
         },
         {
             "alignment": 'center',
-            "dataField": 'lastname', 
+            "dataField": 'lastname',
             "caption": lang['LAST_NAME'],
-            "allowEditing": true
+            "allowEditing": !isReadOnly,
+            "editorOptions": {
+                "maxLength": 80
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'deptNum',
             "caption": lang['DEPARTMENT_NUMBER'],
-            "allowEditing": true
+            "allowEditing": !isReadOnly,
+            "editorOptions": {
+                "maxLength": 20
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'phoneNum',
             "caption": lang['PHONE_NUMBER'],
-            "allowEditing": true
+            "allowEditing": !isReadOnly,
+            "editorOptions": {
+                "maxLength": 25
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'jobCode',
             "caption": lang['JOB_CODE'],
-            "allowEditing": true,
+            "allowEditing": !isReadOnly,
             "editCellTemplate": 'jobCodeEditTemplate',
             "cellTemplate": "jobCodeViewTemplate",
+            "editorOptions": {
+                "maxLength": 20
+            }
         }
     ];
 }

@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Correct } from "../../common/dataservice/domain/correct.model";
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { CorrectiveActionResponseDTO } from "../../common/dataservice/dto/correctiveActionResponseDTO.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
@@ -127,6 +128,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
 	addedNewLine: boolean;
     topicSubscribers: any[] = [];
     popupCodeSetupData: PopupSetupResponseDTO;
+    workShiftList: BasicDropdownElement[];
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
@@ -178,6 +180,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
+        this.workShiftList = null;
         this.processEnabled = false;
     }
 
@@ -202,6 +205,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
         this.popupCodeSetupData = null;
+        this.workShiftList = null;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
