@@ -1843,7 +1843,7 @@ class BaseComponentController {
                 return;
             }
             if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.uiRouter.stateService.go('app.riskmanagement.rskList');
                 return;
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {

@@ -925,7 +925,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -967,7 +967,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1014,7 +1014,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2082,7 +2082,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2124,7 +2124,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2171,7 +2171,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = 'app.riskmanagement.rskList';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })

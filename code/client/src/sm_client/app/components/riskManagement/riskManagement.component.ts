@@ -341,7 +341,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.riskmanagement.rsklist");
+                    this.uiRouter.stateService.go("app.riskmanagement.rskList");
                 }
             }
         });
@@ -360,7 +360,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.uiRouter.stateService.go('app.riskmanagement.rskList');
             }
         });
     }

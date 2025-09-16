@@ -5088,7 +5088,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPageMatch('RSKfrmRskProcess1114'),
                                         "name":       lang.RISK_MANAGEMENT,
-                                        "url":        "app.riskmanagement.rsklist",
+                                        "url":        "app.riskmanagement.rskList",
                                         "parentName": "app.riskmanagement",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskProcess1114 ? this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType : "N"
                                     }
