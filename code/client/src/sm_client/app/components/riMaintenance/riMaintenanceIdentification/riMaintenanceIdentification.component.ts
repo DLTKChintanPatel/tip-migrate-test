@@ -220,6 +220,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.isSupplierFieldReadOnly().then(() => {
                 this.initializeRiIdentificationFields(!this.domain.isRecordSaving, true);
             	this.domain.isRecordSaving = false;
+            }).catch((error) => {
+                console.error('Error in isSupplierFieldReadOnly:', error);
+                this.initializeRiIdentificationFields(!this.domain.isRecordSaving, true);
+                this.domain.isRecordSaving = false;
             })
         });
        
@@ -286,6 +290,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
             if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
                 this.isSupplierFieldReadOnly().then(() => {
+                    this.initializeRiIdentificationFields(!this.domain.recordNew, true);
+                }).catch((error) => {
+                    console.error('Error in isSupplierFieldReadOnly:', error);
                     this.initializeRiIdentificationFields(!this.domain.recordNew, true);
                 })
             }
@@ -3466,7 +3473,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     isSupplierFieldReadOnly(): Promise<void> {
         let checkPONumber = !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec) && !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)
-        && !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber) ;
+        && !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber) && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
+        && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0);
         if(checkPONumber) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -3483,6 +3491,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                         this.supplierFieldReadOnly = true;
                     }
                 }
+            }).catch(error => {
+                console.error('Error validating PO in isSupplierFieldReadOnly:', error);
+                // Set default state and continue
+                this.supplierFieldReadOnly = false;
+                return Promise.resolve();
             })
         } else {
             return Promise.resolve();

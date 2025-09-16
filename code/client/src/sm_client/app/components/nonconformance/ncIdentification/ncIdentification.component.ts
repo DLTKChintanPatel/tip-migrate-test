@@ -1849,27 +1849,20 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.domain.isNcCreateInit) {
             if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
                 && this.partInfo && this.partInfo.traceByLotCode === 'T'
-                && this.domain.ncType.invokeTraceControl != 'N'
                 && !isNullOrEmpty(this.ncRecord.workOrder)
                 && !isNullOrEmpty(this.ncRecord.lotCode)) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        let element = {
-                            "serialNumber": null,
-                            "lotCode":      this.ncRecord.lotCode,
-                            "dateCode":     null,
-                            "heatCode":     null,
-                            "quantity":     this.ncRecord.ncQtyNc,
-                            "transactSn":   0
-                        };
-                        this.traceByLotGridData = [];
-                        this.traceByLotGridData.push(element);
-                        this.workOrderLotInteg = true;
-                        this.assignTracebility();
-                    } else {
-                        this.assignTracebility();
-                    }
-                });
+                let element = {
+                    "serialNumber": null,
+                    "lotCode":      this.ncRecord.lotCode,
+                    "dateCode":     null,
+                    "heatCode":     null,
+                    "quantity":     this.ncRecord.ncQtyNc,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData = [];
+                this.traceByLotGridData.push(element);
+                this.workOrderLotInteg = true;
+                this.assignTracebility();
             } else {
                 this.assignTracebility();
             }
@@ -2241,7 +2234,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": [],
-                    "quantity":              -1,
+                    "quantity":              this.ncRecord.ncLotQty,
                     "serialPattern":         this.serialPattern,
                     "moduleType":            'NC',
                     "businessUnit":          this.userData.businessUnit
@@ -5913,8 +5906,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openBinLocationFindForm(): void {
         this.binLocationFindForm.loadComponent().then(element => {
-            // NO way to send location in migrated implementation.
-            // openBinLocationFindForm(this, this.ncRecord.ncLocation);
+            // Pass location code to filter bin locations based on USE_LOC_TO_BIN_LOC_REL
+            element.locationCode = this.ncRecord.ncLocation;
             element.showFindForm();
         });
     }
@@ -8050,6 +8043,42 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
             });
+        }
+        
+        // Check for bin location auto-population when location code changes
+        this.checkLocationToBinLocationAutoPopulation(locateCode);
+    }
+    
+    private checkLocationToBinLocationAutoPopulation(locateCode: string): void {
+        // Only check if location code is provided
+        if (!isNullOrEmptyString(locateCode)) {
+            // Get related bin locations for this location code to check auto-population
+            let binLocationParams = {
+                locationCode: locateCode,
+                binLocationCode: '',
+                binLocationCodeDesc: ''
+            };
+            
+            this.angularDataService.findBinLocList(binLocationParams).subscribe(binData => {
+                if (binData && binData.list) {
+                    // If exactly one bin location is related, auto-populate it
+                    if (binData.list.length === 1) {
+                        this.ncRecord.binLocationCode = binData.list[0].binLocationCode;
+                        this.dataModified();
+                    } else if (binData.list.length === 0) {
+                        // If no related bin locations found, clear bin location field
+                        this.ncRecord.binLocationCode = '';
+                        this.dataModified();
+                    }
+                    // If multiple bin locations exist, leave bin location field as-is for user selection
+                }
+            });
+        } else {
+            // If location code is cleared, clear bin location as well
+            if (!isNullOrEmptyString(this.ncRecord.binLocationCode)) {
+                this.ncRecord.binLocationCode = '';
+                this.dataModified();
+            }
         }
     }
 

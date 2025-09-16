@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -3563,10 +3564,10 @@ public class DMDocumentDAO extends BaseDAO {
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
-// TODO
-//        if (selects != null && selects.size() > 0) {
-//            paginationUtilDAO.updateEnumWithCustomFields(selects);
-//        }
+
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
@@ -3821,24 +3822,22 @@ public class DMDocumentDAO extends BaseDAO {
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
             i++;
-            dto.setProjectDesc((String) item[i]);
+            dto.setProjectDesc((String) item[i++]);
 
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if (!selects.isEmpty()) {
-                int z = 80;
                 for ( SelectDTO s : selects ) {
-                    z++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[z], dto.getBusinessUnit()));
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i++], dto.getBusinessUnit()));
                     addFields.add(data);
                 }
             }
             dto.setAdditionalFields(addFields);
-            totalCount = ((Number) item[++i]).longValue();
+            totalCount = ((Number) item[i]).longValue();
 
             response.add(dto);
         }

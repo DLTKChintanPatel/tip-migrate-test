@@ -72,13 +72,17 @@ public class SFEQueryService {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
 
         if ("T".equals(req.getqDefault())) {
+            if ("T".equals(req.getSavePublic())) {
+                queryDAO.clearPublicDefaultQueries(session, req.getSecurityGroups(), "SFE_WO", userInfo.getLoginId());
+                queryDAO.clearPublicDefaultQueries(session, req.getSecurityGroups(), "SFE_TI", userInfo.getLoginId());
+            }
             List<String> loginIdList = new ArrayList<>();
             loginIdList.add(userInfo.getLoginId());
             if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
                 loginIdList.addAll(req.getLoginIds());
             }
-            int cnt = queryDAO.clearDefaultQuery(session, loginIdList, "SFE_WO" );
-            cnt += queryDAO.clearDefaultQuery(session, loginIdList, "SFE_TI" );
+            int cnt = queryDAO.clearDefaultQuery(session, loginIdList, "SFE_WO", userInfo.getLoginId());
+            cnt += queryDAO.clearDefaultQuery(session, loginIdList, "SFE_TI", userInfo.getLoginId());
             logger.debug("saveUserQuery cleared: " + Integer.toString( cnt ) );
         }
 
