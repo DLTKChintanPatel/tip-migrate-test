@@ -2,7 +2,7 @@
   Quality Database Modification SQL Script
   Copyright (C) TIP Technologies, Inc. 1989-2025
   mods by: Enosis
-  date: 08/21/2025
+  date: 09/16/2025
   versions: 10.19.6
   issue: 2463498
   desc: Create CA Environmental Health and Safety Popup tables and insert data in G_DLL_FORMS table
@@ -11,7 +11,7 @@
 DECLARE @filename VARCHAR(10);
 DECLARE @res INT;
 DECLARE @ex INT;
-SELECT @filename = 'm250821a';
+SELECT @filename = 'm250916a';
 
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.6';
 IF @res = 1
