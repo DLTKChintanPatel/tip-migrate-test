@@ -34,7 +34,6 @@ import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
 import { UserData } from '../../common/user/user';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -183,8 +182,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
-    gridSettings: any;
-    currentRIIndex: number;
 
     constructor() {
         super();
@@ -483,28 +480,9 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 		this.resetGridStateInfo(this.getKeyName());
     }
 
-    setGridSetting(gridSetting) {
-        this.gridSettings = gridSetting;
-    }
-
-    setSelectedListRow(selectedListRow: any): void {
-        this.currentSelectedRI = selectedListRow;
-		this.setSelectedHeaderRowIndex(this.currentRIIndex);
-    }
-
-    getSelectedListRow(): any {
-            return this.currentSelectedRI;
-    }
-
-    getAllSelectedListRows(): any[] {
-        return super.getAllSelectedListRows();
-    }
-
     getKeyName(): string {
          return this.KEY_NAME;
     }
-
-    
 }
 
 
