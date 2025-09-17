@@ -20,10 +20,12 @@
 
         let isFromEmailLink = hasState && hasBusinessUnit && hasRecordId;
         if (isFromEmailLink) {
+            console.log('Link is from email');
             const emailLinkData = {
                 state: urlParams.get('state'),
                 businessUnit: urlParams.get('businessUnit')
             };
+            
 
             $.ajax('http://localhost:8080/TipQAWeb/sqm/getUser', {
                 method: 'PUT',
@@ -56,6 +58,7 @@
             })
             .catch(function(error) {
                 console.log('User not authenticated or session expired - proceeding with auth flow');
+                console.log('Error From getUser: ' + error);
                 proceedWithAuthorizeFlow();
             });
         } else {
