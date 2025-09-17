@@ -11946,6 +11946,14 @@ public class NonconformanceService {
         List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList = request.getNcDeviceHistoryPopupList();
 
         for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (!isNullorEmpty(ncDeviceHistoryPopup.getInvestAssignedTo())) {
+                ResultAndMessage loginIdValidation = validationService.validateLoginidBum(ncDeviceHistoryPopup.getInvestAssignedTo(), ncDeviceHistoryPopup.getBusinessUnit(), ValidationType.NullAllow);
+                if (!loginIdValidation.isSuccessful) {
+                    BaseDTO errorResponse = new BaseDTO();
+                    errorResponse.setMessage("ENTER_VALID_VARIABLE:ASSIGNED_TO");
+                    return errorResponse;
+                }
+            }
             NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist = new NcDeviceHistoryPopupHist();
             ncDeviceHistoryPopup.setRevision(this.getNextRevisionForNcDeviceHistoryPopup(ncDeviceHistoryPopup));
             ncDeviceHistoryPopup.setDateModified(dateUtils.getCurrentUTCDate());
