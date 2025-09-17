@@ -67,7 +67,7 @@
                                     <select id="gtTypeSelect" class="form-control" style="width: 85px; display: inline-block !important;" 
                                         [disabled]="userData.consolidatedSecurityGroup.allowCombAccessToTooltypes != 'T'" 
                                         [(ngModel)]="queryBuilderConfig.addCol.gtTypeStockroom.gtType"
-                                        (ngModelChange)="changeGTAssetType()">
+                                        (ngModelChange)="onAssetTypeFilterChange()">
                                         <option *ngFor="let x of queryBuilderConfig.addCol.gtTypeStockroom.gtTypeList" [value]="x">
                                             {{x}}
                                         </option>
