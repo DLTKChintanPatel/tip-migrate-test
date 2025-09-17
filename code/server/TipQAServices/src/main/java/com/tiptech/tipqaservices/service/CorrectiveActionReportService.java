@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentPopup;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentWitness;
 import com.tiptech.tipqadatamodel.domain.CaGenericPop1;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaMarineLocationPopup;
@@ -51,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaApprReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaConclusionPopupReportDTO;
+import com.tiptech.tipqadatamodel.dto.CaEnvironmentPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaGenericPop1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
@@ -2440,6 +2443,8 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue())) {
                 updateReportDateAndRadioFields(popupResponseDTO.getCaMarineLocationPopupList());
                 popupReportDTOList = this.prepareCaMarineLocationPopupForReport(popupResponseDTO.getCaMarineLocationPopupList());
+            } else if(popupId.equals(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue())) {
+                popupReportDTOList = this.prepareCaEnvironmentalPopupForReport(popupResponseDTO.getCaEnvironmentPopupList(), popupResponseDTO.getCaEnvironmentWitnessList());
             }
 
             if(!ListUtils.isListNullOrEmpty(popupReportDTOList)) {
@@ -2516,6 +2521,35 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             caMarineLocationPopup.setPortCentStarbFrameValForReport(propertyMap.get(caMarineLocationPopup.getPortCentStarbFrame()));
             caMarineLocationPopup.setDateModifiedForReport(formatDateToStringWithoutTime(dateUtils.convertToBuTimeZone(caMarineLocationPopup.getDateModified(), buTimeZoneId)));
         }
+    }
+
+    private List<PopupReportData> prepareCaEnvironmentalPopupForReport(List<CaEnvironmentPopup> caEnvironmentPopupList, List<CaEnvironmentWitness> caEnvironmentWitnessList) {
+        List<PopupReportData> popupReportDTOList = new ArrayList<>();
+        if(!ListUtils.isListNullOrEmpty(caEnvironmentPopupList)) {
+            for(CaEnvironmentPopup caEnvironmentPopup : caEnvironmentPopupList) {
+                CaEnvironmentPopupReportDTO reportDTO = new CaEnvironmentPopupReportDTO();
+                PropertyHelper.copyProperties(caEnvironmentPopup, reportDTO);
+                if(caEnvironmentPopup.getDateOfBirth() != null) {
+                    Date dateOfBirth = dateUtils.convertToBuTimeZone(caEnvironmentPopup.getDateOfBirth(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                    reportDTO.setDateOfBirth(new SimpleDateFormat("MM/dd/yyyy").format(dateOfBirth));
+                }
+                if(caEnvironmentPopup.getDateOfIncident() != null) {
+                    Date dateOfIncident = dateUtils.convertToBuTimeZone(caEnvironmentPopup.getDateOfIncident(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                    reportDTO.setDateOfIncident(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateOfIncident));
+                }
+                if(caEnvironmentPopup.getDateReported() != null) {
+                    Date dateReported = dateUtils.convertToBuTimeZone(caEnvironmentPopup.getDateReported(), timeZoneConvertService.getBusinessUnitTimeZoneID());
+                    reportDTO.setDateReported(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateReported));
+                }
+                reportDTO.setCaEnvironmentWitnessList(caEnvironmentWitnessList);
+                popupReportDTOList.add(reportDTO);
+            }
+        } else {
+            CaEnvironmentPopupReportDTO emptyPopup = new CaEnvironmentPopupReportDTO();
+            emptyPopup.setCaEnvironmentWitnessList(caEnvironmentWitnessList);
+            popupReportDTOList.add(emptyPopup);
+        }
+        return popupReportDTOList;
     }
 
     public HashMap<String, String> buildPropertyMap() {
