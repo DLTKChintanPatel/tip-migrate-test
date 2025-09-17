@@ -65,6 +65,7 @@ class TipPopupMapUtilServiceTest extends BaseServiceTest {
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue());
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue());
         }
 
         @Test
@@ -138,6 +139,7 @@ class TipPopupMapUtilServiceTest extends BaseServiceTest {
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_CONCLUSION_POPUP.getValue());
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue());
         }
 
         @Test
