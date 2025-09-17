@@ -525,7 +525,7 @@ public class ReportService {
         return response;
     }
 
-   public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+    public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
@@ -553,6 +553,7 @@ public class ReportService {
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
         return generateZipReport(reportToWriteList, reportName, businessUnit, true);
     }
+
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit, boolean createSubFolder) throws  Throwable  {
         if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList()) && isNull(reportToWriteList.get(0).getAttachmentResponseList())) {
             return reportToWriteList.get(0).getReportResponse();
@@ -641,6 +642,7 @@ public class ReportService {
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
          return getAttachmentListForReport(grp, businessUnit, "RI");
     }
+
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
@@ -835,6 +837,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
+
     @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
@@ -850,7 +853,10 @@ public class ReportService {
                     }
                     buildCustomResults(busUnit, rec, dto, module);
                     if (!StringHelper.isNullorEmpty(dto.getHtml())) {
-                        if("textarea".equals(rec.getElementType())){
+                        if("textarea".equals(rec.getElementType()) || "attachmentbarWithTextarea".equals(rec.getElementType())) {
+                            String text = StringHelper.filterMemoTextForPdf(StringHelper.filterHtmlAddBodyHtml(dto.getHtml()));
+                            dto.setMemoContent(utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text)));
+                            // next line is for backward compatibility
                             dto.setHtml(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getHtml())));
                         }
                         customData.add(dto);
