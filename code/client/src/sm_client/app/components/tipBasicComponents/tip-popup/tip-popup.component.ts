@@ -151,7 +151,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         let params: TipPopupRequestResponseDTO = this.prepareParamsForOkFunction();
                         this.tipPopupService.saveTipPopupData(params).subscribe(data => {
                             if (data.message) {
-                                this.showWarningMessage(data.message);
+                                let errorMessage = this.processValidationMessage(data.message);
+                                this.showWarningMessage(errorMessage);
                             } else {
                                 hideModal('#tipPopupModal');
                             }
@@ -1019,6 +1020,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             }
         }
         return Promise.resolve(true);
+    }
+
+    processValidationMessage(message: string): string {
+        // Handle field validation message replacement
+        if (message.includes('ENTER_VALID_VARIABLE:')) {
+            const fieldKey = message.split(':')[1];
+            return this.getVariMessage('ENTER_VALID_VARIABLE').replace('%1%', this.getVariMessage(fieldKey));
+        }
+        return message;
     }
 }
 
