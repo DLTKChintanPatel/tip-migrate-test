@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="identSubReport" pageWidth="595" pageHeight="842" columnWidth="535" columnSpacing="20" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="identSubReport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -32,20 +32,27 @@
 	<field name="custom3" class="java.util.List"/>
 	<field name="custom4" class="java.util.List"/>
 	<detail>
-		<band height="25" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="4" width="552" height="19" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="555" height="20" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="27" splitType="Stretch">
+		<band height="20" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{custom1} != null && $F{custom1}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="3" width="552" height="23" uuid="24b762df-e459-48ec-9996-b96fb356818a"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="555" height="20" uuid="24b762df-e459-48ec-9996-b96fb356818a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
 			</subreport>
