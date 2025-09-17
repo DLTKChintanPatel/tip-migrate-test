@@ -253,13 +253,19 @@ export function getFirstTinyMCEEditorHtmlElement() {
 
 export function shouldRemoveSpanElementIfRedundant(id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
     let needToRemoveSpan: boolean = false;
+
+    // Only remove spans that are duplicates within the same save operation
+    // Both modules Manufacturing Plan > Specific Instruction and Work Instructions already prevent duplicates at add-time via isDuplicateDataSegment()
     if(alreadyMarkedRedundantIds.includes(id)) {
         needToRemoveSpan = true;
     } else {
-        let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
-        if(!lodash.isEmpty(correspondingElInCustomArray)) {
-            needToRemoveSpan = true;
-        }
+        //Commenting this code as customDataCaptureView contains all the data segments before they are saved 
+        //this code is removing the legitimate segments even when they are not duplicates
+        //Application handles duplicates on data segment find form's click ok event
+        //  let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
+        // if(!lodash.isEmpty(correspondingElInCustomArray)) {
+        //     needToRemoveSpan = true;
+        // }
     }
     return needToRemoveSpan;
 }
