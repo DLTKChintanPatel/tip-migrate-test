@@ -602,7 +602,9 @@ public class ReceivingDAO extends BaseDAO {
         if(!isNull(riRecord) && !isNullorEmpty(riRecord.getCustomerNumber())) {
             List<String> buList = businessUnitDAO.getBusinessUnitList(businessUnit);
             GCustomer gCustomer = customerDAO.getCustomerRecord(riRecord.getCustomerNumber(), buList);
-            riRecord.setCustomerName(gCustomer.getCustomerName());
+            if(!isNull(gCustomer)) {
+                riRecord.setCustomerName(gCustomer.getCustomerName());
+            }
         }
 
         return riRecord;
