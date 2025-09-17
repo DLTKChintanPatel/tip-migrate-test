@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqaservices.util.CustomDataAttachmentCollector;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CheckboxAndSectionHeaderTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataCalculationTypeDTO;
@@ -1232,6 +1233,7 @@ public class ReportService {
                             fileNames.add(attachmentResponse.getFilename());
                         }
                         textBoxAndAttachmentTypeDTO.setFileNames(fileNames);
+                        collectCustomDataAttachmentGroup(attachmentRequest);
                     }
                 } catch (SQLException ex) {
                     logger.error(ex.getMessage(), ex);
@@ -1239,15 +1241,9 @@ public class ReportService {
             }
         }
 
-        
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
-            String memoText = memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml();
-            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoText));
-        } else {
-            if (!isNull(customData) && !isNull(customData.getTextValue())) {
-                textBoxAndAttachmentTypeDTO.setTextBoxValue(customData.getTextValue());
-            }
+            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
 
         textBoxAndAttachmentTypeDTOList.add(textBoxAndAttachmentTypeDTO);
@@ -1796,7 +1792,6 @@ public class ReportService {
             return null;
         }
 
-
         List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
                 stepSn,
                 0L,
@@ -1806,22 +1801,7 @@ public class ReportService {
                 null
         );
 
-
-        if ((customDataList == null || customDataList.isEmpty()) && !"specificInstructions".equals(screenName)) {
-            customDataList = customElementDAO.getSnCustomElementsData(
-                    stepSn,
-                    0L,
-                    List.of(elementId),
-                    businessUnit,
-                    "specificInstructions",
-                    null
-            );
-        }
-
-
-        SnCustomData result = (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
-        
-        return result;
+        return (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
     }
 
     /**
@@ -1850,5 +1830,26 @@ public class ReportService {
         }
 
         return propertyMap;
+    }
+
+    // Custom data attachment collection is now handled by CustomDataAttachmentCollector utility class
+    public void startCollectingCustomDataAttachments() {
+        CustomDataAttachmentCollector.initializeCollection();
+    }
+
+    public void setCurrentStepForCustomDataCollection(Long stepOrder) {
+        CustomDataAttachmentCollector.setCurrentStep(stepOrder);
+    }
+
+    public List<AttachmentRequestDTO> getCollectedCustomDataAttachmentsForStep(Long stepOrder) {
+        return CustomDataAttachmentCollector.getAttachmentsForStep(stepOrder);
+    }
+
+    public void clearCollectedCustomDataAttachments() {
+        CustomDataAttachmentCollector.clearAll();
+    }
+
+    private void collectCustomDataAttachmentGroup(AttachmentRequestDTO attachmentRequest) {
+        CustomDataAttachmentCollector.collectAttachment(attachmentRequest);
     }
 }

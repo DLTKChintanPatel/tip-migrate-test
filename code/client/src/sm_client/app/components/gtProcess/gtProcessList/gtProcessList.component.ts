@@ -878,7 +878,55 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.gtData.gtype = gtData.gtype;
         this.domain.gtData.stockroom = gtData.stockroom;
         this.domain.gtProcessListGridData = [];
+        
+        // Update the filtered stock room list based on selected asset type
+        this.updateStockRoomOptions();
+        
         this.navigateToState("app.gtprocess.gtprocesslist", {}, true);
+    }
+
+    /**
+     * Handles Asset Type selection change to filter Stock Room options dynamically
+     * This is called directly when only the Asset Type dropdown changes
+     */
+    onAssetTypeChange(gtData: any) {
+        // Update the Asset Type in the domain data if needed
+        if (gtData && gtData.gtype !== undefined) {
+            this.addCol.gtTypeStockroom.gtType = gtData.gtype;
+        }
+        this.updateStockRoomOptions();
+    }
+
+    /**
+     * Updates the stock room options based on the currently selected asset type
+     * to show only valid Asset Type + Stock Room combinations
+     */
+    updateStockRoomOptions() {
+        if (this.gtStockRoomList && this.addCol && this.addCol.gtTypeStockroom) {
+            const selectedAssetType = this.addCol.gtTypeStockroom.gtType;
+            
+            if (selectedAssetType && selectedAssetType !== '') {
+                // Filter stock rooms that are valid for the selected asset type
+                const validStockRooms = this.gtStockRoomList
+                    .filter(item => item.gtype === selectedAssetType)
+                    .map(item => item.stockRoom);
+                    
+                // Remove duplicates and add empty option
+                const uniqueStockRooms = ['', ...Array.from(new Set(validStockRooms))];
+                
+                // Update the stock room list in the query builder config
+                this.addCol.gtTypeStockroom.stockroomList = uniqueStockRooms;
+                
+                // If the currently selected stock room is not valid for the new asset type, clear it
+                if (this.addCol.gtTypeStockroom.stockroom && 
+                    !validStockRooms.includes(this.addCol.gtTypeStockroom.stockroom)) {
+                    this.addCol.gtTypeStockroom.stockroom = '';
+                }
+            } else {
+                // If no asset type is selected, show all stock rooms
+                this.addCol.gtTypeStockroom.stockroomList = this.stockroomList;
+            }
+        }
     }
 
     clearChoices() {
