@@ -49,6 +49,29 @@
 		</div>
 </div>
 
+<div *ngIf="element.elementType == 'tippopupsearchableinputwithdescription' && element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
+			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<span [hidden]="!element.isRequired" class="required">*</span>
+		</div>
+		<div >
+			<input id="{{element.id}}" class="{{element.cssClass}}" [ngStyle]="element.cssStyle" type="text" maxlength="{{element.maxlength}}" 
+				[ngModel]="getFormattedDisplayValue(element)" 
+				(ngModelChange)="onFormattedValueChange($event, element)"
+				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired, 'tip-red-background': element.isImportant}"
+				(focus)="onFormattedInputFocus(element); helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"
+				(blur)="onFormattedInputBlur(element, $event)"
+				[readonly]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)" autocomplete="off" 
+				name="{{element.id}}" [attr.list]="element.id+'MRUList'"/>
+			<span [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ><i class="glyphicon glyphicon-info-sign"></i></span>
+			<span class="col-sm-1" [ngClass]="element.iconPosition ?  element.iconPosition : 'tip-pop-up-icon-position-1'" (click)="!element.isReadOnly && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent && element.ngClickEvent($event, element)" 	
+			(mousedown)="!element.isReadOnly && element.ngMouseDownEvent && element.ngMouseDownEvent($event, element)"
+				*ngIf="element.showSearch === undefined || element.showSearch === null || element.showSearch" 
+				style="pointer-events: auto;cursor:pointer;">
+				<i class="fa fa-ellipsis-v"></i></span>
+		</div>
+</div>
+
 <div *ngIf="element.elementType == 'tippopupcheckbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
 		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
@@ -242,7 +265,12 @@
 	<fieldset class="scheduler-border" class="{{element.cssClassFieldset}}">
 		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
 		<div *ngFor="let subElement of element.subElements">
-			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+			<tip-popup-ui-elements [lang]="lang" [element]="subElement"
+				(addRecordClicked)="addRecordClicked.emit($event)"
+				(deleteRecordClicked)="deleteRecordClicked.emit($event)"
+				(saveRecordClicked)="saveRecordClicked.emit($event)"
+				(cancelRecordClicked)="cancelRecordClicked.emit($event)">
+			</tip-popup-ui-elements>
 		</div>
 	</fieldset>			
 </div>
@@ -430,3 +458,104 @@
 		</div>
 	</div>
 </div>
+
+<div *ngIf="element.elementType == 'grid' && element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
+	<div class="row" style="margin-bottom: 10px;">
+		<div class="col-md-12">
+			<div class="text-center">
+				<span *ngIf="element.gridPopup?.enableNavigation">
+					<button class="btn" [disabled]="!allowFirst(element)" (click)="firstRecord(element)" [attr.title]="lang.BEGINNING">
+						<i class="glyphicon glyphicon-step-backward noMargin"></i>
+					</button>
+					<button class="btn" [disabled]="!allowPrev(element)" (click)="prevRecord(element)" [attr.title]="lang.BACK">
+						<i class="glyphicon glyphicon-backward noMargin"></i>
+					</button>
+					<button class="btn" [disabled]="!allowNext(element)" (click)="nextRecord(element)" [attr.title]="lang.FORWARD">
+						<i class="glyphicon glyphicon-forward noMargin"></i>
+					</button>
+					<button class="btn" [disabled]="!allowLast(element)" (click)="lastRecord(element)" [attr.title]="lang.END">
+						<i class="glyphicon glyphicon-step-forward noMargin"></i>
+					</button>
+				</span>
+				<span *ngIf="element.gridPopup?.showCrudButtons">
+					<button id="{{element.id}}AddButton" class="btn" title="{{lang.ADD}}" [disabled]="!canAddRecord(element)" (click)="addRecord(element)">
+						<i class="glyphicon glyphicon-plus noMargin"></i>
+					</button>
+					<button id="{{element.id}}DeleteButton" class="btn" title="{{lang.DELETE}}" [disabled]="!canDeleteRecord(element)" (click)="deleteRecord(element)">
+						<i class="glyphicon glyphicon-minus noMargin"></i>
+					</button>
+					<button id="{{element.id}}SaveButton" class="btn" title="{{lang.SAVE}}" [disabled]="!canSaveRecord(element)" (click)="saveRecord(element)">
+						<i class="glyphicon glyphicon-ok noMargin"></i>
+					</button>
+					<button id="{{element.id}}CancelButton" class="btn" title="{{lang.CANCEL}}" [disabled]="!canCancelRecord(element)" (click)="cancelRecord(element)">
+						<i class="glyphicon glyphicon-remove noMargin"></i>
+					</button>
+				</span>
+			</div>
+		</div>
+	</div>
+	<tip-grid
+		[gridConfig]="element.gridConfig"
+		[results]="element.gridPopup.originalGridData"
+		[lang]="lang"
+		[templates]="[
+			{templateName: 'personnelIdViewTemplate', template: personnelIdViewTemplate},
+			{templateName: 'personnelIdEditTemplate', template: personnelIdEditTemplate},
+			{templateName: 'jobCodeViewTemplate', template: jobCodeViewTemplate},
+			{templateName: 'jobCodeEditTemplate', template: jobCodeEditTemplate}
+        ]"
+	>
+	</tip-grid>
+</div>
+
+<ng-template #personnelIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+           *ngIf="element.gridPopup?.editable"
+		   (click)="openPersonnelIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #personnelIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.personnelId"  [inputAttr]="{'style': 'text-transform: lowercase'}"  
+        	(onValueChanged)="onPersonnelIdValueChanged($event, options)" 
+		></dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+           *ngIf="element.gridPopup?.editable"
+           (click)="openPersonnelIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #jobCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <span *ngIf="options.data.jobCodeDesc; else jobCodeOnly">
+            {{options.value | uppercase}} - {{options.data.jobCodeDesc}}
+        </span>
+        <ng-template #jobCodeOnly>
+            {{options.value | uppercase}}
+        </ng-template>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+           *ngIf="element.gridPopup?.editable"
+		   (click)="openJobCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #jobCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.jobCode"  [inputAttr]="{'style': 'text-transform: uppercase'}"  
+        	(onValueChanged)="onJobCodeValueChanged($event, options)" 
+		></dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+           *ngIf="element.gridPopup?.editable"
+           (click)="openJobCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-personnel-id-find-form [lang]="lang" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-job-code-find-form [lang]="lang" *ngIf="jobCodeFindForm.componentLoaded" (onOkClicked)="jobCodeFindFormGridClickOK($event)"></tip-job-code-find-form>
