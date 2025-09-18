@@ -2398,7 +2398,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         let params: NonconformanceGetRequestDTO = {
             "loginId":      this.userData.loginId,
-            "businessUnit": this.ncLineItem.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "ncsn":         this.ncLineItem.childDocNcsn
         };
         return firstValueFrom(this.nonconformanceService.getNcRecord(params)).then(data => {
@@ -2438,5 +2438,9 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+    }
+
+    isPopupRequiredIdn(): boolean{
+        return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
     }
 }

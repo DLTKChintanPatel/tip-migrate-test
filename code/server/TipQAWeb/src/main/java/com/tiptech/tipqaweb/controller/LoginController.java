@@ -3,6 +3,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.domain.MessageJob;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -30,11 +32,13 @@ import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
+import com.tiptech.tipqaservices.service.LoggedInUsersService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqaweb.security.TipUser;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -123,6 +127,9 @@ public class LoginController {
 
     @Autowired
     private UserSettingsService userSettingsService;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     private SecurityContextRepository securityContextRepository =
             new HttpSessionSecurityContextRepository();
@@ -286,7 +293,7 @@ public class LoginController {
             login.setLoginId(username);
             login.setPassword(password); 
             login.setRemoteHost(request.getRemoteHost());
-            
+            login.setSignOutFromOtherDevice(userLoginRequestDTO.getSignOutFromOtherDevice());
             //If module id doesn't work in request then default it to SQM for now
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""), request.getSession().getId());
@@ -294,6 +301,11 @@ public class LoginController {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""), request.getSession().getId());
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice()) {
+                    record NotificationPayload(String sessionId, String action) {}
+                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), "signout");
+                    pushNotificationService.publish("signout", payload);
+                }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                EncryptionPassPhraseGenerator encryptionPassPhraseGenerator = new EncryptionPassPhraseGenerator();
                 String passphrase = encryptionPassPhraseGenerator.generatePassPhraseForCurrentSession();
@@ -832,4 +844,5 @@ public class LoginController {
     public ResponseEntity<String> samlLogout() {
         return new ResponseEntity<>("Success", HttpStatus.OK);
     }
+
 }

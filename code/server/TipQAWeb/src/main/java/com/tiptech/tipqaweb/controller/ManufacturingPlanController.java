@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
@@ -526,7 +527,7 @@ public class ManufacturingPlanController {
     public ManufacturingPlanResponseDTO getManufacturingPlan(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
         ManufacturingPlanResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSfeProcess822"};
         try {
             if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -900,7 +901,7 @@ public class ManufacturingPlanController {
     }
     
     @RequestMapping(value ="gd/getManufacturingPlanForDashBoard", method = RequestMethod.PUT)
-    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody BaseRequestDTO request) {
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody MfgPlanforDashboardRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};

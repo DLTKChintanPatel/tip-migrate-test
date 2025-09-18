@@ -108,50 +108,52 @@ public class AuditDAO extends BaseDAO{
     @Autowired
     PaginationUtilDAO paginationUtilDAO;
 
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Data types verified from AmRecord.java domain entity
     private static enum AuditListCoulmns {
-        supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
-        siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE")),
-        auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE")),
-        amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN")),
-        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE")),
-        dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED")),
-        dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED")),
-        auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS")),
-        supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
-        project(Map.of("dbName", "AM_RECORD", "columnName1", "PROJECT")),
-        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
-        location(Map.of("dbName", "AM_RECORD", "columnName1", "LOCATION")),
-        factoryCode(Map.of("dbName", "AM_RECORD", "columnName1", "FACTORY_CODE")),
-        passFail(Map.of("dbName", "AM_RECORD", "columnName1", "PASS_FAIL")),
-        inspBy(Map.of("dbName", "AM_RECORD", "columnName1", "INSP_BY")),
-        inspByName(Map.of("dbName", "AC_IDS4", "columnName1", "FIRSTNAME","aliasName1" ,"F4", "columnName2", "LASTNAME", "aliasName2","L4")), // F4 & L4
-        assignedTo(Map.of("dbName", "AM_RECORD", "columnName1" , "ASSIGNED_TO")),
-        assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1", "F1", "columnName2", "LASTNAME", "aliasName2", "L1")), // F1 & L1
-        auditTypeRev(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE_REV")),
-        toBeAudited(Map.of("dbName", "AM_RECORD", "columnName1", "TO_BE_AUDITED")),
-        toBeAuditedName(Map.of("dbName", "AC_IDS3", "columnName1", "FIRSTNAME" , "aliasName1", "F3", "columnName2", "LASTNAME", "aliasName2", "L3")), // F3 & L3
-        customerNumber(Map.of("dbName", "AM_RECORD", "columnName1", "CUSTOMER_NUMBER")),
-        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
-        auditPerformedBy(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_PERFORMED_BY")),
-        auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
-        summary(Map.of("dbName", "AM_RECORD", "columnName1", "SUMMARY")),
-        scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS")),
-        auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED")),
-        whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED")),
-        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED")),
-        businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
-        revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION")),
-        programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE")),
-        pcntPassed(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_PASSED")),
-        totalPassed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_PASSED")),
-        totalFailed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_FAILED")),
-        pcntMaxWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_MAX_WEIGHTED")),
-        totalScore(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_SCORE")),
-        totalPossible(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POSSIBLE")),
-        totalWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_WEIGHTED")),
-        totalPosWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POS_WEIGHTED")),
-        whoModified(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_MODIFIED"));
+        supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER", "dataType", "string")),
+        siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE", "dataType", "string")),
+        auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE", "dataType", "string")),
+        amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN", "dataType", "number")),
+        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE", "dataType", "date", "skipDateConversion", "true")),
+        dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED", "dataType", "date")),
+        dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED", "dataType", "date")),
+        auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS", "dataType", "string")),
+        supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME", "dataType", "string")),
+        project(Map.of("dbName", "AM_RECORD", "columnName1", "PROJECT", "dataType", "string")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
+        location(Map.of("dbName", "AM_RECORD", "columnName1", "LOCATION", "dataType", "string")),
+        factoryCode(Map.of("dbName", "AM_RECORD", "columnName1", "FACTORY_CODE", "dataType", "string")),
+        passFail(Map.of("dbName", "AM_RECORD", "columnName1", "PASS_FAIL", "dataType", "string")),
+        inspBy(Map.of("dbName", "AM_RECORD", "columnName1", "INSP_BY", "dataType", "string")),
+        inspByName(Map.of("dbName", "AC_IDS4", "columnName1", "FIRSTNAME","aliasName1" ,"F4", "columnName2", "LASTNAME", "aliasName2","L4", "dataType", "string")), // F4 & L4
+        assignedTo(Map.of("dbName", "AM_RECORD", "columnName1" , "ASSIGNED_TO", "dataType", "string")),
+        assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1", "F1", "columnName2", "LASTNAME", "aliasName2", "L1", "dataType", "string")), // F1 & L1
+        auditTypeRev(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE_REV", "dataType", "number")),
+        toBeAudited(Map.of("dbName", "AM_RECORD", "columnName1", "TO_BE_AUDITED", "dataType", "string")),
+        toBeAuditedName(Map.of("dbName", "AC_IDS3", "columnName1", "FIRSTNAME" , "aliasName1", "F3", "columnName2", "LASTNAME", "aliasName2", "L3", "dataType", "string")), // F3 & L3
+        customerNumber(Map.of("dbName", "AM_RECORD", "columnName1", "CUSTOMER_NUMBER", "dataType", "string")),
+        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME", "dataType", "string")),
+        auditPerformedBy(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_PERFORMED_BY", "dataType", "string")),
+        auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2", "dataType", "string")), //F2 &
+        summary(Map.of("dbName", "AM_RECORD", "columnName1", "SUMMARY", "dataType", "string")),
+        scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS", "dataType", "string")),
+        auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED", "dataType", "string")),
+        whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED", "dataType", "string")),
+        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED", "dataType", "date", "skipDateConversion", "true")),
+        businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION", "dataType", "number")),
+        programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE", "dataType", "string")),
+        pcntPassed(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_PASSED", "dataType", "number")),
+        totalPassed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_PASSED", "dataType", "number")),
+        totalFailed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_FAILED", "dataType", "number")),
+        pcntMaxWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_MAX_WEIGHTED", "dataType", "number")),
+        totalScore(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_SCORE", "dataType", "number")),
+        totalPossible(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POSSIBLE", "dataType", "number")),
+        totalWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_WEIGHTED", "dataType", "number")),
+        totalPosWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POS_WEIGHTED", "dataType", "number")),
+        whoModified(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_MODIFIED", "dataType", "string")),
+        dateModified(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_MODIFIED", "dataType", "date"));
 
         private  Map<String, String> auditlistColumnIndicator;
 

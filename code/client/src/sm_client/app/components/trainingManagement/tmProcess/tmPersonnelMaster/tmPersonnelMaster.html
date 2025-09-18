@@ -29,16 +29,16 @@
     <div class="row">
         <div class="col-md-3 col-sm-10">
             <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_ID}}" >{{vari[0].PERSONNEL_ID}}</label>
-            <input id='tmPersonnelMaster1' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.currentSelectedRecord.personnelId"
+            <input id='tmPersonnelMaster1' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.currentRecord.personnelId"
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:0')">
         </div>
         <div class="col-md-6 col-sm-12">
-            <input id='tmPersonnelMaster2' type="text" maxlength="60" style="margin-top: 19px;" class="form-control" [(ngModel)]="domain.currentSelectedRecord.pisn"
+            <input id='tmPersonnelMaster2' type="text" maxlength="60" style="margin-top: 19px;" class="form-control" [(ngModel)]="domain.currentRecord.pisn"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-12">
             <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
-            <input id='tmPersonnelMaster3' type="text" maxlength="3" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+            <input id='tmPersonnelMaster3' type="text" maxlength="3" class="form-control" [(ngModel)]="domain.currentRecord.businessUnit"
                 readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6a8f12d1cf68320167d6c43c09ead02fac71b357155f1b6cfab7aec124a54d49:1')">
         </div>
     </div>

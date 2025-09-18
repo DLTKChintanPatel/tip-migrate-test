@@ -3108,6 +3108,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setCustom1(Objects.toString(queryResult[19], null));
         serialNum.setCustom2(Objects.toString(queryResult[20], null));
         serialNum.setCustom3(Objects.toString(queryResult[21], null));
+        serialNum.setTransType(Objects.toString(queryResult[6], null));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,

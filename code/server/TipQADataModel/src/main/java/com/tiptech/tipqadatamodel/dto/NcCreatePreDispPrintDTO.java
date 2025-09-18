@@ -2,7 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
-import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
+import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop8;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcPopup;
 import com.tiptech.tipqadatamodel.domain.NcWorkCenterPopup;
-import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop7;
 
 import java.util.List;
@@ -18,8 +17,8 @@ import java.util.List;
 public class NcCreatePreDispPrintDTO {
     private String letter;
     private List<SubassyComponentPartInfoDTO> subassyInfo;
-    private String descriptionText1;
-    private String descriptionText2;
+    private List<MemoTextForReportDTO> ncDescriptionContent;
+    private List<MemoTextForReportDTO> investigationContent;
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private String traceableItems;
@@ -41,7 +40,10 @@ public class NcCreatePreDispPrintDTO {
     private String defectLocation;
     private String parentDocumentModule;
     private String parentDocumentSN;
+    private boolean showCauseCode;
+    private boolean showPreDisp;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private Long popupId;
     private List<NcPopup> ncPredispPopup2List;
     private List<NcPopup> ncPredispPopup4List;
     private List<NcPopup> ncPredispPopup1List;
@@ -49,20 +51,16 @@ public class NcCreatePreDispPrintDTO {
     private List<NcPopup> ncPredispPopup3List;
     private List<NcMarineLocationPopup> ncMarineLocationPopupList;
     private List<NcGenericPop13> ncGenericPop13List;
-    private Long popupId;
-    private boolean showCauseCode;
-    private boolean showPreDisp;
     private List<NcGenericPop6> ncGenericPop6List;
     private List<NcGenericPop5ReportDTO> ncGenericPop5ReportDTOList;
     private List<NcGenericPop7> ncGenericPop7List;
-
     private List<NcGenPop1PrintReportDTO> ncGenPopup1List;
     private List<NcGenericPop10> ncPredispPop9List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
-
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
+    private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
 
     public String getLetter() {
         return letter;
@@ -80,20 +78,20 @@ public class NcCreatePreDispPrintDTO {
         this.subassyInfo = subassyInfo;
     }
 
-    public String getDescriptionText1() {
-        return descriptionText1;
+    public List<MemoTextForReportDTO> getNcDescriptionContent() {
+        return ncDescriptionContent;
     }
 
-    public void setDescriptionText1(String descriptionText1) {
-        this.descriptionText1 = descriptionText1;
+    public void setNcDescriptionContent(List<MemoTextForReportDTO> ncDescriptionContent) {
+        this.ncDescriptionContent = ncDescriptionContent;
     }
 
-    public String getDescriptionText2() {
-        return descriptionText2;
+    public List<MemoTextForReportDTO> getInvestigationContent() {
+        return investigationContent;
     }
 
-    public void setDescriptionText2(String descriptionText2) {
-        this.descriptionText2 = descriptionText2;
+    public void setInvestigationContent(List<MemoTextForReportDTO> investigationContent) {
+        this.investigationContent = investigationContent;
     }
 
     public List<String> getAttachmentNames1() {
@@ -420,5 +418,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
+    }
+
+    public List<NcDeviceHistoryPopup> getNcDeviceHistoryPopupList() {
+        return ncDeviceHistoryPopupList;
+    }
+
+    public void setNcDeviceHistoryPopupList(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        this.ncDeviceHistoryPopupList = ncDeviceHistoryPopupList;
     }
 }

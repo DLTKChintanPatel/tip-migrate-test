@@ -12,10 +12,12 @@ import java.util.List;
  * @author Dhaivat
  */
 public class CriteriaDetailReportDTO {
-    private List<LabelValuePairDTO> criteriaDetail;        
-    private String descriptionText1;    
-    private String descriptionText2;    
-    private List<String> attachmentNames1;	
+    private List<LabelValuePairDTO> criteriaDetail;
+    private String descriptionText1;
+    private String descriptionText2;
+    private List<MemoTextForReportDTO> descriptionContent1;
+    private List<MemoTextForReportDTO> descriptionContent2;
+    private List<String> attachmentNames1;
     private List<String> attachmentNames2;
 
     public List<LabelValuePairDTO> getCriteriaDetail() {
@@ -57,6 +59,20 @@ public class CriteriaDetailReportDTO {
     public void setAttachmentNames2(List<String> attachmentNames2) {
         this.attachmentNames2 = attachmentNames2;
     }
-    
-    
+
+    public List<MemoTextForReportDTO> getDescriptionContent1() {
+        return descriptionContent1;
+    }
+
+    public void setDescriptionContent1(List<MemoTextForReportDTO> descriptionContent1) {
+        this.descriptionContent1 = descriptionContent1;
+    }
+
+    public List<MemoTextForReportDTO> getDescriptionContent2() {
+        return descriptionContent2;
+    }
+
+    public void setDescriptionContent2(List<MemoTextForReportDTO> descriptionContent2) {
+        this.descriptionContent2 = descriptionContent2;
+    }
 }

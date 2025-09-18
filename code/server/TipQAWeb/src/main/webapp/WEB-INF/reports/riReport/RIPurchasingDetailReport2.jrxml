@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RIPurchasingDetailReport2" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.771561000000001"/>
 	<property name="ireport.x" value="0"/>
@@ -11,14 +11,43 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="headerNotes" class="java.lang.String"/>
-	<field name="lineNotes" class="java.lang.String"/>
+	<field name="headerNotesContent" class="java.util.List"/>
+	<field name="lineNotesContent" class="java.util.List"/>
 	<field name="attList" class="java.util.ArrayList"/>
 	<field name="clauseList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="140" splitType="Stretch">
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="25" uuid="0bc7f567-523d-4675-b60d-ced4d38cbf03">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="4" y="22" width="549" height="19" backcolor="#A1A1A1" uuid="298ad49f-d779-4570-81d1-dabc7b207a1a"/>
+				<reportElement positionType="Float" mode="Opaque" x="175" y="2" width="165" height="22" backcolor="#A1A1A1" uuid="9c0a05bf-0639-4b7f-9ef2-84b887709c73">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Purchasing Detail"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="55" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="20" backcolor="#A1A1A1" uuid="298ad49f-d779-4570-81d1-dabc7b207a1a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box>
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -31,39 +60,40 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Purchase Order Line Notes"]]></textFieldExpression>
 			</textField>
-			<rectangle>
-				<reportElement x="4" y="3" width="549" height="17" uuid="0bc7f567-523d-4675-b60d-ced4d38cbf03"/>
-			</rectangle>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="179" y="4" width="160" height="18" backcolor="#A1A1A1" uuid="9c0a05bf-0639-4b7f-9ef2-84b887709c73">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="13" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Purchasing Detail"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="4" y="41" width="549" height="20" isRemoveLineWhenBlank="true" uuid="ee26ef88-a39e-4fc8-9011-b6ba5457fe9c"/>
-				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{lineNotes}]]></textFieldExpression>
-			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="4" y="61" width="549" height="36" isRemoveLineWhenBlank="true" uuid="3b3b977e-0362-4773-b757-15188191039a"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{lineNotesContent}!= null && !$F{lineNotesContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{lineNotesContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="555" height="20" isRemoveLineWhenBlank="true" uuid="3b3b977e-0362-4773-b757-15188191039a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RIAttachementReport.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="4" y="99" width="549" height="19" backcolor="#A1A1A1" uuid="31066993-d263-47dc-a86c-a4885b1b1d95"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="20" backcolor="#A1A1A1" uuid="31066993-d263-47dc-a86c-a4885b1b1d95">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box leftPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0"/>
@@ -76,20 +106,17 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Purchase Order Header Notes"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="4" y="118" width="549" height="20" isRemoveLineWhenBlank="true" uuid="dea964da-114d-4ed3-bce1-c8cb6ae6191e"/>
-				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{headerNotes}]]></textFieldExpression>
-			</textField>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" uuid="bfcc563d-fe5b-4a61-bb81-f453438ba952">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{headerNotesContent}!= null && !$F{headerNotesContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{headerNotesContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="70">
 			<rectangle>

@@ -231,15 +231,26 @@ public class UtilService {
                         if((tag.contains("width") || tag.contains("height"))) {
                             int imageWidth = 0;
                             int imageHeight = 0;
-                            int widthIdx = tag.indexOf("width");
-                            int heightIdx = tag.indexOf("height");
-                            if(widthIdx != -1) {
-                                String widthTxt = tag.substring(widthIdx + 7);
-                                imageWidth = Math.round(Float.parseFloat(widthTxt.substring(0, widthTxt.indexOf("px"))));
+                            
+                            // Use regex to extract width and height values more robustly
+                            try {
+                                java.util.regex.Pattern widthPattern = java.util.regex.Pattern.compile("width\\s*=\\s*[\"']?([0-9]+)(?:px)?[\"']?", java.util.regex.Pattern.CASE_INSENSITIVE);
+                                java.util.regex.Matcher widthMatcher = widthPattern.matcher(tag);
+                                if (widthMatcher.find()) {
+                                    imageWidth = Integer.parseInt(widthMatcher.group(1));
+                                }
+                            } catch (Exception e) {
+                                logger.warn("Failed to parse width from tag: " + tag, e);
                             }
-                            if(heightIdx != -1) {
-                                String heightTxt = tag.substring(heightIdx + 8);
-                                imageHeight = Math.round(Float.parseFloat(heightTxt.substring(0, heightTxt.indexOf("px"))));
+                            
+                            try {
+                                java.util.regex.Pattern heightPattern = java.util.regex.Pattern.compile("height\\s*=\\s*[\"']?([0-9]+)(?:px)?[\"']?", java.util.regex.Pattern.CASE_INSENSITIVE);
+                                java.util.regex.Matcher heightMatcher = heightPattern.matcher(tag);
+                                if (heightMatcher.find()) {
+                                    imageHeight = Integer.parseInt(heightMatcher.group(1));
+                                }
+                            } catch (Exception e) {
+                                logger.warn("Failed to parse height from tag: " + tag, e);
                             }
 
                             //Resize buffered image to match spc inst html img
@@ -259,6 +270,8 @@ public class UtilService {
                 } catch (Exception ex) {
                     System.out.println("Error generating image from HTML : " + ex.getMessage());
                     logger.error("Error generating image from HTML : ", ex);
+                    // Skip image processing and continue with report generation
+                    startIndex = matcher.end();
                 }
             } else if (customElementId != null) {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(customElementId));

@@ -207,6 +207,8 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         ncProcessReport.setShowBlankWd("F");
         ncProcessReport.setShowDisposition("T");
         ncProcessReport.setShowCreatePre("T");
+        // Set pageHeaderMtsn to trigger getMemoText call
+        ncProcessReport.setPageHeaderMtsn(1001L);
         
         // Verify the object is properly set up
         assert ncProcessReport.getNcRptIntExt() != null : "ncRptIntExt should not be null";

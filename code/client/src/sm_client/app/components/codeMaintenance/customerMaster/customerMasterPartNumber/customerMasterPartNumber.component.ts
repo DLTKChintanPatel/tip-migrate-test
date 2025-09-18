@@ -48,7 +48,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     gridListGenericName: string;
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
-    
+
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
 
@@ -534,6 +534,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         gridConfig.columns = this.customerMasterPartNumberService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.keyExpr = 'gcustomerPartsPk';
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -548,6 +549,10 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData && e.selectedRowsData.length > 0) {
+                this.selectedPartNumber = e.selectedRowsData[0];
+                this.selectedPartNumberIndex = this.partNumberDataObj.findIndex(partNumber => partNumber.gcustomerPartsPk == this.selectedPartNumber.gcustomerPartsPk);
+            }
             this.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
@@ -566,48 +571,78 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     //navigation
+    private updatePartNumberState() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        setTimeout(() => {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            if (selectedKeys.length > 0) {
+                this.selectedPartNumber = this.partNumberDataObj.find(item => item.gcustomerPartsPk == selectedKeys[0]);
+                this.selectedPartNumberIndex = this.partNumberDataObj.findIndex(partNumber => partNumber.gcustomerPartsPk == selectedKeys[0]);
+            }
+        }, 10);
+    }
+
     prevPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex > 0) {
-            this.selectedPartNumberIndex--;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return;
+
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        if (currentIndex > 0) {
+            dataGrid.selectRowsByIndexes([currentIndex - 1]);
+            this.updatePartNumberState();
         }
     }
 
     nextPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex < this.partNumberDataObj.length - 1) {
-            this.selectedPartNumberIndex++;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return;
+
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        let totalRows = dataGrid.getVisibleRows().length;
+        if (currentIndex >= 0 && currentIndex < totalRows - 1) {
+            dataGrid.selectRowsByIndexes([currentIndex + 1]);
+            this.updatePartNumberState();
         }
     }
 
     firstPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
-            this.selectedPartNumberIndex = 0;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        if (dataGrid.getVisibleRows().length > 0) {
+            dataGrid.selectRowsByIndexes([0]);
+            this.updatePartNumberState();
         }
     }
 
     lastPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
-            this.selectedPartNumberIndex = this.partNumberDataObj.length - 1;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let visibleRows = dataGrid.getVisibleRows();
+        if (visibleRows.length > 0) {
+            dataGrid.selectRowsByIndexes([visibleRows.length - 1]);
+            this.updatePartNumberState();
         }
     }
 
     allowPrevPart() {
-        return (this.selectedPartNumberIndex > 0);
+        if (!this.dataGrid) return false;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return false;
+        return dataGrid.getRowIndexByKey(selectedKeys[0]) > 0;
     }
 
     allowNextPart() {
-        let result = false;
-        if (this.partNumberDataObj) {
-            result = (this.selectedPartNumberIndex < (this.partNumberDataObj.length - 1));
-        }
-        return result;
+        if (!this.dataGrid) return false;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return false;
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        return currentIndex >= 0 && currentIndex < dataGrid.getVisibleRows().length - 1;
     }
 
     setParamOnError() {
@@ -616,9 +651,9 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     changeSelectedRow() {
+        if (!this.selectedPartNumber || !this.dataGrid) return;
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.selectedPartNumber], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.getCurrentRecordIndex(), this.domain.getCurrentSelectedRecord());
+        dataGrid.selectRows([this.selectedPartNumber.gcustomerPartsPk], false);
     }
 
     findPart() {

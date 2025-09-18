@@ -36,7 +36,8 @@
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)"
                 (clearQuery)="clearGtQuery()"
-                (assetTypeChanged)="changeGTAssetType($event)">
+                (assetTypeChanged)="changeGTAssetType($event)"
+                (assetTypeFilterChanged)="onAssetTypeChange($event)">
             </tip-query-builder>
         </div>
         <div style="clear: both;"></div>
@@ -46,7 +47,8 @@
             <tip-grid 
                 [gridContainer]="gtProcessGridContainer"
                 [gridConfig]="gtProcessGridConfig"
-                [results]="domain.gtProcessListGridData"
+                [results]="gtProcessListGridCustomStore"
+                [currentGridState]="domain.gridStateInfo"
                 [stateGenericName]="gtProcessGenericName"
                 [lang]="vari[0]"
                 [gridHelper]="gtProcessGridHelper">

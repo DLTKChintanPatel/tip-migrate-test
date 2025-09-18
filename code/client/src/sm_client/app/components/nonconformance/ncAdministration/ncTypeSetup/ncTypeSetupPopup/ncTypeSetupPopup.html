@@ -13,6 +13,30 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
+            <label>{{ vari[0].IDENTIFICATION }}</label>
+        </div>
+        <div class="col-md-3">
+            <select id='ncTypeSetupPopupDropdownIdn' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.ncType.typeIdnPopup" (ngModelChange)="popupModified()">
+                <option *ngFor="let option of popupListforIDN" [ngValue]="option.dllFormSn">{{option.formDesc}}</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button id='ncPopUpButtonIdn' class="btn btn-primary btn-md" type="button" name="button"
+                [disabled]="!domain.ncType.typeIdnPopup"
+                (click)="clickPreviewPopUp(domain.ncType.typeIdnPopup, domain.ncType.frcCmpltIdnPop)">{{vari[0].PREVIEW}}</button>
+        </div>
+        <div class="col-md-2">
+            <input id='ncTypeSetupPopupIdn1' type="checkbox" [(ngModel)]="domain.ncType.frcCmpltIdnPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isSetupIdnPopDisabled()" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-2">
+            <input id='ncTypeSetupPopupIdn2' type="checkbox" [(ngModel)]="domain.ncType.frcDsplyIdnPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isAutoDispalyIdnPopDisabled()" (ngModelChange)="dataModified()">
+        </div>
+        <div class="col-md-1">
+            <input id='ncTypeSetupPopupIdn3' type="checkbox" [(ngModel)]="domain.ncType.printIdnPop" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isSetupIdnPopDisabled()" (ngModelChange)="dataModified()">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-2">
             <label>{{ vari[0].CREATE_PREDISPOSITION }}</label>
         </div>
         <div class="col-md-3">

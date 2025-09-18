@@ -1364,7 +1364,10 @@ public class GtReportsDAO {
         query.setParameter("gtsn", req.getGtsn());
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
-        CertificationLetterDTO response = new CertificationLetterDTO(queryResponse);
+        CertificationLetterDTO response = null;
+        if (!isNull(queryResponse)) {
+            response = new CertificationLetterDTO(queryResponse);
+        }
         return response;
     }
     
