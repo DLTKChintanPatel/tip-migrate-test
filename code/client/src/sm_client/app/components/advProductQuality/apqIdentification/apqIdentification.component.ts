@@ -18,7 +18,7 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -1830,7 +1830,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     (this.apqRecord.apqPo).toUpperCase(),
+            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
             "poLine":       this.apqRecord.apqLn,
             "releaseNum":   this.apqRecord.releaseNum
         };
@@ -1957,7 +1957,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     isValidPo(): Promise<boolean> {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     (this.apqRecord.apqPo).toUpperCase(),
+            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
             "poLine":       this.apqRecord.apqLn,
             "releaseNum":   this.apqRecord.releaseNum
         };
