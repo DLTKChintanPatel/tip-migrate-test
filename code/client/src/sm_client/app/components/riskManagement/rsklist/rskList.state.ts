@@ -6,8 +6,8 @@
 /*
 import { RskListComponent } from "./rskList.component";
 
-  name: "app.riskmanagement.rsklist",
-  url: "/rsklist",
+  name: "app.riskmanagement.rskList",
+  url: "/rskList",
   component: RskListComponent,
   params: {
     "data": null
@@ -20,13 +20,13 @@ import { RskListComponent } from "./rskList.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'rsklist',
-//   loadComponent: () => import('./rsklist.component').then(m => m.RskListComponent),
+//   path: 'rskList',
+//   loadComponent: () => import('./rskList.component').then(m => m.RskListComponent),
 //   canActivate: [AuthGuard]
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsklist'])
+// this.router.navigate(['/rskList'])
 // 
 // Legacy compatibility via NavigationService:
 // this.router.navigate([this.convertStateToRoute('rskList')])

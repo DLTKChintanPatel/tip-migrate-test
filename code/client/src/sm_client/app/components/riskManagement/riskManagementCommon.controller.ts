@@ -903,7 +903,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState);
-                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rsklist" ) )
+                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rskList" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockRsk( this.getRecordLockedInCurrentSession() );
                 }

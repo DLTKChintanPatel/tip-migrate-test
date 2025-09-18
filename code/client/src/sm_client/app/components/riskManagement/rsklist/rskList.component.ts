@@ -15,7 +15,7 @@ import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicCompone
 import {  RiskManagementDomain, RskProcessQueryParams } from "src/sm_client/app/components/riskManagement/riskManagement.domian";
 import { RiskManagementService } from "src/sm_client/app/components/riskManagement/riskManagement.svc";
 import { RiskManagementCommonController } from "src/sm_client/app/components/riskManagement/riskManagementCommon.controller";
-import { RskListService } from "src/sm_client/app/components/riskManagement/rsklist/rskList.svc";
+import { RskListService } from "src/sm_client/app/components/riskManagement/rskList/rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
