@@ -63,7 +63,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     isReload: boolean;
     sfeRO:boolean;
     moduleType:string= "appliesToIpCriteria";
-    showInspectionText:boolean;
     validatingSkillLevel:boolean;
     validationData: any;
     validatingSkillLevelValue:any;
@@ -212,7 +211,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
-        this.showInspectionText = true;
         this.validationData = null;
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
@@ -2595,12 +2593,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     // }
 
     expandIPInspectGrid() {
-        this.showInspectionText = false;
         this.dataGrid?.getGridInstance().option('height', 750);
     }
 
     shrinkIPInspectGrid() {
-        this.showInspectionText = true;
         this.dataGrid?.getGridInstance().option('height', 500);
     }
 
