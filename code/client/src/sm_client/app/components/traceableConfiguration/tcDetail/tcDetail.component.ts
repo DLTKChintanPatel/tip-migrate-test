@@ -169,7 +169,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     warningMessage2: string;
     warningMessageYesNo3: string;
     snBOMUpperList: any[];
-    showInspectionText: boolean;
     upperLevelUidForm: any;
     adminDrawerView: TipQaUiElement[];
     upperLevelView: TipQaUiElement[] = [];
@@ -4826,12 +4825,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     expandIPInspectGrid() {
-        this.showInspectionText = false;
         this.tcLowerLevelGrid.getGridInstance().option('height', 750);
     }
 
     shrinkIPInspectGrid() {
-        this.showInspectionText = true;
         this.tcLowerLevelGrid.getGridInstance().option('height', 500);
     }
 
