@@ -46,6 +46,7 @@ public class NcDeviceHistoryPopup extends DomainBase {
     private String isCommentsRevised;
     private String complaintCode;
     private String complaintDesc;
+    private String dateModifiedForReport;
     @JsonIgnore
     private List<MemoTextForReportDTO> commentsContent;
  
@@ -207,5 +208,13 @@ public class NcDeviceHistoryPopup extends DomainBase {
 
     public void setCommentsContent(List<MemoTextForReportDTO> commentsContent) {
         this.commentsContent = commentsContent;
+    }
+
+    public String getDateModifiedForReport() {
+        return dateModifiedForReport;
+    }
+
+    public void setDateModifiedForReport(String dateModifiedForReport) {
+        this.dateModifiedForReport = dateModifiedForReport;
     }
 }
