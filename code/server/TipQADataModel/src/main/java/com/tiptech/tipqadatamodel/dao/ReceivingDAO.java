@@ -1081,7 +1081,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
-        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2 \n");
+        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n");
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 112
