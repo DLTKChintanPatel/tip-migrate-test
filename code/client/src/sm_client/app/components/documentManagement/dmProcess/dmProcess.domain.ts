@@ -21,7 +21,7 @@ import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/sup
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED" | "SET_SCREEN_VIEW_ONLY";
 
 
 @Injectable({
@@ -208,46 +208,36 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         this.loginIdGridData = [];
         this.defaultContacts = [];
 
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
-        };
-
-        this.copyDmData = null;
+        this.setDmData({});
         this.initGridStateInfo();
     }
 
     clearDmData(): void {
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
+        this.dmData = this.getDefaultDmData();
+    }
+
+    getDefaultDmData(): ExtendedDmData {
+        return {
+            dmRecord:     {},
+            approvals:    [],
+            childDocs:    [],
+            customers:    [],
+            suppliers:    [],
+            items:        [],
+            releasedList: [],
+            history:      [],
+            keyword:      [],
+            dmType:       {}
         };
     }
 
     setDmData(data: ExtendedDmData): void {
-        this.dmData = data;
-        if (!this.dmData.dmType) {
-            this.dmData.dmType = {}; 
-        }
-        this.copyDmData = lodash.cloneDeep(data);
+        // Merge defaults with incoming data, replacing null/undefined with defaults
+        this.dmData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
+            return srcValue ?? objValue;
+        });
+
+        this.copyDmData = lodash.cloneDeep(this.dmData);
     }
 
     //for when only certain screens are updated and not all data is returned

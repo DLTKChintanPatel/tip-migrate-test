@@ -199,7 +199,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            self.domain.resetToolCriteria();
+            // Refresh grid data from domain (which should have current record's data)
+            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
+            self.loadInspectionData();
             self.tipSharedService.uiRouter.stateService.go("app.gtprocess.gtprocesstoolcriteria",{},{"reload": "app.gtprocess.gtprocesstoolcriteria"});
         } );
     }

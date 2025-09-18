@@ -472,7 +472,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
-        this.ncRecord = this.ncData.ncRecord;
+        this.ncRecord = this.ncData.ncRecord ?? {};
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
         this.oldCaValues.clear();
@@ -496,9 +496,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
+        this.activate();
         setTimeout(() => {
             this.dataLoading = false;
             if(isFromChildNc) {
@@ -5874,7 +5872,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkPopupDataCompleted(): Promise<void> {
         return new Promise((resolve,reject) => {
-            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.ncType.typePrePopup == TIP_POPUP_IDS.NC_PREDISP_POPUP_7 ? this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP') : null)) {
+            if (this.ncType.typePrePopup == TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP && this.isPopupRequiredIdn()) {
+                if (this.ncRecord.popupComplete !== 'T') {
+                    this.warningMessage = this.getVariMessage('POPUP_IS_INCOMPLETE');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                    return;
+                }
+            }
+            
+            if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.getPrePopupWarningMessage())) {
                 resolve();
             } else {
                 reject();
@@ -5886,5 +5893,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return !this.ncType?.typePrePopup || this.isFromNcUIConfig
             || (this.isPopup75ModalReadOnly && this.ncType?.typePrePopup === 75)
             || !this.domain.relatedNcTypeAllowsEdit || !this.ncLineItem || !this.ncLineItem?.ncLetter;
+    }
+
+    getPrePopupWarningMessage(): string {
+        switch (this.ncType.typePrePopup) {
+            case TIP_POPUP_IDS.NC_PREDISP_POPUP_7:
+                return this.getVariMessage('REQUIRED_FIELDS_NOT_POPULATED_FOR_POPUP');
+            case TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP:
+                return this.getVariMessage('POPUP_IS_INCOMPLETE');
+            default:
+                return null;
+        }
     }
 }

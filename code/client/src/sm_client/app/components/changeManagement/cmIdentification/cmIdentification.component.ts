@@ -10,7 +10,7 @@ import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import $log from 'hlog';
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
@@ -137,6 +137,15 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
         super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("cmsn"))  {
+            let cmsn = url.searchParams.get("cmsn");
+            if (cmsn) {
+                this.cmsn = Number.parseInt(cmsn);
+            }
+        } else {
+            this.cmsn = this.uiRouter.globals.params.cmsn;
+        }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
@@ -2047,7 +2056,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     isValidPo(): Promise<boolean> {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     (this.cmRecord.cmPo).toUpperCase(),
+            "poNumber":     isNullOrEmptyString(this.cmRecord.cmPo) ? this.cmRecord.cmPo : (this.cmRecord.cmPo).toUpperCase(),
             "poLine":       this.cmRecord.cmLn,
             "releaseNum":   this.cmRecord.releaseNum
         };

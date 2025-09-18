@@ -904,8 +904,7 @@ public class ComplaintHandlingReportService {
         aRequest.setBusinessUnit(req.getBusinessUnit());
         aRequest.setForReport(true);
         ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         ChIdentification chRecord = chData.getChRecord();
         ChType chType = chTypeDAO.getChType(chRecord.getChType(),chRecord.getChTypeRev(),businessUnitList);
         chRecord = timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
@@ -917,8 +916,7 @@ public class ComplaintHandlingReportService {
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<String> buList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
-        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, buList);
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsForAllScreens(chType, businessUnitList);
 
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 

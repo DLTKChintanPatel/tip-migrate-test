@@ -15,6 +15,14 @@ public class GetLanguagePreferanceRequestDTO {
     private String loginId;
     private boolean authenticated;
 
+    public GetLanguagePreferanceRequestDTO() {
+    }
+
+    public GetLanguagePreferanceRequestDTO(String loginId, boolean authenticated) {
+        this.loginId = loginId;
+        this.authenticated = authenticated;
+    }
+
     public String getLoginId() {
         return loginId;
     }

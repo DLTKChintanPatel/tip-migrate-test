@@ -376,6 +376,7 @@ public class RiResultDAO extends BaseDAO {
         } else {
             session.update(riNumResult);
         }
+        session.flush();
     }
 
     public int deleteNumResult(Session session, long riNumResultPk, String loginId) throws Exception {

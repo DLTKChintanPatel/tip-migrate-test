@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPareto" pageWidth="750" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="710" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caLateLetter" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -45,10 +45,13 @@
 		</groupHeader>
 	</group>
 	<title>
-		<band height="195" splitType="Stretch">
+		<band height="210" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement positionType="Float" x="0" y="0" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement positionType="Float" x="0" y="0" width="150" height="20" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="12"/>
 				</textElement>
@@ -62,21 +65,27 @@
 				<textFieldExpression><![CDATA[$P{addressLine1}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="130" width="555" height="20" uuid="c75ab136-c525-4398-80a1-54bbaaf88b43"/>
+				<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="c75ab136-c525-4398-80a1-54bbaaf88b43">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{subjectLine}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="150" width="555" height="20" uuid="2b4d7c76-ca31-4fa1-8447-8b1be29720c2"/>
+				<reportElement positionType="Float" x="0" y="140" width="555" height="20" uuid="2b4d7c76-ca31-4fa1-8447-8b1be29720c2">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="110" width="555" height="20" uuid="7de296e2-380c-4955-8a2b-a6e433e9c2fe"/>
+				<reportElement positionType="Float" x="0" y="100" width="555" height="20" uuid="7de296e2-380c-4955-8a2b-a6e433e9c2fe">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="12"/>
 				</textElement>
@@ -97,13 +106,14 @@
 				<textFieldExpression><![CDATA[$P{addressLine3}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="175" width="555" height="20" isRemoveLineWhenBlank="true" uuid="167a7dfc-11e7-406e-a0f3-716e2f8ccf12">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="175" width="555" height="30" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{introMemoText}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["MemoTextReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</title>
@@ -165,15 +175,17 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="20">
+		<band height="30">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="0" width="555" height="20" isRemoveLineWhenBlank="true" uuid="08a97d68-9421-4a66-ad2f-9d3d87c64bf3">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="555" height="30" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{closeMemoText}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["MemoTextReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

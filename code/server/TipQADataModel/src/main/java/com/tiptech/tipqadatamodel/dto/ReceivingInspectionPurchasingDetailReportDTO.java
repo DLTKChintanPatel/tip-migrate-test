@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +16,6 @@ import java.util.List;
  * @author Dhaivat
  */
 public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
-
     private BigDecimal risn;
     private String businessUnit;
     private String clauseCode;
@@ -25,12 +25,11 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
     private String origBusinessUnit;
     private String clauseDesc;
     private String clauseNotes;
-    
-   private  List<ReceivingInspectionAttachmentReportDTO> attlist= new ArrayList<>();
-    
-     public ReceivingInspectionPurchasingDetailReportDTO() {
-         
-     }
+    private  List<ReceivingInspectionAttachmentReportDTO> attlist= new ArrayList<>();
+    @JsonIgnore
+    private List<MemoTextForReportDTO> clauseNotesContent;
+
+    public ReceivingInspectionPurchasingDetailReportDTO() {}
 
     public ReceivingInspectionPurchasingDetailReportDTO(Object[] element) {
         this.risn = (BigDecimal) element[0];
@@ -41,7 +40,6 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
         this.riReceiverClausePk = (BigDecimal) element[5];
         this.origBusinessUnit = (String) element[6];
         this.clauseDesc = (String) element[7];
-
     }
 
     public BigDecimal getRisn() {
@@ -107,8 +105,6 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
     public void setClauseDesc(String clauseDesc) {
         this.clauseDesc = clauseDesc;
     }
-    
-    
 
     public String getMessage() {
         return message;
@@ -133,7 +129,12 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
     public void setClauseNotes(String clauseNotes) {
         this.clauseNotes = clauseNotes;
     }
-    
-    
 
+    public List<MemoTextForReportDTO> getClauseNotesContent() {
+        return clauseNotesContent;
+    }
+
+    public void setClauseNotesContent(List<MemoTextForReportDTO> clauseNotesContent) {
+        this.clauseNotesContent = clauseNotesContent;
+    }
 }

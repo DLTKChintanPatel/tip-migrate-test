@@ -22,4 +22,5 @@ export interface LoginIdDTO {
     showPartCost?: string;
     printPartCost?: string;
     rstatus?: string;
+    compositeKey?: string;
 }

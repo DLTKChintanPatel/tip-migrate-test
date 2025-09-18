@@ -42,6 +42,8 @@ import { caMarineLocationPopup } from './popup-list/caMarineLocationPopup';
 import { ncWorkCenterPopup } from './popup-list/ncWorkCenterPopup';
 import { ncDisPopup7 } from './popup-list/ncDisPopup7';
 import { amMarineIndustryLocationPopup } from './popup-list/amMarineIndustryLocationPopup';
+import { ncDeviceHistoryPopup } from './popup-list/ncDeviceHistoryPopup';
+import { caEnvironmentalPopup } from './popup-list/caEnvironmentalPopup';
 
 @Injectable({
   providedIn: 'root',
@@ -85,6 +87,8 @@ export class TipPopupService {
         this.popupViewList.push(ncWorkCenterPopup);
         this.popupViewList.push(ncDisPopup7);
         this.popupViewList.push(amMarineIndustryLocationPopup);
+        this.popupViewList.push(ncDeviceHistoryPopup);
+        this.popupViewList.push(caEnvironmentalPopup);
     }
 
     getTipPopupData(params: TipPopupRequestDTO): Observable<TipPopupRequestResponseDTO> {
@@ -94,6 +98,16 @@ export class TipPopupService {
 
     saveTipPopupData(params: TipPopupRequestResponseDTO): Observable<BaseDTO> {
         return this.angularDataService.saveTipPopupData(params).pipe(
+            map(response => response.body));
+    }
+
+    saveTipPopupGridData(params: TipPopupRequestResponseDTO): Observable<TipPopupRequestResponseDTO> {
+        return this.angularDataService.saveTipPopupGridData(params).pipe(
+            map(response => response.body));
+    }
+
+    deleteTipPopupGridData(params: TipPopupRequestResponseDTO): Observable<BaseDTO> {
+        return this.angularDataService.deleteTipPopupGridData(params).pipe(
             map(response => response.body));
     }
 

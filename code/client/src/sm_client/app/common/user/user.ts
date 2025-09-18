@@ -126,4 +126,5 @@ export interface GtData {
     stockRoomDesc?: string,
     gtTypeDesc?: string,
     stockRoomList?: AcGtAccess[],
+    gtTypeChanged?: boolean
 }

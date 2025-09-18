@@ -235,6 +235,8 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
             .thenReturn(successResult);
         lenient().when(validationService.validatePart(any(), any(), any()))
             .thenReturn(successResult);
+        lenient().when(validationService.convertNMPtoValidationType(any()))
+            .thenReturn(ValidationType.Off);
             
         // Use lenient stubbing for DAOs to prevent SQL exceptions  
         lenient().when(riResultDAO.getRiResultList(any(), any(), any())).thenReturn(new ArrayList<>());
@@ -1033,6 +1035,22 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
         setup.setPoInspRequiredValidate("O");
         setup.setReqApprPriorComplete("F");
         setup.setReqResultText("N"); // Prevent null in validateCriteriaList switch statement
+        
+        // Set all validation fields to prevent null ValidationType issues
+        setup.setSupplierValidate("O");
+        setup.setManufactrValidate("O");
+        setup.setFactoryValidate("O");
+        setup.setProgramValidate("O");
+        setup.setProjectValidate("O");
+        setup.setContractValidate("O");
+        setup.setPartFamilyValidate("O");
+        setup.setWarehouseValidate("O");
+        setup.setPartCritCodeValidate("O");
+        setup.setPartGroupValidate("O");
+        setup.setPoNumberValidate("O");
+        
+        // Set checkPartRev for convertNMPtoValidationType method
+        setup.setCheckPartRev("N");
         
         // Required properties for setMasterKeyRequest method to prevent null hashCode errors
         setup.setSkipLotKeyRel("S");

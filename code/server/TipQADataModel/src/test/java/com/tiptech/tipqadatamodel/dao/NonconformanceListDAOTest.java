@@ -191,7 +191,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, null, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -210,7 +210,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, null,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -233,7 +233,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -272,7 +272,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Mock CTE creation for fail chain
             lenient().doReturn(new CteQueryResponseDTO("SELECT * FROM mock_fail_chain", "MockFailChainCTE"))
                 .when(nonconformanceListDAO).getBaseSelectionNcListCTE(anyString(), 
-                    anyString(), any(), any(), anyString(), anyString(), anyBoolean(), anyBoolean(), anyString(), anyString());
+                    anyString(), any(), any(), anyString(), anyString(), anyBoolean(), anyBoolean(), anyString(), anyString(), anyString());
             
             doReturn(new CteQueryResponseDTO("SELECT * FROM mock_union", "MockUnionCTE"))
                 .when(nonconformanceListDAO).getNcListIncludingFailChainCTE(anyString(), anyString(), anyString());
@@ -281,7 +281,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, true, loadOptions, false); // includeFailChain = true
+                false, true, loadOptions, false, false); // includeFailChain = true
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -291,7 +291,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // getBaseSelectionNcListCTE called twice: once for initial selection, once for fail chain
             verify(nonconformanceListDAO, times(2)).getBaseSelectionNcListCTE(
                 anyString(), anyString(), any(), any(), anyString(), 
-                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString());
+                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString(), anyString());
             verify(nonconformanceListDAO, times(1)).getNcListIncludingFailChainCTE(
                 anyString(), anyString(), anyString());
         }
@@ -307,7 +307,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false); // includeFailChain = false
+                false, false, loadOptions, false, false); // includeFailChain = false
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -316,7 +316,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Note: getBaseSelectionNcListCTE is called once for initial selection (not fail chain specific)
             verify(nonconformanceListDAO, times(1)).getBaseSelectionNcListCTE(
                 anyString(), anyString(), any(), any(), anyString(), 
-                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString());
+                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString(), anyString());
             verify(nonconformanceListDAO, never()).getNcListIncludingFailChainCTE(
                 anyString(), anyString(), anyString());
         }
@@ -332,7 +332,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, null, loadOptions, false); // includeFailChain = null
+                false, null, loadOptions, false, false); // includeFailChain = null, showLine = false
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -341,7 +341,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Note: getBaseSelectionNcListCTE is called once for initial selection (not fail chain specific)
             verify(nonconformanceListDAO, times(1)).getBaseSelectionNcListCTE(
                 anyString(), anyString(), any(), any(), anyString(), 
-                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString());
+                anyString(), anyBoolean(), anyBoolean(), anyString(), anyString(), anyString());
         }
     }
 
@@ -360,7 +360,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                true, false, loadOptions, false); // hasRestrictedSupplier=true, isSupplierRestricted=false
+                true, false, loadOptions, false, false); // hasRestrictedSupplier=true, isSupplierRestricted=false
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -388,7 +388,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -413,7 +413,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, true); // exportingData = true
+                false, false, loadOptions, true, false); // exportingData = true
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -434,7 +434,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false); // exportingData = false
+                false, false, loadOptions, false, false); // exportingData = false
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -455,7 +455,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, null); // exportingData = null
+                false, false, loadOptions, null, false); // exportingData = null
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -497,7 +497,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -527,7 +527,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -557,7 +557,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, emptyNcTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -578,7 +578,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, "CUSTOMER123", TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -598,13 +598,13 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, null, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Act - Test with empty customer
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, "", TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             // Verify customer parameter was never set
@@ -621,18 +621,26 @@ class NonconformanceListDAOTest extends BaseDAOTest {
         @DisplayName("Should correctly map APPLIES_TO_MASS_REVERSE field for ticket 1979912")
         void getListNcForPagination_ShouldCorrectlyMapMassReverseField() {
             // Arrange - Create test data with different mass reverse values
-            List<Object[]> mockQueryResults = Arrays.asList(
-                createMockQueryResultRow("NC001", "T"), // Mass reverse enabled
-                createMockQueryResultRow("NC002", "F"), // Mass reverse disabled
-                createMockQueryResultRow("NC003", null)  // Mass reverse null
-            );
+            Object[] row1 = createMockQueryResultRow("NC001", "T"); // Mass reverse enabled
+            Object[] row2 = createMockQueryResultRow("NC002", "F"); // Mass reverse disabled  
+            Object[] row3 = createMockQueryResultRow("NC003", null); // Mass reverse null
+            
+            // Add totalCount to each row
+            Object[] expandedRow1 = Arrays.copyOf(row1, 93);
+            expandedRow1[92] = 100L;
+            Object[] expandedRow2 = Arrays.copyOf(row2, 93);
+            expandedRow2[92] = 100L;
+            Object[] expandedRow3 = Arrays.copyOf(row3, 93);
+            expandedRow3[92] = 100L;
+            
+            List<Object[]> mockQueryResults = Arrays.asList(expandedRow1, expandedRow2, expandedRow3);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -660,7 +668,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert - Verify that the query includes APPLIES_TO_MASS_REVERSE field
             // This is indirectly tested by verifying the query execution and field mapping
@@ -695,7 +703,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -722,7 +730,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -741,7 +749,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             verify(nativeQuery, times(1)).setParameter("takeRows", 25L);
@@ -759,7 +767,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             verify(nativeQuery, times(1)).setParameter("skipRows", 10L);
@@ -777,7 +785,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             verify(nativeQuery, times(1)).setParameter("skipRows", 0L);
@@ -796,7 +804,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -822,7 +830,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -847,7 +855,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -866,7 +874,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -894,7 +902,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             verify(nativeQuery, times(1)).setParameterList("statusList", Arrays.asList("NEW", "WCL", "CLS"));
@@ -919,7 +927,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             verify(nativeQuery, times(1)).setParameter("startDate", startDate);
@@ -937,14 +945,18 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Arrange
             Object[] resultRow = createMockQueryResultRow("NC001", "T");
             resultRow[11] = null; // NC_TYPE_REV is null
-            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(resultRow);
+            
+            // Add totalCount
+            Object[] expandedRow = Arrays.copyOf(resultRow, 93);
+            expandedRow[92] = 100L;
+            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(expandedRow);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -959,14 +971,18 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Arrange
             Object[] resultRow = createMockQueryResultRow("NC001", "T");
             resultRow[85] = null; // IS_ON_HOLD is null
-            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(resultRow);
+            
+            // Add totalCount
+            Object[] expandedRow = Arrays.copyOf(resultRow, 93);
+            expandedRow[92] = 100L;
+            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(expandedRow);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -981,14 +997,18 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Arrange
             Object[] resultRow = createMockQueryResultRow("NC001", "T");
             resultRow[76] = null; // NC_DATE_DIS is null
-            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(resultRow);
+            
+            // Add totalCount
+            Object[] expandedRow = Arrays.copyOf(resultRow, 93);
+            expandedRow[92] = 100L;
+            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(expandedRow);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -1004,14 +1024,19 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             // Arrange
             Object[] resultRow = createMockQueryResultRow("NC001", "T");
             resultRow[90] = "Test Group Name"; // GROUP_NAME is not null
-            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(resultRow);
+            
+            // Add totalCount
+            Object[] expandedRow = Arrays.copyOf(resultRow, 93);
+            expandedRow[92] = 100L;
+            
+            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(expandedRow);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -1029,14 +1054,18 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             resultRow[90] = null; // GROUP_NAME is null - triggers the conditional path
             resultRow[42] = "John"; // ASSIGNED_TO_FIRSTNAME
             resultRow[43] = "Doe";  // ASSIGNED_TO_LASTNAME
-            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(resultRow);
+            
+            // Add totalCount
+            Object[] expandedRow = Arrays.copyOf(resultRow, 93);
+            expandedRow[92] = 100L;
+            List<Object[]> mockQueryResults = Arrays.<Object[]>asList(expandedRow);
             when(nativeQuery.list()).thenReturn((List) mockQueryResults);
 
             // Act
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -1061,7 +1090,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             Map<Long, List<NcSQMListDTO>> result = nonconformanceListDAO.getListNcForPagination(
                 supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                 queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                false, false, loadOptions, false);
+                false, false, loadOptions, false, false);
 
             // Assert
             assertNotNull(result, "Result should not be null");
@@ -1079,7 +1108,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
                 nonconformanceListDAO.getListNcForPagination(
                     supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                     queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                    false, false, null, false); // loadOptions = null
+                    false, false, null, false, false); // loadOptions = null, showLine = false
             }, "Method should throw NullPointerException when loadOptions is null");
         }
 
@@ -1088,7 +1117,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
         void getListNcForPagination_WithMalformedResults_ShouldHandleGracefully() {
             // Arrange - Create malformed results (missing some columns)
             List<Object[]> malformedResults = Arrays.<Object[]>asList(
-                new Object[]{"SITE1", "NC001"} // Only 2 columns instead of expected 91+
+                new Object[]{"SITE1", "NC001"} // Only 2 columns instead of expected 92+
             );
             when(nativeQuery.list()).thenReturn(malformedResults);
 
@@ -1097,7 +1126,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
                 nonconformanceListDAO.getListNcForPagination(
                     supplierSiteCodeMap, TEST_CUSTOMER, TEST_BUSINESS_UNIT, businessUnitList, ncTypes,
                     queryOptions, buListWithParent, false, false, TEST_LOGIN_ID,
-                    false, false, loadOptions, false);
+                    false, false, loadOptions, false, false);
             }, "Should throw exception when query results are malformed");
         }
     }
@@ -1107,45 +1136,49 @@ class NonconformanceListDAOTest extends BaseDAOTest {
     // ============================================================================================
 
     private List<Object[]> createMockQueryResults() {
-        return Arrays.asList(
-            createMockQueryResultRow("NC001", "T"),
-            createMockQueryResultRow("NC002", "F")
-        );
+        // Basic results with just base fields + composite key + totalCount
+        Object[] row1 = createMockQueryResultRow("NC001", "T");
+        Object[] expandedRow1 = Arrays.copyOf(row1, 93); // Add space for totalCount
+        expandedRow1[92] = 100L; // TotalCount at index 92
+        
+        Object[] row2 = createMockQueryResultRow("NC002", "F"); 
+        Object[] expandedRow2 = Arrays.copyOf(row2, 93); // Add space for totalCount
+        expandedRow2[92] = 100L; // TotalCount at index 92
+        
+        return Arrays.asList(expandedRow1, expandedRow2);
     }
 
     private List<Object[]> createMockQueryResultsWithCauseCodeData() {
         // Results with additional cause code filtering fields
-        // When applyCauseCodeFiltering=true, the code expects:
-        // - Base columns (0-90) 
-        // - 2 additional cause code fields that are skipped (i += 2)
-        // - TotalCount at final position
+        // Structure: base (0-90) + composite key (91) + cause code fields (92, 93) + totalCount (94)
+        // Logic: i=91 -> applyCauseCodeFiltering: i+=2 -> i=93 -> ++i -> i=94 (totalCount)
         Object[] row1 = createMockQueryResultRow("NC001", "T");
-        Object[] expandedRow1 = Arrays.copyOf(row1, 94); // Base(93) + totalCount at position 93
+        Object[] expandedRow1 = Arrays.copyOf(row1, 95);
         
-        // When applyCauseCodeFiltering=true: i=90 -> i+=2 -> i=92 -> ++i -> i=93 (totalCount)
-        expandedRow1[91] = 1;        // has_cause_code_params  
-        expandedRow1[92] = "T";      // allow_portable_view
-        expandedRow1[93] = 100L;     // total count (accessed at i=93 after i+=2 and ++i)
+        // Cause code fields at 92, 93 (these are skipped by i += 2 logic)
+        expandedRow1[92] = "1";      // has_cause_code_params 
+        expandedRow1[93] = "T";      // allow_portable_view
+        expandedRow1[94] = 100L;     // TotalCount at the end
         
         return Arrays.<Object[]>asList(expandedRow1);
     }
 
     private List<Object[]> createMockQueryResultsWithCustomFields() {
         Object[] baseRow = createMockQueryResultRow("NC001", "T");
-        // Create expanded row to accommodate: base columns (0-90) + 2 custom fields (91-92) + totalCount (93)
-        Object[] expandedRow = Arrays.copyOf(baseRow, 94);
+        // Structure: base (0-90) + composite key (91) + custom fields (92, 93) + totalCount (94)
+        Object[] expandedRow = Arrays.copyOf(baseRow, 95);
         
-        // Custom fields are accessed starting from i=90, then i++ for each field
-        expandedRow[91] = "Custom Value 1"; // First custom field (i++ from 90 to 91)
-        expandedRow[92] = "Custom Value 2"; // Second custom field (i++ from 91 to 92)
-        expandedRow[93] = 100L;            // totalCount (++i from 92 to 93)
+        // Custom fields start at index 92 (i=91, then i++ makes i=92)
+        expandedRow[92] = "Custom Value 1"; // First custom field 
+        expandedRow[93] = "Custom Value 2"; // Second custom field
+        expandedRow[94] = 100L;            // TotalCount at the end
         
         return Arrays.<Object[]>asList(expandedRow);
     }
 
     private Object[] createMockQueryResultRow(String ncNumber, String appliesToMassReverse) {
-        // Create a mock query result row with all 91+ expected columns
-        Object[] row = new Object[93]; // Total count + extra columns
+        // Create a mock query result row with base columns (0-91) including composite key
+        Object[] row = new Object[92]; // Base fields (0-90) + composite key (91)
         
         // Core NC fields (first 91 columns as per getSelectQueryForNcList)
         row[0] = "SITE1";           // SITE_CODE
@@ -1239,9 +1272,9 @@ class NonconformanceListDAOTest extends BaseDAOTest {
         row[88] = "lock_user";      // LOCK_BY
         row[89] = "ASSET001";       // NC_TOOL_NUM (asset number)
         row[90] = "Group Name";     // GROUP_NAME
+        row[91] = "123|456";        // COMPOSITE_KEY (NONCONFORM_PK|NCLINE_PK format)
         
-        // Total count (last column)
-        row[91] = 100L;             // Total count
+        // Note: TotalCount is added dynamically by the specific test methods at the end
         
         return row;
     }

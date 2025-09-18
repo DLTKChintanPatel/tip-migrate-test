@@ -169,6 +169,7 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
 
     createRecord() {
         this.newRecord = true;
+        this.recordEdited = true;
         this.saveDataDisable = false;
     }
 

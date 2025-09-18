@@ -97,7 +97,7 @@ public class MemoService {
                     rtfParser.read(inForText, document, 0);
                     text = document.getText(0, document.getLength());
                     String rtfText = IOUtils.toString(inForHtml, "UTF-8");
-                    // create a converter instance
+                    rtfText = preProcessRTFText(rtfText);
                     ScroogeXHTML scrooge = new ScroogeXHTML();
 //                 configure conversion options
                     scrooge.setAddOuterHTML(true);
@@ -232,6 +232,7 @@ public class MemoService {
     public static String convertRTFToHTMLText(String rtfText) {
         String htmlText = rtfText;
         if (rtfText != null && rtfText.length() > 0) {
+            rtfText = preProcessRTFText(rtfText);
             ScroogeXHTML scrooge = new ScroogeXHTML();
             //configure conversion options
             scrooge.setAddOuterHTML(true);
@@ -239,11 +240,21 @@ public class MemoService {
             scrooge.setDocumentType(DocumentType.HTML5);
             try {
                 htmlText = scrooge.convert(rtfText);
+                if (!isNull(htmlText)) {
+                    htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                }
             } catch (IOException ex) {
                 logger.error("Problem converting the given RTFText : "+ rtfText, ex);
             }
         }
         return htmlText;
+    }
+
+    public static String preProcessRTFText(String rtfText) {
+        rtfText = rtfText.replaceAll("\\\\viewkind[0-9]", "");
+        rtfText = rtfText.replaceAll("\\\\pard\\b", "\\\\ ");
+        rtfText = rtfText.replace("\\par", "\\line ");
+        return rtfText;
     }
     
     

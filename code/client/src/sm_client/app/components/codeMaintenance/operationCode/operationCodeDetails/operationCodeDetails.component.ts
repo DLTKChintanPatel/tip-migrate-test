@@ -429,8 +429,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
 
-        this.operationRecord.commonOperation = "F";
-        this.operationRecord.cloneAssociatedSpecInst = "T";
+        this.operationRecord.commonOperation = "T";
+        this.operationRecord.cloneAssociatedSpecInst = "F";
         this.operationRecord.allowEditPieceLevelData = "F";
 
         this.operationRecord.planNumber = this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
@@ -986,6 +986,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.dataModified();
         if (value == 'F') {
             this.operationRecord.allowGroupOpCompletion = 'F';
+            this.operationRecord.cloneAssociatedSpecInst= 'F';
         }
     }
 
