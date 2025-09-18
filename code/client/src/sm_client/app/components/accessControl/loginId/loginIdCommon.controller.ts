@@ -812,7 +812,14 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     personnelIdInserted() {
-        this.personnelIdValidate();
+        // Sync personnel ID from headerData to currentSelectedLoginIdDetail for manual typing
+        if (this.domain.headerData && this.domain.headerData.personelId) {
+            if (!this.domain.currentSelectedLoginIdDetail) {
+                this.domain.currentSelectedLoginIdDetail = {};
+            }
+            this.domain.currentSelectedLoginIdDetail.personnelId = this.domain.headerData.personelId;
+            this.personnelIdValidate();
+        }
     }
 
     dataModified() {
