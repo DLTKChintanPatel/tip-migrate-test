@@ -78,5 +78,22 @@
 				<subreportExpression><![CDATA["caMarineLocationPopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 56]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="540" height="15" backcolor="#CCCCCC" uuid="b380bb79-e912-4700-b4ee-047386ef8de2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" CA Environmental Popup"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement stretchType="ContainerHeight" x="0" y="15" width="545" height="28" uuid="830e503f-564e-4b02-8767-923ca3434f32"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caEnvironmentalPopupSubreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 	</detail>
 </jasperReport>

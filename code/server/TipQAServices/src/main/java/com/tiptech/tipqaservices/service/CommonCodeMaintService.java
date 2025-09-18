@@ -9692,6 +9692,14 @@ public class CommonCodeMaintService {
         return tipPopupMapUtilService.getTipPopupDataSaveFunctionMap().get(request.getPopupId()).apply(request);
     }
 
+    public TipPopupRequestResponseDTO saveTipPopupGridData(TipPopupRequestResponseDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataSaveGridFunctionMap().get(request.getPopupId()).apply(request);
+    }
+
+    public BaseDTO deleteTipPopupGridData(TipPopupRequestResponseDTO request) {
+        return tipPopupMapUtilService.getTipPopupDataDeleteFunctionMap().get(request.getPopupId()).apply(request);
+    }
+
     public List<GtMasterResponseDTO> populateResponseWithPreventMaintenance(GtPreventMaintenanceResponseListDTO preventMaintenanceResponse, GtMaster gtmast) {
         List<GtMasterResponseDTO> response = new ArrayList<>();
         List<GtPreventMaintenanceResponseDTO> pmRecordList = preventMaintenanceResponse.getGtPreventMaintenanceList();

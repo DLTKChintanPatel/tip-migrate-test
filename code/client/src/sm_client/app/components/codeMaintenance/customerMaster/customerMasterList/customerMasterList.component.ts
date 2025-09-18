@@ -29,6 +29,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     @ViewChild(GridComponent) dataGrid: GridComponent;
     clickTimer: any;
     lastRowCLickedId: number;
+    isSettingInitialSelection: boolean = false;
 
     constructor(customerMasterListService: CustomerMasterListService,
                 customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
@@ -105,12 +106,40 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
             }
-            this.setRecord(this.domain.currentSelectedRecord);
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            // Ensure first record selection after all grid operations complete
+            setTimeout(() => {
+                if (this.domain.originalGridData.length > 0 && e.component.getVisibleRows().length > 0) {
+                    this.isSettingInitialSelection = true;
+                    const firstRecord = e.component.getVisibleRows()[0].data;
+                    this.domain.currentSelectedRecord = firstRecord;
+                    this.domain.currentRecordIndex = 0;
+                    // Clear any existing selection first, then select
+                    e.component.clearSelection();
+                    e.component.selectRows([firstRecord], false);
+                    // Call setRecord AFTER selection to avoid clearing it
+                    this.setRecord(firstRecord);
+                    this.isSettingInitialSelection = false;
+                }
+            }, 300);
         };
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        
+        // Override state restoration to ensure first record selection
+        let originalStateStoring = gridConfig.stateStoring;
+        if (originalStateStoring) {
+            let originalOnLoad = originalStateStoring.customLoad;
+            originalStateStoring.customLoad = () => {
+                let state = originalOnLoad ? originalOnLoad() : {};
+                // Remove selection from stored state to prevent clearing our selection
+                if (state && state.selectedRowKeys) {
+                    delete state.selectedRowKeys;
+                }
+                return state;
+            };
+        }
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -118,7 +147,8 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.selectedRowsData[0].gcustomerPk);
-                this.loadCustomerSiteData(false);
+                // Use setTimeout to avoid blocking UI during navigation
+                setTimeout(() => this.loadCustomerSiteData(false), 0);
             }
         };
 
@@ -141,6 +171,18 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
 
     changeSelectedRow() : void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        if (this.domain.currentSelectedRecord && dataGrid) {
+            const keyExpr = dataGrid.option('keyExpr') as string;
+            const keyValue = this.domain.currentSelectedRecord[keyExpr];
+            dataGrid.selectRows([keyValue], false);
+            
+            // Scroll to the selected record after selection
+            setTimeout(() => {
+                const selectedRowIndex = dataGrid.getRowIndexByKey(keyValue);
+                if (selectedRowIndex >= 0) {
+                    dataGrid.navigateToRow(keyValue);
+                }
+            }, 50);
+        }
     }
 }
