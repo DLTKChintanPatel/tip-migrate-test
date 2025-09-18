@@ -290,8 +290,8 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
                 
                 // Update allSelectedRows to keep status in sync
-                // CRITICAL FIX: Use query context to determine OLD key format instead of NEW record state
-                const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                // Use server-provided compositeKey which reflects the query context (before status change)
+                const identifierKey = this.domain.gtSelectRow.compositeKey;
                 console.log('DEBUG_INITIATION_FIX: About to update allSelectedRows with:');
                 console.log('DEBUG_INITIATION_FIX: - Record state:', {
                     toolNum: this.domain.gtSelectRow.toolNum,
@@ -869,8 +869,8 @@ export class GtProcessCommonController extends BaseComponentController {
                             revertedRecord.pmStatus = "W";
                         }
                         
-                        // Use query context key instead of generateCurrentRecordKey to find record with OLD key
-                        const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                        // Use server-provided compositeKey which reflects the query context (before status change)
+                        const identifierKey = this.domain.gtSelectRow.compositeKey;
                         console.log('DEBUG_INITIATION_FIX: Revert - Using query context key:', identifierKey);
                         this.updateAllSelectedRowsStatus(identifierKey, revertedRecord);
                         
@@ -1255,30 +1255,6 @@ export class GtProcessCommonController extends BaseComponentController {
         });
     }
 
-    /**
-     * Get the key property name that should be used based on current query context
-     * This determines what key format records should have in allSelectedRows
-     */
-    protected getKeyBasedOnCurrentQueryContext(): string {
-        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
-        
-        console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - processChoice:', this.domain.processChoice, 'currentStatus:', currentStatus);
-        
-        if (currentStatus === 'W') {
-            // Currently querying waiting records
-            if (this.domain.processChoice === 'P') {
-                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting PM, using gtPmSn from record:', this.domain.gtSelectRow.gtPmSn);
-                return this.domain.gtSelectRow.gtPmSn;
-            } else {
-                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting Calibration, using toolNum from record:', this.domain.gtSelectRow.toolNum);
-                return this.domain.gtSelectRow.toolNum;
-            }
-        } else {
-            // Currently querying started/completed records  
-            console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Started/Completed, using gtsn from record:', this.domain.gtSelectRow.gtsn);
-            return this.domain.gtSelectRow.gtsn;
-        }
-    }
 
     // CLIENT-SIDE RECONCILIATION: Update status in allSelectedRows when record status changes
     // PHASE 3.2: Enhanced with composite key support - updated method signature
@@ -1322,77 +1298,20 @@ export class GtProcessCommonController extends BaseComponentController {
             this.domain.gridStateInfo?.allSelectedRows?.map(row => ({key: row.rowKey, status: row.rowData?.inspStatus})));
     }
 
-    // PHASE 3.1: Composite Key-Aware Comparison Utilities
     /**
-     * Compare two row keys that may be single values or composite key arrays
-     * @param rowKey First key (string, number, or array)
-     * @param targetKey Second key (string, number, or array)
+     * Compare two row keys (simplified - composite key functionality removed)
+     * @param rowKey First key (string or number)
+     * @param targetKey Second key (string or number)
      * @returns true if keys are equal
      */
     protected compareRowKeys(rowKey: any, targetKey: any): boolean {
-        // Handle null/undefined cases
-        if (rowKey == targetKey) return true;
+        // Handle null/undefined mismatches first (early exit for false cases)
         if (!rowKey || !targetKey) return false;
-        
-        // Both are arrays (composite keys)
-        if (Array.isArray(rowKey) && Array.isArray(targetKey)) {
-            if (rowKey.length !== targetKey.length) return false;
-            return rowKey.every((val, index) => val === targetKey[index]);
-        }
-        
-        // One is array, other is not - not equal
-        if (Array.isArray(rowKey) || Array.isArray(targetKey)) return false;
-        
-        // Both are single values
+        // Handle all valid comparisons (including null == null, undefined == undefined)
         return rowKey == targetKey;
     }
 
-    /**
-     * @param record Record object containing key fields
-     * @returns Single value or composite array key
-     */
-    protected generateCurrentRecordKey(record: any): any {
-        if (!record) {
-            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is null/undefined');
-            return null;
-        }
-        
-        try {
-            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Input record state:', {
-                inspStatus: record.inspStatus,
-                pmStatus: record.pmStatus,
-                pmType: record.pmType,
-                toolNum: record.toolNum,
-                gtsn: record.gtsn,
-                gtPmSn: record.gtPmSn
-            });
-            
-            // Use the existing dynamic key configuration from gtProcessList
-            if (record.inspStatus === 'S' || record.inspStatus === 'C') {
-                console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Started/Completed, using gtsn:', record.gtsn);
-                return record.gtsn;
-            }
-            if (record.inspStatus === 'W') {
-                if (record.pmType && !isNullOrEmpty(record.pmType)) {
-                    // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
-                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting PM, using gtPmSn:', record.gtPmSn);
-                    return record.gtPmSn;
-                    
-                    // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
-                    // return [record.toolNum, record.pmType];
-                } else {
-                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting Calibration, using toolNum:', record.toolNum);
-                    return record.toolNum;
-                }
-            }
-            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Fallback case, using toolNum || gtsn:', record.toolNum || record.gtsn);
-            return record.toolNum || record.gtsn;
-        } catch (error) {
-            console.error('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Error generating record key:', error);
-            return record.toolNum || record.gtsn;
-        }
-    }
-
+    
     /**
      * Convert key to string for logging purposes
      * @param key Key to convert (single value or array)
