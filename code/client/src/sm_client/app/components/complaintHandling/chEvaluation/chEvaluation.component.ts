@@ -2408,7 +2408,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 			'app/nonconformance/ncidentification': '/app/nonconformance/identification',
 			'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
 			'app/dashboard': '/app/dashboard',
-			'app/riskmanagement/rsklist': '/app/risk-management/list'
+			'app/riskmanagement/rskList': '/app/risk-management/list'
 		};
 		
 		return mappings[route] || ('/' + route.replace(/_/g, '-'));

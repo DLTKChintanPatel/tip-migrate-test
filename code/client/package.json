@@ -5,7 +5,7 @@
   "scripts": {
     "ng": "ng",
     "init": "npm install",
-    "ng-serve": "FORCE_COLOR=0 node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js serve",
+    "ng-serve": "node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js serve",
     "start": "concurrently --kill-others \"npm:ng-serve\"",
     "webpack-start": "node --max-old-space-size=20480 node_modules/webpack-dev-server/bin/webpack-dev-server.js",
     "ng-build": "node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production",
