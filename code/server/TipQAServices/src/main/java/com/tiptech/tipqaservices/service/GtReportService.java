@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
@@ -442,16 +443,8 @@ public class GtReportService {
                 parameters.put("certReportMemoText", certReportMemoText);
             }
             String inpectorRemarksText = gtsnRecord.getInspectorRemarks();
-            if (!isNull(inpectorRemarksText) && inpectorRemarksText.startsWith("{\\rtf1")) {
-                inpectorRemarksText = memoService.convertRTFToHTMLText(inpectorRemarksText);
-            /*
-                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
-                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
-            */
-                inpectorRemarksText = inpectorRemarksText.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
-            }
-            inpectorRemarksText = StringHelper.filterMemoTextForPdf(inpectorRemarksText);
-            parameters.put("inspectorRemarks", inpectorRemarksText);
+            List<MemoTextForReportDTO>inpectorRemarksTextContent = reportService.getPrintableMemoTextDtoFromText(inpectorRemarksText);
+            parameters.put("inspectorRemarks", inpectorRemarksTextContent);
         }
 
         byte dearr[] = userInfo.getReportHeaderImage();
