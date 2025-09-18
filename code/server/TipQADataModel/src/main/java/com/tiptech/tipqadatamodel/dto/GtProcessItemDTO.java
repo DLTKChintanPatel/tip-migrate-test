@@ -72,6 +72,7 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private String procedureCodeToDisplay;
     private Long gtPmSn;
     private String inspStatus;
+    private String compositeKey;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -380,5 +381,13 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
 
     public void setProcedureCodeToDisplay(String procedureCodeToDisplay) {
         this.procedureCodeToDisplay = procedureCodeToDisplay;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }
