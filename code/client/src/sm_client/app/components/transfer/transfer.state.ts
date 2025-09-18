@@ -16,6 +16,8 @@ export const transferState: Ng2StateDeclaration = {
     "apqsn":   null,
     "ncsn":   null,
     "dmsn":   null,
+    "rsksn":  null,
+    "cmsn":   null,
     "businessUnit": null,
     "workFlowChangedFromFavorite": null
   }
