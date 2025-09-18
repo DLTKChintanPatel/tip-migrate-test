@@ -1020,6 +1020,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".UNITS2 AS UOM2, \n");
         sql.append("  RI_CRITERIA.MIN_DECIMAL_PRECISION AS DECPREC, \n");
         sql.append("  " + riCommCritTable + ".MIN_DECIMAL_PRECISION AS DECPREC2, \n"); // 50
+        // Common Crit Measure check added at 111
         sql.append("  RI_CRITERIA.MEASUREMENT_TYPE, \n");
         sql.append("  RI_NUM_RESULT.ATTRIBUTE, \n");
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
@@ -1080,16 +1081,16 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
+        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE, AS MEASURETYPE2 \n");
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 112
             } else {
-                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 111
+                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 112
             }
         }
         sql.append("  RES.MEAN,  \n");
         sql.append("  RES.INT_CRIT_TYPE  \n");
-
         sql.append(String.format("FROM %s RES \n", resultTable));
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
         sql.append("ORDER BY CRIT_CODE_ORDER, RI_NUM_RESULT.NUM_RESULT_SN ASC ");
@@ -1158,7 +1159,6 @@ public class ReceivingDAO extends BaseDAO {
             if(item[40] != null) {
                 dto.setMeasure((BigDecimal)item[40]);
             }
-            dto.setMeasurementType((String)item[51]);
             dto.setAttribute((String)item[52]);
             dto.setActionCode((String)item[53]);
             dto.setFindingCode((String)item[54]);
@@ -1253,6 +1253,7 @@ public class ReceivingDAO extends BaseDAO {
                 if (!isNull(item[109])) {
                     dto.setAccountability((String) item[109]);
                 }
+                dto.setMeasurementType((String)item[51]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1309,6 +1310,7 @@ public class ReceivingDAO extends BaseDAO {
                 if (!isNull(item[110])) {
                     dto.setAccountability((String) item[110]);
                 }
+                dto.setMeasurementType((String) item[111]);
             }
             if(item[104] != null) {
                 dto.setkCriterion((BigDecimal)item[104]);
@@ -1323,7 +1325,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setfValue((BigDecimal)item[107]);
             }
             dto.setCritIs100PctRequired((String) item[108]);
-            int i = 111;
+            int i = 112;
             if (!"S".equals(inspOrigin)) {
                 if (!isNull(item[i])) {
                     dto.setCharDimensionProperties((String) item[i]);
