@@ -939,12 +939,14 @@ public class ReportService {
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "textarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "attachmentbarWithTextarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
-                if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
+                if (customElementData.getAttachmentGrp() > 0) {
                     dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
                     attachmentList.add(customElementData.getAttachmentGrp());
