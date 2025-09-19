@@ -570,6 +570,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
 
             filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
 
