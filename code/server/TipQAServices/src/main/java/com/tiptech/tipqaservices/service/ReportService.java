@@ -1795,6 +1795,25 @@ public class ReportService {
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
     }
 
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
+        memoText = formatMemoTextForReport(memoText);
+        String text = StringHelper.filterMemoTextForPdf(memoText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
+    public String formatMemoTextForReport(String text) {
+        if (!isNull(text) && text.startsWith("{\\rtf1")) {
+            text = memoService.convertRTFToHTMLText(text);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            text = text.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        return text;
+    }
+
+
     private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
         if (stepSn == null || stepSn <= 0) {
             return null;

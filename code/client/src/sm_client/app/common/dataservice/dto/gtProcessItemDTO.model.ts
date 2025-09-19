@@ -39,4 +39,5 @@ export interface GtProcessItemDTO extends GtMaster {
     gtPmSn?: number;
     inspStatus?: string;
     additionalFields?: CustomDataDTO[];
+    compositeKey?: string;
 }

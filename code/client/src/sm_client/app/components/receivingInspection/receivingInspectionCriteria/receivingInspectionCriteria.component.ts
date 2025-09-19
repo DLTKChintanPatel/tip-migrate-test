@@ -79,7 +79,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     riFaiDetailGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     RIToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     moduleType:string= "appliesToRiCriteria";
-    showInspectionText: boolean = true;
     validatingSkillLevel: boolean;
     validationData: RICriteriaRecordDTO;
     validatingSkillLevelValue: string;
@@ -416,12 +415,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     expandRiInspectGrid() {
-        this.showInspectionText = false;
         this.dataGrid?.getGridInstance().option('height', 750);
     }
 
     shrinkRiInspectGrid() {
-        this.showInspectionText = true;
         this.dataGrid?.getGridInstance().option('height', 500);
     }
 

@@ -79,6 +79,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
     printOnlyCriteriaDisable: boolean = false;
+    isInitiatingRI: boolean;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -1856,6 +1857,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     }
 
     openInitiationModal() {
+        if(!this.isInitiatingRI) {
+            return;
+        }
         this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
