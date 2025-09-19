@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationLetter" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCertificationLetter" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -37,7 +37,7 @@
 	<parameter name="commonRefNum" class="java.lang.String"/>
 	<parameter name="drawingNum" class="java.lang.String"/>
 	<parameter name="certReportMemoText" class="java.lang.String"/>
-	<parameter name="inspectorRemarks" class="java.lang.String"/>
+	<parameter name="inspectorRemarks" class="java.util.List"/>
 	<parameter name="standToolData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="standardAssetHeader" class="java.lang.String"/>
 	<queryString>
@@ -418,7 +418,7 @@
 			</frame>
 			<frame>
 				<reportElement positionType="Float" x="0" y="235" width="554" height="60" isRemoveLineWhenBlank="true" uuid="dc24687c-dfe2-486f-b576-f388344fd450">
-					<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && !$P{inspectorRemarks}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
@@ -429,22 +429,24 @@
 				</box>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="10" y="1" width="160" height="17" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="16197f28-a253-43ea-9feb-7ea35dcbfe72">
-						<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+						<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && !$P{inspectorRemarks}.isEmpty())]]></printWhenExpression>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
 						<font size="13" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Inspector's Remarks]]></text>
 				</staticText>
-				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="10" y="21" width="537" height="38" isRemoveLineWhenBlank="true" uuid="cd83b72b-1339-4f56-aa7b-1a0663e9a921">
-						<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+				<subreport>
+					<reportElement stretchType="ElementGroupHeight" x="10" y="26" width="544" height="30" uuid="c4209d06-649d-4b58-961f-e5eefd6e9248">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{inspectorRemarks}!= null && !$P{inspectorRemarks}.isEmpty())]]></printWhenExpression>
 					</reportElement>
-					<textElement markup="html">
-						<font size="12"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$P{inspectorRemarks}]]></textFieldExpression>
-				</textField>
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{inspectorRemarks})]]></dataSourceExpression>
+					<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+				</subreport>
 			</frame>
 		</band>
 		<band height="70">
