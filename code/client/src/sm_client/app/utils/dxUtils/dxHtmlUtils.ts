@@ -9,13 +9,25 @@ export function getDefaultHtmlEditorConfig() {
         "height":        500,
         // Bug #2372777: Enable URL input fields in image dialog
         "imageUpload": {
-            "fileUploadMode": "both",
-            "uploadUrl": "/api/upload-image", // Placeholder URL to enable server mode
-            "uploadDirectory": "/uploads/"
+            "fileUploadMode": "base64" // Changed from "both" to "base64" to avoid server upload
         },
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
+        },
+        // Bug #2474647: Setup clipboard image paste handler
+        "onContentReady": (e) => {
+            try {
+                const editorInstance = e.component;
+                const editorElement = editorInstance.element();
+                const quillInstance = editorInstance.getQuillInstance();
+
+                if (editorElement && quillInstance) {
+                    setupImagePasteHandler(editorElement, quillInstance);
+                }
+            } catch (error) {
+                $log.warn('Failed to setup image paste handler:', error);
+            }
         },
         "toolbar": {
             "multiline": false,
@@ -367,6 +379,102 @@ export function getDefaultHtmlEditorConfig() {
                 });
             });
         }, 1000);
+    }
+    // Bug #2474647: Function to handle clipboard image paste
+    function setupImagePasteHandler(editorElement: any, quillInstance: any) {
+        if (editorElement.tipImagePasteHandlerInstalled) {
+            return; // Already installed
+        }
+        editorElement.tipImagePasteHandlerInstalled = true;
+
+        const handlePaste = (e: ClipboardEvent) => {
+            try {
+                if (!e.clipboardData || !e.clipboardData.items) {
+                    return;
+                }
+
+                const items = Array.from(e.clipboardData.items);
+                const imageItem = items.find(item => item.type.startsWith('image/'));
+
+                if (imageItem) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const file = imageItem.getAsFile();
+                    if (!file) {
+                        return;
+                    }
+
+                    // Validate file size (512KB limit for memo fields to avoid server bad requests)
+                    if (file.size > 524288) {
+                        $log.warn('Image too large for paste operation (512KB limit):', file.size);
+                        alert('Image is too large. Please use images smaller than 512KB for memo fields.');
+                        return;
+                    }
+
+                    // Validate file type
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        $log.warn('Unsupported image type for paste operation:', file.type);
+                        return;
+                    }
+
+                    // Convert to base64 and insert as image (same as Add Image button)
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const base64Data = e.target.result as string;
+
+                            // Insert the image as base64 data URL (same format as Add Image button)
+                            const selection = quillInstance.getSelection();
+                            const index = selection ? selection.index : quillInstance.getLength();
+
+                            // Insert image using Quill's built-in image format
+                            quillInstance.insertEmbed(index, 'image', base64Data, 'user');
+
+                            // Move cursor after the image
+                            quillInstance.setSelection(index + 1);
+
+                            $log.info('Image pasted as base64 data URL (same format as Add Image button)');
+
+                            // Show success message briefly
+                            setTimeout(() => {
+                                const successMsg = document.createElement('div');
+                                successMsg.textContent = 'Image pasted successfully';
+                                successMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#4CAF50;color:white;padding:10px;border-radius:4px;z-index:10000';
+                                document.body.appendChild(successMsg);
+                                setTimeout(() => successMsg.remove(), 2000);
+                            }, 100);
+                        } catch (error) {
+                            $log.error('Error inserting pasted image:', error);
+                            alert('Failed to paste image. Please try using the Add Image button instead.');
+                        }
+                    };
+
+                    reader.onerror = () => {
+                        $log.error('Error reading pasted image file');
+                        alert('Failed to read pasted image. Please try again.');
+                    };
+
+                    // Read file as data URL (base64)
+                    reader.readAsDataURL(file);
+                }
+            } catch (error) {
+                $log.error('Error in paste handler:', error);
+            }
+        };
+
+        // Add paste event listener
+        editorElement.addEventListener('paste', handlePaste, true);
+
+        // Also add to the editor content area specifically
+        setTimeout(() => {
+            const editorContent = editorElement.querySelector('.dx-htmleditor-content');
+            if (editorContent && !editorContent.tipImagePasteHandlerInstalled) {
+                editorContent.tipImagePasteHandlerInstalled = true;
+                editorContent.addEventListener('paste', handlePaste, true);
+            }
+        }, 100);
     }
 
     return editorConfig;
