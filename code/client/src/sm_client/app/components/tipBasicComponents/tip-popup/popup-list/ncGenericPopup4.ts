@@ -169,8 +169,8 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "caption": lang['CLOSE_DATE'] || 'Close Date',
             "allowEditing": true,
             "width": "100px",
-            "dataType": "date",
-            "format": "shortDate"
+            "dataType": "datetime",
+            "format": "MM/dd/yyyy hh:mm:ss a"
         }
     ];
 }

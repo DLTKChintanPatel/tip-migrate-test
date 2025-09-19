@@ -3486,4 +3486,25 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         }
     }
+
+    getCurrentTabName(): string {
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        
+        if (currentState.includes('ncidentification')) {
+            return 'Identification';
+        } else if (currentState.includes('ncdiscrepancy')) {
+            return 'Discrepancy';
+        } else if (currentState.includes('ncdisposition')) {
+            return 'Disposition';
+        } else if (currentState.includes('nccausecorrectiveaction')) {
+            return 'CauseCorrectiveAction';
+        } else if (currentState.includes('ncclosure')) {
+            return 'Closure';
+        } else if (currentState.includes('ncapprovals')) {
+            return 'Approvals';
+        } else {
+            // Default fallback
+            return 'Identification';
+        }
+    }
 }
