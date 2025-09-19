@@ -437,7 +437,7 @@
 					<text><![CDATA[Inspector's Remarks]]></text>
 				</staticText>
 				<subreport>
-					<reportElement stretchType="ElementGroupHeight" x="10" y="26" width="537" height="30" uuid="c4209d06-649d-4b58-961f-e5eefd6e9248">
+					<reportElement stretchType="ElementGroupHeight" x="10" y="26" width="544" height="30" uuid="c4209d06-649d-4b58-961f-e5eefd6e9248">
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
