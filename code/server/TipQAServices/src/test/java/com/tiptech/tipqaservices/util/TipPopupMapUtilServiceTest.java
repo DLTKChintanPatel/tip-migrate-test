@@ -83,6 +83,7 @@ class TipPopupMapUtilServiceTest extends BaseServiceTest {
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue());
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue());
         }
 
         @Test
@@ -156,6 +157,7 @@ class TipPopupMapUtilServiceTest extends BaseServiceTest {
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_DISCREPANCY_POPUP_1.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue());
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_MARINE_LOCATION_POPUP.getValue());
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue());
         }
 
         @Test
@@ -170,6 +172,44 @@ class TipPopupMapUtilServiceTest extends BaseServiceTest {
             
             // Verify specific AM popup types are mapped
             assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue());
+        }
+    }
+
+    @Nested
+    @DisplayName("Popup Data Save Grid Function Map Tests")
+    class PopupDataSaveGridFunctionMapTests {
+
+        @Test
+        @DisplayName("should return save grid function map with CA popup types")
+        void shouldReturnSaveGridFunctionMapWithCaPopupTypes() {
+            // When
+            Map<Long, Function<TipPopupRequestResponseDTO, TipPopupRequestResponseDTO>> functionMap = 
+                tipPopupMapUtilService.getTipPopupDataSaveGridFunctionMap();
+
+            // Then
+            assertThat(functionMap).isNotNull();
+            
+            // Verify specific CA popup types are mapped
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue());
+        }
+    }
+
+    @Nested
+    @DisplayName("Popup Data Delete Function Map Tests")
+    class PopupDataDeleteFunctionMapTests {
+
+        @Test
+        @DisplayName("should return delete function map with CA popup types")
+        void shouldReturnDeleteFunctionMapWithCaPopupTypes() {
+            // When
+            Map<Long, Function<TipPopupRequestResponseDTO, BaseDTO>> functionMap = 
+                tipPopupMapUtilService.getTipPopupDataDeleteFunctionMap();
+
+            // Then
+            assertThat(functionMap).isNotNull();
+            
+            // Verify specific CA popup types are mapped
+            assertThat(functionMap).containsKey(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue());
         }
     }
 

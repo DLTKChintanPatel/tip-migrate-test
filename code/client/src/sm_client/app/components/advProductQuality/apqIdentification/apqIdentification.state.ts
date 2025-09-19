@@ -4,5 +4,8 @@ import { ApqIdentificationComponent } from "./apqIdentification.component";
 export const apqIdentificationState: Ng2StateDeclaration = {
   name: "app.advproductquality.apqidentification",
   url: "/apqidentification",
-  component: ApqIdentificationComponent
+  component: ApqIdentificationComponent,
+  params: {
+    "apqsn": null
+  }
 };
