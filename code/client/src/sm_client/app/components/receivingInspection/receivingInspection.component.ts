@@ -754,7 +754,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 let criteria = data.riCriteriaRecords;
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
-                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute });
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute, 'measure': row.measure, 'defectCode': row.defectCode });
                 }
                 for (let row of criteria) {
                     let key = `${row.critCode}:${row.critRev}`;
@@ -764,6 +764,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.failQty = row.sampleSize < qtys.failQty ? row.sampleSize : qtys.failQty;
                         row.attribute = qtys.attribute;
                         row.operationStatus = "SOURCE";
+                        // 2482386 - Added Measure and Defect Code Any other additions will require detailed requirments 
+                        row.measure = qtys.measure;
+                        row.defectCode = qtys.defectCode;
                     }
                 }
                 return this.saveRiCriteria(criteria);
