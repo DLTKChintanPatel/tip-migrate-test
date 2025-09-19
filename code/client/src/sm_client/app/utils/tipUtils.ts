@@ -3,7 +3,7 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { dateToFrmtDate } from "./dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
@@ -210,6 +210,31 @@ export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[
         }
     });
     return params;
+}
+
+export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns: (lang: Map<string, string>) => any[]): any[] {
+    if (!gridData || !Array.isArray(gridData) || !getGridColumns) {
+        return gridData;
+    }
+
+    // Get grid columns to identify date and datetime fields
+    const columns = getGridColumns(new Map()); // Pass empty language map since we only need column metadata
+    const dateFields = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime').map(col => col.dataField);
+
+    if (dateFields.length === 0) {
+        return gridData;
+    }
+
+    // Convert date fields in each row
+    return gridData.map(row => {
+        const convertedRow = { ...row };
+        dateFields.forEach(dateField => {
+            if (convertedRow[dateField]) {
+                convertedRow[dateField] = dateToFrmtDateDetailed(convertedRow[dateField]);
+            }
+        });
+        return convertedRow;
+    });
 }
 
 export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
