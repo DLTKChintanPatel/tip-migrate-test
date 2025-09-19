@@ -73,7 +73,10 @@ public class SnProcService {
     @Autowired
     UserDAO userDAO;
 
-    
+    @Autowired
+    UtilService utilService;
+
+
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
@@ -453,10 +456,10 @@ public class SnProcService {
         snProcRequestDTO.setNcsn(snTrans.getNcsn());
         snProcRequestDTO.setOperator( snTrans.getOperresp() );
         snProcRequestDTO.setOperationCode( snTrans.getOperation() );
-        snProcRequestDTO.setWhoModified(userInfo.getLoginId());
+        snProcRequestDTO.setWhoModified(utilService.getCurrentLoginId());
         snProcRequestDTO.setDefectQty(snTrans.getDefectQty());
         snProcRequestDTO.setDateCodeQuantity(snTrans.getDateCodeQuantity());
-        snProcRequestDTO.setOperator(userInfo.getLoginId());
+        snProcRequestDTO.setOperator(utilService.getCurrentLoginId());
         if("IPSCRAP".equals(snTrans.getDefectnum())) {
             snProcRequestDTO.setDefectCode(snTrans.getDefectnum());
         }

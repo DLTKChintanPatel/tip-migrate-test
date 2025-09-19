@@ -506,6 +506,9 @@ public class ReceivingInspectionService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private ValidationService validationService;
 
     @Autowired
@@ -585,9 +588,6 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiRecordDAO riRecordDAO;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private NonconformanceService nonconformanceService;
@@ -6691,7 +6691,7 @@ public class ReceivingInspectionService {
         //mark approved
         if(req.isApprovalToggle()) {
             if(isNullorEmpty(riRecord.getRiApproved()) || "F".equals(riRecord.getRiApproved())) {
-                riRecord.setApprovedBy(userInfo.getLoginId());
+                riRecord.setApprovedBy(utilService.getCurrentLoginId());
                 riRecord.setDateApproved(now);
                 riRecord.setRiApproved("T");
             } else {
@@ -6703,7 +6703,7 @@ public class ReceivingInspectionService {
 
         //dont close if validation error but continue save so qty gets updated
         if(req.isCompleteInspection() && isNullorEmpty(response.getMessage())) {
-            riRecord.setInspBy(userInfo.getLoginId());
+            riRecord.setInspBy(utilService.getCurrentLoginId());
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
@@ -6719,7 +6719,7 @@ public class ReceivingInspectionService {
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
             insertToolUsageForRI(riRecord, req, session);
         }
-        riRecord.setWhoModified(userInfo.getLoginId());
+        riRecord.setWhoModified(utilService.getCurrentLoginId());
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
@@ -6746,12 +6746,12 @@ public class ReceivingInspectionService {
                 fa.setOriginatingBusinessUnit(businessUnit);
                 fa.setRisn(req.getRisn());
                 if("T".equals(fa.getFaiComplete())) {
-                    fa.setCompletedBy(userInfo.getLoginId());
+                    fa.setCompletedBy(utilService.getCurrentLoginId());
                     fa.setDateCompleted(now);
                 }
                 fa.setFirstDate(now);
                 fa.setDateModified(now);
-                fa.setWhoModified(userInfo.getLoginId());
+                fa.setWhoModified(utilService.getCurrentLoginId());
             }
             if(req.isFaiScopeMemoChanged()) {
                 long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), 0L);
@@ -6823,14 +6823,14 @@ public class ReceivingInspectionService {
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setForceFOnNextR("F");
                 riMaster.setFrstRcptRev(!isNull(riMaster.getFrstRcptRev()) ? riMaster.getFrstRcptRev() + 1 : 1);
-                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptWhoMod(utilService.getCurrentLoginId());
                 riMaster.setFrstRcptDateMod(now);
             } else {
                 String keyRel = riSetup.getFirstRcptKeyRel();
                 riMaster = new RiMaster();
                 riMaster.setRStatus("A");
                 riMaster.setFrstRcptRev(1L);
-                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptWhoMod(utilService.getCurrentLoginId());
                 riMaster.setFrstRcptDateMod(now);
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setUseAsSkipLot("F");
@@ -6881,13 +6881,13 @@ public class ReceivingInspectionService {
             if(isNullorEmpty(riMaster.getManufacturer())) {
                 riMaster.setManufacturer("N/A");
             }
-            riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+            riMasterDAO.saveRiMaster(session, riMaster, utilService.getCurrentLoginId());
         }
 
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
-            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord); // !:
+            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         }
 
         return response;
