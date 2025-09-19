@@ -2112,7 +2112,10 @@ public class CustomDataCaptureService {
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
-                if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
+                if((StringHelper.isNullorEmpty(elementData.getSerialNum())
+                        || elementData.getSerialNum().equals(serialnum)
+                        || elementData.getSerialNum().contains("Piece"))
+                        && Objects.equals(batchNumber, elementData.getBatchNumber())) {
 
                     SnCustomData snCustomDataOld = session != null ?
                             customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(),
@@ -2130,7 +2133,9 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setRevision(1);
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
-                        snCustomDataTrans.setSerialNum(serialnum);
+                        if (isNull(snCustomDataTrans.getSerialNum())) {
+                            snCustomDataTrans.setSerialNum(serialnum);
+                        }
                         if(session != null) {
                             customElementDao.saveOrUpdate(session, snCustomDataTrans);
                         } else {

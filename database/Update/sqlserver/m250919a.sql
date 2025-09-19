@@ -1,0 +1,86 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2025
+    mods by: Enosis
+       date: 09/19/2025
+   versions: 10.19.6
+      issue: 2445402
+       desc: Insert missing SN_TRANS_HIST_SNSN in SN_CUSTOM_DATA for piece level data segment
+*/
+
+DECLARE @filename varchar(10);
+DECLARE @res int;
+SELECT @filename = 'm250919a';
+
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.6';
+
+IF @res = 1
+BEGIN
+	PRINT 'skipped ' + @filename;
+	RETURN;
+END;
+
+ELSE
+BEGIN
+	PRINT 'execute ' + @filename;
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+        INSERT INTO SN_CUSTOM_DATA (
+                    TEXT_VALUE, NUMBER_VALUE, DATE_VALUE, TEXT_MTSN, ATTACHMENT_GRP,
+                    START_TIME, END_TIME, ELAPSED_TIME, WHO_MODIFIED, DATE_MODIFIED,
+                    REVISION, SNSN, G_UI_ELEMENTS_FK, ELEMENT_ID, BUSINESS_UNIT,
+                    SN_TRANS_HIST_SNSN, SERIAL_NUM, SCREEN_NAME, BATCH_NUMBER,
+                    R_STATUS, PIECE_SEQUENCE
+                )
+                SELECT
+                    t.TEXT_VALUE, t.NUMBER_VALUE, t.DATE_VALUE, t.TEXT_MTSN, t.ATTACHMENT_GRP,
+                    t.START_TIME, t.END_TIME, t.ELAPSED_TIME, 'SYSTEM' as WHO_MODIFIED,
+                    GETDATE() as DATE_MODIFIED, 1 as REVISION, 0 as SNSN, t.G_UI_ELEMENTS_FK,
+                    t.ELEMENT_ID, t.BUSINESS_UNIT, sth.SNSN, t.SERIAL_NUM, t.SCREEN_NAME, 
+                    t.BATCH_NUMBER, 'A' as R_STATUS, t.PIECE_SEQUENCE    
+        FROM SN_CUSTOM_DATA t
+        LEFT JOIN SN_CUSTOM_DATA B
+            ON
+            t.ELEMENT_ID = B.ELEMENT_ID
+            AND
+                t.SCREEN_NAME = B.SCREEN_NAME
+            AND
+                t.BUSINESS_UNIT = B.BUSINESS_UNIT
+            AND
+                t.SNSN = B.SNSN
+            AND 
+                ((t.SERIAL_NUM = B.SERIAL_NUM)
+                OR (t.SERIAL_NUM IS NULL
+                    OR t.SERIAL_NUM = ''))
+            AND
+                ((t.PIECE_SEQUENCE = B.PIECE_SEQUENCE)
+                OR (t.PIECE_SEQUENCE IS NULL))
+            AND
+                ((t.BATCH_NUMBER = B.BATCH_NUMBER)
+                OR (t.BATCH_NUMBER IS NULL
+                    AND B.BATCH_NUMBER IS NULL))
+            AND
+                t.REVISION < B.REVISION
+        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwos ON gwos.STEP_SN = t.SNSN
+                    AND gwos.BUSINESS_UNIT = t.BUSINESS_UNIT
+                    AND gwos.R_STATUS = 'A'
+        LEFT JOIN SN_TRANS_HIST sth
+                    ON gwos.WORK_ORDER = sth.WORK_ORDER
+                    AND gwos.OPERATION_CODE = sth.OPERATION
+                    AND t.BATCH_NUMBER = sth.BATCH_NUMBER
+                    AND t.BUSINESS_UNIT = sth.BUSINESS_UNIT
+        WHERE 
+            B.REVISION  IS NULL
+        AND t.SERIAL_NUM  IS NOT NULL 
+        AND (sth.SERIALNUM IS NULL OR sth.SERIALNUM = t.SERIAL_NUM)
+        AND t.SNSN <> 0
+        AND t.SN_TRANS_HIST_SNSN = 0
+
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	EXECUTE update_end_step @p_update_filename = @filename;
+END;
+GO
