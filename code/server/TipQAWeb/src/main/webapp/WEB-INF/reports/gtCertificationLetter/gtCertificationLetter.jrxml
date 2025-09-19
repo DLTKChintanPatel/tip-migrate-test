@@ -445,7 +445,7 @@
 						<printWhenExpression><![CDATA[new Boolean($P{inspectorRemarks}!= null && !$P{inspectorRemarks}.isEmpty())]]></printWhenExpression>
 					</reportElement>
 					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{inspectorRemarks})]]></dataSourceExpression>
-					<subreportExpression><![CDATA["../shared/MemoTextReportWithCustomFont.jasper"]]></subreportExpression>
+					<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 				</subreport>
 			</frame>
 		</band>

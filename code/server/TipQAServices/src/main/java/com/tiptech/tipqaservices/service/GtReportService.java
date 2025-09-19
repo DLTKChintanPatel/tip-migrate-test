@@ -442,9 +442,7 @@ public class GtReportService {
                 certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
                 parameters.put("certReportMemoText", certReportMemoText);
             }
-            String inspectorRemarksText = gtsnRecord.getInspectorRemarks();
-            List<MemoTextForReportDTO> inspectorRemarksTextContent = reportService.getPrintableMemoTextDtoFromText(inspectorRemarksText);
-            parameters.put("inspectorRemarks", inspectorRemarksTextContent);
+            parameters.put("inspectorRemarks", reportService.getPrintableMemoTextDtoFromText(gtsnRecord.getInspectorRemarks()));
         }
 
         byte dearr[] = userInfo.getReportHeaderImage();
