@@ -285,7 +285,6 @@ public class FailureModeEffectsReportService extends BaseDAO {
         ArrayList<FmeTaskPlanDataSourceDTO> fmeTaskPlanData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         List<FmeAppr> approvalRows = new ArrayList<>();
-        List<String> approvalComments = new ArrayList<>();
         ArrayList<FmeClosureReportDTO> fmeClosureData = new ArrayList<>();
         List <FmeAging> fmeHistoryData = new ArrayList<>();
 
@@ -307,7 +306,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
         //FME Approval
         fillApprovalData(approvalRows, fmeRecord, "T".equals(fmeProcessReport.getShowBlankApproval()),
-                approvalComments, approvalAttachments, attachmentList);
+                approvalAttachments, attachmentList);
         approvalRows = timeZoneConvertService.convertTimeZoneForFMEApprovals(approvalRows);
         JRBeanCollectionDataSource fmeApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
@@ -327,7 +326,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
 
-        parameters.put("introText", getTextForFmeReport(fmeProcessReport.getIntroMtsn(), fmeProcessReport.getBusinessUnit(), !isNull(fmeProcessReport.getIntroMtsn())));
+        parameters.put("introductionContent", reportService.getPrintableMemoTextDtoFromMtsn("FME", fmeProcessReport.getBusinessUnit(), fmeProcessReport.getIntroMtsn()));
         parameters.put("attentionText", fmeProcessReport.getAttention());
         parameters.put("headerText",
                 reportService.getBlankLines(fmeProcessReport.getDfltLinesHeader()) +
@@ -336,7 +335,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         parameters.put("footerText",
                 getTextForFmeReport(fmeProcessReport.getPageFooterMtsn(), fmeProcessReport.getBusinessUnit(), !isNull(fmeProcessReport.getPageFooterMtsn())) +
                 reportService.getBlankLines(fmeProcessReport.getDfltLinesFooter()));
-        parameters.put("closingText", getTextForFmeReport(fmeProcessReport.getCloseMtsn(), fmeProcessReport.getBusinessUnit(), !isNull(fmeProcessReport.getCloseMtsn())));
+        parameters.put("closingContent", reportService.getPrintableMemoTextDtoFromMtsn("FME", fmeProcessReport.getBusinessUnit(), fmeProcessReport.getCloseMtsn()));
 
         parameters.put("author", "T".equals(fmeProcessReport.getShowAuthor()) ? fmeProcessReport.getAuthor() : null);
         parameters.put("authTitle", "T".equals(fmeProcessReport.getShowAuthTitle()) ? fmeProcessReport.getAuthTitle() : null);
@@ -354,7 +353,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         parameters.put("fmeProcessingDataSource", fmeProcessingDataSource);
 
         parameters.put("fmeApprovalsDataSource", fmeApprovalDataSource);
-        parameters.put("fmeApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("fmeApprovalCommentsContent", reportService.getPrintableMemoTextDtoFromMtsn("FME", fmeRecord.getBusinessUnit(), fmeRecord.getApprovalMtsn()));
         parameters.put("fmeApprovalAttachments", approvalAttachments);
 
         parameters.put("fmeClosureDataSource", fmeClosureDataSource);
@@ -416,15 +415,10 @@ public class FailureModeEffectsReportService extends BaseDAO {
     }
 
     private void fillApprovalData(List<FmeAppr> approvalRows, FmeRecord fmeRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException{
+                                  List<String> attachmentNames, List<Long> attachments) throws SQLException{
         approvalRows.addAll(failureModeEffectsDAO.getFmeApprovals(fmeRecord.getFmesn(), fmeRecord.getBusinessUnit()));
         if(showBlankApproval && approvalRows.isEmpty()) {
             approvalRows.add(new FmeAppr());
-        }
-
-        String approvalComment = getTextForFmeReport(fmeRecord.getApprovalMtsn(), fmeRecord.getBusinessUnit(), true);
-        if(!isNullorEmpty(approvalComment)){
-            approvalCommentDataSource.add(approvalComment);
         }
 
         //attachments
@@ -439,7 +433,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         FmeProcessingReportDTO fmeProcess = new FmeProcessingReportDTO();
         copyProperties(fmeRecord, fmeProcess);
 
-        fmeProcess.setProcessingText(getTextForFmeReport(fmeRecord.getProcessingMtsn(), fmeRecord.getBusinessUnit(), true));
+        fmeProcess.setProcessingTextContent(reportService.getPrintableMemoTextDtoFromMtsn("FME", fmeRecord.getBusinessUnit(), fmeRecord.getProcessingMtsn()));
 
 //        if(!isNull(fmeRecord.getRiskAttachmentGrp())  && (fmeRecord.getRiskAttachmentGrp() > 0)){
 //            attachmentList.add(fmeRecord.getRiskAttachmentGrp());
@@ -462,8 +456,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         closure.setRevision(fmeRecord.getRevision());
         closure.setRevisedBy(fmeRecord.getWhoModified() + "  "+getLoginIdFullName(fmeRecord.getWhoModified()));
         closure.setFmeDocumentCompleted(fmeRecord.getFmeDocumentCompleted());
-        closure.setClosCom(getTextForFmeReport(fmeRecord.getClosureMtsn(), fmeRecord.getBusinessUnit(), printClosureText));
-        closure.setClosCom(StringHelper.filterMemoTextForPdf(closure.getClosCom()));
+        closure.setClosureCommentContent(reportService.getPrintableMemoTextDtoFromMtsn("FME", fmeRecord.getBusinessUnit(), fmeRecord.getClosureMtsn()));
         //attachments
         if(!isNull(fmeRecord.getClosureAttachmentGrp()) && (fmeRecord.getClosureAttachmentGrp() > 0)){
 
