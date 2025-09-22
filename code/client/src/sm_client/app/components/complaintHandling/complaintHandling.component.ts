@@ -53,7 +53,7 @@ import { StandardTextFindFormComponent } from "src/sm_client/app/components/comm
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
-import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipNavigationEvent, TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { ChListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chListResponseDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
@@ -74,7 +74,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GridComponent,
         TipAttachmentBarComponent,
         StandardTextFindFormComponent,
-        TipSfeClockComponent
+        TipSfeClockComponent,
+        TipNavigationBarComponent,
+        Popup5WhyComponent,
+        LoginIdFindFormComponent,
+        TipLinkedCaCreationPromptComponent,
+        TipLinkedNcCreationPromptComponent
     ],    
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -472,7 +477,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.complainthandling.chlist";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/complaint-handling/chlist";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {

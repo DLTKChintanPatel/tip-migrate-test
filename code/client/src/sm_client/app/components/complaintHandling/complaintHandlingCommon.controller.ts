@@ -119,7 +119,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.previousStateName.includes('nonconformance') && this.domain.chData?.chRecord?.chsn) {
             this.setRecord(this.domain.chData.chRecord);
         }
-        if (!this.previousStateName.includes('app.complainthandling')) {
+        if (!this.previousStateName.includes('/app/complaint-handling')) {
             this.domain.clearOnStateChange();
         }
     }
@@ -697,15 +697,16 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
-        if (pagePath.indexOf('app.complainthandling') != -1) {
+        if (pagePath.indexOf('app/complaint-handling') != -1) {
             pagePath = 'app.complainthandling.' + pageName;
         } else {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
+        const targetRoute = this.convertStateToRoute(pagePath);
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.navigateWithReload(targetRoute, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.router.navigate([targetRoute], { queryParams: params });
         }
     }
 

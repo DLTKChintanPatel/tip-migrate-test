@@ -2227,6 +2227,16 @@ class BaseComponentController {
     /* Record Lock End */
 
     /**
+     * Schedule component for reload on next navigation
+     * Uses NavigationService for enterprise-level component reload management
+     * @param url Current URL for component path extraction
+     */
+    protected navigateWithReload(url?: string, queryParams?: any): void {
+        const currentUrl = url || this.router.url;
+        this.navigationService.navigateWithReload(currentUrl, queryParams);
+    }
+
+    /**
      * Converts UI-Router state names to Angular routes
      * Uses NavigationService for comprehensive mapping
      * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')

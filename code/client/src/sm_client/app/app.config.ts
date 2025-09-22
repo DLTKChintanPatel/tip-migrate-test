@@ -3,7 +3,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules, withHashLocation } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules, withHashLocation, withRouterConfig, RouteReuseStrategy } from '@angular/router';
+import { CustomReuseStrategy } from './services/custom-reuse-strategy';
 import { httpInterceptorProviders } from './common/dataservice/http-interceptor-providers';
 import { RestService } from './common/dataservice/restService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
@@ -146,7 +147,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, 
       withComponentInputBinding(),
       withPreloading(PreloadAllModules),
-      withHashLocation()
+      withHashLocation(),
+      withRouterConfig({
+        onSameUrlNavigation: 'reload'
+      })
     ),
     
     // HTTP configuration
@@ -154,6 +158,9 @@ export const appConfig: ApplicationConfig = {
     
     // HTTP interceptors
     httpInterceptorProviders,
+    
+    // Custom Route Reuse Strategy for component reloading
+    { provide: RouteReuseStrategy, useClass: CustomReuseStrategy },
     
     // App initialization
     {

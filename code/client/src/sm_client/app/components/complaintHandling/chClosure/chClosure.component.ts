@@ -44,10 +44,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,
-        TipZoomMemoFormComponent,        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -134,15 +139,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+                this.navigateWithReload(this.router.url);
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -171,12 +176,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -227,7 +232,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -1366,26 +1371,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         }
     }
 
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-        
-        // Handle specific state mappings
-        const stateMap: { [key: string]: string } = {
-            '/app/complainthandling/chclosure': '/app/complaint-handling/closure',
-            '/app/sourceinspection/sourceresults': '/app/source-inspection/results',
-            '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shopfloor-execution/sfe-test-inspect/create',
-            '/app/shopfloorexecution/sfeipinspect/sfeipinspectresult': '/app/shopfloor-execution/sfe-ip-inspect/result'
-        };
-        
-        return stateMap[route] || route;
-    }
 }
 
 export { ChClosureComponent as ChClosure };

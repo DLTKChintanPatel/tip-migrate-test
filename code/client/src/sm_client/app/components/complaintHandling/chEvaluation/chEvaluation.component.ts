@@ -71,10 +71,17 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,
-        TipZoomMemoFormComponent,        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        CorrectiveActionFindFormComponent,
+        TipInfoDrilldownComponent,
+        DefectCodeFindFormComponent
     ],    
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -205,15 +212,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate(['/app/complaint-handling/evaluation']);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate(['/app/complaint-handling/evaluation']);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate(['/app/complaint-handling/evaluation']);
+                this.navigateWithReload(this.router.url);
             });
         }
         this.creatingCH = false;
@@ -255,14 +262,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate(['/app/complaint-handling/evaluation']);
+            this.navigateWithReload(this.router.url);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate(['/app/complaint-handling/evaluation']);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -309,7 +316,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate(['/app/complaint-handling/evaluation']);
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -2177,7 +2184,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.router.navigate(['/app/complaint-handling/approvals']).then(() => window.location.reload());
                 }
             } );
         }
@@ -2388,31 +2394,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
     }
 
-	/**
-	 * Converts UI-Router state names to Angular routes
-	 * @param stateName UI-Router state name (e.g., 'app.complainthandling.chidentification')
-	 * @returns Angular route path (e.g., '/app/complaint-handling/identification')
-	 */
-	protected convertStateToRoute(stateName: string): string {
-		// Convert dots to slashes and handle common state mappings
-		const route = stateName.replace(/\./g, '/');
-		
-		// Handle specific state mappings
-		const mappings: { [key: string]: string } = {
-			'app/complainthandling/chidentification': '/app/complaint-handling/identification',
-			'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
-			'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-			'app/complainthandling/chclosure': '/app/complaint-handling/closure',
-			'app/correctiveaction/caidentification': '/app/corrective-action/identification',
-			'app/auditprocess/auditresult': '/app/audit-process/result',
-			'app/nonconformance/ncidentification': '/app/nonconformance/identification',
-			'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
-			'app/dashboard': '/app/dashboard',
-			'app/riskmanagement/rskList': '/app/risk-management/list'
-		};
-		
-		return mappings[route] || ('/' + route.replace(/_/g, '-'));
-	}
 }
 
 export { ChEvaluationComponent as ChEvaluation };

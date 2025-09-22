@@ -40,7 +40,8 @@ interface ReassigneeFindFormSettings  {
         DxCheckBoxModule,
         FormsModule,
         GridComponent,
-        NotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent
     ],    
 })
 

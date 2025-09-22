@@ -129,6 +129,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         WorkOrderFindFormComponent,
         TipUiSortableComponent,
         PartNumberFindFormComponent,
@@ -137,7 +138,17 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        CorrectiveActionFindFormComponent,
+        DataSegmentFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        AlternatePartFindFormComponent,
+        ProgramFindFormComponent,
+        ManufacturerFindFormComponent,
+        LoginIdFindFormComponent
     ],    
 })
 export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -357,15 +368,15 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.domain.setChType(lodash.get(this, "chTypeDomain.currentSelectedRecord.chType", ""));
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate(['/app/complaint-handling/product-complaint']);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate(['/app/complaint-handling/product-complaint']);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate(['/app/complaint-handling/product-complaint']);
+                this.navigateWithReload(this.router.url);
             });
         }
         this.creatingCH = false;
@@ -415,14 +426,14 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // } );
         let self = this;
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate(['/app/complaint-handling/product-complaint']);
+            this.navigateWithReload(this.router.url);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate(['/app/complaint-handling/product-complaint']);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -476,7 +487,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.moduleName = "CH";
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate(['/app/complaint-handling/product-complaint']);
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -3641,7 +3652,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.router.navigate(['/app/complaint-handling/approvals'], { queryParams: {} });
+                    super.navigateToPage( 'chapprovals', {}, true );
                 }
             } );
         }
