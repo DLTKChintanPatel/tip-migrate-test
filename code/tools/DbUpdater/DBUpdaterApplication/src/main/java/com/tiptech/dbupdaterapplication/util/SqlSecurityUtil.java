@@ -671,31 +671,43 @@ public class SqlSecurityUtil {
      * Checks for dangerous patterns specific to trigger operations
      */
     private static boolean containsDangerousTriggerPatterns(String sql) {
-        // Check for multiple statements
-        if (sql.contains(";") && sql.indexOf(';') < sql.length() - 1) {
-            return true;
+        // Check for multiple statements - allow semicolon only at the very end
+        if (sql.contains(";")) {
+            int semicolonIndex = sql.indexOf(';');
+            // If semicolon is not at the end, or there are multiple semicolons, it's dangerous
+            if (semicolonIndex < sql.length() - 1 || sql.indexOf(';', semicolonIndex + 1) != -1) {
+                return true;
+            }
         }
         
-        // Check for comments or script injection
-        if (sql.contains("--") || sql.contains("/*") || sql.contains("*/")) {
+        // Check for comments or script injection - but allow double dashes in identifiers
+        // Only flag if comment patterns appear to be actual comments (after whitespace or at start)
+        if (sql.matches(".*\\s--.*") || sql.startsWith("--") || 
+            sql.contains("/*") || sql.contains("*/")) {
             return true;
         }
         
         // Check for other DDL operations that shouldn't be in trigger enable/disable
         String[] forbiddenOperations = {
             "create", "drop", "insert", "update", "delete", "truncate",
-            "exec", "execute", "sp_", "xp_", "grant", "revoke", "deny"
+            "exec", "execute", "grant", "revoke", "deny"
         };
         
+        // Check for forbidden operations using word boundaries to prevent false positives
         for (String operation : forbiddenOperations) {
-            if (sql.contains(operation)) {
+            if (sql.matches(".*\\b" + operation + "\\b.*")) {
                 return true;
             }
         }
         
+        // Special check for system procedure prefixes (sp_, xp_) as whole prefixes
+        if (sql.matches(".*\\bsp_\\w+.*") || sql.matches(".*\\bxp_\\w+.*")) {
+            return true;
+        }
+        
         // Check for SQL injection patterns
         if (sql.matches(".*['\"].*['\"].*") || 
-            sql.contains("union") ||
+            sql.matches(".*\\bunion\\b.*") ||
             sql.matches(".*\\bor\\s+1\\s*=\\s*1\\b.*") ||
             sql.matches(".*\\band\\s+1\\s*=\\s*1\\b.*")) {
             return true;

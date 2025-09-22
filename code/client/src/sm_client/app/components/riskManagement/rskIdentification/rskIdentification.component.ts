@@ -8,7 +8,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
@@ -132,6 +132,16 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
         public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
         super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("rsksn"))  {
+            let rsksn = url.searchParams.get("rsksn");
+            if (rsksn) {
+                this.rsksn = Number.parseInt(rsksn);
+            }
+        } else {
+            this.rsksn = this.uiRouter.globals.params.rsksn;
+        }
+        
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
@@ -479,10 +489,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {
-                    this.domain.setRskRecord(data.rskRecord);
                     this.domain.setRskType(data.rskType);
-                    this.domain.getRskRecordAdditionalInfo();
-                    this.setRskDataInScreen(data);
+                    this.setRskAndRelatedData(data);
                     this.getPotentialAreasOfImpactList();
                     this.getRskRecordForIdentification();
                     this.initializeUILayout();
@@ -1810,7 +1818,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params: PartNumberRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber": (this.rskRecord.rskPo).toUpperCase(),
+            "poNumber": isNullOrEmptyString(this.rskRecord.rskPo) ? this.rskRecord.rskPo : (this.rskRecord.rskPo).toUpperCase(),
             "poLine": this.rskRecord.rskLn,
             "releaseNum": this.rskRecord.releaseNum
         };

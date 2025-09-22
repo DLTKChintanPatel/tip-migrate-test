@@ -329,6 +329,9 @@ public class NonconformanceService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private UserService userService;
 
     @Autowired
@@ -500,9 +503,6 @@ public class NonconformanceService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
@@ -4917,12 +4917,14 @@ public class NonconformanceService {
                 }
                 break;
             case CLS:
-                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-                boolean userHasCloseAccess = allowDenyMap.get("NCTypesClose").contains(nonconformObj.getNcType());
-                if(!userHasCloseAccess) {
-                    response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+                if(!isFromInterface) {
+                    Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                    boolean userHasCloseAccess = allowDenyMap.get("NCTypesClose").contains(nonconformObj.getNcType());
+                    if (!userHasCloseAccess) {
+                        response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
                 }
                 boolean prevent = false;
                 boolean warning = false;
@@ -6052,7 +6054,7 @@ public class NonconformanceService {
         snUpperLevel.setUlOperation(scrapOperation);
         snUpperLevel.setUlRev(snUpperLevel.getUlRev().add(new BigDecimal("0.001")));
         snUpperLevel.setDateModified(dateUtils.getCurrentUTCDate());
-        snUpperLevel.setWhoModified(userInfo.getLoginId());
+        snUpperLevel.setWhoModified(utilService.getCurrentLoginId());
         itemDAO.saveSnUpperLevel(snUpperLevel);
     }
 
@@ -9790,7 +9792,7 @@ public class NonconformanceService {
         // update w/o using method that accepts separated serial counts
         woCloseUtilService.updateWOAndWOOperationStepRecordsWithSeparatedCounts(ncRec.getWorkOrder(), ncRec.getBusinessUnit(),
                 "", snTransCurrList.get(0).getLastOperation(), snTransCurrList.get(0).getStepOrder(),
-                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(),
+                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, utilService.getCurrentLoginId(),
                 dateUtils.getCurrentUTCDate(), isFromInterface, false, ncRec.getNcsn(), newlyAddedSerials.size());
 
         return response;
@@ -11946,6 +11948,14 @@ public class NonconformanceService {
         List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList = request.getNcDeviceHistoryPopupList();
 
         for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (!isNullorEmpty(ncDeviceHistoryPopup.getInvestAssignedTo())) {
+                ResultAndMessage loginIdValidation = validationService.validateLoginidBum(ncDeviceHistoryPopup.getInvestAssignedTo(), ncDeviceHistoryPopup.getBusinessUnit(), ValidationType.NullAllow);
+                if (!loginIdValidation.isSuccessful) {
+                    BaseDTO errorResponse = new BaseDTO();
+                    errorResponse.setMessage("ENTER_VALID_VARIABLE:ASSIGNED_TO");
+                    return errorResponse;
+                }
+            }
             NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist = new NcDeviceHistoryPopupHist();
             ncDeviceHistoryPopup.setRevision(this.getNextRevisionForNcDeviceHistoryPopup(ncDeviceHistoryPopup));
             ncDeviceHistoryPopup.setDateModified(dateUtils.getCurrentUTCDate());
