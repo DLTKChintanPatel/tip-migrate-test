@@ -272,6 +272,9 @@ public class WorkOrderService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -355,9 +358,6 @@ public class WorkOrderService {
 
 //    @Autowired
 //    private OperationCodeService operationCodeService;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private ShopFloorService shopFloorService;
@@ -2037,7 +2037,7 @@ public class WorkOrderService {
 
         // Check for Skill Level
         if (activateSkillLevelWoClose) {
-            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(userInfo.getLoginId(), gWorkOrders.getBusinessUnit());
+            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(utilService.getCurrentLoginId(), gWorkOrders.getBusinessUnit());
             String match = validationService.validateSkillLevel(gSkillsToEmpList, gBusinessUnit.getSkillLevelWoClose());
             boolean userHasSkills = ((match.compareTo("")) == 0);
             if (!userHasSkills) {
