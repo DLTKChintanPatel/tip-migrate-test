@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
@@ -76,36 +76,11 @@
 	<field name="attention" class="java.lang.String"/>
 	<field name="showAttention" class="java.lang.String"/>
 	<columnHeader>
-		<band height="110" splitType="Stretch">
+		<band height="160" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement positionType="Float" x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
-			</image>
-			<subreport isUsingCache="false" runToBottom="false">
-				<reportElement positionType="Float" mode="Transparent" x="0" y="90" width="555" height="20" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{headerDataSource})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
-			</subreport>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="70" width="555" height="20" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
-			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="0" y="50" width="555" height="20" isRemoveLineWhenBlank="true" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
+				<reportElement positionType="Float" x="1" y="70" width="554" height="25" isRemoveLineWhenBlank="true" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
@@ -113,9 +88,10 @@
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
-			<subreport>
-				<reportElement positionType="Float" mode="Transparent" x="0" y="30" width="555" height="20" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="30" width="555" height="39" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{supplierAddressDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="headerDataSource">
@@ -124,8 +100,23 @@
 				<dataSourceExpression><![CDATA[$P{supplierAddressDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncSupplierAddress.jasper"]]></subreportExpression>
 			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="100" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
+			</textField>
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="120" width="554" height="20" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{headerDataSource})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
+			</subreport>
 			<textField textAdjust="ScaleFont">
-				<reportElement x="130" y="0" width="425" height="30" isRemoveLineWhenBlank="true" uuid="1e91a852-73d6-4a05-b098-a7223ca64a80">
+				<reportElement x="130" y="0" width="422" height="30" isRemoveLineWhenBlank="true" uuid="1e91a852-73d6-4a05-b098-a7223ca64a80">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -136,6 +127,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{ncHoldInfoText}]]></textFieldExpression>
 			</textField>
+			<image>
+				<reportElement positionType="Float" x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
 		</band>
 	</columnHeader>
 	<detail>

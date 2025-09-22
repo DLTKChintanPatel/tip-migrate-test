@@ -329,6 +329,9 @@ public class NonconformanceService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private UserService userService;
 
     @Autowired
@@ -500,9 +503,6 @@ public class NonconformanceService {
 
     @Autowired
     private SnSetupDAO snSetupDAO;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
@@ -1803,7 +1803,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getBinLocationValidate());
-        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), businessUnitList, validation);
+        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), aNonconformance.getNcLocation(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("binLocationCode", validation.getText());
         }
@@ -2900,6 +2900,8 @@ public class NonconformanceService {
                             if(!isNullorEmpty(updatesNclineD.getReferenceDesignator())){
                                 updatesNclineD.setReferenceDesignator(updatesNclineD.getReferenceDesignator().toUpperCase());
                             }
+                            // Validate and populate required fields before saving
+                            validateAndPopulateNcLineDRequiredFields(updatesNclineD, newNcsn, req.getParentNcLetter(), req.getParentLineNumber(), req.getBusinessUnit());
                             nonconformanceDAO.saveNcLineD(updatesNclineD);
                         }
                     }
@@ -4915,12 +4917,14 @@ public class NonconformanceService {
                 }
                 break;
             case CLS:
-                Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-                boolean userHasCloseAccess = allowDenyMap.get("NCTypesClose").contains(nonconformObj.getNcType());
-                if(!userHasCloseAccess) {
-                    response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+                if(!isFromInterface) {
+                    Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+                    boolean userHasCloseAccess = allowDenyMap.get("NCTypesClose").contains(nonconformObj.getNcType());
+                    if (!userHasCloseAccess) {
+                        response.setMessage("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
                 }
                 boolean prevent = false;
                 boolean warning = false;
@@ -5538,6 +5542,29 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
+    private void autoPopulateNCLINE_DFromNCLINE_C(Nonconform ncRec, NcTypeHistDTO ncTypeHist) throws Exception {
+        if (!"F".equals(ncTypeHist.getEditCauseOnDispTab())) {
+            return;
+        }
+        List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        for (NclineC nclineC : nclineCList) {
+            if (!isNullorEmpty(nclineC.getCaCode())) {
+                String letterCauseCode = nclineC.getCaCode();
+                String letter = nclineC.getNcLetter();
+                for (NclineD nclineD : nclineDList) {
+                    if (letter.equals(nclineD.getNcLetter()) && 
+                        !letterCauseCode.equals(nclineD.getCauseCode())) {
+                        nclineD.setCauseCode(letterCauseCode);
+                        nclineD.setLoginid(userInfo.getLoginId());
+                        nclineD.setNdate(dateUtils.getCurrentUTCDate());
+                        nonconformanceDAO.saveNcLineD(nclineD);
+                    }
+                }
+            }
+        }
+    }
+
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                      NcTypeHistDTO ncTypeHistObj, List<GCauseCodes> ncCauseCodes, NcProcessToNextStatusRequestDTO req) throws Exception {
         if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
@@ -5583,6 +5610,10 @@ public class NonconformanceService {
         }
         if(isNull(aNonconformance.getNcDatePre())){
             aNonconformance.setNcDatePre(dbDate);
+        }
+
+        if (!req.isOnlyValidating() && isNullorEmpty(response.getMessage())) {
+            autoPopulateNCLINE_DFromNCLINE_C(aNonconformance, ncTypeHistObj);
         }
 
         return aNonconformance;
@@ -6023,7 +6054,7 @@ public class NonconformanceService {
         snUpperLevel.setUlOperation(scrapOperation);
         snUpperLevel.setUlRev(snUpperLevel.getUlRev().add(new BigDecimal("0.001")));
         snUpperLevel.setDateModified(dateUtils.getCurrentUTCDate());
-        snUpperLevel.setWhoModified(userInfo.getLoginId());
+        snUpperLevel.setWhoModified(utilService.getCurrentLoginId());
         itemDAO.saveSnUpperLevel(snUpperLevel);
     }
 
@@ -6826,6 +6857,8 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
                     nclineDUpdate.setReferenceDesignator(nclineDUpdate.getReferenceDesignator().toUpperCase());
                 }
+                // Validate and populate required fields before saving
+                validateAndPopulateNcLineDRequiredFields(nclineDUpdate, nclineD.getNcsn(), nclineD.getNcLetter(), nclineD.getLineNumber(), req.getBusinessUnit());
                 nonconformanceDAO.saveNcLineD(nclineDUpdate);
             } else {
                 String[] excludedProperties = {"ndate", "nclineDPk", "loginid"};
@@ -7077,10 +7110,10 @@ public class NonconformanceService {
     }
 
     private void updateNclineDMemoText(NclineD nclineD) {
-        if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
+        if(("T".equalsIgnoreCase(nclineD.getIsTextRevised()))){
             nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), 0L));
         }
-        if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
+        if(("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised()))){
             nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), 0L));
         }
 
@@ -9759,7 +9792,7 @@ public class NonconformanceService {
         // update w/o using method that accepts separated serial counts
         woCloseUtilService.updateWOAndWOOperationStepRecordsWithSeparatedCounts(ncRec.getWorkOrder(), ncRec.getBusinessUnit(),
                 "", snTransCurrList.get(0).getLastOperation(), snTransCurrList.get(0).getStepOrder(),
-                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(),
+                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, utilService.getCurrentLoginId(),
                 dateUtils.getCurrentUTCDate(), isFromInterface, false, ncRec.getNcsn(), newlyAddedSerials.size());
 
         return response;
@@ -11755,6 +11788,80 @@ public class NonconformanceService {
         response.setContainsDefault(containsDefault);
     }
 
+    /**
+     * Validates and populates default values for not-null fields in NclineD before saving.
+     * This method ensures all required fields are populated to prevent database constraint violations.
+     *
+     * @param nclineD The NclineD object to validate and populate
+     * @param ncsn The NC serial number 
+     * @param ncLetter The NC letter
+     * @param lineNumber The line number
+     * @param businessUnit The business unit
+     */
+    private void validateAndPopulateNcLineDRequiredFields(NclineD nclineD, Long ncsn, String ncLetter, Long lineNumber, String businessUnit) {
+        // Populate required fields that might be null
+        if ( isNull(nclineD.getNcsn())) {
+            nclineD.setNcsn(ncsn);
+        }
+        
+        if (isNullorEmpty(nclineD.getNcLetter())) {
+            nclineD.setNcLetter(ncLetter);
+        }
+        
+        if ( isNull(nclineD.getLineNumber())) {
+            nclineD.setLineNumber(lineNumber);
+        }
+        
+        if (isNullorEmpty(nclineD.getBusinessUnit())) {
+            nclineD.setBusinessUnit(businessUnit);
+        }
+        
+        // Set default values for boolean-like flags if not populated
+        if (isNullorEmpty(nclineD.getPopupComplete())) {
+            nclineD.setPopupComplete("F");
+        }
+        
+        if (isNull(nclineD.getAttachmentGrp())) {
+            nclineD.setAttachmentGrp(0L);
+        }
+        
+        if (isNull(nclineD.getRevision())) {
+            nclineD.setRevision(1L);
+        }
+        
+        if (isNullorEmpty(nclineD.getIsTextRevised())) {
+            nclineD.setIsTextRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsPopupRevised())) {
+            nclineD.setIsPopupRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsAttachmentRevised())) {
+            nclineD.setIsAttachmentRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getDetailTaskPlanReq())) {
+            nclineD.setDetailTaskPlanReq("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsLetterDeleted())) {
+            nclineD.setIsLetterDeleted("F");
+        }
+        
+        if (isNull(nclineD.getAttachmentGrpInvestigation())) {
+            nclineD.setAttachmentGrpInvestigation(0L);
+        }
+        
+        if (isNullorEmpty(nclineD.getIsInvestTextRevised())) {
+            nclineD.setIsInvestTextRevised("F");
+        }
+        
+        if (isNullorEmpty(nclineD.getIsInvestAttachmentRevised())) {
+            nclineD.setIsInvestAttachmentRevised("F");
+        }
+    }
+
     public TipPopupRequestResponseDTO getNcDeviceHistoryPopupData(TipPopupRequestDTO request) {
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
         List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
@@ -11841,6 +11948,14 @@ public class NonconformanceService {
         List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList = request.getNcDeviceHistoryPopupList();
 
         for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (!isNullorEmpty(ncDeviceHistoryPopup.getInvestAssignedTo())) {
+                ResultAndMessage loginIdValidation = validationService.validateLoginidBum(ncDeviceHistoryPopup.getInvestAssignedTo(), ncDeviceHistoryPopup.getBusinessUnit(), ValidationType.NullAllow);
+                if (!loginIdValidation.isSuccessful) {
+                    BaseDTO errorResponse = new BaseDTO();
+                    errorResponse.setMessage("ENTER_VALID_VARIABLE:ASSIGNED_TO");
+                    return errorResponse;
+                }
+            }
             NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist = new NcDeviceHistoryPopupHist();
             ncDeviceHistoryPopup.setRevision(this.getNextRevisionForNcDeviceHistoryPopup(ncDeviceHistoryPopup));
             ncDeviceHistoryPopup.setDateModified(dateUtils.getCurrentUTCDate());

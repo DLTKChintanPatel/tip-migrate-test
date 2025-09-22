@@ -2,6 +2,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 
+import java.util.List;
+
 public class CaGenericPop1ReportDTO implements PopupReportData {
     private long casn;
     private String caLetter;
@@ -21,8 +23,8 @@ public class CaGenericPop1ReportDTO implements PopupReportData {
     private Long caLetterOrd;
     private String locationResp;
     private String workCenterResp;
-    private String charasticText;
-    private String extentText;
+    private List<MemoTextForReportDTO> discrepantCharacteristicContent;
+    private List<MemoTextForReportDTO> extentOfDiscrepancyContent;
 
     public CaGenericPop1ReportDTO() {}
 
@@ -170,19 +172,19 @@ public class CaGenericPop1ReportDTO implements PopupReportData {
         this.workCenterResp = workCenterResp;
     }
 
-    public String getCharasticText() {
-        return charasticText;
+    public List<MemoTextForReportDTO> getDiscrepantCharacteristicContent() {
+        return discrepantCharacteristicContent;
     }
 
-    public void setCharasticText(String charasticText) {
-        this.charasticText = charasticText;
+    public void setDiscrepantCharacteristicContent(List<MemoTextForReportDTO> discrepantCharacteristicContent) {
+        this.discrepantCharacteristicContent = discrepantCharacteristicContent;
     }
 
-    public String getExtentText() {
-        return extentText;
+    public List<MemoTextForReportDTO> getExtentOfDiscrepancyContent() {
+        return extentOfDiscrepancyContent;
     }
 
-    public void setExtentText(String extentText) {
-        this.extentText = extentText;
+    public void setExtentOfDiscrepancyContent(List<MemoTextForReportDTO> extentOfDiscrepancyContent) {
+        this.extentOfDiscrepancyContent = extentOfDiscrepancyContent;
     }
 }

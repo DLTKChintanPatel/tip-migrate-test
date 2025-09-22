@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="customDataSubReport" pageWidth="555" pageHeight="752" whenNoDataType="NoPages" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -13,22 +13,30 @@
 	<field name="svg" class="java.lang.String"/>
 	<field name="image" class="java.awt.Image"/>
 	<field name="attachments" class="java.util.List"/>
+	<field name="memoContent" class="java.util.List"/>
 	<field name="elementId" class="java.lang.Long"/>
 	<detail>
-		<band height="16" splitType="Stretch">
+		<band height="15" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement positionType="Float" isPrintRepeatedValues="false" mode="Opaque" x="30" y="0" width="113" height="16" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="eb3dd787-995d-4b8e-9bea-50f340e93b46"/>
+				<reportElement positionType="Float" isPrintRepeatedValues="false" mode="Opaque" x="30" y="0" width="120" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="eb3dd787-995d-4b8e-9bea-50f340e93b46">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Custom Data"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="22" splitType="Stretch">
+		<band height="20" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="31" y="3" width="169" height="16" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
+				<reportElement x="30" y="0" width="170" height="15" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement>
 					<font size="11"/>
@@ -36,17 +44,40 @@
 				<textFieldExpression><![CDATA[$F{label}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToBandHeight" x="202" y="4" width="338" height="16" uuid="cbbab19c-c9a2-4577-bd24-9095d75fabaf"/>
+				<reportElement stretchType="ElementGroupHeight" x="200" y="0" width="355" height="15" uuid="cbbab19c-c9a2-4577-bd24-9095d75fabaf">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{memoContent} == null || $F{memoContent}.size() == 0]]></printWhenExpression>
+				</reportElement>
 				<textElement markup="html">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{html}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="25" splitType="Stretch">
+		<band height="20" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{memoContent} != null && $F{memoContent}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="555" height="20" uuid="312b4f29-3edc-4ea1-9788-61b7879d8463">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource( $F{memoContent} )]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{attachments} != null && $F{attachments}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement stretchType="RelativeToBandHeight" x="40" y="3" width="364" height="20" uuid="76900a5f-c98a-4901-96a0-18c0abfb5dcb"/>
+				<reportElement stretchType="RelativeToBandHeight" x="40" y="0" width="365" height="20" uuid="76900a5f-c98a-4901-96a0-18c0abfb5dcb">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource( $F{attachments} )]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>

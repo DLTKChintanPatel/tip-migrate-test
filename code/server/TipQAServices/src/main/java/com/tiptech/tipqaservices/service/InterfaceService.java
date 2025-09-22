@@ -3524,7 +3524,8 @@ public class InterfaceService {
         ) {
             String scheduleType = AgentUtil.getScheduleType(agentInfo);
             String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-            status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
+            Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentBuTimeZoneDate(agentInfo.getBusinessUnit()));
+            status.setNextStartTime(dateUtils.convertTimeZone(nextStartTime, businessUnitDAO.getBuTimeZone(agentInfo.getBusinessUnit()), EnumTypes.TIMEZONE_ID.UTC.getValue()));
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
             if (!isUpdatingAgentAdminInfo) {
                 status.setLastRunTime(dateUtils.getCurrentUTCDate());

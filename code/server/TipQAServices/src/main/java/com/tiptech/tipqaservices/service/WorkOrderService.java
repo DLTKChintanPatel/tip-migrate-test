@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.sql.Clob;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -50,7 +49,6 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWoOpStepSerialRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -274,6 +272,9 @@ public class WorkOrderService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -357,9 +358,6 @@ public class WorkOrderService {
 
 //    @Autowired
 //    private OperationCodeService operationCodeService;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private ShopFloorService shopFloorService;
@@ -1644,26 +1642,31 @@ public class WorkOrderService {
             BeanUtils.copyProperties(request, reportRequest, "workOrderList");
 
             for (String workOrder : request.getWorkOrderList()) {
-                reportRequest.setWorkOrder(workOrder);
-                List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
-                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                try {
+                    reportRequest.setWorkOrder(workOrder);
+                    List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
+                    ReportResponseDTO responsePdf = new ReportResponseDTO();
 
-                String reportName = workOrder + " Traveler Report.pdf";
-                reportName = reportService.removeSpecialCharacters(reportName);
+                    String reportName = workOrder + " Traveler Report.pdf";
+                    reportName = reportService.removeSpecialCharacters(reportName);
 
-                if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
-                    reportService.exportToPdf(jasperPrint, responsePdf, reportName);
-                    Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                        stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                    if (!isNull(jasperPrint) && jasperPrint.size() != 0) {
+                        reportService.exportToPdf(jasperPrint, responsePdf, reportName);
+                        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+                        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                            stepToAttachmentsMap = getStepToAttachmentsMap(reportRequest);
+                        }
+                        if (stepToAttachmentsMap.size() > 0) {
+                            fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
+                            String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
+                            reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
+                        } else {
+                            reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
+                        }
                     }
-                    if (stepToAttachmentsMap.size() > 0) {
-                        fillWorkOrderTravelerReportAlongWithAttachments(reportRequest, responsePdf, stepToAttachmentsMap);
-                        String fileName = reportService.removeSpecialCharacters(workOrder) + ".zip";
-                        reportService.writeToOutputStream(actualfolderPath + File.separator + fileName, responsePdf.getAttachment());
-                    } else {
-                        reportService.writeToOutputStream(actualfolderPath + File.separator + responsePdf.getFilename(), responsePdf.getAttachment());
-                    }
+                } finally {
+                    // Clean up ThreadLocal to prevent memory leaks
+                    reportService.clearCollectedCustomDataAttachments();
                 }
             }
         }
@@ -1686,27 +1689,32 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        long start = System.currentTimeMillis();
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        String reportName;
-        if(reportList != null && reportList.size() == 1) {
-            reportName = request.getWorkOrder() + " Traveler Report.pdf";
-        } else {
-            reportName = "Traveler Report.pdf";
-        }
+        try {
+            List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+            long start = System.currentTimeMillis();
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            String reportName;
+            if(reportList != null && reportList.size() == 1) {
+                reportName = request.getWorkOrder() + " Traveler Report.pdf";
+            } else {
+                reportName = "Traveler Report.pdf";
+            }
 
-        if (reportList.size() == 0) {
-            throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
-        }
-        reportName = reportService.removeSpecialCharacters(reportName);
-        reportService.exportToPdf(reportList, response, reportName);
-        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
-        if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-            stepToAttachmentsMap = getStepToAttachmentsMap(request);
-        }
-        if (stepToAttachmentsMap.size() > 0) {
-            fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+            if (reportList.size() == 0) {
+                throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
+            }
+            reportName = reportService.removeSpecialCharacters(reportName);
+            reportService.exportToPdf(reportList, response, reportName);
+            Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
+            if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                stepToAttachmentsMap = getStepToAttachmentsMap(request);
+            }
+            if (stepToAttachmentsMap.size() > 0) {
+                fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
+            }
+        } finally {
+            // Clean up ThreadLocal to prevent memory leaks
+            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
@@ -1762,18 +1770,6 @@ public class WorkOrderService {
             parameters.put("changeEventNum", request.getChangeEventNum());
 
             if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
-                // Collect all attachments for display at bottom of report (once for all serials)
-                List<String> allAttachmentNames = new ArrayList<>();
-                try {
-                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = getStepToAttachmentsMap(request);
-                        allAttachmentNames = extractAllAttachmentNames(stepToAttachmentsMap);
-                    }
-                } catch (Exception e) {
-                    logger.error("Error collecting attachment names for report summary", e);
-                }
-                parameters.put("allAttachmentNames", allAttachmentNames);
-                
                 for (String serialNum : serialNums) {
                     List<String> singleSerialList = Arrays.asList(serialNum);
                     parameters.put("serialNums", singleSerialList);
@@ -1802,19 +1798,6 @@ public class WorkOrderService {
                 }
             } else {
                 parameters.put("serialNums", serialNums);
-                
-                // Collect all attachments for display at bottom of report
-                List<String> allAttachmentNames = new ArrayList<>();
-                try {
-                    if (request.isPrintRelatedAttachments() || request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                        Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = getStepToAttachmentsMap(request);
-                        allAttachmentNames = extractAllAttachmentNames(stepToAttachmentsMap);
-                    }
-                } catch (Exception e) {
-                    logger.error("Error collecting attachment names for report summary", e);
-                }
-                parameters.put("allAttachmentNames", allAttachmentNames);
-                
                 if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                     JRBeanCollectionDataSource workOrderTravelerReportDataSource
                             = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
@@ -1943,19 +1926,6 @@ public class WorkOrderService {
         parameters.put("partCriticalityCode", wo.getPartCriticalityCode());
         parameters.put("changeEventNum", req.getChangeEventNum());
         parameters.put("serialNums", serialNums);
-        
-        // Collect all attachments for display at bottom of report
-        List<String> allAttachmentNames = new ArrayList<>();
-        try {
-            if (req.isPrintRelatedAttachments() || req.isPrintRelatedAttachmentsAndLinkedDm()) {
-                Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = getStepToAttachmentsMap(req);
-                allAttachmentNames = extractAllAttachmentNames(stepToAttachmentsMap);
-            }
-        } catch (Exception e) {
-            logger.error("Error collecting attachment names for report summary", e);
-        }
-        parameters.put("allAttachmentNames", allAttachmentNames);
-        
         JRBeanCollectionDataSource workOrderTravelerReportDataSource
                 = new JRBeanCollectionDataSource(workOrderInstDetailList, false);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
@@ -2067,7 +2037,7 @@ public class WorkOrderService {
 
         // Check for Skill Level
         if (activateSkillLevelWoClose) {
-            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(userInfo.getLoginId(), gWorkOrders.getBusinessUnit());
+            List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(utilService.getCurrentLoginId(), gWorkOrders.getBusinessUnit());
             String match = validationService.validateSkillLevel(gSkillsToEmpList, gBusinessUnit.getSkillLevelWoClose());
             boolean userHasSkills = ((match.compareTo("")) == 0);
             if (!userHasSkills) {
@@ -2881,6 +2851,7 @@ public class WorkOrderService {
 
     private List<WorkOrderTravelerDetailReportDTO> prepareWorkOrderTravelerDataForReport(List<WorkOrderTravelerDetailReportDTO> travelerList,
                                                                                          String workOrder, String businessUnit, String serialNumber, WorkOrderQueryRequestDTO request) throws Exception {
+        reportService.startCollectingCustomDataAttachments();
         List<WorkOrderTravelerDetailReportDTO> resultList = new ArrayList<>();
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
@@ -2917,6 +2888,20 @@ public class WorkOrderService {
                 List<ShopDataBatchForReportDTO> shopDataBatchList = getShopDataBatchListForTravelerReport(detailReport, businessUnit, sfeInstructions);
                 detailReport.setShopDataBatchList(shopDataBatchList);
 
+                //Do not print an empty Data Segment in Specific Instruction when a completed one exists
+                if(!shopDataBatchList.isEmpty()) {
+                    List<SnSpecInstructionsDTO> instructionList = detailReport.getSpecInstructionList();
+                    if(instructionList != null && !instructionList.isEmpty()) {
+                        for(SnSpecInstructionsDTO specInstruction : instructionList) {
+                            List<SpecificInstructionEditorDTO> specInstructionEditorDTO = specInstruction.getSpecInstructionEditorDTO();
+                            for(SpecificInstructionEditorDTO item : specInstructionEditorDTO) {
+                                if(item.getDataSegmentTypesDTO() != null && !item.getDataSegmentTypesDTO().isEmpty()) {
+                                    item.setDataSegmentTypesDTO(null);
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             if(request.isIncludeTimeCharges()) {
@@ -2926,7 +2911,7 @@ public class WorkOrderService {
             }
 
             // Prepare Operation Notes and its attachments
-            prepareOperationNotes(detailReport, workOrder, businessUnit);
+            prepareOperationNotes(detailReport, businessUnit);
 
             resultList.add(detailReport);
         }
@@ -2943,7 +2928,8 @@ public class WorkOrderService {
             SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
             if (isNullorEmpty(sfeInstructionData.getMessage())) {
                 long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
-                    detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
+                        detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
+                reportService.setCurrentStepForCustomDataCollection(detailReport.getStepOrder());
                 travelerReportInstructionList = prepareInstructionListForTravelerReport(sfeInstructionData, minStepSn);
                 response.setInstructionData(sfeInstructionData.getInstructionData());
             }
@@ -3091,6 +3077,7 @@ public class WorkOrderService {
             }
             long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(),
                     operationStep.getStepOrder(), operationStep.getStepOrderSub(), businessUnit);
+            reportService.setCurrentStepForCustomDataCollection(operationStep.getStepOrder());
             List<SfeBatchRecords> batchRecords = shopFloorDAO.getBatchRecordsBySnsn(minStepSn, businessUnitList);
 
             if (!isNull(operation) && !isNull(batchRecords) && !batchRecords.isEmpty()) {
@@ -3615,76 +3602,26 @@ public class WorkOrderService {
         }
     }
 
-    public void prepareOperationNotes(WorkOrderTravelerDetailReportDTO detailReport, String workOrder, String businessUnit) throws SQLException {
+    public void prepareOperationNotes(WorkOrderTravelerDetailReportDTO detailReport, String businessUnit) throws SQLException {
         SFEOperationNotesRequestDTO sfeOperationNotesRequestDTO = new SFEOperationNotesRequestDTO();
         sfeOperationNotesRequestDTO.setStepSn(detailReport.getStepSn());
         sfeOperationNotesRequestDTO.setBusinessUnit(businessUnit);
 
         SFEOperationNotesResponseDTO sfeOperationNotesResponseDTO = shopFloorService.getOperationNotes(sfeOperationNotesRequestDTO);
 
-        // Get ALL attachments for operational notes display: shop floor + specific instructions + data segments
-        List<String> allAttachmentFileNames = new ArrayList<>();
-        
-        try {
-            attachmentsDAO.getAttachmentList(new AttachmentRequestDTO("G", "A", sfeOperationNotesResponseDTO.getAttachmentGrp(), businessUnit))
-                .stream().map(AttachmentResponseDTO::getFilename).forEach(allAttachmentFileNames::add);
-            
-            long minStepSn = shopFloorDAO.getMinStepSn(workOrder, detailReport.getOperationCode(),
-                detailReport.getStepOrder(), detailReport.getStepOrderSub(), businessUnit);
-            List<String> buList = Arrays.asList(businessUnit);
-            
-  
-            GWorkOrderOperationSteps operationStep = shopFloorDAO.getOperationSteps(detailReport.getStepSn(), businessUnit);
-            GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(workOrder, buList);
-            SFEInstructionDataRequestDTO instructionRequest = prepareInstructionDataRequestDTO(operationStep, workOrderObj);
-            SFEInstructionDataResponseDTO instructionData = shopFloorService.getInstructionData(instructionRequest, null);
-            
-            if (!isNull(instructionData.getInstructionData())) {
-                instructionData.getInstructionData().stream()
-                    .filter(item -> item.getAttachmentGrp() != 0 && !isNull(item.getAttatchment()))
-                    .map(item -> item.getAttatchment().getFilename())
-                    .filter(filename -> !allAttachmentFileNames.contains(filename))
-                    .forEach(allAttachmentFileNames::add);
-            }
-            
-            if (!isNull(instructionData.getNonViewableAttachments())) {
-                instructionData.getNonViewableAttachments().forEach(attachmentGrp -> {
-                    try {
-                        attachmentsDAO.getFatAttachmentList(new AttachmentRequestDTO("SN", "A", attachmentGrp, businessUnit)).stream()
-                            .map(AttachmentResponseDTO::getFilename)
-                            .filter(filename -> !allAttachmentFileNames.contains(filename))
-                            .forEach(allAttachmentFileNames::add);
-                    } catch (Exception e) {
-                        logger.debug("Error fetching instruction attachments for operation notes: " + attachmentGrp, e);
-                    }
-                });
-            }
-            
-            if (!shopFloorDAO.getBatchRecordsBySnsn(minStepSn, buList).isEmpty()) {
-                getCustomDataForStep(minStepSn, businessUnit).stream()
-                    .filter(customData -> !isNull(customData.getAttachmentGrp()) && customData.getAttachmentGrp() > 0)
-                    .forEach(customData -> {
-                        try {
-                            attachmentsDAO.getFatAttachmentList(new AttachmentRequestDTO("SN", "A", customData.getAttachmentGrp(), businessUnit)).stream()
-                                .map(AttachmentResponseDTO::getFilename)
-                                .filter(filename -> !allAttachmentFileNames.contains(filename))
-                                .forEach(allAttachmentFileNames::add);
-                        } catch (Exception e) {
-                            logger.debug("Error fetching data segment attachments for operation notes: " + customData.getAttachmentGrp(), e);
-                        }
-                    });
-            }
-            
-            
-        } catch (Exception e) {
-            logger.error("Error collecting all attachments for operation notes display", e);
-        }
+        AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO();
+        attachmentRequestDTO.setModuleType("G");
+        attachmentRequestDTO.setrStatus("A");
+        attachmentRequestDTO.setAttachmentGrp(sfeOperationNotesResponseDTO.getAttachmentGrp());
+        attachmentRequestDTO.setBusinessUnit(businessUnit);
 
-        // Create operational notes section if there's content or attachments
-        if (!(allAttachmentFileNames.isEmpty() && sfeOperationNotesResponseDTO.getText().isEmpty())) {
+        List<AttachmentResponseDTO> attachmentResponseDTOList = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
+        List<String> attachmentFileNameList = attachmentResponseDTOList.stream().map(AttachmentResponseDTO :: getFilename).collect(Collectors.toList());
+
+        if (!(attachmentFileNameList.isEmpty() && sfeOperationNotesResponseDTO.getText().isEmpty())) {
             OperationNotesSubDTO operationNotesSubDTO = new OperationNotesSubDTO();
             operationNotesSubDTO.setOperationNotes(sfeOperationNotesResponseDTO.getText());
-            operationNotesSubDTO.setAttachmentFileNameList(allAttachmentFileNames);
+            operationNotesSubDTO.setAttachmentFileNameList(attachmentFileNameList);
 
             List<OperationNotesSubDTO> operationNotesSubDTOList = new ArrayList<>();
             operationNotesSubDTOList.add(operationNotesSubDTO);
@@ -3884,83 +3821,99 @@ public class WorkOrderService {
         }
     }
 
-    private List<String> extractAllAttachmentNames(Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap) {
-        return stepToAttachmentsMap.entrySet().stream()
-            .flatMap(stepEntry -> stepEntry.getValue().stream()
-                .map(Pair::getRight)
-                .filter(attachment -> attachment != null && attachment.getFilename() != null)
-                .map(attachment -> "Step " + stepEntry.getKey() + ": " + attachment.getFilename()))
-            .sorted()
-            .collect(Collectors.toList());
-    }
-
     public Map<Long, List<Pair<Long, AttachmentResponseDTO>>> getStepToAttachmentsMap(WorkOrderQueryRequestDTO request) throws SQLException {
         Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
-        (!isNull(request.getSelectedWorkOrderStepsSnList()) && !request.getSelectedWorkOrderStepsSnList().isEmpty() 
-            ? new ArrayList<>(request.getSelectedWorkOrderStepsSnList())
-            : workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev(), false).stream()
-                .map(GWorkOrderOperationSteps::getStepSn).collect(Collectors.toList()))
-            .forEach(stepSn -> collectAllAttachments(stepToAttachmentsMap, 
-                shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit()), workOrder, request, buList));
+        List<Long> stepSnList = new ArrayList<>();
+        if (!isNull(request.getSelectedWorkOrderStepsSnList()) && !request.getSelectedWorkOrderStepsSnList().isEmpty()) {
+            stepSnList.addAll(request.getSelectedWorkOrderStepsSnList());
+        } else {
+            List<GWorkOrderOperationSteps> operationStepsList = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev(), false);
+            operationStepsList.forEach(operationStep -> stepSnList.add(operationStep.getStepSn()));
+        }
+
+        for (Long stepSn: stepSnList) {
+            GWorkOrderOperationSteps operationStep = shopFloorDAO.getOperationSteps(stepSn, request.getBusinessUnit());
+
+            // Operation Notes Attachments
+            AttachmentRequestDTO attachmentRequestDTO = new AttachmentRequestDTO("G", "A", operationStep.getStepOrderAttachmentGrp(), request.getBusinessUnit());
+            List<AttachmentResponseDTO> operationNoteAttachments = attachmentsDAO.getFatAttachmentList(attachmentRequestDTO);
+            if (!isNull(operationNoteAttachments) && !operationNoteAttachments.isEmpty()) {
+                operationNoteAttachments.forEach(attachment -> {
+                    putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment);
+                });
+            }
+
+            SFEInstructionDataRequestDTO instructionDataRequestDTO = prepareInstructionDataRequestDTO(operationStep, workOrder);
+            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(instructionDataRequestDTO, null);
+
+            // Viewable Specific Attachments
+            if (!isNull(sfeInstructionData.getInstructionData()) && !sfeInstructionData.getInstructionData().isEmpty()) {
+                sfeInstructionData.getInstructionData().forEach(item -> {
+                    if (item.getAttachmentGrp() != 0) {
+                        putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), item.getAttatchment());
+                    }
+                });
+            }
+
+            // Non-viewable Specific Attachments
+            for (Long attachmentGrp: sfeInstructionData.getNonViewableAttachments()) {
+                attachmentRequestDTO = new AttachmentRequestDTO("SN", "A", attachmentGrp, request.getBusinessUnit());
+                List<AttachmentResponseDTO> nonViewAbleSpecificAttachments = attachmentsDAO.getFatAttachmentList(attachmentRequestDTO);
+                if (!isNull(nonViewAbleSpecificAttachments) && !nonViewAbleSpecificAttachments.isEmpty()) {
+                    nonViewAbleSpecificAttachments.forEach(attachment -> {
+                        putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment);
+                    });
+                }
+            }
+
+            // Add collected custom data attachments for this step
+            List<AttachmentRequestDTO> collectedAttachments = reportService.getCollectedCustomDataAttachmentsForStep(operationStep.getStepOrder());
+            for (AttachmentRequestDTO attachmentRequest : collectedAttachments) {
+                List<AttachmentResponseDTO> attachments = attachmentsDAO.getFatAttachmentList(attachmentRequest);
+                attachments.forEach(attachment -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment));
+            }
+        }
+
+        // Linked DM
+        Iterator<Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>>> mapIterator = stepToAttachmentsMap.entrySet().iterator();
+        while (mapIterator.hasNext()) {
+            Map.Entry<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachments = mapIterator.next();
+            Iterator<Pair<Long, AttachmentResponseDTO>> listIterator = stepToAttachments.getValue().iterator();
+            while (listIterator.hasNext()) {
+                Pair<Long, AttachmentResponseDTO> subStepOrderAndAttachmentPair = listIterator.next();
+                AttachmentResponseDTO item = subStepOrderAndAttachmentPair.getRight();
+                if (item != null && item.getDmsn() != null && item.getDmsn() > 0) {
+                    if (request.isPrintRelatedAttachmentsAndLinkedDm()) {
+                        DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
+                        if (doc.getDmrsn() > 0) {
+                            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+                            if (rep != null && rep.getDocument() != null) {
+                                item.setAttachment(rep.getDocument());
+                            }
+                        }
+                    } else {
+                        listIterator.remove();
+                    }
+                }
+            }
+            if (isNull(stepToAttachments.getValue()) || stepToAttachments.getValue().isEmpty()) {
+                mapIterator.remove();
+            }
+        }
+
         return stepToAttachmentsMap;
     }
 
-    private void collectAllAttachments(Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap,
-                                      GWorkOrderOperationSteps operationStep, GWorkOrders workOrder, 
-                                      WorkOrderQueryRequestDTO request, List<String> buList) {
-        try {
-            SFEInstructionDataResponseDTO sfeInstructionData = shopFloorService.getInstructionData(
-                prepareInstructionDataRequestDTO(operationStep, workOrder), null);
-            if (!isNull(sfeInstructionData.getInstructionData())) {
-                sfeInstructionData.getInstructionData().stream().filter(item -> item.getAttachmentGrp() != 0)
-                    .forEach(item -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), item.getAttatchment()));
-            }
-            if (!isNull(sfeInstructionData.getNonViewableAttachments())) {
-                sfeInstructionData.getNonViewableAttachments().forEach(attachmentGrp -> {
-                    try {
-                        attachmentsDAO.getFatAttachmentList(new AttachmentRequestDTO("SN", "A", attachmentGrp, request.getBusinessUnit()))
-                            .forEach(attachment -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment));
-                    } catch (SQLException e) { /* ignore */ }
-                });
-            }
-            long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(), 
-                operationStep.getStepOrder(), operationStep.getStepOrderSub(), request.getBusinessUnit());
-            if (!shopFloorDAO.getBatchRecordsBySnsn(minStepSn, buList).isEmpty() && 
-                !isNull(operationDAO.getOperationCodeForStep(operationStep.getOperationCode(), buList, 
-                    operationStep.getPlanNumber(), operationStep.getPlanRevision(), operationStep.getOpcodeRevision()))) {
-                getCustomDataForStep(minStepSn, request.getBusinessUnit()).stream()
-                    .filter(customData -> !isNull(customData.getAttachmentGrp()) && customData.getAttachmentGrp() > 0)
-                    .forEach(customData -> {
-                        try {
-                            attachmentsDAO.getFatAttachmentList(new AttachmentRequestDTO("SN", "A", customData.getAttachmentGrp(), customData.getBusinessUnit()))
-                                .forEach(attachment -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment));
-                        } catch (Exception e) { /* ignore */ }
-                    });
-            }
-            attachmentsDAO.getFatAttachmentList(new AttachmentRequestDTO("G", "A", operationStep.getStepOrderAttachmentGrp(), request.getBusinessUnit()))
-                .forEach(attachment -> putKeyValueInStepToAttachmentsMap(stepToAttachmentsMap, operationStep.getStepOrder(), operationStep.getStepOrderSub(), attachment));
-        } catch (Exception e) {
-            logger.error("Error collecting attachments for step: " + operationStep.getStepSn(), e);
-        }
-    }
-
-    private List<SnCustomData> getCustomDataForStep(long minStepSn, String businessUnit) {
-        try {
-            List<SnCustomData> customDataList = shopFloorDAO.getCustomDataListBySnsn(minStepSn, businessUnit);
-            if (!isNull(customDataList) && !customDataList.isEmpty()) return customDataList;
-        } catch (Exception e) { /* fallback */ }
-        try {
-            return customElementDao.getSnCustomElementsDataAll(minStepSn, 0L, null, businessUnit, null, "A");
-        } catch (Exception e) { return new ArrayList<>(); }
-    }
-
-
-
     private void putKeyValueInStepToAttachmentsMap(Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap,
                                                    long stepOrder, long stepOrderSub, AttachmentResponseDTO attachment) {
-        stepToAttachmentsMap.computeIfAbsent(stepOrder, k -> new ArrayList<>()).add(new Pair<>(stepOrderSub, attachment));
+        List<Pair<Long, AttachmentResponseDTO>> subStepOrderAndAttachmentPairList = stepToAttachmentsMap.get(stepOrder);
+        if (isNull(subStepOrderAndAttachmentPairList)) {
+            stepToAttachmentsMap.put(stepOrder, new ArrayList<>(List.of(new Pair<>(stepOrderSub, attachment))));
+        } else {
+            stepToAttachmentsMap.get(stepOrder).add(new Pair<>(stepOrderSub, attachment));
+        }
     }
 
     private boolean isWorkOrderClosed(String workOrderStatus) {

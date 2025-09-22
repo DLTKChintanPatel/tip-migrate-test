@@ -84,7 +84,6 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                             "dataSourceName":       dataSourceName,
                             "bindValue":            "complaintCode",
                             "ngChangeEvent":        self.dataModified.bind(self),
-                            "maxlength":            9,
                             "cssClass":             "col-sm-12 tip-pop-up-box-2   form-control",
                             "cssClassParent":       "col-sm-4   form-inline"
                         
@@ -127,6 +126,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                     "bindValue":            "investAssignedTo",
                     "ngChangeEvent":        self.dataModified.bind(self),
                     "ngClickEvent":         self.openLoginIdFindForm.bind(self, "investAssignedTo"),
+                    "maxlength":            10,
                     "cssClass":             "col-sm-6 tip-pop-up-box-width-150px form-control",
                     "cssClassLabel":        "col-sm-6",
                     "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",

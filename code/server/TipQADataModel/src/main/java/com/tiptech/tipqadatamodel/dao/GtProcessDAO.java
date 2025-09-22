@@ -663,7 +663,8 @@ public class GtProcessDAO extends BaseDAO {
             List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, 
             String inspType, Boolean scheduledAssetsOnly, 
             Map<String, String> loadOptions, Boolean exportingData, String rStatus) {
-        
+
+        String compositeKeyExpression = getCompositeKeyExpression(inspType, inspStatus);
         Session session = sessionFactory.getCurrentSession();
         Map<Long, List<GtProcessItemDTO>> resultMap = new HashMap<>();
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -697,6 +698,7 @@ public class GtProcessDAO extends BaseDAO {
             String cleanedFilter = removeProblematicNumericFilters(originalFilter);
             
             filterString = paginationUtilDAO.getFilterStringWithParameterBinding(cleanedFilter, columnMapping, "GT_PROCESS");
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
             
             // Apply GT Process specific filter clause modifications
             if (!StringHelper.isNullorEmpty(filterString)) {
@@ -749,7 +751,10 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
-        sql.append("G_VENDOR.V_NAME ");
+        sql.append("G_VENDOR.V_NAME, \n");
+        
+        // Add composite key expression for unique row identification
+        sql.append(compositeKeyExpression).append(" AS COMPOSITE_KEY \n");
         
         // Add PM fields conditionally like existing method
         if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {
@@ -985,6 +990,18 @@ public class GtProcessDAO extends BaseDAO {
             idx++;
             dto.setvName((String)item[idx]);
             idx++;
+            // Set composite key from query result - handle different data types
+            // GTSN and GT_PM_SN are BigDecimal, TOOL_NUM is String
+            String compositeKeyValue = null;
+            if (item[idx] != null) {
+                if (item[idx] instanceof BigDecimal) {
+                    compositeKeyValue = ((BigDecimal)item[idx]).toString();
+                } else {
+                    compositeKeyValue = (String)item[idx];
+                }
+            }
+            dto.setCompositeKey(compositeKeyValue);
+            idx++;
             
             // Handle PM fields like existing method
             if(item.length > 145) {
@@ -1195,5 +1212,27 @@ public class GtProcessDAO extends BaseDAO {
         } catch (NumberFormatException e) {
             return false;
         }
+    }
+
+    private String getCompositeKeyExpression(String inspType, String inspStatus) {
+        List<String> pkList = new ArrayList<>();
+        
+        // Server-side implementation of client getDynamicKeyConfiguration method
+        // inspType: "P" = PM (Preventive Maintenance), "C" = Calibration  
+        // inspStatus represents the current status: "W" = Waiting, "S" = Started, "C" = Completed
+        
+        if ("W".equals(inspStatus)) { // Waiting status
+            if ("P".equals(inspType)) { // PM process
+                // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                // GT_PM_SN is auto-generated unique identifier for each PM record
+                pkList.add("GT_PREVENT_MAINTENANCE.GT_PM_SN");
+            } else { // Calibration process
+                pkList.add("GT_MASTER.TOOL_NUM"); // Single key for Calibration
+            }
+        } else { // Started/Completed status
+            pkList.add("GT_CAL_RECORD.GTSN"); // Single key for Started/Completed records
+        }
+
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 }

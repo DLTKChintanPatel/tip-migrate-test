@@ -987,15 +987,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     setRskDataInScreen(rskData: RskData): void {
         if (rskData) {
-            this.setDomainRskDataAndRecord(rskData);
-            this.domain.setRskData(rskData);
-            this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
-            this.formatStringToDate(this.domain.getRskRecord());
-            this.resetRskRecordTextAttachmentEditFlags(this.domain.getRskRecord());
-            this.domain.setHeaderInfo(this.domain.getRskRecord());
-            if (rskData.isRskViewOnly) {
-                this.makeScreenViewOnly();
-            }
+            this.setRskAndRelatedData(rskData);
             this.domain.dispatchEvent("RSK_RECORD_CHANGED");
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
@@ -1005,6 +997,16 @@ export class RiskManagementCommonController extends BaseComponentController {
     setDomainRskDataAndRecord(rskData) {
         this.domain.setRskData(rskData);
         this.domain.setRskRecord({ ...this.domain.getRskRecord(), ...this.domain.getRskRecordAdditionalInfo() });
+    }
+
+    setRskAndRelatedData(rskData) {
+        this.setDomainRskDataAndRecord(rskData);
+        this.formatStringToDate(this.domain.getRskRecord());
+        this.resetRskRecordTextAttachmentEditFlags(this.domain.getRskRecord());
+        this.domain.setHeaderInfo(this.domain.getRskRecord());
+        if (rskData.isRskViewOnly) {
+            this.makeScreenViewOnly();
+        }
     }
 
     getEmptyRskData(): RskData {

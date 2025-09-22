@@ -500,6 +500,34 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     }
                 }
             }
+
+            //This is for redirecting to CM identification from other app
+            if (this.userData.menuAccessMap.CMfrmCmProcess1130 && this.stateParams) {
+                let state = this.stateParams.state;
+                if (state && state.includes("app.changemanagement")) {
+                    let params = {
+                        "cmsn": this.stateParams.cmsn
+                    };
+                    if (state !== "" && params.cmsn !== "") {
+                        this.uiRouter.stateService.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
+
+            //This is for redirecting to RSK identification from other app
+            if (this.userData.menuAccessMap.RSKfrmRskProcess1114 && this.stateParams) {
+                let state = this.stateParams.state;
+                if (state && state.includes("app.riskmanagement")) {
+                    let params = {
+                        "rsksn": this.stateParams.rsksn
+                    };
+                    if (state !== "" && params.rsksn !== "") {
+                        this.uiRouter.stateService.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
         }
         if (this.userData.dmViewerOnly) {
             this.uiRouter.stateService.go('app.documentviewer.documentviewerquery');

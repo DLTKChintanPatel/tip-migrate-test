@@ -82,4 +82,5 @@ export interface IPInspectRecord {
     comments?: string;
     auditCommentsMtsn?: number;
     projectDesc?: string;
+    compositeKey?: string;
 }
