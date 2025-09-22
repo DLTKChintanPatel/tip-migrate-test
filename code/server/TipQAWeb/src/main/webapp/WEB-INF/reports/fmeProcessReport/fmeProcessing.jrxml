@@ -16,6 +16,7 @@
 	<field name="scheduleStatus" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
 	<field name="processingText" class="java.lang.String"/>
+	<field name="processingTextContent" class="java.util.List"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<columnHeader>
 		<band height="18">
@@ -31,7 +32,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="111" splitType="Immediate">
+		<band height="122" splitType="Immediate">
 			<textField isBlankWhenNull="true">
 				<reportElement x="141" y="0" width="148" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
 				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
@@ -116,11 +117,13 @@
 				</textElement>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="141" y="74" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
-			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="92" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8">
+					<printWhenExpression><![CDATA[new Boolean($F{processingTextContent} != null && !$F{processingTextContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{processingTextContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="21">
 			<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
