@@ -3162,13 +3162,6 @@ public class GageAndToolService {
 
     public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(GetTransactionInFromTransferListRequestDTO request) {
         GetTransactionInFromTransferListResponseDTO response = new GetTransactionInFromTransferListResponseDTO();
-        if(!this.gtRecordExistInStockRoomGtType(request.getBusinessUnit(), request.getStockRoom(), request.getGtype(), request.getToolNumList().get(0))) {
-            //* UI always sends 1 Tool Number
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("PLEASE_ENTER_VALID_ASSET_NUMBER_FOR_THIS_ASSET_TYPE_STOCK_ROOM_COMBINATION");
-            return response;
-        }
-
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GtTransactionInFromTransferDTO> transactionList = gtMasterDAO.getTransactionInFromTransferList(
                 request.getToolNumList(), request.getGtype(), request.getStockRoom(),

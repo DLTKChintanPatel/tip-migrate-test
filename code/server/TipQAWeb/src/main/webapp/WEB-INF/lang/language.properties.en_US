@@ -12379,3 +12379,4 @@ EQUIPMENT_INVOLVED=Equipment Involved
 REPORTED_TO=Reported To
 DUPLICATE_WITNESS_WARNING=A duplicate Witness already exists in the database. Please re-enter.
 REPORTED_TO_JOB_CODE=Reported To Job Code
+SHRINK=Shrink

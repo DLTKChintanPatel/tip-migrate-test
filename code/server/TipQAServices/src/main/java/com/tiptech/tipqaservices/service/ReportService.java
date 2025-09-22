@@ -939,12 +939,14 @@ public class ReportService {
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "textarea":
-                dataSegmentForReport.setMemoTextContent(getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "attachmentbarWithTextarea":
-                dataSegmentForReport.setMemoTextContent(getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
-                if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
+                if (customElementData.getAttachmentGrp() > 0) {
                     dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
                     attachmentList.add(customElementData.getAttachmentGrp());
@@ -1792,6 +1794,25 @@ public class ReportService {
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
     }
+
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
+        memoText = formatMemoTextForReport(memoText);
+        String text = StringHelper.filterMemoTextForPdf(memoText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
+    public String formatMemoTextForReport(String text) {
+        if (!isNull(text) && text.startsWith("{\\rtf1")) {
+            text = memoService.convertRTFToHTMLText(text);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            text = text.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        return text;
+    }
+
 
     private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
         if (stepSn == null || stepSn <= 0) {
