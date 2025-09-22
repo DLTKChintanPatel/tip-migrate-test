@@ -33,7 +33,8 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ProgramFindFormComponent
     ],    
 })
 export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -26,6 +26,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
@@ -38,7 +39,9 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         FormsModule,
         LanguageOptionsComponent,
-        GenericHistory
+        GenericHistory,
+        GridComponent,
+        DxHtmlEditorModule
     ],    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -105,7 +108,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 } );
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-                this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                this.navigateWithReload(this.router.url);
             });
         }
     }
@@ -126,7 +129,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload(this.router.url);
         });
         this.loadData();
     }

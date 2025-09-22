@@ -19,7 +19,8 @@ import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-a
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        Popup5WhyComponent
     ],    
   })
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {

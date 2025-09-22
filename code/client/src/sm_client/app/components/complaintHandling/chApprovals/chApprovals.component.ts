@@ -55,8 +55,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipInfoDrilldownComponent
     ],    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -161,7 +163,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         })
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
@@ -173,7 +175,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -1206,29 +1208,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
     }
 
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-        
-        // Handle specific state mappings
-        const stateMap: { [key: string]: string } = {
-            '/app/complainthandling/chapprovals': '/app/complaint-handling/approvals',
-            '/app/complainthandling/chclosure': '/app/complaint-handling/closure',
-            '/app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-            '/app/complainthandling/chidentification': '/app/complaint-handling/identification',
-            '/app/sourceinspection/sourceresults': '/app/source-inspection/results',
-            '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shopfloor-execution/sfe-test-inspect/create',
-            '/app/shopfloorexecution/sfeipinspect/sfeipinspectresult': '/app/shopfloor-execution/sfe-ip-inspect/result'
-        };
-        
-        return stateMap[route] || route;
-    }
+    
 }
 
 export { ChApprovalsComponent as ChApprovals };

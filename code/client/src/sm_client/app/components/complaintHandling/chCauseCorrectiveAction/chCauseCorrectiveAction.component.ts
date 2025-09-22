@@ -56,10 +56,15 @@ export interface ChCcaExtendedDTO extends ChCca {
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,
-        TipZoomMemoFormComponent,        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -144,18 +149,15 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-                this.router.navigate([currentRoute]);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-                this.router.navigate([currentRoute]);
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-                this.router.navigate([currentRoute]);
+                this.navigateWithReload(this.router.url);
             });
 
             this.setLanguageFromUiConfiguration();
@@ -181,13 +183,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-            this.router.navigate([currentRoute]);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
-            const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-            this.router.navigate([currentRoute]);
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
@@ -238,8 +238,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
-            this.router.navigate([currentRoute]);
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -1653,36 +1652,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 
-    /**
-     * Converts UI-Router state names to Angular Router paths
-     * Following the directive: Convert dots to slashes, reference master branch for original states
-     */
-    protected convertStateToRoute(state: string): string {
-        if (!state) {
-            return '/app/complaint-handling/cause-corrective-action'; // Default fallback
-        }
-        
-        // Convert common complaint handling states
-        const stateMap: { [key: string]: string } = {
-            'app.complainthandling.chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-            'app.complainthandling.chidentification': '/app/complaint-handling/identification',
-            'app.complainthandling.chdiscrepancy': '/app/complaint-handling/discrepancy', 
-            'app.complainthandling.chapprovals': '/app/complaint-handling/approvals',
-            'app.complainthandling.chclosure': '/app/complaint-handling/closure',
-            'app.complainthandling.chtaskplan': '/app/complaint-handling/task-plan',
-            'app.complainthandling.chlist': '/app/complaint-handling/list',
-            'app.complainthandling.chevaluation': '/app/complaint-handling/evaluation',
-            'app.complainthandling.chproductcomplaint': '/app/complaint-handling/product-complaint',
-            'app.complainthandling.chactionhistory': '/app/complaint-handling/action-history',
-            'app.sourceinspection.sourceresults': '/app/source-inspection/results',
-            'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate': '/app/shop-floor-execution/test-inspect/create',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectresult': '/app/shop-floor-execution/ip-inspect/result',
-            'app.dashboard': '/app/dashboard'
-        };
-        
-        // Return mapped route or convert dots to slashes as fallback
-        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
-    }
+    
 }
 
 export { ChCauseCorrectiveActionComponent as ChCauseCorrectiveAction };

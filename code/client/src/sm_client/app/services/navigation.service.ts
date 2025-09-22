@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
+import { ComponentReloadService } from './component-reload.service';
 /**
  * Navigation Service - Angular Router Utilities
  * 
@@ -1979,7 +1980,8 @@ export class NavigationService {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private location: Location
+    private location: Location,
+    private componentReloadService: ComponentReloadService
   ) {
     console.log('NavigationService initialized - Angular Router utilities ready');
   }
@@ -2087,6 +2089,38 @@ export class NavigationService {
     }
     
     return route;
+  }
+
+  /**
+   * Schedule component for reload on next navigation
+   * Used for enterprise-level component reload management
+   */
+  scheduleComponentReload(url: string): void {
+    const urlParts = url.split('/');
+    const targetComponent = urlParts[urlParts.length - 1].split('?')[0];
+    this.componentReloadService.addReloadTarget(targetComponent);
+  }
+
+  /**
+   * Navigate to URL and reload specific component
+   * Integrates with ComponentReloadService for targeted reloading
+   */
+  navigateWithReload(url: string, queryParams?: any): Promise<boolean> {
+    const [basePath, existingQuery] = url.split('?');
+    const mergedParams = { ...this.parseQueryString(existingQuery), ...queryParams };
+
+    this.scheduleComponentReload(basePath);
+    return this.router.navigate([basePath], { queryParams: mergedParams });
+  }
+
+  private parseQueryString(queryString?: string): any {
+    if (!queryString) return {};
+    const params = new URLSearchParams(queryString);
+    const result: any = {};
+    params.forEach((value, key) => {
+      result[key] = value;
+    });
+    return result;
   }
 
 }

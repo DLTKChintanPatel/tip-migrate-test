@@ -33,7 +33,8 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ProductGroupFindFormComponent
     ],    
 })
 export class ChTypeRelProductGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
