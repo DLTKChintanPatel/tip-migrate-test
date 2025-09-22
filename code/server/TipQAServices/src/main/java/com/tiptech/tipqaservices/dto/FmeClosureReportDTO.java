@@ -22,7 +22,6 @@ public class FmeClosureReportDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRev;
     private long revision;
-    private String closCom;
     private String attachment;
     private String revisedBy;
     private String fmeDocumentCompleted;
@@ -43,14 +42,6 @@ public class FmeClosureReportDTO {
 
     public void setRevision(long revision) {
         this.revision = revision;
-    }
-
-    public String getClosCom() {
-        return closCom;
-    }
-
-    public void setClosCom(String closCom) {
-        this.closCom = closCom;
     }
 
     public String getAttachment() {
