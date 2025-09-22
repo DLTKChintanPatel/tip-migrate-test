@@ -31,6 +31,7 @@ public class FmeProcessingReportDTO {
     private Date fmeExtension;
     private String category;
     private String processingText;
+    private List<MemoTextForReportDTO> processingTextContent;
 
     private List<DataSegmentForReportDTO> dataSegmentList;
 
@@ -104,5 +105,13 @@ public class FmeProcessingReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public List<MemoTextForReportDTO> getProcessingTextContent() {
+        return processingTextContent;
+    }
+
+    public void setProcessingTextContent(List<MemoTextForReportDTO> processingTextContent) {
+        this.processingTextContent = processingTextContent;
     }
 }
