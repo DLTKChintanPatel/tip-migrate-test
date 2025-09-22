@@ -30,6 +30,7 @@ public class FmeProcessingReportDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date fmeExtension;
     private String category;
+    private String processingText;
     private List<MemoTextForReportDTO> processingTextContent;
 
     private List<DataSegmentForReportDTO> dataSegmentList;
@@ -88,6 +89,14 @@ public class FmeProcessingReportDTO {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+
+    public String getProcessingText() {
+        return processingText;
+    }
+
+    public void setProcessingText(String processingText) {
+        this.processingText = processingText;
     }
 
     public List<DataSegmentForReportDTO> getDataSegmentList() {
