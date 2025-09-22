@@ -939,11 +939,11 @@ public class ReportService {
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "textarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentForReport.setMemoTextContent(getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "attachmentbarWithTextarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentForReport.setMemoTextContent(getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
                     dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
