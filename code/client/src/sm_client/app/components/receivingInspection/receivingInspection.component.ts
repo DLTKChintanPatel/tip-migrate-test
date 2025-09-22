@@ -713,7 +713,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.skipUsingSourceInspection = false;
         this.skipUsingCertifiedSupPart = false;
         this.sourceInspectionUsed = null;
-        this.resetSelectedSIRecord();
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
@@ -878,6 +877,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.defectCode = qtys.defectCode;
                     }
                 }
+                //reset SI so future records dont match.
+                this.resetSelectedSIRecord();
                 return this.saveRiCriteria(criteria);
             });
         });
