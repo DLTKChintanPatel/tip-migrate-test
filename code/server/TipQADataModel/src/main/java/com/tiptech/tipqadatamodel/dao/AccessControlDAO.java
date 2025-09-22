@@ -492,6 +492,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
                 String filterOptions = loadOptions.get("filter");
                 Map<String, Map<String, String>> columnMapping = LoginIdListColumns.toMap();
                 filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
+                filterString = filterString.replace("#compositeKey", compositeKeyExpression);
                 if (!isNullorEmpty(filterString)) {
                     sql.append(" AND (").append(filterString).append(")");
                 }
