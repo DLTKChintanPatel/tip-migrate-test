@@ -1186,9 +1186,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
-                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
-                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")
                         && !this.isSfeViewOnlyInMenuItemAccess()) {

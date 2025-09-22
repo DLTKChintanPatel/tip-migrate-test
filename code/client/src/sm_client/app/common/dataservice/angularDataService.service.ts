@@ -9840,7 +9840,7 @@ export class AngularDataService {
         });
     }
 
-    getSFQuerySetup() {
+    getSFQuerySetup(): Observable<SFQuerySetupResponseDTO> {
         return this.doPut<SFQuerySetupResponseDTO>('sfquery/getSetup').pipe(map(response => response.body));
     }
 
@@ -13584,6 +13584,14 @@ saveOrUpdateAccessControlModule(params) {
 
     saveTipPopupData(params: TipPopupRequestResponseDTO) {
         return this.doPut<BaseDTO>('saveTipPopupData', params);
+    }
+
+    saveTipPopupGridData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<TipPopupRequestResponseDTO>('saveTipPopupGridData', params);
+    }
+
+    deleteTipPopupGridData(params: TipPopupRequestResponseDTO) {
+        return this.doPut<BaseDTO>('deleteTipPopupGridData', params);
     }
 
     getTipPopupData(params: TipPopupRequestDTO) {

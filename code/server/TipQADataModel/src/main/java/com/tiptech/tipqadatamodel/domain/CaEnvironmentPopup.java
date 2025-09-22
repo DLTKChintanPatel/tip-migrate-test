@@ -51,6 +51,10 @@ public class CaEnvironmentPopup extends DomainBase {
     private String reportedToPhoneNum;
     private String reportedToJobCode;
 
+    // non db fields
+    private String jobCodeDesc;
+    private String reportedToJobCodeDesc;
+
     public long getCaEnvironmentPopupPk() {
         return caEnvironmentPopupPk;
     }
@@ -257,5 +261,21 @@ public class CaEnvironmentPopup extends DomainBase {
 
     public void setReportedToJobCode(String reportedToJobCode) {
         this.reportedToJobCode = reportedToJobCode;
+    }
+
+    public String getJobCodeDesc() {
+        return jobCodeDesc;
+    }
+
+    public void setJobCodeDesc(String jobCodeDesc) {
+        this.jobCodeDesc = jobCodeDesc;
+    }
+
+    public String getReportedToJobCodeDesc() {
+        return reportedToJobCodeDesc;
+    }
+
+    public void setReportedToJobCodeDesc(String reportedToJobCodeDesc) {
+        this.reportedToJobCodeDesc = reportedToJobCodeDesc;
     }
 }

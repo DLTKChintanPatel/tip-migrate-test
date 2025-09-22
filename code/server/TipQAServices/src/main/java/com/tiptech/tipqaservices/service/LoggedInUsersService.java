@@ -161,4 +161,12 @@ public class LoggedInUsersService {
             userCnt.setMonthAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
         }
     }
+
+    public GAudit getGAuditRecordsByLoginId(String loginId) throws Throwable {
+         List<GAudit> gAuditList = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
+         if(gAuditList != null && !gAuditList.isEmpty()){
+             return gAuditList.get(0);
+         }
+         return null;
+    }
 }

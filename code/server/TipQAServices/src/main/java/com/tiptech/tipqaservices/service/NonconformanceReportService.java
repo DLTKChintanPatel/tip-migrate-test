@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
@@ -458,6 +459,7 @@ public class NonconformanceReportService {
             TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
             ncIdentificationReportDTO.setPopupId(popupId);
             if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+                this.updateNcDeviceHistoryPopupFieldsForReport(popupData.getNcDeviceHistoryPopupList());
                 ncIdentificationReportDTO.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
             }
         }
@@ -1158,6 +1160,18 @@ public class NonconformanceReportService {
         return "";
     }
     
+    private String getDispositionDescFromMemo(Long dispMtsn, String businessUnit) {
+        if(dispMtsn != null && dispMtsn > 0) {
+            try {
+                return memoService.getMemoTextHtml(dispMtsn, "NC", "A", businessUnit);
+            } catch (Exception e) {
+                logger.warn("Could not retrieve disp desc from memo for DISP_MTSN: " + dispMtsn, e);
+                return "";
+            }
+        }
+        return "";
+    }
+    
     private boolean shouldLoadCustomElement(CustomElementGetResponseDTO customElementResponse) {
         return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty();
     }
@@ -1378,6 +1392,7 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+            this.updateNcDeviceHistoryPopupFieldsForReport(popupData.getNcDeviceHistoryPopupList());
             letter.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
             letter.setPopupId(popupId);
         }
@@ -1580,18 +1595,35 @@ public class NonconformanceReportService {
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
             letter.setCauseCode(ncLineD.getCauseCode());
             letter.setDispositionCode(ncLineD.getDisposition());
-            if(map != null && map.containsKey("causeCode")&& !map.get("causeCode")) {
+            // Show cause code if we have a cause code
+            if(ncLineD.getCauseCode() != null && !ncLineD.getCauseCode().trim().isEmpty()) {
                 letter.setShowCauseCode(true);
             } else {
                 letter.setShowCauseCode(false);
             }
-            if(map != null && map.containsKey("disposition") && !map.get("disposition")) {
+            // Show disposition if we have a disposition code
+            if(ncLineD.getDisposition() != null && !ncLineD.getDisposition().trim().isEmpty()) {
                 letter.setShowDisp(true);
             } else {
                 letter.setShowDisp(false);
             }
-            letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
-            letter.setCauseCodeDesc(getCauseCodeDesc(ncLineD.getCauseCode(), buList));
+            // Try to get disposition description from memo first (for Oracle compatibility), fallback to code lookup
+            String dispositionDesc = getDispositionDescFromMemo(ncLineD.getDispMtsn(), ncLineD.getBusinessUnit());
+            if (StringHelper.isNullorEmpty(dispositionDesc)) {
+                dispositionDesc = getDispositionCodeDesc(ncLineD.getDisposition(), buList);
+            }
+            // Clean HTML tags from disposition description for consistent display
+            if (dispositionDesc != null) {
+                dispositionDesc = dispositionDesc.replaceAll("<[^>]*>", "").trim();
+            }
+            letter.setDispositionDesc(dispositionDesc);
+            // Get cause code description with HTML cleaning for consistent display
+            String causeCodeDesc = getCauseCodeDesc(ncLineD.getCauseCode(), buList);
+            // Clean HTML tags from cause code description for consistent display
+            if (causeCodeDesc != null) {
+                causeCodeDesc = causeCodeDesc.replaceAll("<[^>]*>", "").trim();
+            }
+            letter.setCauseCodeDesc(causeCodeDesc);
             letter.setRevisedBy(ncLineD.getLoginid()+"  "+getLoginIdFullName(ncLineD.getLoginid()));
             letter.setRouteCode(ncLineD.getRouteCode());
             letter.setDetailTaskPlan(ncLineD.getDetailTaskPlanReq());
@@ -1854,6 +1886,16 @@ public class NonconformanceReportService {
         valueMap.put("F", "Fwd");
         valueMap.put("N", "N/A");
         return valueMap;
+    }
+
+    private void updateNcDeviceHistoryPopupFieldsForReport(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (ncDeviceHistoryPopup.getDateModified() != null) {
+                Date convertedDate = dateUtils.convertToBuTimeZone(ncDeviceHistoryPopup.getDateModified(), buTimeZoneId);
+                ncDeviceHistoryPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm aa").format(convertedDate));
+            }
+        }
     }
 
     private void addPopupDataToNcDispositionLetter(NcDispositionReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {

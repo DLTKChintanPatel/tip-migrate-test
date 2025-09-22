@@ -4,25 +4,25 @@ package com.tiptech.tipqadatamodel.dto;
 import java.util.List;
 
 public class RiReportFullPODetailsDTO {
-    private String headerNotes;
-    private String lineNotes;
+    private List<MemoTextForReportDTO> headerNotesContent;
+    private List<MemoTextForReportDTO> lineNotesContent;
     private List<ReceivingInspectionAttachmentReportDTO> attList;
     private List<ReceivingInspectionPurchasingDetailReportDTO> clauseList;
 
-    public String getHeaderNotes() {
-        return headerNotes;
+    public List<MemoTextForReportDTO> getHeaderNotesContent() {
+        return headerNotesContent;
     }
 
-    public void setHeaderNotes(String headerNotes) {
-        this.headerNotes = headerNotes;
+    public void setHeaderNotesContent(List<MemoTextForReportDTO> headerNotesContent) {
+        this.headerNotesContent = headerNotesContent;
     }
 
-    public String getLineNotes() {
-        return lineNotes;
+    public List<MemoTextForReportDTO> getLineNotesContent() {
+        return lineNotesContent;
     }
 
-    public void setLineNotes(String lineNotes) {
-        this.lineNotes = lineNotes;
+    public void setLineNotesContent(List<MemoTextForReportDTO> lineNotesContent) {
+        this.lineNotesContent = lineNotesContent;
     }
 
     public List<ReceivingInspectionPurchasingDetailReportDTO> getClauseList() {

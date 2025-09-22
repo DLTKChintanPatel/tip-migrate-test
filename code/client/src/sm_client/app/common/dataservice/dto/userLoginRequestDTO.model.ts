@@ -7,4 +7,5 @@ export interface UserLoginRequestDTO extends BaseDTO {
     loginSessionID?: string;
     remoteHost?: string;
     samlUser?: boolean;
+    signOutFromOtherDevice?: boolean;
 }

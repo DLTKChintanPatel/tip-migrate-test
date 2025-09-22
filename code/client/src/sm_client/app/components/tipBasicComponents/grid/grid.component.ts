@@ -375,20 +375,6 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
-		// GT Process composite key handling - ONLY for actual composite keys
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			const keyExpr = e.component.option('keyExpr');
-			console.log('GRID COMPONENT DEBUG: gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
-			
-			if (Array.isArray(keyExpr)) {
-				console.log('GRID COMPONENT: Detected GT Process composite key mode in content ready handler - keyExpr:', keyExpr);
-				this.handleCompositeKeyContentReady(e, keyExpr, superOnContentReady);
-				return;
-			} else {
-				console.log('GRID COMPONENT: GT Process using single key mode - falling through to standard logic, keyExpr:', keyExpr);
-			}
-		}
-
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
@@ -424,21 +410,16 @@ export class GridComponent implements OnInit, OnChanges {
 						selectedRows.push(this.currentGridState.selectedHeaderRow);
 					} 
 
+					const currentPageData = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex);
+
 					const currentPageSelectedRows = selectedRows.filter(row => 
-						this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow => {
-							// GT Process needs composite key comparison, other modules use simple equality
-							if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-								const keyExpr = this.getGridInstance()?.option('keyExpr');
-								if (Array.isArray(keyExpr)) {
-									return this.compareCompositeKeys(pageRow, keyExpr, row.rowKey);
-								}
-							}
-							// Standard single key comparison for all other modules and GT Process single keys
-							return pageRow[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === row.rowKey;
+						currentPageData.some(pageRow => {
+							const comparison = pageRow[this.currentGridState.rowKeyProperty ?? 'defaultKey'] == row.rowKey;
+							return comparison;
 						})
 					);
-					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
 					
+					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
@@ -529,20 +510,6 @@ export class GridComponent implements OnInit, OnChanges {
 
 	paginatedListGridSelectionChangeHandler(e: SelectionChangedEvent): void {
 		$log.info('paginatedListGridSelectionChangeHandler', e);
-
-		// GT Process composite key handling - ONLY for actual composite keys  
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			const keyExpr = e.component.option('keyExpr');
-			console.log('GRID COMPONENT DEBUG: Selection change - gridContainer:', this.gridContainer, 'keyExpr:', keyExpr, 'isArray:', Array.isArray(keyExpr));
-			
-			if (Array.isArray(keyExpr)) {
-				console.log('GRID COMPONENT: Detected GT Process composite key mode in selection change handler - keyExpr:', keyExpr);
-				this.handleCompositeKeySelectionChange(e, keyExpr);
-				return;
-			} else {
-				console.log('GRID COMPONENT: GT Process using single key mode - falling through to standard selection logic, keyExpr:', keyExpr);
-			}
-		}
 		
 		if (!this.shouldTriggerGridSelectionChange ) {
 			this.shouldTriggerGridSelectionChange = true;
@@ -617,42 +584,6 @@ export class GridComponent implements OnInit, OnChanges {
 	handleRowDeletion(deletedRow: TipPaginatedGridRowMetaData): void {
 		let { allSelectedRows, pageData } = this.currentGridState;
 		
-		// GT Process composite key handling for row deletion
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			const keyExpr = this.getGridInstance()?.option('keyExpr');
-			if (Array.isArray(keyExpr)) {
-				console.log('GRID COMPONENT: Handling row deletion with composite keys');
-				// Filter using composite key comparison
-				const deletedRowIndexInSelectedList = allSelectedRows.findIndex(row => 
-					this.compareCompositeKeys(deletedRow.rowData, keyExpr, row.rowKey)
-				);
-				this.currentGridState.allSelectedRows = allSelectedRows.filter(row => 
-					!this.compareCompositeKeys(deletedRow.rowData, keyExpr, row.rowKey)
-				);
-
-				if (listNullOrEmpty(this.currentGridState.allSelectedRows)) {
-					const newRowIndex = deletedRow.rowIndex > 0 ? deletedRow.rowIndex - 1 : 0; 
-					if (!pageData.get(deletedRow.pageIndex)?.length) {
-						return;
-					}
-					const recordToBeSelected = pageData.get(deletedRow.pageIndex)[newRowIndex];
-					const compositeKey = this.extractCompositeKeyFromRecord(recordToBeSelected, keyExpr);
-					const recMetaData: TipPaginatedGridRowMetaData = {
-						rowKey: compositeKey,
-						rowData: recordToBeSelected,
-						pageIndex: deletedRow.pageIndex,
-						rowIndex: newRowIndex
-					}
-					
-					this.selectGridPageRows([recMetaData], false, false, true);
-				} else {
-					const newSelectedRowIndex = deletedRowIndexInSelectedList > 0 ? deletedRowIndexInSelectedList - 1 : 0;
-					this.selectGridPageRows([this.currentGridState.allSelectedRows[newSelectedRowIndex]], true, false, true);
-				}
-				return;
-			}
-		}
-		
 		// Standard single key handling
 		const deletedRowIndexInSelectedList = allSelectedRows.findIndex(row => row.rowKey === deletedRow.rowKey);
 		this.currentGridState.allSelectedRows = allSelectedRows.filter(row => row.rowKey !== deletedRow.rowKey);
@@ -702,27 +633,10 @@ export class GridComponent implements OnInit, OnChanges {
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
 		const grid = this.getGridInstance();
 
-		// Debug: Check what DevExtreme has vs what we're trying to select
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			console.log('GRID COMPONENT DEBUG: selectGridPageRows called with keys:', selectedRowKeys);
-			console.log('GRID COMPONENT DEBUG: Grid keyExpr:', grid.option('keyExpr'));
-			
-			const visibleRows = grid.getVisibleRows();
-			console.log('GRID COMPONENT DEBUG: First 3 visible row keys from grid:', visibleRows.slice(0, 3).map(r => r.key));
-			console.log('GRID COMPONENT DEBUG: Currently selected keys in grid:', grid.getSelectedRowKeys());
-		}
-
 		if (keepPreviousSelections) {
 			this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
 		} else {
 			grid.selectRows(selectedRowKeys, keepPreviousSelections);
-		}
-		
-		// Debug: Check selection result
-		if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-			setTimeout(() => {
-				console.log('GRID COMPONENT DEBUG: After selectRows - selected keys:', grid.getSelectedRowKeys());
-			}, 100);
 		}
 		
 		let { allSelectedRows } = this.currentGridState;
@@ -735,35 +649,13 @@ export class GridComponent implements OnInit, OnChanges {
 			const exists = allSelectedRows.some(selectedRow => selectedRow.rowKey == newSelectedRow.rowKey);
 	
 			if (!exists) {
-				let rowIndex = -1;
-				
-				// GT Process composite key handling for row index finding
-				if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-					const keyExpr = this.getGridInstance()?.option('keyExpr');
-					if (Array.isArray(keyExpr)) {
-						console.log('GRID COMPONENT: Finding row index with composite key comparison');
-						rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => 
-							this.compareCompositeKeys(row, keyExpr, newSelectedRow.rowKey)
-						);
-					} else {
-						// Standard single key handling for GT Process
-						rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
-					}
-				} else {
-					// Standard single key handling for other modules
-					rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
-				}
-				
-				if (rowIndex >= 0) {
-					allSelectedRows.push({ 
-						rowKey: newSelectedRow.rowKey, 
-						pageIndex: newSelectedRow.pageIndex, 
-						rowIndex: rowIndex,
-						rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
-					});
-				} else {
-					console.warn('GRID COMPONENT: Could not find row index for selected row key:', newSelectedRow.rowKey);
-				}
+				const rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
+				allSelectedRows.push({ 
+					rowKey: newSelectedRow.rowKey, 
+					pageIndex: newSelectedRow.pageIndex, 
+					rowIndex: rowIndex,
+					rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
+            	});
 			}
 		});
 		
@@ -801,28 +693,10 @@ export class GridComponent implements OnInit, OnChanges {
 	updateSelectedRowIndex(pageIndex: number) {
 		for(const element of this.currentGridState.allSelectedRows) {
 			if(element.pageIndex === pageIndex) {
-				let currentRowIndex = -1;
-				
-				// GT Process composite key handling for row index updates
-				if (this.gridContainer === GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER) {
-					const keyExpr = this.getGridInstance()?.option('keyExpr');
-					if (Array.isArray(keyExpr)) {
-						console.log('GRID COMPONENT: Updating row index with composite key comparison');
-						currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
-							return this.compareCompositeKeys(row, keyExpr, element.rowKey);
-						});
-					} else {
-						// Standard single key handling for GT Process
-						currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
-							return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === element.rowKey;
-						});
-					}
-				} else {
-					// Standard single key handling for other modules
-					currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
-						return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === element.rowKey;
-					});
-				}
+
+				let currentRowIndex = this.currentGridState.pageData.get(pageIndex).findIndex(row => {
+					return row[this.currentGridState.rowKeyProperty ?? 'defaultKey'] === element.rowKey
+				})
 				
 				if(currentRowIndex > -1) {
 					element.rowIndex = currentRowIndex;
@@ -837,294 +711,6 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 	}
 
-	/**
-	 * Generates composite key value from record data using keyExpr array
-	 * DevExtreme uses OBJECT format for composite keys, not array format
-	 * @param record The data record
-	 * @param keyExpr Array of property names for composite key
-	 * @returns Object with composite key properties for DevExtreme compatibility
-	 */
-	private generateCompositeKeyValue(record: any, keyExpr: string[]): any {
-		if (!record || !keyExpr || !Array.isArray(keyExpr)) {
-			console.warn('GRID COMPONENT: Invalid parameters for composite key generation');
-			return null;
-		}
-		
-		try {
-			// DevExtreme expects composite keys as objects: {toolNum: "99-99", pmType: "Weekly"}
-			// NOT as arrays: ["99-99", "Weekly"]
-			const keyObject = {};
-			keyExpr.forEach(prop => {
-				keyObject[prop] = record[prop];
-			});
-			console.log('GRID COMPONENT: Generated composite key object:', keyObject, 'from keyExpr:', keyExpr);
-			return keyObject;
-		} catch (error) {
-			console.error('GRID COMPONENT: Error generating composite key:', error);
-			return null;
-		}
-	}
-
-	/**
-	 * Compares record's composite key with target key
-	 * @param record The data record
-	 * @param keyExpr Array of property names for composite key  
-	 * @param targetKey The key to compare against (object format)
-	 * @returns true if keys match
-	 */
-	private compareCompositeKeys(record: any, keyExpr: string[], targetKey: any): boolean {
-		if (!record || !keyExpr || !Array.isArray(keyExpr)) {
-			return false;
-		}
-
-		try {
-			const recordKey = this.generateCompositeKeyValue(record, keyExpr);
-			
-			// Handle different target key formats - DevExtreme uses objects for composite keys
-			if (typeof targetKey === 'object' && targetKey !== null && typeof recordKey === 'object' && recordKey !== null) {
-				// Both are objects - compare all key properties
-				return keyExpr.every(prop => recordKey[prop] === targetKey[prop]);
-			} else if (typeof recordKey === 'object' && recordKey !== null) {
-				// Record key is object, target key is single value - compare with first property
-				const firstProp = keyExpr[0];
-				return recordKey[firstProp] === targetKey;
-			} else {
-				// Both single values or other formats
-				return recordKey === targetKey;
-			}
-		} catch (error) {
-			console.error('GRID COMPONENT: Error comparing composite keys:', error);
-			return false;
-		}
-	}
-
-	/**
-	 * Extracts composite key value from record data following DevExtreme conventions
-	 * @param record The data record
-	 * @param keyExpr Array of property names for composite key
-	 * @returns Composite key value for metadata creation (object format)
-	 */
-	private extractCompositeKeyFromRecord(record: any, keyExpr: string[]): any {
-		if (!record || !keyExpr || !Array.isArray(keyExpr)) {
-			console.warn('GRID COMPONENT: Invalid parameters for key extraction');
-			return null;
-		}
-
-		try {
-			// For composite keys, DevExtreme expects object format: {toolNum: "99-99", pmType: "Weekly"}
-			const keyValue = this.generateCompositeKeyValue(record, keyExpr);
-			console.log('GRID COMPONENT: Extracted composite key for metadata:', keyValue);
-			return keyValue;
-		} catch (error) {
-			console.error('GRID COMPONENT: Error extracting composite key:', error);
-			return null;
-		}
-	}
-
-	/**
-	 * Handles composite key content ready operations for GT Process
-	 * @param e ContentReadyEvent from DevExtreme grid
-	 * @param keyExpr Array of property names for composite key
-	 * @param superOnContentReady Original content ready handler
-	 */
-	private handleCompositeKeyContentReady(e: any, keyExpr: string[], superOnContentReady: Function): void {
-		console.log('GRID COMPONENT: Handling composite key content ready with keyExpr:', keyExpr);
-		
-		// Call the original handler first to update grid metadata
-		superOnContentReady(e);
-		this.updateGridCurrentStateMetaData(e.component);
-		
-		// Handle the same logic as standard content ready but with composite key support
-		if (this.currentGridState.isGridRowDeletionPerformed) {
-			// Deletion logic - same as standard
-			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
-				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
-				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
-			} else {
-				this.currentGridState.isGridRowDeletionPerformed = false;
-				setTimeout(() => {
-					this.handleRowDeletion(this.currentGridState.deletedRowMetaData);
-				}, 1000);
-			}
-		} else if (this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.selectedHeaderRow) {
-			// Selection update logic with composite key support
-			this.handleCompositeKeySelectionUpdate(e, keyExpr);
-		} else if (this.currentGridState.listQueryInitiated) {
-			// CRITICAL: Handle first row selection for fresh queries with composite keys
-			this.handleCompositeKeyFirstRowSelection(e, keyExpr);
-		} else if (!this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 1) {
-			// Multi-selection restore logic with composite key support
-			this.handleCompositeKeyMultiSelectionRestore(e, keyExpr);
-		}
-	}
-
-	private handleCompositeKeyFirstRowSelection(e: any, keyExpr: string[]): void {
-		if (this.currentGridState.currentPageIndex === 0) {
-			this.currentGridState.listQueryInitiated = false;
-
-			setTimeout(() => {
-				const pageData = this.currentGridState.pageData.get(0);
-				if (pageData && pageData.length > 0 && pageData[0]) {
-					const firstRowKey = this.extractCompositeKeyFromRecord(pageData[0], keyExpr);
-					const row: TipPaginatedGridRowMetaData = {
-						rowKey: firstRowKey,
-						rowIndex: 0,
-						pageIndex: 0,
-						rowData: pageData[0]
-					};
-					console.log('GRID COMPONENT: Selecting first row with composite key:', firstRowKey);
-					this.selectGridPageRows([row], false, false, true);
-				}
-				if (this.performTaskAfterQueryFunc) {
-					this.performTaskAfterQueryFunc();
-				}
-			}, 1000);
-		} else {
-			e.component.pageIndex(0);
-		}
-	}
-
-	private handleCompositeKeySelectionUpdate(e: any, keyExpr: string[]): void {
-		if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
-			&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
-			e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
-		} else {
-			this.currentGridState.listQueryInitiated = false;
-			this.currentGridState.shouldUpdateSelectionOnNextLoad = false;
-			if (this.currentGridState.allSelectedRows.length > 0) {
-				this.shouldTriggerGridSelectionChange = false;
-			}
-
-			setTimeout(() => {
-				const selectedRows = lodash.cloneDeep(this.currentGridState.allSelectedRows);
-
-				if (selectedRows.length < 1) {
-					selectedRows.push(this.currentGridState.selectedHeaderRow);
-				}
-
-				const currentPageSelectedRows = selectedRows.filter(row =>
-					this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow =>
-						this.compareCompositeKeys(pageRow, keyExpr, row.rowKey)
-					)
-				);
-				this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
-
-				if (this.performTaskAfterQueryFunc) {
-					this.performTaskAfterQueryFunc();
-				}
-			}, 1000);
-		}
-	}
-
-	private handleCompositeKeyMultiSelectionRestore(e: any, keyExpr: string[]): void {
-		const selectedRows = lodash.cloneDeep(this.currentGridState.allSelectedRows);
-
-		const currentPageSelectedRows = selectedRows.filter(row =>
-			this.currentGridState.pageData.get(this.currentGridState.currentPageIndex).some(pageRow =>
-				this.compareCompositeKeys(pageRow, keyExpr, row.rowKey)
-			)
-		);
-
-		if (currentPageSelectedRows.length > 0 && !this.checkAlreadySelected(currentPageSelectedRows)) {
-			setTimeout(() => {
-				this.selectGridPageRows(currentPageSelectedRows, true, false, false);
-			}, 20);
-		}
-	}
-
-	/**
-	 * Handles composite key selection changes for GT Process
-	 * @param e SelectionChangedEvent from DevExtreme grid
-	 * @param keyExpr Array of property names for composite key
-	 */
-	private handleCompositeKeySelectionChange(e: any, keyExpr: string[]): void {
-		console.log('GRID COMPONENT: Handling composite key selection change with keyExpr:', keyExpr);
-		
-		// Handle the same logic as standard handler but with composite key support
-		if (!this.shouldTriggerGridSelectionChange) {
-			this.shouldTriggerGridSelectionChange = true;
-			this.updateHeaderRowSelection(this.currentGridState.selectedHeaderRow, false);
-			return;
-		}
-
-		if (!isObjectNullOrEmpty(this.rowClickTracker)) {
-			return;
-		}
-
-		// Handle deselections with composite key awareness
-		if (!listNullOrEmpty(e.currentDeselectedRowKeys)) {
-			this.handleCompositeKeyRowDeselection(e.currentDeselectedRowKeys, keyExpr);
-		}
-
-		// Handle selections with composite key awareness  
-		if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
-			this.handleCompositeKeyRowSelection(e.currentSelectedRowKeys, keyExpr);
-		}
-
-		// Update footer info text
-		e.component.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
-		
-		console.log('GRID COMPONENT: Composite key selection change completed - allSelectedRows count:', this.currentGridState.allSelectedRows.length);
-	}
-
-	private handleCompositeKeyRowDeselection(rowKeys: any[], keyExpr: string[]): void {
-		console.log('GRID COMPONENT: Handling composite key row deselection:', rowKeys);
-		
-		const { allSelectedRows } = this.currentGridState;
-
-		// Filter out deselected rows using composite key comparison
-		this.currentGridState.allSelectedRows = allSelectedRows.filter(rowData => 
-			!rowKeys.some(deselectedKey => this.compareCompositeKeys(rowData.rowData, keyExpr, deselectedKey))
-		);
-
-		if (this.currentGridState.allSelectedRows.length > 0) {
-			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
-			this.updateHeaderRowSelection(lastSelectedRow, false);
-		}
-	}
-
-	private handleCompositeKeyRowSelection(rowKeys: any[], keyExpr: string[]): void {
-		console.log('GRID COMPONENT: Handling composite key row selection:', rowKeys);
-		
-		const { currentPageIndex, allSelectedRows } = this.currentGridState;
-		
-		// Get current page data for row index calculation
-		const currentPageData = this.currentGridState.pageData?.get(currentPageIndex) || [];
-		
-		// Create metadata for newly selected rows
-		const newSelectedRows = rowKeys.map(selectedKey => {
-			// Find the row data that matches this key
-			const matchingRowData = currentPageData.find(pageRow => 
-				this.compareCompositeKeys(pageRow, keyExpr, selectedKey)
-			);
-			
-			if (matchingRowData) {
-				const rowIndex = currentPageData.indexOf(matchingRowData);
-				return {
-					rowKey: selectedKey,
-					pageIndex: currentPageIndex,
-					rowIndex: rowIndex,
-					rowData: matchingRowData
-				};
-			}
-			return null;
-		}).filter(row => row !== null);
-
-		// Add new selections to existing ones (avoiding duplicates)
-		const existingKeys = allSelectedRows.map(row => row.rowKey);
-		const uniqueNewRows = newSelectedRows.filter(newRow => 
-			!existingKeys.some(existingKey => this.compareCompositeKeys(newRow.rowData, keyExpr, existingKey))
-		);
-		
-		this.currentGridState.allSelectedRows = [...allSelectedRows, ...uniqueNewRows];
-
-		// Update header to the most recently selected row
-		if (newSelectedRows.length > 0) {
-			const lastSelectedRow = newSelectedRows[newSelectedRows.length - 1];
-			this.updateHeaderRowSelection(lastSelectedRow, false);
-			console.log('GRID COMPONENT: Updated header row selection to composite key:', lastSelectedRow.rowKey);
-		}
-	}
 
 	getRowKeysByRowIndexes(rowIndexes: number[]): any[] {
 		const grid = this.getGridInstance();
