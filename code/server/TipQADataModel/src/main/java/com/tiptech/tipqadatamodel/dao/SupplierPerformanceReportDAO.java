@@ -104,8 +104,11 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     }
             
     public List<SupplierSearchDTO> getSupplierSiteList(SupplierLetterDistributionRequestDTO request){
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        boolean siteCodeActivated = "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP, V.V_NAME, V.BUSINESS_UNIT, VRS.DEST_BY_EMAIL ");
+        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP, V.V_NAME, V.BUSINESS_UNIT, VRS.DEST_BY_EMAIL, ");
+        sql.append("SR_STAT.NEW_STATUS \n");
         sql.append(" FROM G_VENDOR V ");
         sql.append(" LEFT JOIN G_VENDOR_SITES VS ");
         sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
@@ -121,12 +124,24 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP VRS ");
         sql.append("    ON VRS.SUPPLIER = V.V_NUMBER ");
         if ("supplier".equals(request.getReportOption())) {
-            sql.append("    AND VRS.SITE_CODE = 'N/A' ");
+            if (!siteCodeActivated) {
+                sql.append("    AND VRS.SITE_CODE = 'N/A' ");
+            }
         }else{
             sql.append("    AND VRS.SITE_CODE = VS.SITE_CODE ");
         }
         sql.append("    AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append("    AND VRS.R_STATUS = 'A' ");
+        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT").append(getNolockString());
+        sql.append("ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = V.V_NUMBER AND ss1.BUSINESS_UNIT = V.BUSINESS_UNIT ");
+        if (siteCodeActivated) {
+            sql.append(" AND ss1.SITE_CODE = VS.SITE_CODE \n");
+        }
+        sql.append("        AND ss1.C_DATETIME = (SELECT MAX(ss2.C_DATETIME) FROM SR_STAT_CHANGE ss2 WHERE ss2.V_NUMBER = V.V_NUMBER ");
+        if (siteCodeActivated) {
+            sql.append(" AND ss2.SITE_CODE = VS.SITE_CODE \n");
+        }
+        sql.append(" AND ss2.BUSINESS_UNIT = V.BUSINESS_UNIT ))  \n");
         sql.append(" WHERE V.BUSINESS_UNIT = :BUSINESS_UNIT ");
         sql.append("    and V.R_STATUS = 'A' ");
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
@@ -139,7 +154,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             sql.append("    AND V.V_TYPE = :SUPPLIER_TYPE ");
         }
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
-            sql.append("    AND V.V_STATUS = :MRP_STATUS ");
+            sql.append("    AND (V.V_STATUS = :MRP_STATUS OR SR_STAT.NEW_STATUS=:MRP_STATUS)");
         }
         if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
             sql.append("    AND VRS.LETTER_GROUP = :PRINT_GROUP ");
@@ -173,7 +188,11 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         for (Object[] qryResponse : qryResponseList) {
             SupplierSearchDTO dto = new SupplierSearchDTO();
             dto.setSupplier((String)qryResponse[0]);
-            dto.setMrpStatus((String)qryResponse[1]);
+            if (qryResponse[9] != null) {
+                dto.setMrpStatus((String)qryResponse[9]);
+            } else {
+                dto.setMrpStatus((String)qryResponse[1]);
+            }
             dto.setSrCategory((String)qryResponse[2]);
             dto.setSupplierType((String)qryResponse[3]);
             dto.setSiteCode((String)qryResponse[4]);
