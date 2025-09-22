@@ -26,6 +26,9 @@ Begin
     -- ----------------------------------------------------------------------
     --            Put all SQL statements here
     -- ----------------------------------------------------------------------
+
+  BEGIN TRANSACTION;
+  
       -- Insert into Q_FIELD table
   SELECT  @ex = count(1) from Q_FIELD where GROUPING_KEY = 'IP_GROUP' And DISPLAY_KEY = 'DATE_INSPECTION_COMPLETED';
 		if @ex < 1
