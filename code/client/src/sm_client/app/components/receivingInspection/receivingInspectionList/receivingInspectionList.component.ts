@@ -31,7 +31,6 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LoadResultObject } from 'devextreme/common/data';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
-import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -134,7 +133,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngAfterViewInit(): void {
-       // this.domain.dataGrid = this.dataGrid;
         this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
@@ -432,32 +430,6 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
-    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage: boolean = false) {
-        let dataGrid = this.dataGrid.getGridInstance();
-        const allSelectedRows = this.domain.getAllSelectedListRows();
-        if (dataGrid && shouldUpdateDatagrid) {
-            if (allSelectedRows && allSelectedRows.length > 1) {
-                dataGrid.selectRows(allSelectedRows, false);
-            } else {
-                dataGrid.selectRows([this.domain.getSelectedListRow()], false);
-            }
-            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
-        }
-        // TFS-2463316: Pass navigateToPage parameter for double-click navigation
-        this.initializeRiIdentificationFields(navigateToPage);
-    }
-
-    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
-            if (rowIndex >= 0) {
-                let pgSize = dataGrid.pageSize();
-                let pageIndex = Math.floor(rowIndex / pgSize);
-                let gridPageIndex = dataGrid.pageIndex();
-                if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
-                    dataGrid.pageIndex(pageIndex);
-                }
-            }
-        }
-
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
@@ -551,29 +523,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         return gridConfig;
     }
 
-    initializeRiIdentificationFields(navigateToPage: boolean = false) {
-        if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
-            let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.receivingInspectionListService.getRIIdent(params).subscribe(data => {
-                $log.info("getRIIdent results: ", data);
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (!objectIsEmpty(this.domain.currentSelectedRI)) {
-                        this.formatDate(data.riRecord);
-                        this.domain.riIdentRec = data;
-                        this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
-                        
-                        // TFS-2463316: Navigate to identification screen on double-click after data is loaded
-                        if (navigateToPage && !this.domain.isRecordRefreshing) {
-                            this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
-                        }
-                    }
-                }
-            });
+    initializeRiIdentificationFields(): Promise<void> {
+        if (!this.domain?.currentSelectedRI?.risn) {
+            return Promise.resolve();
         }
         const params: RIIdentificationRequestDTO = {
             "risn":         this.domain.currentSelectedRI.risn,

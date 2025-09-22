@@ -7,7 +7,7 @@ import java.util.List;
 
 public class CaApprReportDTO extends DomainBase {
     private List<String> caApprovalAttachments;
-    private String caApprovalText;
+    private List<MemoTextForReportDTO> approvalCommentContent;
     private List<CaAppr> approvalRows;
 
     public CaApprReportDTO() {
@@ -22,12 +22,12 @@ public class CaApprReportDTO extends DomainBase {
         this.caApprovalAttachments = caApprovalAttachments;
     }
 
-    public String getCaApprovalText() {
-        return caApprovalText;
+    public List<MemoTextForReportDTO> getApprovalCommentContent() {
+        return approvalCommentContent;
     }
 
-    public void setCaApprovalText(String caApprovalText) {
-        this.caApprovalText = caApprovalText;
+    public void setApprovalCommentContent(List<MemoTextForReportDTO> approvalCommentContent) {
+        this.approvalCommentContent = approvalCommentContent;
     }
 
     public List<CaAppr> getApprovalRows() {

@@ -757,9 +757,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                         }
                         
                         // Update allSelectedRows to keep cross-page selection data synchronized
-                        // Use query context key instead of generateCurrentRecordKey to find record with OLD key
-                        const identifierKey = this.getKeyBasedOnCurrentQueryContext();
-                        console.log('DEBUG_INITIATION_FIX: PM Completion - Using query context key:', identifierKey);
+                        // Use server-provided compositeKey which reflects the query context (before status change)
+                        const identifierKey = this.domain.gtSelectRow.compositeKey;
                         this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                     }
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
