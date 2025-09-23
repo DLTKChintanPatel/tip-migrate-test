@@ -706,7 +706,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (reloadPage) {
             this.navigateWithReload(targetRoute, params);
         } else {
-            this.router.navigate([targetRoute], { queryParams: params });
+            this.navigate([targetRoute], params );
         }
     }
 
@@ -792,7 +792,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params: any, reload?: boolean): void {
-        // this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params });
+        // this.navigate(['/app/complainthandling/chidentification'], { queryParams: params });
         this.navigateToPage('chidentification', params, reload);
     }
 

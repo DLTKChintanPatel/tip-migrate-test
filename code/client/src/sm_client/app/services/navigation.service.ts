@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { ComponentReloadService } from './component-reload.service';
+import { TipSharedService } from '../sharedTools/tipSharedService.service';
+import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
 /**
  * Navigation Service - Angular Router Utilities
  * 
@@ -1981,7 +1983,8 @@ export class NavigationService {
     private router: Router,
     private route: ActivatedRoute,
     private location: Location,
-    private componentReloadService: ComponentReloadService
+    private componentReloadService: ComponentReloadService,
+    public stateInfoService: StateInfoService
   ) {
     console.log('NavigationService initialized - Angular Router utilities ready');
   }
@@ -2009,17 +2012,8 @@ export class NavigationService {
    */
   getCurrentParams(): any {
     return {
-      ...this.route.snapshot.params,
-      ...this.route.snapshot.queryParams
+      ...this.stateInfoService.getCurrentStateParams()
     };
-  }
-
-  /**
-   * Navigate to a route using Angular Router (native method)
-   * Use this method for new code written during/after migration
-   */
-  navigate(path: string[], extras?: any): Promise<boolean> {
-    return this.router.navigate(path, extras);
   }
 
   /**
@@ -2105,12 +2099,23 @@ export class NavigationService {
    * Navigate to URL and reload specific component
    * Integrates with ComponentReloadService for targeted reloading
    */
-  navigateWithReload(url: string, queryParams?: any): Promise<boolean> {
-    const [basePath, existingQuery] = url.split('?');
-    const mergedParams = { ...this.parseQueryString(existingQuery), ...queryParams };
+  navigateWithReload(url: string, stateData?: any): Promise<boolean> {
+    const [basePath] = url.split('?');
 
+    // Schedule reload logic if needed
     this.scheduleComponentReload(basePath);
-    return this.router.navigate([basePath], { queryParams: mergedParams });
+
+    // Merge provided stateData with current history.state (if no stateData is provided)
+    const finalState = stateData && Object.keys(stateData).length > 0
+      ? { ...stateData }
+      : { ...this.stateInfoService.getCurrentStateParams() };
+
+    // Navigate using state only (not in URL)
+    return this.router.navigate([basePath], { state: finalState });
+  }
+
+  navigate(url: any[], queryParams?: any): Promise<boolean> {
+    return this.router.navigate(url, { state: queryParams });
   }
 
   private parseQueryString(queryString?: string): any {

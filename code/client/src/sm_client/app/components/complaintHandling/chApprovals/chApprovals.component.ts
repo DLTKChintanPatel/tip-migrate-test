@@ -293,7 +293,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "")
         if (!this.userData.menuAccessMap.CHtsApprovals503) {
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED_CH_WA');
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage} });
+            this.navigate(['error'], { "data": this.warningMessage} );
         } else if (accessType == "E") {
             this.setIsStatusViewOnly(false);
         } else if (accessType == "V") {
@@ -406,7 +406,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.chApprovalsService.getCHApprovalsData( param ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message } );
                 } else {
                     this.chApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.chApprovalsGridData );
@@ -588,15 +588,15 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     changeState (): void {
         if ( this.chRecord.chStatus == 'WA' ) {
             super.navigateToPage( 'chapprovals' );
-            // this.router.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
+            // this.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.convertStateToRoute('app.complainthandling.chclosure')]);
+            // this.navigate([this.convertStateToRoute('app.complainthandling.chclosure')]);
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.convertStateToRoute('app.complainthandling.chcausecorrectiveaction')]);
+            // this.navigate([this.convertStateToRoute('app.complainthandling.chcausecorrectiveaction')]);
         }
     }
 
@@ -1055,7 +1055,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     clickOkWarnModal (): void {
         hideModal('#warningMessChAppr');
         if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
-            // this.router.navigate([this.convertStateToRoute('app.complainthandling.chidentification')]);
+            // this.navigate([this.convertStateToRoute('app.complainthandling.chidentification')]);
             super.navigateToPage( 'chidentification' );
         }
     }
@@ -1125,11 +1125,11 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
+            this.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
+            this.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+            this.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 

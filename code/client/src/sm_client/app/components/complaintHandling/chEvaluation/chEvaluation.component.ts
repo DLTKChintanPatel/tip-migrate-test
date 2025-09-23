@@ -189,7 +189,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();
-        this.stateParams = this.route.snapshot.queryParams;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
         } else {
@@ -1286,11 +1286,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate(['/app/source-inspection/results']);
+            this.navigate(['/app/source-inspection/results']);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate(['/app/shop-floor-execution/test-inspect/create']);
+            this.navigate(['/app/shop-floor-execution/test-inspect/create']);
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.router.navigate(['/app/shop-floor-execution/ip-inspect/result']);
+            this.navigate(['/app/shop-floor-execution/ip-inspect/result']);
         }
     }
 
@@ -2298,13 +2298,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     navigateToNonconformance (): void {
         if (this.chEvaluation.ncsn) {
-            this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName } });
+            this.navigate(['/app/nonconformance/identification'], { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName });
         }
     }
 
     navigateToCorrectiveAction () {
         if (this.chEvaluation.casn) {
-            this.router.navigate(['/app/corrective-action/identification'], { queryParams: { "casn": this.chEvaluation.casn, "caReturnState": this.stateName } });
+            this.navigate(['/app/corrective-action/identification'], { "casn": this.chEvaluation.casn, "caReturnState": this.stateName });
         }
     }
 
@@ -2312,7 +2312,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let dataGrid = this.serialAssignDataGrid.getGridInstance();
         let row = dataGrid.getKeyByRowIndex(rowIndex);
         if (row && row.ncsn) {
-            this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": row.ncsn, "stateToReturn": this.stateName } });
+            this.navigate(['/app/nonconformance/identification'], { "ncsn": row.ncsn, "stateToReturn": this.stateName });
         }
     }
 
