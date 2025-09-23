@@ -77,7 +77,6 @@ import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
@@ -87,7 +86,7 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
@@ -96,7 +95,6 @@ import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportXYChartDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.enums.ReportEnums.GT_RR_APPRAISER_CHART_SERIES_TYPE;
@@ -190,9 +188,6 @@ public class GtReportService {
     private GageAndToolService gageAndToolService;
     
     @Autowired
-    private MemoService memoService;
-    
-    @Autowired
     private GtRrHeaderDAO gtRrHeaderDAO;
 
     @Autowired
@@ -200,10 +195,6 @@ public class GtReportService {
     
     @Autowired
     private GtMasterUsageDAO gtMasterUsageDAO;
-    
-
-    @Autowired AttachmentsService attachmentService;
-
 
     @Autowired
     private GOperationStatusDAO operationStatusDAO;
@@ -240,14 +231,12 @@ public class GtReportService {
     }
 
     public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException {
-
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(req.getDateCreatedTo());
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
 
-        //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
+        List<String> businessUnitList = Collections.singletonList(req.getBusinessUnit());
         List<String> childrenParentBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<CalibrationScheduleListDTO> reportList = new ArrayList<>();
         List<CalibrationScheduleDTO> scheduleGroups = gtReportsDAO.calibrationScheduleGroup(req, businessUnitList);
@@ -274,7 +263,7 @@ public class GtReportService {
         }
         
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);  
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportHeader", "Calibration Schedule");
         parameters.put("relationData", relationDataSource);
         parameters.put("dateRange", dateRange);
@@ -307,7 +296,7 @@ public class GtReportService {
         if(req.isIsReportTypePDF()) {
             reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "Calibration Schedule.pdf");
+            reportService.exportToExcel(jasperPrint, response, "Calibration Schedule.xls");
         }
         return response;
     }
@@ -354,7 +343,7 @@ public class GtReportService {
         }
        
         
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportHeader", "Asset History");
         parameters.put("relationData", relationDataSource);
         parameters.put("dateRange", dateRange);
@@ -392,17 +381,15 @@ public class GtReportService {
     }
     
     public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCertificationLetter" + File.separator + "gtCertificationLetter.jasper";
-        response = this.fillCertificationLetter(compiledReportFilePath, req);
-        return response;
+        return this.fillCertificationLetter(compiledReportFilePath, req);
     }
     
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         if (!isNull(gtsnRecord)) {
             String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
             gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
@@ -432,20 +419,11 @@ public class GtReportService {
             parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
             parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
             parameters.put("standardAssetHeader", "Equipment Used to Calibrate Asset");
-
-            if(gtsnRecord.getCertReportMtsn() != null) {
-                MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
-                certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
-                certReportMemoReq.setModuleType("GT");
-                certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-                String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
-                certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
-                parameters.put("certReportMemoText", certReportMemoText);
-            }
             parameters.put("inspectorRemarks", reportService.getPrintableMemoTextDtoFromText(gtsnRecord.getInspectorRemarks()));
+            parameters.put("certReportMemoText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), req.getBusinessUnit(), gtsnRecord.getCertReportMtsn()));
         }
 
-        byte dearr[] = userInfo.getReportHeaderImage();
+        byte[] dearr = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
             InputStream companyLogoStream = new ByteArrayInputStream(dearr);
             BufferedImage image = ImageIO.read(companyLogoStream);
@@ -570,7 +548,7 @@ public class GtReportService {
         }
         
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);  
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportHeader", "Preventive Maintenance Schedule");
         parameters.put("relationData", relationDataSource);
         parameters.put("dateRange", dateRange);
@@ -631,7 +609,7 @@ public class GtReportService {
         labelContents.add(gtLabelDTO);
         JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(labelContents);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
@@ -668,7 +646,7 @@ public class GtReportService {
     public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request, String fileName) throws JRException {
         List<JasperPrint> printList = new ArrayList<>();
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
-            Map parameters = new HashMap();
+            Map<String, Object> parameters = new HashMap<>();
             parameters.put("toolNum", csv.getToolNum());
             if ("v7".equals(request.getLabelType())) {
                 parameters.put("locationCode", csv.getLocationCode());
@@ -706,7 +684,7 @@ public class GtReportService {
         String dateTo = df.format(req.getDateCreatedTo());
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportHeader", "Inactive Assets");
         parameters.put("dateRange", dateRange);
         parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
@@ -745,7 +723,7 @@ public class GtReportService {
     public ReportResponseDTO fillJasperforEmployeeTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForEmployeeTransaction(request, parameters, businessUnits));
@@ -767,7 +745,7 @@ public class GtReportService {
     public ReportResponseDTO fillJasperforSupplierTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<String> businessUnits = Arrays.asList(request.getBusinessUnit());
         gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForSupplierTransaction(request, parameters, businessUnits));
@@ -813,7 +791,7 @@ public class GtReportService {
             }
         }
         
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
 
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
         
@@ -822,7 +800,7 @@ public class GtReportService {
         parameters.put("reportHeader", "Calibration History");
         parameters.put("assetNumberGroupByDataSource", assetNumberGroupByDataSource);
         parameters.put("groupByDataSource", groupByDataSource);
-        parameters.put("total", new Long(totalCount));
+        parameters.put("total", Long.valueOf(totalCount));
         parameters.put("groupByName", gtReportsDAO.findGroupByNameForCalibrationHistory(
                 request.getGroupBy() != null ? request.getGroupBy() : ""));
         if("T".equals(request.getShowSql())) {
@@ -865,17 +843,13 @@ public class GtReportService {
                 request.getGtype(), "O", request.getBusinessUnit());
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByEmployeeDTO rep : reportList) {
-            if (rep.getToolUseOutMtsn() != null) {
-                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getToolUseOutMtsn()), rep.getBusinessUnit()).getText();
-                comment = StringHelper.filterMemoTextForPdf(comment);
-                rep.setComments(comment);
-            }
+            rep.setCommentContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), rep.getBusinessUnit(), rep.getToolUseOutMtsn()));
             rep.setCalDueDate(dateUtils.convertToBuTimeZone(rep.getCalDueDate(), buTimeZoneId));
             rep.setOutDate(dateUtils.convertToBuTimeZone(rep.getOutDate(), buTimeZoneId));
             rep.setDueDate(dateUtils.convertToBuTimeZone(rep.getDueDate(), buTimeZoneId));
         }
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportOption", "Gage and Asset");
         parameters.put("relationData", relationDataSource);
         if (request.getShowSqlQuery()) {
@@ -901,16 +875,12 @@ public class GtReportService {
                 request.getGtype(), "O", request.getBusinessUnit());
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByTransferDTO rep : reportList) {
-            if (rep.getTransUseOutMtsn() != null) {
-                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getTransUseOutMtsn()), rep.getBusinessUnit()).getText();
-                comment = StringHelper.filterMemoTextForPdf(comment);
-                rep.setComments(comment);
-            }
+            rep.setCommentContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), rep.getBusinessUnit(), rep.getTransUseOutMtsn()));
             rep.setCalDueDate(dateUtils.convertToBuTimeZone(rep.getCalDueDate(), buTimeZoneId));
             rep.setOutDate(dateUtils.convertToBuTimeZone(rep.getOutDate(), buTimeZoneId));
         }
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportOption", "Gage and Asset");
         parameters.put("relationData", relationDataSource);
         if (request.getShowSqlQuery()) {
@@ -966,10 +936,9 @@ public class GtReportService {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
         
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("toolType", ((gtMaster.getGtype() != null) ? gtMaster.getGtype() : ""));
         parameters.put("toolTypeDesc", ((gtType != null && gtType.getGtypeDesc() != null) ? gtType.getGtypeDesc() : ""));
-
         
         GtStockRoom stockRoom = null;
         List<GtStockRoom> stockRoomlist = gtStockRoomDAO.duplicateStockRoomList(gtMaster.getStockRoom(), buList);
@@ -994,11 +963,9 @@ public class GtReportService {
         
         // Identification Comments
         String commentAttachments = getAttachmentFileNames(businessUnit, gtMaster.getAttachmentGrp());
-        String memoText = getMemoHtmlForModule(gtMaster.getGtMasterMtsn(), businessUnit);
-        parameters.put("commentsMemo", memoText != null ? memoText : "");
+        parameters.put("commentsMemo", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), businessUnit, gtMaster.getGtMasterMtsn()));
         parameters.put("commentAttachments", commentAttachments != null ? commentAttachments : "");
         parameters.put("showIdentAttachments", !isNullorEmpty(commentAttachments));
-        
 
         List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
         if(gtTestStationList != null) {
@@ -1046,8 +1013,7 @@ public class GtReportService {
         
         //Tool Limitaiton Comments
         String toolLimitAttachments = getAttachmentFileNames(businessUnit, gtMaster.getToolLimitationAttachGrp());
-        String toolLimitMemo = getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit);
-        parameters.put("toolLimitationMemo", toolLimitMemo != null ? toolLimitMemo : "");
+        parameters.put("toolLimitationMemo", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), businessUnit, gtMaster.getGtMasterMtsn()));
         parameters.put("toolLimitAttachments", toolLimitAttachments != null ? toolLimitAttachments : "");
         parameters.put("showToolLimitAttachments", !isNullorEmpty(toolLimitAttachments));
 
@@ -1098,7 +1064,7 @@ public class GtReportService {
                     ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req, attachmentList);
                     ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
                     reportToWrite.setReportResponse(responsePdf);
-                    if (request.isPrintRelatedAttachments() && attachmentList.size() > 0) {
+                    if (request.isPrintRelatedAttachments() && !attachmentList.isEmpty()) {
                         reportToWrite.setAttachmentList(attachmentList);
                     }
                     reportToWriteList.add(reportToWrite);
@@ -1123,8 +1089,9 @@ public class GtReportService {
         List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = new ArrayList<>();
         List<gtToolCriteriaDTO> measurementList = new ArrayList<>();
         if (request.isIncludeInspectionCriteria()) {
-            gtToolCriteriaList = request.isPreviewCriteria() ? getGtPreviewCriteriaResults(request.getBusinessUnit(), request.getCalType(), gtProcessItem.getCommRefNum(), request.getToolNum(), request.getToolsType()) :
-                    gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
+            gtToolCriteriaList = request.isPreviewCriteria() ?
+                    this.getGtPreviewCriteriaResults(request.getBusinessUnit(), request.getCalType(), gtProcessItem.getCommRefNum(), request.getToolNum(), request.getToolsType()) :
+                    this.gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
             if("printAsCompletelist".equals(request.getMeasurements())) {
                 for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
                     if (measurement.getMeasureList() != null) {
@@ -1132,36 +1099,14 @@ public class GtReportService {
                     }
                 }
             }
-        }
 
-        for(GtProcessReportToolCriteriaDTO criteriaRecord : gtToolCriteriaList) {
-            if(!isNullorEmpty(criteriaRecord.getInstructionText())) {
-                criteriaRecord.setInstructionText(StringHelper.filterMemoTextForPdf(criteriaRecord.getInstructionText()));
-            }
-            if(!isNullorEmpty(criteriaRecord.getResultText())) {
-                criteriaRecord.setResultText(StringHelper.filterMemoTextForPdf(criteriaRecord.getResultText()));
+            for(GtProcessReportToolCriteriaDTO criteriaRecord: gtToolCriteriaList) {
+                criteriaRecord.setInstructionContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), criteriaRecord.getBusinessUnit(), criteriaRecord.getInstructionMtsn()));
+                criteriaRecord.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), criteriaRecord.getBusinessUnit(), criteriaRecord.getCalResultMtsn()));
             }
         }
-
         JRBeanCollectionDataSource gtToolCriteriaListResultData = new JRBeanCollectionDataSource(gtToolCriteriaList);
         JRBeanCollectionDataSource measurementListData = new JRBeanCollectionDataSource(measurementList);
-        Map parameters = new HashMap();
-        String reportHeader = "GT Process Report";
-        parameters.put("reportHeader", reportHeader);
-        byte imageHeader[] = userInfo.getReportHeaderImage();
-        if(imageHeader != null){
-            InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
-            BufferedImage image = ImageIO.read(companyLogoStream);
-            parameters.put("companyLogo", image);
-        }
-        else {
-            parameters.put("companyLogo", null);
-        }
-        if (!isNull(gtProcessItem.getGtMasterMtsn()) && gtProcessItem.getGtMasterMtsn() > 0) {
-            parameters.put("commentText", getMemoHtmlForModule(gtProcessItem.getGtMasterMtsn(), request.getBusinessUnit()));
-        } else {
-            parameters.put("commentText", null);
-        }
         
         List <GtProcCalibResultsResponseDTO> gtProcCalibResultList = new ArrayList<>();
         List <GtPreventMaintenance> gtPmMaintenanceResultList = new ArrayList<>();
@@ -1172,7 +1117,7 @@ public class GtReportService {
             gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
             gtResultRequestDTO.setToolNum(request.getToolNum());
             gtResultRequestDTO.setBusinessUnit(request.getBusinessUnit());
-            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO, attachmentList));
+            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO, attachmentList, true));
             if ("P".equals(request.getCalType())) {
                 gtPmMaintenanceResultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), gtProcessItem.getToolNum(), gtProcessItem.getGtsn());
             }
@@ -1187,7 +1132,20 @@ public class GtReportService {
         }
         JRBeanCollectionDataSource gtProcCalibResultData = new JRBeanCollectionDataSource(gtProcCalibResultList);
         JRBeanCollectionDataSource gtPmMaintenanceResultData = new JRBeanCollectionDataSource(gtPmMaintenanceResultList);
-        
+
+        Map<String, Object> parameters = new HashMap<>();
+        String reportHeader = "GT Process Report";
+        parameters.put("reportHeader", reportHeader);
+        byte[] imageHeader = userInfo.getReportHeaderImage();
+        if(imageHeader != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        else {
+            parameters.put("companyLogo", null);
+        }
+        parameters.put("commentContent", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), request.getBusinessUnit(), gtProcessItem.getGtMasterMtsn()));
         parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
         parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
         parameters.put("includeMeasurement", request.isIncludeDetailedMeasurement());
@@ -1207,38 +1165,18 @@ public class GtReportService {
         System.out.println("GT Process Report filling time : " + (System.currentTimeMillis() - start));
 
         reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + (isNull(request.getGtsn()) ? request.getToolNum() : request.getGtsn())+ ".pdf");
-
         return response;
     }
     
-    private String getMemoHtmlForModule(Long mtsn, String businessUnit) {
-        return getMemoHtmlForModule(mtsn, businessUnit, "GT");
-    }
-    
-    private String getMemoHtmlForModule(Long mtsn, String businessUnit, String moduleType) {
-        if(mtsn == null || mtsn == 0) {
-            return null;
-        }
-        String htmlText = memoService.getMemoText(new MemoRequestDTO(moduleType, "A", mtsn), businessUnit, false).getMemoHtml();
-        if(htmlText != null) {
-            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
-        }
-        return htmlText;
-    }
-    
     private String getAttachmentFileNames(String businessUnit, Long attachmentGr) throws Exception {
-        return getAttachmentFileNames(businessUnit, attachmentGr, "GT");
-    }
-    
-    private String getAttachmentFileNames(String businessUnit, Long attachmentGr, String moduleType) throws Exception {
         if(attachmentGr == 0L) {
             return null;
         }
-        List<ReceivingInspectionAttachmentReportDTO> attachments = fillAttachments(businessUnit, attachmentGr, moduleType);
+        List<ReceivingInspectionAttachmentReportDTO> attachments = fillAttachments(businessUnit, attachmentGr, "GT");
         if(attachments != null) {
             return String.join("   ",
                     attachments.stream()
-                            .map(attachment -> attachment.getFilename())
+                            .map(ReceivingInspectionAttachmentReportDTO::getFilename)
                             .collect(Collectors.toList())
             );
         }
@@ -1261,27 +1199,23 @@ public class GtReportService {
     }
     
     public ReportResponseDTO generateGtRRAnalysisReport(GtRRAnalysisReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator
                 + "WEB-INF" + File.separator + "reports" + File.separator
                 + "gtRRReport" + File.separator + "GtRRReport.jasper";
 
-        ReportResponseDTO responsePdf = this.fillGtRRAnalysisReport(compiledReportFilePath, request);
-        response = responsePdf;
-        return response;
+        return this.fillGtRRAnalysisReport(compiledReportFilePath, request);
     }
 
     public ReportResponseDTO fillGtRRAnalysisReport(String compiledReportFilePath, GtRRAnalysisReportRequestDTO request) throws JRException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
-        List<GageRRAnalysisObj> headerResponse = gtRrHeaderDAO
-                .getGageRRAnalysisObjBySessionNumber(request.getGtrrsn(), request.getBusinessUnit());
+        List<GageRRAnalysisObj> headerResponse = gtRrHeaderDAO.getGageRRAnalysisObjBySessionNumber(request.getGtrrsn(), request.getBusinessUnit());
 
         if (headerResponse == null || headerResponse.isEmpty()) {
             throw new Throwable("GT RR Header record not found for session number: "+ request.getGtrrsn());
         }
         
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         List<GtRrDetail> gtRrDetailList = gtRrHeaderDAO.getRRDetail(request.getGtrrsn(), request.getBusinessUnit());
         adjustGtRRDetailsList(gtRrDetailList);
         
@@ -1529,7 +1463,7 @@ public class GtReportService {
     }
     
     private ReportResponseDTO fillPmHistoryReport(String compiledReportFilePath, GtPmHistoryReportRequestDTO request) throws JRException, IOException, SQLException { 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         JRBeanCollectionDataSource pmHistoryDataSource = null;
         if(request.getGroupBy().contains("Date")){
             List<GtPmHistoryGroupByDateResponseDTO> pmHistoryList = new ArrayList<>();
@@ -1581,7 +1515,7 @@ public class GtReportService {
         List<ToolCurrentlyInUseSubReportDTO> gtToolCurrentlyInUseSubReportData = gtReportsDAO.getToolCurrentlyInUseReportData(request, businessUnits);
         JRBeanCollectionDataSource toolTypeGroupByDataSource = new JRBeanCollectionDataSource(gtToolCurrentlyInUseSubReportData);
         
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
 
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
         
@@ -1623,7 +1557,6 @@ public class GtReportService {
             reportService.exportToExcel(jasperPrint, response, "Assets_Currently_In_Use.pdf");
         }
 
-        //    reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
         return response;
     }
 
@@ -1690,16 +1623,9 @@ public class GtReportService {
                 gtToolCriteriaDTO gtToolCriteria = new gtToolCriteriaDTO();
                 copyProperties(gtCriteria, gtToolCriteria);
                 gtToolCriteria.setInstructionMtsn(gtCriteria.getInstMtsn());
-
-                if (gtToolCriteria.getInstructionMtsn() != null) {
-                    String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", gtToolCriteria.getInstructionMtsn()), gtToolCriteria.getBusinessUnit()).getText();
-                    comment = StringHelper.filterMemoTextForPdf(comment);
-                    gtToolCriteria.setInstructionText(comment);
-                }
-
                 critList.add(gtToolCriteria);
             }
-            gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, null);
+            gtProcessReportToolCriteriaList = this.prepareCriteriaDtoForReport(critList, businessUnits, null);
         }
         return gtProcessReportToolCriteriaList;
     }
@@ -1725,7 +1651,7 @@ public class GtReportService {
                 request.getStockRoom(),
                 businessUnitList
         );
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportHeader", "Reorder Point");
         parameters.put("toolType", request.getGtype());
         parameters.put("stockRoom", request.getStockRoom());
