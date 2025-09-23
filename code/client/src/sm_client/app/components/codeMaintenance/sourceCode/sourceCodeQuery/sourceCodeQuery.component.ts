@@ -42,21 +42,33 @@ export class SourceCodeQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: SourceCodeListRequestDTO = {
-            businessUnit: this.userData.businessUnit
-        };
+    ngOnInit(): void {
+        super.onInit();
+    }
 
-        this.sourceCodeQueryService.getSourceCodeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : SourceCodeListRequestDTO = {
+            "sourceCode":   this.domain.queryData.sourceCode,
+            "sourceDesc":   this.domain.queryData.sourceDesc,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.sourceCodeQueryService.getSourceCodeList( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.sourceCodeList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.originalGridData = data.sourceList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
+
 }
