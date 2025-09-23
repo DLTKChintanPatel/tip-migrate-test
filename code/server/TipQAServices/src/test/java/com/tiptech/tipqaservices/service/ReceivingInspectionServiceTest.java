@@ -92,7 +92,10 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
     
     @Mock
     private ValidationService validationService;
-    
+
+    @Mock
+    private UtilService utilService;
+
     @Mock
     private UserInfo userInfo;
     
@@ -178,6 +181,7 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
         
         // Common mocks - use lenient to avoid unnecessary stubbing exceptions
         lenient().when(userInfo.getLoginId()).thenReturn("test_user");
+        lenient().when(utilService.getCurrentLoginId()).thenReturn("test_user");
         lenient().when(sessionFactory.getCurrentSession()).thenReturn(session);
         
         // Mock business unit for validateRiRecord method
