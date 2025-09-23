@@ -525,7 +525,7 @@ public class ReportService {
         return response;
     }
 
-   public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+    public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
@@ -553,6 +553,7 @@ public class ReportService {
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
         return generateZipReport(reportToWriteList, reportName, businessUnit, true);
     }
+
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit, boolean createSubFolder) throws  Throwable  {
         if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList()) && isNull(reportToWriteList.get(0).getAttachmentResponseList())) {
             return reportToWriteList.get(0).getReportResponse();
@@ -641,6 +642,7 @@ public class ReportService {
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
          return getAttachmentListForReport(grp, businessUnit, "RI");
     }
+
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
@@ -835,6 +837,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
+
     @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
@@ -850,7 +853,10 @@ public class ReportService {
                     }
                     buildCustomResults(busUnit, rec, dto, module);
                     if (!StringHelper.isNullorEmpty(dto.getHtml())) {
-                        if("textarea".equals(rec.getElementType())){
+                        if("textarea".equals(rec.getElementType()) || "attachmentbarWithTextarea".equals(rec.getElementType())) {
+                            String text = StringHelper.filterMemoTextForPdf(StringHelper.filterHtmlAddBodyHtml(dto.getHtml()));
+                            dto.setMemoContent(utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text)));
+                            // next line is for backward compatibility
                             dto.setHtml(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getHtml())));
                         }
                         customData.add(dto);
@@ -933,12 +939,14 @@ public class ReportService {
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "textarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "attachmentbarWithTextarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
-                if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
+                if (customElementData.getAttachmentGrp() > 0) {
                     dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
                     attachmentList.add(customElementData.getAttachmentGrp());
@@ -1786,6 +1794,25 @@ public class ReportService {
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
     }
+
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
+        memoText = formatMemoTextForReport(memoText);
+        String text = StringHelper.filterMemoTextForPdf(memoText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
+    public String formatMemoTextForReport(String text) {
+        if (!isNull(text) && text.startsWith("{\\rtf1")) {
+            text = memoService.convertRTFToHTMLText(text);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            text = text.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        return text;
+    }
+
 
     private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
         if (stepSn == null || stepSn <= 0) {

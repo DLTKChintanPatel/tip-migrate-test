@@ -85,6 +85,7 @@ public class PoLineItemDAO extends BaseDAO{
             if (req.getLoadOptions().containsKey("filter")) {
                 Map<String, Map<String, String>> result = PoNumberFindFormColumns.toMap();
                 filterString = paginationUtilDAO.getFilterString(req.getLoadOptions().get("filter"), result);
+                filterString = filterString.replace("#compositeKey", getCompositeKeyExpression());
                 // Do not replace table names here as they are referenced directly in the CTE
             }
         }

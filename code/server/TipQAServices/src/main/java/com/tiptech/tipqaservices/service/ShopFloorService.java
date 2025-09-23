@@ -4779,6 +4779,8 @@ public class ShopFloorService {
                             logger.error("TCS-2246: Work order: " + request.getWorkOrderOperationStep().getWorkOrder() + ", step order: " + request.getWorkOrderOperationStep().getStepOrder()
                                     + ", step order sub: " + request.getWorkOrderOperationStep().getStepOrderSub());
                             for (SfeBatchRecords batchRecord : currentOpBatchRecords) {
+                                //Set batch number when operation completes with "Complete All" button.
+                                sfeParams.setBatchNumber(batchRecord.getBatchNumber());
                                 snTransHistRecord = new SnTransHist();
                                 if (!isStepReversedEarlier) {
                                     snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams, session);
