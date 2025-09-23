@@ -40,26 +40,34 @@ export class CostWorkTypeQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: CostWorkTypeListRequestDTO = {
-            costWorkType: this.domain.userData.costWorkType ? {
-                costWorkType: this.domain.userData.costWorkType,
-                costWorkTypeDesc: this.domain.userData.costWorkTypeDesc,
-                businessUnit: this.userData.businessUnit
-            } : undefined,
-            businessUnit: this.userData.businessUnit
-        };
+    ngOnInit(): void {
+        super.onInit();
+    }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        // TODO: Fix hlog usage - $log.info( 'query' );
+        let params = {
+            "costWorkType": this.domain.queryData,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
         this.costWorkTypeQueryService.getCostWorkTypeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            .subscribe( data => {
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.costWorkTypeList || [];
+                    this.domain.originalGridData = data.costWorkTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
 }

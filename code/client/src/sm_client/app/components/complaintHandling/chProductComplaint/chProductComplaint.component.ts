@@ -2335,7 +2335,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.navigate(['/app/shop-floor-execution/test-inspect/create']);
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.navigate(['/app/shop-floor-execution/ip-inspect/result']);
+            this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
