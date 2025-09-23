@@ -1,6 +1,10 @@
 // LINT_TAG 2FA1A79FECB6D4B8BC3CCD8E7EC8059A3B875C9D5D9C9D5EE777380EAD5493FA
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.util.List;
+
 public class CaProcessReportFullDTO  {
 
     private long caProcessReportPk;
@@ -56,6 +60,11 @@ public class CaProcessReportFullDTO  {
     private boolean pageHeaderTextUpdated;
     private String pageFooterText;
     private boolean pageFooterTextUpdated;
+
+    @JsonIgnore
+    private List<MemoTextForReportDTO> introductionContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> closingContent;
    
     public long getCaProcessReportPk() {
         return this.caProcessReportPk;
@@ -436,6 +445,20 @@ public class CaProcessReportFullDTO  {
     public void setPageFooterTextUpddated(boolean pageFooterTextUpdated) {
         this.pageFooterTextUpdated = pageFooterTextUpdated;
     }
+
+    public List<MemoTextForReportDTO> getIntroductionContent() {
+        return introductionContent;
+    }
+
+    public void setIntroductionContent(List<MemoTextForReportDTO> introductionContent) {
+        this.introductionContent = introductionContent;
+    }
+
+    public List<MemoTextForReportDTO> getClosingContent() {
+        return closingContent;
+    }
+
+    public void setClosingContent(List<MemoTextForReportDTO> closingContent) {
+        this.closingContent = closingContent;
+    }
 }
-
-

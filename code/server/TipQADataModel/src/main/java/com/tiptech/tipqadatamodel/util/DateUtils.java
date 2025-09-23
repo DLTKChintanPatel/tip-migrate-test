@@ -1062,5 +1062,16 @@ public class DateUtils {
 
         return null;
     }
+
+    /**
+     * Returns the later of two dates. If either date is null, returns null.
+     * Uses Date.compareTo() for chronological comparison.
+     */
+    public static Date getGreaterDate(Date date1, Date date2) {
+        if(date1 == null || date2 == null) {
+            return null;
+        }
+        return date1.compareTo(date2) < 0 ? date2: date1;
+    }
 }
 

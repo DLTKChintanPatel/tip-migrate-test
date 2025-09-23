@@ -27,12 +27,13 @@ import com.tiptech.tipqadatamodel.dto.ApqTaskPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ApqClosureReportDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ApqCustomDataGetResponseDTO;
@@ -284,7 +285,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         ArrayList<ApqTaskPlanDataSourceDTO> apqTaskPlanData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         List<ApqAppr> approvalRows = new ArrayList<>();
-        List<String> approvalComments = new ArrayList<>();
+        List<MemoTextForReportDTO> approvalComments = new ArrayList<>();
         ArrayList<ApqClosureReportDTO> apqClosureData = new ArrayList<>();
         ArrayList<ApqAging> apqHistoryData = new ArrayList<>();
 
@@ -318,26 +319,22 @@ public class AdvProductQualityReportService extends BaseDAO {
         fillApqActionHistory(apqHistoryData, apqRecord, attachmentList);
         JRBeanCollectionDataSource apqActionHistoryDataSource = new JRBeanCollectionDataSource(apqHistoryData);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("companyLogo", reportService.getCompanyLogo());
-
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
-
-        parameters.put("introText", getTextForApqReport(apqProcessReport.getIntroMtsn(), apqProcessReport.getBusinessUnit(), !isNull(apqProcessReport.getIntroMtsn())));
+        parameters.put("introText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqProcessReport.getBusinessUnit(), apqProcessReport.getIntroMtsn()));
         parameters.put("attentionText", apqProcessReport.getAttention());
         parameters.put("headerText",
                 reportService.getBlankLines(apqProcessReport.getDfltLinesHeader()) +
-                getTextForApqReport(apqProcessReport.getPageHeaderMtsn(), apqProcessReport.getBusinessUnit(), !isNull(apqProcessReport.getPageHeaderMtsn())));
+                reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqProcessReport.getBusinessUnit(), apqProcessReport.getPageHeaderMtsn()));
         parameters.put("bodyLines", reportService.getBlankLines(apqProcessReport.getDfltLinesBody()));
         parameters.put("footerText",
-                getTextForApqReport(apqProcessReport.getPageFooterMtsn(), apqProcessReport.getBusinessUnit(), !isNull(apqProcessReport.getPageFooterMtsn())) +
+                reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqProcessReport.getBusinessUnit(), apqProcessReport.getPageFooterMtsn()) +
                 reportService.getBlankLines(apqProcessReport.getDfltLinesFooter()));
-        parameters.put("closingText", getTextForApqReport(apqProcessReport.getCloseMtsn(), apqProcessReport.getBusinessUnit(), !isNull(apqProcessReport.getCloseMtsn())));
-
+        parameters.put("closingText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqProcessReport.getBusinessUnit(), apqProcessReport.getCloseMtsn()));
         parameters.put("author", "T".equals(apqProcessReport.getShowAuthor()) ? apqProcessReport.getAuthor() : null);
         parameters.put("authTitle", "T".equals(apqProcessReport.getShowAuthTitle()) ? apqProcessReport.getAuthTitle() : null);
-
         parameters.put("reportHeader", "APQ Process Report");
         parameters.put("apqNumber", apqRecord.getApqnumber());
         parameters.put("revision", String.valueOf(apqRecord.getApqRev()));
@@ -345,15 +342,12 @@ public class AdvProductQualityReportService extends BaseDAO {
         parameters.put("createdBy", apqRecord.getApqInspector());
         parameters.put("status", getConvertedApqStatus(apqRecord.getApqStatus()));
         parameters.put("businessUnit", apqRecord.getBusinessUnit());
-
         parameters.put("headerDataSource", headerContents);
         parameters.put("apqIdentificationDataSource", apqIdentificationDataSource);
         parameters.put("apqProcessingDataSource", apqProcessingDataSource);
-
         parameters.put("apqApprovalsDataSource", apqApprovalDataSource);
-        parameters.put("apqApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("apqApprovalComments", approvalComments);
         parameters.put("apqApprovalAttachments", approvalAttachments);
-
         parameters.put("apqClosureDataSource", apqClosureDataSource);
         parameters.put("apqActionHistoryDataSource", apqActionHistoryDataSource);
         parameters.put("apqTaskPlanDataSource", apqTaskPlanDataSource);
@@ -413,7 +407,8 @@ public class AdvProductQualityReportService extends BaseDAO {
     }
 
     private void fillApprovalData(List<ApqAppr> approvalRows, ApqRecord apqRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
+                                  List<MemoTextForReportDTO> approvalCommentDataSource, List<String> attachmentNames,
+                                  List<Long> attachments) throws SQLException, Exception {
         approvalRows.addAll(advProductQualityDAO.getApqApprovals(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         for (ApqAppr item : approvalRows) {
             item = timeZoneConvertService.convertTimeZoneForApqAppr(item);
@@ -423,13 +418,10 @@ public class AdvProductQualityReportService extends BaseDAO {
             approvalRows.add(new ApqAppr());
         }
 
-        String approvalComment = getTextForApqReport(apqRecord.getApprovalMtsn(), apqRecord.getBusinessUnit(), true);
-        if(!isNullorEmpty(approvalComment)){
-            approvalCommentDataSource.add(approvalComment);
-        }
+        approvalCommentDataSource.addAll(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqRecord.getApprovalMtsn()));
 
         //attachments
-        if(!isNull(apqRecord.getAttachGrpAppr())  && (apqRecord.getAttachGrpAppr() > 0)){
+        if(apqRecord.getAttachGrpAppr() > 0) {
             attachments.add(apqRecord.getAttachGrpAppr());
             attachmentNames.addAll(reportService.getAttachmentFileNameList(apqRecord.getAttachGrpAppr(), apqRecord.getBusinessUnit(), "A","APQ"));
         }
@@ -440,17 +432,17 @@ public class AdvProductQualityReportService extends BaseDAO {
         ApqProcessingReportDTO apqProcess = new ApqProcessingReportDTO();
         copyProperties(apqRecord, apqProcess);
 
-        apqProcess.setProcessingText(getTextForApqReport(apqRecord.getProcessingMtsn(), apqRecord.getBusinessUnit(), true));
-        apqProcess.setRiskAssessmentText(getTextForApqReport(apqRecord.getRiskMtsn(), apqRecord.getBusinessUnit(), true));
+        apqProcess.setProcessingText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqRecord.getProcessingMtsn()));
+        apqProcess.setRiskAssessmentText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqRecord.getRiskMtsn()));
 
-        if(!isNull(apqRecord.getRiskAttachmentGrp())  && (apqRecord.getRiskAttachmentGrp() > 0)){
+        if(apqRecord.getRiskAttachmentGrp() > 0) {
             attachmentList.add(apqRecord.getRiskAttachmentGrp());
         }
-        if(!isNull(apqRecord.getProcessingAttachGrp())  && (apqRecord.getProcessingAttachGrp() > 0)){
+        if(apqRecord.getProcessingAttachGrp() > 0) {
             attachmentList.add(apqRecord.getProcessingAttachGrp());
         }
 
-        List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForApqScreen(apqTypePk, apqRecord.getTypeRev(),
+        List<DataSegmentForReportDTO> dataSegmentList = getCustomDataForApqScreen(apqTypePk, apqRecord.getTypeRev(),
                 EnumTypes.APQ_SCREEN_NAME.APQ_CLOSURE.getValue(), apqRecord.getApqsn(), apqRecord.getBusinessUnit(), attachmentList);
         apqProcess.setDataSegmentList(dataSegmentList);
         apqProcessingData.add(apqProcess);
@@ -464,10 +456,11 @@ public class AdvProductQualityReportService extends BaseDAO {
         closure.setRevision(apqRecord.getRevision());
         closure.setRevisedBy(apqRecord.getWhoModified() + "  "+getLoginIdFullName(apqRecord.getWhoModified()));
         closure.setApqDocumentCompleted(apqRecord.getApqDocumentCompleted());
-        closure.setClosCom(getTextForApqReport(apqRecord.getClosureMtsn(), apqRecord.getBusinessUnit(), printClosureText));
-        closure.setClosCom(StringHelper.filterMemoTextForPdf(closure.getClosCom()));
+        if(printClosureText) {
+            closure.setClosCom(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqRecord.getClosureMtsn()));
+        }
         //attachments
-        if(!isNull(apqRecord.getClosureAttachmentGrp()) && (apqRecord.getClosureAttachmentGrp() > 0)){
+        if(apqRecord.getClosureAttachmentGrp() > 0) {
 
             List<String> attachments = reportService.getAttachmentFileNameList(apqRecord.getClosureAttachmentGrp(), apqRecord.getBusinessUnit(), "A","APQ");
             String closureAttachments = "";
@@ -506,7 +499,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         return String.valueOf(obj);
     }
 
-    private List<ApqAging> fillApqActionHistory(List<ApqAging> response, ApqRecord apqRecord, List<Long> attachmentList) throws Exception{
+    private void fillApqActionHistory(List<ApqAging> response, ApqRecord apqRecord, List<Long> attachmentList) throws Exception{
         response.addAll(advProductQualityDAO.getApqActionHistory(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         for(ApqAging actionHistory : response){
             actionHistory = timeZoneConvertService.convertTimeZoneForApqAging(actionHistory);
@@ -514,7 +507,6 @@ public class AdvProductQualityReportService extends BaseDAO {
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }
         }
-        return response;
     }
 
     private void fillTaskPlanData(List<ApqTaskPlanDataSourceDTO> apqTaskPlanData,ApqRecord apqRecord, boolean includeDetail, List<Long> attachmentList) throws SQLException, Exception {
@@ -572,15 +564,15 @@ public class AdvProductQualityReportService extends BaseDAO {
         for (ApqTaskPlan apqTaskPlan : apqTaskPlansFromDb) {
             ApqTaskPlanReportDTO row = new ApqTaskPlanReportDTO();
             copyProperties(apqTaskPlan, row);
-            row.setTaskPlanText(getTextForApqReport(apqTaskPlan.getTaskPlanMtsn(), apqRecord.getBusinessUnit(), true));
-            row.setResultsText(getTextForApqReport(apqTaskPlan.getResultMtsn(), apqRecord.getBusinessUnit(), true));
+            row.setTaskPlanText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqTaskPlan.getTaskPlanMtsn()));
+            row.setResultsText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.APQ.name(), apqRecord.getBusinessUnit(), apqTaskPlan.getResultMtsn()));
 
             // attachments
-            if (!isNull(apqTaskPlan.getAttachGrpResult()) && (apqTaskPlan.getAttachGrpResult() > 0)) {
+            if (apqTaskPlan.getAttachGrpResult() > 0) {
                 attachmentList.add(apqTaskPlan.getAttachGrpResult());
                 row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(apqTaskPlan.getAttachGrpResult(), apqTaskPlan.getBusinessUnit(), "A", "APQ"));
             }
-            if (!isNull(apqTaskPlan.getAttachGrpTaskPlan()) && (apqTaskPlan.getAttachGrpTaskPlan() > 0)) {
+            if (apqTaskPlan.getAttachGrpTaskPlan() > 0) {
                 attachmentList.add(apqTaskPlan.getAttachGrpTaskPlan());
                 row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(apqTaskPlan.getAttachGrpTaskPlan(), apqTaskPlan.getBusinessUnit(), "A", "APQ"));
             }
@@ -610,16 +602,15 @@ public class AdvProductQualityReportService extends BaseDAO {
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(apqTypePk, typeRev, "APQ",
                         screenName, apqSn, businessUnit));
-        if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
-            return getDataSegmentFieldsList(customElementResponse, apqSn,
-                    screenName, businessUnit, attachmentList);
+        if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && !customElementResponse.getElements().isEmpty()) {
+            return getDataSegmentFieldsList(customElementResponse, apqSn, screenName, businessUnit, attachmentList);
         }
         return new ArrayList<>();
     }
 
     private List<DataSegmentForReportDTO> getDataSegmentFieldsList(CustomElementGetResponseDTO customElementResponse, long apqsn, String screenName, String businessUnit, List <Long> attachmentList) throws SQLException {
         List<Long> elementIdList = customElementResponse.getElements().stream()
-                .map(object -> object.getElementId())
+                .map(CustomElementDTO::getElementId)
                 .collect(Collectors.toList());
         ApqCustomDataGetRequestDTO apqCustomDataGetRequestDTO = new ApqCustomDataGetRequestDTO();
         apqCustomDataGetRequestDTO.setElementIdList(elementIdList);
@@ -627,13 +618,9 @@ public class AdvProductQualityReportService extends BaseDAO {
         apqCustomDataGetRequestDTO.setApqsn(apqsn);
         apqCustomDataGetRequestDTO.setScreenName(screenName);
         ApqCustomDataGetResponseDTO apqCustomDataResponse = customDataCaptureService.getApqCustomElementsData(apqCustomDataGetRequestDTO);
-        if (!isNull(apqCustomDataResponse) && !isNull(apqCustomDataResponse.getCustomElementsData()) && apqCustomDataResponse.getCustomElementsData().size() > 0) {
+        if (!isNull(apqCustomDataResponse) && !isNull(apqCustomDataResponse.getCustomElementsData()) && !apqCustomDataResponse.getCustomElementsData().isEmpty()) {
             return reportService.fillDataSegmentData(customElementResponse.getElements(), apqCustomDataResponse.getInterfaceCustomData(), attachmentList, "APQ");
         }
         return new ArrayList<>();
-    }
-
-    private String getTextForApqReport(Long mtsn, String businessUnit, boolean shouldPrint){
-        return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "APQ", "A");
     }
 }

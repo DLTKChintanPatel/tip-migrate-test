@@ -176,6 +176,7 @@ import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -247,6 +248,7 @@ import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -5001,6 +5003,30 @@ public class CorrectiveActionService extends BaseDAO {
         // Save main popup data
         if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentPopupList())) {
             for (CaEnvironmentPopup caEnvironmentPopup : request.getCaEnvironmentPopupList()) {
+                if (!isNullorEmpty(caEnvironmentPopup.getPersonnelId())) {
+                    ResultAndMessage personnelValidation = validationService.validatePersonnelId(caEnvironmentPopup.getPersonnelId(), ValidationType.NullAllow);
+                    if (!personnelValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:PERSONNEL_ID");
+                        return errorResponse;
+                    }
+                }
+                if (!isNullorEmpty(caEnvironmentPopup.getJobCode())) {
+                    ResultAndMessage jobCodeValidation = validationService.validateJobCode(caEnvironmentPopup.getJobCode(), caEnvironmentPopup.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!jobCodeValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:JOB_CODE");
+                        return errorResponse;
+                    }
+                }
+                if (!isNullorEmpty(caEnvironmentPopup.getReportedToJobCode())) {
+                    ResultAndMessage reportedToJobCodeValidation = validationService.validateJobCode(caEnvironmentPopup.getReportedToJobCode(), caEnvironmentPopup.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!reportedToJobCodeValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:REPORTED_TO_JOB_CODE");
+                        return errorResponse;
+                    }
+                }
                 caEnvironmentPopup.setDateModified(dateUtils.getCurrentUTCDate());
                 caEnvironmentPopup.setWhoModified(userInfo.getLoginId());
             }
@@ -5023,6 +5049,18 @@ public class CorrectiveActionService extends BaseDAO {
         if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
             List<CaEnvironmentWitness> savedRecords = new ArrayList<>();
             for (CaEnvironmentWitness witness : request.getCaEnvironmentWitnessList()) {
+                ResultAndMessage personnelValidation = validationService.validatePersonnelId(witness.getPersonnelId(), ValidationType.Validation);
+                if (!personnelValidation.isSuccessful) {
+                    response.setMessage("ENTER_VALID_VARIABLE:PERSONNEL_ID");
+                    return response;
+                }
+                if (!isNullorEmpty(witness.getJobCode())) {
+                    ResultAndMessage jobCodeValidation = validationService.validateJobCode(witness.getJobCode(), witness.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!jobCodeValidation.isSuccessful) {
+                        response.setMessage("ENTER_VALID_VARIABLE:JOB_CODE");
+                        return response;
+                    }
+                }
                 witness.setDateModified(dateUtils.getCurrentUTCDate());
                 witness.setWhoModified(userInfo.getLoginId());
                 codeMaintenanceUtilDAO.saveOrUpdate(witness);

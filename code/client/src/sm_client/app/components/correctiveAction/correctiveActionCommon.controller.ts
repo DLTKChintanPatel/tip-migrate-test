@@ -10,6 +10,7 @@ import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicCompo
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
+import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.service";
@@ -26,6 +27,8 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { WorkShiftListRequestDTO } from "../../common/dataservice/dto/workShiftListRequestDTO.model";
+import { WorkShiftListResponseDTO } from "../../common/dataservice/dto/workShiftListResponseDTO.model";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
@@ -1690,7 +1693,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     openCaPopup(popupId: number, isScreenViewOnly: boolean, caRecord: ExtendedCaRecord, isRequired: boolean, letter?: string): Promise<void> {
         return new Promise((resolve) => {
-            this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
+            Promise.all([
+                this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)),
+                this.loadWorkShiftData(popupId)
+            ]).then(() => {
                 let params = {
                     popupId:            popupId,
                     screenIsViewOnly:   isScreenViewOnly,
@@ -1752,12 +1758,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             popupCodeSetupData: this.domain.popupCodeSetupData
         };
 
-        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {  
+        if(popupId == TIP_POPUP_IDS.CA_CONCLUSION_POPUP) {
             this.populateadditionalParamsForCaConclusionPopup(additionalParams);
         } else if(popupId == TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1) {
             additionalParams.modalWidth = "1100px";
         } else if (popupId == TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP) {
             additionalParams.modalWidth = "1700px";
+        } else if (popupId == TIP_POPUP_IDS.CA_ENVIRONMENTAL_POPUP) {
+            this.populateAdditionalParamsForCaEnvironmentalPopup(additionalParams);
         }
 
         return additionalParams;
@@ -1782,6 +1790,41 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         });
     }
 
+    loadWorkShiftData(popupId: number): Promise<void> {
+        if(popupId !== TIP_POPUP_IDS.CA_ENVIRONMENTAL_POPUP) {
+            return Promise.resolve();
+        }
+        if(!isNullOrUndefined(this.domain.workShiftList)) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+            const workShiftParams: WorkShiftListRequestDTO = {
+                businessUnit: this.userData.businessUnit,
+                rStatus: 'A',
+                includeChild: false
+            };
+            this.angularDataService.getWorkShiftList(workShiftParams).pipe(map(result => result.body)).subscribe({
+                next: (data) => {
+                    if (data.message) {
+                        console.error('Work shift API error:', data.message);
+                        this.domain.workShiftList = [];
+                    } else {
+                        this.domain.workShiftList = data.workShiftList?.map(workShift => ({
+                            "id": workShift.workShift,
+                            "name": workShift.workShift
+                        })) || [];
+                    }
+                    resolve();
+                },
+                error: (error) => {
+                    console.error('Error fetching work shifts:', error);
+                    this.domain.workShiftList = [];
+                    resolve();
+                }
+            });
+        });
+    }
+
     populateadditionalParamsForCaConclusionPopup(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.modalWidth = "1200px";
         additionalParams.dropDownData = {
@@ -1797,6 +1840,20 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "adverseEffectOnDeviceList": this.domain.popupCodeSetupData.gDllCodes
                                 .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
+        };
+    }
+
+    populateAdditionalParamsForCaEnvironmentalPopup(additionalParams: PopupAdditionalParamsType): void {
+        additionalParams.dropDownData = {
+            "genderList": [
+                {"id": "", "name": ""},
+                {"id": "M", "name": "M"},
+                {"id": "F", "name": "F"}
+            ],
+            "workShiftList": [
+                {"id": "", "name": ""},
+                ...(this.domain.workShiftList || [])
+            ]
         };
     }
 

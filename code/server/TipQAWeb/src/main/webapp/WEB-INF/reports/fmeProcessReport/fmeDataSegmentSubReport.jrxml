@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="fmeDataSegmentSubReport" printOrder="Horizontal" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="fmeDataSegmentSubReport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.7715610000000013"/>
 	<property name="ireport.x" value="0"/>
@@ -12,6 +12,7 @@
 	<field name="fieldValue" class="java.lang.String"/>
 	<field name="attachmentType" class="java.lang.Boolean"/>
 	<field name="attachmentNames" class="java.util.List"/>
+	<field name="memoTextContent" class="java.util.List"/>
 	<detail>
 		<band height="21" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>
@@ -26,13 +27,26 @@
 			</textField>
 			<textField textAdjust="StretchHeight" evaluationTime="Auto" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="227" y="0" width="328" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c">
-					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode" && ($F{memoTextContent} == null || $F{memoTextContent}.isEmpty()))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="20" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{memoTextContent} != null && $F{memoTextContent}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="555" height="20" uuid="312b4f29-3edc-4ea1-9788-61b7879d8463">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{memoTextContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="31">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames} != null)]]></printWhenExpression>

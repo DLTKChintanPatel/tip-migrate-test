@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.dto.GetLinkedNCCountResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -20,6 +22,7 @@ import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,6 +76,9 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
     
     @Mock
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Mock
+    private ValidationService validationService;
     
     @Mock
     private NcTypeDAO ncTypeDAO;
@@ -105,6 +111,12 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
         lenient().when(gCauseCodesDAO.getCauseCode(anyString(), anyList())).thenReturn(createMockCauseCodes());
         // Mock businessUnitService for validateNcFailureLevelPopupData
         lenient().when(businessUnitService.getBusinessUnitList(anyString())).thenReturn(Arrays.asList("TEST_BU"));
+        // Mock ValidationService for login ID validation
+        ResultAndMessage successResult = new ResultAndMessage();
+        successResult.setIsSuccessful(true);
+        successResult.setMessage("");
+        lenient().when(validationService.validateLoginidBum(anyString(), anyString(), eq(ValidationType.NullAllow)))
+                .thenReturn(successResult);
     }
     
     private com.tiptech.tipqadatamodel.domain.Nonconform createMockNonconform() {
@@ -623,6 +635,7 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
             popup.setBusinessUnit("TEST_BU");
             popup.setCommentsText("Test comment");
             popup.setIsCommentsRevised("T");
+            popup.setInvestAssignedTo("testuser");
             
             request.setNcDeviceHistoryPopupList(Arrays.asList(popup));
 
@@ -632,6 +645,40 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
             // Then
             assertThat(result).isNotNull();
             verify(codeMaintenanceUtilDAO, times(2)).saveOrUpdate(any()); // popup + history
+            verify(validationService, times(1)).validateLoginidBum("testuser", "TEST_BU", ValidationType.NullAllow);
+        }
+
+        @Test
+        @DisplayName("should return error when assigned to login ID validation fails")
+        void shouldReturnErrorWhenAssignedToLoginIdValidationFails() {
+            // Given
+            TipPopupRequestResponseDTO request = new TipPopupRequestResponseDTO();
+            request.setModuleType("NC");
+            request.setPopupId(45L);
+
+            NcDeviceHistoryPopup popup = new NcDeviceHistoryPopup();
+            popup.setRevision(1);
+            popup.setBusinessUnit("TEST_BU");
+            popup.setInvestAssignedTo("invaliduser");
+
+            request.setNcDeviceHistoryPopupList(Arrays.asList(popup));
+
+            // Mock validation failure
+            ResultAndMessage failureResult = new ResultAndMessage();
+            failureResult.setIsSuccessful(false);
+            failureResult.setMessage("Invalid login ID");
+            when(validationService.validateLoginidBum("invaliduser", "TEST_BU", ValidationType.NullAllow))
+                    .thenReturn(failureResult);
+
+            // When
+            BaseDTO result = nonconformanceService.saveNcDeviceHistoryPopupData(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getMessage()).isEqualTo("ENTER_VALID_VARIABLE:ASSIGNED_TO");
+            verify(validationService, times(1)).validateLoginidBum("invaliduser", "TEST_BU", ValidationType.NullAllow);
+            // Should not save on validation failure
+            verify(codeMaintenanceUtilDAO, never()).saveOrUpdate(any());
         }
 
         @Test

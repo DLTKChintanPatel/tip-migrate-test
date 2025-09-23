@@ -173,7 +173,7 @@
             <div class="col-sm-12">
                 <label for="">{{vari[0].DISPOSITION}}</label>
                 <select id="dispositionCode" class="form-control input-sm"
-                    [disabled]="disableDisposition" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
+                    [disabled]="isDispositionDropdownDisabled(dispositionCode)" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
                     <option *ngFor="let option of dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
                 <button id='ncDispositionButton15' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" (click)="addLetterButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{vari[0].ADD_LETTER}}</button>

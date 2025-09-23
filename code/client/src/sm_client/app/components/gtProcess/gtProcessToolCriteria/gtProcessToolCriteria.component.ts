@@ -88,7 +88,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     selectedRowIndex: number;
     findingList: GFindingCodes[];
     actionList: GActionCodes[];
-    showInspectionText: boolean;
     instructionAttachSettings: TipAttachmentSettings;
     instructionEditAttachSettings: TipAttachmentSettings;
     zoom: number;
@@ -665,12 +664,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     expandGtInspectGrid() {
-        this.showInspectionText = false;
         this.gtToolCriteriaGrid.getGridInstance().option('height', 750);
     }
 
     shrinkGtInspectGrid() {
-        this.showInspectionText = true;
         this.gtToolCriteriaGrid.getGridInstance().option('height', 500);
     }
 

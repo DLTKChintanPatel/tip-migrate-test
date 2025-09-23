@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
@@ -396,6 +397,9 @@ public class ValidationService {
     @Autowired
     private GVendorDAO gVendorDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -700,10 +704,10 @@ public class ValidationService {
             req.setIgnoreLikeOp(true);
             List<GProgramCode> programCodes;
             if(session == null) {
-                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             } else {
-                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             }
 
@@ -1582,12 +1586,33 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateBinLocationCode(String value, List<String> businessUnitList, ValidationType aValidationType) {
+        return validateBinLocationCode(value, null, businessUnitList, aValidationType);
+    }
+    
+    public ResultAndMessage validateBinLocationCode(String value, String locationCode, List<String> businessUnitList, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+            // Check if USE_LOC_TO_BIN_LOC_REL is enabled for the location code
+            if(!StringHelper.isNullorEmpty(locationCode)) {
+                GLocationCodes locationRecord = gLocationCodeDAO.getLocationCode(locationCode, businessUnitList);
+                if(locationRecord != null && "T".equals(locationRecord.getUseLocToBinLocRel())) {
+                    // Use relationship-based validation - check if bin location is related to location code
+                    List<GLocToBinLocRel> relationships = gLocationCodeDAO.getLocationCodeToBinRel(locationCode, businessUnitList.get(0));
+                    resultPair.isSuccessful = relationships.stream()
+                        .anyMatch(rel -> value.equals(rel.getBinLocationCode()));
+                } else {
+                    // Fall back to regular validation when USE_LOC_TO_BIN_LOC_REL is not enabled
+                    GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
+                    resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+                }
+            } else {
+                // No location code provided, use regular validation
+                GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
+                resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+            }
+            
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Bin Location Code", value);
             }

@@ -280,7 +280,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             $log.info('onSelectionChanged', e);
            // superOnRowScroll(e);
             const data = e.selectedRowsData[0];
-            if(!this.domain.currentSelectedSpecificInstructionRecord){
+            if(data){
                 this.domain.currentSelectedSpecificInstructionRecord = data;
             }
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)

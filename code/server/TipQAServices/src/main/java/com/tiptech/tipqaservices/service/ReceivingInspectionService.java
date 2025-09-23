@@ -369,7 +369,6 @@ import java.util.stream.Collectors;
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import static com.tiptech.tipqadatamodel.util.StringHelper.removeTrailingBrTagsFromText;
 import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
 import static java.util.Map.Entry.comparingByValue;
 import static java.util.Objects.isNull;
@@ -507,6 +506,9 @@ public class ReceivingInspectionService {
     private UserInfo userInfo;
 
     @Autowired
+    private UtilService utilService;
+
+    @Autowired
     private ValidationService validationService;
 
     @Autowired
@@ -586,9 +588,6 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiRecordDAO riRecordDAO;
-
-    @Autowired
-    private UtilService utilService;
 
     @Autowired
     private NonconformanceService nonconformanceService;
@@ -1402,8 +1401,8 @@ public class ReceivingInspectionService {
                 req.getLoadOptions(),
                 req.getExportingData(),
                 userInfo.getLoginId(),
-                skippable
-
+                skippable,
+                req.getShowTrace()
         );
 
         List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();
@@ -6692,7 +6691,7 @@ public class ReceivingInspectionService {
         //mark approved
         if(req.isApprovalToggle()) {
             if(isNullorEmpty(riRecord.getRiApproved()) || "F".equals(riRecord.getRiApproved())) {
-                riRecord.setApprovedBy(userInfo.getLoginId());
+                riRecord.setApprovedBy(utilService.getCurrentLoginId());
                 riRecord.setDateApproved(now);
                 riRecord.setRiApproved("T");
             } else {
@@ -6704,7 +6703,7 @@ public class ReceivingInspectionService {
 
         //dont close if validation error but continue save so qty gets updated
         if(req.isCompleteInspection() && isNullorEmpty(response.getMessage())) {
-            riRecord.setInspBy(userInfo.getLoginId());
+            riRecord.setInspBy(utilService.getCurrentLoginId());
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
@@ -6720,7 +6719,7 @@ public class ReceivingInspectionService {
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
             insertToolUsageForRI(riRecord, req, session);
         }
-        riRecord.setWhoModified(userInfo.getLoginId());
+        riRecord.setWhoModified(utilService.getCurrentLoginId());
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
@@ -6747,12 +6746,12 @@ public class ReceivingInspectionService {
                 fa.setOriginatingBusinessUnit(businessUnit);
                 fa.setRisn(req.getRisn());
                 if("T".equals(fa.getFaiComplete())) {
-                    fa.setCompletedBy(userInfo.getLoginId());
+                    fa.setCompletedBy(utilService.getCurrentLoginId());
                     fa.setDateCompleted(now);
                 }
                 fa.setFirstDate(now);
                 fa.setDateModified(now);
-                fa.setWhoModified(userInfo.getLoginId());
+                fa.setWhoModified(utilService.getCurrentLoginId());
             }
             if(req.isFaiScopeMemoChanged()) {
                 long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), 0L);
@@ -6824,14 +6823,14 @@ public class ReceivingInspectionService {
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setForceFOnNextR("F");
                 riMaster.setFrstRcptRev(!isNull(riMaster.getFrstRcptRev()) ? riMaster.getFrstRcptRev() + 1 : 1);
-                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptWhoMod(utilService.getCurrentLoginId());
                 riMaster.setFrstRcptDateMod(now);
             } else {
                 String keyRel = riSetup.getFirstRcptKeyRel();
                 riMaster = new RiMaster();
                 riMaster.setRStatus("A");
                 riMaster.setFrstRcptRev(1L);
-                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptWhoMod(utilService.getCurrentLoginId());
                 riMaster.setFrstRcptDateMod(now);
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setUseAsSkipLot("F");
@@ -6882,13 +6881,13 @@ public class ReceivingInspectionService {
             if(isNullorEmpty(riMaster.getManufacturer())) {
                 riMaster.setManufacturer("N/A");
             }
-            riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+            riMasterDAO.saveRiMaster(session, riMaster, utilService.getCurrentLoginId());
         }
 
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
         } else {
-            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord); // !:
+            saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         }
 
         return response;
@@ -10525,7 +10524,7 @@ public class ReceivingInspectionService {
 
     private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, String orgiginationBusinessUnit) throws Exception {
 
-        long risn = Long.valueOf(rec.getSn());
+        long risn = Long.parseLong(rec.getSn());
         RiRecord riRecord = receivingDAO.getRiRecord( orgiginationBusinessUnit != null ? orgiginationBusinessUnit : rec.getBusinessUnit(), risn, null);
         if (printAttach) {
             if (riRecord.getAttachmentGrp() > 0) {
@@ -10540,7 +10539,7 @@ public class ReceivingInspectionService {
             }
         }
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("partNumber", rec.getPartNumber());
         parameters.put("partDesc", rec.getPartDesc());
         parameters.put("serialNum", rec.getSerialNum());
@@ -10566,24 +10565,16 @@ public class ReceivingInspectionService {
         parameters.put("reviewedBy", rec.getReviewedBy());
         parameters.put("reviewedByName", rec.getReviewedByName());
         parameters.put("reviewedByDate", rec.getReviewedByDate());
-        String faiScopeText = reportService.getTextForReport(rec.getFaiScopeMtsn(), riRecord.getBusinessUnit(), true,  "RI", "A");
-        parameters.put("f1Comments", removeTrailingBrTagsFromText(faiScopeText));
+        parameters.put("f1Comments", reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), rec.getFaiScopeMtsn()));
 
         List<as9102form1DTO> form1List = getAs9102Form1Data(rec, buList);
         JRBeanCollectionDataSource form1Source = new JRBeanCollectionDataSource(form1List);
         parameters.put("form1Source", form1Source);
+        parameters.put("f2Comments", reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), riRecord.getLotResultMtsn()));
 
         List<RiResult> riResultList = receivingDAO.getRiResultList ( rec.getBusinessUnit(), risn );
         List<as9102form2DTO> form2List = new ArrayList<>();
         List<as9102form3DTO> form3List = new ArrayList<>();
-
-        String memoText = "";
-        if (riRecord.getLotResultMtsn() != null && riRecord.getLotResultMtsn() > 0) {
-            MemoRequestDTO memoReq = new MemoRequestDTO("RI", null, riRecord.getLotResultMtsn(), riRecord.getBusinessUnit());
-            MemoResponseDTO memoDTO = memoService.getMemoText(memoReq, riRecord.getBusinessUnit());
-            memoText = memoDTO.getMemoHtml();
-        }
-        parameters.put("f2Comments", memoText);
 
         // for items 11 and 12 in form2
         String functionalTest = null;
@@ -10716,10 +10707,7 @@ public class ReceivingInspectionService {
         JRBeanCollectionDataSource form3Source = new JRBeanCollectionDataSource(form3List);
         parameters.put("form3Source", form3Source);
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-
-        return jasperPrint;
+        return JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
     }
 
     public ReportResponseDTO getFaiReport(RiFaiReportRequestDTO req) throws Exception {

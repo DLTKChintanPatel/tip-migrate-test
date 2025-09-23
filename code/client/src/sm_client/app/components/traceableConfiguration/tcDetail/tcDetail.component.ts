@@ -169,7 +169,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     warningMessage2: string;
     warningMessageYesNo3: string;
     snBOMUpperList: any[];
-    showInspectionText: boolean;
     upperLevelUidForm: any;
     adminDrawerView: TipQaUiElement[];
     upperLevelView: TipQaUiElement[] = [];
@@ -294,7 +293,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
          this.tipRiTraceSelectComponent.componentSetter(element);
      }
 
-    constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
+    constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, 
+        public sfeDomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, 
+        public domain:TraceableConfigurationDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super( "tcDetail", domain, traceableConfigurationService, tipSharedService );
         this.tcDetailService = tcDetailService;
         this.notificationService = notificationService;
@@ -512,7 +513,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
       
 
-       this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
+       this.subscribeToEventQueueService(this.sfeDomain, "OPERATION_CHANGED", (event) => {
                if (this.domain.isShopFloorTc) {
                this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
            }
@@ -547,7 +548,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.setEditorConfigForNewUpperCom();    
 
         if ( this.domain.isShopFloorTc ) {
-            this.domain.externalDomain = this.shopfloorexecutiondomain;
+            this.domain.externalDomain = this.sfeDomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'TC';
             }
@@ -4824,12 +4825,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     expandIPInspectGrid() {
-        this.showInspectionText = false;
         this.tcLowerLevelGrid.getGridInstance().option('height', 750);
     }
 
     shrinkIPInspectGrid() {
-        this.showInspectionText = true;
         this.tcLowerLevelGrid.getGridInstance().option('height', 500);
     }
 

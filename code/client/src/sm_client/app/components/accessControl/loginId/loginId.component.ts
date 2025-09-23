@@ -51,6 +51,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         if (lodash.size(rows)>0) {
             let selectedRowData = rows[0];
             this.domain.currentSelectedLoginIdDetail.personnelId = selectedRowData.personnelId;
+            this.domain.headerData.personelId = selectedRowData.personnelId;
             if (this.domain.isCreatingNew) {
                 this.domain.currentSelectedLoginIdDetail.firstname = selectedRowData.firstname;
                 this.domain.currentSelectedLoginIdDetail.lastname = selectedRowData.lastname;

@@ -22,8 +22,8 @@ public class ApqTaskPlanReportDTO {
     private Date dateCompleted;
     private String assignTo;
     private BigDecimal percentComplete;
-    private String resultsText;
-    private String taskPlanText;    //instruction text
+    private List<MemoTextForReportDTO> resultsText;
+    private List<MemoTextForReportDTO> taskPlanText;    //instruction text
     private String isHeader;
     private List<String> resultsAttachmentsNames;
     private List<String> instructionAttachmentsNames;
@@ -100,19 +100,19 @@ public class ApqTaskPlanReportDTO {
         this.percentComplete = percentComplete;
     }
 
-    public String getResultsText() {
+    public List<MemoTextForReportDTO> getResultsText() {
         return resultsText;
     }
 
-    public void setResultsText(String resultsText) {
+    public void setResultsText(List<MemoTextForReportDTO> resultsText) {
         this.resultsText = resultsText;
     }
 
-    public String getTaskPlanText() {
+    public List<MemoTextForReportDTO> getTaskPlanText() {
         return taskPlanText;
     }
 
-    public void setTaskPlanText(String taskPlanText) {
+    public void setTaskPlanText(List<MemoTextForReportDTO> taskPlanText) {
         this.taskPlanText = taskPlanText;
     }
 
