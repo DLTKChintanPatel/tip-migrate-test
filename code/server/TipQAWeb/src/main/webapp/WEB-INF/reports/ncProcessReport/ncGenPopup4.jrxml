@@ -21,8 +21,8 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
-		<band height="100" splitType="Stretch">
+	<detail>
+		<band height="100" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="3" y="3" width="28" height="20" uuid="eb432999-d511-4a9c-938d-64c1f0feb7c7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -221,5 +221,5 @@
 				<textFieldExpression><![CDATA[$F{qualDateFailure}]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
+	</detail>
 </jasperReport>
