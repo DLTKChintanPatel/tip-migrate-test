@@ -1989,6 +1989,15 @@ public class ShopFloorDAO extends BaseDAO {
                     
                     // Just use the column name directly since we're selecting from FinalResults
                     sqlBuilder.append(columnExpression).append(" ").append(sortOrder);
+                    
+                    // Add Oracle-specific NULL handling to match SQL Server behavior
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        if ("ASC".equalsIgnoreCase(sortOrder)) {
+                            sqlBuilder.append(" NULLS FIRST");  // Blanks first in ascending
+                        } else {
+                            sqlBuilder.append(" NULLS LAST");   // Blanks last in descending  
+                        }
+                    }
                     firstSort = false;
                 }
             }

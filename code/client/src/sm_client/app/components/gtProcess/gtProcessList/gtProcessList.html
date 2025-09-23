@@ -36,7 +36,8 @@
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)"
                 (clearQuery)="clearGtQuery()"
-                (assetTypeChanged)="changeGTAssetType($event)">
+                (assetTypeChanged)="changeGTAssetType($event)"
+                (assetTypeFilterChanged)="onAssetTypeChange($event)">
             </tip-query-builder>
         </div>
         <div style="clear: both;"></div>

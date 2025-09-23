@@ -524,7 +524,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	}
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery("ncsn", params, (params) => this.performNcListQuery(params));
+		this.ncListGridCustomStore = this.ncListGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performNcListQuery(params));
 	}
 
     refreshData() {

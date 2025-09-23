@@ -1574,7 +1574,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append(viewName);
         sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
         sql.append(" AND HOST_ORGANIZATION = :hostOrganization ");
-        sql.append(" AND R_STATUS = :rStatus ");
 
         Session session = null;
         List<Object[]> hostSerialNums;
@@ -1583,7 +1582,6 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("receiverNum", receiverNum);
             query.setParameter("hostOrganization", hostOrganization);
-            query.setParameter("rStatus", "A");
             hostSerialNums = query.list();
 
         } finally {

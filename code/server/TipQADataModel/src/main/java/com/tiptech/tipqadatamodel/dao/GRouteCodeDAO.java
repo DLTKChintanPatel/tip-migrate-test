@@ -790,6 +790,15 @@ public class GRouteCodeDAO extends BaseDAO{
                     selectoString = "UPPER(COALESCE(" + selectoString + ", ''))";
                 }
                 sql.append(selectoString).append(" ").append(sortOrder);
+                
+                // Add Oracle-specific NULL handling to match SQL Server behavior
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("ASC".equalsIgnoreCase(sortOrder)) {
+                        sql.append(" NULLS FIRST");  // Blanks first in ascending
+                    } else {
+                        sql.append(" NULLS LAST");   // Blanks last in descending  
+                    }
+                }
             }
         } else {
             sql.append(" ORDER BY G_ROUTE_CODE_PK DESC ");

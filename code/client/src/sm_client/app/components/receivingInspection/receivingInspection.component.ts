@@ -42,15 +42,16 @@ import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCr
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
-import { isNullOrUndefined } from '../../utils/objectUtils';
 import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotRequestDTO.model';
+import { SiCreateResponseDTO } from '../../common/dataservice/dto/siCreateResponseDTO.model';
+import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'receiving-inspection',
@@ -292,48 +293,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         super.activate();
     }
 
-    prevRecord() {
-        if (this.checkNavigationValidity()) {
-            this.openSaveCancelWarningModal(); return;
-        }
-
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex > 0) {
-            this.domain.currentRIIndex--;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
-        }
+    areNavigationButtonsHidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
     }
 
-    nextRecord() {
-        if (this.checkNavigationValidity()) {
-            this.openSaveCancelWarningModal(); return;
-        }
-
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1 && this.domain.currentRIIndex < this.domain.currentReceivingInspectionGridResults.length - 1) {
-            this.domain.currentRIIndex++;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.checkNavigationValidity()) {
-            this.openSaveCancelWarningModal(); return;
-        }
-
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
-            this.domain.currentRIIndex = 0;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.checkNavigationValidity()) {
-            this.openSaveCancelWarningModal(); return;
-        }
-
-        if (this.domain.currentReceivingInspectionGridResults && this.domain.currentReceivingInspectionGridResults.length > 1) {
-            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.length - 1;
-            this.setRecord(this.domain.currentReceivingInspectionGridResults[this.domain.currentRIIndex]);
-        }
+    navigationClicked(data: TipNavigationEvent): void {
+        this.setRecord(data.record);
     }
 
     setRecord(record) {
@@ -341,10 +306,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
         this.domain.previewCriteriaLoaded = false;
         this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
-    }
-
-    allowFirst() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     allowPrev() {
@@ -355,20 +316,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         return !this.domain.recordIsEdited ; 
     }
 
-    allowLast() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
-    }
-
     canSave() {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
     }
 
     canCancel() {
         return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
-    }
-
-    canDownload() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
     showPreviewCriteria() {
@@ -466,7 +419,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.findFormLoaded.rinchistorymodal = true;
         setTimeout(() => {
             this.domain.riNcHistoryModal.loadComponent().then(element => {
-                element.openRiNcHistoryModal();
+                element.openRiNcHistoryModal(true);
             })
         }, 0);      
     }
@@ -801,7 +754,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 let criteria = data.riCriteriaRecords;
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
-                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute });
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute, 'measure': row.measure, 'defectCode': row.defectCode });
                 }
                 for (let row of criteria) {
                     let key = `${row.critCode}:${row.critRev}`;
@@ -811,6 +764,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.failQty = row.sampleSize < qtys.failQty ? row.sampleSize : qtys.failQty;
                         row.attribute = qtys.attribute;
                         row.operationStatus = "SOURCE";
+                        // 2482386 - Added Measure and Defect Code Any other additions will require detailed requirments 
+                        row.measure = qtys.measure;
+                        row.defectCode = qtys.defectCode;
                     }
                 }
                 return this.saveRiCriteria(criteria);
@@ -1644,18 +1600,35 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.findFormLoaded.tipsourcecreate = false;
     }
 
-    siCreateCallback(siData) {
-        if (this.domain.receivingInspectionListData) {
-            this.domain.receivingInspectionListData.splice(0, 0, siData);
-        } else {
-            this.domain.receivingInspectionListData = [ siData ];
-        }
-        this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
-        
+    siCreateCallback(siData: SiCreateResponseDTO): void {
         // Properly cleanup the source create modal after SI creation
         this.closeSourceCreateModal();
+        this.domain.currentSelectedRI = siData;
         
-        this.domain.dispatchEvent('ADD_SI_RECORD', siData);
+        if (objectIsEmpty(this.domain.lastQuery)) {
+            // Set up open query for "Waiting Source Inspection"
+            this.domain.queryCheckBoxData.waitingSourceInspection = true;
+            this.domain.queryCheckBoxData.waitingInspection = false;
+            this.domain.queryCheckBoxData.startedInspection = false;
+            this.domain.queryCheckBoxData.completedInspection = false;
+            this.domain.queryCheckBoxData.startedSourceInspection = false;
+            this.domain.queryCheckBoxData.completedSourceInspection = false;
+
+            // Create query parameters for "Waiting Source Inspection"
+            this.domain.lastQuery = {
+                waitingSourceInspection: true,
+                waitingInspection: false,
+                startedInspection: false,
+                completedInspection: false,
+                startedSourceInspection: false,
+                completedSourceInspection: false,
+                queryType: 'RI',
+                conditions: "{}",
+                businessUnit: this.userData.businessUnit
+            };
+        }
+        
+        this.uiRouter.stateService.reload();
     }
 
     getEditorConfigClauseNote() {
@@ -2163,24 +2136,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
         keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
         this.hideRiInitiationModal();
-    }
-
-    hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
-    }
-
-    navigationClicked(data): void {
-        this.selectGridRow(data);
-    }
-
-    selectGridRow(data): void {
-        if (data.index > -1) {
-            this.domain.currentRIIndex = data.index;
-            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
-                this.domain.dispatchEvent("RECEIVING_INSPECTION_RECORD_CHANGED");
-            }
-        }
     }
 }
 
