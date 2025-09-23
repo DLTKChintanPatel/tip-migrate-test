@@ -43,7 +43,7 @@ import { ExtendedNonconform, NcLineItem } from '../../nonconformance/nonconforma
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
-    @Input() tabName: string;
+    @Input() tabName?: string;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
     @Output() onCancelClicked = new EventEmitter<void>();
     angularDataService: AngularDataService;
