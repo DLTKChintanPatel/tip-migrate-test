@@ -601,13 +601,18 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             }
         });
     }
+
+    resetSelectedSIRecord() {
+        this.selectedSIRecord = null;
+        this.autoFillWithSelectedSI = false;
+    }
     
     doInitiation(checkForAutomation: boolean = true): void {
         this.domain.suffixFocusId = 'Initiation';
         this.skipUsingSourceInspection = false;
         this.skipUsingCertifiedSupPart = false;
         this.sourceInspectionUsed = null;
-
+        this.resetSelectedSIRecord();
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
