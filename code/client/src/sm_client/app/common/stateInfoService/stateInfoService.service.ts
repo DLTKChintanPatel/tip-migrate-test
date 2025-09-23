@@ -42,11 +42,15 @@ export class StateInfoService {
             stateTransitionInfoOnSuccess = {
                 currentState: event.url,
                 previousState: this.stateInfo ? this.stateInfo.currentState : '',
-                currentStateParams: {} // Angular Router params are handled differently
+                currentStateParams: this.router.currentNavigation()?.extras.state
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
             this.angularDataService.updateLoggedInUsers();
         });
+    }
+
+    getCurrentStateParams(): any {
+        return lodash.get(this.stateInfo,"currentStateParams", {});
     }
 
     getCurrentState(): string | null {

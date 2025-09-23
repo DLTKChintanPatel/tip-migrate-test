@@ -874,7 +874,7 @@ class BaseComponentController {
 
     navigateToUnAuthorizedState(errorMsg) {
         let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-        this.router.navigate(['/error'], { queryParams: { "data": message } });
+        this.navigate(['/error'], { queryParams: { "data": message } });
     }
 
     // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
@@ -1772,86 +1772,86 @@ class BaseComponentController {
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
             if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
-                this.router.navigate(['/app/dashboard'], { queryParams: {}, skipLocationChange: false });
+                this.navigate(['/app/dashboard'], { queryParams: {}, skipLocationChange: false });
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
                 document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-                this.router.navigate(['/app/shop-floor-execution/list'], { queryParams: {}, skipLocationChange: false });
+                this.navigate(['/app/shop-floor-execution/list'], { queryParams: {}, skipLocationChange: false });
                 return;
             }
             if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
-                this.router.navigate(['/app/audit-process/list']);
+                this.navigate(['/app/audit-process/list']);
                 return;
             }
             if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
-                this.router.navigate(['/app/corrective-action/list']);
+                this.navigate(['/app/corrective-action/list']);
                 return;
             }
             if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
-                this.router.navigate(['/app/complaint-handling/list']);
+                this.navigate(['/app/complaint-handling/list']);
                 return;
             }
             if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
-                this.router.navigate(['/app/document-management/list']);
+                this.navigate(['/app/document-management/list']);
                 return;
             }
             if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
-                this.router.navigate(['/app/ip-inspection/list']);
+                this.navigate(['/app/ip-inspection/list']);
                 return;
             }
             if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
-                this.router.navigate(['/app/nonconformance/list']);
+                this.navigate(['/app/nonconformance/list']);
                 return;
             }
             if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-                this.router.navigate(['/app/receiving-inspection/list']);
+                this.navigate(['/app/receiving-inspection/list']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
-                this.router.navigate(['/app/supplier-master/query']);
+                this.navigate(['/app/supplier-master/query']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
-                this.router.navigate(['/app/supplier-management/letter-distribution']);
+                this.navigate(['/app/supplier-management/letter-distribution']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
-                this.router.navigate(['/app/process-monthly-results/receiving-delivery']);
+                this.navigate(['/app/process-monthly-results/receiving-delivery']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
-                this.router.navigate(['/app/supplier-management/purchasing-detail/grid-view']);
+                this.navigate(['/app/supplier-management/purchasing-detail/grid-view']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
-                this.router.navigate(['/app/supplier-management/supplier-recovery']);
+                this.navigate(['/app/supplier-management/supplier-recovery']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
-                this.router.navigate(['/app/supplier-management/view-monthly-results/supplier-grid-view']);
+                this.navigate(['/app/supplier-management/view-monthly-results/supplier-grid-view']);
                 return;
             }
             if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
-                this.router.navigate(['/app/training-management/tmpersonnel-master/tmpersonnel-master-list']);
+                this.navigate(['/app/training-management/tmpersonnel-master/tmpersonnel-master-list']);
                 return;
             }
             if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
-                this.router.navigate(['/app/temperature-controlled-material/inventory-master/inventory-master-list']);
+                this.navigate(['/app/temperature-controlled-material/inventory-master/inventory-master-list']);
                 return;
             }
             if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
-                this.router.navigate(['/app/risk-management/risk-list']);
+                this.navigate(['/app/risk-management/risk-list']);
                 return;
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
-                    this.router.navigate([this.convertStateToRoute(sfeLoadUrl)]);
+                    this.navigate([this.convertStateToRoute(sfeLoadUrl)]);
                 } else {
-                    this.router.navigate(['/app/shop-floor-execution/list'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
+                    this.navigate(['/app/shop-floor-execution/list'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
                 }
             } else {
-                this.router.navigate(['/app/dashboard'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
+                this.navigate(['/app/dashboard'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
             }
         }
 
@@ -2234,6 +2234,10 @@ class BaseComponentController {
     protected navigateWithReload(url?: string, queryParams?: any): void {
         const currentUrl = url || this.router.url;
         this.navigationService.navigateWithReload(currentUrl, queryParams);
+    }
+
+    protected navigate(url?: any[], queryParams?: any): void {
+        this.navigationService.navigate(url, queryParams);
     }
 
     /**

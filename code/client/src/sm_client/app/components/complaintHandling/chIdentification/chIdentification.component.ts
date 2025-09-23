@@ -374,7 +374,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.chRecord = this.chData.chRecord;
                         this.setHeaderInfo( this.chRecord);
                         if (this.goToApprovals) {
-                            this.router.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
+                            this.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
                         } else {
                             this.setAccess();
                             this.initUISortingOptions();
@@ -733,7 +733,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.router.navigate([this.convertStateToRoute('app.nonconformance.chlist')]);
+        // this.navigate([this.convertStateToRoute('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 
@@ -2523,7 +2523,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             // defer.then(data => {
             //     $log.info('Received Selected Row Data: ', data);
             //     if (data.message) {
-            //         this.router.navigate(['error'], { queryParams: { data: data.message } });
+            //         this.navigate(['error'], { queryParams: { data: data.message } });
             //     }else{
             //         if(data){
             //             this.domain.setDomainData(data);
@@ -2570,7 +2570,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
-                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
             });
         }
     }

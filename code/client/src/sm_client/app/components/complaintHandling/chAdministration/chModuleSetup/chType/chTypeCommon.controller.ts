@@ -36,7 +36,7 @@ export class ChTypeCommonController extends BaseComponentController {
     }
 
     navToActivationTab(): void {
-        this.router.navigate(['/app/chtype/chactivation']);
+        this.navigate(['/app/chtype/chactivation']);
     }
 
     activate(): void {

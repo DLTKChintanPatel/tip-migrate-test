@@ -655,11 +655,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate(['/app/source-inspection/results']);
+            this.navigate(['/app/source-inspection/results']);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate(['/app/shop-floor-execution/test-inspect/create']);
+            this.navigate(['/app/shop-floor-execution/test-inspect/create']);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate(['/app/shop-floor-execution/ip-inspect/result']);
+            this.navigate(['/app/shop-floor-execution/ip-inspect/result']);
         }
     }
 
