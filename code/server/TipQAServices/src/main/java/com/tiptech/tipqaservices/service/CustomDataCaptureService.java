@@ -2133,7 +2133,7 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setRevision(1);
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
-                        if (isNull(snCustomDataTrans.getSerialNum())) {
+                        if (StringHelper.isNullorEmpty(snCustomDataTrans.getSerialNum())) {
                             snCustomDataTrans.setSerialNum(serialnum);
                         }
                         if(session != null) {

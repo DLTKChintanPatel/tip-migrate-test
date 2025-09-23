@@ -27,9 +27,10 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
     DECLARE @stepSn INT, @batchNumber NVARCHAR(3), @businessUnit NVARCHAR(3), @snCustDataPk INT, @serialNum NVARCHAR(50), @snTransHistSnsn INT;
-    DECLARE @record_exists INT, @duplicate_record_exists INT;
+    DECLARE @recordExists INT;
 
-    DECLARE record_cursor CURSOR FOR
+    DECLARE @recordCursor CURSOR;
+    SET @recordCursor = CURSOR FOR
             SELECT t.SNSN, t.BUSINESS_UNIT, t.BATCH_NUMBER, t.SN_CUSTOM_DATA_PK, t.SERIAL_NUM
             FROM SN_CUSTOM_DATA t
             LEFT JOIN SN_CUSTOM_DATA B
@@ -60,14 +61,13 @@ BEGIN
             AND t.SN_TRANS_HIST_SNSN = 0
         
 
-    OPEN record_cursor;
+    OPEN @recordCursor;
 
-    FETCH NEXT FROM record_cursor INTO @stepSn, @businessUnit, @batchNumber, @snCustDataPk, @serialNum;
+    FETCH NEXT FROM @recordCursor INTO @stepSn, @businessUnit, @batchNumber, @snCustDataPk, @serialNum;
     WHILE @@FETCH_STATUS = 0
     BEGIN
-    -- One record will be fetched in the correct scenario. If multiple record exists no record will be inserted. 
-    -- Use MIN to maintain consistency so that count() can be applied.
-        SELECT @record_exists = COUNT(*), @snTransHistSnsn = MIN(sth.SNSN)   
+    -- One record will be fetched in the correct scenario. Use MIN to maintain consistency so that count() can be applied.
+        SELECT @recordExists = COUNT(*), @snTransHistSnsn = MIN(sth.SNSN)   
         FROM SN_TRANS_HIST sth
         LEFT JOIN G_WORK_ORDER_OPERATION_STEPS gwos ON 
         sth.WORK_ORDER = gwos.WORK_ORDER 
@@ -77,7 +77,7 @@ BEGIN
         AND (sth.SERIALNUM IS NULL OR sth.SERIALNUM = @serialNum)
         AND gwos.STEP_SN = @stepSn
     
-        IF @record_exists > 0
+        IF @recordExists > 0
             INSERT INTO SN_CUSTOM_DATA (
                 TEXT_VALUE, NUMBER_VALUE, DATE_VALUE, TEXT_MTSN, ATTACHMENT_GRP,
                 START_TIME, END_TIME, ELAPSED_TIME, WHO_MODIFIED, DATE_MODIFIED,
@@ -94,11 +94,11 @@ BEGIN
             FROM SN_CUSTOM_DATA t
             WHERE t.SN_CUSTOM_DATA_PK = @snCustDataPk;
 
-        FETCH NEXT FROM record_cursor INTO @stepSn, @businessUnit, @batchNumber, @snCustDataPk, @serialNum;
+        FETCH NEXT FROM @recordCursor INTO @stepSn, @businessUnit, @batchNumber, @snCustDataPk, @serialNum;
     END
 
-    CLOSE record_cursor;
-DEALLOCATE record_cursor;
+    CLOSE @recordCursor;
+DEALLOCATE @recordCursor;
 
 
 	-- ----------------------------------------------------------------------

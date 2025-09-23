@@ -70,7 +70,7 @@
                   batchNumber := rec.BATCH_NUMBER;
                   snCustDataPk := rec.SN_CUSTOM_DATA_PK;
                   serialNum := rec.SERIAL_NUM;
-
+                  -- One record will be fetched in the correct scenario. Use MIN to maintain consistency so that count() can be applied.
                   SELECT COUNT(*), MIN(sth.SNSN)
                   INTO record_exists, snTransHistSnsn
                   FROM SN_TRANS_HIST sth
