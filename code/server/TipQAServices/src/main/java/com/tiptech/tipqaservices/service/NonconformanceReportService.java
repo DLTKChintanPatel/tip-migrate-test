@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.NcCostPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
@@ -458,6 +459,7 @@ public class NonconformanceReportService {
             TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
             ncIdentificationReportDTO.setPopupId(popupId);
             if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+                this.updateNcDeviceHistoryPopupFieldsForReport(popupData.getNcDeviceHistoryPopupList());
                 ncIdentificationReportDTO.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
             }
         }
@@ -1390,6 +1392,7 @@ public class NonconformanceReportService {
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+            this.updateNcDeviceHistoryPopupFieldsForReport(popupData.getNcDeviceHistoryPopupList());
             letter.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
             letter.setPopupId(popupId);
         }
@@ -1880,6 +1883,16 @@ public class NonconformanceReportService {
         valueMap.put("F", "Fwd");
         valueMap.put("N", "N/A");
         return valueMap;
+    }
+
+    private void updateNcDeviceHistoryPopupFieldsForReport(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (ncDeviceHistoryPopup.getDateModified() != null) {
+                Date convertedDate = dateUtils.convertToBuTimeZone(ncDeviceHistoryPopup.getDateModified(), buTimeZoneId);
+                ncDeviceHistoryPopup.setDateModifiedForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm aa").format(convertedDate));
+            }
+        }
     }
 
     private void addPopupDataToNcDispositionLetter(NcDispositionReportDTO letter, TipPopupRequestResponseDTO popupData, long popupId) {

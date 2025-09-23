@@ -9,7 +9,7 @@
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="trendsText" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
-	<parameter name="companyDetails" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="supplierDetails" class="java.lang.String"/>
 	<parameter name="attentionTo" class="java.lang.String"/>
 	<parameter name="subjectLine" class="java.lang.String"/>
@@ -77,15 +77,17 @@
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
-			<subreport>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="228" y="0" width="482" height="16" isRemoveLineWhenBlank="true" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{companyDetails}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["memoTextReport.jasper"]]></subreportExpression>
-			</subreport>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{companyDetails}]]></textFieldExpression>
+			</textField>
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" x="1" y="70" width="169" height="70" uuid="256d21a0-1e5a-46e9-82d3-bc6f681c6b90"/>
 				<textElement>

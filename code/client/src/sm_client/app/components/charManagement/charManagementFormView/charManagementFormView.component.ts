@@ -976,7 +976,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             "fromNamePlate": scan.fromNamePlate ? true : this.isFromNamePlate(x, y)
         };
 
-        if (!this.checkOverlapWithExistingBubbles(this.detectionParams)) {
+        if (this.manualMode || !this.checkOverlapWithExistingBubbles(this.detectionParams)) {
             this.detect();
         } else {
             this.cropAndDetect();

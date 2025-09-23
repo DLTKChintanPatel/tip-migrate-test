@@ -3219,6 +3219,7 @@ public class InspectionDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = InspectionRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
