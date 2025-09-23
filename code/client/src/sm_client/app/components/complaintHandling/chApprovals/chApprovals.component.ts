@@ -1124,12 +1124,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
 
     checkFromState (): void {
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
-            this.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/source-inspection/sourceresults']);
+        } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate" ) {
+            this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
         }
     }
 

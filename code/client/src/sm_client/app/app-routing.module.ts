@@ -2212,7 +2212,31 @@ export const routes: Routes = [
       },
       {
         path: 'shop-floor-execution',
-        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent)
+        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
+        children: [
+          {
+            path: 'sfetestinspect',
+            children: [
+              {
+                path: 'sfetestinspectcreate',
+                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectCreate/sfeTestInspectCreate.component').then(m => m.SfeTestInspectCreateComponent)
+              },
+              {
+                path: 'sfetestinspectnccreate',
+                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.component').then(m => m.SfeTestInspectNcCreateComponent)
+              }
+            ]
+          },
+          {
+            path: 'sfeipinspect',
+            children: [
+              {
+                path: 'sfeipinspectresult',
+                loadComponent: () => import('./components/ipInspect/ipInspectResult/ipInspectResult.component').then(m => m.IpInspectResultComponent)
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'sn-reports',
@@ -2220,7 +2244,17 @@ export const routes: Routes = [
       },
       {
         path: 'source-inspection',
-        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent)
+        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
+        children: [
+          {
+            path: 'sourceresults',
+            loadComponent: () => import('./components/sourceInspection/sourceResults/sourceResults.component').then(m => m.SourceResultsComponent)
+          },
+          {
+            path: 'sourcenccriteriaselect',
+            loadComponent: () => import('./components/sourceInspection/sourceNcCriteriaSelect/sourceNcCriteriaSelect.component').then(m => m.SourceNcCriteriaSelectComponent)
+          }
+        ]
       },
       {
         path: 'statistical-process-control',
@@ -2410,7 +2444,31 @@ export const routes: Routes = [
       },
       {
         path: 'shop-floor-execution',
-        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent)
+        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
+        children: [
+          {
+            path: 'sfetestinspect',
+            children: [
+              {
+                path: 'sfetestinspectcreate',
+                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectCreate/sfeTestInspectCreate.component').then(m => m.SfeTestInspectCreateComponent)
+              },
+              {
+                path: 'sfetestinspectnccreate',
+                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.component').then(m => m.SfeTestInspectNcCreateComponent)
+              }
+            ]
+          },
+          {
+            path: 'sfeipinspect',
+            children: [
+              {
+                path: 'sfeipinspectresult',
+                loadComponent: () => import('./components/ipInspect/ipInspectResult/ipInspectResult.component').then(m => m.IpInspectResultComponent)
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'sn-reports',
@@ -2418,7 +2476,17 @@ export const routes: Routes = [
       },
       {
         path: 'source-inspection',
-        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent)
+        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
+        children: [
+          {
+            path: 'sourceresults',
+            loadComponent: () => import('./components/sourceInspection/sourceResults/sourceResults.component').then(m => m.SourceResultsComponent)
+          },
+          {
+            path: 'sourcenccriteriaselect',
+            loadComponent: () => import('./components/sourceInspection/sourceNcCriteriaSelect/sourceNcCriteriaSelect.component').then(m => m.SourceNcCriteriaSelectComponent)
+          }
+        ]
       },
       {
         path: 'statistical-process-control',

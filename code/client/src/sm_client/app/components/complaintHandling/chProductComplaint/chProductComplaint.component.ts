@@ -391,7 +391,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
+        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" || this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate" ) {
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
@@ -2330,11 +2330,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     checkFromState (): void {
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.navigate(['/app/source-inspection/results']);
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.navigate(['/app/shop-floor-execution/test-inspect/create']);
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/source-inspection/sourceresults']);
+        } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
+        } else if ( this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult" ) {
             this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
         }
     }
