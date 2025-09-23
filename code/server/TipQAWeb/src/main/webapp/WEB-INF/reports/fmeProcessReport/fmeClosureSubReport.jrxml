@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="fmeClosureSubReport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.000000000000002"/>
 	<property name="ireport.x" value="0"/>
@@ -34,9 +34,9 @@
 	<field name="dateRev" class="java.util.Date"/>
 	<field name="revisedBy" class="java.lang.String"/>
 	<field name="fmeDocumentCompleted" class="java.lang.String"/>
-	<field name="closCom" class="java.lang.String"/>
 	<field name="attachment" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="closureCommentContent" class="java.util.List"/>
 	<columnHeader>
 		<band height="15">
 			<textField>
@@ -92,14 +92,14 @@
 				<textFieldExpression><![CDATA[$F{fmeDocumentCompleted}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="32" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="150" y="0" width="405" height="30" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
-					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
+		<band height="44" splitType="Stretch">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="14" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<printWhenExpression><![CDATA[new Boolean($F{closureCommentContent} != null && !$F{closureCommentContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{closCom}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{closureCommentContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 			<staticText>
 				<reportElement x="77" y="0" width="63" height="14" uuid="b0c807fa-50ca-452e-9113-81260e30eec2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

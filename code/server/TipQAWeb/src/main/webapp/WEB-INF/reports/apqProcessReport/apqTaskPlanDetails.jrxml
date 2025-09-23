@@ -11,11 +11,11 @@
 	<field name="apqSummaryList" class="java.util.ArrayList"/>
 	<field name="apqTreeList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="39" splitType="Immediate">
+		<band height="39" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{apqSummaryList} != null && !$F{apqSummaryList}.isEmpty()]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="18" width="555" height="18" uuid="187af96e-8fb9-4274-9376-8f5edd968c7e"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="18" width="555" height="18" uuid="187af96e-8fb9-4274-9376-8f5edd968c7e"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{apqSummaryList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanSubReport.jasper"]]></subreportExpression>
 			</subreport>
@@ -25,7 +25,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Task Plan Summary"]]></textFieldExpression>
 			</textField>
@@ -33,7 +33,7 @@
 		<band height="44">
 			<printWhenExpression><![CDATA[$F{apqTreeList}!=null  && !$F{apqTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="18" width="555" height="22" uuid="91171f1a-9958-4fa1-b85c-8a3cd03f8804"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="18" width="555" height="22" uuid="91171f1a-9958-4fa1-b85c-8a3cd03f8804"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{apqTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL1.jasper"]]></subreportExpression>
 			</subreport>
@@ -43,7 +43,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
 			</textField>

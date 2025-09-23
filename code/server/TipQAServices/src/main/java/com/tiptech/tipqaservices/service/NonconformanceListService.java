@@ -1094,7 +1094,7 @@ public class NonconformanceListService {
         Map<Long, List<NcSQMListDTO>> resultMap = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
                 buList, utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(),
-                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData);
+                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData, showLine);
 
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
         Long totalCount = 0L;

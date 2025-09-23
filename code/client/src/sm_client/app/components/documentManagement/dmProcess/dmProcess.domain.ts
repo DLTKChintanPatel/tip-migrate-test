@@ -208,46 +208,36 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         this.loginIdGridData = [];
         this.defaultContacts = [];
 
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
-        };
-
-        this.copyDmData = null;
+        this.setDmData({});
         this.initGridStateInfo();
     }
 
     clearDmData(): void {
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
+        this.dmData = this.getDefaultDmData();
+    }
+
+    getDefaultDmData(): ExtendedDmData {
+        return {
+            dmRecord:     {},
+            approvals:    [],
+            childDocs:    [],
+            customers:    [],
+            suppliers:    [],
+            items:        [],
+            releasedList: [],
+            history:      [],
+            keyword:      [],
+            dmType:       {}
         };
     }
 
     setDmData(data: ExtendedDmData): void {
-        this.dmData = data;
-        if (!this.dmData.dmType) {
-            this.dmData.dmType = {}; 
-        }
-        this.copyDmData = lodash.cloneDeep(data);
+        // Merge defaults with incoming data, replacing null/undefined with defaults
+        this.dmData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
+            return srcValue ?? objValue;
+        });
+
+        this.copyDmData = lodash.cloneDeep(this.dmData);
     }
 
     //for when only certain screens are updated and not all data is returned
