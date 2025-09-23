@@ -655,7 +655,7 @@ public class GageAndToolController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
-                    response = gageAndToolService.getGtCalibrationRecord(request, null);
+                    response = gageAndToolService.getGtCalibrationRecord(request, null, false);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

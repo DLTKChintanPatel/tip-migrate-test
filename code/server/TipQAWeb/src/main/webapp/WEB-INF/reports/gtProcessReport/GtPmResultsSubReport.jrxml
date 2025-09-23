@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtPmResultsSubReport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="5" bottomMargin="5" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.331000000000006"/>
 	<property name="ireport.x" value="0"/>
@@ -23,13 +23,13 @@
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="toolStatus" class="java.lang.String"/>
 	<field name="locationCode" class="java.lang.String"/>
-	<field name="inspectorRemarksText" class="java.lang.String"/>
+	<field name="inspectorRemarksContent" class="java.util.List"/>
 	<columnHeader>
 		<band height="270" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="143" y="6" width="263" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
 				<textElement textAlignment="Center">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["PM Results"]]></textFieldExpression>
 			</textField>
@@ -353,8 +353,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="11" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Maintained (I)nternal, (E)xternal
-]]></text>
+				<text><![CDATA[Maintained (I)nternal, (E)xternal]]></text>
 			</staticText>
 			<subreport>
 				<reportElement x="1" y="179" width="554" height="21" uuid="f0f3c6fb-4488-4acc-b1be-c7335878293a"/>
@@ -372,7 +371,11 @@
 				</box>
 			</frame>
 			<frame>
-				<reportElement x="1" y="215" width="554" height="48" uuid="27955d1d-ed7d-4102-9d7e-cd2f75465d44"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="215" width="555" height="50" uuid="27955d1d-ed7d-4102-9d7e-cd2f75465d44">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -381,17 +384,28 @@
 					<rightPen lineWidth="0.75"/>
 				</box>
 				<staticText>
-					<reportElement positionType="Float" mode="Opaque" x="10" y="1" width="114" height="17" backcolor="#CCCCCC" uuid="3f48d8e0-3388-4a71-bd4f-29201691c631"/>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="115" height="20" backcolor="#CCCCCC" uuid="3f48d8e0-3388-4a71-bd4f-29201691c631">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
 					<textElement verticalAlignment="Middle">
 						<font size="11" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Inspector's Remarks]]></text>
 				</staticText>
-				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="10" y="21" width="537" height="20" isRemoveLineWhenBlank="true" uuid="020945b4-b77b-423c-b957-4113fc4335e4"/>
-					<textElement markup="html"/>
-					<textFieldExpression><![CDATA[$F{inspectorRemarksText}]]></textFieldExpression>
-				</textField>
+				<subreport>
+					<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="25" isRemoveLineWhenBlank="true" uuid="020945b4-b77b-423c-b957-4113fc4335e4">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($F{inspectorRemarksContent}!= null && !$F{inspectorRemarksContent}.isEmpty())]]></printWhenExpression>
+					</reportElement>
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{inspectorRemarksContent})]]></dataSourceExpression>
+					<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+				</subreport>
 			</frame>
 		</band>
 	</columnHeader>
