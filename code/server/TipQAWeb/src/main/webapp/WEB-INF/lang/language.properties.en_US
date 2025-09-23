@@ -3992,6 +3992,7 @@ ENTER_VALID_FACTORY_CODE=Please enter a valid Factory Code
 ENTER_VALID_FME_TYPE=Please enter valid FME Type before continuing.
 ENTER_VALID_FOLLOW_UP_FREQUENCY=Please Enter Valid Follow-up Frequency
 ENTER_VALID_GROUP_ID=Enter valid Group Id
+ENTER_VALID_DM_NUMBER=Enter valid DM Number
 ENTER_VALID_INSPECTION_LEVEL=Please Enter Valid Inspection Level
 ENTER_VALID_INVENTORY_STATUS=Please enter a valid Inventory Status
 ENTER_VALID_JOB_CODE=Please Enter Valid Job Code
