@@ -374,7 +374,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.chRecord = this.chData.chRecord;
                         this.setHeaderInfo( this.chRecord);
                         if (this.goToApprovals) {
-                            this.navigate([this.convertStateToRoute('app.complainthandling.chapprovals')]);
+                            this.navigate(['/app/complaint-handling/chapprovals']);
                         } else {
                             this.setAccess();
                             this.initUISortingOptions();

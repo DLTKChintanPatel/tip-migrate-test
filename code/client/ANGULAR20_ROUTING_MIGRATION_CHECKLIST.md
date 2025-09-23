@@ -30,6 +30,22 @@
 - **Validation**: For `this.navigate` calls with raw URLs like `/app/source-inspection/sourcenccriteriaselect`, verify the URL exists in `stateToRouteMap`
 - **Action**: If URL not found in `stateToRouteMap`, research and find the appropriate correct URL
 
+### 7. Replace state URLs in conditional statements and comparisons
+- **Context**: Replace state-based URLs in conditional statements with mapped route URLs
+- **Reference**: Check `stateToRouteMap` under navigation service for correct mappings
+- **Example**: Replace `this.siState == "app.sourceinspection.sourcenccriteriaselect"` with `this.siState == "/app/source-inspection/sourcenccriteriaselect"`
+- **Action**: Find all state URL comparisons and replace with corresponding route URLs from `stateToRouteMap`
+
+### 8. Verify and add missing routes to app-routing.module.ts
+- **Context**: After completing all changes, verify that all URLs found in components exist in the routes under `app-routing.module.ts`
+- **Action**: If any URL does not exist in the routes, add the correct route with the correct component
+- **Example**: The URL `/app/source-inspection/sourcenccriteriaselect` does not have any route in `app-routing.module.ts` and needs to be added
+- **Process**:
+  1. Check all `this.navigate(['/url'])` calls in components
+  2. Verify each URL exists in `app-routing.module.ts`
+  3. Add missing routes with proper component mapping
+  4. Ensure lazy loading is maintained where applicable
+
 ## Migration Examples
 
 ### Basic Navigation
@@ -77,6 +93,104 @@ this.navigate(['/app/source-inspection/sourcenccriteriaselect'], params);
 // If not found, research the correct URL mapping
 ```
 
+### State URL Comparisons
+```typescript
+// OLD
+if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
+    // do something
+}
+
+// NEW - Check stateToRouteMap in navigation service
+if (this.siState == "/app/source-inspection/sourcenccriteriaselect") {
+    // do something
+}
+
+// EXAMPLE - Multiple state comparisons
+// OLD
+if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate") {
+    // handle shop floor execution
+} else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+    // handle inspection result
+}
+
+// NEW
+if (this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate") {
+    // handle shop floor execution
+} else if (this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult") {
+    // handle inspection result
+}
+```
+
+### Route Verification and Addition
+```typescript
+// STEP 1: Check if route exists in app-routing.module.ts
+// Look for route definition like:
+{
+  path: 'source-inspection/sourcenccriteriaselect',
+  component: SourceInspectionCriteriaSelectComponent,
+  canActivate: [AuthGuard, ModuleAccessGuard]
+}
+
+// STEP 2: If route doesn't exist, add it
+// Example of adding missing route:
+{
+    path: 'source-inspection',
+    loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent)
+}
+
+// STEP 3: Verify lazy loading structure
+// Ensure the module has proper routing configuration
+const routes: Routes = [
+  {
+    path: 'sourcenccriteriaselect',
+    component: SourcenCriteriaSelectComponent
+  }
+];
+```
+
+### Conditional URL Verification
+```typescript
+// CRITICAL: Check for URLs used in conditional statements
+// These are often missed in direct navigation searches
+
+// SEARCH PATTERN: this\.siState\s*(==|!=)\s*['\"].*['\"]
+// EXAMPLE FINDINGS:
+if (this.siState == "/app/source-inspection/sourcenccriteriaselect") {
+    this.navigate(['/app/source-inspection/sourceresults']);
+} else if (this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate") {
+    this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
+}
+
+// VERIFICATION: Ensure all conditional URLs exist in app-routing.module.ts
+// ADD MISSING ROUTES:
+{
+  path: 'source-inspection',
+  loadComponent: () => import('./components/sourceInspection/sourceInspection.component'),
+  children: [
+    {
+      path: 'sourcenccriteriaselect',
+      loadComponent: () => import('./components/sourceInspection/sourceNcCriteriaSelect/sourceNcCriteriaSelect.component')
+    }
+  ]
+}
+
+{
+  path: 'shop-floor-execution',
+  loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component'),
+  children: [
+    {
+      path: 'sfetestinspect',
+      children: [
+        {
+          path: 'sfetestinspectnccreate',
+          loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.component')
+        }
+      ]
+    }
+  ]
+}
+```
+
 ## Components to Update
 This checklist applies to all Angular components that use routing, particularly:
 - All CH (Complaint Handling) module components
@@ -90,6 +204,13 @@ This checklist applies to all Angular components that use routing, particularly:
 4. Search for `convertStateToRoute` function definitions (remove except from baseComponentController)
 5. Search for unused `state.ts` files and remove if no references found
 6. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
-7. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
-8. Test navigation functionality after changes
-9. Verify query parameters are properly passed and received
+7. Search for state URL comparisons in conditional statements and replace with route URLs
+8. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
+9. **CRITICAL**: Check URLs in conditional statements (e.g., `this.siState == "/app/..."`)
+   - Search for: `this\.siState\s*(==|!=)\s*['\"].*['\"]`
+   - These URLs are also used for navigation but may be missed in direct navigate() calls
+   - Verify all conditional URLs exist in app-routing.module.ts
+10. Verify all URLs in components exist as routes in `app-routing.module.ts`
+11. Add missing routes to `app-routing.module.ts` with correct component mappings
+12. Test navigation functionality after changes
+13. Verify query parameters are properly passed and received
