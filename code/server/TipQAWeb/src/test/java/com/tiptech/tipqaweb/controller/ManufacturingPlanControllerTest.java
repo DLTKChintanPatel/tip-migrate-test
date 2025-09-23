@@ -53,7 +53,7 @@ class ManufacturingPlanControllerTest extends BaseControllerTest {
     private ManufacturingPlanResponseDTO mockResponse;
     private Map<String, MenuItemDTO> authorizedMenuAccessMap;
     private Map<String, MenuItemDTO> unauthorizedMenuAccessMap;
-    private final String[] expectedMenuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+    private final String[] expectedMenuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSfeProcess822"};
 
     @BeforeEach
     void setUp() {
@@ -83,12 +83,14 @@ class ManufacturingPlanControllerTest extends BaseControllerTest {
         authorizedMenuItem.setAccessType(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS.toString());
         authorizedMenuAccessMap.put("MDfrmRouting953", authorizedMenuItem);
         authorizedMenuAccessMap.put("SFEfrmManufacturingPlan822", authorizedMenuItem);
+        authorizedMenuAccessMap.put("SFEfrmSfeProcess822", authorizedMenuItem);
 
         unauthorizedMenuAccessMap = new HashMap<>();
         MenuItemDTO unauthorizedMenuItem = new MenuItemDTO();
         unauthorizedMenuItem.setAccessType(EnumTypes.MENU_ACCESS_TYPE.NO_ACCESS.toString());
         unauthorizedMenuAccessMap.put("MDfrmRouting953", unauthorizedMenuItem);
         unauthorizedMenuAccessMap.put("SFEfrmManufacturingPlan822", unauthorizedMenuItem);
+        unauthorizedMenuAccessMap.put("SFEfrmSfeProcess822", unauthorizedMenuItem);
 
         // Global stubs using lenient to prevent UnnecessaryStubbingException
         lenient().when(httpSession.getAttribute("menuAccessMap")).thenReturn(authorizedMenuAccessMap);
@@ -296,7 +298,7 @@ class ManufacturingPlanControllerTest extends BaseControllerTest {
                         .content(objectMapper.writeValueAsString(validRequest)))
                         .andExpect(status().isOk());
 
-                // Assert
+                //Assert
                 stringHelperMock.verify(() -> StringHelper.doesUserHaveAccessList(
                         eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS),
                         eq(expectedMenuAccessMapValues),

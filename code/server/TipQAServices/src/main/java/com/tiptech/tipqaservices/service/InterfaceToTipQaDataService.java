@@ -7582,7 +7582,7 @@ public class InterfaceToTipQaDataService {
                 riSerial = new RiSerial();
                 riSerial.setRStatus("A");
             }
-            if ("A".equals(riSerial.getRStatus())) {
+            if ("A".equals(riSerial.getRStatus()) || ("I".equals(riSerial.getRStatus()) && "A".equals(stgSerialNum.getTransType())) ) {
                 if (isNewRecord || !isNull(stgSerialNum.getReceiverNum())) {
                     riSerial.setReceiverNum(stgSerialNum.getReceiverNum());
                 }
@@ -7594,6 +7594,9 @@ public class InterfaceToTipQaDataService {
                 }
                 if (isNewRecord) {
                     riSerial.setRiStatus("O");
+                }
+                if("D".equals(stgSerialNum.getTransType())) {
+                    riSerial.setRStatus("I");
                 }
                 riSerial.setBusinessUnit(businessUnit);
                 Boolean saveResult = true;
@@ -7617,8 +7620,9 @@ public class InterfaceToTipQaDataService {
                 isNewRecord = true;
                 riTransact.setRStatus("A");
             }
+
             String traceFromHost = null;
-            if ("A".equals(riTransact.getRStatus())) {
+            if ("A".equals(riTransact.getRStatus()) || ("I".equals(riTransact.getRStatus()) && "A".equals(stgSerialNum.getTransType()))) {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
@@ -7664,6 +7668,9 @@ public class InterfaceToTipQaDataService {
                 riTransact.setHostOrderNumber(stgSerialNum.getHostOrderNumber());
                 if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) && isNull(riTransact.getShelfLifeExpire())) {
                     riTransact.setShelfLifeExpire(stgSerialNum.getShelfLifeExpire());
+                }
+                if("D".equals(stgSerialNum.getTransType())) {
+                    riTransact.setRStatus("I");
                 }
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
@@ -7739,6 +7746,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private void populateRiRecordLotSerialControlledFlag(StgSerialNum stgSerialNum, RiRecord riRecord) {
+        if("D".equals(stgSerialNum.getTransType())) {
+            return;
+        }
         String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
         if (!isNullorEmpty(trimmedLotCode)) {
             riRecord.setIsLotControlled("T");

@@ -79,6 +79,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
     printOnlyCriteriaDisable: boolean = false;
+    isInitiatingRI: boolean;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -901,28 +902,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 this.domain.suffixFocusId = "";
             }, 300);
         }
-    }
-
-    getSiteCode(supplier) {
-        if (this.userData.restrictSupplier) {
-            let siteCodeList = [];
-            for (let i in this.userData.supplierSiteCodeMap[supplier]) {
-                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
-            }
-            return siteCodeList;
-        } else {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "supplier":     supplier
-            };
-            this.receivingInspectionService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
-                    this.domain.query.siteCode = "";
-                }
-            });
-        }
-        return [];
     }
 
     isSerialized() {
@@ -1878,6 +1857,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     }
 
     openInitiationModal() {
+        if(!this.isInitiatingRI) {
+            return;
+        }
         this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {

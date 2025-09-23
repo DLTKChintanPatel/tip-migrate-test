@@ -9840,7 +9840,7 @@ export class AngularDataService {
         });
     }
 
-    getSFQuerySetup() {
+    getSFQuerySetup(): Observable<SFQuerySetupResponseDTO> {
         return this.doPut<SFQuerySetupResponseDTO>('sfquery/getSetup').pipe(map(response => response.body));
     }
 

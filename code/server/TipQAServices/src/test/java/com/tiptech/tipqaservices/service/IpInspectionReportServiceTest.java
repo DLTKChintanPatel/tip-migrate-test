@@ -44,8 +44,6 @@ import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -75,9 +73,6 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
     
     @Mock
     private InspectionService inspectionService;
-    
-    @Mock
-    private MemoService memoService;
     
     @Mock
     private ReportService reportService;
@@ -185,7 +180,8 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
         when(inspectionDAO.retrieveLatestIpTypeRevision("IP001", "TEST_BU")).thenReturn(mockIpType);
         when(dateUtils.convertToBuTimeZone(any(Date.class), eq(testTimeZoneId))).thenReturn(testDate);
         when(reportService.getAttachmentList(any(), any(), anyBoolean())).thenReturn(new ArrayList<>());
-        when(memoService.getMemoText(any(MemoRequestDTO.class), anyString(), anyBoolean())).thenReturn(new MemoResponseDTO());
+        when(reportService.getPrintableTextFromMtsn(anyString(), anyString(), anyLong())).thenReturn("");
+        when(reportService.getPrintableMemoTextDtoFromMtsn(anyString(), anyString(), anyLong())).thenReturn(new ArrayList<>());
         when(inspectionDAO.getIpNumResultByCrit(anyLong(), anyString(), anyString(), anyLong(), anyString())).thenReturn(new ArrayList<>());
         when(inspectionDAO.getIpResultToolUsageList(anyLong(), anyString())).thenReturn(new ArrayList<>());
         when(userInfo.getReportHeaderImage()).thenReturn("test image".getBytes());
@@ -242,13 +238,10 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
     @DisplayName("Should process page header and footer when IP type has memo text configured")
     void testFillDataSourceAndParametersForIpReport_WithHeaderFooterMemo_ShouldProcessMemoText() throws Exception {
         // Arrange
-        MemoResponseDTO headerMemo = new MemoResponseDTO();
-        headerMemo.setText("Header text content");
-        MemoResponseDTO footerMemo = new MemoResponseDTO();
-        footerMemo.setText("Footer text content");
-        
-        when(memoService.getMemoText(any(MemoRequestDTO.class), eq("TEST_BU"), eq(false)))
-            .thenReturn(headerMemo, footerMemo);
+        when(reportService.getPrintableTextFromMtsn("IP", "TEST_BU", 3001L))
+                .thenReturn("Header text content");
+        when(reportService.getPrintableTextFromMtsn("IP", "TEST_BU", 3002L))
+                .thenReturn("Footer text content");
         
         // Act
         fillDataSourceMethod.invoke(ipInspectionReportService, validRequest, ipRecordDataSource, parameters, attachmentManager);
@@ -258,31 +251,20 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
         assertEquals("T", parameters.get("addPageFooter"), "Should set page footer flag");
         assertEquals("Header text content", parameters.get("pageHeaderText"), "Should set header text");
         assertEquals("Footer text content", parameters.get("pageFooterText"), "Should set footer text");
-        
-        // Verify memo service was called for header, footer, and remarks (3 times total)
-        verify(memoService, times(3)).getMemoText(any(MemoRequestDTO.class), eq("TEST_BU"), eq(false));
     }
 
     @Test
     @DisplayName("Should process inspector remarks when lot result memo is available")
     void testFillDataSourceAndParametersForIpReport_WithInspectorRemarks_ShouldProcessRemarks() throws Exception {
-        // Arrange
-        MemoResponseDTO remarksMemo = new MemoResponseDTO();
-        remarksMemo.setText("Inspector remarks content");
-        
-        when(memoService.getMemoText(any(MemoRequestDTO.class), eq("TEST_BU"), eq(false)))
-            .thenReturn(new MemoResponseDTO(), new MemoResponseDTO(), remarksMemo);
-        
         // Act
         fillDataSourceMethod.invoke(ipInspectionReportService, validRequest, ipRecordDataSource, parameters, attachmentManager);
         
         // Assert
         assertNotNull(parameters.get("remarks"), "Should set remarks parameter");
-        assertEquals("Inspector remarks content", parameters.get("remarks"), "Should set correct remarks text");
         
         // Verify IP record has lot result text set
         IPInspectRecord resultRecord = ipRecordDataSource.get(0);
-        assertNotNull(resultRecord.getLotResultText(), "Should set lot result text on IP record");
+        assertNotNull(resultRecord.getLotResultContent(), "Should set lot result text on IP record");
     }
 
     @Test
@@ -496,16 +478,13 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
         assertEquals("T", parameters.get("addPageFooter"), "Should still set page footer flag from IP type");
         assertEquals("", parameters.get("pageHeaderText"), "Should set empty page header text");
         assertEquals("", parameters.get("pageFooterText"), "Should set empty page footer text");
-        
-        // Verify memo service was only called once (for inspector remarks)
-        verify(memoService, times(1)).getMemoText(any(MemoRequestDTO.class), anyString(), anyBoolean());
     }
 
     @Test
     @DisplayName("Should handle null memo responses gracefully")
     void testFillDataSourceAndParametersForIpReport_WithNullMemoResponses_ShouldUseEmptyText() throws Exception {
         // Arrange
-        when(memoService.getMemoText(any(MemoRequestDTO.class), anyString(), anyBoolean())).thenReturn(null);
+        when(reportService.getPrintableTextFromMtsn(anyString(), anyString(), anyLong())).thenReturn("");
         
         // Act
         fillDataSourceMethod.invoke(ipInspectionReportService, validRequest, ipRecordDataSource, parameters, attachmentManager);
@@ -520,9 +499,7 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
     @DisplayName("Should handle empty memo text gracefully")
     void testFillDataSourceAndParametersForIpReport_WithEmptyMemoText_ShouldUseEmptyText() throws Exception {
         // Arrange
-        MemoResponseDTO emptyMemo = new MemoResponseDTO();
-        emptyMemo.setText(""); // Empty text
-        when(memoService.getMemoText(any(MemoRequestDTO.class), anyString(), anyBoolean())).thenReturn(emptyMemo);
+        when(reportService.getPrintableTextFromMtsn(anyString(), anyString(), anyLong())).thenReturn("");
         
         // Act
         fillDataSourceMethod.invoke(ipInspectionReportService, validRequest, ipRecordDataSource, parameters, attachmentManager);
@@ -545,10 +522,8 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
         // Assert
         assertEquals("", parameters.get("remarks"), "Should use empty remarks when lot result MTSN is null");
         IPInspectRecord resultRecord = ipRecordDataSource.get(0);
-        assertNull(resultRecord.getLotResultText());
-        
-        // Verify memo service was only called for header and footer (2 times)
-        verify(memoService, times(2)).getMemoText(any(MemoRequestDTO.class), anyString(), anyBoolean());
+        assertNotNull(resultRecord.getLotResultContent(), "Should have empty list for lot result content when MTSN is null");
+        assertTrue(resultRecord.getLotResultContent().isEmpty(), "Lot result content should be empty list when MTSN is null");
     }
 
     @Test

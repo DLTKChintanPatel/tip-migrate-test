@@ -40,6 +40,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.URL;
 import java.sql.SQLException;
@@ -323,12 +324,21 @@ public class UtilService {
         return memoTextForReportDTOList;
     }
 
+    /**
+     * Extracts and converts an image from HTML image element source to BufferedImage.
+     * Supports both HTTP URLs (with timeout configurations) and base64 data URLs.
+     */
     public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
         BufferedImage image = null;
         String imageSrc = getImageSrcFromImageElement(htmlImageSource);
         if(imageSrc.startsWith("http")) {
             String url = imageSrc.replace(" ", "%20");
-            InputStream imageStream = new URL(url).openStream();
+            HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setRequestProperty("User-Agent", "TIP-QA-System/" + VersionInfoService.getApplicationVersion());
+            connection.setRequestProperty("Accept", "image/*");
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(10000);
+            InputStream imageStream = connection.getInputStream();
             image = ImageIO.read(imageStream);
         } else if(imageSrc.startsWith("data:image")) {
             String imageData = imageSrc.split(",")[1];

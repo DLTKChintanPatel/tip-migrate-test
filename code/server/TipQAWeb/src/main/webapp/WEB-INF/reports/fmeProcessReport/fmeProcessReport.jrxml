@@ -13,7 +13,7 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="fmeNumber" class="java.lang.String"/>
-	<parameter name="fmeApprovalComments" class="java.lang.String"/>
+	<parameter name="fmeApprovalCommentsContent" class="java.util.List"/>
 	<parameter name="fmeApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="java.util.ArrayList"/>
 	<parameter name="fmeIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -24,8 +24,8 @@
 	<parameter name="fmeTaskPlanDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="headerText" class="java.lang.String"/>
 	<parameter name="footerText" class="java.lang.String"/>
-	<parameter name="introText" class="java.lang.String"/>
-	<parameter name="closingText" class="java.lang.String"/>
+	<parameter name="introductionContent" class="java.util.List"/>
+	<parameter name="closingContent" class="java.util.List"/>
 	<parameter name="showGraphicHeader" class="java.lang.String">
 		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
 	</parameter>
@@ -86,9 +86,9 @@
 				<subreportExpression><![CDATA["fmeProcessReportHeaderSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="46" splitType="Stretch">
+		<band height="63" splitType="Stretch">
 			<subreport isUsingCache="true">
-				<reportElement positionType="Float" x="0" y="27" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+				<reportElement positionType="Float" x="0" y="44" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="identificationDataSegmentList">
@@ -97,14 +97,14 @@
 				<dataSourceExpression><![CDATA[$P{fmeIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["fmeIdentificationFullSubreport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="0" y="14" width="555" height="13" isRemoveLineWhenBlank="true" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
+			<subreport>
+				<reportElement x="0" y="14" width="555" height="30" isRemoveLineWhenBlank="true" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIntroMtsn}))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIntroMtsn}) && $P{introductionContent}!= null && !$P{introductionContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$P{introText}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{introductionContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="555" height="14" isRemoveLineWhenBlank="true" uuid="6b82ec75-8245-4003-b0db-a45088c97881">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAttention}))]]></printWhenExpression>
@@ -142,8 +142,8 @@
 				<reportElement positionType="Float" x="0" y="0" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="fmeApprovalComments">
-					<subreportParameterExpression><![CDATA[$P{fmeApprovalComments}]]></subreportParameterExpression>
+				<subreportParameter name="fmeApprovalCommentsContent">
+					<subreportParameterExpression><![CDATA[$P{fmeApprovalCommentsContent}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="fmeApprovalAttachments">
 					<subreportParameterExpression><![CDATA[$P{fmeApprovalAttachments}]]></subreportParameterExpression>
@@ -181,13 +181,13 @@
 			</subreport>
 		</band>
 		<band height="32">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<subreport>
 				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="554" height="30" isRemoveLineWhenBlank="true" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}) && $P{closingContent}!= null && !$P{closingContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{closingContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="50">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">

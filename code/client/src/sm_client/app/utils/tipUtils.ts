@@ -3,7 +3,7 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "./dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
@@ -205,8 +205,12 @@ export function isTraceableElement(element: string): boolean {
 
 export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
     elementList.forEach(element => {
-        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
-            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        if (!excludeDateConversionElementId?.includes(element.id)) {
+            if (element.elementType === "tippopupdatetime") {
+                params[element.bindValue] = dateToFrmtDateDetailedWithoutAmPm(params[element.bindValue]);
+            } else if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+                params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+            }
         }
     });
     return params;

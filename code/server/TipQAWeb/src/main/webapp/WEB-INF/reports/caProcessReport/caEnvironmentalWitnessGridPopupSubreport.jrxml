@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caEnvironmentalWitnessGridPopupSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5af5">
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="personnelId" class="java.lang.String"/>
+	<field name="firstname" class="java.lang.String"/>
+	<field name="lastname" class="java.lang.String"/>
+	<field name="deptNum" class="java.lang.String"/>
+	<field name="phoneNum" class="java.lang.String"/>
+	<field name="jobCode" class="java.lang.String"/>
+	<field name="jobCodeDesc" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<!-- Personnel ID Column -->
+			<staticText>
+				<reportElement x="2" y="1" width="80" height="20" uuid="cbbd1ce1-d3b3-4f5e-bd47-2d3c5236c9c6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Personnel ID]]></text>
+			</staticText>
+			<!-- First Name Column -->
+			<staticText>
+				<reportElement x="82" y="1" width="90" height="20" uuid="038fd9bc-85e0-493b-b353-6d5603ba2363">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[First Name]]></text>
+			</staticText>
+			<!-- Last Name Column -->
+			<staticText>
+				<reportElement x="172" y="1" width="90" height="20" uuid="038fd9bc-85e0-493b-b353-6d5603ba2364">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Last Name]]></text>
+			</staticText>
+			<!-- Department Number Column -->
+			<staticText>
+				<reportElement x="262" y="1" width="100" height="20" uuid="038fd9bc-85e0-493b-b353-6d5603ba2365">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Department Number]]></text>
+			</staticText>
+			<!-- Phone Number Column -->
+			<staticText>
+				<reportElement x="362" y="1" width="90" height="20" uuid="038fd9bc-85e0-493b-b353-6d5603ba2366">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Phone Number]]></text>
+			</staticText>
+			<!-- Job Code Column -->
+			<staticText>
+				<reportElement x="452" y="1" width="73" height="20" uuid="038fd9bc-85e0-493b-b353-6d5603ba2367">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Job Code]]></text>
+			</staticText>
+			<!-- Top border line -->
+			<line>
+				<reportElement x="0" y="0" width="525" height="1" uuid="9d548875-ce69-4341-ab66-741c56255526">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<!-- Left border line -->
+			<line>
+				<reportElement x="0" y="0" width="1" height="25" uuid="60da573b-1cd3-4231-b5c4-8aac13b6102d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<!-- Right border line -->
+			<line>
+				<reportElement x="525" y="0" width="1" height="25" uuid="475f11d0-3f07-4c49-a615-151b3cd849b3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<!-- Horizontal underlines below headers with tiny gaps -->
+			<line>
+				<reportElement x="2" y="22" width="78" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a03"/>
+			</line>
+			<line>
+				<reportElement x="84" y="22" width="86" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a04"/>
+			</line>
+			<line>
+				<reportElement x="174" y="22" width="86" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a05"/>
+			</line>
+			<line>
+				<reportElement x="264" y="22" width="96" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a06"/>
+			</line>
+			<line>
+				<reportElement x="364" y="22" width="86" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a07"/>
+			</line>
+			<line>
+				<reportElement x="454" y="22" width="71" height="1" uuid="8ec8fb3a-ea08-4541-aea6-2cfddefd5a08"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<!-- Personnel ID Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="2" y="2" width="80" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{personnelId}]]></textFieldExpression>
+			</textField>
+			<!-- First Name Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="82" y="2" width="90" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{firstname}]]></textFieldExpression>
+			</textField>
+			<!-- Last Name Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="172" y="2" width="90" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{lastname}]]></textFieldExpression>
+			</textField>
+			<!-- Department Number Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="262" y="2" width="100" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{deptNum}]]></textFieldExpression>
+			</textField>
+			<!-- Phone Number Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="362" y="2" width="90" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{phoneNum}]]></textFieldExpression>
+			</textField>
+			<!-- Job Code Data -->
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement x="452" y="2" width="73" height="20" uuid="d0c69c9d-ef92-46e4-95c1-400e954193e6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{jobCode} != null && !$F{jobCode}.trim().isEmpty() ? ($F{jobCodeDesc} != null && !$F{jobCodeDesc}.trim().isEmpty() ? $F{jobCode} + " - " + $F{jobCodeDesc} : $F{jobCode}) : ""]]></textFieldExpression>
+			</textField>
+			<!-- Left border line -->
+			<line>
+				<reportElement x="0" y="0" width="1" height="25" uuid="b8249fe8-20c5-4ec0-bf0c-8a62aa16be41">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<!-- Right border line -->
+			<line>
+				<reportElement x="525" y="0" width="1" height="25" uuid="b3df3776-9657-47dd-ac1b-f6f8c145906f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="5">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<line>
+				<reportElement x="0" y="0" width="525" height="1" uuid="8814afaf-4dc3-4ef0-b5fa-2bf2f85c2f68">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+		</band>
+	</pageFooter>
+</jasperReport>

@@ -1920,10 +1920,11 @@ public class TrainingManagementService {
                tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());
             }
             if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))){
-                if(!isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
+                if(!isNullorEmpty(tmPersonnelDTO.getPersonnelId()) || !isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
                     AcIds acIds = session == null? accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid())
                             : accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
                     if(!isNull(acIds)){
+                        acIds.setPersonnelId(!isNullorEmpty(tmPersonnelDTO.getPersonnelId())? tmPersonnelDTO.getPersonnelId() : acIds.getPersonnelId());
                         acIds.setFirstname(!isNullorEmpty(tmPersonnelDTO.getFirstname())? tmPersonnelDTO.getFirstname() : acIds.getFirstname());
                         acIds.setLastname(!isNullorEmpty(tmPersonnelDTO.getLastname())? tmPersonnelDTO.getLastname() : acIds.getLastname());
                         acIds.setFirstInitial(!isNullorEmpty(tmPersonnelDTO.getFirstInitial())? tmPersonnelDTO.getFirstInitial() : acIds.getFirstInitial());

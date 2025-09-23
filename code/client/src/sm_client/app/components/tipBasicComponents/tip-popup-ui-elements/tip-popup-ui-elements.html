@@ -511,7 +511,8 @@
 <ng-template #personnelIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i class="fa fa-ellipsis-v pull-right cell-findform"  
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+           *ngIf="element.gridPopup?.editable"
 		   (click)="openPersonnelIdFindForm(options.rowIndex)">
         </i>
     </div>
@@ -522,7 +523,8 @@
         <dx-text-box [value]="options.data.personnelId"  [inputAttr]="{'style': 'text-transform: lowercase'}"  
         	(onValueChanged)="onPersonnelIdValueChanged($event, options)" 
 		></dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+           *ngIf="element.gridPopup?.editable"
            (click)="openPersonnelIdFindForm(options.rowIndex)">
         </i>
     </div>
@@ -536,7 +538,8 @@
         <ng-template #jobCodeOnly>
             {{options.value | uppercase}}
         </ng-template>
-        <i class="fa fa-ellipsis-v pull-right cell-findform"  
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+           *ngIf="element.gridPopup?.editable"
 		   (click)="openJobCodeFindForm(options.rowIndex)">
         </i>
     </div>
@@ -547,7 +550,8 @@
         <dx-text-box [value]="options.data.jobCode"  [inputAttr]="{'style': 'text-transform: uppercase'}"  
         	(onValueChanged)="onJobCodeValueChanged($event, options)" 
 		></dx-text-box>
-        <i class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+           *ngIf="element.gridPopup?.editable"
            (click)="openJobCodeFindForm(options.rowIndex)">
         </i>
     </div>

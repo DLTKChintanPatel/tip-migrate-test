@@ -989,7 +989,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     canCreateCa (): boolean {
         return !(this.isScreenReadOnly() ||
-                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
                 lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
                 lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
                 lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||

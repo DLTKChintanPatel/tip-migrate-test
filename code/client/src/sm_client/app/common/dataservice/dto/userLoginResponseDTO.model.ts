@@ -62,5 +62,5 @@ export interface UserLoginResponseDTO extends BaseDTO {
     workOrderSerials?: string[];
     selectedSerialNums?: string[];
     hasLangObj?: boolean;
-
+    sessionId?: string;
 }

@@ -10,4 +10,5 @@ export class RiPoLineItemDTO {
     partGroup?: string;
     siteCode?: string;
     partRevision?: string;
+    compositeKey?: string;
 }

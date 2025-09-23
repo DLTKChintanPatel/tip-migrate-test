@@ -3180,10 +3180,12 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" SELECT FinalResults.*, COUNT(*) OVER() as TOTAL_COUNT FROM FinalResults ");
 
         // Add sorting logic
-
+        logger.debug("SORT DEBUG: sortOptions.size() = " + sortOptions.size());
+        
         if (!sortOptions.isEmpty()) {
             sb.append(" ORDER BY ");
             for (int i = 0; i < sortOptions.size(); i++) {
+                logger.debug("SORT DEBUG: Loop iteration " + i + " of " + sortOptions.size());
                 if (i > 0) {
                     sb.append(", ");
                 }
@@ -3198,6 +3200,15 @@ public class WorkOrderDAO extends BaseDAO {
                     selectoString = "UPPER(COALESCE(" + selectoString + ", ''))";
                 }
                 sb.append(selectoString).append(" ").append(sortOrder);
+                
+                // Add Oracle-specific NULL handling to match SQL Server behavior
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("ASC".equalsIgnoreCase(sortOrder)) {
+                        sb.append(" NULLS FIRST");  // Blanks first in ascending
+                    } else {
+                        sb.append(" NULLS LAST");   // Blanks last in descending  
+                    }
+                }
             }
         } else {
             sb.append(" ORDER BY G_WORK_ORDERS_PK DESC ");
