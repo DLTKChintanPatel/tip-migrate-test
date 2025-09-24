@@ -8,7 +8,7 @@ import { TipQaUiElement, TipQaUiElementId } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestDTO.model';
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
+import { convertDateBeforeSavingToDb, convertGridDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
 import lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -19,7 +19,7 @@ import { GridComponent } from '../grid/grid.component';
 import dxDataGrid, { ContentReadyEvent, RowClickEvent } from 'devextreme/ui/data_grid';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -34,6 +34,7 @@ import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../comm
 import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
+import { ExtendedNonconform, NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
 
 @Component({
     selector: 'tip-popup',
@@ -42,6 +43,7 @@ import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservi
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() moduleType: any;
+    @Input() tabName?: string;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
     @Output() onCancelClicked = new EventEmitter<void>();
     angularDataService: AngularDataService;
@@ -230,7 +232,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     "moduleName": this.moduleType,
                     "fromAuditTrail": fromAuditTrail,
                     "rStatus": "A",
-                    "lineNumber": this.lineNumber
+                    "lineNumber": this.lineNumber,
+                    "tabName": this.tabName
                 };
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
                     if (data.message) {
@@ -1048,9 +1051,14 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     private addGridDataToParams(params: any, elements: TipQaUiElement[]): void {
         elements.forEach(element => {
             if (element.gridPopup?.currentGridData && element.gridPopup?.resultsPropertyName) {
-                params[element.gridPopup.resultsPropertyName] = element.gridPopup.currentGridData;
+                // Convert date fields in grid data before adding to params using the utility function
+                const gridDataWithConvertedDates = convertGridDateBeforeSavingToDb(
+                    element.gridPopup.currentGridData,
+                    element.gridPopup.getGridColumns
+                );
+                params[element.gridPopup.resultsPropertyName] = gridDataWithConvertedDates;
             }
-            // Check subelements recursively
+            // Check subelements recursively (e.g., caEnvironmentalPopup)
             if (element.subElements?.length > 0) {
                 this.addGridDataToParams(params, element.subElements);
             }
@@ -1151,8 +1159,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         const transformations = element.gridPopup.fieldTransformations;
                         if (transformations && transformations[e.dataField]) {
                             e.row.data[e.dataField] = transformations[e.dataField](args.value);
+                            e.setValue(e.row.data[e.dataField]);
                         } else {
                             e.row.data[e.dataField] = args.value;
+                            e.setValue(args.value);
                         }
                         element.gridPopup.gridDataEdited = true;
                         element.gridPopup.saveDataDisable = false;

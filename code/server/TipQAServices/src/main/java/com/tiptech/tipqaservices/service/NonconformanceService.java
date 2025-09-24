@@ -76,6 +76,7 @@ import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
@@ -264,6 +265,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.logging.Level;
@@ -11990,31 +11992,219 @@ public class NonconformanceService {
     }
 
     public TipPopupRequestResponseDTO getNcGenericPop4Data(TipPopupRequestDTO request) {
-        /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
-        List<NcGenericPop1> ncGenericPop4List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
-                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
-                "ncsn", request.getModuleSn());
         TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
-        if (ListUtils.isListNullOrEmpty(ncGenericPop4List) && !request.isFromReport()) {
-            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
-            ncGenericPop4.setNcLetter(request.getLetter());
-            ncGenericPop4.setBusinessUnit(request.getBusinessUnit());
-            ncGenericPop4.setNcsn(request.getModuleSn());
-            ncGenericPop4List.add(ncGenericPop4);
-        } else if (ListUtils.isListNullOrEmpty(ncGenericPop4List)) {
-            NcGenericPop1 ncGenericPop4 = new NcGenericPop1();
-            ncGenericPop4List.add(ncGenericPop4);
+        List<NcGenericPop4DTO> ncGenericPop4List = new ArrayList<>();
+        
+        try {
+            // Step 1: Get NONCONFORM using NCSN and BU using existing DAO method
+            Long ncsn = request.getModuleSn();
+            String businessUnit = request.getBusinessUnit();
+            
+            Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
+            if (isNull(nonconform)) {
+                return createEmptyResponse(request);
+            }
+            
+            String status = nonconform.getNcStatus();
+            
+            // Step 2: Get all line, letter and defect codes from NCLINE table
+            List<Ncline> nclineList = nonconformanceDAO.getNclines(ncsn, businessUnit);
+            if (ListUtils.isListNullOrEmpty(nclineList)) {
+                return createEmptyResponse(request);
+            }
+            
+            // Step 3: Get all NC_GENERIC_POP1 records using NCSN
+            Map<String, Object> commonNcPopupDataFetchMap = tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request);
+            if (commonNcPopupDataFetchMap.containsKey("lineNumber")) {
+                Object value = commonNcPopupDataFetchMap.remove("lineNumber"); // remove old key
+                commonNcPopupDataFetchMap.put("ncLine", value);            // insert with new key
+            }
+            List<NcGenericPop1> allNcGenericPop1List = codeMaintenanceUtilDAO.getTipPopupData(NcGenericPop1.class,
+                    commonNcPopupDataFetchMap,
+                    "ncsn", ncsn);
+            
+            // Step 4: Process based on data availability in NCLINE_D
+            // First check if there's data in NCLINE_D, if yes use disposition/closure logic, otherwise use other logic
+            ncGenericPop4List = processNcGenericPop4Data(ncsn, businessUnit, allNcGenericPop1List, nclineList, request);
+            
+            // Handle empty results
+            if (ListUtils.isListNullOrEmpty(ncGenericPop4List)) {
+                return createEmptyResponse(request);
+            }
+            
+        } catch (Exception e) {
+            logger.error("Error in getNcGenericPop4Data: ", e);
+            response.setMessage(PropertyUtil.getString("ERROR_ENCOUNTERED"));
         }
+
         response.setNcGenericPop4List(ncGenericPop4List);
         return response;
+    }
+    
+    private TipPopupRequestResponseDTO createEmptyResponse(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        List<NcGenericPop4DTO> ncGenericPop4List = new ArrayList<>();
+        
+        if (!request.isFromReport()) {
+            NcGenericPop4DTO dto = new NcGenericPop4DTO();
+            dto.setNcLetter(request.getLetter());
+            dto.setBusinessUnit(request.getBusinessUnit());
+            dto.setNcsn(request.getModuleSn());
+            ncGenericPop4List.add(dto);
+        } else {
+            NcGenericPop4DTO dto = new NcGenericPop4DTO();
+            ncGenericPop4List.add(dto);
+        }
+        
+        response.setNcGenericPop4List(ncGenericPop4List);
+        return response;
+    }
+    
+    private List<NcGenericPop4DTO> processNcGenericPop4Data(Long ncsn, String businessUnit,
+                                                   List<NcGenericPop1> allNcGenericPop1List, 
+                                                   List<Ncline> nclineList, TipPopupRequestDTO request) {
+        List<NcGenericPop4DTO> result = new ArrayList<>();
+        
+        // Step 1: First check if there's data in NCLINE_D table
+        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
+        
+        if (!ListUtils.isListNullOrEmpty(nclineDList)) {
+            // NCLINE_D has data - use disposition/closure logic (match letter + line)
+            // For report generation, filter by request letter if specified
+            if (request.isFromReport() && !isNullorEmpty(request.getLetter())) {
+                nclineDList = nclineDList.stream()
+                        .filter(nclineD -> request.getLetter().equals(nclineD.getNcLetter()))
+                        .collect(Collectors.toList());
+            }
+            
+            boolean isRecordShowingFirstTime = false;
+            for (NclineD nclineD : nclineDList) {
+                // Get defect code from NCLINE table by matching letter
+                String defectCode = nclineList.stream()
+                        .filter(ncline -> nclineD.getNcLetter().equals(ncline.getNcLetter()))
+                        .findFirst()
+                        .map(Ncline::getDefectCode)
+                        .orElse(null);
+                
+                // Find matching NC_GENERIC_POP1 records by ncsn, letter and line
+                NcGenericPop4DTO dto = new NcGenericPop4DTO();
+                Optional<NcGenericPop1> foundPop1 = allNcGenericPop1List.stream()
+                        .filter(pop1 -> nclineD.getNcLetter().equals(pop1.getNcLetter()) &&
+                                ((pop1.getNcLine() == 0 && nclineD.getLineNumber() == 1) ||
+                                 (nclineD.getLineNumber() == pop1.getNcLine())))
+                        .findFirst();
+
+                boolean foundExistingRecord = foundPop1.isPresent();
+                if (foundExistingRecord) {
+                    copyProperties(foundPop1.get(), dto);
+                }
+                
+                // For reports, only add if we found existing NC_GENERIC_POP1 record
+                if (request.isFromReport() && !foundExistingRecord) {
+                    continue; // Skip this record for reports if no existing NC_GENERIC_POP1 found
+                }
+                
+                if (dto.getNcLine() == 0) {
+                    isRecordShowingFirstTime = true;
+                }
+                dto.setNcsn(ncsn);
+                dto.setBusinessUnit(nclineD.getBusinessUnit());
+                dto.setNcLetter(nclineD.getNcLetter());
+                dto.setNcLine(nclineD.getLineNumber());
+                dto.setCauseCode(nclineD.getCauseCode()); // Cause code from NCLINE_D
+                dto.setDefectCode(defectCode);
+                result.add(dto);
+            }
+            
+            // Only save new records for UI, not for reports
+            if (!request.isFromReport() && (isRecordShowingFirstTime || allNcGenericPop1List.isEmpty())) {
+                for (NcGenericPop4DTO ncGenericPop4DTO : result) {
+                    // Convert NcGenericPop4DTO back to NcGenericPop1 for saving
+                    NcGenericPop1 ncGenericPop1 = new NcGenericPop1();
+                    copyProperties(ncGenericPop4DTO, ncGenericPop1);
+                    codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop1);
+                    ncGenericPop4DTO.setNcGenericPop1Pk(ncGenericPop1.getNcGenericPop1Pk());
+                }
+            }
+            
+        } else {
+            // NCLINE_D is empty - use other tabs logic (match letter only, set line = 0)
+            // For report generation, filter by request letter if specified
+            List<Ncline> filteredNclineList = nclineList;
+            if (request.isFromReport() && !isNullorEmpty(request.getLetter())) {
+                filteredNclineList = nclineList.stream()
+                        .filter(ncline -> request.getLetter().equals(ncline.getNcLetter()))
+                        .toList();
+            }
+            
+            for (Ncline ncline : filteredNclineList) {
+                String causeCode = getCauseCodeByTab(request.getTabName(), ncsn, businessUnit, ncline.getNcLetter());
+                // Find matching NC_GENERIC_POP1 records by ncsn and letter only
+                NcGenericPop4DTO dto = new NcGenericPop4DTO();
+                Optional<NcGenericPop1> foundPop1 = allNcGenericPop1List.stream()
+                        .filter(pop1 -> ncline.getNcLetter().equals(pop1.getNcLetter()))
+                        .findFirst();
+
+                boolean foundExistingRecord = foundPop1.isPresent();
+                if (foundExistingRecord) {
+                    copyProperties(foundPop1.get(), dto);
+                }
+                
+                // For reports, only add if we found existing NC_GENERIC_POP1 record
+                if (request.isFromReport() && !foundExistingRecord) {
+                    continue; // Skip this record for reports if no existing NC_GENERIC_POP1 found
+                }
+                
+                dto.setNcsn(ncsn);
+                dto.setBusinessUnit(ncline.getBusinessUnit());
+                dto.setNcLetter(ncline.getNcLetter());
+                dto.setNcLine(0L); // Set line to 0 when looping on NCLINE
+                dto.setDefectCode(ncline.getDefectCode());
+                dto.setCauseCode(causeCode);
+                result.add(dto);
+            }
+        }
+
+        return result;
+    }
+
+    
+    private String getCauseCodeByTab(String tabName, Long ncsn, String businessUnit, String ncLetter) {
+        if ("Identification".equalsIgnoreCase(tabName) || "PreDisposition".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE table for Identification/PreDisposition tabs
+            Ncline ncline = nonconformanceDAO.getNcline(ncsn, ncLetter, businessUnit);
+            return ncline != null ? ncline.getCauseCode() : null;
+
+        } else if ("Disposition".equalsIgnoreCase(tabName) || "Closure".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE_D table for Disposition/Closure tabs
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
+            return nclineDList.stream()
+                    .filter(nclineD -> ncLetter.equals(nclineD.getNcLetter()))
+                    .findFirst()
+                    .map(NclineD::getCauseCode)
+                    .orElse(null);
+
+        } else if ("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE_C table for Cause/Corrective Action tab
+            List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncsn, businessUnit);
+            return nclineCList.stream()
+                    .filter(nclineC -> ncLetter.equals(nclineC.getNcLetter()))
+                    .findFirst()
+                    .map(NclineC::getCaCode) // CA_CODE field
+                    .orElse(null);
+        }
+        return null;
     }
 
     public BaseDTO saveNcGenericPop4Data(TipPopupRequestResponseDTO request) {
         /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
-        List<NcGenericPop1> ncGenericPop4List = request.getNcGenericPop4List();
+        List<NcGenericPop4DTO> ncGenericPop4List = request.getNcGenericPop4List();
 
-        for (NcGenericPop1 ncGenericPop4 : ncGenericPop4List) {
-            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop4);
+        for (NcGenericPop4DTO ncGenericPop4DTO : ncGenericPop4List) {
+            // Convert NcGenericPop4DTO back to NcGenericPop1 for saving
+            NcGenericPop1 ncGenericPop1 = new NcGenericPop1();
+            copyProperties(ncGenericPop4DTO, ncGenericPop1);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncGenericPop1);
         }
         return new BaseDTO();
     }

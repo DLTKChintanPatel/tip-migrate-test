@@ -36,7 +36,7 @@ public class NcCauseCaPrintDTO {
     private List<NcGenericPop13> ncGenericPop13List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
-    private List<NcGenericPop1> ncGenericPop4List; /// Application uses NC_GENERIC_POP1 table for NC Generic Popup 4
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public String getLetter() {
         return letter;
@@ -239,11 +239,11 @@ public class NcCauseCaPrintDTO {
         this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
     }
 
-    public List<NcGenericPop1> getNcGenericPop4List() {
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
         return ncGenericPop4List;
     }
 
-    public void setNcGenericPop4List(List<NcGenericPop1> ncGenericPop4List) {
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
         this.ncGenericPop4List = ncGenericPop4List;
     }
 }
