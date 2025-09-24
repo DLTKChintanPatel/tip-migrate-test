@@ -12380,3 +12380,5 @@ REPORTED_TO=Reported To
 DUPLICATE_WITNESS_WARNING=A duplicate Witness already exists in the database. Please re-enter.
 REPORTED_TO_JOB_CODE=Reported To Job Code
 SHRINK=Shrink
+PLEASE_ENTER_CA_TYPE=Please Enter CA Type
+DUPLICATE_NC_TYPE_TO_CA_TYPE_EXIST=A duplicate NC Type to CA type relation already exists in the database.
