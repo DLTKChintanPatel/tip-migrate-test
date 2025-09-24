@@ -147,7 +147,9 @@ public class DynamicReportService {
             } catch (NumberFormatException e) {
                 convertedWidth = 100;
             }
-            columnWidths.set(i, Math.max(convertedWidth, columnWidths.get(i)));
+            if (convertedWidth > 0) {
+                columnWidths.set(i, convertedWidth);
+             }
         }
 
 
