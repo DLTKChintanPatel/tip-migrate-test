@@ -1796,19 +1796,18 @@ public class ReportService {
         }
         MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
-        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
-        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+        return this.getPrintableMemoTextDtoFromText(memoResponse.getText());
     }
 
     public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
-        memoText = formatMemoTextForReport(memoText);
+        memoText = this.formatMemoTextForReport(memoText);
         String text = StringHelper.filterMemoTextForPdf(memoText);
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
     }
 
     public String formatMemoTextForReport(String text) {
         if (!isNull(text) && text.startsWith("{\\rtf1")) {
-            text = memoService.convertRTFToHTMLText(text);
+            text = MemoService.convertRTFToHTMLText(text);
             /*
                 ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
                 For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
