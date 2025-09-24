@@ -223,18 +223,18 @@ export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns:
 
     // Get grid columns to identify date and datetime fields
     const columns = getGridColumns(new Map()); // Pass empty language map since we only need column metadata
-    const dateFields = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime').map(col => col.dataField);
+    const dateColumns = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime');
 
-    if (dateFields.length === 0) {
+    if (dateColumns.length === 0) {
         return gridData;
     }
 
     // Convert date fields in each row
     return gridData.map(row => {
         const convertedRow = { ...row };
-        dateFields.forEach(dateField => {
-            if (convertedRow[dateField]) {
-                convertedRow[dateField] = dateField.dataType === 'datetime'? dateToFrmtDateDetailed(convertedRow[dateField]) : dateToFrmtDate(convertedRow[dateField]);
+        dateColumns.forEach(dateColumn => {
+            if (convertedRow[dateColumn.dataField]) {
+                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailed(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
             }
         });
         return convertedRow;
