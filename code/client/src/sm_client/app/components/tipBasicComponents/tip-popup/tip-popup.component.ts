@@ -1159,8 +1159,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                         const transformations = element.gridPopup.fieldTransformations;
                         if (transformations && transformations[e.dataField]) {
                             e.row.data[e.dataField] = transformations[e.dataField](args.value);
+                            e.setValue(e.row.data[e.dataField]);
                         } else {
                             e.row.data[e.dataField] = args.value;
+                            e.setValue(args.value);
                         }
                         element.gridPopup.gridDataEdited = true;
                         element.gridPopup.saveDataDisable = false;
@@ -1180,11 +1182,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     }
                 }
             };
-            
-            // Add onRowUpdating handler if configured in gridPopup
-            if (element.gridPopup?.onRowUpdating) {
-                gridConfig.onRowUpdating = element.gridPopup.onRowUpdating;
-            }
         }
         return gridConfig;
     }
