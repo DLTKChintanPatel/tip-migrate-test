@@ -138,6 +138,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
                 e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.type = args.value;
+                    e.row.data.isEdited = "T";
                     this.domain.relationDataEdited = true;
                     this.updateDesc(e.row.data);
                 };
@@ -192,21 +193,48 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         this.domain.relationDataEdited = false;
     }
 
-    saveRelationChanges() {
-        let params = {
-            "caTypeRelation": this.gridData,
-            "ncType":         this.domain.originalNcType.typeCode,
-            "businessUnit":   this.userData.businessUnit,
-        };
-        this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridData = data.caRelation;
-                this.isCreatingNewRelation = false;
-                this.domain.relationDataEdited = false;
+    isSaveInvalid() {
+        let error = false;
+        for (let i = 0; i < this.gridData.length; i++) {
+            if (!this.gridData[i].type) {
+                let warningMessage = this.getVariMessage("PLEASE_ENTER_CA_TYPE");
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                error = true;
+                break;
             }
-        });
+        }
+        if (!error) {
+            for (let i = 0; i < this.gridData.length && !error; i++) {
+                for (let j = 0; i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error; j++) {
+                    if (this.gridData[j].type == this.gridData[i].type) {
+                        let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_CA_TYPE_EXIST");
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        error = true;
+                        break;
+                    }
+                }
+            }
+        }
+        return error;
+    }
+
+    saveRelationChanges() {
+        if (!this.isSaveInvalid()) {
+            let params = {
+                "caTypeRelation": this.gridData,
+                "ncType":         this.domain.originalNcType.typeCode,
+                "businessUnit":   this.userData.businessUnit,
+            };
+            this.relationService.updateSaveRelationRecord(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridData = data.caRelation;
+                    this.isCreatingNewRelation = false;
+                    this.domain.relationDataEdited = false;
+                }
+            });
+        }
     }
 
     openDeleteRelationConfirmation() {
