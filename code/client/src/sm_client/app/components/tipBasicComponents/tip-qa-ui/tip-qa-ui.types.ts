@@ -31,7 +31,6 @@ export type TipPopupGrid = {
     personnelIdFieldMapping?: { [gridField: string]: string };
     jobCodeFieldMapping?: { [gridField: string]: string };
     pkFieldName?: string;
-    onRowUpdating?: (e: RowUpdatingEvent) => void;
     fieldTransformations?: {[fieldName: string]: (value: any) => any};
     fieldCssClasses?: {[fieldName: string]: string};
 };
