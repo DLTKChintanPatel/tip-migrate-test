@@ -8,6 +8,7 @@ import { CmTypeDomain } from "../../cmType.domain";
 import { CmTypeService } from "../../cmType.svc";
 import { CmTypeCommonController } from "../../cmTypeCommon.controller";
 import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegration.svc";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'cm-type-integration-integration',
@@ -15,7 +16,8 @@ import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegrat
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ],    
 })
 export class CmTypeIntegrationIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {

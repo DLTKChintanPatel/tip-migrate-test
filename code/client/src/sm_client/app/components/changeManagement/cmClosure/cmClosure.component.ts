@@ -10,7 +10,8 @@ import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
@@ -40,7 +41,9 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent
     ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

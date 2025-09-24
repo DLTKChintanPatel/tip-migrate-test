@@ -44,6 +44,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { getSnFromNumber } from "src/sm_client/app/utils/stringUtils";
@@ -86,14 +87,24 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
         FormsModule,
+        GridComponent,
         TipDownloadFileComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        TipInfoDrilldownComponent,
+        PartNumberFindFormComponent,
+        ReassigneeFindFormComponent,
+        DataSegmentFindFormComponent,
+        DmNumberFindFormComponent,
+        NonconformanceFindFormComponent,
+        CorrectiveActionFindFormComponent,
+        ComplaintFindFormComponent,
+        ChangeManagementFindFormComponent,
+        TipValidationTypeInfoComponent
     ],    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -1126,7 +1137,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.convertStateToRoute('app.changemanagement.cmtaskplan')]);
+        this.navigate(['/app/change-management/cmtaskplan']);
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1386,7 +1397,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn: number = getSnFromNumber(this.cmRecord.caNum);
-            this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState().name } });
+            this.navigate(['/app/corrective-action/identification'], { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
         }

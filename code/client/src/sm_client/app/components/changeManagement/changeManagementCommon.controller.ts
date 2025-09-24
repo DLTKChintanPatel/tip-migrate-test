@@ -91,7 +91,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
     
     isComingFromDifferentScreen(): boolean {
-        return !this.tipSharedService.stateInfoService.getPreviousState().includes('app.changemanagement');
+        return !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/change-management');
     }
 
     isHeaderScreen(): boolean {
@@ -114,25 +114,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.changemanagement.cmidentification')) {
+        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('/app/change-management/cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.router.navigate(['/app/changemanagement/cmidentification'], { queryParams: stateParams  });
+            this.navigate(['/app/change-management/cmidentification'], stateParams);
         }
     }
 
     navigateToProcessing(): void {
-        this.router.navigate(['/app/changemanagement/cmprocessing']);
+        this.navigate(['/app/change-management/cmprocessing']);
     }
 
     navigateToApproval(): void {
-        this.router.navigate(['/app/changemanagement/cmapprovals']);
+        this.navigate(['/app/change-management/cmapprovals']);
     }
 
     navigateToClosure(): void {
-        this.router.navigate(['/app/changemanagement/cmclosure']);
+        this.navigate(['/app/change-management/cmclosure']);
     }
 
     showCmTypeModal(): void {
@@ -1005,7 +1005,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     isGoingToIdentificationToCreate(goingToState: string): boolean {
-        return goingToState.includes( "app.changemanagement.cmidentification") && this.domain.isCmCreating;
+        return goingToState.includes( "/app/change-management/cmidentification") && this.domain.isCmCreating;
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
@@ -1029,7 +1029,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 }
                 super.cleanup(eventType, transitionInfo);
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState );
-                if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "app.changemanagement" ) || goingToState.includes( "app.changemanagement.cmlist" ) )
+                if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "/app/change-management" ) || goingToState.includes( "/app/change-management/list" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockCm( this.getRecordLockedInCurrentSession() );
                 }

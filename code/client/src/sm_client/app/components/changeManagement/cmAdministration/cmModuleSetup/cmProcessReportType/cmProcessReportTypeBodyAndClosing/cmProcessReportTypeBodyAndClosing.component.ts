@@ -11,6 +11,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import {
     TipZoomMemoFormComponent,
@@ -22,10 +23,11 @@ import {
     templateUrl: './cmProcessReportTypeBodyAndClosing.html',
     standalone: true,
     imports: [
-    TipZoomMemoFormComponent,
-    FormsModule,
-    DxHtmlEditorModule
-  ]
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        TipZoomMemoFormComponent
+    ]
 })
 export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService;

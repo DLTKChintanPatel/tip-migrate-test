@@ -29,7 +29,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ],
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;
@@ -42,7 +42,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.cmtype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/cmtype")) {
             this.domain.clear();
         }
         this.activate();
@@ -56,7 +56,7 @@ export class CmTypeComponent extends CmTypeCommonController implements OnInit, O
     
     activate(): void {
         super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.cmtype.cmtypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/cmtype/cmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }

@@ -60,11 +60,15 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipTaskPlanCommonComponent,
+        DmTaskCodeFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -1033,7 +1037,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.router.navigate([this.convertStateToRoute('app.changemanagement.cmprocessing')]);
+            this.navigate(['/app/change-management/cmprocessing']);
         });
     }
 

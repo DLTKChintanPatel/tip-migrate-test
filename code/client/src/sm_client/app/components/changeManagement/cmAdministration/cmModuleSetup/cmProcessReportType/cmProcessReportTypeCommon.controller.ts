@@ -46,19 +46,19 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypelist']);
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypegeneral']);
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypeintroduction']);
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/cmprocessreporttype/cmprocessreporttypebodyandclosing']);
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypebodyandclosing']);
     }
 
     loadCmProcessReportTypeMemoText(memoType, mtsn) {
@@ -133,9 +133,9 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.cmprocessreporttype.cmprocessreporttypeintroduction',
-            'app.cmprocessreporttype.cmprocessreporttypegeneral',
-            'app.cmprocessreporttype.cmprocessreporttypebodyandclosing'
+            '/app/cmprocessreporttype/cmprocessreporttypeintroduction',
+            '/app/cmprocessreporttype/cmprocessreporttypegeneral',
+            '/app/cmprocessreporttype/cmprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

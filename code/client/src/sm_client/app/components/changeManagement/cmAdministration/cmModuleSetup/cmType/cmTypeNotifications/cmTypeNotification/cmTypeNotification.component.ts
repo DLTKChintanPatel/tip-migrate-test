@@ -11,6 +11,7 @@ import { CmTypeDomain } from "../../cmType.domain";
 import { CmTypeService } from "../../cmType.svc";
 import { CmTypeCommonController } from "../../cmTypeCommon.controller";
 import { CmTypeNotificationService } from "./cmTypeNotification.svc";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'cm-type-notifications-notification',
@@ -18,7 +19,9 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
     ],    
 })
 export class CmTypeNotificationComponent extends CmTypeCommonController implements OnInit, OnDestroy {

@@ -48,9 +48,12 @@ interface CmApprovalsData extends CmData {
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
     ],    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

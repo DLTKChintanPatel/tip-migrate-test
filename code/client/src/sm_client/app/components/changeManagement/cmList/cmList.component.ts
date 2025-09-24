@@ -22,6 +22,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { ChangeManagementDomain } from "../changeManagement.domain";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -29,9 +30,13 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
 @Component({
     templateUrl: './cmList.html',
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'cm-list',
-    
+    imports: [
+        CommonModule,
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        GridComponent
+    ],
+    selector: 'cm-list'
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

@@ -1,5 +1,5 @@
 'use strict';
-import { RouterModule, Router } from '@angular/router';
+import { RouterModule, RouterOutlet, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,6 +22,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     imports: [
         CommonModule,
         RouterModule,
+        RouterOutlet,
         FormsModule
     ],    
   })

@@ -66,11 +66,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.router.navigate(['/app/cmtype/cmtypeactivation']);
+        this.navigate(['/app/cmtype/cmtypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.router.navigate(['/app/cmtype/cmtypelist']);
+        this.navigate(['/app/cmtype/cmtypelist']);
     }
     
     focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {
@@ -91,7 +91,7 @@ export class CmTypeCommonController extends BaseComponentController {
         if (notificationTabList.indexOf(this.name) != -1 || relationTabList.indexOf(this.name) != -1 || this.name == "cmTypeUiConfig") {
             shouldPreventStateChange = this.domain.recordEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmtypeintegration.cmtypeintegrationintegration', 'app.cmtype.cmtypeintegration.cmtypemoduleintegration', 'app.cmtype.cmtypevalidation', 'app.cmtype.cmtypevoidrevisionreassign', 'app.cmtype.cmtypecomments' ];
+            let allowedState = [ '/app/cmtype/cmtypeactivation', '/app/cmtype/cmtypeintegration/cmtypeintegrationintegration', '/app/cmtype/cmtypeintegration/cmtypemoduleintegration', '/app/cmtype/cmtypevalidation', '/app/cmtype/cmtypevoidrevisionreassign', '/app/cmtype/cmtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
         }
         return shouldPreventStateChange;

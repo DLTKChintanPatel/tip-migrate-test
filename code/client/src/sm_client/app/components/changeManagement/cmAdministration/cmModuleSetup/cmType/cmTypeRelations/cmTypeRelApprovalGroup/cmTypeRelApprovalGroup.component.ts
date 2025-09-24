@@ -25,6 +25,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { Router } from '@angular/router';
+import { DxTextBoxModule } from "devextreme-angular";
 
 @Component({
     selector: 'cm-type-rel-approval-group',
@@ -33,7 +34,10 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DxTextBoxModule,
+        LocationFindFormComponent,
+        ReassigneeFindFormComponent
     ],    
 })
 export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
