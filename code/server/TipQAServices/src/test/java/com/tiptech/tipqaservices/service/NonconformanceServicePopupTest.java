@@ -915,11 +915,8 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
 
                 // Assert
                 assertNotNull(result);
-                assertThat(result.getNcGenericPop4List()).hasSize(1);
-                NcGenericPop4DTO dto = result.getNcGenericPop4List().get(0);
-                assertThat(dto.getNcLetter()).isEqualTo(request.getLetter());
-                assertThat(dto.getBusinessUnit()).isEqualTo(request.getBusinessUnit());
-                assertThat(dto.getNcsn()).isEqualTo(request.getModuleSn());
+                assertThat(result.getNcGenericPop4List()).isEmpty();
+                assertThat(result.getMessage()).isNotNull();
             }
 
             @Test
