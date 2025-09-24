@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncGenPopup4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="10" bottomMargin="10" uuid="59025eae-9445-4995-9a71-483927172ef4">
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<field name="defectCode" class="java.lang.String"/>
 	<field name="ncLetter" class="java.lang.String"/>
-	<field name="ncLine" class="java.lang.String"/>
+	<field name="ncLine" class="java.lang.Long"/>
 	<field name="causeCode" class="java.lang.String"/>
 	<field name="operIdRemove" class="java.lang.String"/>
 	<field name="operIdFailure" class="java.lang.String"/>
@@ -20,16 +21,19 @@
 	<background>
 		<band splitType="Stretch"/>
 	</background>
-	<title>
-		<band height="100" splitType="Stretch">
+	<detail>
+		<band height="100" splitType="Immediate">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="3" y="3" width="28" height="20" uuid="eb432999-d511-4a9c-938d-64c1f0feb7c7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Letter]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="31" y="3" width="40" height="20" uuid="fbd132c8-d503-4cf9-aec9-379587b3c097">
+				<reportElement x="35" y="3" width="40" height="20" uuid="fbd132c8-d503-4cf9-aec9-379587b3c097">
 					<printWhenExpression><![CDATA[new Boolean($F{ncLetter} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
@@ -38,6 +42,9 @@
 				<reportElement stretchType="ElementGroupHeight" x="91" y="3" width="28" height="20" uuid="d3fd0481-e99a-4472-ba45-9902932bb057">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<textField>
@@ -50,16 +57,20 @@
 				<reportElement stretchType="ElementGroupHeight" x="19" y="24" width="62" height="20" uuid="969e3af8-a26e-4f03-a6c8-c56f491960da">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Defect Code]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="81" y="24" width="58" height="20" uuid="2eb0191f-3d1a-4542-97fe-41524d1d5a2a">
+				<reportElement x="81" y="24" width="68" height="20" uuid="2eb0191f-3d1a-4542-97fe-41524d1d5a2a">
 					<printWhenExpression><![CDATA[new Boolean($F{defectCode} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{defectCode}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="215" y="24" width="66" height="20" uuid="5d224f21-4bac-4572-ad20-510d35375a1b">
+				<reportElement x="217" y="24" width="74" height="20" uuid="5d224f21-4bac-4572-ad20-510d35375a1b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{causeCode} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
@@ -68,6 +79,9 @@
 				<reportElement stretchType="ElementGroupHeight" x="153" y="24" width="62" height="20" uuid="a9c275fb-f4f8-46db-ae26-8fcc6975652f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Cause Code]]></text>
 			</staticText>
 			<textField>
@@ -80,6 +94,9 @@
 				<reportElement stretchType="ElementGroupHeight" x="292" y="24" width="88" height="20" uuid="2d93cd9d-b120-4c1e-b0dd-547fae1df13e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Operator Stamp 1]]></text>
 			</staticText>
 			<textField>
@@ -92,10 +109,14 @@
 				<reportElement stretchType="ElementGroupHeight" x="471" y="24" width="42" height="20" uuid="c3dfc55e-21d6-4993-84b3-4ea03e00d210">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Hours 1]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="108" y="45" width="72" height="20" uuid="4f2ae40c-ac99-49cb-85d8-41363c1b8514">
+				<reportElement x="110" y="45" width="76" height="20" uuid="4f2ae40c-ac99-49cb-85d8-41363c1b8514">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{operIdFailure} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{operIdFailure}]]></textFieldExpression>
@@ -104,6 +125,9 @@
 				<reportElement stretchType="ElementGroupHeight" x="19" y="45" width="88" height="20" uuid="b858342f-76ca-46a9-bac0-c2eac91f5ecb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Operator Stamp 2]]></text>
 			</staticText>
 			<textField>
@@ -116,12 +140,18 @@
 				<reportElement stretchType="ElementGroupHeight" x="190" y="45" width="42" height="20" uuid="f73b09c8-80cf-4e64-9b79-1486983ef4d7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Hours 2]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="303" y="45" width="88" height="20" uuid="5060aa1a-8a59-4253-bc7e-0b522278828f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Operator Stamp 3]]></text>
 			</staticText>
 			<textField>
@@ -134,6 +164,9 @@
 				<reportElement stretchType="ElementGroupHeight" x="484" y="45" width="42" height="20" uuid="bf6b6373-dafc-4fc0-9d74-e03dd2b144c1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Hours 3]]></text>
 			</staticText>
 			<textField>
@@ -152,32 +185,41 @@
 				<reportElement stretchType="ElementGroupHeight" x="19" y="66" width="62" height="20" uuid="ee030462-5a9c-46ce-9b7c-0271167c206a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Total Hours]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="231" y="66" width="50" height="20" uuid="1a679b8f-fd47-411a-b19b-a4968d86f41c">
+				<reportElement x="232" y="66" width="60" height="20" uuid="1a679b8f-fd47-411a-b19b-a4968d86f41c">
 					<printWhenExpression><![CDATA[new Boolean($F{qualIdFailure} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{qualIdFailure}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="161" y="66" width="70" height="20" uuid="1af14960-5ae6-4e44-87c1-48a967ac16a3">
+				<reportElement stretchType="ElementGroupHeight" x="151" y="66" width="80" height="20" uuid="1af14960-5ae6-4e44-87c1-48a967ac16a3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Quality Stamp]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="302" y="66" width="58" height="20" uuid="fd2be710-bed7-41b4-8863-13ff4a2e3460">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
 				<text><![CDATA[Close Date]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="360" y="66" width="80" height="20" uuid="9d1e5ed4-7eee-48ee-b447-39d54e29d67f">
+				<reportElement x="360" y="66" width="216" height="20" uuid="9d1e5ed4-7eee-48ee-b447-39d54e29d67f">
 					<printWhenExpression><![CDATA[new Boolean($F{qualDateFailure} !=null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{qualDateFailure}]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
+	</detail>
 </jasperReport>
