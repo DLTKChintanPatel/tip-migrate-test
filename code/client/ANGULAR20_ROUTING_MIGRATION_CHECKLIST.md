@@ -19,24 +19,20 @@
 - **Remove**: `convertStateToRoute` function from components (except `baseComponentController`)
 - **Keep**: Only the `convertStateToRoute` function in `baseComponentController`
 
-### 5. Remove unused state.ts files
-- **Action**: Remove `state.ts` files associated with components if no usage found
-- **Check**: Verify no references exist before deletion
-
-### 6. Replace legacy state URLs with mapped route URLs
+### 5. Replace legacy state URLs with mapped route URLs
 - **Context**: Replace old state-based URLs (e.g., `app.sourceinspection.sourcenccriteriaselect`) with mapped route URLs
 - **Reference**: Check `stateToRouteMap` under navigation service for correct mappings
 - **Example**: Replace `app.sourceinspection.sourcenccriteriaselect` with `/app/source-inspection/sourcenccriteriaselect`
 - **Validation**: For `this.navigate` calls with raw URLs like `/app/source-inspection/sourcenccriteriaselect`, verify the URL exists in `stateToRouteMap`
 - **Action**: If URL not found in `stateToRouteMap`, research and find the appropriate correct URL
 
-### 7. Replace state URLs in conditional statements and comparisons
+### 6. Replace state URLs in conditional statements and comparisons
 - **Context**: Replace state-based URLs in conditional statements with mapped route URLs
 - **Reference**: Check `stateToRouteMap` under navigation service for correct mappings
 - **Example**: Replace `this.siState == "app.sourceinspection.sourcenccriteriaselect"` with `this.siState == "/app/source-inspection/sourcenccriteriaselect"`
 - **Action**: Find all state URL comparisons and replace with corresponding route URLs from `stateToRouteMap`
 
-### 8. Verify and add missing routes to app-routing.module.ts
+### 7. Verify and add missing routes to app-routing.module.ts
 - **Context**: After completing all changes, verify that all URLs found in components exist in the routes under `app-routing.module.ts`
 - **Action**: If any URL does not exist in the routes, add the correct route with the correct component
 - **Example**: The URL `/app/source-inspection/sourcenccriteriaselect` does not have any route in `app-routing.module.ts` and needs to be added
@@ -201,15 +197,14 @@ This checklist applies to all Angular components that use routing, particularly:
 2. Search for `queryParams:` usage
 3. Search for `navigate` calls inside `subscribeToEventQueueService`
 4. Search for `convertStateToRoute` function definitions (remove except from baseComponentController)
-5. Search for unused `state.ts` files and remove if no references found
-6. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
-7. Search for state URL comparisons in conditional statements and replace with route URLs
-8. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
-9. **CRITICAL**: Check URLs in conditional statements (e.g., `this.siState == "/app/..."`)
+5. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
+6. Search for state URL comparisons in conditional statements and replace with route URLs
+7. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
+8. **CRITICAL**: Check URLs in conditional statements (e.g., `this.siState == "/app/..."`)
    - Search for: `this\.siState\s*(==|!=)\s*['\"].*['\"]`
    - These URLs are also used for navigation but may be missed in direct navigate() calls
    - Verify all conditional URLs exist in app-routing.module.ts
-10. Verify all URLs in components exist as routes in `app-routing.module.ts`
-11. Add missing routes to `app-routing.module.ts` with correct component mappings
-12. Test navigation functionality after changes
-13. Verify query parameters are properly passed and received
+9. Verify all URLs in components exist as routes in `app-routing.module.ts`
+10. Add missing routes to `app-routing.module.ts` with correct component mappings
+11. Test navigation functionality after changes
+12. Verify query parameters are properly passed and received
