@@ -38,7 +38,7 @@ public class RskProcessingReportDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRiskCompleted;
-    private String processingText;
+    private List<MemoTextForReportDTO> processingTextContent;
 
     private List<DataSegmentForReportDTO> dataSegmentList;
 
@@ -130,12 +130,12 @@ public class RskProcessingReportDTO {
         this.dateRiskCompleted = dateRiskCompleted;
     }
 
-    public String getProcessingText() {
-        return processingText;
+    public List<MemoTextForReportDTO> getProcessingTextContent() {
+        return processingTextContent;
     }
 
-    public void setProcessingText(String processingText) {
-        this.processingText = processingText;
+    public void setProcessingTextContent(List<MemoTextForReportDTO> processingTextContent) {
+        this.processingTextContent = processingTextContent;
     }
 
     public List<DataSegmentForReportDTO> getDataSegmentList() {
