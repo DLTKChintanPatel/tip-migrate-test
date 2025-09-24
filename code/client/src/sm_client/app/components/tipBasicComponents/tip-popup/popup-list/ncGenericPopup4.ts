@@ -11,7 +11,7 @@ export const ncGenericPopup4: TipPopupUiElement = {
     "elements": [],
 
     prepareElements(self: TipPopupComponent) {
-        let dataSource = {"ncsn": self.moduleSn};
+        let dataSource = self;
         
         this.elements = [
             {
@@ -21,7 +21,7 @@ export const ncGenericPopup4: TipPopupUiElement = {
                 "isVisible": true,
                 "isReadOnly": true,
                 "dataSource": dataSource,
-                "bindValue": "ncsn",
+                "bindValue": "moduleSn",
                 "cssClass": "col-sm-2 tip-pop-up-box-2 form-control",
                 "cssClassLabel": "col-sm-2",
                 "cssClassParent": "col-sm-12 tip-pop-up-parent-div form-inline",
