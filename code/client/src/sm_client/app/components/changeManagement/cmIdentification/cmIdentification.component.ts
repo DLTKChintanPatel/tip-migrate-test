@@ -8,7 +8,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -72,7 +73,9 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
-        TipQaUiComponent
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
     ]
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -10,6 +10,8 @@ import { CmTypeCommonController } from '../../cmTypeCommon.controller';
 import { CmTypeEscalationService } from './cmTypeEscalation.svc';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
+import { ValidateNumber } from "src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive";
 
 @Component({
     selector: 'cm-type-notifications-escalation',
@@ -17,7 +19,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective,
+        ValidateNumber
     ],    
 })
 export class CmTypeEscalationComponent extends CmTypeCommonController implements OnInit, OnDestroy {

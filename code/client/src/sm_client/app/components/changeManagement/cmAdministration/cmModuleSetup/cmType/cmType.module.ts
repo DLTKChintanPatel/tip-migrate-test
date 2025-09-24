@@ -14,7 +14,6 @@ import { CmTypeVoidRevisionReassignModule } from "./cmTypeVoidRevisionReassign/c
 import { CmTypeRelationsModule } from "./cmTypeRelations/cmTypeRelations.module";
 import { CmTypeNotificationsModule } from "./cmtypenotifications/cmTypeNotifications.module";
 import { CmTypeCommentsModule } from "./cmTypeComments/cmTypeComments.module";
-import { CmTypeComponent } from "./cmType.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -34,8 +33,7 @@ import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
         CmTypeCommentsModule,
         CmTypeUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        CmTypeComponent
+        RouterModule
     ],
 })
 export class CmTypeModule { }

@@ -24,6 +24,7 @@ import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/dom
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
 import { Router } from '@angular/router';
+import { DxTextBoxModule } from "devextreme-angular";
 
 @Component({
     selector: 'cm-type-rel-task-plan-template',
@@ -33,7 +34,8 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule,
-        TaskPlanTemplateFindFormComponent
+        TaskPlanTemplateFindFormComponent,
+        DxTextBoxModule
     ],    
 })
 export class CmTypeRelTaskPlanTemplateComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

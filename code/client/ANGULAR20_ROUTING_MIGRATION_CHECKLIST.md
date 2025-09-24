@@ -193,7 +193,6 @@ if (this.siState == "/app/source-inspection/sourcenccriteriaselect") {
 
 ## Components to Update
 This checklist applies to all Angular components that use routing, particularly:
-- All CH (Complaint Handling) module components
 - Components using `router.navigate`
 - Components with `navigate` calls inside `subscribeToEventQueueService` events
 

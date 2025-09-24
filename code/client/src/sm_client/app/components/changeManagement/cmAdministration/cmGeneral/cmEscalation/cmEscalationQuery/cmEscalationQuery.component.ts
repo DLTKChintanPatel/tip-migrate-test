@@ -15,7 +15,7 @@ import * as lodash from 'lodash';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -26,13 +26,13 @@ import { Router } from '@angular/router';
 	templateUrl: './cmEscalationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ],
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipDateFieldComponent
+    ],
     
   })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -74,7 +74,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.domain.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     }

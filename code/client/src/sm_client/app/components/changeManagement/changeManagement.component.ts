@@ -72,7 +72,12 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipAttachmentBarComponent,
         TipDownloadFileComponent,
-        CmSubscriptionComponent
+        CmSubscriptionComponent,
+        DmDocumentFindFormComponent,
+        MfgPlanFindFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        TipLinkedCaCreationPromptComponent
     ],    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -446,7 +451,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.router.navigate([this.convertStateToRoute('app.changemanagement.cmlist')]);
+                    this.navigate(['/app/change-management/list']);
                 }
             }
         });
@@ -731,7 +736,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.router.navigate([this.convertStateToRoute('app.changemanagement.cmlist')]);
+                this.navigate(['/app/change-management/list']);
             }
         });
     }
