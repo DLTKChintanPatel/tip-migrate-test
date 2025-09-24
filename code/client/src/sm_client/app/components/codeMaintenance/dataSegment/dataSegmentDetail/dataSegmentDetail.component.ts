@@ -1217,7 +1217,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 return;
             }
         }
-        
+
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if (data.message) {
@@ -2457,7 +2457,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     private hasDuplicatesInDropdownOptions(array: string[]): boolean {
       const trimmedArray = array.map(item => item.trim()).filter(item => item.length > 0);
       const seen = new Set<string>();
- 
+
       for (const item of trimmedArray) {
           if (seen.has(item)) {
               return true;
@@ -2466,4 +2466,32 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
       }
       return false;
   }
+
+    validateDefaultRadioGroupOption(): void {
+        if (this.selectedElementType?.id === 'radiogroup' &&
+            this.segmentRecord.defaultSelectedOption &&
+            this.segmentRecord.radioGroupOptions) {
+
+            const radioOptions = this.segmentRecord.radioGroupOptions.split(',')
+                .map(opt => opt.trim())
+                .filter(opt => opt !== '');
+            const defaultOption = this.segmentRecord.defaultSelectedOption.trim();
+
+            // Case-insensitive comparison to handle potential case mismatches
+            const defaultOptionLower = defaultOption.toLowerCase();
+            const radioOptionsLower = radioOptions.map(opt => opt.toLowerCase());
+
+            if (defaultOption && !radioOptionsLower.includes(defaultOptionLower)) {
+                this.warningMessage = 'Default Radio Group Option value "' + defaultOption + '" does not exist in Radio Group Options. Please ensure the default option is included in the comma-separated list.';
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        const defaultRadioField = document.getElementById('dataSegmentDetail5') as HTMLInputElement;
+                        if (defaultRadioField) {
+                            defaultRadioField.focus();
+                        }
+                    }, 100);
+                });
+            }
+        }
+    }
 }
