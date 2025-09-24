@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
@@ -15,7 +16,7 @@ public class CmClosureReportDTO {
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateRev;
     private long revision;
-    private String closCom;
+    private List<MemoTextForReportDTO> closCom;
     private String attachment;
     private String revisedBy;
     private String cmDocumentCompleted;
@@ -37,11 +38,11 @@ public class CmClosureReportDTO {
         this.revision = revision;
     }
 
-    public String getClosCom() {
+    public List<MemoTextForReportDTO> getClosCom() {
         return closCom;
     }
 
-    public void setClosCom(String closCom) {
+    public void setClosCom(List<MemoTextForReportDTO> closCom) {
         this.closCom = closCom;
     }
 
