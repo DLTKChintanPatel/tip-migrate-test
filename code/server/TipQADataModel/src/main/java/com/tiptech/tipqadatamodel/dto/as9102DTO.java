@@ -33,8 +33,8 @@ public class as9102DTO {
     private String businessUnit;
     private String receiverNum;
     private String originatingBusinessUnit;
-
     private Long faiScopeMtsn;
+    private long faiScopeAttachGrp;
 
     public as9102DTO() {
     }
@@ -284,5 +284,13 @@ public class as9102DTO {
 
     public void setFaiScopeMtsn(Long faiScopeMtsn) {
         this.faiScopeMtsn = faiScopeMtsn;
+    }
+
+    public long getFaiScopeAttachGrp() {
+        return faiScopeAttachGrp;
+    }
+
+    public void setFaiScopeAttachGrp(long faiScopeAttachGrp) {
+        this.faiScopeAttachGrp = faiScopeAttachGrp;
     }
 }

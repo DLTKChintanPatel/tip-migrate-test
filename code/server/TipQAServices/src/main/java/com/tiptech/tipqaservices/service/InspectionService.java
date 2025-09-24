@@ -7267,9 +7267,17 @@ public class InspectionService {
             ipTypeObj = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         }
 
-        if (printAttach && !isNull(ipRecord) && ipRecord.getAttachmentGrp() > 0) {
-            AttachmentRequestDTO attachReq = new AttachmentRequestDTO("IP", "A", ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit());
-            reportService.getAttachmentList(attachMgr, attachReq, true);
+        if (printAttach) {
+            if (!isNull(ipRecord) && ipRecord.getAttachmentGrp() > 0) {
+                AttachmentRequestDTO attachReq = new AttachmentRequestDTO("IP", "A",
+                        ipRecord.getAttachmentGrp(), ipRecord.getBusinessUnit());
+                reportService.getAttachmentList(attachMgr, attachReq, true);
+            }
+            if (rec.getFaiScopeAttachGrp() > 0) {
+                AttachmentRequestDTO attachReq = new AttachmentRequestDTO("IP", "A",
+                        rec.getFaiScopeAttachGrp(), rec.getBusinessUnit());
+                reportService.getAttachmentList(attachMgr, attachReq, true);
+            }
         }
 
         Map<String, Object> parameters = new HashMap<>();

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="550" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtProcessMeasureCriteriaSubReport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="5" bottomMargin="5" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.420000000000004"/>
 	<property name="ireport.x" value="107"/>
@@ -43,47 +43,78 @@
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="critType" class="java.lang.String"/>
-	<field name="instructionText" class="java.lang.String"/>
-	<field name="resultText" class="java.lang.String"/>
 	<field name="measureList" class="java.util.ArrayList"/>
+	<field name="instructionContent" class="java.util.List"/>
+	<field name="resultContent" class="java.util.List"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="32" splitType="Stretch">
+		<band height="25" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<rectangle>
-				<reportElement x="24" y="6" width="492" height="20" backcolor="#CCCCCC" uuid="e8b640d2-699a-47b4-b91f-51fdfbca4c05"/>
+				<reportElement x="20" y="0" width="515" height="25" backcolor="#CCCCCC" uuid="e8b640d2-699a-47b4-b91f-51fdfbca4c05">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="32" y="10" width="67" height="16" uuid="f8ab0141-78fb-45d8-8f84-a851239409fb"/>
+				<reportElement x="25" y="2" width="65" height="20" uuid="f8ab0141-78fb-45d8-8f84-a851239409fb">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11" isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[Criteria Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="208" y="10" width="94" height="16" uuid="f4b960fd-3196-43e0-b318-dd522c2b02e8"/>
+				<reportElement x="195" y="2" width="95" height="20" uuid="f4b960fd-3196-43e0-b318-dd522c2b02e8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11" isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[Criteria Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="102" y="10" width="99" height="16" uuid="4f58fac0-248a-4a51-a66a-0e74ea92b76f"/>
+				<reportElement x="90" y="2" width="100" height="20" uuid="4f58fac0-248a-4a51-a66a-0e74ea92b76f">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="308" y="10" width="79" height="15" uuid="f24d85a0-5af1-405b-b917-e39e387629a0"/>
+				<reportElement x="290" y="2" width="90" height="20" uuid="f24d85a0-5af1-405b-b917-e39e387629a0">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{critRev}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="396" y="10" width="108" height="15" uuid="6576adea-6286-4534-9027-ebfee98cb8da"/>
+				<reportElement x="385" y="2" width="145" height="20" uuid="6576adea-6286-4534-9027-ebfee98cb8da">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11"/>
 				</textElement>
@@ -208,37 +239,55 @@
 				<textFieldExpression><![CDATA[$F{critType}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="45" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="51" y="21" width="500" height="20" isRemoveLineWhenBlank="true" uuid="2f7de169-2a88-4f76-bb7c-0ce6e117bd06"/>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{instructionText}]]></textFieldExpression>
-			</textField>
+		<band height="50" splitType="Stretch">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="3" y="1" width="121" height="17" backcolor="#CCCCCC" uuid="d053d5f2-f488-4742-ba88-2eeb39b03136"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="125" height="20" backcolor="#CCCCCC" uuid="d053d5f2-f488-4742-ba88-2eeb39b03136">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Instruction Comments]]></text>
 			</staticText>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" uuid="ad231356-e3d1-4ee5-a356-46d50f2a875c">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{instructionContent}!= null && !$F{instructionContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{instructionContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
-		<band height="43" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="48" y="21" width="500" height="18" isRemoveLineWhenBlank="true" uuid="eabfaf18-81e9-474d-baa0-d9c73cde8704"/>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{resultText}]]></textFieldExpression>
-			</textField>
+		<band height="50" splitType="Stretch">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="3" y="2" width="121" height="17" backcolor="#CCCCCC" uuid="23e1ccc3-685a-485b-b788-3aecc368cd90"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="125" height="20" backcolor="#CCCCCC" uuid="23e1ccc3-685a-485b-b788-3aecc368cd90">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Results Comments]]></text>
 			</staticText>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" uuid="954e89c2-aa6a-4175-b24d-156db3977500">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{resultContent}!= null && !$F{resultContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{resultContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="84">
 			<printWhenExpression><![CDATA[$P{showMeasurement}]]></printWhenExpression>
@@ -324,7 +373,10 @@
 				<reportElement x="464" y="40" width="77" height="1" uuid="4aa8fd90-a582-4337-836a-0be9407c8e87"/>
 			</line>
 			<frame>
-				<reportElement stretchType="RelativeToBandHeight" x="1" y="2" width="547" height="82" isPrintWhenDetailOverflows="true" uuid="0a8fa428-8fa4-497c-ab37-b7861ff8630b"/>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="2" width="555" height="82" isPrintWhenDetailOverflows="true" uuid="0a8fa428-8fa4-497c-ab37-b7861ff8630b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
