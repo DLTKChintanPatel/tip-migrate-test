@@ -122,7 +122,7 @@ public class DynamicReportService {
         List<Double> columnWidths = new ArrayList<>();
         Style columnStyles = new Style();
         for (int i = 0; i < numberOfColumns; i++) {
-            columnWidths.add((double) 0);
+            columnWidths.add((double) 100);
         }
 
         for (int i = 0; i < columns.size(); i++) {
