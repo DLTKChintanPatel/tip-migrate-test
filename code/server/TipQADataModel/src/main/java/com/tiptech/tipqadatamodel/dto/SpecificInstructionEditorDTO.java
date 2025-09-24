@@ -9,6 +9,7 @@ public class SpecificInstructionEditorDTO {
     private String text;
     private String htmlTable;
     private BufferedImage image;
+    private List<MemoTextForReportDTO> memoTextContent;
     private List<DataSegmentTypeReportDTO> dataSegmentTypesDTO;
 
     public String getText() {
@@ -41,6 +42,14 @@ public class SpecificInstructionEditorDTO {
 
     public void setDataSegmentTypesDTO(List<DataSegmentTypeReportDTO> dataSegmentTypesDTO) {
         this.dataSegmentTypesDTO = dataSegmentTypesDTO;
+    }
+
+    public List<MemoTextForReportDTO> getMemoTextContent() {
+        return memoTextContent;
+    }
+
+    public void setMemoTextContent(List<MemoTextForReportDTO> memoTextContent) {
+        this.memoTextContent = memoTextContent;
     }
 
     @Override

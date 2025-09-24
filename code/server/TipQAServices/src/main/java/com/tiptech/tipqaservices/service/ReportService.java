@@ -1174,6 +1174,8 @@ public class ReportService {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
+            // Convert single memo to list for rich text subreport
+            specInstructEditorDTO.setMemoTextContent(java.util.Arrays.asList(memoTextForReportDTO));
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
                 specInstructEditorDTO.setText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoTextForReportDTO.getText()));
             } else if (memoTextForReportDTO.getHtmlTable() != null) {
@@ -1250,6 +1252,9 @@ public class ReportService {
         }
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
+            // Handle custom memo text data to support rich text subreport
+            List<MemoTextForReportDTO> memoTextContent = this.getPrintableMemoTextDtoFromMtsn("SN", customData.getBusinessUnit(), customData.getTextMtsn());
+            textBoxAndAttachmentTypeDTO.setMemoTextContent(memoTextContent);
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
             textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
