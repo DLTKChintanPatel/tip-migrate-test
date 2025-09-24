@@ -26,9 +26,9 @@ public class CmProcessingReportDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String changeDisposition;
-    private String changeDesc;
-    private String processingText;
-    private String reasonForChange;
+    private List<MemoTextForReportDTO> changeDesc;
+    private List<MemoTextForReportDTO> processingText;
+    private List<MemoTextForReportDTO> reasonForChange;
 
     private List<CmEngChngReqRelDTO> cmProcessingEngChangeList;
     private List<DataSegmentForReportDTO> dataSegmentList;
@@ -105,27 +105,27 @@ public class CmProcessingReportDTO {
         this.changeDisposition = changeDisposition;
     }
 
-    public String getChangeDesc() {
+    public List<MemoTextForReportDTO> getChangeDesc() {
         return changeDesc;
     }
 
-    public void setChangeDesc(String changeDesc) {
+    public void setChangeDesc(List<MemoTextForReportDTO> changeDesc) {
         this.changeDesc = changeDesc;
     }
 
-    public String getProcessingText() {
+    public List<MemoTextForReportDTO> getProcessingText() {
         return processingText;
     }
 
-    public void setProcessingText(String processingText) {
+    public void setProcessingText(List<MemoTextForReportDTO> processingText) {
         this.processingText = processingText;
     }
 
-    public String getReasonForChange() {
+    public List<MemoTextForReportDTO> getReasonForChange() {
         return reasonForChange;
     }
 
-    public void setReasonForChange(String reasonForChange) {
+    public void setReasonForChange(List<MemoTextForReportDTO> reasonForChange) {
         this.reasonForChange = reasonForChange;
     }
 
