@@ -48,7 +48,7 @@ public enum CARecordColumns {
     caEffectUnit(Map.of("dbName", "CORRECT", "columnName1", "CA_EFFECT_UNIT", "dataType", "string")),
     caFlwOk(Map.of("dbName", "CORRECT", "columnName1", "CA_FLW_OK", "dataType", "string")),
     caFlwDate(Map.of("dbName", "CORRECT", "columnName1", "CA_FLW_DATE", "dataType", "date", "skipDateConversion", "true")),
-    caExtension(Map.of("dbName", "CORRECT", "columnName1", "CA_EXTENSION", "dataType", "string")),
+    caExtension(Map.of("dbName", "CORRECT", "columnName1", "CA_EXTENSION", "dataType", "string", "skipDateConversion", "true")),
     caFactoryCode(Map.of("dbName", "CORRECT", "columnName1", "CA_FACTORY_CODE", "dataType", "string")),
     caLocation(Map.of("dbName", "CORRECT", "columnName1", "CA_LOCATION", "dataType", "string")),
     caPnRev(Map.of("dbName", "CORRECT", "columnName1", "CA_PN_REV", "dataType", "string")),

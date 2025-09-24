@@ -80,7 +80,7 @@ public enum GtRecordColumns {
     calibrationCost (Map.of("dbName", "GT_MASTER", "columnName1", "CALIBRATION_COST", "dataType", "number")),
     useAsTstStation (Map.of("dbName", "GT_MASTER", "columnName1", "USE_AS_TST_STATION", "dataType", "string")),
     testStationNum (Map.of("dbName", "GT_MASTER", "columnName1", "TEST_STATION_NUM", "dataType", "string")),
-    dueDate (Map.of("dbName", "GT_MASTER", "columnName1", "DUE_DATE", "dataType", "date", "skipDateConversion", "true")),
+    dueDate (Map.of("dbName", "GT_MASTER", "columnName1", "DUE_DATE", "dataType", "date")),
     skillLevel (Map.of("dbName", "GT_MASTER", "columnName1", "SKILL_LEVEL", "dataType", "string")),
     freqChangeDate (Map.of("dbName", "GT_MASTER", "columnName1", "FREQ_CHANGE_DATE", "dataType", "date", "skipDateConversion", "true")),
     toolFamily (Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_FAMILY", "dataType", "string")),
@@ -97,7 +97,7 @@ public enum GtRecordColumns {
     priority (Map.of("dbName", "GT_MASTER", "columnName1", "PRIORITY", "dataType", "string")),
     associatedTo (Map.of("dbName", "GT_MASTER", "columnName1", "ASSOCIATED_TO", "dataType", "string")),
     storageType (Map.of("dbName", "GT_MASTER", "columnName1", "STORAGE_TYPE", "dataType", "string")),
-    pmDueDate (Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "FIRST_PM_DUE_DATE", "dataType", "date")),
+    pmDueDate (Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_DUE_DATE", "dataType", "date")),
     businessUnit (Map.of("dbName", "GT_MASTER", "columnName1", "BUSINESS_UNIT", "dataType", "string"));
 
 
