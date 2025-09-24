@@ -24,6 +24,7 @@ import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { gtMasterGridViewState } from './gtMasterGridview/gtMasterGridview.state';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -510,15 +511,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         if (!this.userData.businessUnit) {
             isValid = false;
         }
-        if (this.processReport.reportOption == "currentRecord"
-            && (this.objectIsEmpty(this.domain.currentSelectedRecord)
-                || !this.domain.currentSelectedRecord.toolNum)) {
-            isValid = false;
+
+        if (this.processReport.reportOption == "currentRecord") {
+            isValid = !(objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.toolNum);
+        } else {
+            this.gtListForReport = await this.loadListForReportDownload();
+            isValid = !objectIsEmpty(this.gtListForReport);
         }
-        this.gtListForReport = await this.loadListForReportDownload();
-        if (this.processReport.reportOption != "currentRecord" && this.objectIsEmpty(this.gtListForReport)) {
-            isValid = false;
-        }
+
         return isValid;
     }
 
