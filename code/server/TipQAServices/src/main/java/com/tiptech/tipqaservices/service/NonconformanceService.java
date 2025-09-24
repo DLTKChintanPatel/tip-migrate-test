@@ -265,6 +265,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.logging.Level;
@@ -12033,9 +12034,9 @@ public class NonconformanceService {
             
         } catch (Exception e) {
             logger.error("Error in getNcGenericPop4Data: ", e);
-            return createEmptyResponse(request);
+            response.setMessage(PropertyUtil.getString("ERROR_ENCOUNTERED"));
         }
-        
+
         response.setNcGenericPop4List(ncGenericPop4List);
         return response;
     }
@@ -12079,24 +12080,23 @@ public class NonconformanceService {
             boolean isRecordShowingFirstTime = false;
             for (NclineD nclineD : nclineDList) {
                 // Get defect code from NCLINE table by matching letter
-                String defectCode = null;
-                for (Ncline ncline : nclineList) {
-                    if (nclineD.getNcLetter().equals(ncline.getNcLetter())) {
-                        defectCode =  ncline.getDefectCode();
-                        break;
-                    }
-                }
+                String defectCode = nclineList.stream()
+                        .filter(ncline -> nclineD.getNcLetter().equals(ncline.getNcLetter()))
+                        .findFirst()
+                        .map(Ncline::getDefectCode)
+                        .orElse(null);
                 
                 // Find matching NC_GENERIC_POP1 records by ncsn, letter and line
                 NcGenericPop4DTO dto = new NcGenericPop4DTO();
-                boolean foundExistingRecord = false;
-                
-                for (NcGenericPop1 pop1 : allNcGenericPop1List) {
-                    if (nclineD.getNcLetter().equals(pop1.getNcLetter()) && ((pop1.getNcLine() == 0 && nclineD.getLineNumber() == 1) || (nclineD.getLineNumber() == pop1.getNcLine())))  {
-                        copyProperties(pop1, dto);
-                        foundExistingRecord = true;
-                        break;
-                    }
+                Optional<NcGenericPop1> foundPop1 = allNcGenericPop1List.stream()
+                        .filter(pop1 -> nclineD.getNcLetter().equals(pop1.getNcLetter()) &&
+                                ((pop1.getNcLine() == 0 && nclineD.getLineNumber() == 1) ||
+                                 (nclineD.getLineNumber() == pop1.getNcLine())))
+                        .findFirst();
+
+                boolean foundExistingRecord = foundPop1.isPresent();
+                if (foundExistingRecord) {
+                    copyProperties(foundPop1.get(), dto);
                 }
                 
                 // For reports, only add if we found existing NC_GENERIC_POP1 record
@@ -12141,14 +12141,13 @@ public class NonconformanceService {
                 String causeCode = getCauseCodeByTab(request.getTabName(), ncsn, businessUnit, ncline.getNcLetter());
                 // Find matching NC_GENERIC_POP1 records by ncsn and letter only
                 NcGenericPop4DTO dto = new NcGenericPop4DTO();
-                boolean foundExistingRecord = false;
-                
-                for (NcGenericPop1 pop1 : allNcGenericPop1List) {
-                    if (ncline.getNcLetter().equals(pop1.getNcLetter())) {
-                        copyProperties(pop1, dto);
-                        foundExistingRecord = true;
-                        break;
-                    }
+                Optional<NcGenericPop1> foundPop1 = allNcGenericPop1List.stream()
+                        .filter(pop1 -> ncline.getNcLetter().equals(pop1.getNcLetter()))
+                        .findFirst();
+
+                boolean foundExistingRecord = foundPop1.isPresent();
+                if (foundExistingRecord) {
+                    copyProperties(foundPop1.get(), dto);
                 }
                 
                 // For reports, only add if we found existing NC_GENERIC_POP1 record
@@ -12171,32 +12170,28 @@ public class NonconformanceService {
 
     
     private String getCauseCodeByTab(String tabName, Long ncsn, String businessUnit, String ncLetter) {
-        try {
-            if ("Identification".equalsIgnoreCase(tabName) || "PreDisposition".equalsIgnoreCase(tabName)) {
-                // Get cause code from NCLINE table for Identification/PreDisposition tabs
-                Ncline ncline = nonconformanceDAO.getNcline(ncsn, ncLetter, businessUnit);
-                return ncline != null ? ncline.getCauseCode() : null;
-                
-            } else if ("Disposition".equalsIgnoreCase(tabName) || "Closure".equalsIgnoreCase(tabName)) {
-                // Get cause code from NCLINE_D table for Disposition/Closure tabs
-                List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
-                for (NclineD nclineD : nclineDList) {
-                    if (ncLetter.equals(nclineD.getNcLetter())) {
-                        return nclineD.getCauseCode();
-                    }
-                }
-                
-            } else if ("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
-                // Get cause code from NCLINE_C table for Cause/Corrective Action tab
-                List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncsn, businessUnit);
-                for (NclineC nclineC : nclineCList) {
-                    if (ncLetter.equals(nclineC.getNcLetter())) {
-                        return nclineC.getCaCode(); // CA_CODE field
-                    }
-                }
-            }
-        } catch (Exception e) {
-            logger.error("Error getting cause code for tab " + tabName + ": ", e);
+        if ("Identification".equalsIgnoreCase(tabName) || "PreDisposition".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE table for Identification/PreDisposition tabs
+            Ncline ncline = nonconformanceDAO.getNcline(ncsn, ncLetter, businessUnit);
+            return ncline != null ? ncline.getCauseCode() : null;
+
+        } else if ("Disposition".equalsIgnoreCase(tabName) || "Closure".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE_D table for Disposition/Closure tabs
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
+            return nclineDList.stream()
+                    .filter(nclineD -> ncLetter.equals(nclineD.getNcLetter()))
+                    .findFirst()
+                    .map(NclineD::getCauseCode)
+                    .orElse(null);
+
+        } else if ("CauseCorrectiveAction".equalsIgnoreCase(tabName)) {
+            // Get cause code from NCLINE_C table for Cause/Corrective Action tab
+            List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncsn, businessUnit);
+            return nclineCList.stream()
+                    .filter(nclineC -> ncLetter.equals(nclineC.getNcLetter()))
+                    .findFirst()
+                    .map(NclineC::getCaCode) // CA_CODE field
+                    .orElse(null);
         }
         return null;
     }

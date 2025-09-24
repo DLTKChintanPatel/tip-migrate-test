@@ -3,7 +3,7 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from "./dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
@@ -223,18 +223,18 @@ export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns:
 
     // Get grid columns to identify date and datetime fields
     const columns = getGridColumns(new Map()); // Pass empty language map since we only need column metadata
-    const dateFields = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime').map(col => col.dataField);
+    const dateColumns = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime');
 
-    if (dateFields.length === 0) {
+    if (dateColumns.length === 0) {
         return gridData;
     }
 
     // Convert date fields in each row
     return gridData.map(row => {
         const convertedRow = { ...row };
-        dateFields.forEach(dateField => {
-            if (convertedRow[dateField]) {
-                convertedRow[dateField] = dateToFrmtDateDetailed(convertedRow[dateField]);
+        dateColumns.forEach(dateColumn => {
+            if (convertedRow[dateColumn.dataField]) {
+                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailed(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
             }
         });
         return convertedRow;

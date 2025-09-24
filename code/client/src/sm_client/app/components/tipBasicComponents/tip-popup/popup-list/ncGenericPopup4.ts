@@ -38,6 +38,11 @@ export const ncGenericPopup4: TipPopupUiElement = {
                     "editable": true,
                     "enableNavigation": true,
                     "saveDataDisable": true,
+                    "originalGridData": [],
+                    "currentGridData": [],
+                    "selectedRecord": null,
+                    "editedRecordIndex": -1,
+                    "selectedIndex": 0,
                 },
             }
         ];
@@ -72,14 +77,17 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "dataField": 'causeCode',
             "caption": lang['CAUSE_CODE'],
             "allowEditing": false,
-            "width": "100px"
+            "width": "100px",
         },
         {
             "alignment": 'center',
             "dataField": 'operIdRemove',
             "caption": lang['OPERATOR_STAMP_1'],
             "allowEditing": true,
-            "width": "120px"
+            "width": "120px",
+            "editorOptions": {
+                "maxLength": 8
+            }
         },
         {
             "alignment": 'center',
@@ -88,10 +96,13 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "allowEditing": true,
             "width": "80px",
             "dataType": "number",
+            "editorOptions": {
+                "maxLength": 8
+            },
             "setCellValue": function(rowData, value, currentRowData) {
                 const hours1 = value || 0;
-                const hours2 = rowData.hours2 || 0;
-                const hours3 = rowData.hours3 || 0;
+                const hours2 = currentRowData.hours2 || 0;
+                const hours3 = currentRowData.hours3 || 0;
                 rowData.reworkHrs = hours1 + hours2 + hours3;
                 this.defaultSetCellValue(rowData, value, currentRowData);
             }
@@ -101,7 +112,10 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "dataField": 'operIdFailure',
             "caption": lang['OPERATOR_STAMP_2'],
             "allowEditing": true,
-            "width": "120px"
+            "width": "120px",
+            "editorOptions": {
+                "maxLength": 8
+            }
         },
         {
             "alignment": 'center',
@@ -110,10 +124,13 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "allowEditing": true,
             "width": "80px",
             "dataType": "number",
+            "editorOptions": {
+                "maxLength": 8
+            },
             "setCellValue": function(rowData, value, currentRowData) {
-                const hours1 = rowData.hours1 || 0;
+                const hours1 = currentRowData.hours1 || 0;
                 const hours2 = value || 0;
-                const hours3 = rowData.hours3 || 0;
+                const hours3 = currentRowData.hours3 || 0;
                 rowData.reworkHrs = hours1 + hours2 + hours3;
                 this.defaultSetCellValue(rowData, value, currentRowData);
             }
@@ -123,7 +140,10 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "dataField": 'operId3',
             "caption": lang['OPERATOR_STAMP_3'],
             "allowEditing": true,
-            "width": "120px"
+            "width": "120px",
+            "editorOptions": {
+                "maxLength": 8
+            }
         },
         {
             "alignment": 'center',
@@ -132,9 +152,12 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "allowEditing": true,
             "width": "80px",
             "dataType": "number",
+            "editorOptions": {
+                "maxLength": 8
+            },
             "setCellValue": function(rowData, value, currentRowData) {
-                const hours1 = rowData.hours1 || 0;
-                const hours2 = rowData.hours2 || 0;
+                const hours1 = currentRowData.hours1 || 0;
+                const hours2 = currentRowData.hours2 || 0;
                 const hours3 = value || 0;
                 rowData.reworkHrs = hours1 + hours2 + hours3;
                 this.defaultSetCellValue(rowData, value, currentRowData);
@@ -146,7 +169,10 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "caption": lang['TOTAL_HOURS'],
             "allowEditing": false,
             "width": "100px",
-            "dataType": "number"
+            "dataType": "number",
+            "editorOptions": {
+                "maxLength": 8
+            }
         },
         {
             "alignment": 'center',
@@ -154,6 +180,9 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "caption": lang['QUAL_STAMP'],
             "allowEditing": true,
             "width": "120px",
+            "editorOptions": {
+                "maxLength": 8
+            },
             "setCellValue": function(rowData, value, currentRowData) {
                 if (value) {
                     rowData.qualDateFailure = new Date();
