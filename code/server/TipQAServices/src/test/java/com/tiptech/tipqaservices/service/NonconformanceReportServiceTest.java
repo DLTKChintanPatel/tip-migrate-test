@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
@@ -42,6 +44,13 @@ import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
+import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
+import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
+import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
+import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
@@ -144,6 +153,8 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
     @Mock
     private UtilService utilService;
     @Mock
+    private DateUtils dateUtils;
+    @Mock
     private Session session;
     @Mock
     private SessionFactory sessionFactory;
@@ -219,6 +230,14 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         // UserInfo mock
         lenient().when(userInfo.getLoginId()).thenReturn("testUser");
         lenient().when(userInfo.getReportHeaderImage()).thenReturn(new byte[]{1, 2, 3});
+
+        // Create mock UserTimeZoneInfo and set it up
+        UserTimeZoneInfo mockTimeZoneInfo = mock(UserTimeZoneInfo.class);
+        lenient().when(mockTimeZoneInfo.getTimeZone()).thenReturn("America/New_York");
+        lenient().when(userInfo.getTimeZoneInfo()).thenReturn(mockTimeZoneInfo);
+
+        // Mock DateUtils
+        lenient().when(dateUtils.convertToBuTimeZone(any(Date.class), anyString())).thenReturn(new Date());
         
         // Session factory mock
         lenient().when(sessionFactory.getCurrentSession()).thenReturn(session);
@@ -3261,5 +3280,114 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         } catch (AssertionError e) {
             // exportToExcel may not be reached if JasperReports processing fails first
         }
+    }
+
+    // Tests for NC Generic Popup 4 functionality added in TFS PR 174525
+
+    @Test
+    @DisplayName("checkPopupId should return true for NC_GENERIC_POPUP_4")
+    void checkPopupIdShouldReturnTrueForNcGenericPopup4() {
+        // Act
+        boolean result = nonconformanceReportService.checkPopupId(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue());
+
+        // Assert
+        assertTrue(result, "checkPopupId should return true for NC_GENERIC_POPUP_4");
+    }
+
+    @Test
+    @DisplayName("addPopupDataToNcLetter should set NcGenericPop4List for NC_GENERIC_POPUP_4")
+    void addPopupDataToNcLetterShouldSetNcGenericPop4ListForNcGenericPopup4() {
+        // Arrange
+        NcCreatePreDispPrintDTO letter = new NcCreatePreDispPrintDTO();
+        TipPopupRequestResponseDTO popupData = new TipPopupRequestResponseDTO();
+        List<NcGenericPop4DTO> mockNcGenericPop4List = createMockNcGenericPop4List();
+        popupData.setNcGenericPop4List(mockNcGenericPop4List);
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue();
+
+        // Act
+        ReflectionTestUtils.invokeMethod(nonconformanceReportService, "addPopupDataToNcLetter", letter, popupData, popupId);
+
+        // Assert
+        assertNotNull(letter.getNcGenericPop4List(), "NcGenericPop4List should not be null");
+        assertEquals(mockNcGenericPop4List.size(), letter.getNcGenericPop4List().size(), "NcGenericPop4List should have same size as input data");
+    }
+
+    @Test
+    @DisplayName("addPopupDataToNcCauseCaLetter should set NcGenericPop4List for NC_GENERIC_POPUP_4")
+    void addPopupDataToNcCauseCaLetterShouldSetNcGenericPop4ListForNcGenericPopup4() {
+        // Arrange
+        NcCauseCaPrintDTO letter = new NcCauseCaPrintDTO();
+        TipPopupRequestResponseDTO popupData = new TipPopupRequestResponseDTO();
+        List<NcGenericPop4DTO> mockNcGenericPop4List = createMockNcGenericPop4List();
+        popupData.setNcGenericPop4List(mockNcGenericPop4List);
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue();
+
+        // Act
+        ReflectionTestUtils.invokeMethod(nonconformanceReportService, "addPopupDataToNcCauseCaLetter", letter, popupData, popupId);
+
+        // Assert
+        assertNotNull(letter.getNcGenericPop4List(), "NcGenericPop4List should not be null");
+        assertEquals(mockNcGenericPop4List.size(), letter.getNcGenericPop4List().size(), "NcGenericPop4List should have same size as input data");
+    }
+
+    @Test
+    @DisplayName("addPopupDataToNcDispositionLetter should set NcGenericPop4List and popupId for NC_GENERIC_POPUP_4")
+    void addPopupDataToNcDispositionLetterShouldSetNcGenericPop4ListAndPopupIdForNcGenericPopup4() {
+        // Arrange
+        NcDispositionReportDTO letter = new NcDispositionReportDTO();
+        TipPopupRequestResponseDTO popupData = new TipPopupRequestResponseDTO();
+        List<NcGenericPop4DTO> mockNcGenericPop4List = createMockNcGenericPop4List();
+        popupData.setNcGenericPop4List(mockNcGenericPop4List);
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue();
+
+        // Act
+        ReflectionTestUtils.invokeMethod(nonconformanceReportService, "addPopupDataToNcDispositionLetter", letter, popupData, popupId);
+
+        // Assert
+        assertNotNull(letter.getNcGenericPop4List(), "NcGenericPop4List should not be null");
+        assertEquals(mockNcGenericPop4List.size(), letter.getNcGenericPop4List().size(), "NcGenericPop4List should have same size as input data");
+        assertEquals(popupId, letter.getPopupId(), "PopupId should be set");
+    }
+
+    @Test
+    @DisplayName("addPopupDataToNcClosureLetter should set NcGenericPop4List and popupId for NC_GENERIC_POPUP_4")
+    void addPopupDataToNcClosureLetterShouldSetNcGenericPop4ListAndPopupIdForNcGenericPopup4() {
+        // Arrange
+        NcClosureReportDTO letter = new NcClosureReportDTO();
+        TipPopupRequestResponseDTO popupData = new TipPopupRequestResponseDTO();
+        List<NcGenericPop4DTO> mockNcGenericPop4List = createMockNcGenericPop4List();
+        popupData.setNcGenericPop4List(mockNcGenericPop4List);
+        long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue();
+
+        // Act
+        ReflectionTestUtils.invokeMethod(nonconformanceReportService, "addPopupDataToNcClosureLetter", letter, popupData, popupId);
+
+        // Assert
+        assertNotNull(letter.getNcGenericPop4List(), "NcGenericPop4List should not be null");
+        assertEquals(mockNcGenericPop4List.size(), letter.getNcGenericPop4List().size(), "NcGenericPop4List should have same size as input data");
+        assertEquals(popupId, letter.getPopupId(), "PopupId should be set");
+    }
+
+    // Helper method to create mock NcGenericPop4DTO list
+    private List<NcGenericPop4DTO> createMockNcGenericPop4List() {
+        List<NcGenericPop4DTO> list = new ArrayList<>();
+
+        NcGenericPop4DTO dto1 = new NcGenericPop4DTO();
+        dto1.setNcsn(12345L);
+        dto1.setBusinessUnit("TEST_BU");
+        dto1.setNcLetter("A");
+        dto1.setDefectCode("DEF001");
+        dto1.setCauseCode("CAUSE001");
+        list.add(dto1);
+
+        NcGenericPop4DTO dto2 = new NcGenericPop4DTO();
+        dto2.setNcsn(12345L);
+        dto2.setBusinessUnit("TEST_BU");
+        dto2.setNcLetter("B");
+        dto2.setDefectCode("DEF002");
+        dto2.setCauseCode("CAUSE002");
+        list.add(dto2);
+
+        return list;
     }
 }
