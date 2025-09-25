@@ -126,7 +126,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.infoDrillDownComponent.componentSetter(element);
     }
 
-    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {   
+    constructor(public tipPopupService: TipPopupService, public tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
         this.name = 'tipPopup';
     }
@@ -238,8 +238,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 return this.tipPopupService.getTipPopupData(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
-                    } 
-                    if (!data.message || data.messageType === 'info') {                        
+                    }
+                    if (!data.message || data.messageType === 'info') {
                         if(fromAuditTrail) {
                             this.currentPopupHistDataList = data[this.currentPopupInfo.model] ? data[this.currentPopupInfo.model] : [];
                         } else {
@@ -291,7 +291,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                     element.subElements.forEach(subElement => {
                         if(subElement.elementType.toLowerCase().includes('dropdown')){
                             this.currentPopupData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
-                        }                     
+                        }
                     })
                 }
             });
@@ -376,7 +376,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.popupId = params.popupId;
         this.moduleSn = params.moduleSn;
         this.screenIsViewOnly = params.screenIsViewOnly;
-        this.letter = params.letter ? params.letter.charAt(0) : null;
+        this.letter = params.letter ? params.letter : null;
         this.record = params.record;
         this.letterOrd = params.letter ? params.letter.charCodeAt(0) : 0;
         this.isPreview = params.isPreview;
@@ -481,7 +481,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         })
     }
 
-    
+
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
         this.currentPopupData[this.selectedFieldForLoginIdFindForm] = rows[0].loginId;
@@ -577,7 +577,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 element.subElements.forEach(subElement => {
                     if(subElement.elementType.toLowerCase().includes('dropdown')){
                         this.currentPopupHistData[subElement.dropdownselection + ""] = lodash.get(this.additionalParams,"dropDownData."+subElement.dropdownselection,[]);
-                    }                     
+                    }
                 })
             }
         });
@@ -712,13 +712,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
-                        return false; 
+                        return false;
                     });
                 } else {
                     if (!data.loginIdList || data.loginIdList.length == 0) {
                         let warningMessage = this.lang['ENTER_VALID_RESPONSIBLE_FOR_DEFECT'].replace('%s%', ''+optionId);
                         return this.showWarningMessage(warningMessage).then(() => {
-                            return false; 
+                            return false;
                         });
                     } else {
                         return Promise.resolve(true);
@@ -727,7 +727,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             });
         }
     }
-    
+
     validateNcFailureLevelPopupDataBeforeSaving(): Promise<boolean> {
         if(this.isRequired && this.currentPopupData.compLvlFaultCorrected == 'O') {
             let errorMessage = this.getVariMessage("IF_THE_POPUP_SET_MUST_COMPLETE_THEN_THE_FAULT_CORRECTED_MUST_BE_SET_TO_YES_OR_NO");
@@ -779,8 +779,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
         else {
             let params : FindFormWorkCenterRequestDTO = {
-                "workCenter" : workCenterResp, 
-                "rStatus" : 'A', 
+                "workCenter" : workCenterResp,
+                "rStatus" : 'A',
                 "businessUnit" : this.userData.businessUnit
             };
             return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
@@ -788,13 +788,13 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
-                        return false; 
+                        return false;
                     });
                 } else {
                     if (!data.workCenterList || data.workCenterList.length == 0) {
                         let warningMessage = this.lang['ENTER_A_VALID_RESPONSIBLE_WORK_CENTER'];
                         return this.showWarningMessage(warningMessage).then(() => {
-                            return false; 
+                            return false;
                         });
                     } else {
                         return Promise.resolve(true);
@@ -898,7 +898,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     partNumberFindFormClickOK(selectedRow: PartNumberFindFormEvent) {
         this.currentPopupData[this.selectedFieldForFindForm] = selectedRow[0].partNumber;
-        
+
         this.dataModified();
     }
 
@@ -1056,7 +1056,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     validateNcDeviceHistoryPopupDataBeforeSaving(): Promise<boolean> {
         if (this.currentPopupData["investRequired"] === "T") {
-            if(isNullOrEmpty(this.currentPopupData["investAssignedTo"]) || 
+            if(isNullOrEmpty(this.currentPopupData["investAssignedTo"]) ||
                isNullOrEmpty(this.currentPopupData["dateInvestAssigned"])) {
                 let errorMessage = this.getVariMessage("INVESTIGATION_REQUIRED_ENTER_ASSIGNED_TO_DATE_ASSIGNED");
                 return this.showWarningMessage(errorMessage).then(() => {
@@ -1170,7 +1170,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (element.gridPopup.gridDataEdited && e.key !== element.gridPopup.selectedRecord) {
                     e.cancel = true;
                 }
-            };      
+            };
             gridConfig.onEditorPreparing = (e) => {
                 if (e.parentType === 'dataRow') {
                     const cssClasses = element.gridPopup.fieldCssClasses;
@@ -1567,12 +1567,12 @@ export type PopupAdditionalParamsType = {
 
 export type TipPopupParamsType = {
     popupId: number;
-    screenIsViewOnly: boolean; 
-    letter?: string; 
+    screenIsViewOnly: boolean;
+    letter?: string;
     record?: any;
-    isPreview?: boolean; 
-    isRequired?: boolean; 
-    moduleSn?: number; 
+    isPreview?: boolean;
+    isRequired?: boolean;
+    moduleSn?: number;
     lineNumber?: number;
     additionalParams?: PopupAdditionalParamsType;
 }
