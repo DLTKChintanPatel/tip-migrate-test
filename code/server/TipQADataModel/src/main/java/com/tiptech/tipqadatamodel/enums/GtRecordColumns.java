@@ -97,7 +97,7 @@ public enum GtRecordColumns {
     priority (Map.of("dbName", "GT_MASTER", "columnName1", "PRIORITY", "dataType", "string")),
     associatedTo (Map.of("dbName", "GT_MASTER", "columnName1", "ASSOCIATED_TO", "dataType", "string")),
     storageType (Map.of("dbName", "GT_MASTER", "columnName1", "STORAGE_TYPE", "dataType", "string")),
-    pmDueDate (Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_DUE_DATE", "dataType", "date")),
+    pmDueDate (Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "FIRST_PM_DUE_DATE", "dataType", "date")),
     businessUnit (Map.of("dbName", "GT_MASTER", "columnName1", "BUSINESS_UNIT", "dataType", "string"));
 
 
