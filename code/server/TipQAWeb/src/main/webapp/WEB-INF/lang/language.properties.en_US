@@ -12380,3 +12380,4 @@ REPORTED_TO=Reported To
 DUPLICATE_WITNESS_WARNING=A duplicate Witness already exists in the database. Please re-enter.
 REPORTED_TO_JOB_CODE=Reported To Job Code
 SHRINK=Shrink
+ENTER_VALID_DM_NUMBER=Enter valid DM Number
