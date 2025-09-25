@@ -1797,7 +1797,15 @@ public class WorkOrderService {
                     }
                 }
             } else {
-                parameters.put("serialNums", serialNums);
+                // Filter serial numbers to requested serial if specified
+                List<String> filteredSerialNums = serialNums;
+                if (request.getSerialNmber() != null && !request.getSerialNmber().trim().isEmpty()) {
+                    filteredSerialNums = serialNums.stream()
+                            .filter(serialNum -> serialNum.equals(request.getSerialNmber().trim()))
+                            .collect(Collectors.toList());
+                }
+                parameters.put("serialNums", filteredSerialNums);
+
                 if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                     JRBeanCollectionDataSource workOrderTravelerReportDataSource
                             = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
