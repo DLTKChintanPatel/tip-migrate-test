@@ -234,7 +234,7 @@ export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns:
         const convertedRow = { ...row };
         dateColumns.forEach(dateColumn => {
             if (convertedRow[dateColumn.dataField]) {
-                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailed(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
+                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailedWithoutAmPm(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
             }
         });
         return convertedRow;

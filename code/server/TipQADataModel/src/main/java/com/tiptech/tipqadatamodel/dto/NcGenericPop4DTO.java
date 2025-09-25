@@ -10,5 +10,6 @@ import lombok.Setter;
 public class NcGenericPop4DTO extends NcGenericPop1 {
     private String defectCode;
     private String causeCode;
+    private String qualDateFailureForReport;
 
 }

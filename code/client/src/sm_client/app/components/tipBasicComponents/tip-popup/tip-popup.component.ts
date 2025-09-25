@@ -665,6 +665,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.validateNcDisPopup7DataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_1){
             return this.validateNcGenericPopup1DataBeforeSaving();
+        } else if(this.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_4){
+            return this.validateNcGenericPopup4DataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_7){
             return this.validateNcPredsipPopup7DataBeforeSaving();
         } else if(this.popupId == TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP){
@@ -998,6 +1000,30 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
     }
 
+    validateNcGenericPopup4DataBeforeSaving(): Promise<boolean> {
+        if(!this.isRequired) {
+            return Promise.resolve(true);
+        }
+
+        // Check if any row in the grid has operator field data but missing qualIdFailure
+        const gridElement = this.currentPopupInfo.elements.find(el => el.elementType === 'grid' && el.id === 'ncGen4Grid');
+        const gridData = gridElement?.gridPopup?.currentGridData || [];
+
+        for (let i = 0; i < gridData.length; i++) {
+            const row = gridData[i];
+            // If any operator data exists in the row but qualIdFailure is missing
+            if ((row.operIdRemove || row.operIdFailure || row.operId3)
+                && isNullOrUndefined(row.qualIdFailure)) {
+                let errorMessage = this.getVariMessage("QUALITY_STAMP_NEEDS_TO_BE_POPULATED");
+                return this.showWarningMessage(errorMessage).then(() => {
+                    return false;
+                });
+            }
+        }
+
+        return Promise.resolve(true);
+    }
+
     validateNcPredsipPopup7DataBeforeSaving() {
         if(!this.isRequired) {
             return Promise.resolve(true);
@@ -1164,6 +1190,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             e.row.data[e.dataField] = args.value;
                             e.setValue(args.value);
                         }
+                        this.updatePopupSpecificFields(e)
                         element.gridPopup.gridDataEdited = true;
                         element.gridPopup.saveDataDisable = false;
                     };
@@ -1464,6 +1491,46 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return this.getVariMessage('ENTER_VALID_VARIABLE').replace('%1%', this.getVariMessage(fieldKey));
         }
         return message;
+    }
+
+    getCurrentDbDate(): Promise<Date> {
+        // Always get fresh DB time - no caching
+        return new Promise((resolve, reject) => {
+            this.angularDataService.getCurrentDBTime().subscribe({
+                next: (data) => {
+                    if (data.currentDate) {
+                        resolve(new Date(data.currentDate));
+                    } else {
+                        // Fallback to current date if no server date
+                        resolve(new Date());
+                    }
+                },
+                error: (error) => {
+                    resolve(new Date());
+                }
+            });
+        });
+    }
+
+    updatePopupSpecificFields(e?) {
+        if (this.popupId == TIP_POPUP_IDS.NC_GENERIC_POPUP_4) {
+            if (e && e.dataField == "qualIdFailure" && e.row && e.row.data) {
+                if (e.row.data.qualIdFailure) {
+                    this.getCurrentDbDate().then(dbDate => {
+                        e.row.data.qualDateFailure = dbDate;
+                        if (e.component && e.component.cellValue) {
+                            e.component.cellValue(e.row.rowIndex, 'qualDateFailure', dbDate);
+                        }
+                    })
+                } else {
+                    // If qualIdFailure is cleared, also clear qualDateFailure
+                    e.row.data.qualDateFailure = null;
+                    if (e.component && e.component.cellValue) {
+                        e.component.cellValue(e.row.rowIndex, 'qualDateFailure', null);
+                    }
+                }
+            }
+        }
     }
 }
 
