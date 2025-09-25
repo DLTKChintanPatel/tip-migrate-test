@@ -1081,12 +1081,13 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
-        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n");
+        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n"); // 111
+        sql.append("  RES.STDDEV,  \n"); //112
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 112
+                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 113
             } else {
-                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 112
+                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 113
             }
         }
         sql.append("  RES.MEAN,  \n");
@@ -1325,7 +1326,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setfValue((BigDecimal)item[107]);
             }
             dto.setCritIs100PctRequired((String) item[108]);
-            int i = 112;
+            dto.setStandardDeviation((BigDecimal)item[112]);
+            int i = 113;
             if (!"S".equals(inspOrigin)) {
                 if (!isNull(item[i])) {
                     dto.setCharDimensionProperties((String) item[i]);
