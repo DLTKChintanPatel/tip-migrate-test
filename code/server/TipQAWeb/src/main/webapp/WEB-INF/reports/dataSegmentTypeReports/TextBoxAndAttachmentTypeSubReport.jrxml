@@ -41,7 +41,7 @@
 	<detail>
 		<band height="55" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[($F{memoTextContent} == null || $F{memoTextContent}.isEmpty()) && ($F{textBoxValue} != null && !$F{textBoxValue}.isEmpty())]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{memoTextContent} == null || $F{memoTextContent}.isEmpty()]]></printWhenExpression>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="200" y="2" width="530" height="48" uuid="892c5253-222c-4bf8-838b-e2c1263d8339">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
