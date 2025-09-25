@@ -365,7 +365,7 @@
                                 <button id='riSpecificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{vari[0].CANCEL}}</button>
                                 <button id='riSpecificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{vari[0].OK}}</button>
                                 <button id='riSpecificCriteriaButton18' type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{vari[0].BACK_ARROW }}</button>
-                                <button id='riSpecificCriteriaButton19' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="createCritFromWizard()">{{vari[0].DONE }}</button>
+                                <button id='riSpecificCriteriaButton19' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="doneFunction()">{{vari[0].DONE }}</button>
                                 <button id='riSpecificCriteriaButton20' type="button" class="btn btn-primary" (click)="againFunction()">{{vari[0].AGAIN }}</button>
                             </div>
                         </div>
