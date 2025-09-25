@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.domain.NcCaPopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup2;
 import com.tiptech.tipqadatamodel.domain.NcDeviceHistoryPopup;
-import com.tiptech.tipqadatamodel.domain.NcFailureLevelPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop5;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
@@ -62,6 +61,7 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
     private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
     private List<CaEnvironmentPopup> caEnvironmentPopupList;
     private List<CaEnvironmentWitness> caEnvironmentWitnessList;
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public List<NcCaPopup> getNcCaPopupList() {
         return ncCaPopupList;
@@ -252,7 +252,6 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
         this.caMarineLocationPopupList = caMarineLocationPopupList;
     }
 
-
     public List<CaGenericPop1> getCaGenericPopup1List() {
         return caGenericPopup1List;
     }
@@ -315,5 +314,13 @@ public class TipPopupRequestResponseDTO extends BaseDTO {
 
     public void setCaEnvironmentWitnessList(List<CaEnvironmentWitness> caEnvironmentWitnessList) {
         this.caEnvironmentWitnessList = caEnvironmentWitnessList;
+    }
+
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

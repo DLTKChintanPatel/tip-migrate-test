@@ -12,8 +12,8 @@
 	<field name="dateCompleted" class="java.util.Date"/>
 	<field name="scheduledStartDate" class="java.util.Date"/>
 	<field name="percentComplete" class="java.math.BigDecimal"/>
-	<field name="taskPlanText" class="java.lang.String"/>
-	<field name="resultsText" class="java.lang.String"/>
+	<field name="taskPlanText" class="java.util.List"/>
+	<field name="resultsText" class="java.util.List"/>
 	<field name="isHeader" class="java.lang.String"/>
 	<pageHeader>
 		<band height="21" splitType="Stretch">
@@ -324,40 +324,56 @@
 				<textFieldExpression><![CDATA[$F{percentComplete}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="37">
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="1" y="7" width="52" height="14" uuid="ad96cc76-8d41-4f23-9d7b-0c7ca6e89172">
+				<reportElement x="5" y="0" width="75" height="20" uuid="ad96cc76-8d41-4f23-9d7b-0c7ca6e89172">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
-					<font size="9"/>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Instruction]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="51" y="7" width="504" height="30" uuid="f3faa47d-22da-4982-ae3b-dba5298f4f6a"/>
-				<textElement markup="html">
-					<font size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{taskPlanText}]]></textFieldExpression>
-			</textField>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="f3faa47d-22da-4982-ae3b-dba5298f4f6a">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{taskPlanText} != null && !$F{taskPlanText}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{taskPlanText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
-		<band height="40">
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[!"T".equals($F{isHeader})]]></printWhenExpression>
 			<staticText>
-				<reportElement x="1" y="10" width="46" height="14" uuid="4f2ab313-e21a-46a7-83f3-6d303beed867"/>
-				<textElement>
-					<font size="9"/>
+				<reportElement x="5" y="0" width="75" height="20" uuid="4f2ab313-e21a-46a7-83f3-6d303beed867">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Result]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="51" y="10" width="504" height="30" uuid="4d716431-9f90-46fc-aded-ea1df48ba1b2"/>
-				<textElement markup="html">
-					<font size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{resultsText}]]></textFieldExpression>
-			</textField>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="4d716431-9f90-46fc-aded-ea1df48ba1b2">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{resultsText} != null && !$F{resultsText}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{resultsText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

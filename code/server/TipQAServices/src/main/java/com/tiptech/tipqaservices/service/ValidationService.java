@@ -397,6 +397,9 @@ public class ValidationService {
     @Autowired
     private GVendorDAO gVendorDAO;
 
+    @Autowired
+    private UtilService utilService;
+
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
         switch(in) {
@@ -701,10 +704,10 @@ public class ValidationService {
             req.setIgnoreLikeOp(true);
             List<GProgramCode> programCodes;
             if(session == null) {
-                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             } else {
-                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             }
 

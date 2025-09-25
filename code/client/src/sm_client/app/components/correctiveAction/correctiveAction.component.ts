@@ -220,7 +220,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
 	
     isProcessEnabled () {
-        return this.domain.getProcessEnabled() && !this.domain.lockedByOther;
+        return this.domain.getProcessEnabled();
     }
 
     isReassignEnabled () {

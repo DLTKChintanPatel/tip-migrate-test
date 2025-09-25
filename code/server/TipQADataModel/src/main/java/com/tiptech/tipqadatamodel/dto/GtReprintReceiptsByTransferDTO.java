@@ -1,11 +1,13 @@
 // LINT_TAG AFF0199C843FAAA5429379781913FD6F864630A5557D2C913A086D96DE4E04BA
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
+import java.util.List;
 
 public class GtReprintReceiptsByTransferDTO {
     private String toolNum;
@@ -29,10 +31,10 @@ public class GtReprintReceiptsByTransferDTO {
     private String partNumber;
     private String partRevision;
     private String transOutDisplayMessage;
-    private String comments;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> commentContent;
 
-    public GtReprintReceiptsByTransferDTO() {
-    }
+    public GtReprintReceiptsByTransferDTO() {}
     
     public GtReprintReceiptsByTransferDTO(Object item[]) {
         this.toolNum = (String)item[0];
@@ -190,11 +192,11 @@ public class GtReprintReceiptsByTransferDTO {
         this.transOutDisplayMessage = transOutDisplayMessage;
     }
 
-    public String getComments() {
-        return comments;
+    public List<MemoTextForReportDTO> getCommentContent() {
+        return commentContent;
     }
 
-    public void setComments(String comments) {
-        this.comments = comments;
+    public void setCommentContent(List<MemoTextForReportDTO> commentContent) {
+        this.commentContent = commentContent;
     }
 }
