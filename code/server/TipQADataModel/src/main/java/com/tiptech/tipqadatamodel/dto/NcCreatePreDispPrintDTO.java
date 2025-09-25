@@ -61,6 +61,7 @@ public class NcCreatePreDispPrintDTO {
     private List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
     private List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public String getLetter() {
         return letter;
@@ -426,5 +427,13 @@ public class NcCreatePreDispPrintDTO {
 
     public void setNcDeviceHistoryPopupList(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
         this.ncDeviceHistoryPopupList = ncDeviceHistoryPopupList;
+    }
+
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

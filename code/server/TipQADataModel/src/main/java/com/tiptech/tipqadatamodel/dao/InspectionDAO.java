@@ -3219,6 +3219,7 @@ public class InspectionDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = InspectionRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
@@ -3988,7 +3989,8 @@ public class InspectionDAO extends BaseDAO {
         sql.append("fr.IP_FIRST_RECPT_ID, \n");
         sql.append("fr.REVISION, \n");   // 25
         sql.append("rec.WORK_ORDER, \n");
-        sql.append("fr.FAI_SCOPE_MTSN \n");
+        sql.append("fr.FAI_SCOPE_MTSN, \n");
+        sql.append("fr.FAI_SCOPE_ATTACH_GRP \n");
         sql.append("from ip_first_receipt fr \n");
         sql.append("inner join ip_record rec on rec.ipsn = fr.ipsn and rec.BUSINESS_UNIT = fr.BUSINESS_UNIT \n");
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
@@ -4131,6 +4133,7 @@ public class InspectionDAO extends BaseDAO {
                 dto.setWorkOrder((String) item[26]);
                 dto.setBusinessUnit((String) item[23]);
                 dto.setFaiScopeMtsn(item[27] != null? ( (BigDecimal) item[27] ).longValueExact(): 0l);
+                dto.setFaiScopeAttachGrp(item[28] != null? ((BigDecimal) item[28]).longValueExact(): 0);
                 resultList.add(dto);
             }
         }
