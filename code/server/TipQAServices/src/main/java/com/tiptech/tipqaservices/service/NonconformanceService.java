@@ -12170,7 +12170,7 @@ public class NonconformanceService {
 
     
     private String getCauseCodeByTab(String tabName, Long ncsn, String businessUnit, String ncLetter) {
-        if ("Identification".equalsIgnoreCase(tabName) || "PreDisposition".equalsIgnoreCase(tabName)) {
+        if ("Identification".equalsIgnoreCase(tabName) || "PreDisposition".equalsIgnoreCase(tabName)|| "Discrepancy".equalsIgnoreCase(tabName)) {
             // Get cause code from NCLINE table for Identification/PreDisposition tabs
             Ncline ncline = nonconformanceDAO.getNcline(ncsn, ncLetter, businessUnit);
             return ncline != null ? ncline.getCauseCode() : null;

@@ -12,7 +12,8 @@ export const ncGenericPopup4: TipPopupUiElement = {
 
     prepareElements(self: TipPopupComponent) {
         let dataSource = self;
-        
+        let isReadOnly = self.screenIsViewOnly;
+
         this.elements = [
             {
                 "id": "ncGen4NCSN",
@@ -34,8 +35,8 @@ export const ncGenericPopup4: TipPopupUiElement = {
                 "cssClassParent": "col-sm-12 tip-pop-up-parent-div",
                 "gridPopup": {
                     "resultsPropertyName": "ncGenericPop4List",
-                    "getGridColumns": getNcGenericPop4GridColumns,
-                    "editable": true,
+                    "getGridColumns": (lang) => getNcGenericPop4GridColumns(lang, isReadOnly),
+                    "editable": !isReadOnly,
                     "enableNavigation": true,
                     "saveDataDisable": true,
                     "originalGridData": [],
@@ -49,42 +50,37 @@ export const ncGenericPopup4: TipPopupUiElement = {
     }
 }
 
-function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[] {
+function getNcGenericPop4GridColumns(lang: Map<string, string>, isReadOnly: boolean = false): TipGridColumn[] {
     return [
         {
             "alignment": 'center',
             "dataField": 'ncLetter',
             "caption": lang['LETTER'],
-            "allowEditing": false,
-            "width": "80px"
+            "allowEditing": false
         },
         {
             "alignment": 'center',
             "dataField": 'ncLine',
             "caption": lang['LINE'],
-            "allowEditing": false,
-            "width": "80px"
+            "allowEditing": false
         },
         {
             "alignment": 'center',
             "dataField": 'defectCode',
             "caption": lang['DEFECT_CODE'],
-            "allowEditing": false,
-            "width": "100px"
+            "allowEditing": false
         },
         {
             "alignment": 'center',
             "dataField": 'causeCode',
             "caption": lang['CAUSE_CODE'],
-            "allowEditing": false,
-            "width": "100px",
+            "allowEditing": false
         },
         {
             "alignment": 'center',
             "dataField": 'operIdRemove',
             "caption": lang['OPERATOR_STAMP_1'],
-            "allowEditing": true,
-            "width": "120px",
+            "allowEditing": !isReadOnly,
             "editorOptions": {
                 "maxLength": 8
             }
@@ -93,8 +89,7 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'hours1',
             "caption": lang['HOURS_1'],
-            "allowEditing": true,
-            "width": "80px",
+            "allowEditing": !isReadOnly,
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
@@ -111,8 +106,7 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'operIdFailure',
             "caption": lang['OPERATOR_STAMP_2'],
-            "allowEditing": true,
-            "width": "120px",
+            "allowEditing": !isReadOnly,
             "editorOptions": {
                 "maxLength": 8
             }
@@ -121,8 +115,7 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'hours2',
             "caption": lang['HOURS_2'],
-            "allowEditing": true,
-            "width": "80px",
+            "allowEditing": !isReadOnly,
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
@@ -139,8 +132,7 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'operId3',
             "caption": lang['OPERATOR_STAMP_3'],
-            "allowEditing": true,
-            "width": "120px",
+            "allowEditing": !isReadOnly,
             "editorOptions": {
                 "maxLength": 8
             }
@@ -149,8 +141,7 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'hours3',
             "caption": lang['HOURS_3'],
-            "allowEditing": true,
-            "width": "80px",
+            "allowEditing": !isReadOnly,
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
@@ -168,7 +159,6 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "dataField": 'reworkHrs',
             "caption": lang['TOTAL_HOURS'],
             "allowEditing": false,
-            "width": "100px",
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
@@ -178,24 +168,16 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>): TipGridColumn[]
             "alignment": 'center',
             "dataField": 'qualIdFailure',
             "caption": lang['QUAL_STAMP'],
-            "allowEditing": true,
-            "width": "120px",
+            "allowEditing": !isReadOnly,
             "editorOptions": {
                 "maxLength": 8
-            },
-            "setCellValue": function(rowData, value, currentRowData) {
-                if (value) {
-                    rowData.qualDateFailure = new Date();
-                }
-                this.defaultSetCellValue(rowData, value, currentRowData);
             }
         },
         {
             "alignment": 'center',
             "dataField": 'qualDateFailure',
             "caption": lang['CLOSE_DATE'],
-            "allowEditing": true,
-            "width": "100px",
+            "allowEditing": !isReadOnly,
             "dataType": "datetime",
             "format": "MM/dd/yyyy hh:mm:ss a"
         }
