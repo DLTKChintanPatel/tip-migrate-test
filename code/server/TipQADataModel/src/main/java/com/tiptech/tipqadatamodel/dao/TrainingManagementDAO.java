@@ -61,6 +61,7 @@ import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -1342,8 +1343,12 @@ public class TrainingManagementDAO extends BaseDAO {
     }
 
     public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
+        return getTmPersonnelAuditList(Arrays.asList(pisn));
+    }
+
+    public List<TmPersonnelAudit> getTmPersonnelAuditList(List<Long> pisnList) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.IN, "pisn", pisnList));
         List<TmPersonnelAudit> response = queryList(TmPersonnelAudit.class, conditions);
         return response;
     }

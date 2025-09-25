@@ -1894,7 +1894,9 @@ public class TrainingManagementService {
             } else {
                 trainingManagementDAO.deleteObjects(personnelList, session);
             }
-            List<TmPersonnelAudit> tmPersonnelAuditList = tmPersonnelDAO.checkIfRecordsWithLoginidExistInAudit(tmPersonnelDTO.getLoginid(), session);
+            // Delete audit records using PISN for all personnel in personnelList - efficient single query
+            List<Long> pisnList = personnelList.stream().map(TmPersonnel::getPisn).collect(Collectors.toList());
+            List<TmPersonnelAudit> tmPersonnelAuditList = trainingManagementDAO.getTmPersonnelAuditList(pisnList);
             if (tmPersonnelAuditList != null && tmPersonnelAuditList.size() > 0) {
                 if (session == null) {
                     trainingManagementDAO.deleteObjects(tmPersonnelAuditList);
@@ -1987,12 +1989,14 @@ public class TrainingManagementService {
             AcIds acIdsToUpdate = session == null? accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid()):
                     accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
 
-            acIdsToUpdate.setPersonnelId(tmPersonnel.getPersonnelId());
-            acIdsToUpdate.setRevision(acIdsToUpdate.getRevision() + 1);
-            if (session == null) {
-                accessControlDAO.saveOrUpdateLoginId(acIdsToUpdate, false);
-            } else {
-                accessControlDAO.saveOrUpdateLoginId(acIdsToUpdate, false, session);
+            if (!isNull(acIdsToUpdate)) {
+                acIdsToUpdate.setPersonnelId(tmPersonnel.getPersonnelId());
+                acIdsToUpdate.setRevision(acIdsToUpdate.getRevision() + 1);
+                if (session == null) {
+                    accessControlDAO.saveOrUpdateLoginId(acIdsToUpdate, false);
+                } else {
+                    accessControlDAO.saveOrUpdateLoginId(acIdsToUpdate, false, session);
+                }
             }
         }
 
