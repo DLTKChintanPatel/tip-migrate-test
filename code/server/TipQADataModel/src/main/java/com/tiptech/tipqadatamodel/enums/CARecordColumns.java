@@ -118,7 +118,7 @@ public enum CARecordColumns {
     modLinkSn(Map.of("dbName", "CORRECT", "columnName1", "MOD_LINK_SN", "dataType", "number")),
     caEndItemSn(Map.of("dbName", "CORRECT", "columnName1", "CA_END_ITEM_SN", "dataType", "string")),
     fracasIdentifier(Map.of("dbName", "CORRECT", "columnName1", "FRACAS_IDENTIFIER", "dataType", "string")),
-    nextEscDate(Map.of("dbName", "CORRECT", "columnName1", "NEXT_ESC_DATE", "dataType", "date", "skipDateConversion", "true")),
+    nextEscDate(Map.of("dbName", "CORRECT", "columnName1", "NEXT_ESC_DATE", "dataType", "date")),
     lastEscLoginid(Map.of("dbName", "CORRECT", "columnName1", "LAST_ESC_LOGINID", "dataType", "string")),
     customerCanumber(Map.of("dbName", "CORRECT", "columnName1", "CUSTOMER_CANUMBER", "dataType", "string")),
     caPartCriticality(Map.of("dbName", "CORRECT", "columnName1", "CA_PART_CRITICALITY", "dataType", "string")),
