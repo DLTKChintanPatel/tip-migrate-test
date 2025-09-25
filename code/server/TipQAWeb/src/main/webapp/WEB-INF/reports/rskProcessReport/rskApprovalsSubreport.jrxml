@@ -5,7 +5,7 @@
 	<property name="ireport.zoom" value="2.143588810000004"/>
 	<property name="ireport.x" value="390"/>
 	<property name="ireport.y" value="0"/>
-	<parameter name="rskApprovalComments" class="java.lang.String"/>
+	<parameter name="rskApprovalCommentsContent" class="java.util.List"/>
 	<parameter name="rskApprovalAttachments" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
@@ -153,38 +153,30 @@
 		</band>
 	</detail>
 	<summary>
-		<band height="65">
+		<band height="80">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{rskApprovalComments} != null || $P{rskApprovalComments} != "")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{rskApprovalCommentsContent} != null && !$P{rskApprovalCommentsContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement>
-					<font size="11"/>
-				</textElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="1" y="15" width="554" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="15" width="554" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{rskApprovalCommentsContent} != null && !$P{rskApprovalCommentsContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{rskApprovalComments}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{rskApprovalCommentsContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="45" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
-					<font size="11"/>
-				</textElement>
 				<textFieldExpression><![CDATA["Attachment"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="45" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement positionType="Float" x="1" y="60" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{rskApprovalAttachments})]]></dataSourceExpression>
