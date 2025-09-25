@@ -465,12 +465,31 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         }
     }
 
+    //closes modal after successful criteria creation
+    doneFunction() {
+        this.createCritFromWizard();
+        setTimeout(() => {
+            if (this.domain.isCritCreated) {
+                hideModal('#copyWizardModal');
+            }
+        }, 100);
+    }
+
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.createCritFromWizard();
+                        // After saving, restart the wizard
+                        setTimeout(() => {
+                            this.initializeWizardObjs();
+                        }, 100);
+                    } else {
+                        this.initializeWizardObjs();
+                    }
+                });
         } else {
             this.initializeWizardObjs();
         }
@@ -479,9 +498,12 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     copyCritCancelClick() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        hideModal('#copyWizardModal');
+                    }
+                });
         } else {
             hideModal('#copyWizardModal');
         }
