@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
@@ -89,6 +90,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -265,6 +267,9 @@ public class ValidationService {
 
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
+
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
@@ -597,6 +602,22 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aPartGroup.equals(aRecord.getPartGroup()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part group", aPartGroup);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateCommodityCode(String aCommodityCode, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aCommodityCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GCommCode aRecord = gCommCodeDAO.getCommodityCode(aCommodityCode, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aCommodityCode.equals(aRecord.getCommRefNum()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "commodity code", aCommodityCode);
             }
         }
 
