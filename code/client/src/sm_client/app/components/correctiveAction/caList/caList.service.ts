@@ -461,7 +461,7 @@ export class CaListService {
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType": 'string',
+                "dataType": 'date',
                 "caption": lang.DATE_NEXT_ESCALATION_DUE
             },
             { // NEWLY ADDED
