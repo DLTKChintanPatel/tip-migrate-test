@@ -654,12 +654,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     checkFromState (): void {
-        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
-            this.navigate(['/app/source-inspection/sourceresults']);
-        } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate" ) {
-            this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
-        } else if (this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult") {
-            this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
+        if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 

@@ -4381,22 +4381,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
            row.modLinkFrom) {
             if (row.modLinkFrom == 'CA') {
                 let casn = row.modLinkSn;
-				this.router.navigate(['/app/corrective-action/identification'], { queryParams: { "casn": casn, "caReturnState": this.router.url, "caReturnStateCasn": this.caRecord.casn } });
+				this.router.navigate(['/app/correctiveaction/caidentification'], { queryParams: { "casn": casn, "caReturnState": this.router.url, "caReturnStateCasn": this.caRecord.casn } });
             } else if (row.modLinkFrom == 'NC') {
                 let ncsn = row.modLinkSn;
-                this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": ncsn, "stateToReturn": this.router.url } });
+                this.router.navigate(['/app/nonconformance/ncidentification'], { queryParams: { "ncsn": ncsn, "stateToReturn": this.router.url } });
             } else if (row.modLinkFrom == 'CH') {
                 let chsn = row.modLinkSn;
-                this.router.navigate(['/app/complaint-handling/identification'], { queryParams: { "chsn": chsn, "stateToReturn": this.router.url } });
+                this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: { "chsn": chsn, "stateToReturn": this.router.url } });
             } else if (row.modLinkFrom == 'AM') {
                 let amsn = row.modLinkSn;
-                this.router.navigate(['/app/audit-process/identification'], { queryParams: { "amsn": amsn, "stateToReturn": this.router.url } });
+                this.router.navigate(['/app/auditprocess/auditidentification'], { queryParams: { "amsn": amsn, "stateToReturn": this.router.url } });
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
-                this.router.navigate(['/app/change-management/identification'], { queryParams: { "cmsn": cmsn, "stateToReturn": this.router.url } });
+                this.router.navigate(['/app/changemanagement/cmidentification'], { queryParams: { "cmsn": cmsn, "stateToReturn": this.router.url } });
             } else if (row.modLinkFrom == 'RSK') {
                 let rsksn = row.modLinkSn;
-                this.router.navigate(['/app/risk-management/identification'], { queryParams: { "rsksn": rsksn, "stateToReturn": this.router.url } });
+                this.router.navigate(['/app/riskmanagement/rskidentification'], { queryParams: { "rsksn": rsksn, "stateToReturn": this.router.url } });
             }
         }
     }
@@ -5329,25 +5329,5 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		return this.linkedDocTempPk--;
 	}
 
-	/**
-	 * Converts UI-Router state names to Angular routes
-	 * @param stateName UI-Router state name (e.g., 'app.correctiveaction.caidentification')
-	 * @returns Angular route path (e.g., '/app/corrective-action/identification')
-	 */
-	protected convertStateToRoute(stateName: string): string {
-		// Convert dots to slashes and handle common state mappings
-		const route = stateName.replace(/\./g, '/');
-		
-		// Handle specific state mappings
-		const mappings: { [key: string]: string } = {
-			'app/correctiveaction/caidentification': '/app/corrective-action/identification',
-			'app/auditprocess/auditresult': '/app/audit-process/result',
-			'app/complainthandling/chidentification': '/app/complaint-handling/identification',
-			'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
-			'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-			'app/complainthandling/chclosure': '/app/complaint-handling/closure'
-		};
-		
-		return mappings[route] || ('/' + route.replace(/_/g, '-'));
-	}
+	
 }// Missing CommonModule export

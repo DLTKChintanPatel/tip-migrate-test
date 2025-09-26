@@ -58,7 +58,8 @@ import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministra
 import { CanotificationtemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
-import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
+// MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
+// import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
 import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
@@ -226,7 +227,8 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CanotificationtemplateModule,
     DmNotificationTemplateModule,
     NcNotificationTemplateModule,
-    DmTaskPlanTemplateModule,
+    // MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
+    // DmTaskPlanTemplateModule,
     NcProcessReportTypeModule,
     CaTaskPlanTemplateModule,
     SnNotificationTemplateModule,

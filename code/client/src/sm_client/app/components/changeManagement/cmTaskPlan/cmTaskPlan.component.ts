@@ -1037,7 +1037,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.navigate(['/app/change-management/cmprocessing']);
+            this.navigate(['/app/changemanagement/cmprocessing']);
         });
     }
 

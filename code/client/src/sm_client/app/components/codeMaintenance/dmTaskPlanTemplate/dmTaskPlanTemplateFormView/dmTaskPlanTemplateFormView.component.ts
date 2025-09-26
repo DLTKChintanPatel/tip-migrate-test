@@ -39,6 +39,7 @@ import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-task-plan-template-form-view',
     templateUrl: './dmTaskPlanTemplateFormView.html',
@@ -55,7 +56,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     ReassigneeFindFormComponent,
     DmTaskCodeFindFormComponent,
     DxRadioGroupModule,
-    DxHtmlEditorModule
+    TipAttributeDirectivesModule
   ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -116,9 +117,21 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.dmTaskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER;
         this.dmTaskPlanTemplateLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME;
         this.relationNewRecord = false;
-        this.selectedRelation = null;
+        this.selectedRelation = {};
         this.record = {};
         this.multiSelectFormViewFindForm = false;
+
+        // Initialize objects to prevent undefined errors
+        this.instructionAttachmentSettings = {
+            isViewOnly: false,
+            moduleType: "G",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
+            businessUnit: this.userData?.businessUnit || '',
+            attachmentGrp: 0
+        };
     }
 
     ngOnInit(): void {

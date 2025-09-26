@@ -23,9 +23,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         DxCheckBoxModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
+        RouterModule.forChild([
+          {
+            path: '',
+          }
+        ]),
         DmTaskPlanTemplateQuery
     ],
 })
-export class DmTaskPlanTemplateQueryModule {}
+class DmTaskPlanTemplateQueryModule {}
+
+export { DmTaskPlanTemplateQueryModule };

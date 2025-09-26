@@ -119,20 +119,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.navigate(['/app/change-management/cmidentification'], stateParams);
+            this.navigate(['/app/changemanagement/cmidentification'], stateParams);
         }
     }
 
     navigateToProcessing(): void {
-        this.navigate(['/app/change-management/cmprocessing']);
+        this.navigate(['/app/changemanagement/cmprocessing']);
     }
 
     navigateToApproval(): void {
-        this.navigate(['/app/change-management/cmapprovals']);
+        this.navigate(['/app/changemanagement/cmapprovals']);
     }
 
     navigateToClosure(): void {
-        this.navigate(['/app/change-management/cmclosure']);
+        this.navigate(['/app/changemanagement/cmclosure']);
     }
 
     showCmTypeModal(): void {

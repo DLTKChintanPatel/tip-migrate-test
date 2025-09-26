@@ -350,7 +350,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         // });
 
         this.subscribeToEventQueueService(this.domain, "CHANGE_WORKFLOW_FROM_FAVORITE", () => {
-            this.navigateToSelectedFavoriteMenu(this.selectedFavorite);
+            this.navigateToSelectedFavoriteMenuWithReload(this.selectedFavorite);
         })
 
         this.modalShowBsHandler();
@@ -402,7 +402,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.router.navigate([this.convertStateToRoute('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')])
+            this.navigate(['/app/unauthorized-document-viewer/query'])
         } else {
             this.waitForUserData();
         }
@@ -709,7 +709,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 }
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
-                this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+                this.navigate(['/app/dashboard']);
                 // this.router.navigate([this.convertStateToRoute('app.dashboard')], { queryParams: {}, { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
@@ -734,7 +734,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
         hideModal('#warnEmptySerials');
         this.angularDataService.getUser().getUserData().serials = [];
-        this.router.navigate([this.convertStateToRoute('app.wostatus')]);
+        // TODO: MIGRATION - app.wostatus not found in stateToRouteMap, needs research for correct route URL
+        this.navigate([this.convertStateToRoute('app.wostatus')]);
     }
 
     warningNo () {
@@ -868,7 +869,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
-            this.router.navigate([this.convertStateToRoute('app.wostatus')], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+            // TODO: MIGRATION - app.wostatus not found in stateToRouteMap, needs research for correct route URL
+            this.navigateWithReload('/app/wostatus', {});
             hideModal("#selectSerials");
             $('#woStatus').addClass('active');
             $('#dashboard').removeClass('active');
@@ -1015,7 +1017,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
-                        this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: navigateWithStateParams });
+                        this.navigate([navigateToState], navigateWithStateParams);
                     } else {
                         let workFlowTab = this.userData.moduleId;
                         let sfeLoadUrl = null;
@@ -1143,7 +1145,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
-        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+        this.navigate(['/app/dashboard']);
     }
 
     switchApplication(fromFavorite?: boolean) {
@@ -1235,7 +1237,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
-                this.router.navigate([this.convertStateToRoute('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, skipLocationChange: false }).then(() => window.location.reload());
+                this.navigateWithReload('/app/transfer', {"workFlowChangedFromFavorite": fromFavorite});
                 this.prepareModuleAccessMap();
             }
         });
@@ -1459,9 +1461,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         let url = new URL(originalUrl);
         if (!isNullOrEmptyString(url.searchParams.toString())) {
-            this.router.navigate([this.convertStateToRoute('app.transfer')], { queryParams: getJsonObjFromUrl(url.searchParams.toString()) });
+            this.navigate(['/app/transfer'], getJsonObjFromUrl(url.searchParams.toString()));
         } else {
-            this.router.navigate([this.convertStateToRoute('app.transfer')])
+            this.navigate(['/app/transfer'])
         }
     }
 
@@ -2049,7 +2051,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app") && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
-                this.router.navigate([this.convertStateToRoute(getActiveMenuObj.singleActiveMenupath)], { queryParams: { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule } });
+                this.navigate([getActiveMenuObj.singleActiveMenupath], { "accessType": getActiveMenuObj.singleActiveMenuAccessType, "module": getActiveMenuObj.singleActiveMenuModule });
             } else if (getActiveMenuObj.activeMenus == 0 && !this.isGtMenu) {
                 hideModal('#favoritesMenu');
                 hideModal('#selectFavoriteModal');
@@ -2876,8 +2878,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
-                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
-                                        "parentName": "app.dmtaskplantemplate",
+                                        "url":        "app.apqtaskplantemplate.apqtaskplantemplatequery",
+                                        "parentName": "app.apqtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
                                     },
@@ -3024,8 +3026,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
-                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
-                                        "parentName": "app.dmtaskplantemplate",
+                                        "url":        "app.cmtaskplantemplate.cmtaskplantemplatequery",
+                                        "parentName": "app.cmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
@@ -6354,7 +6356,11 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     navigateTo(stateUri, accessType) {
-        this.router.navigate([this.convertStateToRoute(stateUri)], { queryParams: { "accessType": accessType } });
+        this.navigate([stateUri], { "accessType": accessType });
+    }
+
+    navigateToWithReload(stateUri, accessType) {
+        this.navigateWithReload(stateUri, { "accessType": accessType });
     }
 
     navigateToMenuItem(menuItem) {
@@ -6366,7 +6372,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             };
             
             // Enhanced error handling for route navigation
-            this.router.navigate([route], { queryParams: params }).catch(error => {
+            this.navigateWithReload(route, params).catch(error => {
                 console.warn(`Navigation failed for route: ${route}`, error);
                 console.log(`Original state: ${menuItem.url}`);
                 
@@ -6467,12 +6473,12 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtPwadmin(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.router.navigate([this.convertStateToRoute('error')], { queryParams: { "data": data.message } });
+                this.navigate(['/error'], { "data": data.message });
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
                 this.angularDataService.getUser().setUserData(this.userData);
                 if(this.firstUpdatePwAdminForGt && !noSelect) {
-                    this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+                    this.navigate(['/app/dashboard']);
                 }
                 this.firstUpdatePwAdminForGt = true;
             }
@@ -6487,7 +6493,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return this.angularDataService.getGtMenuItemAccess(request)
             .subscribe(data => {
                 if (data?.message) {
-                    this.router.navigate([this.convertStateToRoute('error')], { queryParams: { "data": data?.message } });
+                    this.navigate(['/error'], { "data": data?.message });
                 } else {
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;
@@ -6531,14 +6537,14 @@ export default class AppComponent extends BaseComponentController implements OnI
         modList = this.updateMotdStockRoomList(modList);
 
         // extract list of going to state
-        if (toState.name == "app.dashboard" || fromState.name == "app.transfer") {
+        if (toState.name == "/app/dashboard" || fromState.name == "/app/transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
                 modList = modList.filter(row => row.readEveryLogin === "T");
                 this.openedModules.push("DASH");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && toState.name == "app.documentviewer.documentviewerquery") {
+        } else if (this.userData != undefined && toState.name == "/app/document-viewer/documentviewerquery") {
             if ((this.openedModules.filter(row => row === "DM_VIEWER")).length == 0) {
                 modList = modList.filter(row => row.appliesToDmv === "T");
                 this.openedModules.push("DM_VIEWER");
@@ -6862,6 +6868,12 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.updateOpenItems(favoriteMenu, favoriteMenu.accessType);
         this.updateDocumentTitle(favoriteMenu);
         this.navigateTo(favoriteMenu.url, favoriteMenu.accessType);
+    }
+
+    navigateToSelectedFavoriteMenuWithReload(favoriteMenu: favoriteItemType) {
+        this.updateOpenItems(favoriteMenu, favoriteMenu.accessType);
+        this.updateDocumentTitle(favoriteMenu);
+        this.navigateToWithReload(favoriteMenu.url, favoriteMenu.accessType);
     }
 }
 

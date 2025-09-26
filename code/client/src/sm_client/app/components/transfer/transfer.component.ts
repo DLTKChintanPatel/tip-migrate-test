@@ -443,7 +443,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "chsn": this.stateParams.chsn
                     };
                     if (state !== "" && params.chsn !== "") {
-                        this.router.navigate(['/app/complaint-handling/identification'], { queryParams: params, skipLocationChange: false });
+                        this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -1109,7 +1109,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
-                this.router.navigate(['/app/complaint-handling/identification'], { queryParams: params, skipLocationChange: false });
+                this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params, skipLocationChange: false });
             }
         }
     }
@@ -1352,16 +1352,16 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		
 		// Handle specific state mappings
 		const mappings: { [key: string]: string } = {
-			'app/shopfloorexecution/sfelist': '/app/shop-floor-execution/list',
-			'app/correctiveaction/caidentification': '/app/corrective-action/identification',
-			'app/auditprocess/auditresult': '/app/audit-process/result',
-			'app/complainthandling/chidentification': '/app/complaint-handling/identification',
-			'app/complainthandling/chevaluation': '/app/complaint-handling/evaluation',
-			'app/complainthandling/chcausecorrectiveaction': '/app/complaint-handling/cause-corrective-action',
-			'app/complainthandling/chclosure': '/app/complaint-handling/closure',
-			'app/nonconformance/ncidentification': '/app/nonconformance/identification',
-			'app/dashboard': '/app/dashboard',
-			'app/riskmanagement/rskList': '/app/risk-management/list'
+			'app/shopfloorexecution/sfelist': 'app/shopfloorexecution/sfelist',
+			'app/correctiveaction/caidentification': 'app/correctiveaction/caidentification',
+			'app/auditprocess/auditresult': 'app/auditprocess/auditresult',
+			'app/complainthandling/chidentification': 'app/complainthandling/chidentification',
+			'app/complainthandling/chevaluation': 'app/complainthandling/chevaluation',
+			'app/complainthandling/chcausecorrectiveaction': 'app/complainthandling/chcausecorrectiveaction',
+			'app/complainthandling/chclosure': 'app/complainthandling/chclosure',
+			'app/nonconformance/ncidentification': 'app/nonconformance/ncidentification',
+			'app/dashboard': 'app/dashboard',
+			'app/riskmanagement/rskList': 'app/riskmanagement/rskList'
 		};
 		
 		return mappings[route] || ('/' + route.replace(/_/g, '-'));

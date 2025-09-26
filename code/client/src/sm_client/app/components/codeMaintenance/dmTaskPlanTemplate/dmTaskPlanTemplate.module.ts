@@ -30,4 +30,6 @@ import { DmTaskPlanTemplateQueryModule } from './dmTaskPlanTemplateQuery/dmTaskP
         DmTaskPlanTemplate
     ],
 })
-export class DmTaskPlanTemplateModule {}
+class DmTaskPlanTemplateModule {}
+
+export { DmTaskPlanTemplateModule };

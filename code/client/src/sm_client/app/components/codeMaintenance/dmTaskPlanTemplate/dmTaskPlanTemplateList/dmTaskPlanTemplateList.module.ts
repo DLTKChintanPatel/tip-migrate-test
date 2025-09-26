@@ -12,8 +12,8 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
     imports: [
         GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        DmTaskPlanTemplateList
+        RouterModule
+        // MIGRATION: DmTaskPlanTemplateList is now standalone and removed from module imports
     ],
 })
 export class DmTaskPlanTemplateListModule {}

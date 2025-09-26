@@ -15,6 +15,12 @@
 - **Old Pattern**: `this.navigate([url], params)` inside event subscription
 - **New Pattern**: `this.navigateWithReload([url], params)` inside event subscription
 
+### 3a. Update navigate to navigateWithReload when followed by window.location.reload()
+- **Context**: When `navigate` is followed by `window.location.reload()` or `.then(() => window.location.reload())`
+- **Old Pattern**: `this.navigate([url], params).then(() => window.location.reload())`
+- **New Pattern**: `this.navigateWithReload([url], params)`
+- **Action**: Remove `window.location.reload()` call completely
+
 ### 4. Remove convertStateToRoute function definitions
 - **Remove**: `convertStateToRoute` function from components (except `baseComponentController`)
 - **Keep**: Only the `convertStateToRoute` function in `baseComponentController`
@@ -73,6 +79,21 @@ this.subscribeToEventQueueService(event => {
         this.navigateWithReload(['/some-route'], params);
     }
 });
+```
+
+### Navigation with Reload
+```typescript
+// OLD
+this.navigate(['/app/transfer'], params).then(() => window.location.reload());
+
+// NEW
+this.navigateWithReload(['/app/transfer'], params);
+
+// OLD
+this.navigate(['/app/wostatus'], {}).then(() => window.location.reload());
+
+// NEW
+this.navigateWithReload(['/app/wostatus'], {});
 ```
 
 ### State URL to Route URL Mapping
@@ -196,6 +217,7 @@ This checklist applies to all Angular components that use routing, particularly:
 1. Search for `this.router.navigate` patterns
 2. Search for `queryParams:` usage
 3. Search for `navigate` calls inside `subscribeToEventQueueService`
+3a. Search for `window.location.reload()` after `navigate` calls and replace with `navigateWithReload`
 4. Search for `convertStateToRoute` function definitions (remove except from baseComponentController)
 5. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
 6. Search for state URL comparisons in conditional statements and replace with route URLs

@@ -697,7 +697,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
-        if (pagePath.indexOf('app/complaint-handling') != -1) {
+        if (pagePath.indexOf('app/complainthandling') != -1) {
             pagePath = 'app.complainthandling.' + pageName;
         } else {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;

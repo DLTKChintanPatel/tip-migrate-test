@@ -33,8 +33,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        DmTaskPlanTemplateFormView
+        RouterModule
+        // MIGRATION: DmTaskPlanTemplateFormView is now standalone and removed from module imports
     ],
 })
 export class DmTaskPlanTemplateFormViewModule {}
