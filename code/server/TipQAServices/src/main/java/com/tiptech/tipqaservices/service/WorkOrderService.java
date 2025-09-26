@@ -1169,10 +1169,8 @@ public class WorkOrderService {
             } else {
                 //Update Work Order Operation Steps
                 List<GWorkOrderOperationSteps> allOldWoOpSteps = new ArrayList<>();
-                if (workOrder != null) {
-                    allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
-                            businessUnits, workOrder.getRouteRev(), false);
-                }
+                allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrderRecord().getWorkOrder(),
+                        businessUnits, request.getWorkOrderRecord().getRouteRev(), false);
                 List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
                 if(opSteps != null && !opSteps.isEmpty()) {
                     for(WoOpStepResultTextDTO op : opSteps) {
