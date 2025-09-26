@@ -1677,14 +1677,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.domain.selectedCriteria.instructions = data.memoHtml;
                 this.tryAutoExpandInstructions();
             }
-        });
-        this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
-                if (this.domain.selectedCriteria) {
-                    this.domain.selectedCriteria.result = data;
-                }
-            }).catch(err => {
-                this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
-        });
+        }); 
+        if (this.domain.selectedCriteria && !this.domain.selectedCriteria.isTextRevised) {
+            this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
+                    if (this.domain.selectedCriteria) {
+                        this.domain.selectedCriteria.result = data;
+                    }
+                }).catch(err => {
+                    this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
+        }
     }
 
     getMemoText(mtsn) {
