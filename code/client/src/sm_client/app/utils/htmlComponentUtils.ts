@@ -226,10 +226,12 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
                 cusArray.push(element[0]);
                 renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
                 renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
-                dsSpanElementInstance.appendChild(instWithDsElement);
-                renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                    parentScope.deleteElement(event?.detail);
-                });
+                setTimeout(() => {
+                    dsSpanElementInstance.appendChild(instWithDsElement);
+                    renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                        parentScope.deleteElement(event?.detail);
+                    });
+                }, 0);
             }
 
             j++;
