@@ -1107,6 +1107,9 @@ public class WorkOrderService {
                 }
             } else {
                 //Update Work Order Operation Steps
+                List<GWorkOrderOperationSteps> allOldWoOpSteps = new ArrayList<>();
+                allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrderRecord().getWorkOrder(),
+                        businessUnits, request.getWorkOrderRecord().getRouteRev(), false);
                 List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
                 if(opSteps != null && !opSteps.isEmpty()) {
                     for(WoOpStepResultTextDTO op : opSteps) {
@@ -1145,6 +1148,9 @@ public class WorkOrderService {
                         }
                         gWorkOrderOperationSteps.setStepSn(0L);
                         workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrderNew);
+                        allOldWoOpSteps.stream().filter(step ->
+                                        step.getStepOrder() == op.getStepOrder() && step.getStepOrderSub() == op.getStepOrderSub())
+                                .findAny().ifPresent(oldOpStep -> gWorkOrderOperationSteps.setGroupId(oldOpStep.getGroupId()));
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
                             List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
