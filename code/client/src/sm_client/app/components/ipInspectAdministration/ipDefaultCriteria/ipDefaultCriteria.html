@@ -205,7 +205,7 @@
                         <div class="col-sm-6">
                             <label attr.title={{vari[0].ATTRIBUTE}} class="fixed-length">
                                 <input id='ipDefaultCriteria9' type="radio" name="specification" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="A"
+                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="measurementTypeChanged()" value="A"
                                     (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:17')" >
                                     {{vari[0].ATTRIBUTE}}
                             </label>
@@ -224,7 +224,7 @@
                         <div class="col-sm-6">
                             <label attr.title={{vari[0].VARIABLE}} class="fixed-length">
                                 <input id='ipDefaultCriteria11' type="radio" name="specification" [disabled]="isScreenReadOnly"
-                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="V"
+                                    [(ngModel)]="critRecord.measurementType" (ngModelChange)="measurementTypeChanged()" value="V"
                                     (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:19')" >
                                     {{vari[0].VARIABLE}}
                             </label>
@@ -250,7 +250,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title={{vari[0].ONE_ROW_PER_CRITERIA}} class="fixed-length">
-                                <input id='ipDefaultCriteria13' type="radio" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                <input id='ipDefaultCriteria13' type="radio" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly"
                                     [(ngModel)]="critRecord.preloadQtyType" value="1"
                                     (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:22')">
                                 {{vari[0].ONE_ROW_PER_CRITERIA}}
@@ -258,7 +258,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title={{vari[0].MINIMUM_SMAPLE_QUANTITY}} class="fixed-length">
-                                <input id='ipDefaultCriteria14' type="radio" name="preloadDataCaptureGrid" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                <input id='ipDefaultCriteria14' type="radio" name="preloadDataCaptureGrid" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly"
                                     [(ngModel)]="critRecord.preloadQtyType" value="M"
                                     (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:23')">
                                 {{vari[0].MINIMUM_SMAPLE_QUANTITY}}
@@ -268,7 +268,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title={{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}} class="fixed-length">
-                                <input id='ipDefaultCriteria15' type="radio" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly"
+                                <input id='ipDefaultCriteria15' type="radio" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly"
                                     [(ngModel)]="critRecord.preloadQtyType" name="preloadDataCaptureGrid" value="S"
                                     (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:24')" >
                                 {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}

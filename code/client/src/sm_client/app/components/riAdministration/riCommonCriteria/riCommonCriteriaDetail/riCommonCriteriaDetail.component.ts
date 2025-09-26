@@ -385,12 +385,16 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
+    measurementTypeChanged(): void {
+        this.dataChanged();
+        this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.domain.selectedListRow.numberRowsPerPiece = null;
+    }
+
     enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
         this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
-        this.setDfltMachineDataTestName();
-        this.dataChanged();
     }
 
     changeMeasurementReq(): void {
@@ -625,12 +629,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     defaultPreloadDataCaptureInfo(): void {
-        if (!this.dataLoading) {
-            if ( this.domain.selectedListRow.measurementType == "A" ) {
-                this.domain.selectedListRow.preloadQtyType = "1";
-            } else if ( this.domain.selectedListRow.measurementType == "V" ) {
-                this.domain.selectedListRow.preloadQtyType = "M";
-            }
+        if ( this.domain.selectedListRow.measurementType == "A" ) {
+            this.domain.selectedListRow.preloadQtyType = "1";
+        } else if ( this.domain.selectedListRow.measurementType == "V" ) {
+            this.domain.selectedListRow.preloadQtyType = "M";
         }
     }
 
@@ -794,6 +796,13 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if ( this.domain.selectedListRow && this.isDataModified && !this.isScreenReadOnly) {
             this.domain.requiredToolsList = this.domain.requiredToolsList;
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.domain.selectedListRow.preloadQtyType != "S") {
+            this.domain.selectedListRow.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
     setDfltMachineDataTestName(): void {
