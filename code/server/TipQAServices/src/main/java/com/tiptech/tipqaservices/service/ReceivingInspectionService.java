@@ -4497,6 +4497,7 @@ public class ReceivingInspectionService {
                 riRecord.setInspStatus("C");
                 riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 riRecord.setDateInsp(dateUtils.getDateTime());
+                riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
                 if (isNull(riRecord.getDateCompleted())) {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
@@ -9381,7 +9382,7 @@ public class ReceivingInspectionService {
                                 leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                             } else {
                                 //Automate
-                                receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "CERTIFIED_SUP_PART", false, riSetup, null);
+                                receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.CERTIFIED_SUP_PART.name(), false, riSetup, null);
                             }
                         } else {
                             //Do not automate and check for another eligibility
@@ -9429,7 +9430,7 @@ public class ReceivingInspectionService {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
 
                                     //Close RI after all conditions are met for completion
-                                    receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SOURCE_INSPECTION", false, riSetup, null);
+                                    receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name(), false, riSetup, null);
 
                                     if(receiverAutomated) {
                                         //Update qty in source inspection which are consumed
@@ -9536,7 +9537,7 @@ public class ReceivingInspectionService {
                                             continue;
                                         }
 
-                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable, "SOURCE_INSPECTION", false, riSetup, null);
+                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name(), false, riSetup, null);
 
                                         //Close RI after all conditions are met for completion
                                         if (receiverAutomated) {
@@ -9617,8 +9618,10 @@ public class ReceivingInspectionService {
         return isFaiRequired;
     }
 
+
     @Transactional
-    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers, String autoProcessSkipTraceable, String automatedUsing, boolean isFromInterface, RiSetup riSetup, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Throwable {
+    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers,
+                                       String autoProcessSkipTraceable, String automatedUsing, boolean isFromInterface, RiSetup riSetup, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Throwable {
         RiRecord oldRiRecord = riRecord.clone();    //Need to do deep copy
         Session session = sessionFactory.getCurrentSession();
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
@@ -9683,7 +9686,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyOpen(BigDecimal.ZERO);
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
-            riRecord.setAutoReceiver("T");
+            String autoReceivedMethod = EnumTypes.AUTO_RECEIVED_METHOD_TYPE.getMethodValue(automatedUsing);
+            riRecord.setAutoReceivedMethod(autoReceivedMethod);
+            riRecord.setAutoReceiver(("NO_INSPECT".equals(automatedUsing) || isNullorEmpty(automatedUsing)) ? "F" : "T");
+
             if (!isNull(itemMaster)) {
                 if (!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
                     riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
@@ -9968,7 +9974,7 @@ public class ReceivingInspectionService {
 
             if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays <= riMaster.getOverrideDays()))) {
                 //Close RI after all conditions are met for completion
-                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface, riSetup, null);
+                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SKIP_LOT.name(), isFromInterface, riSetup, null);
 
                 if (receiverAutomated) {
                     Date now = dateUtils.getCurrentUTCDate();
@@ -10068,7 +10074,7 @@ public class ReceivingInspectionService {
                 return status;
             }
             //automate all receiver for this warehouse (regardless of BU parameters)
-            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.WAREHOUSE.name());
             status.setReceiverAutomated(receiverAutomated);
             return status;
         } else {
@@ -10116,7 +10122,7 @@ public class ReceivingInspectionService {
                 riRecord.setSrcsn(sourceInspection.getRisn());
                 riRecord.setSrcDateInserted(sourceInspection.getDateCreated());
                 //Close RI after all conditions are met for completion
-                receiverAutomated = completeAndCloseReceiver(riRecord, sourceInspection, gBusinessUnit, automationLogs, isFromInterface, false);
+                receiverAutomated = completeAndCloseReceiver(riRecord, sourceInspection, gBusinessUnit, automationLogs, isFromInterface, false, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name());
                 if(receiverAutomated) {
                     //Update qty in source inspection which are consumed
                     BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
@@ -10193,14 +10199,14 @@ public class ReceivingInspectionService {
         }
 
         if(shouldProcessAutomation) {
-            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, false);
+            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, false, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.CERTIFIED_SUP_PART.name());
         }
         return false;
     }
 
     @Transactional
     public boolean completeAndCloseReceiver(RiRecord riRecord, RiRecord sourceInspection, GBusinessUnit gBusinessUnit,
-                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck) throws Throwable {
+                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck, String automatedUsing) throws Throwable {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
         List<String> buList = new ArrayList<>();
@@ -10259,7 +10265,10 @@ public class ReceivingInspectionService {
         riRecord.setQtyOpen(BigDecimal.ZERO);
         riRecord.setQtyRejected(BigDecimal.ZERO);
         riRecord.setQtyScrap(BigDecimal.ZERO);
-        riRecord.setAutoReceiver("T");
+        String autoReceivedMethod = EnumTypes.AUTO_RECEIVED_METHOD_TYPE.getMethodValue(automatedUsing);
+        riRecord.setAutoReceivedMethod(autoReceivedMethod);
+        riRecord.setAutoReceiver(("NO_INSPECT".equals(autoReceivedMethod) || isNullorEmpty(autoReceivedMethod)) ? "F" : "T");
+
         Date now = dateUtils.getCurrentUTCDate();
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);

@@ -7358,6 +7358,7 @@ public class InterfaceToTipQaDataService {
                     riRecord.setInspStatus("C");
                     riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     riRecord.setDateInsp(dateUtils.getDateTime());
+                    riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
                     if (isNull(riRecord.getDateCompleted())) {
                         riRecord.setDateCompleted(dateUtils.getDateTime());
                     }
