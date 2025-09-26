@@ -1327,7 +1327,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 gWorkOrders.getRouteRev());
         if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
-                    .filter(element -> element.getPlanApprovalStatus().equals("WAITING"))
+                    .filter(element -> "WAITING".equals(element.getPlanApprovalStatus()))
                     .collect(Collectors.toList());
 
             if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
