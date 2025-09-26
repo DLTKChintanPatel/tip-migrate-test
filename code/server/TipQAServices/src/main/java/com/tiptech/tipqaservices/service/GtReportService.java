@@ -1013,7 +1013,7 @@ public class GtReportService {
         
         //Tool Limitaiton Comments
         String toolLimitAttachments = getAttachmentFileNames(businessUnit, gtMaster.getToolLimitationAttachGrp());
-        parameters.put("toolLimitationMemo", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), businessUnit, gtMaster.getGtMasterMtsn()));
+        parameters.put("toolLimitationMemo", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), businessUnit, gtMaster.getToolLimitationMtsn()));
         parameters.put("toolLimitAttachments", toolLimitAttachments != null ? toolLimitAttachments : "");
         parameters.put("showToolLimitAttachments", !isNullorEmpty(toolLimitAttachments));
 
