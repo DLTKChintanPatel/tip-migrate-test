@@ -1484,4 +1484,41 @@ public final class EnumTypes {
         }
     }
 
+    public enum AUTO_RECEIVED_METHOD_TYPE {
+        CERTIFIED_SUP_PART("CERTIFIED"),
+        SOURCE_INSPECTION("SOURCE"),
+        SKIP_LOT("SKIPPED"),
+        WAREHOUSE("WAREHOUSE"),
+        NO_INSPECT("NO INSPECT");
+
+        private final String value;
+
+        AUTO_RECEIVED_METHOD_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        /**
+         * Maps automation type string to AUTO_RECEIVED_METHOD value
+         * @param automatedUsing The automation type parameter used in service methods
+         * @return The corresponding AUTO_RECEIVED_METHOD value, or null if not found
+         */
+        public static String getMethodValue(String automatedUsing) {
+            if (automatedUsing == null || automatedUsing.trim().isEmpty()) {
+                return null;
+            }
+
+            for (AUTO_RECEIVED_METHOD_TYPE type : values()) {
+                if (type.name().equals(automatedUsing)) {
+                    return type.getValue();
+                }
+            }
+
+            return null;
+        }
+    }
+
 }
