@@ -93,13 +93,6 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>, isReadOnly: bool
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
-            },
-            "setCellValue": function(rowData, value, currentRowData) {
-                const hours1 = value || 0;
-                const hours2 = currentRowData.hours2 || 0;
-                const hours3 = currentRowData.hours3 || 0;
-                rowData.reworkHrs = hours1 + hours2 + hours3;
-                this.defaultSetCellValue(rowData, value, currentRowData);
             }
         },
         {
@@ -119,13 +112,6 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>, isReadOnly: bool
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
-            },
-            "setCellValue": function(rowData, value, currentRowData) {
-                const hours1 = currentRowData.hours1 || 0;
-                const hours2 = value || 0;
-                const hours3 = currentRowData.hours3 || 0;
-                rowData.reworkHrs = hours1 + hours2 + hours3;
-                this.defaultSetCellValue(rowData, value, currentRowData);
             }
         },
         {
@@ -145,13 +131,6 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>, isReadOnly: bool
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
-            },
-            "setCellValue": function(rowData, value, currentRowData) {
-                const hours1 = currentRowData.hours1 || 0;
-                const hours2 = currentRowData.hours2 || 0;
-                const hours3 = value || 0;
-                rowData.reworkHrs = hours1 + hours2 + hours3;
-                this.defaultSetCellValue(rowData, value, currentRowData);
             }
         },
         {
@@ -162,6 +141,12 @@ function getNcGenericPop4GridColumns(lang: Map<string, string>, isReadOnly: bool
             "dataType": "number",
             "editorOptions": {
                 "maxLength": 8
+            },
+            "calculateCellValue": function (rowData) {
+                const hours1 = Number(rowData.hours1) || 0;
+                const hours2 = Number(rowData.hours2) || 0;
+                const hours3 = Number(rowData.hours3) || 0;
+                return hours1 + hours2 + hours3;
             }
         },
         {
