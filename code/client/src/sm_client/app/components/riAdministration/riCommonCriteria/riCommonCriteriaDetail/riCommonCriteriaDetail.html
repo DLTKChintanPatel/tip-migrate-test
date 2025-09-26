@@ -268,7 +268,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label [attr.title]="vari[0].ATTRIBUTE " class="fixed-length">
-                            <input id='riCommonCriteriaDetail13' type="radio"  (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom" name="specification"
+                            <input id='riCommonCriteriaDetail13' type="radio"  (change)="measurementTypeChanged()" [disabled]="isScreenReadOnly || isToleranceTypeCustom" name="specification"
                             [(ngModel)]="domain.selectedListRow.measurementType" value="A"
                             (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
                             {{ vari[0].ATTRIBUTE }}
@@ -287,7 +287,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" >
                         <label [attr.title]="vari[0].VARIABLE " class="fixed-length">
-                            <input id='riCommonCriteriaDetail15' type="radio"  name="specification" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
+                            <input id='riCommonCriteriaDetail15' type="radio"  name="specification" (change)="measurementTypeChanged()" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
                             [(ngModel)]="domain.selectedListRow.measurementType" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
                             {{ vari[0].VARIABLE }}
                         </label>                
@@ -306,7 +306,7 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-sm-6">
-                            <label><input id='riCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ vari[0].MACHINE_CAPABLE }}</label><br>
+                            <label><input id='riCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()" (focus)="helpModalListener(vari[0].MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
@@ -317,23 +317,23 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input id='riCommonCriteriaDetail19' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vari[0].STATIC }}
+                                <input id='riCommonCriteriaDetail19' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="S" (change)="dataChanged()" (focus)="helpModalListener(vari[0].STATIC, 'Static_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')"> {{ vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input id='riCommonCriteriaDetail20' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vari[0].POLLING }}
+                                <input id='riCommonCriteriaDetail20' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="P" (change)="dataChanged()" (focus)="helpModalListener(vari[0].POLLING, 'Polling_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')"> {{ vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input id='riCommonCriteriaDetail21' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (change)="enableDisableMeasurmentReq()" (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vari[0].AUTO_ACCEPT }}
+                                <input id='riCommonCriteriaDetail21' type="radio" name="retrievalMethod" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" [(ngModel)]="domain.selectedListRow.machineDataRetrievalMethod" value="A" (change)="dataChanged()" (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'Auto_Accept_Retrieval_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')"> {{ vari[0].AUTO_ACCEPT }}
                             </label>                
                         </div>
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                        <input id='riCommonCriteriaDetail22' type="text" [(ngModel)]="domain.selectedListRow.machineDataDeviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
+                        <input id='riCommonCriteriaDetail22' type="text" [(ngModel)]="domain.selectedListRow.machineDataDeviceId" (focus)="helpModalListener(vari[0].DEVICE_ID, 'Device_ID', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" [disabled]="isScreenReadOnly || domain.selectedListRow.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control" maxlength="40"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -411,14 +411,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label [attr.title]="vari[0].ONE_ROW_PER_CRITERIA " class="fixed-length">
-                            <input id='riCommonCriteriaDetail26' type="radio" name="preLoadData" (change)="dataChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
+                            <input id='riCommonCriteriaDetail26' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()"  [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="1"
                             (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')">
                             {{ vari[0].ONE_ROW_PER_CRITERIA }}
                         </label>  
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12"> 
                         <label [attr.title]="vari[0].MINIMUM_SMAPLE_QUANTITY " class="fixed-length">
-                            <input id='riCommonCriteriaDetail27' type="radio" name="preLoadData" (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
+                            <input id='riCommonCriteriaDetail27' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="M"
                             (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')">
                             {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                         </label>                     
@@ -427,7 +427,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label [attr.title]="vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE " class="fixed-length">
-                            <input id='riCommonCriteriaDetail28' type="radio" name="preLoadData" (change)="dataChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
+                            <input id='riCommonCriteriaDetail28' type="radio" name="preLoadData" (change)="preloadQtyTypeChanged()" [disabled]="isScreenReadOnly" [(ngModel)]="domain.selectedListRow.preloadQtyType" value="S"
                             (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
                             {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                         </label> 
