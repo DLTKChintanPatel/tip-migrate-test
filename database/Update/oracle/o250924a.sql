@@ -32,6 +32,40 @@ BEGIN
     --			Put all SQL statements here
     -- ----------------------------------------------------------------------
 
+    -- Add fields to TCM_INVENTORY table (Bug TFS-2331817)
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY ADD MECHANICAL_LIFE_MINUTES NUMBER(10,0) DEFAULT 0';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column MECHANICAL_LIFE_MINUTES already exists on table TCM_INVENTORY.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY ADD STAGING_LIFE_MINUTES NUMBER(10,0) DEFAULT 0';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column STAGING_LIFE_MINUTES already exists on table TCM_INVENTORY.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY ADD ACCUMULATED_TIME NUMBER(10,0) DEFAULT 0';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column ACCUMULATED_TIME already exists on table TCM_INVENTORY.');
+            NULL;
+    END;
+
     -- Add NEW_LIFE_LIMIT_EXP_DATE column to TCM_INVENTORY_REQUALIFICATION table (JMW-0001.08)
     BEGIN
         EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_LIFE_LIMIT_EXP_DATE DATE';
@@ -104,7 +138,221 @@ BEGIN
             NULL;
     END;
 
+    -- Add missing fields to TCM_INVENTORY_REQUALIFICATION table
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_REMAINING_MECHANICAL_LIFE_MINUTES NUMBER(18,0)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column NEW_REMAINING_MECHANICAL_LIFE_MINUTES already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_REMAINING_HANDLING_LIFE_MINUTES NUMBER(18,0)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column NEW_REMAINING_HANDLING_LIFE_MINUTES already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_SHELF_LIFE_WIP_EXP_DATE DATE';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column NEW_SHELF_LIFE_WIP_EXP_DATE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_STORAGE_LIFE_EXP_DATE DATE';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column NEW_STORAGE_LIFE_EXP_DATE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD INVENTORY_STATUS_UPDATE VARCHAR2(50 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column INVENTORY_STATUS_UPDATE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD PRE_RELEASE_NUMBER_UPDATE VARCHAR2(50 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column PRE_RELEASE_NUMBER_UPDATE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD CLEAR_PRE_RELEASE_NUMBER VARCHAR2(1 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column CLEAR_PRE_RELEASE_NUMBER already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD NEW_REMAINING_CONTAINER_QTY NUMBER(18,4)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column NEW_REMAINING_CONTAINER_QTY already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD CONTAINER_QTY_UPDATE_TYPE VARCHAR2(10 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column CONTAINER_QTY_UPDATE_TYPE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD CONTAINER_QTY_UPDATE_VALUE NUMBER(18,4)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column CONTAINER_QTY_UPDATE_VALUE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD MECHANICAL_LIFE_UPDATE_TYPE VARCHAR2(10 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column MECHANICAL_LIFE_UPDATE_TYPE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD MECHANICAL_LIFE_UPDATE_VALUE NUMBER(10,0)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column MECHANICAL_LIFE_UPDATE_VALUE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD HANDLING_LIFE_UPDATE_TYPE VARCHAR2(10 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column HANDLING_LIFE_UPDATE_TYPE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD HANDLING_LIFE_UPDATE_VALUE NUMBER(10,0)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column HANDLING_LIFE_UPDATE_VALUE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD REASON_FOR_ADJUSTMENT CLOB';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column REASON_FOR_ADJUSTMENT already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD DATE_OF_INV_MAN_REC_SHI DATE';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column DATE_OF_INV_MAN_REC_SHI already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD SHELF_LIFE_CALC_DATE_TYPE VARCHAR2(20 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column SHELF_LIFE_CALC_DATE_TYPE already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION ADD LAUNCHED_FROM_HEADER VARCHAR2(1 CHAR)';
+        EXCEPTION
+        WHEN table_not_exists THEN
+            dbms_output.put_line('Table TCM_INVENTORY_REQUALIFICATION does not exist.');
+            NULL;
+        WHEN column_exists THEN
+            dbms_output.put_line('Column LAUNCHED_FROM_HEADER already exists on table TCM_INVENTORY_REQUALIFICATION.');
+            NULL;
+    END;
+
     -- Add comments to document the new columns
+    BEGIN
+        EXECUTE IMMEDIATE 'COMMENT ON COLUMN TCM_INVENTORY.MECHANICAL_LIFE_MINUTES IS ''Mechanical Life Minutes value from Item Master for enhanced requalification''';
+        EXCEPTION WHEN OTHERS THEN NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'COMMENT ON COLUMN TCM_INVENTORY.STAGING_LIFE_MINUTES IS ''Staging Life Minutes calculated value for enhanced requalification''';
+        EXCEPTION WHEN OTHERS THEN NULL;
+    END;
+
+    BEGIN
+        EXECUTE IMMEDIATE 'COMMENT ON COLUMN TCM_INVENTORY.ACCUMULATED_TIME IS ''Accumulated Time calculated as Mechanical Life - Remaining Mechanical Life''';
+        EXCEPTION WHEN OTHERS THEN NULL;
+    END;
+
     BEGIN
         EXECUTE IMMEDIATE 'COMMENT ON COLUMN TCM_INVENTORY_REQUALIFICATION.NEW_LIFE_LIMIT_EXP_DATE IS ''New Life Limit Expiration Date for requalification modal (JMW-0001.08)''';
         EXCEPTION WHEN OTHERS THEN NULL;
