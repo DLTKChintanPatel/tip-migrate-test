@@ -5199,6 +5199,8 @@ public class ManufacturingPlanService {
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
                 workOrder.getRouteRev());
+        List<GWorkOrderOperationSteps> allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
+                businessUnitList, workOrder.getRouteRev(), false);
 
         Date now = dateUtils.getCurrentUTCDate();
 
@@ -5357,6 +5359,9 @@ public class ManufacturingPlanService {
             }
 
             newStep.setMfgPercentageCmplt(0L);
+            allOldWoOpSteps.stream().filter(step ->
+                            step.getStepOrder() == newStep.getStepOrder() && step.getStepOrderSub() == newStep.getStepOrderSub())
+                    .findAny().ifPresent(oldOpStep -> newStep.setGroupId(oldOpStep.getGroupId()));
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
