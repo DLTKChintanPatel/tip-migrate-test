@@ -1191,8 +1191,10 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                             e.setValue(args.value);
                         }
                         this.updatePopupSpecificFields(e)
-                        element.gridPopup.gridDataEdited = true;
-                        element.gridPopup.saveDataDisable = false;
+                        if(element.gridPopup.showCrudButtons) {
+                            element.gridPopup.gridDataEdited = true;
+                            element.gridPopup.saveDataDisable = false;
+                        }
                     };
                 }
             };
