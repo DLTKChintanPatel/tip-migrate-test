@@ -705,12 +705,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     checkFromState () {
-        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
-            this.navigate(['/app/source-inspection/sourceresults']);
-        } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate" ) {
-            this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
-        } else if (this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult") {
-            this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
+        if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -862,10 +862,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     changeState () {
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
-            if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
-                this.navigate(['/app/source-inspection/sourceresults']);
-            } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate" ) {
-                this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
+            if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+                this.navigate(['/app/sourceinspection/sourceresults']);
+            } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+                this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
             }
         }
     }

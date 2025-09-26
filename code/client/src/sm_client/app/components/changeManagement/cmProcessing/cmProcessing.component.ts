@@ -1137,7 +1137,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.navigate(['/app/change-management/cmtaskplan']);
+        this.navigate(['/app/changemanagement/cmtaskplan']);
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1397,7 +1397,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn: number = getSnFromNumber(this.cmRecord.caNum);
-            this.navigate(['/app/corrective-action/identification'], { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate(['/app/correctiveaction/caidentification'], { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
         }

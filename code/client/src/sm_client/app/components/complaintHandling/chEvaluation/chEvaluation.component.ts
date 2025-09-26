@@ -1285,12 +1285,12 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     checkFromState (): void {
-        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" ) {
-            this.navigate(['/app/source-inspection/sourceresults']);
-        } else if ( this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate" ) {
-            this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
-        } else if ( this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult" ) {
-            this.navigate(['/app/shop-floor-execution/sfeipinspect/sfeipinspectresult']);
+        if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" ) {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -2298,13 +2298,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     navigateToNonconformance (): void {
         if (this.chEvaluation.ncsn) {
-            this.navigate(['/app/nonconformance/identification'], { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName });
         }
     }
 
     navigateToCorrectiveAction () {
         if (this.chEvaluation.casn) {
-            this.navigate(['/app/corrective-action/identification'], { "casn": this.chEvaluation.casn, "caReturnState": this.stateName });
+            this.navigate(['/app/correctiveaction/caidentification'], { "casn": this.chEvaluation.casn, "caReturnState": this.stateName });
         }
     }
 
@@ -2312,7 +2312,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let dataGrid = this.serialAssignDataGrid.getGridInstance();
         let row = dataGrid.getKeyByRowIndex(rowIndex);
         if (row && row.ncsn) {
-            this.navigate(['/app/nonconformance/identification'], { "ncsn": row.ncsn, "stateToReturn": this.stateName });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": row.ncsn, "stateToReturn": this.stateName });
         }
     }
 

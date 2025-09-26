@@ -45,11 +45,11 @@ export const routes: Routes = [
         loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent)
       },
       {
-        path: 'corrective-action', 
+        path: 'correctiveaction',
         loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
         children: [
           {
-            path: 'action-history',
+            path: 'caactionhistory',
             loadComponent: () => import('./components/correctiveAction/caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
           },
           {
@@ -57,35 +57,35 @@ export const routes: Routes = [
             loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReports.component').then(m => m.CaReports)
           },
           {
-            path: 'approvals',
+            path: 'caapprovals',
             loadComponent: () => import('./components/correctiveAction/caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
           },
           {
-            path: 'cause-corrective-action',
+            path: 'cacausecorrectiveaction',
             loadComponent: () => import('./components/correctiveAction/caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
           },
           {
-            path: 'closure',
+            path: 'caclosure',
             loadComponent: () => import('./components/correctiveAction/caClosure/caClosure.component').then(m => m.CaClosureComponent)
           },
           {
-            path: 'discrepancy',
+            path: 'cadiscrepancy',
             loadComponent: () => import('./components/correctiveAction/caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
           },
           {
-            path: 'follow-up',
+            path: 'cafollowup',
             loadComponent: () => import('./components/correctiveAction/caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
           },
           {
-            path: 'identification',
+            path: 'caidentification',
             loadComponent: () => import('./components/correctiveAction/caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
           },
           {
-            path: 'list',
+            path: 'calist',
             loadComponent: () => import('./components/correctiveAction/caList/caList.component').then(m => m.CaListComponent)
           },
           {
-            path: 'task-plan',
+            path: 'cataskplan',
             loadComponent: () => import('./components/correctiveAction/caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
           }
         ]
@@ -378,12 +378,12 @@ export const routes: Routes = [
       },
       // ===== COMPLAINT HANDLING MODULE =====
       {
-        path: 'complaint-handling',
+        path: 'complainthandling',
         loadComponent: () => import('./components/complaintHandling/complaintHandling.component').then(m => m.ComplaintHandlingComponent),
         children: [
           {
             path: '',
-            redirectTo: 'chidentification',
+            redirectTo: 'chlist',
             pathMatch: 'full'
           },
           {
@@ -421,6 +421,29 @@ export const routes: Routes = [
         ]
       },
       // ===== CH ADMINISTRATION MODULE =====
+      {
+        path: 'chescalation',
+        loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalation.component').then(m => m.ChEscalation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'chescalationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'chescalationquery',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationQuery/chEscalationQuery.component').then(m => m.ChEscalationQuery)
+          },
+          {
+            path: 'chescalationlist',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationList/chEscalationList.component').then(m => m.ChEscalationList)
+          },
+          {
+            path: 'chescalationformview',
+            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationFormView/chEscalationFormView.component').then(m => m.ChEscalationFormView)
+          }
+        ]
+      },
       {
         path: 'chpersonorapprovalgroup',
         loadComponent: () => import('./components/complaintHandling/chPersonOrApprovalGroup/chPersonOrApprovalGroup.component').then(m => m.ChPersonOrApprovalGroup),
@@ -662,23 +685,23 @@ export const routes: Routes = [
         loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
-        path: 'document-management',
+        path: 'documentmanagement',
         loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement)
       },
       {
-        path: 'master-data',
+        path: 'masterdata',
         loadComponent: () => import('./components/masterData/masterData.component').then(m => m.MasterDataComponent)
       },
       {
-        path: 'traceable-configuration',
+        path: 'traceableconfiguration',
         loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration)
       },
       {
-        path: 'work-instruction',
+        path: 'workinstruction',
         loadComponent: () => import('./components/workInstruction/workInstruction.component').then(m => m.WorkInstructionController)
       },
       {
-        path: 'ca-void',
+        path: 'cavoid',
         loadComponent: () => import('./components/caVoid/caVoid.component').then(m => m.CaVoid),
         children: [
           {
@@ -686,7 +709,7 @@ export const routes: Routes = [
             loadComponent: () => import('./components/caVoid/caVoidFormView/caVoidFormView.component').then(m => m.CaVoidFormView)
           },
           {
-            path: 'list',
+            path: 'cavoidlist',
             loadComponent: () => import('./components/caVoid/caVoidList/caVoidList.component').then(m => m.CaVoidList)
           },
           {
@@ -696,7 +719,7 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'nc-void',
+        path: 'ncvoid',
         loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
       },
       {
@@ -709,44 +732,44 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'advanced-product-quality',
+        path: 'advproductquality',
         loadComponent: () => import('./components/advProductQuality/advProductQuality.component').then(m => m.AdvProductQualityComponent),
         children: [
           {
             path: '',
-            redirectTo: 'list',
+            redirectTo: 'apqlist',
             pathMatch: 'full'
           },
           {
-            path: 'list',
+            path: 'apqlist',
             loadComponent: () => import('./components/advProductQuality/apqList/apqList.component').then(m => m.ApqListComponent)
           },
           {
-            path: 'identification',
+            path: 'apqidentification',
             loadComponent: () => import('./components/advProductQuality/apqIdentification/apqIdentification.component').then(m => m.ApqIdentificationComponent)
           },
           {
-            path: 'processing',
+            path: 'apqprocessing',
             loadComponent: () => import('./components/advProductQuality/apqProcessing/apqProcessing.component').then(m => m.ApqProcessingComponent)
           },
           {
-            path: 'approvals',
+            path: 'apqapprovals',
             loadComponent: () => import('./components/advProductQuality/apqApprovals/apqApprovals.component').then(m => m.ApqApprovalsComponent)
           },
           {
-            path: 'closure',
+            path: 'apqclosure',
             loadComponent: () => import('./components/advProductQuality/apqClosure/apqClosure.component').then(m => m.ApqClosureComponent)
           },
           {
-            path: 'task-plan',
+            path: 'apqtaskplan',
             loadComponent: () => import('./components/advProductQuality/apqTaskPlan/apqTaskPlan.component').then(m => m.ApqTaskPlanComponent)
           },
           {
-            path: 'action-history',
+            path: 'apqactionhistory',
             loadComponent: () => import('./components/advProductQuality/apqActionHistory/apqActionHistory.component').then(m => m.ApqActionHistoryComponent)
           },
           {
-            path: 'reports',
+            path: 'apqreports',
             loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports),
             children: [
               {
@@ -763,7 +786,7 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'audit-management',
+        path: 'auditmanagement',
         loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
         children: [
           {
@@ -778,16 +801,16 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'change-management',
+        path: 'changemanagement',
         loadComponent: () => import('./components/changeManagement/changeManagement.component').then(m => m.ChangeManagementComponent),
         children: [
           {
             path: '',
-            redirectTo: 'list',
+            redirectTo: 'cmlist',
             pathMatch: 'full'
           },
           {
-            path: 'list',
+            path: 'cmlist',
             loadComponent: () => import('./components/changeManagement/cmList/cmList.component').then(m => m.CmListComponent)
           },
           {
@@ -936,7 +959,7 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'code-maintenance',
+        path: 'codemaintenance',
         loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent),
         children: [
           {
@@ -1037,11 +1060,11 @@ export const routes: Routes = [
             ]
           },
           {
-            path: 'operation-code',
+            path: 'operationcode',
             loadComponent: () => import('./components/codeMaintenance/operationCode/operationCode.component').then(m => m.OperationCodeComponent)
           },
           {
-            path: 'specific-instruction',
+            path: 'specificinstruction',
             loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstruction.component').then(m => m.SpecificInstructionComponent),
             children: [
               {
@@ -1054,7 +1077,7 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component').then(m => m.SpecificInstructionQueryComponent)
               },
               {
-                path: 'list',
+                path: 'specificinstructionlist',
                 loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component').then(m => m.SpecificInstructionListComponent)
               },
             ]
@@ -1589,6 +1612,29 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'apqtaskplantemplate',
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
+        children: [
+          {
+            path: '',
+            redirectTo: 'apqtaskplantemplatequery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'apqtaskplantemplatequery',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
+          },
+          {
+            path: 'apqtaskplantemplatelist',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
+          },
+          {
+            path: 'apqtaskplantemplateformview',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
+          }
+        ]
+      },
+      {
         path: 'apqescalation',
         loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation),
         children: [
@@ -1735,24 +1781,24 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'failure-mode-effects',
+        path: 'failuremodeeffects',
         loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent)
       },
       {
-        path: 'gage-tool',
+        path: 'gagetool',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
       },
       {
-        path: 'audit-process',
+        path: 'auditprocess',
         loadComponent: () => import('./components/auditProcess/auditProcess.component').then(m => m.AuditProcessComponent),
         children: [
           {
             path: '',
-            redirectTo: 'list',
+            redirectTo: 'auditlist',
             pathMatch: 'full'
           },
           {
-            path: 'list',
+            path: 'auditlist',
             loadComponent: () => import('./components/auditProcess/auditList/auditList.component').then(m => m.AuditListComponent)
           },
           {
@@ -1770,7 +1816,7 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'audit-administration',
+        path: 'auditadministration',
         loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
         children: [
           {
@@ -1795,15 +1841,15 @@ export const routes: Routes = [
             loadComponent: () => import('./components/auditAdministration/auditScheduleCalendarReport/auditScheduleCalendarReport.component').then(m => m.AuditScheduleCalendarReport)
           },
           {
-            path: 'audit-type-common-relation',
+            path: 'audittypecommonrelation',
             loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.component').then(m => m.AmAuditTypeToCommonRelation)
           },
           {
-            path: 'notification-template',
+            path: 'notificationtemplate',
             loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
           },
           {
-            path: 'pass-fail-code',
+            path: 'passfailcode',
             loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCode.component').then(m => m.AmPassFailCode),
             children: [
               {
@@ -1826,7 +1872,7 @@ export const routes: Routes = [
             ]
           },
           {
-            path: 'specific-criteria',
+            path: 'specificcriteria',
             loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteria.component').then(m => m.AmSpecificCriteria),
             children: [
               {
@@ -2135,19 +2181,19 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'characteristic-management',
+        path: 'characteristicmanagement',
         loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
       },
       {
-        path: 'configuration-interface',
+        path: 'configurationinterface',
         loadComponent: () => import('./components/configurationInterface/configurationInterface.component').then(m => m.ConfigurationInterfaceComponent)
       },
       {
-        path: 'data-segment-export',
+        path: 'datasegmentexport',
         loadComponent: () => import('./components/dataSegmentExport/dataSegmentExport.component').then(m => m.DataSegmentExportComponent)
       },
       {
-        path: 'document-viewer',
+        path: 'documentviewer',
         loadComponent: () => import('./components/documentViewer/documentViewer.component').then(m => m.DocumentViewer)
       },
       {
@@ -2155,11 +2201,11 @@ export const routes: Routes = [
         loadComponent: () => import('./components/fai/fai.component').then(m => m.FaiComponent)
       },
       {
-        path: 'gt-process',
+        path: 'gtprocess',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
       },
       {
-        path: 'ip-inspection',
+        path: 'ipinspection',
         loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
       },
       // {
@@ -2167,51 +2213,51 @@ export const routes: Routes = [
       //   loadComponent: () => import('./components/ipInspectAdministration/ipInspectAdministration.component').then(m => m.IpInspectAdministrationComponent)
       // }, // Component not found - commented out
       {
-        path: 'log-events',
+        path: 'logevents',
         loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
       },
       {
-        path: 'process-monthly-results',
+        path: 'processmonthlyresults',
         loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
-        path: 'process-common-relation',
+        path: 'processcommonrelation',
         loadComponent: () => import('./components/processToCommonRelation/processToCommonRelation.component').then(m => m.ProcessToCommonRelation)
       },
       {
-        path: 'operation-common-relation',
+        path: 'operationcommonrelation',
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
       },
       {
-        path: 'part-group-common-relation',
+        path: 'partgroupcommonrelation',
         loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation)
       },
       {
-        path: 'receiving-inspection',
+        path: 'receivinginspection',
         loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
       },
       {
-        path: 'ri-maintenance',
+        path: 'rimaintenance',
         loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
       },
       {
-        path: 'risk-management',
+        path: 'riskmanagement',
         loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
-        path: 'serial-assign',
+        path: 'serialassign',
         loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
       },
       {
-        path: 'sfe-dashboard',
+        path: 'sfedashboard',
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serial-number-assignments',
+        path: 'serialnumberassignments',
         loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
-        path: 'shop-floor-execution',
+        path: 'shopfloorexecution',
         loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
         children: [
           {
@@ -2239,11 +2285,11 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'sn-reports',
+        path: 'snreports',
         loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
       },
       {
-        path: 'source-inspection',
+        path: 'sourceinspection',
         loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
         children: [
           {
@@ -2257,23 +2303,23 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statistical-process-control',
+        path: 'statisticalprocesscontrol',
         loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
       },
       {
-        path: 'supplier-category',
+        path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
-        path: 'supplier-management',
+        path: 'suppliermanagement',
         loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
       },
       {
-        path: 'supplier-master',
+        path: 'suppliermaster',
         loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
       {
-        path: 'training-management',
+        path: 'trainingmanagement',
         loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
         children: [
           {
@@ -2375,7 +2421,7 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'temperature-controlled-material',
+        path: 'temperaturecontrolledmaterial',
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
@@ -2387,11 +2433,11 @@ export const routes: Routes = [
         loadComponent: () => import('./components/fai/fai.component').then(m => m.FaiComponent)
       },
       {
-        path: 'gt-process',
+        path: 'gtprocess',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
       },
       {
-        path: 'ip-inspection',
+        path: 'ipinspection',
         loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent)
       },
       // {
@@ -2399,51 +2445,51 @@ export const routes: Routes = [
       //   loadComponent: () => import('./components/ipInspectAdministration/ipInspectAdministration.component').then(m => m.IpInspectAdministrationComponent)
       // }, // Component not found - commented out
       {
-        path: 'log-events',
+        path: 'logevents',
         loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
       },
       {
-        path: 'process-monthly-results',
+        path: 'processmonthlyresults',
         loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
-        path: 'process-common-relation',
+        path: 'processcommonrelation',
         loadComponent: () => import('./components/processToCommonRelation/processToCommonRelation.component').then(m => m.ProcessToCommonRelation)
       },
       {
-        path: 'operation-common-relation',
+        path: 'operationcommonrelation',
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
       },
       {
-        path: 'part-group-common-relation',
+        path: 'partgroupcommonrelation',
         loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation)
       },
       {
-        path: 'receiving-inspection',
+        path: 'receivinginspection',
         loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
       },
       {
-        path: 'ri-maintenance',
+        path: 'rimaintenance',
         loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
       },
       {
-        path: 'risk-management',
+        path: 'riskmanagement',
         loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
-        path: 'serial-assign',
+        path: 'serialassign',
         loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
       },
       {
-        path: 'sfe-dashboard',
+        path: 'sfedashboard',
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serial-number-assignments',
+        path: 'serialnumberassignments',
         loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
-        path: 'shop-floor-execution',
+        path: 'shopfloorexecution',
         loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
         children: [
           {
@@ -2471,11 +2517,11 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'sn-reports',
+        path: 'snreports',
         loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
       },
       {
-        path: 'source-inspection',
+        path: 'sourceinspection',
         loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
         children: [
           {
@@ -2489,23 +2535,23 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statistical-process-control',
+        path: 'statisticalprocesscontrol',
         loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
       },
       {
-        path: 'supplier-category',
+        path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
-        path: 'supplier-management',
+        path: 'suppliermanagement',
         loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
       },
       {
-        path: 'supplier-master',
+        path: 'suppliermaster',
         loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
       {
-        path: 'temperature-controlled-material',
+        path: 'temperaturecontrolledmaterial',
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
@@ -2513,7 +2559,7 @@ export const routes: Routes = [
         loadComponent: () => import('./components/transfer/transfer.component').then(m => m.TransferComponent)
       },
       {
-        path: 'work-order-traveller',
+        path: 'workordertraveller',
         loadComponent: () => import('./components/workOrderTraveller/workOrderTraveller.component').then(m => m.WorkOrderTraveller)
       },
       
@@ -2521,7 +2567,7 @@ export const routes: Routes = [
       
       // Additional Enterprise-Scale Modules - removed (components not found)
       {
-        path: 'access-control',
+        path: 'accesscontrol',
         loadComponent: () => import('./components/accessControl/accessControl.component').then(m => m.AccessControlComponent),
         children: [
           {
@@ -2532,48 +2578,48 @@ export const routes: Routes = [
           
           // Login ID Module - Expanded Implementation
           {
-            path: 'login-id',
+            path: 'loginid',
             loadComponent: () => import('./components/accessControl/loginId/loginId.component').then(m => m.LoginIdComponent),
             children: [
               {
                 path: '',
-                redirectTo: 'query',
+                redirectTo: 'loginidquery',
                 pathMatch: 'full'
               },
               {
-                path: 'query',
+                path: 'loginidquery',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdQuery/loginIdQuery.component').then(m => m.LoginIdQueryComponent)
               },
               {
-                path: 'list',
+                path: 'loginidlist',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdList/loginIdList.component').then(m => m.LoginIdListComponent)
               },
               {
-                path: 'details',
+                path: 'loginiddetails',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdDetails/loginIdDetails.component').then(m => m.LoginIdDetailsComponent)
               },
               {
-                path: 'current-business-unit',
+                path: 'currentbusinessunit',
                 loadComponent: () => import('./components/accessControl/loginId/currenBusinessUnit/currentBusinessUnit.component').then(m => m.CurrentBusinessUnitComponent)
               },
               {
-                path: 'export-license-list',
+                path: 'exportlicenselist',
                 loadComponent: () => import('./components/accessControl/loginId/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseListComponent)
               },
               {
-                path: 'program-code-access',
+                path: 'loginidprogramcodeaccess',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdProgramCodeAccess/loginIdProgramCodeAccess.component').then(m => m.LoginIdProgramCodeAccessComponent)
               },
               {
-                path: 'project-access',
+                path: 'loginidprojectaccess',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdProjectAccess/loginIdProjectAccess.component').then(m => m.LoginIdProjectAccessComponent)
               },
               {
-                path: 'supplier-access',
+                path: 'loginidsupplieraccess',
                 loadComponent: () => import('./components/accessControl/loginId/loginIdSupplierAccess/loginIdSupplierAccess.component').then(m => m.loginIdSupplierAccessComponent)
               },
               {
-                path: 'security-group-list',
+                path: 'loginidsecuritygrouplist',
                 loadComponent: () => import('./components/accessControl/loginId/securityGroupList/securityGroupList.component').then(m => m.SecurityGroupListComponent)
               }
             ]
@@ -2581,7 +2627,7 @@ export const routes: Routes = [
 
           // Business Unit Setup - Critical Enterprise Module (Planned Implementation)
           {
-            path: 'business-unit-setup',
+            path: 'businessunitsetup',
             loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitSetup.component').then(m => m.BusinessUnitSetupComponent),
             children: [
               {
@@ -2801,7 +2847,7 @@ export const routes: Routes = [
                         loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/agentLog/agentLog.component').then(m => m.AgentLogComponent)
                       },
                       {
-                        path: 'calculate-sr',
+                        path: 'calculatesr',
                         loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/calculateSr/calculateSr.component').then(m => m.CalculateSrComponent)
                       }
                     ]
@@ -2988,7 +3034,7 @@ export const routes: Routes = [
 
           // Menu Item Access - Security Critical
           {
-            path: 'menu-item-access',
+            path: 'menuitemaccess',
             loadComponent: () => import('./components/accessControl/menuItemAccess/menuItemAccess.component').then(m => m.MenuItemAccess),
             children: [
               {
@@ -3197,11 +3243,35 @@ export const routes: Routes = [
           }
         ]
       },
+
+      {
+        path: 'cmtaskplantemplate',
+        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
+        children: [
+          {
+            path: '',
+            redirectTo: 'cmtaskplantemplatequery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'cmtaskplantemplatequery',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
+          },
+          {
+            path: 'cmtaskplantemplatelist',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
+          },
+          {
+            path: 'cmtaskplantemplateformview',
+            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
+          }
+        ]
+      },
       
       // CM Escalation
       {
         path: 'cmescalation',
-        loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalation.component').then(m => m.ChEscalation),
+        loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.component').then(m => m.CmEscalation),
         children: [
           {
             path: '',
@@ -3210,15 +3280,15 @@ export const routes: Routes = [
           },
           {
             path: 'cmescalationquery',
-            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationQuery/chEscalationQuery.component').then(m => m.ChEscalationQuery)
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalationQuery/cmEscalationQuery.component').then(m => m.CmEscalationQuery)
           },
           {
             path: 'cmescalationlist',
-            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationList/chEscalationList.component').then(m => m.ChEscalationList)
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalationList/cmEscalationList.component').then(m => m.CmEscalationList)
           },
           {
             path: 'cmescalationformview',
-            loadComponent: () => import('./components/codeMaintenance/chEscalation/chEscalationFormView/chEscalationFormView.component').then(m => m.ChEscalationFormView)
+            loadComponent: () => import('./components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalationFormView/cmEscalationFormView.component').then(m => m.CmEscalationFormView)
           }
         ]
       },
@@ -3261,7 +3331,7 @@ export const routes: Routes = [
         children: [
           {
             path: '',
-            redirectTo: 'cmprocessreporttypegeneral',
+            redirectTo: 'cmprocessreporttypelist',
             pathMatch: 'full'
           },
           {
@@ -3299,7 +3369,7 @@ export const routes: Routes = [
   
   // Not Found route for unimplemented features
   {
-    path: 'not-found',
+    path: 'notfound',
     loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent)
   },
   

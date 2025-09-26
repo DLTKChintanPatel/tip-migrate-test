@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectorRef } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -34,7 +34,7 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
 
     constructor(angularDataService: AngularDataService, dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, navigationService: NavigationService,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmTaskPlanTemplateService: DmTaskPlanTemplateService,
-        private activatedRoute: ActivatedRoute, router: Router) {
+        private activatedRoute: ActivatedRoute, router: Router, private cdr: ChangeDetectorRef) {
         super("dmTaskPlanTemplate", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.domain = dmTaskPlanTemplateDomain;
@@ -42,7 +42,7 @@ export class DmTaskPlanTemplate extends BaseComponentController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         // MIGRATION: UI-Router globals.params replaced with Angular Router
-        const currentModule = this.activatedRoute.snapshot.params['module'];
+        const currentModule = this.tipSharedService.navigationService.getCurrentParams()?.module;
         this.domain.fromModuleChanged = this.domain.fromModule != currentModule;
     }
 
