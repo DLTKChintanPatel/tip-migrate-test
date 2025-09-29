@@ -1101,7 +1101,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.MEAN,  \n");
         sql.append("  RES.INT_CRIT_TYPE,  \n");
         sql.append("  RI_CRITERIA.PERCENT_QTY, \n"); // 113
-        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2 \n"); //114
+        sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n"); //114
+        sql.append("  RES.STDDEV  \n"); //115
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 sql.append(",  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 115
@@ -1348,9 +1349,10 @@ public class ReceivingDAO extends BaseDAO {
             int i = 111;
             dto.setMean((BigDecimal) item[i++]);
             dto.setIntCritType((String) item[i++]);
+            dto.setStandardDeviation((BigDecimal)item[115]);
             if (!"S".equals(inspOrigin)) {
-                if (!isNull(item[115])) {
-                    dto.setCharDimensionProperties((String) item[115]);
+                if (!isNull(item[116])) {
+                    dto.setCharDimensionProperties((String) item[116]);
                 }
             }
 

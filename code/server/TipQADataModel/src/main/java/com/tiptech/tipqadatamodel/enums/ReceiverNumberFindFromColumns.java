@@ -25,7 +25,8 @@ public  enum ReceiverNumberFindFromColumns {
     programCode(Map.of("dbName", "RI_RECORD", "columnName1", "PROGRAM_CODE", "dataType", "string")),
     partCriticalityCode(Map.of("dbName", "RI_RECORD", "columnName1", "PART_CRITICALITY_CODE", "dataType", "string")),
     customerNumber(Map.of("dbName", "RI_RECORD", "columnName1", "CUSTOMER_NUMBER", "dataType", "string")),
-    businessUnit(Map.of("dbName", "RI_RECORD", "columnName1", "BUSINESS_UNIT", "dataType", "string"));
+    businessUnit(Map.of("dbName", "RI_RECORD", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+    dateCompleted(Map.of("dbName", "RI_RECORD", "columnName1", "DATE_COMPLETED", "dataType", "date"));
 
 
     private  Map<String, String> receiverNumberlistColumnIndicator;

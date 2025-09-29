@@ -354,6 +354,33 @@ export class InventoryMasterListService {
                 "dataField": 'remainingContainerQty',
                 "caption":   lang.REMAINING_CONTAINER_QTY
             },
+            // New columns for Enhanced Modal (JMW-0001.15)
+            {
+                "alignment": 'center',
+                "dataField": 'newLifeLimitExpDate',
+                "dataType":  'date',
+                "caption":   'New Life Limit Expiration Date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'handlingLifeMinutes',
+                "caption":   'Handling Life Minutes'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mechanicalLifeMinutes',
+                "caption":   'Mechanical Life Minutes'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stagingLifeMinutes',
+                "caption":   'Staging Life Minutes'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'accumulatedTime',
+                "caption":   'Accumulated Time'
+            }
         ];
     }
 }

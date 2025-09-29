@@ -32,11 +32,11 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "dataSourceName":       "currentPopupData",
                         "bindValue":            "ncLetter",
                         "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            2,
-                        "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
+                        "maxlength":            10,
+                        "cssClass":             "col-sm-6 tip-pop-up-box-3   form-control",
                         "cssClassLabel":        "col-sm-3 no-padding",
                         "cssClassParent":       "col-sm-2   form-inline"
-                    
+
                     },
                 ],
                  "cssClassParent":       "col-sm-12  form-inline"
@@ -62,7 +62,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
                         "cssClassLabel":        "col-sm-3 no-padding",
                         "cssClassParent":       "col-sm-4   form-inline"
-                    
+
                     },
                     {
                         "id":                   "ncGenericPop13DateModified",
@@ -99,16 +99,16 @@ export const ncPredispPopup13: TipPopupUiElement = {
                 "id":                   "ncGenericPop13DataId",
                 "elementType":          "tippopupgroup",
                 "isVisible":            true,
-                "subElements":          
+                "subElements":
                 fromAuditTrail ? [
-                    // view from audit trail 
+                    // view from audit trail
                     {
                         "id":                   "ncGenericPop13EscapeType",
                         "elementType":          "tippopupDropdownWithDescription",
                         "displayLabelID":       "ESCAPE_TYPE",
                         "isVisible":            true,
                         "drawRedBorder":        false,
-                        "isReadOnly":           true,            
+                        "isReadOnly":           true,
                         "dropdownselection":    "escapeTypeList",
                         "codePropertyName":        "codeId",
                         "descriptionPropertyName": "codeDesc",
@@ -121,7 +121,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncGenericPop13DepartmentResponsibleList",
                         "elementType":          "tippopupDropdownWithDescription",
@@ -156,7 +156,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncGenericPop13MachineNumber",
                         "elementType":          "tippopupinput",
@@ -189,7 +189,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncLincGenericPop13OperationNumber",
                         "elementType":          "tippopupinput",
@@ -292,19 +292,19 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px', 'float' : 'right'},
-                    },  
+                    },
 
-                ] : 
-                
-                [ 
-                    // view from pop-up 
+                ] :
+
+                [
+                    // view from pop-up
                     {
                         "id":                   "ncGenericPop13EscapeType",
                         "elementType":          "tippopupDropdownWithDescription",
                         "displayLabelID":       "ESCAPE_TYPE",
                         "isVisible":            true,
                         "drawRedBorder":        false,
-                        "isReadOnly":           self.screenIsViewOnly,            
+                        "isReadOnly":           self.screenIsViewOnly,
                         "dropdownselection":    "escapeTypeList",
                         "codePropertyName":        "codeId",
                         "descriptionPropertyName": "codeDesc",
@@ -317,7 +317,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncGenericPop13RespForDefect1",
                         "elementType":          "tippopupsearchableinput",
@@ -336,7 +336,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncGenericPop13RespForDefect2",
                         "elementType":          "tippopupsearchableinput",
@@ -355,7 +355,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    
+
                     },{
                         "id":                   "ncGenericPop13Optional1",
                         "elementType":          "tippopupinput",
@@ -372,7 +372,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    },  
+                    },
                     {
                         "id":                   "ncGenericPop13Optional2",
                         "elementType":          "tippopupinput",
@@ -475,7 +475,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssStyleParent":       {'margin-top': '2px'},
                         "cssStyleLabel" :       {'padding-top': '10px'},
                         "cssStyleLabelRight" :  {'padding-top': '10px'},
-                        
+
                     },
                     {
                         "id":                   "ncGenericPop13DateEmailSent",
@@ -493,7 +493,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    },            
+                    },
                 ],
                 "cssStyleParent":       {'padding': '10px', 'margin-top': '2px'},
                  "cssClassParent":       "col-sm-12  form-inline"

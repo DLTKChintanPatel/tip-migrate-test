@@ -17,7 +17,7 @@
 	<field name="hours3" class="java.lang.Long"/>
 	<field name="reworkHrs" class="java.lang.Long"/>
 	<field name="qualIdFailure" class="java.lang.String"/>
-	<field name="qualDateFailure" class="java.util.Date"/>
+	<field name="qualDateFailureForReport" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -216,9 +216,9 @@
 			</staticText>
 			<textField>
 				<reportElement x="360" y="66" width="216" height="20" uuid="9d1e5ed4-7eee-48ee-b447-39d54e29d67f">
-					<printWhenExpression><![CDATA[new Boolean($F{qualDateFailure} !=null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{qualDateFailureForReport} !=null)]]></printWhenExpression>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{qualDateFailure}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{qualDateFailureForReport}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

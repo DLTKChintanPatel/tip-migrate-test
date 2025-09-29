@@ -3602,7 +3602,12 @@ public class NonconformanceReportService {
         for (NcGenericPop4DTO ncGenericPop4 : ncGenericPopup4List) {
             NcGenericPop4DTO ncGenPop4PrintReport = new NcGenericPop4DTO();
             BeanUtils.copyProperties(ncGenericPop4, ncGenPop4PrintReport);
-            ncGenPop4PrintReport.setQualDateFailure(dateUtils.convertToBuTimeZone(ncGenericPop4.getQualDateFailure(), buTimeZoneId));
+            Date qualDateFailuer = dateUtils.convertToBuTimeZone(ncGenericPop4.getQualDateFailure(), buTimeZoneId);
+            if (qualDateFailuer != null) {
+                ncGenPop4PrintReport.setQualDateFailureForReport(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(qualDateFailuer));
+            } else {
+                ncGenPop4PrintReport.setQualDateFailureForReport(null);
+            }
             ncGenPop4PrintReportList.add(ncGenPop4PrintReport);
         }
         return ncGenPop4PrintReportList;

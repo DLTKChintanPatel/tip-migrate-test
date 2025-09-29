@@ -586,22 +586,6 @@ public class TmPersonnelDAO extends BaseDAO {
         List<TmPersonnel>  personnelList = session.createQuery(criteria).list();
         return personnelList;
     }
-
-    public List<TmPersonnelAudit> checkIfRecordsWithLoginidExistInAudit(String loginid, Session session) {
-        if (session == null) {
-            session = sessionFactory.getCurrentSession();
-        }
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<TmPersonnelAudit> criteria = builder.createQuery(TmPersonnelAudit.class);
-        Root<TmPersonnelAudit> root = criteria.from(TmPersonnelAudit.class);
-        List<Predicate> predicates = new ArrayList<>(1);
-
-        predicates.add(builder.equal(root.get("loginid"), loginid));
-
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<TmPersonnelAudit>  personnelList = session.createQuery(criteria).list();
-        return personnelList;
-    }
     
     public TmPersonnelBum getTmPersonnelBumRecordByPk(long tmPersonnelBumPk) {
         Session session = sessionFactory.getCurrentSession();

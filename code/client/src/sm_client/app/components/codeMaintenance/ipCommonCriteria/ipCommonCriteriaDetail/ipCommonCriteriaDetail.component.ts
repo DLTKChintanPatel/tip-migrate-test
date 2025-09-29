@@ -576,8 +576,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
         this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
+    }
+
+    measurementTypeChanged(): void {
         this.dataChanged();
+        this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.critRecord.numberRowsPerPiece = null;
     }
 
     changeMeasurementReq () {
@@ -765,12 +770,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( !this.dataLoading ) {
-            if ( this.critRecord.measurementType == "A" ) {
-                this.critRecord.preloadQtyType = "1";
-            } else if ( this.critRecord.measurementType == "V" ) {
-                this.critRecord.preloadQtyType = "M";
-            }
+        if ( this.critRecord.measurementType == "A" ) {
+            this.critRecord.preloadQtyType = "1";
+        } else if ( this.critRecord.measurementType == "V" ) {
+            this.critRecord.preloadQtyType = "M";
         }
     }
 
@@ -943,6 +946,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.ipCommonCriteriaDomain.deleteDisable = true;
             this.updateButtons();
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.critRecord.preloadQtyType != "S") {
+            this.critRecord.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
     setDfltMachineDataTestName() {
