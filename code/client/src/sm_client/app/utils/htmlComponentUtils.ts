@@ -192,7 +192,8 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
     for (let i=0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
-        while (tempDiv.childNodes.length != 0) {
+        const childCount = tempDiv.childNodes.length;
+        for (let childIndex = 0; childIndex < childCount; childIndex++) {
             const htmlnode = tempDiv.childNodes[0];
             tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), htmlnode);
         }
