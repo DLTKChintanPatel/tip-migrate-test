@@ -364,6 +364,13 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         this.recordEdited = true;
     }
 
+    preloadQtyTypeChanged(): void {
+        if (this.critRecord.preloadQtyType != "S") {
+            this.critRecord.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
+    }
+
     loadInstructionMemoText() {
         return new Promise<string> ((resolve) => {
             // crit instruction
@@ -678,8 +685,13 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     enableDisableMeasurmentReq() {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
         this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
+    }
+
+    measurementTypeChanged(): void {
         this.dataChanged();
+        this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.critRecord.numberRowsPerPiece = null;
     }
 
     emptyCharecteristicFields() {
@@ -694,12 +706,10 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     }
 
     defaultPreloadDataCaptureInfo() {
-        if (!this.dataLoading) {
-            if (this.critRecord.measurementType == "A") {
-                this.critRecord.preloadQtyType = "1";
-            } else if (this.critRecord.measurementType == "V") {
-                this.critRecord.preloadQtyType = "M";
-            }
+        if (this.critRecord.measurementType == "A") {
+            this.critRecord.preloadQtyType = "1";
+        } else if (this.critRecord.measurementType == "V") {
+            this.critRecord.preloadQtyType = "M";
         }
     }
 

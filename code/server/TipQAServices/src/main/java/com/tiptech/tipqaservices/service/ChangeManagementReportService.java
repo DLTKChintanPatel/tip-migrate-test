@@ -196,7 +196,6 @@ public class ChangeManagementReportService extends BaseDAO {
         ArrayList<CmProcessingReportDTO> cmProcessingData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         List<CmAppr> approvalRows = new ArrayList<>();
-        List<String> approvalComments = new ArrayList<>();
         ArrayList<CmClosureReportDTO> cmClosureData = new ArrayList<>();
         ArrayList<CmAging> cmHistoryData = new ArrayList<>();
 
@@ -215,8 +214,7 @@ public class ChangeManagementReportService extends BaseDAO {
         JRBeanCollectionDataSource cmProcessingDataSource = new JRBeanCollectionDataSource(cmProcessingData);
 
         //CM Approval
-        fillApprovalData(approvalRows, cmRecord, "T".equals(cmProcessReportType.getShowBlankApproval()), approvalComments,
-                approvalAttachments, attachmentList);
+        fillApprovalData(approvalRows, cmRecord, "T".equals(cmProcessReportType.getShowBlankApproval()), approvalAttachments, attachmentList);
         JRBeanCollectionDataSource cmApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
         //CM Closure Data
@@ -231,28 +229,24 @@ public class ChangeManagementReportService extends BaseDAO {
         parameters.put("companyLogo", reportService.getCompanyLogo());
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
-
-        parameters.put("introText", getTextForCmReport(cmProcessReportType.getIntroMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getIntroMtsn())));
+        parameters.put("introText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmProcessReportType.getBusinessUnit(), cmProcessReportType.getIntroMtsn()));
         parameters.put("attentionText", cmProcessReportType.getAttention());
         parameters.put("headerText",
-                reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
-                        getTextForCmReport(cmProcessReportType.getPageHeaderMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageHeaderMtsn())));
-
+                        reportService.getBlankLines(cmProcessReportType.getDfltLinesHeader()) +
+                        reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmProcessReportType.getBusinessUnit(), cmProcessReportType.getPageHeaderMtsn()));
         parameters.put("bodyLines", reportService.getBlankLines(cmProcessReportType.getDfltLinesBody()));
         parameters.put("footerText",
-                getTextForCmReport(cmProcessReportType.getPageFooterMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getPageFooterMtsn())) +
+                        reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmProcessReportType.getBusinessUnit(), cmProcessReportType.getPageFooterMtsn()) +
                         reportService.getBlankLines(cmProcessReportType.getDfltLinesFooter()));
-
-        parameters.put("closingText", getTextForCmReport(cmProcessReportType.getCloseMtsn(), cmProcessReportType.getBusinessUnit(), !isNull(cmProcessReportType.getCloseMtsn())));
+        parameters.put("closingText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmProcessReportType.getBusinessUnit(), cmProcessReportType.getCloseMtsn()));
         parameters.put("author", "T".equals(cmProcessReportType.getShowAuthor()) ? cmProcessReportType.getAuthor() : null);
         parameters.put("authTitle", "T".equals(cmProcessReportType.getShowAuthTitle()) ? cmProcessReportType.getAuthTitle() : null);
-
         parameters.put("cmNumber", cmRecord.getCmnumber());
         parameters.put("headerDataSource", headerContents);
         parameters.put("cmIdentificationDataSource", cmIdentificationDataSource);
         parameters.put("cmProcessingDataSource", cmProcessingDataSource);
         parameters.put("cmApprovalsDataSource", cmApprovalDataSource);
-        parameters.put("cmApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("cmApprovalComments", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmRecord.getBusinessUnit(), cmRecord.getApprovalMtsn()));
         parameters.put("cmApprovalAttachments", approvalAttachments);
         parameters.put("cmClosureDataSource", cmClosureDataSource);
         parameters.put("cmActionHistoryDataSource", cmActionHistoryDataSource);
@@ -282,9 +276,9 @@ public class ChangeManagementReportService extends BaseDAO {
         CmProcessingReportDTO cmProcess = new CmProcessingReportDTO();
         copyProperties(cmRecord, cmProcess);
 
-        cmProcess.setChangeDesc(getTextForCmReport(cmRecord.getChangeDescMtsn(), cmRecord.getBusinessUnit(), true));
-        cmProcess.setProcessingText(getTextForCmReport(cmRecord.getProcessingMtsn(), cmRecord.getBusinessUnit(), true));
-        cmProcess.setReasonForChange(getTextForCmReport(cmRecord.getReasonChangeMtsn(), cmRecord.getBusinessUnit(), true));
+        cmProcess.setChangeDesc( reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmRecord.getBusinessUnit(), cmRecord.getChangeDescMtsn()));
+        cmProcess.setProcessingText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmRecord.getBusinessUnit(), cmRecord.getProcessingMtsn()));
+        cmProcess.setReasonForChange(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmRecord.getBusinessUnit(), cmRecord.getReasonChangeMtsn()));
 
         if (cmRecord.getChangeDescAttachGrp() > 0) {
             attachmentList.add(cmRecord.getChangeDescAttachGrp());
@@ -325,7 +319,7 @@ public class ChangeManagementReportService extends BaseDAO {
     }
 
     private void fillApprovalData(List<CmAppr> approvalRows, CmRecord cmRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
+                                  List<String> attachmentNames, List<Long> attachments) throws Exception {
         List<CmAppr> cmApprList = changeManagementDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
         for (CmAppr item : cmApprList) {
             CmAppr cloneCmAppr = new CmAppr();
@@ -336,11 +330,6 @@ public class ChangeManagementReportService extends BaseDAO {
 
         if (showBlankApproval && approvalRows.isEmpty()) {
             approvalRows.add(new CmAppr());
-        }
-
-        String approvalComment = getTextForCmReport(cmRecord.getApprovalMtsn(), cmRecord.getBusinessUnit(), true);
-        if (!isNullorEmpty(approvalComment)) {
-            approvalCommentDataSource.add(approvalComment);
         }
 
         if (cmRecord.getAttachGrpAppr() > 0) {
@@ -356,20 +345,19 @@ public class ChangeManagementReportService extends BaseDAO {
         closure.setRevision(cmRecord.getRevision());
         closure.setRevisedBy(cmRecord.getWhoModified() + "  " + accessControlDAO.getLoginIdFullName(cmRecord.getWhoModified()));
         closure.setCmDocumentCompleted(cmRecord.getCmDocumentCompleted());
-        closure.setClosCom(getTextForCmReport(cmRecord.getClosureMtsn(), cmRecord.getBusinessUnit(), true));
-        closure.setClosCom(StringHelper.filterMemoTextForPdf(closure.getClosCom()));
+        closure.setClosCom(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CM.name(), cmRecord.getBusinessUnit(), cmRecord.getClosureMtsn()));
 
         //attachments
         if (cmRecord.getClosureAttachmentGrp() > 0) {
             List<String> attachments = reportService.getAttachmentFileNameList(cmRecord.getClosureAttachmentGrp(), cmRecord.getBusinessUnit(), "A","CM");
-            String closureAttachments = "";
+            StringBuilder closureAttachments = new StringBuilder();
             for(String attachment : attachments) {
-                closureAttachments += attachment + "  ";
+                closureAttachments.append(attachment).append("  ");
             }
-            closure.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
+            closure.setAttachment(StringHelper.isNullorEmpty(closureAttachments.toString()) ? null : closureAttachments.toString());
             attachmentList.add(cmRecord.getClosureAttachmentGrp());
         }
-        List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForCmScreen(cmTypePk, cmRecord.getTypeRev(),
+        List<DataSegmentForReportDTO> dataSegmentList = getCustomDataForCmScreen(cmTypePk, cmRecord.getTypeRev(),
                 EnumTypes.CM_SCREEN_NAME.CM_CLOSURE.getValue(), cmRecord.getCmsn(), cmRecord.getBusinessUnit(), attachmentList);
         closure.setDataSegmentList(dataSegmentList);
         closureData.add(closure);
@@ -401,10 +389,6 @@ public class ChangeManagementReportService extends BaseDAO {
             return reportService.getDataSegmentFieldsListForReport(customElementResponse, cmSn, "CM", screenName, businessUnit, attachmentList);
         }
         return new ArrayList<>();
-    }
-
-    private String getTextForCmReport(Long mtsn, String businessUnit, boolean shouldPrint) {
-        return reportService.getTextForReport(mtsn, businessUnit, shouldPrint, "CM", "A");
     }
 
     private boolean isEligibleToShowApproval(List<CmAppr> approvalRows, CmProcessReport cmProcessReportType) {

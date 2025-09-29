@@ -1,5 +1,6 @@
 import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
 import { TipGridConfig, TipGridColumn } from "../grid/grid.types";
+import { RowUpdatingEvent } from "devextreme/ui/data_grid";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';

@@ -198,10 +198,16 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
         }
 
         if (j < customElementSpanIds.length) {
-            let element = customElements.filter(element => element.id == customElementSpanIds[j]);
+            let element = customElements.filter(element => {
+                if (element.elementType === 'recordAsset') {
+                    return element.elementId == customElementSpanIds[j];
+                } else {
+                    return element.id == customElementSpanIds[j];
+                }
+            });
 
             if (!objectIsEmpty(element)) {
-                let spanId: string = "" + element[0].id + "";
+                let spanId: string = "" + (element[0].elementType === 'recordAsset' ? element[0].elementId : element[0].id) + "";
 
                 let dsSpanElement = renderer.createElement('span');
                 renderer.setAttribute(dsSpanElement, "id", spanId);
@@ -220,10 +226,12 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
                 cusArray.push(element[0]);
                 renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
                 renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
-                dsSpanElementInstance.appendChild(instWithDsElement);
-                renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                    parentScope.deleteElement(event?.detail);
-                });
+                setTimeout(() => {
+                    dsSpanElementInstance.appendChild(instWithDsElement);
+                    renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                        parentScope.deleteElement(event?.detail);
+                    });
+                }, 0);
             }
 
             j++;

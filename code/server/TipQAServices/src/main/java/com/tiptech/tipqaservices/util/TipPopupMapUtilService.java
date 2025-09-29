@@ -70,6 +70,7 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), auditService::getAmMarineLocationPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), nonconformanceService::getNcDeviceHistoryPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue(), correctiveActionService::getCaEnvironmentalPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue(), nonconformanceService::getNcGenericPop4Data);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
@@ -108,6 +109,7 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), auditService::saveAmMarineLocationPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), nonconformanceService::saveNcDeviceHistoryPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue(), correctiveActionService::saveCaEnvironmentalPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue(), nonconformanceService::saveNcGenericPop4Data);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
@@ -128,7 +130,9 @@ public class TipPopupMapUtilService {
 
     public Map<String, Object> getCommonNcPopupDataFetchMap(TipPopupRequestDTO request) {
         Map<String, Object> commonNcPopupDataFetchMap = new HashMap<>();
-        commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
+        if (!shouldExcludeLetter(request.getPopupId()) || request.isFromReport()) {
+            commonNcPopupDataFetchMap.put("ncLetter", request.getLetter());
+        }
 
         if(!StringHelper.isNullorEmpty(request.getBusinessUnit())) {
             commonNcPopupDataFetchMap.put("businessUnit", request.getBusinessUnit());
@@ -184,6 +188,7 @@ public class TipPopupMapUtilService {
         String[] menuAccessKeyListForAmMarineLocationPopup = {"AMfrmAMAudit384"};
         String[] menuAccessKeyListForNcDeviceHistoryPopup = {"NCfrmNcProcess65", "NCtsCreatePrePredis349"};
         String[] menuAccessKeyListForCaEnvironmentalPopup = {"CAfrmCaProcess1", "CAtsDiscrepancy336", "CAtsCauseCorrect336"};
+        String[] menuAccessKeyListForNcGenPopup4 = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsDisposition349", "NCtsClosure349"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
@@ -216,20 +221,19 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), menuAccessKeyListForAmMarineLocationPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), menuAccessKeyListForNcDeviceHistoryPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.CA_ENVIRONMENTAL_POPUP.getValue(), menuAccessKeyListForCaEnvironmentalPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue(), menuAccessKeyListForNcGenPopup4);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
 
     boolean shouldAddLineNumber(long popupId) {
-        if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue()) {
-            return false;
-        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue()) {
-            return false;
-        } else if(popupId == EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue()) {
-            return false;
-        } else {
-            return true;
-        }
+        long[] excludedPopupIds = {
+                EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_9.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.CA_GENERIC_POPUP_2.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue(),
+                EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue()
+        };
+        return !Arrays.stream(excludedPopupIds).anyMatch(x -> x == popupId);
     }
 
     boolean shouldFilterWithDefaultLineNumber(long popupId) {
@@ -239,5 +243,12 @@ public class TipPopupMapUtilService {
         };
 
         return Arrays.stream(popList).anyMatch(x -> x == popupId);
+    }
+
+    boolean shouldExcludeLetter(long popupId) {
+        long[] excludedPopupIds = {
+                EnumTypes.TIP_POPUPS_TYPES.NC_GENERIC_POPUP_4.getValue()
+        };
+        return Arrays.stream(excludedPopupIds).anyMatch(x -> x == popupId);
     }
 }

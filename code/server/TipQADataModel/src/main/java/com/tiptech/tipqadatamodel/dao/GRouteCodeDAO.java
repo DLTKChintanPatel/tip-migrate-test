@@ -59,7 +59,7 @@ public class GRouteCodeDAO extends BaseDAO{
         routeRev(Map.of("dbName", "rc", "columnName1", "ROUTE_REV", "dataType", "number")),
         rStatus(Map.of("dbName", "rc", "columnName1", "R_STATUS", "dataType", "string")),
         whoModified(Map.of("dbName", "rc", "columnName1", "WHO_MODIFIED", "dataType", "string")),
-        dateModified(Map.of("dbName", "rc", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+        dateModified(Map.of("dbName", "rc", "columnName1", "DATE_MODIFIED", "dataType", "date", "skipDateConversion", "true")),
         businessUnit(Map.of("dbName", "rc", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
         ncsn(Map.of("dbName", "rc", "columnName1", "NCSN", "dataType", "number")),
         ncNumber(Map.of("dbName", "rc", "columnName1", "NCNUMBER", "dataType", "string")),
