@@ -12714,6 +12714,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
                     element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
                 });
+            } else {
+                this.handleShopDataAfterMultiOpModal();
             }
         });
     }

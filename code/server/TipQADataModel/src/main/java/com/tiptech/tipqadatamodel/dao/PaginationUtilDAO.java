@@ -310,9 +310,10 @@ public class PaginationUtilDAO extends BaseDAO {
                 When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
                 like this: "00:00:00" >= column and column < "00:01:00"
             */
-            if ("<".equals(operator)) {
-                Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
-                skipDateConversion = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;
+            Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
+            boolean isTimeDifferenceOneMinute = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;  // Identified the pattern "00:01:00"
+            if ("<".equals(operator) && isTimeDifferenceOneMinute) {
+               skipDateConversion = true;
             }
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :

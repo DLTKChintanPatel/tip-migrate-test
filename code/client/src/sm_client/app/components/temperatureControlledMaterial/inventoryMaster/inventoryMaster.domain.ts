@@ -11,7 +11,7 @@ import { TCMInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/
 import { QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { CopyInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model";
 
-export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED";
+export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED" | "OPEN_ENHANCED_MASS_UPDATE_MODAL" | "INVENTORY_MASTER_SELECTION_CHANGED";
 
 export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO {
     changeStatusAttachmentGrp?: number;
@@ -19,6 +19,12 @@ export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO 
     dateOfReceiptCompletion?: string;
     reqLimitByPerformed?: string;
     disableRow?: boolean;
+    // Enhanced Modal Fields (Bug TFS-2331817)
+    mechanicalLifeMinutes?: number;
+    handlingLifeMinutes?: number;
+    accumulatedTime?: number;
+    stagingLifeMinutes?: number;
+    newLifeLimitExpDate?: string;
 }
 
 @Injectable({
@@ -73,6 +79,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     requalificationCommentText: string;
     newShelfLifeWipExpirationDate: string;
     newLifeLimitExpDate: string;
+    newStorageLifeExpirationDate: string;
     requalificationCommentUpdated: boolean;
     copyPRNtoNewRecord: boolean;
     businessUnit: string;
@@ -97,7 +104,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     shouldClear(userData: any): boolean {
         return !this.isBuIndependent && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
-    
+
     clear() {
         // General
         this.recordEdited = false;
@@ -148,6 +155,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     clearRequalificationData() {
         this.dateOfRequalification = new Date();
         this.newShelfLifeExpirationDate = '';
+        this.newStorageLifeExpirationDate = '';
         this.newRemainingRoomMinutes = null;
         this.requalifiedBy = '';
         this.authorizingDocument = '';
@@ -166,7 +174,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
         this.copyRecordWIP = false;
         this.clearIdentificationTab();
     }
-    
+
     clearIdentificationTab() {
         this.isIMTabEdited = false;
     }
