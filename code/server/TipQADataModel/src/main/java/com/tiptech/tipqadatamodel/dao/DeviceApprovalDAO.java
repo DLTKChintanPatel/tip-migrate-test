@@ -1008,5 +1008,44 @@ public class DeviceApprovalDAO extends BaseDAO{
         
         return response;
     }
-    
+
+    public List<Object[]> getWorkOrderAssociationsForSerialNumber(String partNumber, String serialNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT wo.WORK_ORDER, wo.WORK_ORDER_STATUS, wo.ORDER_QTY, wo.PART_NUMBER, wo.BUSINESS_UNIT \n");
+        sql.append("FROM G_WORK_ORDERS wo \n");
+        sql.append("INNER JOIN G_SERIAL_ASSIGN gsa ON wo.WORK_ORDER = gsa.WORK_ORDER AND wo.BUSINESS_UNIT = gsa.BUSINESS_UNIT \n");
+        sql.append("WHERE gsa.PART_NUMBER = :partNumber \n");
+        sql.append("AND gsa.SERIALNUM = :serialNumber \n");
+        sql.append("AND wo.BUSINESS_UNIT IN (:businessUnits) \n");
+        sql.append("AND wo.R_STATUS = 'A' \n");
+
+        NativeQuery<?> query = session.createNativeQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("serialNumber", serialNumber);
+        query.setParameter("businessUnits", businessUnits);
+
+        return (List<Object[]>) query.getResultList();
+    }
+
+    public List<Object[]> getWorkOrderAssociationsForLotCode(String partNumber, String lotCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+
+        sql.append("SELECT wo.WORK_ORDER, wo.WORK_ORDER_STATUS, wo.ORDER_QTY, wo.PART_NUMBER, wo.BUSINESS_UNIT \n");
+        sql.append("FROM G_WORK_ORDERS wo \n");
+        sql.append("WHERE wo.PART_NUMBER = :partNumber \n");
+        sql.append("AND wo.LOT_CODE = :lotCode \n");
+        sql.append("AND wo.BUSINESS_UNIT IN (:businessUnits) \n");
+        sql.append("AND wo.R_STATUS = 'A' \n");
+
+        NativeQuery<?> query = session.createNativeQuery(sql.toString());
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnits", businessUnits);
+
+        return (List<Object[]>) query.getResultList();
+    }
+
 }
