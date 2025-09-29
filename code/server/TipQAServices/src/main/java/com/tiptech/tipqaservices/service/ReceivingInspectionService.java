@@ -2809,7 +2809,6 @@ public class ReceivingInspectionService {
                 recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), riRecord.getInspOrigin());
             }
         }
-        calculateStandardDeviationForRI(recList);
         response.setRiCriteriaRecords(recList);
 
         // After criteria is loaded successfully during initiation, auto-change status to "S" if autoChangeStatusToStarted
@@ -4020,7 +4019,7 @@ public class ReceivingInspectionService {
                             sumMeasures = sumMeasures.add(inr.getMeasure());
                         }
                     }
-                    BigDecimal fXBar = sumMeasures.divide(new BigDecimal(numMeasurements), 6, RoundingMode.HALF_UP);
+                    BigDecimal fXBar = sumMeasures.divide(new BigDecimal(numMeasurements), 10, RoundingMode.HALF_UP);
                     BigDecimal sumSquares = BigDecimal.ZERO;
                     for ( RiNumResult inr : milStdNumResultList ) {
                         if (inr.getMeasure() != null) {
@@ -4031,8 +4030,8 @@ public class ReceivingInspectionService {
                     if (numVarianceMeasurements > 1) {
                         numVarianceMeasurements--;
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
-                    BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numVarianceMeasurements), 10,  RoundingMode.HALF_UP)).setScale(10, RoundingMode.HALF_UP);
+                    BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),10, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
                     BigDecimal kQualityIndex = BigDecimal.ZERO;
@@ -4071,7 +4070,7 @@ public class ReceivingInspectionService {
                                 break;
                         }
                     }
-                    receiverResult.setStddev(stdDev);
+                    receiverResult.setStddev(stdDev.setScale(6, RoundingMode.HALF_UP));
                     receiverResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
                     receiverResult.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
                     Boolean fullInspReq = receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0 || kQualityFailed || fValueFailed;
@@ -4137,88 +4136,6 @@ public class ReceivingInspectionService {
             response.setRiCriteriaRecords(riCriteriaListResponseDTO.getRiCriteriaRecords());
         }
         return response;
-    }
-
-    public void calculateStandardDeviationForRI(List<RICriteriaRecordDTO> criteriaRecords){
-        Map<String , List<RICriteriaRecordDTO>> criteriaRecordMap = new HashMap<>();
-        for(RICriteriaRecordDTO record : criteriaRecords){
-            if( !isNullorEmpty(record.getMeasurementType()) && record.getMeasurementType().equals("V")){
-               String criteriaCode = record.getCritCode();
-               if(!criteriaRecordMap.containsKey(criteriaCode)){
-                   criteriaRecordMap.put(criteriaCode, new ArrayList<>());
-               }
-               criteriaRecordMap.get(criteriaCode).add(record);
-            }
-        }
-
-        for(Map.Entry<String, List<RICriteriaRecordDTO>> entry : criteriaRecordMap.entrySet()){
-            List<RICriteriaRecordDTO> separateList = entry.getValue();
-            List<BigDecimal> measureValues  = new ArrayList<>();
-            BigDecimal sumMeasures = BigDecimal.ZERO;
-            for(RICriteriaRecordDTO record: separateList){
-                if(!isNull(record.getMeasure())){
-                    measureValues.add(new BigDecimal(record.getMeasure().toString()));
-                    sumMeasures = sumMeasures.add(record.getMeasure());
-                }
-            }
-
-            if(!measureValues.isEmpty()){
-                BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
-                BigDecimal avarage = commonCodeMaintService.calculateAverage(measureValues);
-                for(RICriteriaRecordDTO record: separateList){
-                    if(!isNull(record.getMeasure())){
-                        record.setStandardDeviation(standardDeviation);
-                        record.setMean(avarage);
-                        calculateFvalueAndKQualityIndexForRI(record, sumMeasures, measureValues.size());
-                    }
-                }
-            }
-        }
-    }
-
-    public void calculateFvalueAndKQualityIndexForRI(RICriteriaRecordDTO record, BigDecimal sumMeasures, int measureValuesSize){
-        if(isNull(record.getStandardDeviation())) return;
-        BigDecimal sampleMean = sumMeasures.divide(BigDecimal.valueOf(measureValuesSize),6, RoundingMode.HALF_UP);
-        BigDecimal specMin = record.getSpecMin();
-        BigDecimal specMax = record.getSpecMax();
-        BigDecimal kQualityIndex = BigDecimal.ZERO;
-        BigDecimal fValue = BigDecimal.ZERO;
-        BigDecimal stdDev = record.getStandardDeviation();
-
-        if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
-            String toleranceType = record.getToleranceType();
-            BigDecimal minQualityIndex = BigDecimal.ZERO;
-            if (specMin != null) {
-                minQualityIndex = sampleMean.subtract(specMin).divide(stdDev, 6, RoundingMode.HALF_UP);
-            }
-            BigDecimal maxQualityIndex = BigDecimal.ZERO;
-            if (specMax != null) {
-                maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev, 6, RoundingMode.HALF_UP);
-            }
-            switch ( toleranceType ) {
-                case "N":
-                    kQualityIndex = minQualityIndex;
-                    break;
-                case "X":
-                    kQualityIndex = maxQualityIndex;
-                    break;
-                case "M":
-                case "B":
-                case "U":
-                    kQualityIndex = minQualityIndex.min(maxQualityIndex);
-                    if (!isNull(specMax) && !isNull(specMin)) {
-                        fValue = stdDev.divide(specMax.subtract(specMin), 6, RoundingMode.HALF_UP);
-                    } else {
-                        fValue = BigDecimal.ZERO;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        record.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
-        record.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
-
     }
 
 
@@ -4580,6 +4497,7 @@ public class ReceivingInspectionService {
                 riRecord.setInspStatus("C");
                 riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 riRecord.setDateInsp(dateUtils.getDateTime());
+                riRecord.setAutoReceivedMethod(EnumTypes.AUTO_RECEIVED_METHOD_TYPE.NO_INSPECT.name());
                 if (isNull(riRecord.getDateCompleted())) {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
@@ -9464,7 +9382,7 @@ public class ReceivingInspectionService {
                                 leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                             } else {
                                 //Automate
-                                receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "CERTIFIED_SUP_PART", false, riSetup, null);
+                                receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.CERTIFIED_SUP_PART.name(), false, riSetup, null);
                             }
                         } else {
                             //Do not automate and check for another eligibility
@@ -9512,7 +9430,7 @@ public class ReceivingInspectionService {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
 
                                     //Close RI after all conditions are met for completion
-                                    receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SOURCE_INSPECTION", false, riSetup, null);
+                                    receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name(), false, riSetup, null);
 
                                     if(receiverAutomated) {
                                         //Update qty in source inspection which are consumed
@@ -9619,7 +9537,7 @@ public class ReceivingInspectionService {
                                             continue;
                                         }
 
-                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable, "SOURCE_INSPECTION", false, riSetup, null);
+                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name(), false, riSetup, null);
 
                                         //Close RI after all conditions are met for completion
                                         if (receiverAutomated) {
@@ -9700,8 +9618,10 @@ public class ReceivingInspectionService {
         return isFaiRequired;
     }
 
+
     @Transactional
-    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers, String autoProcessSkipTraceable, String automatedUsing, boolean isFromInterface, RiSetup riSetup, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Throwable {
+    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers,
+                                       String autoProcessSkipTraceable, String automatedUsing, boolean isFromInterface, RiSetup riSetup, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Throwable {
         RiRecord oldRiRecord = riRecord.clone();    //Need to do deep copy
         Session session = sessionFactory.getCurrentSession();
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
@@ -9766,7 +9686,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyOpen(BigDecimal.ZERO);
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
-            riRecord.setAutoReceiver("T");
+            String autoReceivedMethod = EnumTypes.AUTO_RECEIVED_METHOD_TYPE.getMethodValue(automatedUsing);
+            riRecord.setAutoReceivedMethod(autoReceivedMethod);
+            riRecord.setAutoReceiver(("NO_INSPECT".equals(automatedUsing) || isNullorEmpty(automatedUsing)) ? "F" : "T");
+
             if (!isNull(itemMaster)) {
                 if (!isNullorEmpty(itemMaster.getDfltLocationAccept())) {
                     riRecord.setLocationAccept(itemMaster.getDfltLocationAccept());
@@ -10051,7 +9974,7 @@ public class ReceivingInspectionService {
 
             if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays <= riMaster.getOverrideDays()))) {
                 //Close RI after all conditions are met for completion
-                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface, riSetup, null);
+                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SKIP_LOT.name(), isFromInterface, riSetup, null);
 
                 if (receiverAutomated) {
                     Date now = dateUtils.getCurrentUTCDate();
@@ -10151,7 +10074,7 @@ public class ReceivingInspectionService {
                 return status;
             }
             //automate all receiver for this warehouse (regardless of BU parameters)
-            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.WAREHOUSE.name());
             status.setReceiverAutomated(receiverAutomated);
             return status;
         } else {
@@ -10199,7 +10122,7 @@ public class ReceivingInspectionService {
                 riRecord.setSrcsn(sourceInspection.getRisn());
                 riRecord.setSrcDateInserted(sourceInspection.getDateCreated());
                 //Close RI after all conditions are met for completion
-                receiverAutomated = completeAndCloseReceiver(riRecord, sourceInspection, gBusinessUnit, automationLogs, isFromInterface, false);
+                receiverAutomated = completeAndCloseReceiver(riRecord, sourceInspection, gBusinessUnit, automationLogs, isFromInterface, false, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.SOURCE_INSPECTION.name());
                 if(receiverAutomated) {
                     //Update qty in source inspection which are consumed
                     BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
@@ -10276,14 +10199,14 @@ public class ReceivingInspectionService {
         }
 
         if(shouldProcessAutomation) {
-            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, false);
+            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, false, EnumTypes.AUTO_RECEIVED_METHOD_TYPE.CERTIFIED_SUP_PART.name());
         }
         return false;
     }
 
     @Transactional
     public boolean completeAndCloseReceiver(RiRecord riRecord, RiRecord sourceInspection, GBusinessUnit gBusinessUnit,
-                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck) throws Throwable {
+                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck, String automatedUsing) throws Throwable {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
         List<String> buList = new ArrayList<>();
@@ -10342,7 +10265,10 @@ public class ReceivingInspectionService {
         riRecord.setQtyOpen(BigDecimal.ZERO);
         riRecord.setQtyRejected(BigDecimal.ZERO);
         riRecord.setQtyScrap(BigDecimal.ZERO);
-        riRecord.setAutoReceiver("T");
+        String autoReceivedMethod = EnumTypes.AUTO_RECEIVED_METHOD_TYPE.getMethodValue(automatedUsing);
+        riRecord.setAutoReceivedMethod(autoReceivedMethod);
+        riRecord.setAutoReceiver(("NO_INSPECT".equals(autoReceivedMethod) || isNullorEmpty(autoReceivedMethod)) ? "F" : "T");
+
         Date now = dateUtils.getCurrentUTCDate();
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);

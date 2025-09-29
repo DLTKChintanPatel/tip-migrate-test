@@ -704,6 +704,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             || lodash.get(this, 'userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType', null) != 'E'
 			|| isObjectNullOrEmpty(this.domain.selectedStep);
     }
- }
 
-
+    dataModified(): void {
+        this.domain.isDataModified = true;
+    } 
+}

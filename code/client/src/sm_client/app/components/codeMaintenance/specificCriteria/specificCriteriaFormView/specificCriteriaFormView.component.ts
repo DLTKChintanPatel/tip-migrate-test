@@ -502,15 +502,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    measurementReqToggle() {
+    measurementTypeChanged(): void {
         this.dataChanged();
         this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.domain.record.numberRowsPerPiece = null;
     }
 
-    enableDisableMeasurmentReq () {
+    enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.domain.record.measurementType == 'A';
         this.domain.record.measurementReq = this.domain.record.measurementType == 'A' ? "F" : this.domain.record.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
     }
 
     measurementRequiredToggle() {
@@ -1642,6 +1643,13 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (this.externalScope) {
             this.externalScope.critRecordEdited = true;
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.domain.record.preloadQtyType != "S") {
+            this.domain.record.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
      updateDmWhereUsedList(): void {

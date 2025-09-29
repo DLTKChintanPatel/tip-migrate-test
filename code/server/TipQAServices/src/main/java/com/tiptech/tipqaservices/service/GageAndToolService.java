@@ -42,7 +42,6 @@ import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
@@ -167,7 +166,6 @@ import com.tiptech.tipqadatamodel.domain.GtResultToolUsageHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.ListUtils;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -261,14 +259,12 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -366,9 +362,6 @@ public class GageAndToolService {
     private GtToolFamilyDAO gtToolFamilyDAO;
 
     @Autowired
-    private ProjectAccess projectAccess;
-
-    @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
     @Autowired
@@ -459,9 +452,6 @@ public class GageAndToolService {
     private CustomerDAO customerDAO;
 
     @Autowired
-    private QueryDAO queryDAO;
-
-    @Autowired
     private GSetupDAO gSetupDAO;
 
     @Autowired
@@ -481,6 +471,9 @@ public class GageAndToolService {
 
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
+
+    @Autowired
+    private ReportService reportService;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -3340,7 +3333,7 @@ public class GageAndToolService {
         return response;
     }
 
-    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibPmResultsRequestDTO request, List<AttachmentRequestDTO> attachmentList){
+    public GtProcCalibResultsResponseDTO getGtCalibrationRecord(GtProcCalibPmResultsRequestDTO request, List<AttachmentRequestDTO> attachmentList, boolean forReport) {
         GtProcCalibResultsResponseDTO response = null;
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response =  gtMasterDAO.getGtCalibrationRecord(request.getBusinessUnit(), request.getGtsn(), request.getToolNum());
@@ -3350,9 +3343,11 @@ public class GageAndToolService {
             response.setNcStatus(ncRecord.getNcStatus());
         }
         if(response.getCalRecMtsn() != null && response.getCalRecMtsn() > 0) {
-            String inspectorRemarks = memoService.getMemoText(new MemoRequestDTO("GT", "A", response.getCalRecMtsn()), request.getBusinessUnit()).getText();
-            inspectorRemarks = StringHelper.filterMemoTextForPdf(inspectorRemarks);
-            response.setInspectorRemarksText(inspectorRemarks);
+            if(forReport) {
+                response.setInspectorRemarksContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.GT.name(), request.getBusinessUnit(), response.getCalRecMtsn()));
+            } else {
+                response.setInspectorRemarksText(reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.GT.name(), request.getBusinessUnit(), response.getCalRecMtsn()));
+            }
         }
         if(!isNull(response.getAttachmentGrp()) && response.getAttachmentGrp() > 0 && !isNull(attachmentList)) {
             AttachmentRequestDTO atReq = new AttachmentRequestDTO();

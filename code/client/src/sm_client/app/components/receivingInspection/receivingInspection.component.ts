@@ -601,13 +601,17 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             }
         });
     }
+
+    resetSelectedSIRecord() {
+        this.selectedSIRecord = null;
+        this.autoFillWithSelectedSI = false;
+    }
     
     doInitiation(checkForAutomation: boolean = true): void {
         this.domain.suffixFocusId = 'Initiation';
         this.skipUsingSourceInspection = false;
         this.skipUsingCertifiedSupPart = false;
         this.sourceInspectionUsed = null;
-
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
             item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
@@ -769,6 +773,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.defectCode = qtys.defectCode;
                     }
                 }
+                //reset SI so future records dont match.
+                this.resetSelectedSIRecord();
                 return this.saveRiCriteria(criteria);
             });
         });

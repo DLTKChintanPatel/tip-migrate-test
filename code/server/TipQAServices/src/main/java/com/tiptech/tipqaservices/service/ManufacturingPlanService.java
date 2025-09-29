@@ -4433,14 +4433,14 @@ public class ManufacturingPlanService {
         List<String> businessUnitListForReport = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
-        
-        StringBuilder planComments = new StringBuilder();
-        StringBuilder changeComments = new StringBuilder();
-        
+
+        List<MemoTextForReportDTO> planCommentsContent = new ArrayList<>();
+        List<MemoTextForReportDTO> changeCommentsContent = new ArrayList<>();
+
         ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
         PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo = new PageHeaderInfoMfgPlanReportDTO();
 
-        parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval,
+        parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planCommentsContent, changeCommentsContent, planApproval,
                 businessUnits, attachmentList, mfgPlanPageHeaderInfo));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
         if(request.getPrintPlanApprovals() && !planApproval.getApprovalList().isEmpty()) {
@@ -4452,8 +4452,8 @@ public class ManufacturingPlanService {
         parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
         parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnitListForReport, attachMgr));
-        parameters.put("planComments", planComments.toString());
-        parameters.put("changeComments", changeComments.toString());
+        parameters.put("planCommentsContent", planCommentsContent);
+        parameters.put("changeCommentsContent", changeCommentsContent);
 
         parameters.put("isWasReport", request.getIsWasReport());
         parameters.put("printOpCodeDetail",request.getPrintOpCodeDetail());
@@ -4803,20 +4803,20 @@ public class ManufacturingPlanService {
         return operationCodeData;
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanPlanHeaderData(GetManufacturingPlanReportRequestDTO request, StringBuilder planComments,
-                                                                           StringBuilder changeComments, ManufacturingPlanReportApprovalDTO planApproval,
+    private JRBeanCollectionDataSource fillManufacturingPlanPlanHeaderData(GetManufacturingPlanReportRequestDTO request, List<MemoTextForReportDTO> planCommentsContent,
+                                                                           List<MemoTextForReportDTO> changeCommentsContent, ManufacturingPlanReportApprovalDTO planApproval,
                                                                            List<String> businessUnits, List <AttachmentRequestDTO> attachmentList,
                                                                            PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo) {
         JRBeanCollectionDataSource manufacturingPlanDataSource = null;
         ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
         if (!isNull(manufacturingPlan)) {
-            String planComment = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            String changeComment = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            if (!isNullorEmpty(planComment)) {
-                planComments.append(planComment);
+            List<MemoTextForReportDTO> planComments = reportService.getPrintableMemoTextDtoFromMtsn("G", manufacturingPlan.getBusinessUnit(), manufacturingPlan.getPlanCommentsMtsn());
+            List<MemoTextForReportDTO> changeComments = reportService.getPrintableMemoTextDtoFromMtsn("G", manufacturingPlan.getBusinessUnit(), manufacturingPlan.getChangeCommentsMtsn());
+            if (!planComments.isEmpty()) {
+                planCommentsContent.addAll(planComments);
             }
-            if (!isNullorEmpty(changeComment)) {
-                changeComments.append(changeComment);
+            if (!changeComments.isEmpty()) {
+                changeCommentsContent.addAll(changeComments);
             }
             manufacturingPlanDataSource = reportService.convertSingleObjectToJRBeanCollection(manufacturingPlan);
             fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan, attachmentList);
@@ -5120,8 +5120,7 @@ public class ManufacturingPlanService {
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
-            String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
-            List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(specInstComment);
+            List<MemoTextForReportDTO> memoTextForReportDTOList = reportService.getPrintableMemoTextDtoFromMtsn("SN", specInstructionsReportDTO.getBusinessUnit(), specInstructionsReportDTO.getSpecInstMtsn());
             CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(specInstructions.getSnSpecInstructionsPk(),
                     specInstructions.getSpecInstRev(), specInstructions.getBusinessUnit(), "SNS", "specificInstructions");
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
@@ -5199,6 +5198,8 @@ public class ManufacturingPlanService {
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
                 workOrder.getRouteRev());
+        List<GWorkOrderOperationSteps> allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
+                businessUnitList, workOrder.getRouteRev(), false);
 
         Date now = dateUtils.getCurrentUTCDate();
 
@@ -5357,6 +5358,9 @@ public class ManufacturingPlanService {
             }
 
             newStep.setMfgPercentageCmplt(0L);
+            allOldWoOpSteps.stream().filter(step ->
+                            step.getStepOrder() == newStep.getStepOrder() && step.getStepOrderSub() == newStep.getStepOrderSub())
+                    .findAny().ifPresent(oldOpStep -> newStep.setGroupId(oldOpStep.getGroupId()));
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 

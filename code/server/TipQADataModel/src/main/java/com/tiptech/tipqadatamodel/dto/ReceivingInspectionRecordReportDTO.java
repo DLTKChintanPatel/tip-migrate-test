@@ -326,145 +326,146 @@ public class ReceivingInspectionRecordReportDTO  extends BaseDTO{
     
     
     public ReceivingInspectionRecordReportDTO(Object[] element) {
-        this.risn = (BigDecimal) element[0];
-        this.receiverNum = (String) element[1];
-        this.partNumber = (String) element[2];
-        this.partRevision = (String) element[3];
-        this.supplier = (String) element[4];
-        this.manufacturer = (String) element[5];
-        this.poNumber = (String) element[6];
-        this.lineNumber = (BigDecimal) element[7];
-        this.RStatus = (String) element[8];
-        this.commRefNum = (String) element[9];
-        this.inspRequired = (String) element[10];
-        this.lotQty = (BigDecimal) element[11];
-        this.qtyOpen = (BigDecimal) element[12];
-        this.qtyAccepted = (BigDecimal) element[13];
-        this.qtyRejected = (BigDecimal) element[14];
-        this.qtyScrap = (BigDecimal) element[15];
-        this.qtyMrb = (BigDecimal) element[16];
-        this.inspBy = (String) element[17];
-        this.dateRec = (element[18] != null) ? (Date) element[18] : null;
-        this.dateInsp = (element[19] != null) ? (Date) element[19] : null;
-        this.dateCompleted = (element[20] != null) ? (Date) element[20] : null;
-        this.dueDate = (element[21] != null) ? (Date) element[21] : null;
-        this.drawingRev = (String) element[22];
-        this.lotNumber = (String) element[23];
-        this.country = (String) element[24];
-        this.sampleSize = (BigDecimal) element[25];
-        this.workOrder = (String) element[26];
-        this.location = (String) element[27];
-        this.warehouse = (String) element[28];
-        this.iitype = (String) element[29];
-        this.wdsProject = (String) element[30];
-        this.purchPrice = (BigDecimal) element[31];
-        this.inspPriority = (String) element[32];
+        int i = 0;
 
-        this.shelfLifeExpire = (element[33] != null) ? (Date) element[33] : null;
-        this.timeSpent = (BigDecimal) element[34];
-        this.partGroup = (String) element[35];
-        this.snPattern = (String) element[36];
-        this.qtyStocked = (BigDecimal) element[37];
-        this.lotResultMtsn = (BigDecimal) element[38];
-        this.currentOperation = (String) element[39];
-        this.currentOperDesc = (String) element[40];
-        this.factoryCode = (String) element[41];
-        this.hostOrderNumber = (String) element[42];
+        this.risn = (BigDecimal) element[i++];                                          // index 0
+        this.receiverNum = (String) element[i++];                                       // index 1
+        this.partNumber = (String) element[i++];                                        // index 2
+        this.partRevision = (String) element[i++];                                      // index 3
+        this.supplier = (String) element[i++];                                          // index 4
+        this.manufacturer = (String) element[i++];                                      // index 5
+        this.poNumber = (String) element[i++];                                          // index 6
+        this.lineNumber = (BigDecimal) element[i++];                                    // index 7
+        this.RStatus = (String) element[i++];                                           // index 8
+        this.commRefNum = (String) element[i++];                                        // index 9
+        this.inspRequired = (String) element[i++];                                      // index 10
+        this.lotQty = (BigDecimal) element[i++];                                        // index 11
+        this.qtyOpen = (BigDecimal) element[i++];                                       // index 12
+        this.qtyAccepted = (BigDecimal) element[i++];                                   // index 13
+        this.qtyRejected = (BigDecimal) element[i++];                                   // index 14
+        this.qtyScrap = (BigDecimal) element[i++];                                      // index 15
+        this.qtyMrb = (BigDecimal) element[i++];                                        // index 16
+        this.inspBy = (String) element[i++];                                            // index 17
+        this.dateRec = (element[i] != null) ? (Date) element[i] : null; i++;           // index 18
+        this.dateInsp = (element[i] != null) ? (Date) element[i] : null; i++;          // index 19
+        this.dateCompleted = (element[i] != null) ? (Date) element[i] : null; i++;     // index 20
+        this.dueDate = (element[i] != null) ? (Date) element[i] : null; i++;           // index 21
+        this.drawingRev = (String) element[i++];                                        // index 22
+        this.lotNumber = (String) element[i++];                                         // index 23
+        this.country = (String) element[i++];                                           // index 24
+        this.sampleSize = (BigDecimal) element[i++];                                    // index 25
+        this.workOrder = (String) element[i++];                                         // index 26
+        this.location = (String) element[i++];                                          // index 27
+        this.warehouse = (String) element[i++];                                         // index 28
+        this.iitype = (String) element[i++];                                            // index 29
+        this.wdsProject = (String) element[i++];                                        // index 30
+        this.purchPrice = (BigDecimal) element[i++];                                    // index 31
+        this.inspPriority = (String) element[i++];                                      // index 32
+        this.shelfLifeExpire = (element[i] != null) ? (Date) element[i] : null; i++;   // index 33
+        this.timeSpent = (BigDecimal) element[i++];                                     // index 34
+        this.partGroup = (String) element[i++];                                         // index 35
+        this.snPattern = (String) element[i++];                                         // index 36
+        this.qtyStocked = (BigDecimal) element[i++];                                    // index 37
+        this.lotResultMtsn = (BigDecimal) element[i++];                                 // index 38
+        this.currentOperation = (String) element[i++];                                  // index 39
+        this.currentOperDesc = (String) element[i++];                                   // index 40
+        this.factoryCode = (String) element[i++];                                       // index 41
+        this.hostOrderNumber = (String) element[i++];                                   // index 42
         // private Long releaseNum;
-        this.fromHost = (String) element[43];
-        this.origLotQty = (BigDecimal) element[44];
-        this.srcsn = (BigDecimal) element[45];
-        this.srcDateInserted = (element[46] != null) ? (Date) element[46] : null;
-        this.inspStatus = (String) element[47];
-        this.inspOrigin = (String) element[48];
-        this.isSerialized = (String) element[49];
-        this.srcTotalQtyRcvd = (BigDecimal) element[50];
-        this.srcRmainQtyAcpt = (BigDecimal) element[51];
-        this.srcFullyReceived = (String) element[52];
-        this.attachmentGrp = (BigDecimal) element[53];
-        this.businessUnit = (String) element[54];
-        this.serializedDateCd = (String) element[55];
-        this.startedBy = (String) element[56];
-        this.whoModified = (String) element[57];
-        this.dateModified = (element[58] != null) ? (Date) element[58] : null;
-        this.reinspect = (String) element[59];
-        this.usedInZ14Samp = (String) element[60];
-        this.usedInAutoSamp = (String) element[61];
-        this.releaseNum = (BigDecimal) element[62];
-        this.autoReceiver = (String) element[63];
-        this.revision = (BigDecimal) element[64];
-        this.isTextRevised = (String) element[65];
-        this.isAttachmentRevised = (String) element[66];
-        this.hasDateCodes = (String) element[67];
-        this.auditCommentsMtsn = (BigDecimal) element[68];
-        this.programCode = (String) element[69];
-        this.partBuyer = (String) element[70];
-        this.isKeyDataModified = (String) element[71];
-        this.issuingAgencyCode = (String) element[72];
-        this.enterpriseIdentifier = (String) element[73];
-        this.siteCode = (String) element[74];
-        this.hasInspectorAttach = (String) element[75];
-        this.drawingNumber = (String) element[76];
-        this.additionalChanges = (String) element[77];
-        this.riFirstArticleId = (BigDecimal) element[78];
-        this.mfgProcessRef = (String) element[79];
-        this.hostOrganization = (String) element[80];
-        this.hostPoKey = (BigDecimal) element[81];
-        this.isLotControlled = (String) element[82];
-        this.useInvtAbbrv = (String) element[83];
-        this.isLotSerial = (String) element[84];
-        this.purchDetailViewed = (String) element[85];
-        this.purchNotesMtsn = (BigDecimal) element[86];
-        this.purchAttachmentGrp = (BigDecimal) element[87];
-        this.qtyDestroyed = (BigDecimal) element[88];
-        this.ardNumber = (String) element[89];
-        this.mfgPartNumber = (String) element[90];
-        this.hostInspId = (BigDecimal) element[91];
-        this.whoResp = (String) element[92];
-        this.countryOfMelt = (String) element[93];
+        this.fromHost = (String) element[i++];                                          // index 43
+        this.origLotQty = (BigDecimal) element[i++];                                    // index 44
+        this.srcsn = (BigDecimal) element[i++];                                         // index 45
+        this.srcDateInserted = (element[i] != null) ? (Date) element[i] : null; i++;   // index 46
+        this.inspStatus = (String) element[i++];                                        // index 47
+        this.inspOrigin = (String) element[i++];                                        // index 48
+        this.isSerialized = (String) element[i++];                                      // index 49
+        this.srcTotalQtyRcvd = (BigDecimal) element[i++];                               // index 50
+        this.srcRmainQtyAcpt = (BigDecimal) element[i++];                               // index 51
+        this.srcFullyReceived = (String) element[i++];                                  // index 52
+        this.attachmentGrp = (BigDecimal) element[i++];                                 // index 53
+        this.businessUnit = (String) element[i++];                                      // index 54
+        this.serializedDateCd = (String) element[i++];                                  // index 55
+        this.startedBy = (String) element[i++];                                         // index 56
+        this.whoModified = (String) element[i++];                                       // index 57
+        this.dateModified = (element[i] != null) ? (Date) element[i] : null; i++;      // index 58
+        this.reinspect = (String) element[i++];                                         // index 59
+        this.usedInZ14Samp = (String) element[i++];                                     // index 60
+        this.usedInAutoSamp = (String) element[i++];                                    // index 61
+        this.releaseNum = (BigDecimal) element[i++];                                    // index 62
+        this.autoReceiver = (String) element[i++];                                      // index 63
+        this.revision = (BigDecimal) element[i++];                                      // index 64
+        this.isTextRevised = (String) element[i++];                                     // index 65
+        this.isAttachmentRevised = (String) element[i++];                               // index 66
+        this.hasDateCodes = (String) element[i++];                                      // index 67
+        this.auditCommentsMtsn = (BigDecimal) element[i++];                             // index 68
+        this.programCode = (String) element[i++];                                       // index 69
+        this.partBuyer = (String) element[i++];                                         // index 70
+        this.isKeyDataModified = (String) element[i++];                                 // index 71
+        this.issuingAgencyCode = (String) element[i++];                                 // index 72
+        this.enterpriseIdentifier = (String) element[i++];                              // index 73
+        this.siteCode = (String) element[i++];                                          // index 74
+        this.hasInspectorAttach = (String) element[i++];                                // index 75
+        this.drawingNumber = (String) element[i++];                                     // index 76
+        this.additionalChanges = (String) element[i++];                                 // index 77
+        this.riFirstArticleId = (BigDecimal) element[i++];                              // index 78
+        this.mfgProcessRef = (String) element[i++];                                     // index 79
+        this.hostOrganization = (String) element[i++];                                  // index 80
+        this.hostPoKey = (BigDecimal) element[i++];                                     // index 81
+        this.isLotControlled = (String) element[i++];                                   // index 82
+        this.useInvtAbbrv = (String) element[i++];                                      // index 83
+        this.isLotSerial = (String) element[i++];                                       // index 84
+        this.purchDetailViewed = (String) element[i++];                                 // index 85
+        this.purchAttachmentGrp = (BigDecimal) element[i++];                            // index 86
+        this.qtyDestroyed = (BigDecimal) element[i++];                                  // index 87
+        this.ardNumber = (String) element[i++];                                         // index 88
+        this.mfgPartNumber = (String) element[i++];                                     // index 89
+        this.hostInspId = (BigDecimal) element[i++];                                    // index 90
+        this.whoResp = (String) element[i++];                                           // index 91
+        this.countryOfMelt = (String) element[i++];                                     // index 92
         // private String countryOfMelt
-        this.dateCreated = (element[94] != null) ? (Date) element[94] : null;
-        this.supplierPartNumber = (String) element[95];
-        this.partFamily = (String) element[96];
-        this.unitOfMeasure = (String) element[97];
-        this.autoReceivedMethod = (String) element[98];
-        this.partCriticalityCode = (String) element[99];
-        this.stepOrder = (BigDecimal) element[100];
-        this.stepOrderDesc = (String) element[101];
-        this.salesOrderNumber = (String) element[102];
-        this.salesOrderLineNumber = (String) element[103];
-        this.hostMrpType = (String) element[104];
-        this.hostLastImportDate = (element[105] != null) ? (Date) element[105] : null;
-        this.customerNumber = (String) element[106];
-        this.purchasingUom = (String) element[107];
-        this.inventoryUom = (String) element[108];
-        this.ptiUomConvFactor = (BigDecimal) element[109];
-        this.ptiUomConvMethod = (String) element[110];
-        this.ptiInvUomConvRounding = (String) element[111];
-        this.contract = (String) element[112];
-        this.receiptLine = (BigDecimal) element[113];
-        this.riRecordPk = (BigDecimal) element[114];
-        this.mfgCageCode = (String) element[115];
-        this.usedIn1916Samp = (String) element[116];
-        this.traceFromHost = (String) element[117];
-        this.dateSourceInspDue = (element[118] != null) ? (Date) element[118] : null;
+        this.dateCreated = (element[i] != null) ? (Date) element[i] : null; i++;       // index 93
+        this.supplierPartNumber = (String) element[i++];                                // index 94
+        this.partFamily = (String) element[i++];                                        // index 95
+        this.unitOfMeasure = (String) element[i++];                                     // index 96
+        this.autoReceivedMethod = (String) element[i++];                                // index 97
+        this.partCriticalityCode = (String) element[i++];                               // index 98
+        this.stepOrder = (BigDecimal) element[i++];                                     // index 99
+        this.stepOrderDesc = (String) element[i++];                                     // index 100
+        this.salesOrderNumber = (String) element[i++];                                  // index 101
+        this.salesOrderLineNumber = (String) element[i++];                              // index 102
+        this.hostMrpType = (String) element[i++];                                       // index 103
+        this.hostLastImportDate = (element[i] != null) ? (Date) element[i] : null; i++;// index 104
+        this.customerNumber = (String) element[i++];                                    // index 105
+        this.purchasingUom = (String) element[i++];                                     // index 106
+        this.inventoryUom = (String) element[i++];                                      // index 107
+        this.ptiUomConvFactor = (BigDecimal) element[i++];                              // index 108
+        this.ptiUomConvMethod = (String) element[i++];                                  // index 109
+        this.ptiInvUomConvRounding = (String) element[i++];                             // index 110
+        this.contract = (String) element[i++];                                          // index 111
+        this.receiptLine = (BigDecimal) element[i++];                                   // index 112
+        this.riRecordPk = (BigDecimal) element[i++];                                    // index 113
+        this.mfgCageCode = (String) element[i++];                                       // index 114
+        this.usedIn1916Samp = (String) element[i++];                                    // index 115
+        this.traceFromHost = (String) element[i++];                                     // index 116
+        this.dateSourceInspDue = (element[i] != null) ? (Date) element[i] : null; i++; // index 117
 
         //this.inspRequired = (String) element[34];
-        this.purchHeaderNoteMtsn = (BigDecimal) element[119];
-        this.partDesc = (String) element[120];
-        this.vName = (String) element[121];
-        this.contractHeader = (String) element[122];
-        this.contractLineItem = (BigDecimal) element[123];
-        this.priorityRating = (String) element[124];
-        this.inspectFirst = (String) element[125];
-        this.inspectLast = (String) element[126];
-        this.startedFirst = (String) element[127];
-        this.startedLast = (String) element[128];
-        this.modifiedFirst = (String) element[129];
-        this.modifiedLast = (String) element[130];
-        this.partCriticalityDesc = (String) element[131];
-        this.modelNumber = (String) element[132];
-        this.receiptNum = (String) element[133];
+        this.purchHeaderNoteMtsn = (BigDecimal) element[i++];                           // index 118
+        this.partDesc = (String) element[i++];                                          // index 119
+        this.vName = (String) element[i++];                                             // index 120
+        this.contractHeader = (String) element[i++];                                    // index 121
+        this.contractLineItem = (BigDecimal) element[i++];                              // index 122
+        this.priorityRating = (String) element[i++];                                    // index 123
+        this.inspectFirst = (String) element[i++];                                      // index 124
+        this.inspectLast = (String) element[i++];                                       // index 125
+        this.startedFirst = (String) element[i++];                                      // index 126
+        this.startedLast = (String) element[i++];                                       // index 127
+        this.modifiedFirst = (String) element[i++];                                     // index 128
+        this.modifiedLast = (String) element[i++];                                      // index 129
+        this.partCriticalityDesc = (String) element[i++];                               // index 130
+        this.modelNumber = (String) element[i++];                                       // index 131
+        this.receiptNum = (String) element[i++];                                        // index 132
+        this.purchNotesMtsn = (BigDecimal) element[i++];                                // index 133
     }
 
     public BigDecimal getRiRecordPk() {

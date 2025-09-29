@@ -16,8 +16,8 @@ public enum AssetTransactionGridColumns {
     inToolType (Map.of("dbName", "unified_query", "columnName1", "IN_TOOL_TYPE", "dataType", "string")),
     outToolType (Map.of("dbName", "unified_query", "columnName1", "OUT_TOOL_TYPE", "dataType", "string")),
     toolNumStatus (Map.of("dbName", "unified_query", "columnName1", "TOOL_NUM_STATUS", "dataType", "string")),
-    outDate (Map.of("dbName", "unified_query", "columnName1", "OUT_DATE", "skipDateConversion", "true", "dataType", "date")),
-    inDate (Map.of("dbName", "unified_query", "columnName1", "IN_DATE", "skipDateConversion", "true", "dataType", "date")),
+    outDate (Map.of("dbName", "unified_query", "columnName1", "OUT_DATE", "dataType", "date")),
+    inDate (Map.of("dbName", "unified_query", "columnName1", "IN_DATE", "dataType", "date")),
     custodian (Map.of("dbName", "unified_query", "columnName1", "CUSTODIAN", "dataType", "string")),
 
     

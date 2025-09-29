@@ -13,7 +13,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
-import { delay, map } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -246,10 +246,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.tinyMceLoaded = false;
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
-            this.getSpecificInstructionForPlan("Details",this);
+            this.getSpecificInstructionForPlan("Details", this);
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
@@ -260,10 +259,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    onInitMce(event: any) {
-        console.log('Editor initialized:', event);
-      }
   
     ngOnInit(): void {
         super.onInit();
@@ -296,8 +291,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
-        } else {
+        } else if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) && this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
+            // Only initialize if there's a valid selected record with specInstSn
             this.getAndInitializeRecord();
+        } else {
+            // Initialize empty specific instruction form when no record is selected
+            this.initializeVariables();
         }
     }
 
@@ -309,8 +308,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-    performPostNavigationOperationOnMfgPlan(self: any) {
-        self.domain.reloadOpSteps = true;
+    performPostNavigationOperationOnMfgPlan(self: SpecificInstructionDetailsComponent) {
+        self.domain.clearDomain();
+        cleanTinyMCEEditor(self.tinyMceEditor);
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
