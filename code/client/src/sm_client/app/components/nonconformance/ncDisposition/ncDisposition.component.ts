@@ -6265,6 +6265,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 additionalParams.recordProperties.set("ncPn", this.ncRecord.ncPn);
                 additionalParams.showFieldsAboveAuditGrid = true;
                 this.populateDropdownDataForNcDisPopup7(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_4) {
+                additionalParams.modalWidth = "1600px";
             }
             
             
