@@ -40,6 +40,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     ulPartNumber:string;
     warningMessageYesNo: string;
     deviceApprHistGridConfig: TipGridConfig<any>;
+    acceptedWorkOrderCombinations: string[];
+    workOrderValidations: any[];
+    currentWorkOrderValidationIndex: number;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     @ViewChild(ItemMasterControlFindFormComponent) set  ItemMasterControlFormFormInit(e: ItemMasterControlFindFormComponent) {
@@ -71,6 +74,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.upperLevelIndex = 0;
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.setWarningVisitedFlags();
+        this.workOrderValidations = [];
+        this.currentWorkOrderValidationIndex = 0;
+        this.acceptedWorkOrderCombinations = [];
 
         if ( !this.vari ) {
             
@@ -149,7 +155,11 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         }
     }
 
-    onclickExceptions() {
+    onclickExceptions(ignoreAcceptedWoCombinations: boolean) {
+        if (ignoreAcceptedWoCombinations) {
+            this.acceptedWorkOrderCombinations = [];
+        }
+
         let param = {
             "loginId":                     this.userData.loginId,
             "businessUnit":                this.userData.businessUnit,
@@ -160,25 +170,30 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             "dateCode":                    this.selectedUpperLevel.ulDateCode,
             "heatCode":                    this.selectedUpperLevel.ulHeatCode,
             "lotCode":                     this.selectedUpperLevel.ulLotCode,
-            // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode,
             "traceCode":                   this.selectedUpperLevel.ulTraceCode,
             "inventoryItemNumber":         this.selectedUpperLevel.inventoryItemNumber,
             "checkException":              true,
             "useDeviceHistoryRecordsOnly": this.useDeviceHistoryRecordsOnly,
-            // isSerialised : this.tcdata.isSerialized
             "isSerialised":                this.isSerialized,
-            "ulsn":                        this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
-            // isCheckOpenNC: this.isCheckOpenNC,
-            // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
+            "ulsn":                        this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0,
+            "acceptedWorkOrderCombinations": this.acceptedWorkOrderCombinations
         };
         this.deviceapprovalservice.getCheckDeviceApproval(param).subscribe(response =>{
-          
+
             this.exceptionResponse = response.results;
             this.exceptionTxt = response.results.join("\n");
             this.setWarningVisitedFlags();
+
+            this.workOrderValidations = response.workOrderValidations || [];
+            this.currentWorkOrderValidationIndex = 0;
+
             // $log.info('Exception Text:', this.exceptionTxt);
             this.approveDeviceHistoryButtonDisabled = !response.canApprove;
-            this.displayWarning();
+            if (this.workOrderValidations.length > 0) {
+                this.showWorkOrderValidationDialog();
+            } else {
+                this.displayWarning();
+            }
         });
         //this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
     }
@@ -297,7 +312,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasUnacceptedIpDispWarningVisited = true;
         }
-       
+
         hideModal('#warningYesNoModalDeviceAppr');
         if (this.warningMessageYesNo != this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING) {
             this.displayWarning();
@@ -316,7 +331,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         } else if (this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING) {
             this.hasUnacceptedIpDispWarningVisited = true;
         }
-    
         hideModal('#warningYesNoModalDeviceAppr');
         this.displayWarning();
     }
@@ -329,7 +343,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         } else if (this.preventMessageDeviceAppr == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_EXCEPTION) {
             this.hasUnacceptedNcDispWarningVisited = true;
         }
-       
         hideModal('#preventModalDeviceAppr');
         this.displayWarning();
     }
@@ -388,15 +401,141 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.deviceapprovalservice.getSnUpperLevelHistory(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessageDeviceAppr = data.message;
-              
                 showModal('#warningModalDeviceAppr');
             } else {
-                
                 showModal('#upperLevelHistoryModal');
                 this.deviceApprHistGridConfig = this.getDeviceApprHistGridConfig();
                 this.deviceApprHistGridData = data.snUpperLevelHistList;
             }
         });
+    }
+
+    showWorkOrderValidationDialog() {
+        if (this.currentWorkOrderValidationIndex >= this.workOrderValidations.length) {
+            this.handleWorkOrderValidationsComplete();
+            return;
+        }
+
+        let validation = this.workOrderValidations[this.currentWorkOrderValidationIndex];
+        let message = this.generateWorkOrderValidationMessage(validation.validationKey, validation.rawData);
+
+        if (validation.validationType === "PREVENT") {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.workOrderPreventClickOk();
+                });
+        } else if (validation.validationType === "SOFT") {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then((result) => {
+                    if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.workOrderSoftClickYes();
+                    } else {
+                        this.workOrderSoftClickNo();
+                    }
+                });
+        }
+    }
+
+    /**
+     * Handle completion of all Work Order validations
+     * Re-invoke getCheckDeviceApproval if SOFT validations were accepted and no PREVENT validations exist
+     */
+    handleWorkOrderValidationsComplete() {
+        // Check if there are any PREVENT Work Order validations (blocking exceptions)
+        let hasPreventValidations = this.workOrderValidations.some(validation => validation.validationType === "PREVENT");
+        if (hasPreventValidations) {
+            this.displayWarning();
+            return;
+        }
+
+        let softValidationsCount = this.workOrderValidations.filter(validation => validation.validationType === "SOFT").length;
+        let acceptedCombinationsCount = this.acceptedWorkOrderCombinations ? this.acceptedWorkOrderCombinations.length : 0;
+
+        if (softValidationsCount > 0 && acceptedCombinationsCount === softValidationsCount) {
+            this.onclickExceptions(false);
+        } else {
+            this.displayWarning();
+        }
+    }
+
+    /**
+     * Generate Work Order validation message from validation key and raw data JSON
+     * Replaces placeholders in language property with actual data values
+     */
+    generateWorkOrderValidationMessage(validationKey: string, rawData: string): string {
+        let data = JSON.parse(rawData);
+        let message = this.getVariMessage(validationKey);
+
+        if (validationKey.includes('SERIALIZED_WO')) {
+            message = message.replace('%1%', data.serialNum || '')
+                            .replace('%2%', data.partNum || '')
+                            .replace('%3%', data.workOrder || '')
+                            .replace('%4%', data.status || '')
+                            .replace('%5%', data.businessUnit);
+        } else if (validationKey.includes('LOT_WO')) {
+            message = message.replace('%1%', data.lotCode || '')
+                            .replace('%2%', data.partNum || '')
+                            .replace('%3%', data.workOrder || '')
+                            .replace('%4%', data.status || '')
+                            .replace('%5%', data.businessUnit);
+        }
+
+        return message;
+    }
+
+    /**
+     * Generate combination key from raw data for tracking accepted combinations
+     */
+    generateCombinationKeyFromRawData(validationKey: string, rawData: string): string {
+        let data = JSON.parse(rawData);
+
+        if (validationKey.includes('SERIALIZED_WO')) {
+            return `${data.serialNum || ''}#${data.partNum || ''}#${data.businessUnit || ''}`;
+        } else if (validationKey.includes('LOT_WO')) {
+            return `${data.lotCode || ''}#${data.partNum || ''}#${data.businessUnit || ''}`;
+        }
+
+        return '';
+    }
+
+    workOrderPreventClickOk() {
+        if (this.currentWorkOrderValidationIndex < this.workOrderValidations.length) {
+            let validation = this.workOrderValidations[this.currentWorkOrderValidationIndex];
+            let message = this.generateWorkOrderValidationMessage(validation.validationKey, validation.rawData);
+            this.exceptionTxt += "\n" + message;
+            // Move to next validation
+            this.currentWorkOrderValidationIndex = this.currentWorkOrderValidationIndex + 1;
+            this.showWorkOrderValidationDialog();
+        }
+    }
+
+    workOrderSoftClickYes() {
+        if (this.currentWorkOrderValidationIndex < this.workOrderValidations.length) {
+            let validation = this.workOrderValidations[this.currentWorkOrderValidationIndex];
+            let combinationKey = this.generateCombinationKeyFromRawData(validation.validationKey, validation.rawData);
+            if (combinationKey && this.acceptedWorkOrderCombinations.indexOf(combinationKey) === -1) {
+                this.acceptedWorkOrderCombinations.push(combinationKey);
+            }
+            // Move to next validation
+            this.currentWorkOrderValidationIndex = this.currentWorkOrderValidationIndex + 1;
+            this.showWorkOrderValidationDialog();
+        }
+    }
+
+    workOrderSoftClickNo() {
+        if (this.currentWorkOrderValidationIndex < this.workOrderValidations.length) {
+            let validation = this.workOrderValidations[this.currentWorkOrderValidationIndex];
+            let message = null;
+            if (validation.validationKey == 'EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_WARNING') {
+                message = this.generateWorkOrderValidationMessage('EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_PREVENT', validation.rawData);
+            } else {
+                message = this.generateWorkOrderValidationMessage('EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_PREVENT', validation.rawData);
+            }
+            this.exceptionTxt += "\n" + message;
+            // Move to next validation
+            this.currentWorkOrderValidationIndex = this.currentWorkOrderValidationIndex + 1;
+            this.showWorkOrderValidationDialog();
+        }
     }
 }
 
