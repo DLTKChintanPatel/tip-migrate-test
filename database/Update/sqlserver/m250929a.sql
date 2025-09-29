@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Enosis
-   date: 09/23/2025
+   date: 09/29/2025
    versions: 10.19.6
    issue: TFS-2421205
    desc: Add EVAL_WO_COMP_FAIL_AS_EXCEPT column in SN_SETUP_EXT table
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
     DECLARE @res int
     DECLARE @ex int
-    select @filename = 'm250923a'
+    select @filename = 'm250929a'
 
     execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.6';
     if @res = 1
