@@ -232,7 +232,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 }
 
                 let params: TipPopupParamsType = {
-                    popupId:            44,
+                    popupId:            typePopup,
                     screenIsViewOnly:   true,
                     isPreview:          true,
                     isRequired:         (isRequired === 'T' || isRequired === true),
