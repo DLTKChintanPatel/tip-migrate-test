@@ -703,6 +703,10 @@ public class GtProcessDAO extends BaseDAO {
             // Apply GT Process specific filter clause modifications
             if (!StringHelper.isNullorEmpty(filterString)) {
                 filterString = getGtProcessFilterClauseModifier(inspType).apply(filterString);
+                //Data for CAL_DUE_DATE fetches from GT_CAL_RECORD table if GT record status is not waiting.
+                if(!StringHelper.isNullorEmpty(inspStatus) && !"W".equals(inspStatus)) {
+                    filterString = filterString.replace("GT_MASTER.CAL_DUE_DATE", "GT_CAL_RECORD.CAL_DUE_DATE");
+                }
             }
         }
         
