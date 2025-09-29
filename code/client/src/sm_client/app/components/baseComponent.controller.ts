@@ -2244,7 +2244,7 @@ class BaseComponentController {
      * Converts UI-Router state names to Angular routes
      * Uses NavigationService for comprehensive mapping
      * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
-     * @returns Angular route path (e.g., '/app/shop-floor-execution/list')
+     * @returns Angular route path (e.g., '/app/shopfloorexecution/sfelist')
      */
     protected convertStateToRoute(stateName: string): string {
         return this.navigationService.getRouteForState(stateName);

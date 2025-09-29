@@ -119,7 +119,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (this.previousStateName.includes('nonconformance') && this.domain.chData?.chRecord?.chsn) {
             this.setRecord(this.domain.chData.chRecord);
         }
-        if (!this.previousStateName.includes('/app/complaint-handling')) {
+        if (!this.previousStateName.includes('/app/complainthandling')) {
             this.domain.clearOnStateChange();
         }
     }

@@ -192,7 +192,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     onclickCancel(): void {
         let fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
-        this.router.navigate([this.convertStateToRoute(fromState)], { queryParams: { "data": this.entryStateParams?.nonconformanceListDto } });
+        this.navigate([fromState], { "data": this.entryStateParams?.nonconformanceListDto });
     }
 
     createNc(): void {
@@ -201,7 +201,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.sfeTestInspectNcCreateService.getNcTypeList()
             .subscribe(data => {
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList.filter( (obj) => {
                         if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.testinspect')) {
@@ -327,27 +327,27 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.userAcceptedAllWarnings = accepted;
 
-        if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
+        if (this.entryStateParams.fromState === "/app/testinspect/testinspectcreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: {
+                this.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType":               this.domain.getNcType(),
-                    "stateToReturn":        "app.testinspect.testinspectcreate",
+                    "stateToReturn":        "/app/testinspect/testinspectcreate",
                     "fromModule":           "SN",
                     "ncDataInfo":           { "ncRecordParams": this.ncRecordParams, "screenName": "TEST_INSPECTION" },
-                    "isCreateFromOtherMod": true } });
+                    "isCreateFromOtherMod": true });
             }, 0);
             return;
-        } else if(this.entryStateParams.fromState === "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
+        } else if(this.entryStateParams.fromState === "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true;
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: {
+                this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], {
                     "ncType":               this.domain.getNcType(),
-                    "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
+                    "stateToReturn":        "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate",
                     "fromModule":           "SN",
                     "ncDataInfo":           { "ncRecordParams": this.ncRecordParams},
-                    "isCreateFromOtherMod": true } });
+                    "isCreateFromOtherMod": true });
             }, 0);
             return;
         }
@@ -359,7 +359,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
                         this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                         this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
-                        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]);
+                        this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy'], {});
                     })
                 }
             });

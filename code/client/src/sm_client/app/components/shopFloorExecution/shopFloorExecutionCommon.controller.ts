@@ -458,30 +458,30 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         if (this.getQuickQueryEntry()) {
             if (!currPath.includes('sfelist')) {
-                newPath = 'app.shopfloorexecution.sfelist';
+                newPath = '/app/shopfloorexecution/sfelist';
             }
         } else if (currPath.includes('sfenonconformance')) {
             if (opMethod != 'N') {
-                newPath = 'app.shopfloorexecution.sfeinstructions';
+                newPath = '/app/shopfloorexecution/sfeinstructions';
             } else if (!currPath.includes('sfenclist')) {
-                newPath = 'app.shopfloorexecution.sfenonconformance.sfenclist';
+                newPath = '/app/shopfloorexecution/sfenonconformance/sfenclist';
             }
         } else if (currPath.includes('sfeipinspect')) {
             if (opMethod != 'I') {
-                newPath = 'app.shopfloorexecution.sfeinstructions';
+                newPath = '/app/shopfloorexecution/sfeinstructions';
             } else if (!currPath.includes('sfeipinspectlist')) {
-                newPath = 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist';
+                newPath = '/app/shopfloorexecution/sfeipinspect/sfeipinspectlist';
             }
         } else if (currPath.includes('sfetestinspect')) {
             if (opMethod != 'S') {
-                newPath = 'app.shopfloorexecution.sfeinstructions';
+                newPath = '/app/shopfloorexecution/sfeinstructions';
             } else if (!currPath.includes('sfetestinspectlist')) {
-                newPath = 'app.shopfloorexecution.sfetestinspect.sfetestinspectlist';
+                newPath = '/app/shopfloorexecution/sfetestinspect/sfetestinspectlist';
             }
         }
 
         if (newPath) {
-            this.router.navigate([this.convertStateToRoute(newPath)]);
+            this.navigate([newPath], {});
         }
 
         return Promise.resolve();
@@ -603,7 +603,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     hasViewOnlyAccess(): boolean {
         this.domain.allowGroupManagementOperation = false;
-        const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == 'app.testinspect.testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
+        const menuAccessKey = lodash.get(this, 'sfeEntryStateParams.fromState', '') == '/app/testinspect/testinspectcreate' ? 'SNfrmSnTestInsp5' : 'SFEfrmSfeProcess822';
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E') {
             this.domain.allowGroupManagementOperation = true;
             if (this.domain.selectedWorkOrderData && (this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) || this.woIsViewOnly())) {
@@ -760,8 +760,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
             this.setCurrentOperation(rowToBeSelected);
-        } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.shopfloorexecution.sfetraceableconfiguration')) {
-            this.router.navigate(['/app/shop-floor-execution/list']);
+        } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('/app/shopfloorexecution/sfetraceableconfiguration')) {
+            this.navigate(['/app/shop-floor-execution/list'], {});
         }
     }
     
@@ -6008,7 +6008,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     !currentName.includes('sfeorderstatus') &&
                     !currentName.includes('sfetransactions')) {
                     //38416: As per JMW take user to instruction screen
-                   this.router.navigate(['/app/shopfloorexecution/sfeinstructions']);
+                   this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
                 }
             }
             return hasSkill;
@@ -7642,7 +7642,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
             this.domain.listQuery.loadFunction(params).then(() => {
-                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
                     this.navigateToListTab();
                 }
             });
@@ -7650,7 +7650,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (this.domain.current.lastQuery) {
                 // sfeList.refreshData
                 this.domain.listQuery.refreshFunction().then(() => {
-                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
                         this.navigateToListTab();
                     }
                 });
@@ -7742,7 +7742,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     sfeClockMultiOpCheckOverMethod(fromMutliOpClocModal: boolean = false, clockedOffRecords?: any): void {
         if (isNullOrEmpty(this.domain.clockMode) && fromMutliOpClocModal) {
-            this.router.navigate([this.convertStateToRoute(this.domain.stateChangeGoingState)], { queryParams: this.domain.stateChangeParam });
+            this.navigate([this.domain.stateChangeGoingState], this.domain.stateChangeParam);
         } else if (this.domain.clockMode == "multiOn") {
             if (fromMutliOpClocModal) {
                 this.performMultiClockAfterMultiOpClockModal(clockedOffRecords);
@@ -9065,7 +9065,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     navigateToListTab(): void {
-        this.router.navigate(["/app/shop-floor-execution/list"]);
+        this.navigate(["/app/shop-floor-execution/list"], {});
     }
 
     // TODO Migration: need to find out how to apply this html string
@@ -9355,14 +9355,4 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return customElementList.filter(element => element.attachmentBarComponent).map(element => element.attachmentBarComponent);
     }
 
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
 }

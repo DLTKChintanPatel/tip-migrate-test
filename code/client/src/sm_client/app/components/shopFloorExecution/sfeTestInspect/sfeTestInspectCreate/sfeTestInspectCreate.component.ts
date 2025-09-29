@@ -55,9 +55,11 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
-        DxCheckBoxModule,        GridComponent,
+        DxCheckBoxModule,
+        GridComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        NcWorkFlowHoldStatusPromptComponent
     ]
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -456,7 +458,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.hideWorkOrderPartRev = true;
             }
         }
-        if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
+        if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/shopfloorexecution/sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
             this.isMultiple = this.dataObject.isSingleOrMultipleDefect !== 'single';
@@ -753,10 +755,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         let params = {
-            "fromState": 'app.testinspect.testinspectcreate',
+            "fromState": '/app/testinspect/testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
+        this.navigate(['/app/traceableconfiguration/tclist'], { "data": params });
     }
 
     navToTCDetail(): void {
@@ -787,7 +789,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate')], { queryParams: { "data": params } });
+        this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate'], { "data": params });
     }
 
     saveCurrentState(): void {
@@ -1339,7 +1341,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]);
+        this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectlist'], {});
     }
     
     selectDefectCode(): void {
@@ -2634,7 +2636,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 doLogout = false;
                 TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                     this.hasCanceledAttachmentBars = true;
-                    this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                    this.navigate([goingToState], goingToStateParams);
                 });
             } else {
                 setTimeout(() => {
