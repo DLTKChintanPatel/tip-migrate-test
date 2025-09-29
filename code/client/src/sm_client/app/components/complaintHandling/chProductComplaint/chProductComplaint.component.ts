@@ -391,7 +391,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
         
-        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" || this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate" ) {
+        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" || this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate" ) {
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );

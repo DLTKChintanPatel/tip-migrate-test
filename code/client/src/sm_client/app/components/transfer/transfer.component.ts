@@ -1344,7 +1344,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	/**
 	 * Converts UI-Router state names to Angular routes
 	 * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
-	 * @returns Angular route path (e.g., '/app/shop-floor-execution/list')
+	 * @returns Angular route path (e.g., '/app/shopfloorexecution/sfelist')
 	 */
 	protected convertStateToRoute(stateName: string): string {
 		// Convert dots to slashes and handle common state mappings

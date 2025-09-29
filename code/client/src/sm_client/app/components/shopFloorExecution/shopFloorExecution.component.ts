@@ -196,7 +196,12 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         InventoryItemNumberFindFormComponent,
         TipSfeClockComponent,
         SpecInstComponent,
-        TipSfeIncompleteOperationComponent
+        TipSfeIncompleteOperationComponent,
+        TipQaUiComponent,
+        TipRiTraceSelectComponent,
+        MaterialExpirationWarningMessagesComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        TipSfeMultiOpClockComponent
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -923,7 +928,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             super.doFocus("qeInput");
         })
 
-        if (this.currentStateName.includes("app.shopfloorexecution.sfeinstructions")) {
+        if (this.currentStateName.includes("/app/shopfloorexecution/sfeinstructions")) {
             this.domain.fromSfeInstruction = true;
         } else {
             this.domain.fromSfeInstruction = false;
@@ -937,7 +942,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         $("#stickySidebar").show();
         $("#shopFloorUiTop").show();
         $('#pageContent').removeClass("no-margin");
-        if (!this.currentStateName.includes("app.shopfloorexecution.sfelist") && !this.currentStateName.includes("app.shopfloorexecution.sfeoperations")) {
+        if (!this.currentStateName.includes("/app/shopfloorexecution/sfelist") && !this.currentStateName.includes("/app/shopfloorexecution/sfeoperations")) {
             this.showFirstPane();
             // TODO Migration: Need to test
             // showFirstPane("ShopFloorSplitter");
@@ -1001,10 +1006,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.workOrderStatus = '';
     }
 
-    protected convertStateToRoute(state: string): string {
-        if (!state) return '';
-        return state.replace(/^app\./, '/').replace(/\./g, '/');
-    }
 
     shopDataModalOnScroll(): void {
         // TODO Migration need to retest;
@@ -1122,7 +1123,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (this.domain.woIsActive && data.workOrder) {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
-                && this.currentStateName.includes("app.shopfloorexecution")) {
+                && this.currentStateName.includes("/app/shopfloorexecution")) {
                 let previousPlanApprovalStatus = this.domain.selectedWorkOrderData.planApprovalStatus;
                 this.processWOAfterNotification(data);
 
@@ -1187,7 +1188,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         }
                     }
                 }
-            } else if (this.currentStateName.includes("app.shopfloorexecution")) {
+            } else if (this.currentStateName.includes("/app/shopfloorexecution")) {
                 this.processWOAfterNotification(data);
             }
         }
@@ -1218,12 +1219,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
-                if (!goingToState.startsWith('app.shopfloorexecution')) {
+                if (!goingToState.startsWith('/app/shopfloorexecution')) {
                     this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
                     this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
-                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")
+                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "/app/testinspect/testinspectcreate")
                         && !this.isSfeViewOnlyInMenuItemAccess()) {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.stateChangeParam = goingToStateParams;
@@ -2717,7 +2718,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $("#stickySidebar").show();
             $("#shopFloorUiTop").show();
             $('#pageContent').removeClass("no-margin");
-            if (!this.currentStateName.includes("app.shopfloorexecution.sfelist") && !this.currentStateName.includes("app.shopfloorexecution.sfeoperations")) {
+            if (!this.currentStateName.includes("/app/shopfloorexecution/sfelist") && !this.currentStateName.includes("/app/shopfloorexecution/sfeoperations")) {
                 this.showFirstPane();
             }
         } else {
@@ -5667,7 +5668,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params });
+        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
     }
 
     clickConfiguration(): void {
@@ -9674,7 +9675,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             hideModal('#sfeGroupManagement');
             this.clearGroupManagementInfo();
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfelist')]);
+            this.navigate(['/app/shopfloorexecution/sfelist'], {});
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
@@ -9682,7 +9683,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementCancelClicked(): void {
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
-        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfelist')]);
+        this.navigate(['/app/shopfloorexecution/sfelist'], {});
         this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 
@@ -11178,11 +11179,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.angularDataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
         this.angularDataService.setSelectedWorkOrderData(null);
         this.angularDataService.setCurrentOperationInfo(null);
-        let goToState = 'app.shopfloorexecution.sfelist';
+        let goToState = '/app/shopfloorexecution/sfelist';
         if (this.currentStateName == goToState) {
-            this.router.navigate([this.convertStateToRoute(goToState)], { queryParams: { 'reload': goToState } }).then(() => window.location.reload());
+            this.navigateWithReload(goToState, {});
         } else {
-            this.router.navigate([this.convertStateToRoute(goToState)]);
+            this.navigate([goToState], {});
         }
     }
 

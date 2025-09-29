@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { Router } from '@angular/router';
@@ -8,6 +8,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
 import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -28,7 +29,7 @@ import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface IDropdownSettingsExtend extends IDropdownSettings {
     scrollableHeight?: string,
@@ -45,7 +46,10 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
     imports: [
         CommonModule,
         FormsModule,
-        NgMultiSelectDropDownModule
+        NgMultiSelectDropDownModule,
+        TipQaUiComponent,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit {
     @Input() lang: Map<string, string>;
@@ -114,7 +118,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 
-    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router) {
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
 
 		this.angularDataService = tipSharedService.angularDataService;

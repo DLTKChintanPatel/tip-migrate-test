@@ -55,7 +55,9 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        SpecInstComponent
+        SpecInstComponent,
+        TipQaUiComponent,
+        TipZoomZoomImageComponent
     ]
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

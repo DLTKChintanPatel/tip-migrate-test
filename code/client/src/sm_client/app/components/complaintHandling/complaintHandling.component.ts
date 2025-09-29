@@ -477,7 +477,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/complaint-handling/chlist";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/complainthandling/chlist";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {

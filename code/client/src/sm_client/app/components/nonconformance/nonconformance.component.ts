@@ -3195,14 +3195,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     updateNcTabUrls(fromSfe: boolean = false): void {
-        this.ncTabUrlMap.set("ncList", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenclist" : "app.nonconformance.nclist"); 
-        this.ncTabUrlMap.set("ncIdentification", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencidentification" : "app.nonconformance.ncidentification"); 
-        this.ncTabUrlMap.set("ncDiscrepancy", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy" : "app.nonconformance.ncdiscrepancy"); 
-        this.ncTabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction" : "app.nonconformance.nccausecorrectiveaction"); 
-        this.ncTabUrlMap.set("ncDisposition", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdisposition" : "app.nonconformance.ncdisposition"); 
-        this.ncTabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
-        this.ncTabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
-        this.ncTabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
+        this.ncTabUrlMap.set("ncList", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenclist" : "/app/nonconformance/nclist"); 
+        this.ncTabUrlMap.set("ncIdentification", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencidentification" : "/app/nonconformance/ncidentification"); 
+        this.ncTabUrlMap.set("ncDiscrepancy", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy" : "/app/nonconformance/ncdiscrepancy"); 
+        this.ncTabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenccausecorrectiveaction" : "/app/nonconformance/nccausecorrectiveaction"); 
+        this.ncTabUrlMap.set("ncDisposition", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdisposition" : "/app/nonconformance/ncdisposition"); 
+        this.ncTabUrlMap.set("ncApprovals", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencapprovals" : "/app/nonconformance/ncapprovals"); 
+        this.ncTabUrlMap.set("ncClosure", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencclosure" : "/app/nonconformance/ncclosure"); 
+        this.ncTabUrlMap.set("ncActionHistory", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencactionhistory" : "/app/nonconformance/ncactionhistory"); 
     }
 
     navigateToTab(tabKey: string): void {

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
@@ -42,6 +42,7 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         GridComponent,
         FormsModule,
         SfeQueryBuilderComponent,
@@ -125,7 +126,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             self.refreshData();
         });
 
-        if (this.tipSharedService.stateInfoService.getPreviousState() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution")
+        if (this.tipSharedService.stateInfoService.getPreviousState() && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/shopfloorexecution")
             && !objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
             this.domain.reloadExistingGridData = true;
         }
@@ -1331,7 +1332,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     navigateToInstruction(params: any): void {
-        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeinstructions')], { queryParams: params });
+        this.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
     }
 
     changeSelectedRow(): void {

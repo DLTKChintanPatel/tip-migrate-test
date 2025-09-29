@@ -42,7 +42,45 @@ export const routes: Routes = [
       },
       {
         path: 'nonconformance',
-        loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent)
+        loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent),
+        children: [
+          {
+            path: 'nclist',
+            loadComponent: () => import('./components/nonconformance/ncList/ncList.component').then(m => m.NcListComponent)
+          },
+          {
+            path: 'ncidentification',
+            loadComponent: () => import('./components/nonconformance/ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
+          },
+          {
+            path: 'ncdiscrepancy',
+            loadComponent: () => import('./components/nonconformance/ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
+          },
+          {
+            path: 'ncdisposition',
+            loadComponent: () => import('./components/nonconformance/ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
+          },
+          {
+            path: 'nccausecorrectiveaction',
+            loadComponent: () => import('./components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
+          },
+          {
+            path: 'ncapprovals',
+            loadComponent: () => import('./components/nonconformance/ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)
+          },
+          {
+            path: 'ncclosure',
+            loadComponent: () => import('./components/nonconformance/ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
+          },
+          {
+            path: 'nctaskplan',
+            loadComponent: () => import('./components/nonconformance/ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)
+          },
+          {
+            path: 'ncactionhistory',
+            loadComponent: () => import('./components/nonconformance/ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)
+          }
+        ]
       },
       {
         path: 'correctiveaction',
@@ -2257,30 +2295,11 @@ export const routes: Routes = [
         loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
-        path: 'shopfloorexecution',
-        loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
+        path: 'shop-floor-execution',
         children: [
           {
-            path: 'sfetestinspect',
-            children: [
-              {
-                path: 'sfetestinspectcreate',
-                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectCreate/sfeTestInspectCreate.component').then(m => m.SfeTestInspectCreateComponent)
-              },
-              {
-                path: 'sfetestinspectnccreate',
-                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.component').then(m => m.SfeTestInspectNcCreateComponent)
-              }
-            ]
-          },
-          {
-            path: 'sfeipinspect',
-            children: [
-              {
-                path: 'sfeipinspectresult',
-                loadComponent: () => import('./components/ipInspect/ipInspectResult/ipInspectResult.component').then(m => m.IpInspectResultComponent)
-              }
-            ]
+            path: 'list',
+            loadComponent: () => import('./components/shopFloorExecution/sfeList/sfeList.component').then(m => m.SfeListComponent)
           }
         ]
       },
@@ -2489,11 +2508,37 @@ export const routes: Routes = [
         loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
       },
       {
+        path: 'shop-floor-execution',
+        children: [
+          {
+            path: 'list',
+            loadComponent: () => import('./components/shopFloorExecution/sfeList/sfeList.component').then(m => m.SfeListComponent)
+          }
+        ]
+      },
+      {
         path: 'shopfloorexecution',
         loadComponent: () => import('./components/shopFloorExecution/shopFloorExecution.component').then(m => m.ShopFloorExecutionComponent),
         children: [
           {
+            path: 'sfelist',
+            loadComponent: () => import('./components/shopFloorExecution/sfeList/sfeList.component').then(m => m.SfeListComponent)
+          },
+          {
+            path: 'sfeoperations',
+            loadComponent: () => import('./components/shopFloorExecution/sfeOperations/sfeOperations.component').then(m => m.SfeOperationsComponent)
+          },
+          {
+            path: 'sfeorderstatus',
+            loadComponent: () => import('./components/shopFloorExecution/sfeOrderStatus/sfeOrderStatus.component').then(m => m.SfeOrderStatusComponent)
+          },
+          {
+            path: 'sfeinstructions',
+            loadComponent: () => import('./components/shopFloorExecution/sfeInstructions/sfeInstructions.component').then(m => m.SfeInstructionsComponent)
+          },
+          {
             path: 'sfetestinspect',
+            loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspect.component').then(m => m.SfeTestInspectComponent),
             children: [
               {
                 path: 'sfetestinspectcreate',
@@ -2502,6 +2547,10 @@ export const routes: Routes = [
               {
                 path: 'sfetestinspectnccreate',
                 loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.component').then(m => m.SfeTestInspectNcCreateComponent)
+              },
+              {
+                path: 'sfetestinspectlist',
+                loadComponent: () => import('./components/shopFloorExecution/sfeTestInspect/sfeTestInspectList/sfeTestInspectList.component').then(m => m.SfeTestInspectListComponent)
               }
             ]
           },
@@ -2509,8 +2558,71 @@ export const routes: Routes = [
             path: 'sfeipinspect',
             children: [
               {
+                path: 'sfeipinspectident',
+                loadComponent: () => import('./components/ipInspect/ipInspectIdent/ipInspectIdent.component').then(m => m.IpInspectIdent)
+              },
+              {
+                path: 'sfeipinspectlist',
+                loadComponent: () => import('./components/ipInspect/ipInspectList/ipInspectList.component').then(m => m.IpInspectListComponent)
+              },
+              {
                 path: 'sfeipinspectresult',
                 loadComponent: () => import('./components/ipInspect/ipInspectResult/ipInspectResult.component').then(m => m.IpInspectResultComponent)
+              },
+              {
+                path: 'sfeipinspectinspect',
+                loadComponent: () => import('./components/ipInspect/ipInspectInspect/ipInspectInspect.component').then(m => m.IpInspectInspect)
+              }
+            ]
+          },
+          {
+            path: 'sfenonconformance',
+            loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent),
+            children: [
+              {
+                path: 'sfenctaskplan',
+                loadComponent: () => import('./components/nonconformance/ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)
+              },
+              {
+                path: 'sfenclist',
+                loadComponent: () => import('./components/nonconformance/ncList/ncList.component').then(m => m.NcListComponent)
+              },
+              {
+                path: 'sfencdisposition',
+                loadComponent: () => import('./components/nonconformance/ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
+              },
+              {
+                path: 'sfencclosure',
+                loadComponent: () => import('./components/nonconformance/ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
+              },
+              {
+                path: 'sfenccausecorrectiveaction',
+                loadComponent: () => import('./components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
+              },
+              {
+                path: 'sfencapprovals',
+                loadComponent: () => import('./components/nonconformance/ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)
+              },
+              {
+                path: 'sfencactionhistory',
+                loadComponent: () => import('./components/nonconformance/ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)
+              },
+              {
+                path: 'sfencidentification',
+                loadComponent: () => import('./components/nonconformance/ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
+              },
+              {
+                path: 'sfencdiscrepancy',
+                loadComponent: () => import('./components/nonconformance/ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
+              }
+            ]
+          },
+          {
+            path: 'sfetraceableconfiguration',
+            children: [
+              {
+                path: 'sfetcdetail',
+                loadComponent: () => import('./components/traceableConfiguration/tcDetail/tcDetail.component').then(m => m.TcDetail)
               }
             ]
           }
