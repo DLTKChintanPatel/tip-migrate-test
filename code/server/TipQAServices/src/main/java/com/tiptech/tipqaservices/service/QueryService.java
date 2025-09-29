@@ -1681,6 +1681,7 @@ public class QueryService {
                 template += " or col is null";
             }
             template = template.replaceAll("col", "UPPER(col)");
+            template = "(" + template + ")";
         }
 
         if ( newSelect == null ) {

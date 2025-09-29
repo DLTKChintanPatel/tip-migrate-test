@@ -9,6 +9,7 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
     private Boolean fromAuditTrail;
     private boolean fromReport;
     private Long lineNumber;
+    private String tabName;
 
     public TipPopupRequestDTO() {}
 
@@ -83,5 +84,14 @@ public class TipPopupRequestDTO extends BaseRequestDTO {
 
     public void setLineNumber(Long lineNumber) {
         this.lineNumber = lineNumber;
+    }
+
+
+    public String getTabName() {
+        return tabName;
+    }
+
+    public void setTabName(String tabName) {
+        this.tabName = tabName;
     }
 }

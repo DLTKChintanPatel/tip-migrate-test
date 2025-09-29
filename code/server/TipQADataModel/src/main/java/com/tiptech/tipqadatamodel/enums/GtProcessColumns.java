@@ -42,7 +42,7 @@ public enum GtProcessColumns {
     // GT_CAL_RECORD columns
     startDate(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "START_DATE", "dataType", "date")),
     completeDate(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "COMPLETE_DATE", "dataType", "date")),
-    crCalDueDate(Map.of("dbName", "GT_MASTER", "columnName1", "CAL_DUE_DATE", "dataType", "date")),
+    crCalDueDate(Map.of("dbName", "GT_MASTER", "columnName1", "CAL_DUE_DATE", "dataType", "date", "skipDateConversion", "true")),
     nextCalDate(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "NEXT_CAL_DATE", "dataType", "date")),
     endLoginid(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "END_LOGINID", "dataType", "string")),
     crVNumber(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "V_NUMBER", "dataType", "string")),
@@ -69,7 +69,7 @@ public enum GtProcessColumns {
     // GT_PREVENT_MAINTENANCE columns
     pmType(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_TYPE", "dataType", "string")),
     lastPmDate(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "LAST_PM_DATE", "dataType", "date")),
-    nextPmDate(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "NEXT_PM_DATE", "dataType", "date")),
+    nextPmDate(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "NEXT_PM_DATE", "dataType", "date", "skipDateConversion", "true")),
     pmDueDate(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_DUE_DATE", "dataType", "date")),
     pmStatus(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_STATUS", "dataType", "string")),
     pmComplete(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_COMPLETE", "dataType", "string")),

@@ -309,6 +309,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						$log.warn("Error from server on uiLoad: ", result.message);
 					}
 				}
+				this.applyMenuItemAccess();
 				this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView];
@@ -330,7 +331,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								}
 							});
 					}
-
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
 					}
@@ -338,7 +338,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 				if (this.isFromCaUIConfig != true) {
 					if (this.caRecord) {
-						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord.caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser) {
+						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord.caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord)) {
 							this.domain.setProcessEnabled(true);
 						} else {
 							this.domain.setProcessEnabled(false);
@@ -382,7 +382,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 				this.drawAsterisks();
 				this.updateViews();
-				this.applyMenuItemAccess();
+				
 			});
 		});
 	}
@@ -892,7 +892,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
-		this.domain.setProcessEnabled(!disabled);
+		this.domain.setProcessEnabled(!disabled);	
 	}
 
 	applyMenuItemAccess() {

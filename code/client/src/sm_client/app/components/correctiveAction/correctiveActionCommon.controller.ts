@@ -1023,7 +1023,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     canEditThisRecord(record: ExtendedCaRecord): boolean{
         let setup = this.domain.getCaType();
         let currentLoginId = this.userData.loginId;
-        return !(record && setup && currentLoginId && record.caStatus == 'WCL' && setup.restrictCls == 'T' && currentLoginId != record.caWhoResp);
+        return !(record && setup && currentLoginId && record.caStatus == 'WCL' 
+                && setup.restrictCls == 'T' && !this.isSameLoginIdOrValidApprGrpMember(currentLoginId, record.caWhoResp, this.enums.MODULE_NAME.CA));
     }
 
     isRelatedCATypeAllowsToProcess () {
