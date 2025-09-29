@@ -147,6 +147,14 @@
                                     <input id='snParamsDeviceAppr12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.evalLlLotCodeAsWo" (focus)="helpModalListener(vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER, 'Evaluate_Lower_Level_Lot_Code_As_Work_Order', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:12')"/>
                                 </div>
                             </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].EVALUATE_WO_COMPLETION_STATUS_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.evalWoCompFailAsExcept" />
+                                </div>
+                            </div>
                         </fieldset>
                     </div>
                 </div>
