@@ -546,6 +546,10 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "scrollByContent": true,
             "scrollByThumb":   true
         };
+        treeListConfig.filterRow = {
+            "visible": true,
+            "applyFilter": "auto"
+        };
         let onContentReadySuper = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             onContentReadySuper(e);
