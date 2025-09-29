@@ -702,6 +702,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.unlockRecord(this.domain.currentSelectedRI.risn);
                     this.domain.clearIdentificationTab();
                     this.domain.clearRiInitiateFlags();
+                    //reset SI so future records dont match.
+                    this.resetSelectedSIRecord();
                     // this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
@@ -773,8 +775,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.defectCode = qtys.defectCode;
                     }
                 }
-                //reset SI so future records dont match.
-                this.resetSelectedSIRecord();
                 return this.saveRiCriteria(criteria);
             });
         });
