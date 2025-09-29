@@ -1021,7 +1021,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         sql.append("AND wo.BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append("AND wo.R_STATUS = 'A' \n");
 
-        NativeQuery<?> query = session.createNativeQuery(sql.toString());
+        NativeQuery<Object[]> query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
         query.setParameter("serialNumber", serialNumber);
         query.setParameter("businessUnits", businessUnits);
@@ -1040,7 +1040,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         sql.append("AND wo.BUSINESS_UNIT IN (:businessUnits) \n");
         sql.append("AND wo.R_STATUS = 'A' \n");
 
-        NativeQuery<?> query = session.createNativeQuery(sql.toString());
+        NativeQuery<Object[]> query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", partNumber);
         query.setParameter("lotCode", lotCode);
         query.setParameter("businessUnits", businessUnits);
