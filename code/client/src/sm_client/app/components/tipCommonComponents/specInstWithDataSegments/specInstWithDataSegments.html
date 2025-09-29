@@ -13,7 +13,10 @@
                 <label (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'Description_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input id='specInstWithDataSegments1' type="text" class="form-control" readonly [(ngModel)]="element.label"  name="none" autocomplete="off"/>
+                        <input id='specInstWithDataSegments1' type="text" class="form-control" readonly
+                            [(ngModel)]="element.label" 
+                            name="{{element.id}}_label"
+                            autocomplete="off"/>
                     </div>
                 </div>
             </div>
@@ -61,7 +64,10 @@
                         <label>{{vari[0].BATCH_NUMBER}}</label>
                     </div>
                     <div class="row">
-                        <input id='specInstWithDataSegments2' class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" (click)="element.ngClickEvent()"/>
+                        <input id='specInstWithDataSegments2' class="col-sm-12" type="text" readonly
+                            [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber"
+                            name="{{element.id}}_opCollectionBatchNumber"
+                            (click)="element.ngClickEvent()"/>
                     </div>
                 </div>
             </div>
@@ -86,21 +92,42 @@
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <input id='specInstWithDataSegments3' class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.operationCode" (click)="element.ngClickEvent()"/>
+                    <input id='specInstWithDataSegments3' class="col-sm-12" type="text" readonly
+                        [(ngModel)]="element.dateTimeRow.operationCode"
+                        name="{{element.id}}_operationCode"
+                        (click)="element.ngClickEvent()"
+                    />
                 </div>
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
-                        <input id='specInstWithDataSegments4' class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.stepOrder" (click)="element.ngClickEvent()"/>
+                        <input id='specInstWithDataSegments4' class="col-sm-12" type="text" readonly
+                            [(ngModel)]="element.dateTimeRow.stepOrder"
+                            name="{{element.id}}_stepOrder"
+                            (click)="element.ngClickEvent()"
+                        />
                     </div>
                     <div class="col-sm-6">
-                        <input id='specInstWithDataSegments5' class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.subStepOrder" (click)="element.ngClickEvent()"/>
+                        <input id='specInstWithDataSegments5' class="col-sm-12" type="text" readonly
+                            [(ngModel)]="element.dateTimeRow.subStepOrder"
+                            name="{{element.id}}_subStepOrder"
+                            (click)="element.ngClickEvent()"
+                        />
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <input id='specInstWithDataSegments6' class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.segmentName" (click)="element.ngClickEvent()"/>
+                    <input id='specInstWithDataSegments6' class="col-sm-12" type="text" readonly
+                        [(ngModel)]="element.dateTimeRow.segmentName"
+                        name="{{element.id}}_segmentName"
+                        (click)="element.ngClickEvent()"
+                    />
                 </div>
                 <div class="col-sm-4">
-                    <input id='specInstWithDataSegments7' class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" readonly [(ngModel)]="element.dateTimeRow.completionDate" (click)="element.ngClickEvent()"/>
+                    <input id='specInstWithDataSegments7' class="col-sm-12" type="datetime-local" readonly
+                        placeholder="dd/mm/yy hh:mm:ss AM/PM"
+                        [(ngModel)]="element.dateTimeRow.completionDate"
+                        name="{{element.id}}_completionDate"
+                        (click)="element.ngClickEvent()"
+                    />
                 </div>
             </div>
             <hr class="sqm-hr">
@@ -113,7 +140,12 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input id='specInstWithDataSegments8' class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" [readonly]="!element.dateTimeRow.completionDate" [(ngModel)]="parentScope.customElementInstData[element.id]" (click)="element.ngClickEvent()"/>
+                            <input id='specInstWithDataSegments8' class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM"
+                                [readonly]="!element.dateTimeRow.completionDate"
+                                [(ngModel)]="parentScope.customElementInstData[element.id]"
+                                name="{{element.id}}_endTime"
+                                (click)="element.ngClickEvent()"
+                            />
                         </div>
                         <div class="col-sm-1">
                             <button id='specInstWithDataSegmentsButton11' class="btn btn-default btn-sm" *ngIf="!parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
@@ -165,7 +197,7 @@
                                     <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
                                 </div>
                                 <div class = "col-md-3" >
-                                    <input id='specInstWithDataSegments9' type="checkbox" [disabled]="isViewOnlyForSpecInstructions()"  [(ngModel)]="element.isRequired" />
+                                    <input id='specInstWithDataSegments9' type="checkbox" [disabled]="isViewOnlyForSpecInstructions()"  [(ngModel)]="element.isRequired" name="{{element.id}}_isRequired" />
                                     <label>{{vari[0].REQUIRED}}</label>
                                 </div>
                                 <div class='col-xs-12' >
@@ -186,7 +218,9 @@
                             <div class="row margin-btn-rows" [hidden]="false">
                                 <div class='col-xs-6 text-left'>
                                     <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
-                                    <div class="col-sm-8 col-xs-8"><input id='specInstWithDataSegments10' type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
+                                    <div class="col-sm-8 col-xs-8">
+                                        <input id='specInstWithDataSegments10' type="text" class="form-control" [(ngModel)]="element.label" name="{{element.id}}_timeLapseLabel" readonly/>
+                                    </div>
                                 </div>
                                 <div class='col-xs-12 margin-btn-rows'>
                                     <tip-grid #timeLapseEventListGridComponent

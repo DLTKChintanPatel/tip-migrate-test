@@ -15,8 +15,8 @@
 	<parameter name="routingData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="operationCodeData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="specificInstructionData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="planComments" class="java.lang.String"/>
-	<parameter name="changeComments" class="java.lang.String"/>
+	<parameter name="planCommentsContent" class="java.util.List"/>
+	<parameter name="changeCommentsContent" class="java.util.List"/>
 	<parameter name="routingListData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="printPlanApprovals" class="java.lang.Boolean"/>
 	<parameter name="printOpCodeDetail" class="java.lang.Boolean"/>
@@ -90,11 +90,11 @@
 					<subreportParameter name="summaryChangeData">
 						<subreportParameterExpression><![CDATA[$P{summaryChangeData}]]></subreportParameterExpression>
 					</subreportParameter>
-					<subreportParameter name="changeComments">
-						<subreportParameterExpression><![CDATA[$P{changeComments}]]></subreportParameterExpression>
+					<subreportParameter name="changeCommentsContent">
+						<subreportParameterExpression><![CDATA[$P{changeCommentsContent}]]></subreportParameterExpression>
 					</subreportParameter>
-					<subreportParameter name="planComments">
-						<subreportParameterExpression><![CDATA[$P{planComments}]]></subreportParameterExpression>
+					<subreportParameter name="planCommentsContent">
+						<subreportParameterExpression><![CDATA[$P{planCommentsContent}]]></subreportParameterExpression>
 					</subreportParameter>
 					<dataSourceExpression><![CDATA[$P{planData}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["MfgPlanSubReport.jasper"]]></subreportExpression>

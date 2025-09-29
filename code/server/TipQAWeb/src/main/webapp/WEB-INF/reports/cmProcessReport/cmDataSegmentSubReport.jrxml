@@ -12,6 +12,7 @@
 	<field name="fieldValue" class="java.lang.String"/>
 	<field name="attachmentType" class="java.lang.Boolean"/>
 	<field name="attachmentNames" class="java.util.List"/>
+	<field name="memoTextContent" class="java.util.List"/>
 	<detail>
 		<band height="21" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>
@@ -20,19 +21,31 @@
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font size="10" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" evaluationTime="Auto" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="227" y="0" width="328" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c">
-					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode" && ($F{memoTextContent} == null || $F{memoTextContent}.size() == 0))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="25" splitType="Stretch">
+			<printWhenExpression><![CDATA[new Boolean($F{memoTextContent} != null && $F{memoTextContent}.size() > 0)]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="555" height="25" isRemoveLineWhenBlank="true" uuid="a4585509-bdfc-44fb-a9d6-90841927ee0d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{memoTextContent} != null && $F{memoTextContent}.size() > 0)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{memoTextContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="31">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames} != null)]]></printWhenExpression>
@@ -49,7 +62,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Attachment]]></text>
 			</staticText>

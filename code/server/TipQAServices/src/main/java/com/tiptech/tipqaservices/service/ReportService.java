@@ -1174,6 +1174,8 @@ public class ReportService {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
+            // Convert single memo to list for rich text subreport
+            specInstructEditorDTO.setMemoTextContent(java.util.Arrays.asList(memoTextForReportDTO));
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
                 specInstructEditorDTO.setText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoTextForReportDTO.getText()));
             } else if (memoTextForReportDTO.getHtmlTable() != null) {
@@ -1250,6 +1252,9 @@ public class ReportService {
         }
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
+            // Handle custom memo text data to support rich text subreport
+            List<MemoTextForReportDTO> memoTextContent = this.getPrintableMemoTextDtoFromMtsn("SN", customData.getBusinessUnit(), customData.getTextMtsn());
+            textBoxAndAttachmentTypeDTO.setMemoTextContent(memoTextContent);
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
             textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
@@ -1791,19 +1796,18 @@ public class ReportService {
         }
         MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
-        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
-        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+        return this.getPrintableMemoTextDtoFromText(memoResponse.getText());
     }
 
     public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
-        memoText = formatMemoTextForReport(memoText);
+        memoText = this.formatMemoTextForReport(memoText);
         String text = StringHelper.filterMemoTextForPdf(memoText);
         return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
     }
 
     public String formatMemoTextForReport(String text) {
         if (!isNull(text) && text.startsWith("{\\rtf1")) {
-            text = memoService.convertRTFToHTMLText(text);
+            text = MemoService.convertRTFToHTMLText(text);
             /*
                 ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
                 For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).

@@ -49,6 +49,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BinaryOperator;
@@ -875,9 +876,24 @@ public class GtMasterDAO extends BaseDAO {
         
         return newRec;
     }
-    public UnaryOperator<String> getFilterClauseModifier(String existingTableName, String newTableName) {
-        return filterClause -> filterClause.replaceAll(existingTableName, newTableName);
+
+    public UnaryOperator<String> getFilterClauseModifier(Map<String, String> tableNameMappings) {
+        return filterClause -> {
+            String modifiedClause = filterClause;
+            for (Map.Entry<String, String> mapping : tableNameMappings.entrySet()) {
+                modifiedClause = modifiedClause.replaceAll(mapping.getKey(), mapping.getValue());
+            }
+            return modifiedClause;
+        };
     }
+
+    private Map<String, String> createGtMasterTableMappings() {
+        Map<String, String> tableNameMappings = new HashMap<>();
+        tableNameMappings.put("GT_MASTER", "GtMasterQuery");
+        tableNameMappings.put("GT_PREVENT_MAINTENANCE", "GtMasterQuery");
+        return tableNameMappings;
+    }
+
 
     public Pair<Long, List<GtMasterDTO>> queryGtMasterPagination(List<String> buList,
                                                                  QueryOptionsDTO qOptions,
@@ -894,6 +910,7 @@ public class GtMasterDAO extends BaseDAO {
                 .anyMatch(crit -> crit.contains("GT_MASTER.GTYPE"));
         CteQueryResponseDTO gtMasterCte = getGtMasterCte("GtMasterListCTE", qOptions, active, stockRoom, toolType,
                                             securityGroups, allowCombAccessToTooltypes, toolTypeSpecified, stockRoomSpecified);
+
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
@@ -902,7 +919,7 @@ public class GtMasterDAO extends BaseDAO {
                 .defaultOrderByColumn("DATE_MODIFIED")
                 .columnMapping(GtRecordColumns.toMap())
                 .skipQoptionsCriteria(true)
-                .filterClauseModifier(getFilterClauseModifier("GT_MASTER", "GtMasterQuery"))
+                .filterClauseModifier(getFilterClauseModifier(createGtMasterTableMappings()))
                 .exportRestrictionConfig("GT_MASTER", "PART_NUMBER", false)
                 .queryParametersSetter(getQueryParametersSetter(buList, active, stockRoom, toolType, loginId, securityGroups,
                         allowCombAccessToTooltypes, toolTypeSpecified, stockRoomSpecified, qOptions, new StringBuilder(gtMasterCte.getQueryString())))
