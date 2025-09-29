@@ -50,7 +50,7 @@
     <dxo-editing *ngIf="treeListConfig.editing" [mode]="treeListConfig.editing.mode" [allowUpdating]="treeListConfig.editing.allowUpdating">
     </dxo-editing>
 
-    <dxo-filter-row *ngIf="treeListConfig.filterRow" [visible]="treeListConfig.filterRow.visible">
+    <dxo-filter-row *ngIf="treeListConfig.filterRow" [visible]="treeListConfig.filterRow.visible" [applyFilter]="treeListConfig.filterRow.applyFilter">
     </dxo-filter-row>
 
     <dxo-header-filter *ngIf="treeListConfig.headerFilter" [visible]="treeListConfig.headerFilter.visible"
