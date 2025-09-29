@@ -1,6 +1,8 @@
 // LINT_TAG C8AB214F22A755EE06513BB0C5600617D17A3FCBE71F7DE3F6214150B5671046
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -25,12 +27,14 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
 //    private Boolean isCheckClosedNonAcceptedDispoNC;
     private String inventoryItemNumber;
     private long ulsn;
+    private List<String> acceptedWorkOrderCombinations;
 
     public DeviceApprovalRequestDTO() {
         this.checkException = false;
         this.useDeviceHistoryRecordsOnly = false;
         this.isSerialised = false;
         this.masterBusinessUnit = "";
+        this.acceptedWorkOrderCombinations = new ArrayList<>();
 //        this.isCheckOpenNC = true;
 //        this.isCheckClosedNonAcceptedDispoNC = true;
     }
@@ -161,6 +165,14 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
 
     public void setUlsn(long ulsn) {
         this.ulsn = ulsn;
+    }
+
+    public List<String> getAcceptedWorkOrderCombinations() {
+        return acceptedWorkOrderCombinations;
+    }
+
+    public void setAcceptedWorkOrderCombinations(List<String> acceptedWorkOrderCombinations) {
+        this.acceptedWorkOrderCombinations = acceptedWorkOrderCombinations;
     }
 
     @Override

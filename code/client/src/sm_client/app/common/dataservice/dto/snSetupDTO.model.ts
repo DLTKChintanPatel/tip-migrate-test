@@ -146,4 +146,5 @@ export interface SnSetupDTO {
     "f"?: string;
     commentsText?: string;
     isCommentRevised?: string;
+    evalWoCompFailAsExcept?: string;
 }
