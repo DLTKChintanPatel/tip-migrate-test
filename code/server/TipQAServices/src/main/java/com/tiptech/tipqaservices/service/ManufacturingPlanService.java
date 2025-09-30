@@ -3295,11 +3295,8 @@ public class ManufacturingPlanService {
                                  businessUnitList,
                                  "S", "WAITING");
                          // Fix for TFS 2467783: Copy data segments from old revision (source) to new revision (destination)
-                        try {
-                            updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                        updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
+                        logger.info("TFS2467783_DEBUG: Direct approval - updateSnInstructionsDataSegments completed successfully");
                          session.flush();
                          session.clear();
                          if (!isNull(changeRecord)) {
@@ -3455,11 +3452,8 @@ public class ManufacturingPlanService {
 
                     // Fix for TFS 2467783: Migrate data segments to final APPROVED revision
                     if (snSpecInstructionsResponse != null) {
-                        try {
-                            updateSnInstructionsDataSegments(snInstruction, snSpecInstructionsResponse);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                        updateSnInstructionsDataSegments(snInstruction, snSpecInstructionsResponse);
+                        logger.info("TFS2467783_DEBUG: Final APPROVED - updateSnInstructionsDataSegments completed successfully");
                     }
 
                     GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
