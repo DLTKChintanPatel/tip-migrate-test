@@ -689,7 +689,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.operationCode = rowData[0].operationCode;
+            this.domain.inspectDetails.ipRec.stepOrder = null;
+            this.domain.inspectDetails.ipRec.stepOrderSub = null;
+            this.operationCodeModified = true;
             this.autoFillProcessCodes();
+            this.populateStepSubStep();
             this.valChanged();
         }
     }
@@ -697,6 +701,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     getOperationCodeData() {
         if (this.operationCodeModified && this.domain.inspectDetails.ipRec.operationCode) {
             this.domain.inspectDetails.processCodeRel = [];
+            this.domain.inspectDetails.ipRec.stepOrder = null;
+            this.domain.inspectDetails.ipRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.domain.inspectDetails.ipRec.operationCode,
                 "businessUnit": this.userData.businessUnit
@@ -2119,9 +2125,15 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         };
         this.ipMainIdentService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
-                this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
-                this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
-                this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
+                if (data.operationCode != null && data.operationCode !== "") {
+                    this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
+                }
+                if (data.stepOrder != null && data.stepOrder != 0) {
+                    this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
+                }
+                if (data.stepOrderSub != null && data.stepOrderSub != 0) {
+                    this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
+                }
                 this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
                 this.setStepQty(data.stepQty);
             }
