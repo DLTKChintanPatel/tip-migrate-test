@@ -407,32 +407,42 @@ class BaseComponentController {
         }
     }
 
-    springlogout() {
-        this.angularDataService.springLogout().subscribe(() => {
-            let link = window.location.href;
-            if (link.includes("/sfe/")) {
-                window.location.replace("./../sfe/login.html");
-            } else if (link.includes("/views/")) {
-                window.location.replace("login.html");
-            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
-                window.location.replace("./../sfe/login.html");
-            } else {
-                window.location.replace("login.html");
+    springlogout(samlUser?: boolean) {
+        return firstValueFrom(this.angularDataService.springLogout()).then(() => {
+            if(!samlUser) {
+                let link = window.location.href;
+                if (link.includes("/sfe/")) {
+                    window.location.replace("./../sfe/login.html");
+                } else if (link.includes("/views/")) {
+                    window.location.replace("login.html");
+                } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+                    window.location.replace("./../sfe/login.html");
+                } else {
+                    window.location.replace("login.html");
+                }
             }
+            return Promise.resolve();
         });
     }
 
     logout(dologout) {
         $log.info("Component Logout");
         let user = this.getUser();
+        let isSamlUser = false;
         if (dologout) {
             this.angularDataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.angularDataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
-                this.samlUserLogout();
+                isSamlUser = true;
+                this.springlogout(isSamlUser).then(() => {
+                    this.samlUserLogout();
+                })
             }
         }
-        this.springlogout();
+        if(!isSamlUser) {
+            this.springlogout();
+        }
+        
     }
 
     samlUserLogout() {
