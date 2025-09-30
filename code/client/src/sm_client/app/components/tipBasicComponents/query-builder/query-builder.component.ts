@@ -1094,11 +1094,16 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 criteriaField.defaultValue = item.criteriaValue.join(',');
                 break;
             case "doubledate":
-            case "doublenumber":
                 criteriaField.defaultValue2 = item.criteriaValue[1] ? new Date(item.criteriaValue[1]) : null;
                 criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                 criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
                 criteriaField.defaultValue = item.criteriaValue[0] ? new Date(item.criteriaValue[0]) : null;
+                break;
+            case "doublenumber":
+                criteriaField.defaultValue2 = item.criteriaValue[1] || null;
+                criteriaField.bindValue2 = criteriaField.bindValue + "-2";
+                criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
+                criteriaField.defaultValue = item.criteriaValue[0] || null;
                 break;
             case "choicemulti":
                 criteriaField.defaultValue = item.criteriaValue;
