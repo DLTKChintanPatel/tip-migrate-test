@@ -172,7 +172,7 @@ def generate_oracle_script(file_path, issue_num, description, version, author_na
         operation_template = ORACLE_TEMPLATES[operation]
     
     script_content = f"""/*
-   Quality Database Modification SQL Script
+   Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-{datetime.datetime.now().year}
     mods by: {author_name}
        date: {datetime.datetime.now().strftime('%m/%d/%Y')}
