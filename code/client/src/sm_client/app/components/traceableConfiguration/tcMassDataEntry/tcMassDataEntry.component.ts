@@ -15,6 +15,7 @@ import { TraceableConfigurationCommonController } from '../traceableConfiguratio
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
@@ -24,7 +25,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipUiSortableComponent
     ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
@@ -63,7 +65,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
     ngOnInit(): void {
         super.onInit();
-       
+
         var self = this;
 
         this.tcLowerLevelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
@@ -478,7 +480,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     applyMenuItemAccess () {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = true;
@@ -703,7 +705,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
-                        this.router.navigate([this.convertStateToRoute("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig")]);
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig']);
                     }
                 }
             } );
@@ -721,7 +723,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     toggleView ( toggleFullView ) {
         this.tcdomain.fullView = toggleFullView;
         if (this.tcdomain.isShopFloorTc) {
-            this.router.navigate([this.convertStateToRoute("app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail")]);
+            this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         }
     }
 

@@ -998,7 +998,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
                 this.router.navigate(['/app/source-inspection/results']);
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-                this.router.navigate(['/app/shop-floor-execution/test-inspect/create']);
+                this.router.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
             }
             if (this.domain.isShopFloorNc) {
                 this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
@@ -1310,7 +1310,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
-                this.router.navigate(['/app/shop-floor-execution/nonconformance/task-plan'], { queryParams: params });
+                this.router.navigate(['/app/shopfloorexecution/sfenonconformance/sfenctaskplan'], { queryParams: params });
             } else {
                 this.router.navigate(['/app/nonconformance/task-plan'], { queryParams: params });
             }

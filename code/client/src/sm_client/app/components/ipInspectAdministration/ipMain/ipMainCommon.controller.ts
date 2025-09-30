@@ -269,7 +269,7 @@ export class IpMainCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("shopfloorexecution.sfeipinspect")) {
-                        this.router.navigate(["/app/shop-floor-execution"]).then(() => window.location.reload());
+                        this.router.navigate(["/app/shopfloorexecution"]).then(() => window.location.reload());
                     } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;

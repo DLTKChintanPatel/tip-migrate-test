@@ -12703,4 +12703,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
     }
+
+    navigateToSfeTcListWithState() {
+        this.showFirstPane();
+        this.router.navigate(
+            ['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist'],
+            { state: { accessType: this.domain.sfeViewOnly ? 'V' : 'E' } }
+        );
+  }
 }

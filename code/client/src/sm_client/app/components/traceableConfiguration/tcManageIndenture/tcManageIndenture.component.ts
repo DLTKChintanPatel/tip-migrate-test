@@ -126,7 +126,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
-                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]);
+                this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']);
             }
         });
 
@@ -149,10 +149,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
-    protected convertStateToRoute(state: string): string {
-        if (!state) return '';
-        return state.replace(/^app\./, '/').replace(/\./g, '/');
-    }
 
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {
@@ -191,7 +187,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.showEventIntervalSegments = false;
-            this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
+            this.navigate(['/app/traceableconfiguration/tcdetail']);
         });
     }
 
@@ -273,7 +269,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                         "ncsn":          e.selectedRowsData[0].ncsn,
                         "stateToReturn": this.navigationService.getCurrentState().name
                     };
-                   this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: params });
+                   this.navigate(['/app/nonconformance/ncidentification'], params);
                 }
             }
         };
@@ -726,22 +722,22 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     updateTcManageIndentureTabUrls(fromSfe: boolean = false): void {
-        this.tcManageIndentureTabUrlMap.set("tcManageIndConfig", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndRouting", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndIp", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureip" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureip");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturenc" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureri");
-        this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndConfig", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureconfig");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRouting", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindenturerouting" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindenturerouting");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndIp", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureip" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureip");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindenturenc" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindenturenc");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureri" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureri");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureti" : "/app/traceableconfiguration/tcmanageindenture/tcmanageindentureti");
     }
 
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcManageIndentureTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.router.navigate([this.convertStateToRoute(stateUrl)]);
+            this.navigate([stateUrl]);
         }
     }
 
     navigateToEventHistory(): void {
-        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory')]);
+        this.navigate(['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureeventhistory']);
     }
 }

@@ -35,7 +35,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService, router );
         this.tcTabUrlMap =  new Map();
         this.updateTcTabUrls();
-       
+
     }
     ngOnInit(): void {
         super.onInit();
@@ -68,14 +68,14 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     }
 
     updateTcTabUrls(fromSfe: boolean = false): void {
-        this.tcTabUrlMap.set("tcList", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetclist" : "app.traceableconfiguration.tclist"); 
-        this.tcTabUrlMap.set("tcDetails", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" : "app.traceableconfiguration.tcdetail"); 
+        this.tcTabUrlMap.set("tcList", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetclist" : "/app/traceableconfiguration/tclist");
+        this.tcTabUrlMap.set("tcDetails", fromSfe ? "/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail" : "/app/traceableconfiguration/tcdetail");
     }
 
     navigateToTab(tabKey: string): void {
-        const stateUrl = this.tcTabUrlMap.get(tabKey);
-        if (stateUrl) {
-            this.router.navigate([this.convertStateToRoute(stateUrl)]);
+        const routeUrl = this.tcTabUrlMap.get(tabKey);
+        if (routeUrl) {
+            this.navigate([routeUrl]);
         }
     }
    

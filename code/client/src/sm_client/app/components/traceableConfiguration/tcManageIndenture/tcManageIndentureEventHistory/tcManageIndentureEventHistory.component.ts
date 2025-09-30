@@ -18,6 +18,7 @@ import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservic
 import { ContentReadyEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { SnLogEventDTO } from 'src/sm_client/app/common/dataservice/dto/snLogEventDTO.model';
 import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.components';
+import { LogEventsLogEvent } from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.component';
 import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
 import { TraceableConfigurationDomain } from '../../traceableConfiguration.domain';
@@ -38,7 +39,8 @@ export type TcEventHistoryDTO = {
         CommonModule,
         GridComponent,
         FormsModule,
-        LogEventsViewEventComponent
+        LogEventsViewEventComponent,
+        LogEventsLogEvent
     ],})
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

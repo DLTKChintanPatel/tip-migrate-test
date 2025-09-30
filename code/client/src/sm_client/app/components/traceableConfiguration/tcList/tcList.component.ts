@@ -24,7 +24,7 @@ import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfe
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -35,7 +35,7 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
     QueryBuilderComponent,
-    TipDateFieldModule,
+    TipDateFieldComponent,
     FormsModule,
     CommonModule,
     GridComponent,
@@ -89,14 +89,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.shelfLifeUpdateModalData = {};
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return stateName.replace(/\./g, '/');
-    }
 
     ngOnInit(): void {
-       super.onInit();
-       
-       this.domain.clear();
+        super.onInit();
+
+        this.domain.clear();
        
        this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
@@ -485,9 +482,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
+            this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         } else {
-            this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
+            this.navigate(['/app/traceableconfiguration/tcdetail']);
         }
     }
 
@@ -804,7 +801,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 this.goingToStateParam = transitionInfo.goingToStateParams;
                 if (transitionInfo && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
-                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
+                (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                         this.shopfloorexecutiondomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
                             if (result.lessSerialValidationFailed) {
@@ -815,7 +812,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
+                                this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                             }, 100);
                         });
                     }
@@ -875,13 +872,13 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 "partNumber": options.data.ulPartNumber,
                 "ulsn":       options.data.ulsn
             };
-            let navigateToState = 'app.traceableconfiguration.tcdetail';
+            let navigateToState = '/app/traceableconfiguration/tcdetail';
             if (this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution')) {
-                navigateToState = 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail';
+                navigateToState = '/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail';
             }
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
-            this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: params });
+            this.navigate([navigateToState], params);
        
        }
 

@@ -1,13 +1,13 @@
 <!-- --ignore-html-conversion -->
-<div class="page-bar" *ngIf="currentState.includes('app.traceableconfiguration') || currentState.includes('app.traceconfigmassdataentry')" style="margin: 0px">
+<div class="page-bar" *ngIf="currentState.includes('/app/traceableconfiguration') || currentState.includes('/app/traceconfigmassdataentry')" style="margin: 0px">
     <ul class="page-breadcrumb">
         <li>
             <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/traceableconfiguration']" *ngIf="currentState.includes('app.traceableconfiguration')" >{{vari[0].TRACEABLE_CONFIGURATION}}</a>
-            <a [routerLink]="['/app/traceconfigmassdataentry']" *ngIf="currentState.includes('app.traceconfigmassdataentry')" >{{vari[0].MASS_DATA_ENTRY}}</a>
+            <a [routerLink]="['/app/traceableconfiguration']" *ngIf="currentState.includes('/app/traceableconfiguration')" >{{vari[0].TRACEABLE_CONFIGURATION}}</a>
+            <a [routerLink]="['/app/traceconfigmassdataentry']" *ngIf="currentState.includes('/app/traceconfigmassdataentry')" >{{vari[0].MASS_DATA_ENTRY}}</a>
         </li>
     </ul>
 </div>

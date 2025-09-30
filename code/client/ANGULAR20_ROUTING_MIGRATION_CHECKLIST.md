@@ -131,9 +131,9 @@ if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreat
 }
 
 // NEW
-if (this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate") {
+if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate") {
     // handle shop floor execution
-} else if (this.siState == "/app/shop-floor-execution/sfeipinspect/sfeipinspectresult") {
+} else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
     // handle inspection result
 }
 ```
@@ -172,10 +172,10 @@ const routes: Routes = [
 
 // SEARCH PATTERN: this\.siState\s*(==|!=)\s*['\"].*['\"]
 // EXAMPLE FINDINGS:
-if (this.siState == "/app/source-inspection/sourcenccriteriaselect") {
-    this.navigate(['/app/source-inspection/sourceresults']);
-} else if (this.siState == "/app/shop-floor-execution/sfetestinspect/sfetestinspectnccreate") {
-    this.navigate(['/app/shop-floor-execution/sfetestinspect/sfetestinspectcreate']);
+if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+    this.navigate(['/app/sourceinspection/sourceresults']);
+} else if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
+    this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
 }
 
 // VERIFICATION: Ensure all conditional URLs exist in app-routing.module.ts

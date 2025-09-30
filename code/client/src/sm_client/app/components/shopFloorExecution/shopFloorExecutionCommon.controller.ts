@@ -761,7 +761,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
             this.setCurrentOperation(rowToBeSelected);
         } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('/app/shopfloorexecution/sfetraceableconfiguration')) {
-            this.navigate(['/app/shop-floor-execution/list'], {});
+            this.navigate(['/app/shopfloorexecution/sfelist'], {});
         }
     }
     
@@ -9065,7 +9065,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     navigateToListTab(): void {
-        this.navigate(["/app/shop-floor-execution/list"], {});
+        this.navigate(["/app/shopfloorexecution/sfelist"], {});
     }
 
     // TODO Migration: need to find out how to apply this html string

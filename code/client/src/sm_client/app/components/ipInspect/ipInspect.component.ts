@@ -1341,7 +1341,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['/app/shop-floor-execution/ip-inspect/list'], { queryParams: params  });
+            this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist'], { queryParams: params  });
         } else {
             this.router.navigate(['/app/ip-inspection/list'], { queryParams: params  });
         }
@@ -1350,7 +1350,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     navigateToInspTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['/app/shop-floor-execution/ip-inspect/inspect'], { queryParams: params  });
+            this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect'], { queryParams: params  });
         } else {
             this.router.navigate(['/app/ip-inspection/inspect'], { queryParams: params  });
         }
@@ -1479,7 +1479,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.router.navigate(['/app/shop-floor-execution/ip-inspect/identification'], { queryParams: {} });
+                        this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], { queryParams: {} });
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.router.navigate(['/app/ip-inspection/identification'], { queryParams: {} });
@@ -2592,9 +2592,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             'app.ipinspect.ipinspectlist': '/app/ip-inspection/list',
             'app.ipinspect.ipinspectinspect': '/app/ip-inspection/inspect',
             'app.ipinspect.ipinspectident': '/app/ip-inspection/identification',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectlist': '/app/shop-floor-execution/ip-inspect/list',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect': '/app/shop-floor-execution/ip-inspect/inspect',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectident': '/app/shop-floor-execution/ip-inspect/identification',
+            'app.shopfloorexecution.sfeipinspect.sfeipinspectlist': '/app/shopfloorexecution/sfeipinspect/sfeipinspectlist',
+            'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect': '/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect',
+            'app.shopfloorexecution.sfeipinspect.sfeipinspectident': '/app/shopfloorexecution/sfeipinspect/sfeipinspectident',
             'app.nonconformance.ncidentification': '/app/nonconformance/identification',
             'app.dashboard': '/app/dashboard'
         };
