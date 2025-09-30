@@ -3551,6 +3551,8 @@ export class IpInspectCommonController extends BaseComponentController {
             this.previousOpCode = this.newRec.operationCode;
         }
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
+            this.newRec.stepOrder = null;
+            this.newRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
