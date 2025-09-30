@@ -33,11 +33,13 @@ import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/co
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'traceable-element-transactions-query',
@@ -45,7 +47,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        TipDateFieldModule,
+        TipDateFieldComponent,
         FormsModule,
         CommonModule,
         DxCheckBoxModule,
@@ -64,7 +66,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         ReassigneeFindFormComponent,
         DefectCodeFindFormComponent,
         AssetNumberFindFormComponent,
-        NonconformanceFindFormComponent
+        NonconformanceFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
     ]
 })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {

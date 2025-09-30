@@ -165,7 +165,7 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.domain.currentSelectedRecord.fromHost = "F";
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
-        this.router.navigate([this.convertStateToRoute('app.traceableelementtransactions.traceableelementtransactionsformview')], { queryParams: {} });
+        this.navigate(['/app/traceableelementtransactions/traceableelementtransactionsformview'], {});
     }
 
     cancelEdit() {
@@ -277,7 +277,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalRecord = {};
-                                this.router.navigate([this.convertStateToRoute('app.traceableelementtransactions.traceableelementtransactionslist')], { queryParams: {} });
+                                this.navigate(['/app/traceableelementtransactions/traceableelementtransactionslist'], {});
                                 return;
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
@@ -294,7 +294,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.router.navigate([this.convertStateToRoute('app.traceableelementtransactions.traceableelementtransactionsquery')]);
+                                this.navigate(['/app/traceableelementtransactions/traceableelementtransactionsquery'], {});
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;
