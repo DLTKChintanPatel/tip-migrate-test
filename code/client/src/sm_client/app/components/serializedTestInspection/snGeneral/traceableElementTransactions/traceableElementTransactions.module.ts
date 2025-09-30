@@ -5,10 +5,6 @@ import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { TraceableelementtransactionsqueryModule } from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.module';
-import { TraceableElementTransactionsListModule } from './traceableElementTransactionsList/traceableElementTransactionsList.module';
-import { TraceableElementTransactionsFormViewModule } from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.module';
-import { TraceableElementTransactions }  from './traceableElementTransactions.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -22,14 +18,10 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        TraceableelementtransactionsqueryModule,
-        TraceableElementTransactionsListModule,
-        TraceableElementTransactionsFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
-        FormsModule,
-        TraceableElementTransactions
+        FormsModule
     ],
 })
 class TraceableElementTransactionsModule { }

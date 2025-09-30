@@ -2795,6 +2795,24 @@ export const routes: Routes = [
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
+        path: 'traceableelementtransactions',
+        loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
+        children: [
+          {
+            path: 'traceableelementtransactionsformview',
+            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component').then(m => m.TraceableElementTransactionsFormView)
+          },
+          {
+            path: 'traceableelementtransactionslist',
+            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component').then(m => m.TraceableElementTransactionsList)
+          },
+          {
+            path: 'traceableelementtransactionsquery',
+            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsQuery/traceableElementTransactionsQuery.component').then(m => m.TraceableElementTransactionsQuery)
+          }
+        ]
+      },
+      {
         path: 'transfer',
         loadComponent: () => import('./components/transfer/transfer.component').then(m => m.TransferComponent)
       },

@@ -54,10 +54,12 @@ import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloor
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -66,7 +68,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
     FormsModule,
     CommonModule,
     TipDateFieldComponent,
@@ -89,7 +90,10 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     TipLinkedNcCreationPromptComponent,
     TipInfoDrilldownComponent,
     LanguageOptionsComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    CapitalizeDirective,
+    ValidateNumber,
+    TipTrueFalseValueDirective
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -325,7 +329,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]);
+                this.navigate(['/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist'], {});
             }
         } );
 
