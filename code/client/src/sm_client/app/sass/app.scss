@@ -4915,7 +4915,9 @@ div.camera-modal > div.modal-dialog {
 }
 
 .dx-datagrid-filter-row,
-.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input
+.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input,
+.dx-treelist-filter-row,
+.dx-treelist-filter-row .dx-editor-cell .dx-texteditor-input
 {
     background-color: #FAD6D3;
 }
