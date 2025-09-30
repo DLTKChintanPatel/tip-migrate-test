@@ -1,7 +1,7 @@
 /*
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-    mods by: TIP Technologies
+    mods by: Enosis
        date: 09/30/2025
    versions: 10.19.7
       issue: TFS-2492434
