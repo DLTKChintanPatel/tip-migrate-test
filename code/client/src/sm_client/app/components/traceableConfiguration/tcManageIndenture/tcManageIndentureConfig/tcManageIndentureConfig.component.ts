@@ -14,6 +14,7 @@ import {
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {updateGSerialAssignRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateGSerialAssignRequestDTO.model";
 import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {GSerialAssign} from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
@@ -27,7 +28,8 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipQaUiComponent
     ],})
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

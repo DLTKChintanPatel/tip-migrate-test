@@ -1624,7 +1624,7 @@ export class NavigationService {
     
     // Shopfloorexecution module
     'app.shopfloorexecution': '/app/shopfloorexecution',
-    'app.shopfloorexecution.sfedetails': '/app/shopfloorexecution/details',
+    'app.shopfloorexecution.sfedetails': '/app/shopfloorexecution/sfedetails',
     'app.shopfloorexecution.sfeinstructions': '/app/shopfloorexecution/sfeinstructions',
     'app.shopfloorexecution.sfeipinspect': '/app/shopfloorexecution/sfeipinspect',
     'app.shopfloorexecution.sfeipinspect.sfeipinspectident': '/app/shopfloorexecution/sfeipinspect/sfeipinspectident',

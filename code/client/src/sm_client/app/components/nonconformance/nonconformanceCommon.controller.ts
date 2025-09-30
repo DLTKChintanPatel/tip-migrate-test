@@ -2491,8 +2491,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             'app/nonconformance/nctaskplan': '/app/nonconformance/task-plan',
             'app/nonconformance/ncactionhistory': '/app/nonconformance/action-history',
             'app/sourceinspection/sourceresults': '/app/source-inspection/results',
-            'app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shop-floor-execution/test-inspect/create',
-            'app/shopfloorexecution/sfenonconformance/sfenctaskplan': '/app/shop-floor-execution/nonconformance/task-plan',
+            'app/shopfloorexecution/sfetestinspect/sfetestinspectcreate': '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate',
+            'app/shopfloorexecution/sfenonconformance/sfenctaskplan': '/app/shopfloorexecution/sfenonconformance/sfenctaskplan',
             'app/correctiveaction/caidentification': '/app/corrective-action/identification',
             'app/dashboard': '/app/dashboard'
         };

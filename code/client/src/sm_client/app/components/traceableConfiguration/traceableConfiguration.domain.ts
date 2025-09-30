@@ -150,6 +150,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.manageIndenturedSelectedRow = {};
         this.allAttachmentBarComponents = [];
         this.prevComboFilterAppliedOnLowerLevelGrid = false;
+        this.tcCompletionApprovalGridData = [];
     }
 
     getOriginalTcListGridResults(){

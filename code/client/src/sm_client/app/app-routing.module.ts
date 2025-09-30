@@ -732,7 +732,73 @@ export const routes: Routes = [
       },
       {
         path: 'traceableconfiguration',
-        loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration)
+        loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration),
+        children: [
+          {
+            path: '',
+            redirectTo: 'tclist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'tclist',
+            loadComponent: () => import('./components/traceableConfiguration/tcList/tcList.component').then(m => m.TcList)
+          },
+          {
+            path: 'tcdetail',
+            loadComponent: () => import('./components/traceableConfiguration/tcDetail/tcDetail.component').then(m => m.TcDetail)
+          },
+          {
+            path: 'deviceapproval',
+            loadComponent: () => import('./components/traceableConfiguration/deviceApproval/deviceApproval.component').then(m => m.DeviceApproval)
+          },
+          {
+            path: 'tcmassdataentry',
+            loadComponent: () => import('./components/traceableConfiguration/tcMassDataEntry/tcMassDataEntry.component').then(m => m.TcMassDataEntry)
+          },
+          {
+            path: 'tcmanageindenture',
+            loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'tcmanageindentureconfig',
+                pathMatch: 'full'
+              },
+              {
+                path: 'tcmanageindentureconfig',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.component').then(m => m.TcManageIndentureConfigComponent)
+              },
+              {
+                path: 'tcmanageindenturedm',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.component').then(m => m.TcManageIndentureDmComponent)
+              },
+              {
+                path: 'tcmanageindentureip',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureIp/tcManageIndentureIp.component').then(m => m.TcManageIndentureIpComponent)
+              },
+              {
+                path: 'tcmanageindenturenc',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureNc/tcManageIndentureNc.component').then(m => m.TcManageIndentureNcComponent)
+              },
+              {
+                path: 'tcmanageindentureri',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureRi/tcManageIndentureRi.component').then(m => m.TcManageIndentureRiComponent)
+              },
+              {
+                path: 'tcmanageindenturerouting',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureRouting/tcManageIndentureRouting.component').then(m => m.TcManageIndentureRoutingComponent)
+              },
+              {
+                path: 'tcmanageindentureti',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.component').then(m => m.TcManageIndentureTiComponent)
+              },
+              {
+                path: 'tcmanageindentureeventhistory',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureEventHistory/tcManageIndentureEventHistory.component').then(m => m.TcManageIndentureEventHistoryComponent)
+              }
+            ]
+          }
+        ]
       },
       {
         path: 'workinstruction',
@@ -2556,6 +2622,7 @@ export const routes: Routes = [
           },
           {
             path: 'sfeipinspect',
+            loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent),
             children: [
               {
                 path: 'sfeipinspectident',
@@ -2619,13 +2686,74 @@ export const routes: Routes = [
           },
           {
             path: 'sfetraceableconfiguration',
+            loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration),
             children: [
+              {
+                path: 'sfetcmassdataentry',
+                loadComponent: () => import('./components/traceableConfiguration/tcMassDataEntry/tcMassDataEntry.component').then(m => m.TcMassDataEntry)
+              },
+              {
+                path: 'sfetclist',
+                loadComponent: () => import('./components/traceableConfiguration/tcList/tcList.component').then(m => m.TcList)
+              },
+              {
+                path: 'sfedeviceapproval',
+                loadComponent: () => import('./components/traceableConfiguration/deviceApproval/deviceApproval.component').then(m => m.DeviceApproval)
+              },
               {
                 path: 'sfetcdetail',
                 loadComponent: () => import('./components/traceableConfiguration/tcDetail/tcDetail.component').then(m => m.TcDetail)
+              },
+              {
+                path: 'sfetcmanageindenture',
+                loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent),
+                children: [
+                  {
+                    path: 'sfetcmanageindentureconfig',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureConfig/tcManageIndentureConfig.component').then(m => m.TcManageIndentureConfigComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindenturedm',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureDm/tcManageIndentureDm.component').then(m => m.TcManageIndentureDmComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindentureip',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureIp/tcManageIndentureIp.component').then(m => m.TcManageIndentureIpComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindenturenc',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureNc/tcManageIndentureNc.component').then(m => m.TcManageIndentureNcComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindentureri',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureRi/tcManageIndentureRi.component').then(m => m.TcManageIndentureRiComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindenturerouting',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureRouting/tcManageIndentureRouting.component').then(m => m.TcManageIndentureRoutingComponent)
+                  },
+                  {
+                    path: 'sfetcmanageindentureti',
+                    loadComponent: () => import('./components/traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.component').then(m => m.TcManageIndentureTiComponent)
+                  }
+                ]
               }
             ]
-          }
+          },
+          {
+            path: 'sfetransactions',
+            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
+            children: [
+              {
+                path: 'sfetraceableelementtransactionsformview',
+                loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component').then(m => m.TraceableElementTransactionsFormView)
+              },
+              {
+                path: 'sfetraceableelementtransactionslist',
+                loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component').then(m => m.TraceableElementTransactionsList)
+              }
+            ]
+          },
         ]
       },
       {

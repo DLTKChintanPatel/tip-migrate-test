@@ -45,7 +45,7 @@ import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableOptions, TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { TipRiTraceSelectComponent } from 'src/sm_client/app/components/common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { CellClickEvent, ColumnEditCellTemplateData, EditorPreparingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
@@ -61,7 +61,7 @@ import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 
 @Component({
@@ -70,7 +70,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,
+        TipDateFieldComponent,
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
@@ -84,7 +84,12 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         SerialAssignFindFormComponent,
         WorkOrderFindFormComponent,
         ReceiverFindFormComponent,
-        TipSfeIncompleteOperationComponent
+        TipSfeIncompleteOperationComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipUidFormComponent,
+        TipRiTraceSelectComponent,
+        TipAdminUiDrawerComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
     stateParams: any;
@@ -326,8 +331,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        
     }
     ngOnInit(): void {
-       super.onInit();
-       this.nextId = 0;
+        super.onInit();
+        this.nextId = 0;
        this.currentState= this.tipSharedService.stateInfoService.getCurrentState();
        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
       
@@ -524,7 +529,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
                if (this.domain.isShopFloorTc) {
-               this.router.navigate(['/app/shop-floor-execution/traceable-configuration/list']);
+               this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']);
            }
        });
 
@@ -563,7 +568,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( this.domain.externalDomain.currentOperationInfo.operation && this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( (this.domain.externalDomain.currentOperationInfo.operation) && ( this.domain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
             } else {
                 this.warningMessage = "You can't view selected Traceable Configuration";
-                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+                this.navigate(['/app/error'], { "data": this.warningMessage });
             }
         } else {
             this.domain.externalDomain = null;
@@ -1201,7 +1206,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     applyMenuItemAccess () {
         if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if (this.domain.accessType == "E" && !this.isDisabledFromSFE()) {
             this.isScreenViewOnly = false;
             this.userCanEditLower = !this.isScreenViewOnly && !this.configurationComplete && this.snUpperLevel && this.snUpperLevel.rstatus != 'D';
@@ -2221,9 +2226,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     this.domain.manageIndenturedList = data;
                     if ( this.domain.isShopFloorTc ) {
-                        this.router.navigate(['/app/shop-floor-execution/traceable-configuration/manage-indenture/config']);
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig']);
                     } else {
-                        this.router.navigate(['/app/traceable-configuration/manage-indenture/config']);
+                        this.navigate(['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureconfig']);
                     }
                 }
             } );
@@ -2560,9 +2565,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 ($(this.forcePasswordModal.nativeElement) as any).modal('show');
             } else {
                 if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                    this.router.navigate(['/app/shop-floor-execution/traceable-configuration/device-approval']);
+                    this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfedeviceapproval']);
                 } else {
-                    this.router.navigate(['/app/traceable-configuration/device-approval']);
+                    this.navigate(['/app/traceableconfiguration/deviceapproval']);
                 }
             }
         }
@@ -2588,9 +2593,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     ($(this.forcePasswordModal.nativeElement) as any).modal('hide');
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
-                        this.router.navigate(['/app/shop-floor-execution/traceable-configuration/device-approval']);
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfedeviceapproval']);
                     } else {
-                        this.router.navigate(['/app/traceable-configuration/device-approval']);
+                        this.navigate(['/app/traceableconfiguration/deviceapproval']);
                     }
                 }
             } );
@@ -3398,7 +3403,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     reloadTcDetail() {
-        this.router.navigate(['/app/traceable-configuration/detail']).then(() => window.location.reload());
+        this.navigateWithReload('/app/traceableconfiguration/tcdetail');
     }
 
     validateModifyKeyData() {
@@ -3976,7 +3981,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.tcList.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
-                    this.router.navigate(['/app/traceable-configuration/list']);
+                    this.navigate(['/app/traceableconfiguration/tclist']);
                 } else {
                     if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
                         this.domain.partNumberList = [];
@@ -3995,7 +4000,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                            // "partDesc": data.snUpperLevelList[0].partDescription  //TODO
                         });
                         setTimeout(() => {
-                            this.router.navigate(['/app/traceable-configuration/detail']).then(() => window.location.reload());
+                            this.navigateWithReload('/app/traceableconfiguration/tcdetail');
                         }, 0);
                     }
                     hideModal('#tcCreateModal');
@@ -4314,8 +4319,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                     this.domain.currentRecordIndex > 0 ? this.domain.currentRecordIndex-- : this.domain.currentRecordIndex;
                     this.domain.allSelectedListRows = [];
-                
-                    this.router.navigate(['/app/traceable-configuration/list']);
+
+                    this.navigate(['/app/traceableconfiguration/tclist']);
                 }
             });
         }
@@ -4715,7 +4720,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     onDoneClick() {
         // Convert UI-Router state to Angular route path
         const stateToRoutePath = this.convertStateToRoute(this.domain.stateToReturn);
-        this.router.navigate([stateToRoutePath]);
+        this.navigate([stateToRoutePath]);
         this.domain.navigatingFromTcCompletionApprovalModal = false;
         this.domain.snUpperLevelFromModal = this.snUpperLevel;
         this.domain.stateToReturn = null;
@@ -6129,26 +6134,5 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      * Converts UI-Router state names to Angular Router paths
      * Following the directive: Convert dots to slashes, reference master branch for original states
      */
-    protected convertStateToRoute(state: string): string {
-        if (!state) {
-            return '/app/traceable-configuration/list'; // Default fallback
-        }
-        
-        // Convert common traceable configuration states
-        const stateMap: { [key: string]: string } = {
-            'app.traceableconfiguration.tclist': '/app/traceable-configuration/list',
-            'app.traceableconfiguration.tcdetail': '/app/traceable-configuration/detail',
-            'app.traceableconfiguration.deviceapproval': '/app/traceable-configuration/device-approval',
-            'app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig': '/app/traceable-configuration/manage-indenture/config',
-            'app.shopfloorexecution.sfetraceableconfiguration.sfetclist': '/app/shop-floor-execution/traceable-configuration/list',
-            'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval': '/app/shop-floor-execution/traceable-configuration/device-approval',
-            'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig': '/app/shop-floor-execution/traceable-configuration/manage-indenture/config',
-            'app.ipinspection': '/app/ip-inspection',
-            'app.dashboard': '/app/dashboard'
-        };
-        
-        // Return mapped route or convert dots to slashes as fallback
-        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
-    }
 }
 

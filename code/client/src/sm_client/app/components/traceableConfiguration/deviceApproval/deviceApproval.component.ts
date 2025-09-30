@@ -21,8 +21,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
         FormsModule,
+        GridComponent,
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -95,7 +95,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         //this.setBraodcasts();
     }
     ngOnInit(): void {
-       super.onInit();
+        super.onInit();
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -118,9 +118,9 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("sfetraceableconfiguration")) {
-                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]);
+                this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
             } else {
-                this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')]);
+                this.navigate(['/app/traceableconfiguration/tcdetail']);
             }
         }
     }
