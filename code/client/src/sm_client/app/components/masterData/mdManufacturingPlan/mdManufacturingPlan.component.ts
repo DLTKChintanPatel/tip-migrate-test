@@ -65,7 +65,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.angularDataService.returnLanguage();
-        this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
+        // Fix Bug #2319898: Check SFE Routing permission for Manufacturing Plans (SFE module)
+        // Manufacturing Plans are in SFE module, so routing tab should check SFE routing access (SFEfrmGRouting827)
+        this.routingAccessType = this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
         this.domain.allAttachmentBarComponents = [];
