@@ -1209,18 +1209,19 @@ public class DeviceApprovalService {
 
     private List<WorkOrderValidationDTO> checkWorkOrderCompletionStatus(List<SnLowerLevel> snLowerLevelList, List<String> acceptedCombinations) throws SQLException {
         List<WorkOrderValidationDTO> workOrderValidations = new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getSiblingBusinessUnits(snLowerLevelList.get(0).getBusinessUnit());
-
-        try {
-            for (SnLowerLevel snLowerLevel : snLowerLevelList) {
-                if (!nullOrEmpty(snLowerLevel.getLlSerialNumber())) {
-                    workOrderValidations.addAll(checkSerialNumberWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
-                } else if (!nullOrEmpty(snLowerLevel.getLotCode())) {
-                    workOrderValidations.addAll(checkLotCodeWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
+        if(!isNull(snLowerLevelList) && snLowerLevelList.size() > 0) {
+            List<String> businessUnits = businessUnitService.getSiblingBusinessUnits(snLowerLevelList.get(0).getBusinessUnit());
+            try {
+                for (SnLowerLevel snLowerLevel : snLowerLevelList) {
+                    if (!nullOrEmpty(snLowerLevel.getLlSerialNumber())) {
+                        workOrderValidations.addAll(checkSerialNumberWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
+                    } else if (!nullOrEmpty(snLowerLevel.getLotCode())) {
+                        workOrderValidations.addAll(checkLotCodeWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
+                    }
                 }
+            } catch (Exception e) {
+                logger.error("Error checking Work Order completion status separately: " + e.getMessage(), e);
             }
-        } catch (Exception e) {
-            logger.error("Error checking Work Order completion status separately: " + e.getMessage(), e);
         }
 
         return workOrderValidations;
