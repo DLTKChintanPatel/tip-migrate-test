@@ -339,8 +339,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError);
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError, true);
         gridConfig.height = 400;
+        gridConfig.editing = {
+            mode: 'batch',
+            allowUpdating: true,
+            selectTextOnEditStart: true,
+            startEditAction: 'click'
+        };
         gridConfig.stateStoring = this.newSpecCritWizDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.newSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -665,5 +671,26 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
         openTabFunction(event, id, specificTab);
+    }
+
+    createCritFromWizard() {
+        // Capture edited values from the grid before saving
+        this.captureEditedGridData();
+        // Call the parent method to save
+        super.createCritFromWizard();
+    }
+
+    captureEditedGridData() {
+        if (this.newSpecCritWizDataGrid && this.newSpecCritWizDataGrid.getGridInstance()) {
+            const gridInstance = this.newSpecCritWizDataGrid.getGridInstance();
+            // Save any pending edits in the grid
+            gridInstance.saveEditData();
+            // Get the current data source which includes all edits
+            const editedData = gridInstance.getDataSource().items();
+            if (editedData && editedData.length > 0) {
+                // Update the domain with edited data
+                this.domain.newSpecCritList = editedData;
+            }
+        }
     }
 }

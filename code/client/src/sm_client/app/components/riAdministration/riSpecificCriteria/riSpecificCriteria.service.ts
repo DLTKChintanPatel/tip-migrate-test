@@ -89,7 +89,7 @@ export class RiSpecificCriteriaService {
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {
+    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean, showEditableCritCode?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'riSpecificCriteriaGrid1',
@@ -102,7 +102,8 @@ export class RiSpecificCriteriaService {
 				"id":	'riSpecificCriteriaGrid2',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRITERIA_CODE']
+                "caption":   lang['SPECIFIC_CRITERIA_CODE'],
+                "allowEditing": showEditableCritCode || false
             },
             {
 				"id":	'riSpecificCriteriaGrid3',
