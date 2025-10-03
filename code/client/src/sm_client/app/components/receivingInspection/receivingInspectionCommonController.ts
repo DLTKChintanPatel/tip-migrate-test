@@ -80,7 +80,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     recordLockIsProcessing: boolean = false;
     printOnlyCriteriaDisable: boolean = false;
     isInitiatingRI: boolean;
-    perFormNextStepOnSkipLotCancel: any;
+    perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
