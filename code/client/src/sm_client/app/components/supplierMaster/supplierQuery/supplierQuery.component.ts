@@ -288,7 +288,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.loadSupplierList(queryParams.params, queryParams.querySource);
     }
 
-    loadSupplierList(query, qsource?: QuerySourceType) {
+    loadSupplierList(query, qsource?: QuerySourceType): Promise<any> {
         $log.info("loadSupplierList: " + query);
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(query);
@@ -298,8 +298,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             query.queryLbu = this.addCol.scheduledAssetsOnly.val;
             this.domain.setQuery(query);
             var self = this;
-            this.supplierMasterService.getSupplierListData(query)
-                .subscribe(data => {
+            // Call common controller method for API call
+            return super.loadSupplierList(query)
+                .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && !self.isMessageTypeInfo(data.message, data.messageType)) {
                         self.warningMessage = self.getVariMessage(data.message);
@@ -335,6 +336,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         }, 100);
                         $log.info('loadSupplierList RESULTS: ', self.smListGridData);
                     }
+                    return data;
                 });
         } else {
             this.pivotGridConfig = {};
@@ -374,6 +376,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     dataGrid.selectRows([this.domain.currentSupplier], false);
                 }
             }
+            return Promise.resolve();
         }
     }
 

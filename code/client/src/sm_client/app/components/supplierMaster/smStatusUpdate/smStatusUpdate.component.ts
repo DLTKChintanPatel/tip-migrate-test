@@ -276,15 +276,43 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                         if (data.messageType == 'INFO') {
                             this.smSupplierStatusGridData = data.supplierStatusList;
                             this.domain.dataEdited = false;
+                            // Reload supplier list after status update
+                            this.refreshSupplierList();
                         }
                     } else {
                         let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                         this.smSupplierStatusGridData[index] = rowData;
                         this.domain.dataEdited = false;
+                        // Reload supplier list after status update
+                        this.refreshSupplierList();
                     }
                 });
             }
         });
+    }
+
+    refreshSupplierList(): void {
+        let query = this.domain.getQuery();
+        if (query) {
+            super.loadSupplierList(query).then(data => {
+                $log.info('Supplier list refreshed: ', data);
+                if (data.supplierListResponseDTO) {
+                    // Update domain with the full supplier list
+                    this.domain.setSupplierList(data.supplierListResponseDTO);
+
+                    let currentSupplier = this.domain.getCurrentSupplier();
+                    // Find the updated current supplier record from the refreshed list
+                    let updatedCurrentSelected = data.supplierListResponseDTO.find(supplier =>
+                        supplier.supplier === currentSupplier.supplier &&
+                        supplier.siteCode === currentSupplier.siteCode
+                    );
+                    if (updatedCurrentSelected) {
+                        // Call setupDomainValues with the updated supplier
+                        this.setupDomainValues(updatedCurrentSelected);
+                    }
+                }
+            });
+        }
     }
 
     drilldownRevisedBy(drilldownValue: string): void {

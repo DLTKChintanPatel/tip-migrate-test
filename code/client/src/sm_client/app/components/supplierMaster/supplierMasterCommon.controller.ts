@@ -815,4 +815,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
+    loadSupplierList(query): Promise<any> {
+        $log.info("loadSupplierList from common controller: " + query);
+        return firstValueFrom(this.supplierMasterService.getSupplierListData(query));
+    }
+
 }
