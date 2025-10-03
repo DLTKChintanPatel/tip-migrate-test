@@ -261,6 +261,14 @@
                             <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
+                        <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/complaint_handling.png" title="Complaint Handling">
+                            </span>
+                            <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
+                        </a>
+                    </li>
                     <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA') && showModuleToUser('CA')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
@@ -269,14 +277,6 @@
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
                             </span>
                             <span class="title">{{vari?.[0]?.CA}}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
-                        <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
-                            <span class="left-menu-icon">
-                                <img src="images/icons/complaint_handling.png" title="Complaint Handling">
-                            </span>
-                            <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM') && showModuleToUser('DM')">
