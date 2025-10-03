@@ -642,9 +642,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.doInitiation(false);
                         } else {
                             this.skipUsingCertifiedSupPart = true;
-                            setTimeout(() => {
-                                this.doSkipLot({}, false);
-                            }, 500);
+                            this.doSkipLot({}, false);
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
@@ -657,9 +655,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
-                            setTimeout(() => {
-                                this.doSkipLot({}, false);
-                            }, 500);
+                            this.doSkipLot({}, false);
                         }
                     });
                 } else {
