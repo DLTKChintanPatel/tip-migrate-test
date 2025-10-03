@@ -544,7 +544,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         await this.loadAuxillaryData();
         this.domain.previewCriteria = false;
-        this.domain.initiationCriteria = false;
         
         // Reset the pending initialization flag after criteria is successfully loaded
         // This ensures we keep track of initialization state only until criteria is displayed

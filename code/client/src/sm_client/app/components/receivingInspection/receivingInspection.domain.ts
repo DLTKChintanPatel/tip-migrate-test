@@ -168,7 +168,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     selectedCriteria: RICriteriaRecordDTO;
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
-    initiationCriteria: boolean;
     previewCriteria: boolean; 
     performNextStepParams: any[];
     editClosedComment: string;
