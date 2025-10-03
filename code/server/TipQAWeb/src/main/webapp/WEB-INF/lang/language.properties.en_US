@@ -12403,3 +12403,4 @@ SHRINK=Shrink
 ENTER_VALID_DM_NUMBER=Enter valid DM Number
 PLEASE_ENTER_CA_TYPE=Please Enter CA Type
 DUPLICATE_NC_TYPE_TO_CA_TYPE_EXIST=A duplicate NC Type to CA type relation already exists in the database.
+DATE_EXTENDED_MUST_BE_GREATER_THAN_DATE_SKILL_EXPIRES=Date Extended must be greater than Date Skill Expires.
