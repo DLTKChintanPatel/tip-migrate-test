@@ -217,7 +217,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.updateDmWhereUsedList();
-        })
+        });
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
+            this.setMemoAndAttachment()
+        });
         this.getAttachmentSettings();
     }
 

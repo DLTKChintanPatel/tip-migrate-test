@@ -14,7 +14,7 @@ import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.mod
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
-export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
+export type SpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
 
 @Injectable({
   providedIn: 'root',
