@@ -199,6 +199,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'F') {
                 e.data.siteCode = this.userData.businessUnitObj.defaultSiteCode;
             } else {
+                this.suppliermasterSelectedRow.siteCode = this.suppliermasterSelectedRow.siteCode ? this.suppliermasterSelectedRow.siteCode : this.domain.currentSiteCode;
                 e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
             }
         };
@@ -281,6 +282,21 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                         let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                         this.smSupplierStatusGridData[index] = rowData;
                         this.domain.dataEdited = false;
+
+                        // Update supplierStatus in supplierList based on newStatus
+                        if (this.domain.supplierList && rowData.newStatus) {
+                            let currentSupplier = this.domain.supplierList.find(s =>
+                                s.supplier === this.suppliermasterSelectedRow.supplier &&
+                                s.businessUnit === this.userData.businessUnit &&
+                                (this.userData.businessUnitObj.activateSupplierBySiteCode === 'F' || s.siteCode === this.suppliermasterSelectedRow.siteCode)
+                            );
+                            if (currentSupplier) {
+                                currentSupplier.supplierStatus = rowData.supplierStatus;
+                                if (rowData.newStatus) {
+                                    currentSupplier.mrp_Status = rowData.newStatus;
+                                }
+                            }
+                        }
                     }
                 });
             }

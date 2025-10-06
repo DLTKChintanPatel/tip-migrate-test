@@ -898,4 +898,43 @@ public class GVendorDAO extends BaseDAO{
         GVendor vendor = querySingle(GVendor.class, conditions);
         return vendor;
     }
+
+    @Transactional
+    public Object[] getStatusChangeBySiteCode(String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        return getStatusChangeBySiteCode(session, vNumber, businessUnit, siteCode, activateSupplierBySiteCode);
+    }
+
+    public Object[] getStatusChangeBySiteCode(Session session, String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT SR_STAT.SUPPLIER_STATUS, \n");
+        sql.append("SR_STAT.NEW_STATUS \n");
+        sql.append("FROM G_VENDOR G_VENDOR \n");
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
+        sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.SR_STAT_CHANGE_PK in (SELECT max(ss1.SR_STAT_CHANGE_PK) FROM SR_STAT_CHANGE ss1 WHERE ss1.V_NUMBER = G_VENDOR.V_NUMBER AND ss1.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append(" AND ss1.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append("        AND ss1.C_DATETIME = (SELECT MAX(ss2.C_DATETIME) FROM SR_STAT_CHANGE ss2 WHERE ss2.V_NUMBER = G_VENDOR.V_NUMBER ");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append(" AND ss2.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append(" AND ss2.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ))  \n");
+        sql.append("WHERE G_VENDOR.V_NUMBER = :vNumber \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode \n");
+        }
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("vNumber", vNumber);
+        query.setParameter("businessUnit", businessUnit);
+        if ("T".equals(activateSupplierBySiteCode)) {
+            query.setParameter("siteCode", siteCode);
+        }
+
+        Object[] result = (Object[]) query.uniqueResult();
+        return result;
+    }
 }
