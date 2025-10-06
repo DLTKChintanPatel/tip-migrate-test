@@ -2512,13 +2512,13 @@ public class SupplierMasterService {
 
             // Check if siteCode is populated and apply status logic
             if ( gVendor != null && !isNullorEmpty(req.getSiteCode()) ) {
-                SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
-                if (buInfo != null) {
+                SupplierBySiteCodeDTO suppLierSiteCodeInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+                if (suppLierSiteCodeInfo != null) {
                     Object[] statusResult = gVendorDAO.getStatusChangeBySiteCode(
                         req.getVnumber(),
                         req.getBusinessUnit(),
                         req.getSiteCode(),
-                        buInfo.getActivateSupplierBySiteCode()
+                        suppLierSiteCodeInfo.getActivateSupplierBySiteCode()
                     );
 
                     // Update mrp_status and supplier_status if new_status is found
