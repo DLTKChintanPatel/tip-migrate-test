@@ -18,6 +18,7 @@ public class GVendorRequestDTO {
     private String reportOption;
     private boolean includeRatingHistory;
     private boolean includeAllInOneReport;
+    private String siteCode;
 
     public GVendorRequestDTO() {
     }
@@ -69,7 +70,15 @@ public class GVendorRequestDTO {
     public void setIncludeAllInOneReport(boolean includeAllInOneReport) {
         this.includeAllInOneReport = includeAllInOneReport;
     }
-    
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getVnumber() == null) {

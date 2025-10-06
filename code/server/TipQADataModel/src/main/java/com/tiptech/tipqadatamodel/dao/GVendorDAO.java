@@ -898,4 +898,41 @@ public class GVendorDAO extends BaseDAO{
         GVendor vendor = querySingle(GVendor.class, conditions);
         return vendor;
     }
+
+    @Transactional
+    public Object[] getStatusChangeBySiteCode(String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        return getStatusChangeBySiteCode(session, vNumber, businessUnit, siteCode, activateSupplierBySiteCode);
+    }
+
+    public Object[] getStatusChangeBySiteCode(Session session, String vNumber, String businessUnit, String siteCode, String activateSupplierBySiteCode) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT SR_STAT.SUPPLIER_STATUS, \n");
+        sql.append("SR_STAT.NEW_STATUS \n");
+        sql.append("FROM G_VENDOR G_VENDOR \n");
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
+        sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN SR_STAT_CHANGE SR_STAT ON SR_STAT.V_NUMBER = G_VENDOR.V_NUMBER \n");
+        sql.append("    AND SR_STAT.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append("    AND SR_STAT.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n");
+        }
+        sql.append("WHERE G_VENDOR.V_NUMBER = :vNumber \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        if ("T".equals(activateSupplierBySiteCode)) {
+            sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode \n");
+        }
+        sql.append("ORDER BY SR_STAT.C_DATETIME DESC \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("vNumber", vNumber);
+        query.setParameter("businessUnit", businessUnit);
+        if ("T".equals(activateSupplierBySiteCode)) {
+            query.setParameter("siteCode", siteCode);
+        }
+        query.setMaxResults(1);
+
+        List<Object[]> results = query.list();
+        return (results != null && !results.isEmpty()) ? results.get(0) : null;
+    }
 }
