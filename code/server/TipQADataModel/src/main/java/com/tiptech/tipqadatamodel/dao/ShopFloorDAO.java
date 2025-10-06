@@ -4790,7 +4790,8 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB,  \n");
-            sql.append("NEXT_WORK_CENTER  \n");
+            sql.append("NEXT_WORK_CENTER,  \n");
+            sql.append("NEXT_OPERATION  \n");
             sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
