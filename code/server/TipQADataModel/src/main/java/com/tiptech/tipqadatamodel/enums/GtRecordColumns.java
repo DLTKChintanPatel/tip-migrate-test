@@ -20,7 +20,7 @@ public enum GtRecordColumns {
     category (Map.of("dbName", "GT_MASTER", "columnName1", "CATEGORY", "dataType", "string")),
     gaugeIdentity (Map.of("dbName", "GT_MASTER", "columnName1", "GAUGE_IDENTITY", "dataType", "string")),
     certificateNum (Map.of("dbName", "GT_MASTER", "columnName1", "CERTIFICATE_NUM", "dataType", "string")),
-    lastActivityDate (Map.of("dbName", "GT_MASTER", "columnName1", "LAST_ACTIVITY_DATE", "dataType", "date")),
+    lastActivityDate (Map.of("dbName", "GT_MASTER", "columnName1", "LAST_ACTIVITY_DATE", "dataType", "date", "skipDateConversion", "true")),
     location (Map.of("dbName", "GT_MASTER", "columnName1", "LOCATION", "dataType", "string")),
     manufacturer (Map.of("dbName", "GT_MASTER", "columnName1", "MANUFACTURER", "dataType", "string")),
     manufacturerSn (Map.of("dbName", "GT_MASTER", "columnName1", "MANUFACTURER_SN", "dataType", "string")),
