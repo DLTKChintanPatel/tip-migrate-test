@@ -80,6 +80,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     recordLockIsProcessing: boolean = false;
     printOnlyCriteriaDisable: boolean = false;
     isInitiatingRI: boolean;
+    perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -1573,6 +1574,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.warningClickOk();
+                if (this.perFormNextStepOnSkipLotCancel) {
+                    this.perFormNextStepOnSkipLotCancel(true);
+                    this.perFormNextStepOnSkipLotCancel = null;
+                }
             });
         } else {
             this.domain.focusId = "";
@@ -1619,6 +1624,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 this.domain.isInitiationCompleting = this.domain.isInitiationCompleting ? false : this.domain.isInitiationCompleting;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warningClickOk();
+                    if (this.perFormNextStepOnSkipLotCancel) {
+                        this.perFormNextStepOnSkipLotCancel(true);
+                        this.perFormNextStepOnSkipLotCancel = null;
+                    }
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -1628,6 +1637,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     } else {
                         this.showNextWarningMessage();
                     }
+                } else {
+                    this.perFormNextStepOnSkipLotCancel = null;
                 }
             }
             if (!isFromRiIdentificationSave) {
@@ -1725,10 +1736,14 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 } else {
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
                     this.doFocus();
+                    if (this.perFormNextStepOnSkipLotCancel) {
+                        this.perFormNextStepOnSkipLotCancel(true);
+                        this.perFormNextStepOnSkipLotCancel = null;
+                    }
                 }
             });
         } else {
-        //angular.element('#riconfirmmodal').modal('hide');
+            this.perFormNextStepOnSkipLotCancel = null;
             this.domain.focusId = "";
             if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {

@@ -641,6 +641,7 @@
                                         <input type="date" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
                                                [(ngModel)]="newLifeLimitExpDate"
+                                               (ngModelChange)="onNewLifeLimitExpDateChange()"
                                                [readonly]="isModalReadOnly">
                                     </div>
                                 </div>
@@ -776,7 +777,10 @@
                                 <div class="col-md-12">
                                     <label style="font-size: 10px; display: block; margin-bottom: 4px;">Remaining Mechanical Life Minutes Update</label>
                                     <div style="display: flex; align-items: center; gap: 10px;">
-                                        <input type="text" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;">
+                                        <input type="number" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;"
+                                               [(ngModel)]="mechanicalLifeUpdateAmount"
+                                               (ngModelChange)="onMechanicalLifeUpdateChange()"
+                                               [readonly]="isModalReadOnly">
                                         <div style="display: flex; flex-direction: column; gap: 3px;">
                                             <div style="display: flex; align-items: center; gap: 5px;">
                                                 <span style="font-size: 10px; width: 60px;">Increase</span>

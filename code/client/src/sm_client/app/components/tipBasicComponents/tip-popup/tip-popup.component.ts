@@ -1124,7 +1124,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         gridConfig.height = element.gridPopup?.height || 250;
         gridConfig.wordWrapEnabled = true;
         gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = { mode: 'standard' };
+        gridConfig.scrolling.mode = 'standard';
         // Enable editing for editable grids
         if (element.gridPopup?.editable) {
             gridConfig.editing = {

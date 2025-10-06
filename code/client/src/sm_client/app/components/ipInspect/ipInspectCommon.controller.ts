@@ -3329,6 +3329,8 @@ export class IpInspectCommonController extends BaseComponentController {
         if (rowData && rowData.length > 0) {
             if (rowData[0].appliesToIp == 'T') {
                 this.newRec.operationCode = rowData[0].operationCode;
+                this.newRec.stepOrder = null;
+                this.newRec.stepOrderSub = null;
                 this.autoFillProcessCodes();
                 this.populateStepSubStep();
             } else {
@@ -3551,6 +3553,8 @@ export class IpInspectCommonController extends BaseComponentController {
             this.previousOpCode = this.newRec.operationCode;
         }
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
+            this.newRec.stepOrder = null;
+            this.newRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
