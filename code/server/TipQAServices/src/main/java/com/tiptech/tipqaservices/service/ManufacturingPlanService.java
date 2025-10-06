@@ -3218,6 +3218,7 @@ public class ManufacturingPlanService {
             
             //Transaction is here
              String rivision = null;
+             SnSpecInstructions snSpecInstructionsResponse = null; // Fix for TFS 2467783: Declare outside switch for scope access
              if (request.planItem != null) {
                  GManufacturingChangeRecord changeRecord = null;
                  switch (request.planItem) {
@@ -3275,12 +3276,12 @@ public class ManufacturingPlanService {
                          manufacturingPlanDAO.updateRouteOperationStep(gOperationResponse, session);
                          break;
                      case "INSTRUCTIONS":
-                         SnSpecInstructions oldSpecInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), null);
-                         SnSpecInstructions snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
-                                 request.businessUnit,
-                                 userInfo.getLoginId(),
-                                 session);
-                         rivision = String.valueOf(snSpecInstructionsResponse.getSpecInstRev());
+                        SnSpecInstructions oldSpecInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), null);
+                        snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
+                                request.businessUnit,
+                                userInfo.getLoginId(),
+                                session);
+                        rivision = String.valueOf(snSpecInstructionsResponse.getSpecInstRev());
                          gPlanAppr.setApprovedBy(snSpecInstructionsResponse.getWhoModified());
                          gPlanAppr.setPlanApprovalStatus(snSpecInstructionsResponse.getPlanApprovalStatus());
                          gPlanAppr.setTransactedBy(snSpecInstructionsResponse.getWhoModified());
@@ -3293,7 +3294,9 @@ public class ManufacturingPlanService {
                                  request.planRevision,
                                  businessUnitList,
                                  "S", "WAITING");
-                         updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
+                         // Fix for TFS 2467783: Copy data segments from old revision (source) to new revision (destination)
+                        updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
+                        logger.info("TFS2467783_DEBUG: Direct approval - updateSnInstructionsDataSegments completed successfully");
                          session.flush();
                          session.clear();
                          if (!isNull(changeRecord)) {
@@ -3446,6 +3449,13 @@ public class ManufacturingPlanService {
                 } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
                     SnSpecInstructions snInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), session);
                     response.setSnSpecInstructionsResponse(snInstruction);
+
+                    // Fix for TFS 2467783: Migrate data segments to final APPROVED revision
+                    if (snSpecInstructionsResponse != null) {
+                        updateSnInstructionsDataSegments(snInstruction, snSpecInstructionsResponse);
+                        logger.info("TFS2467783_DEBUG: Final APPROVED - updateSnInstructionsDataSegments completed successfully");
+                    }
+
                     GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
                             session,
                             request.getPlanNumber(),

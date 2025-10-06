@@ -700,6 +700,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 		obj.remainingContainerQty = element.remainingContainerQty;
 		obj.manufactureDate = dateToFrmtDateYyyyMmDd(element.dateOfInvManRecShi);
 		obj.shelfLifeCalcDateType = element.shelfLifeCalcDateType;
+		obj.newLifeLimitExpDate = element.newLifeLimitExpDate;
 	}
 
     getEditorConfig() {
