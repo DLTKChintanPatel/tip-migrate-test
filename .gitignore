@@ -134,5 +134,3 @@ CLAUDE.md
 # powershell and bash scripts
 *.ps1
 *.sh
-
-nul
