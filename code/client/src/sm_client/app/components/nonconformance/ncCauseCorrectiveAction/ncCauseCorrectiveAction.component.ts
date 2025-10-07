@@ -14,6 +14,9 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
+import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
+import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -51,9 +54,15 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipAdminUiDrawerComponent,
         ReassigneeFindFormComponent,
         TipUiSortableComponent,
-        FormsModule,
+        DataSegmentFindFormComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         GridComponent
@@ -138,11 +147,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName);
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName);
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -169,8 +178,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.handleReverse();
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.stateName);
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -653,8 +662,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults']);
         }
     }
 
@@ -1492,7 +1501,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                    this.navigate([this.goingToStateWithoutSaving]);
                 }, 100);
             });
         }
@@ -1524,8 +1533,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -1755,14 +1764,4 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         return this.ncType?.frcCmpltCaPop == 'T' && this.ncRecord?.ncStatus == 'WCA';
     }
 
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
 }

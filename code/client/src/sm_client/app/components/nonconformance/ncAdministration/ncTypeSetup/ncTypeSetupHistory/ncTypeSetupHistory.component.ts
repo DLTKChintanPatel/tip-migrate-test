@@ -35,7 +35,7 @@ export class NcTypeSetupHistory extends NcTypeSetupCommonController implements O
     ncTypeHistoryList: NcTypeHist[];
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
-    constructor(public ncTypeSetupHistoryService: NcTypeSetupHistoryService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupHistoryService: NcTypeSetupHistoryService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupHistory", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

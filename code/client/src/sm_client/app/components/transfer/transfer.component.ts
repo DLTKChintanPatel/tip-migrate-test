@@ -84,11 +84,20 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		this.userData = this.angularDataService.getUser().getUserData();
 		this.domain = domain;
 		this.ncApprovalsService = ncApprovalsService;
+
+		// Initialize vari array to prevent undefined errors in template
+		// Must be done AFTER super() call, as BaseComponentController sets this.vari
+		if (!this.vari || !this.vari[0]) {
+			this.vari = [];
+		}
     }
     
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
+        const lang = this.angularDataService.returnLanguage();
+        if (lang && lang.length > 0) {
+            this.vari = lang;
+        }
 		this.ncApprovalsDataCount = [];
         this.chApprovalsDataCount = [];
         this.caApprovalsDataCount = [];
@@ -1331,11 +1340,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if ( this.forcePasswordChange === 'T' ) {
             this.openForcePassword();
         } else {
-            if ( this.vari ) {
+            if ( this.vari && this.vari[0] ) {
                 this.doTransfer();
             } else {
 				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 					this.vari = this.angularDataService.returnLanguage();
+                    this.doTransfer();
 				});
             }
         }

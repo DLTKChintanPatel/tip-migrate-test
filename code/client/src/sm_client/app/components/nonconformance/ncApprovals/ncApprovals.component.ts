@@ -106,11 +106,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.thisContext = this;
 	}
 
-	protected convertStateToRoute(stateName: string): string {
-		// Convert UI-Router state format to Angular Router paths
-		// app.nonconformance.ncapprovals -> /app/nonconformance/ncapprovals
-		return stateName ? '/' + stateName.replace(/\./g, '/') : '';
-	}
 
 	ngOnInit(): void {
 		super.onInit();
@@ -143,8 +138,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			forceIsoDateParsing: false,
 		})
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
 	}
 
@@ -1185,8 +1180,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -1252,12 +1247,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
-        } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 

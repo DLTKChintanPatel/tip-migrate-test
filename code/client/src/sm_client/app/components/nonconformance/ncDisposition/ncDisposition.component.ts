@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef } from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -62,6 +62,9 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
+import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
+import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
 import { SimpleCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/simpleCodeRequestDTO.model";
 import { NcDispositionManagerSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/ncDispositionManagerSaveRequestDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
@@ -111,16 +114,22 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipAdminUiDrawerComponent,
         ReassigneeFindFormComponent,
         TipUiSortableComponent,
         PartNumberFindFormComponent,
+        DataSegmentFindFormComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        FormsModule,
         GridComponent
-    ],    
+    ],
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -361,7 +370,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, router: Router) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, router: Router, private cdr: ChangeDetectorRef) {
         super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService, router);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -387,12 +396,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncTraceableHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
 	}
 
-    protected convertStateToRoute(stateName: string): string {
-        return '/' + stateName.replace(/\./g, '/');
-    }
 
 	ngOnInit(): void {
 		super.onInit();
+		// Initialize language variables - ensures vari[0] is available
+		this.vari = this.tipSharedService.angularDataService.returnLanguage();
+		// Trigger change detection to update UI elements
+		this.cdr.detectChanges();
         this.siState = this.domain.getSiStateData();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
@@ -428,11 +438,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url, {});
         });
 		
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url, {});
         });
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -483,8 +493,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.handleReverse();
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
 	}
 
@@ -626,6 +636,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
             this.activate();
+            // Second trigger after async operations complete
+            setTimeout(() => this.cdr.detectChanges(), 0);
         }
 
         if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -2603,8 +2615,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceresults')]);
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults']);
         }
     }
 
@@ -4990,8 +5002,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     navBack(): void {
-        if (this.fromWOStatus && this.stateName.indexOf('app.nonconformance') == -1) {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfeorderstatus')]);
+        if (this.fromWOStatus && this.stateName.indexOf('/app/nonconformance') == -1) {
+            this.navigate(['/app/shopfloorexecution/sfeorderstatus']);
         } else {
             this.navigateToPage('nclist');
         }
@@ -5014,7 +5026,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                    this.navigate([this.goingToStateWithoutSaving]);
                 }, 100);
             });
         }
@@ -5049,8 +5061,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         this.saveAndUnlock(false);
                     } else {
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                        if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                                || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                        if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                                || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
@@ -6046,7 +6058,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn }});
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn });
         }
     }
 

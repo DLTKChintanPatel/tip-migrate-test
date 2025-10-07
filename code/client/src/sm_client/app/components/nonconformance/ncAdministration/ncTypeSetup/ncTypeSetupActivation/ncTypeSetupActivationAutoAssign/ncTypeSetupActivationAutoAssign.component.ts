@@ -6,24 +6,26 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
+import { Router } from '@angular/router';
+import { NcTypeSetupActivationAutoAssignService } from './ncTypeSetupActivationAutoAssign.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
-	selector: 'nc-type-setup-activation-general',
+	selector: 'nc-type-setup-activation-auto-assign',
 	templateUrl: './ncTypeSetupActivationAutoAssign.html',
     standalone: true,
     imports: [
         CommonModule,
         ReassigneeFindFormComponent,
         FormsModule,
-        LoginIdFindFormComponent
-    ],    
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
   })
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -65,7 +67,7 @@ export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController
 
         this.reassignFindFormSettings = {
             "fromModule": 'NC_TYPE_FIELD',
-            "approvalOnly": false 
+            "approvalOnly": false
         }
     }
 

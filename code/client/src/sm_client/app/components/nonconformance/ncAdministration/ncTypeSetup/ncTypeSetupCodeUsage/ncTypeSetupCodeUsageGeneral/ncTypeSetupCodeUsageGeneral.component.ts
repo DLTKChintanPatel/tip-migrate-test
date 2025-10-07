@@ -10,6 +10,7 @@ import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
 import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-general',
@@ -19,7 +20,8 @@ import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/c
         CommonModule,
         FormsModule,
         DispositionCodeFindFormComponent,
-        StandardDispositionFindFormComponent
+        StandardDispositionFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
   })
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -36,7 +38,7 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindFormComponent: StandardDispositionFindFormComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
 
-    constructor(public ncTypeSetupCodeUsageGeneralService: NcTypeSetupCodeUsageGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupCodeUsageGeneralService: NcTypeSetupCodeUsageGeneralService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupCodeUsageGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

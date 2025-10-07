@@ -10,6 +10,7 @@ import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-notifications-escalation',
@@ -18,7 +19,8 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     imports: [
         CommonModule,
         FormsModule,
-        NotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
     ],    
   })
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -29,7 +31,7 @@ export class NcTypeSetupEscalation extends NcTypeSetupCommonController implement
     templateFindFormDataField: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
-    constructor(public ncTypeSetupEscalationService: NcTypeSetupEscalationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupEscalationService: NcTypeSetupEscalationService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupEscalation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

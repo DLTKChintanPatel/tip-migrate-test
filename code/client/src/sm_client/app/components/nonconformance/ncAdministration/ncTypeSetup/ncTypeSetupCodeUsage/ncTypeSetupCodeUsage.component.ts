@@ -21,8 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
   })
 export class NcTypeSetupCodeUsage extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    constructor(ncTypeSetupCodeUsageService: NcTypeSetupCodeUsageService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, 
+    constructor(ncTypeSetupCodeUsageService: NcTypeSetupCodeUsageService,
+        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService,
         public navigationService: NavigationService, router: Router) {
         super("ncTypeSetupCodeUsage", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }

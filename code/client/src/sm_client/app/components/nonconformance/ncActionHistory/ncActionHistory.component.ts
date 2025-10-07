@@ -87,7 +87,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
+            this.navigate(['/app/nonconformance/nclist']);
         }
     }
 
@@ -229,8 +229,8 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;

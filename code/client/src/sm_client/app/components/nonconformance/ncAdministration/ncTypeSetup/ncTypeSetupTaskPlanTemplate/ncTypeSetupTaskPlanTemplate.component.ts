@@ -427,7 +427,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.taskPlanTemplates = data.taskPlanTemplates;
                 }

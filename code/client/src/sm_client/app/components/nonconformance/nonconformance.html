@@ -3,11 +3,11 @@
     <div class="page-bar" *ngIf="!domain.isShopFloorNc">
         <ul class="page-breadcrumb">
             <li>
-                <a routerLink="/app/dashboard">{{vari[0].HOME}}</a>
+                <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
                 <i class="fa fa-circle"></i>
             </li>
             <li>
-                <a routerLink="/app/nonconformance/identification">{{vari[0].NONCONFORMANCE}}</a>
+                <a [routerLink]="['/app/nonconformance/ncidentification']">{{vari[0].NONCONFORMANCE}}</a>
             </li>
         </ul>
     </div>

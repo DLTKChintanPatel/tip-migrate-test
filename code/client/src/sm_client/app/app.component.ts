@@ -1140,7 +1140,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
         window.localStorage.setItem('isSamlUser', this.userData.samlUser?.toString());
-        window.open("index.spa.html#!/app/transfer", '_blank');
+        window.open("index.spa.html#/app/transfer", '_blank');
     }
 
     updateDocumentTitleDefault() {
@@ -4727,7 +4727,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('NCfrmNcType372') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.NC_TYPE,
-                                        "url":        "app.nctypesetup.nctypesetupnctypelist",
+                                        "url":        "app.nctypesetup.nctypelist",
                                         "parentName": "app.nctypesetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcType372 ? this.userData.menuAccessMap.NCfrmNcType372.accessType : "N"
                                     },

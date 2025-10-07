@@ -161,7 +161,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.tipSharedService.stateInfoService.getPreviousState();
         if (this.domain.listGridLoadModule != this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState()) 
-            && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
+            && (prevState.includes("sfenonconformance") || !prevState.includes("/app/nonconformance"))) {
             this.domain.setNcList([]);
             this.domain.lastQuery = {};
             this.domain.sfeWorkOrder = {};
@@ -1026,7 +1026,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.goingToStateParam = transitionInfo.goingToStateParams;
                     if (this.domain.isShopFloorNc &&
                         !this.alreadyWarnedForClockOn &&
-                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance")) &&
+                        (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfenonconformance")) &&
                         this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
@@ -1036,7 +1036,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                         this.getClockState();
                                     }
                                     setTimeout(() => {
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
+                                        // Navigate using the stored URL path directly
+                                        this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                                     }, 100);
                                 });
                             });
@@ -1044,14 +1045,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     } else {
                         super.cleanup();
                         // this.saveData();
-                        if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
+                        if ((!transitionInfo.goingToState.includes("/app/nonconformance"))) {
                             if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
                                 this.unlockNc(this.domain.getNcData().ncsn, true);
                             }
                         }
                     }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    if ((!transitionInfo.goingToState.includes("/app/nonconformance") &&
+                         !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     break;

@@ -23,6 +23,8 @@ import { LocationFindFormComponent } from 'src/sm_client/app/components/common/f
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import DataSource from "devextreme/data/data_source";
 import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'nc-type-setup-approval',
@@ -34,7 +36,9 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         GridComponent,
         FormsModule,
         TipTwoPaneFormComponent,
-        LocationFindFormComponent
+        LocationFindFormComponent,
+        DxTextBoxModule,
+        TipTrueFalseValueDirective
     ],    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

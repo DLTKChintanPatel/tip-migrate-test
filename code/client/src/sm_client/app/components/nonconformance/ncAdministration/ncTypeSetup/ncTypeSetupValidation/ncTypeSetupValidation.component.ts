@@ -9,6 +9,7 @@ import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-validation',
@@ -16,8 +17,9 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
   })
 export class NcTypeSetupValidation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -27,7 +29,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     nmpOptions: NcTypeSetupValidationDropDownType[];
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
-    constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
         super("ncTypeSetupValidation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

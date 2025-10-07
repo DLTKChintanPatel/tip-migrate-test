@@ -9,6 +9,7 @@ import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-integration-module',
@@ -16,7 +17,8 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ],    
   })
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -26,7 +28,7 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupIntegrationModule", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
@@ -35,7 +37,7 @@ export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController im
 
     ngOnInit(): void {
         super.onInit();
-        
+
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE

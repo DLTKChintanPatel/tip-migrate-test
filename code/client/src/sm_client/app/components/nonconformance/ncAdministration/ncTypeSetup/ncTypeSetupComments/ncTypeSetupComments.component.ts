@@ -46,11 +46,6 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
         // Removed UI-Router reference - replaced with NavigationService
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        // app.nonconformance.nctypesetup.comments -> /app/nonconformance/nctypesetup/comments
-        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
-    }
 
     ngOnInit(): void {
         super.onInit();
@@ -192,7 +187,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
                             // this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
-                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         
                         doLogout = false;

@@ -156,28 +156,7 @@
 
 ## 🔧 Phase 3: Component Functionality
 
-### ✅ 3.1 Language Initialization 
-- [ ] **Add language initialization in ngOnInit**
-  ```typescript
-  ngOnInit(): void {
-    super.onInit();
-    // Initialize language variables - ensures vari[0] is available
-    this.vari = this.angularDataService.returnLanguage();
-    // Trigger change detection to update UI elements
-    this.cdr.detectChanges();
-  }
-  ```
-
-- [ ] **Add ChangeDetectorRef injection**
-  ```typescript
-  import { ChangeDetectorRef } from '@angular/core';
-  
-  constructor(/* other params */, private cdr: ChangeDetectorRef) {
-    // constructor logic
-  }
-  ```
-
-### ✅ 3.2 Object Initialization (Critical Pattern)
+### ✅ 3.1 Object Initialization (Critical Pattern)
 - [ ] **Initialize ALL objects in constructor to prevent undefined errors**
   ```typescript
   constructor() {
@@ -195,7 +174,7 @@
   }
   ```
 
-### ✅ 3.3 Domain Object Initialization Pattern
+### ✅ 3.2 Domain Object Initialization Pattern
 - [ ] **Check for common domain object patterns**
   ```typescript
   // Pattern discovered in APQ - check each module for similar
@@ -211,28 +190,6 @@
   - Constructor is safest place for object initialization
   - Never assume objects exist from parent components
   - Always check for nested object properties
-
-### ✅ 3.4 Async Change Detection Timing (Precise Pattern)
-- [ ] **Use specific timing for change detection**
-  ```typescript
-  ngOnInit(): void {
-    // ... synchronous initialization
-    this.vari = this.angularDataService.returnLanguage();
-    this.cdr.detectChanges(); // First trigger for immediate UI update
-    
-    // ... async operations (API calls, etc.)
-    this.activate();
-    
-    // Second trigger after async operations complete
-    setTimeout(() => this.cdr.detectChanges(), 0);
-  }
-  ```
-
-- [ ] **Why setTimeout with 0 milliseconds?**
-  - Pushes change detection to next tick of event loop
-  - Ensures all async operations have resolved
-  - Prevents "ExpressionChangedAfterItHasBeenCheckedError"
-  - DO NOT use arbitrary delays like setTimeout(100) - use 0
 
 ---
 
@@ -349,24 +306,22 @@
   4. Fix ALL occurrences systematically - don't skip any
 
 ### ✅ 4.3 TypeScript Controller Navigation Path Updates (NEW)
-- [ ] **Update router.navigate() calls in controller files**
+- [ ] **Keep router.navigate() calls using original path format**
   ```typescript
-  // ❌ OLD: Incorrect path format
+  // ✅ CORRECT: Use original path format (no dashes)
   this.router.navigate(['/app/trainingmanagement/tmjobtype/tmjobtypequery']);
-  
-  // ✅ NEW: Updated path format
+
+  // ❌ WRONG: Don't change to dash-separated format
   this.router.navigate(['/app/training-management/tmjobtype/tmjobtypequery']);
   ```
 
-- [ ] **Systematic controller fix process**
+- [ ] **Systematic controller verification process**
   ```bash
   # Find all TypeScript controller files with navigation
   grep -r "router.navigate" --include="*.ts" src/
-  
-  # Look for path format inconsistencies
-  grep -r "navigate.*trainingmanagement" --include="*.ts" src/
-  
-  # Update ALL navigation paths to match HTML template patterns
+
+  # Verify paths match route definitions in app-routing.module.ts
+  # Keep original path format - do NOT convert to dash-separated format
   ```
 
 ### ✅ 4.4 Cross-Module Component Redirects (NEW)

@@ -10,6 +10,7 @@ import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-notifications-notification',
@@ -18,7 +19,8 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     imports: [
         CommonModule,
         FormsModule,
-        NotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
     ],    
   })
 export class NcTypeSetupNotification extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -28,7 +30,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
-    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupNotification", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
