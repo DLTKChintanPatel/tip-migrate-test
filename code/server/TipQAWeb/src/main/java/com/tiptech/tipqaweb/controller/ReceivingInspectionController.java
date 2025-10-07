@@ -523,7 +523,7 @@ public class ReceivingInspectionController {
     public RiSetupResponseDTO getRiSetup(@RequestBody BusinessUnitOnlyRequestDTO req) {
         RiSetupResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRICommCrit70", "RIfrmRiDefaultCriteria70", "RIfrmRiFirstArticle70", "RIfrmRiMaster70", "RIfrmRiSetup480",
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4",  "RIfrmRiCharacteristicManagement2", "RIfrmRIInspect2", "RIfrmRICommCrit70", "RIfrmRiDefaultCriteria70", "RIfrmRiFirstArticle70", "RIfrmRiMaster70", "RIfrmRiSetup480",
         "RIfrmRICriteria70"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
