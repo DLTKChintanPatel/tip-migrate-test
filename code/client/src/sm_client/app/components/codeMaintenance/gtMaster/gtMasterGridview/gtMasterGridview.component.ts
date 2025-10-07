@@ -287,6 +287,29 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmasteridentification');
     }
 
+    onAssetTypeChanged(event: { gtype: string, stockroom: string }): void {
+        // Update userData.gtData when dropdown values change
+        this.userData.gtData.gtype = event.gtype;
+        this.userData.gtData.stockRoom = event.stockroom;
+
+        // Update descriptions by finding the matching record in gtStockRoomListWithDups
+        if (this.gtStockRoomListWithDups && this.gtStockRoomListWithDups.length > 0) {
+            const matchingRecord = this.gtStockRoomListWithDups.find(
+                item => item.gtype === event.gtype && item.stockRoom === event.stockroom
+            );
+            if (matchingRecord) {
+                this.userData.gtData.gtTypeDesc = matchingRecord.gtTypeDesc;
+                this.userData.gtData.stockRoomDesc = matchingRecord.stockRoomDesc;
+            }
+        }
+
+        // Update the query builder config to stay in sync
+        if (this.domain.addCol && this.domain.addCol.gtTypeStockroom) {
+            this.domain.addCol.gtTypeStockroom.gtType = event.gtype;
+            this.domain.addCol.gtTypeStockroom.stockroom = event.stockroom;
+        }
+    }
+
     queryData(queryParams: QueryParamsType): void {
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
