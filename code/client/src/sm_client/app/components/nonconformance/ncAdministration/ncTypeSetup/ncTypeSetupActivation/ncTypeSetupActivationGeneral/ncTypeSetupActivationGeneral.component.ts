@@ -3,7 +3,8 @@ import { Component, OnDestroy, OnInit, ViewChild, ElementRef } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
+import { Router } from '@angular/router';
+import { NcTypeSetupActivationGeneralService } from './ncTypeSetupActivationGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
@@ -13,7 +14,7 @@ import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'nc-type-setup-activation-general',
@@ -22,8 +23,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        LoginIdFindFormComponent
-    ],    
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
   })
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -41,7 +43,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(ncTypeSetupActivationGeneralService: NcTypeSetupActivationGeneralService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService,  public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupActivationGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

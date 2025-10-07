@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { NavigationService } from '../../services/navigation.service';
 
 // MIGRATION: UI-Router removed, using Angular Router
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, NavigationStart } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import * as lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
@@ -34,17 +34,27 @@ export class StateInfoService {
     }
 
     registerDefaultTransitionSuccess(): void {
+        this.navigationSubscription = this.router.events
+        .pipe(filter(event => event instanceof NavigationStart))
+        .subscribe((event: NavigationStart) => {
+            const stateTransitionInfoOnSuccess: StateInfo = {
+                currentState: event.url,
+                previousState: this.stateInfo ? this.stateInfo.currentState : '',
+                currentStateParams: this.router.currentNavigation()?.extras.state || {}
+            };
+            this.setTransitionInfo(stateTransitionInfoOnSuccess);
+        });
         // MIGRATION: Using Angular Router NavigationEnd events instead of UI-Router transitions
         this.navigationSubscription = this.router.events.pipe(
             filter(event => event instanceof NavigationEnd)
         ).subscribe((event: NavigationEnd) => {
-            let stateTransitionInfoOnSuccess: StateInfo;
-            stateTransitionInfoOnSuccess = {
-                currentState: event.url,
-                previousState: this.stateInfo ? this.stateInfo.currentState : '',
-                currentStateParams: this.router.currentNavigation()?.extras.state
-            }
-            this.setTransitionInfo(stateTransitionInfoOnSuccess);
+            // let stateTransitionInfoOnSuccess: StateInfo;
+            // stateTransitionInfoOnSuccess = {
+            //     currentState: event.url,
+            //     previousState: this.stateInfo ? this.stateInfo.currentState : '',
+            //     currentStateParams: this.router.currentNavigation()?.extras.state
+            // }
+            // this.setTransitionInfo(stateTransitionInfoOnSuccess);
             this.angularDataService.updateLoggedInUsers();
         });
     }

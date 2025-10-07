@@ -17,14 +17,14 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ],
   })
 export class NcTypeSetupActivation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    constructor(ncTypeSetupActivationService: NcTypeSetupActivationService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(ncTypeSetupActivationService: NcTypeSetupActivationService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupActivation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
     }

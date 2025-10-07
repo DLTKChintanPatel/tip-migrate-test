@@ -18,6 +18,7 @@ import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-popup',
@@ -26,8 +27,11 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective,
+        TipPopupComponent,
+        Popup5WhyComponent
+    ],
   })
 export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;

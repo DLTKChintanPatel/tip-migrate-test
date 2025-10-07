@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-integration-type',
@@ -16,7 +17,8 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ],    
   })
 export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -24,8 +26,9 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+    constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("ncTypeSetupIntegrationType", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

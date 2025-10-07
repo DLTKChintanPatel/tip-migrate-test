@@ -69,7 +69,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -79,8 +78,25 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxHtmlEditorModule,        GridComponent,
+        DxHtmlEditorModule,
+        GridComponent,
         FormsModule,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProgramFindFormComponent,
+        ContractFindFormComponent,
+        ReceiverFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcessFindFormComponent,
         BinLocationFindFormComponent
     ]
 })

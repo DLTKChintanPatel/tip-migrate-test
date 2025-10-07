@@ -75,7 +75,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.domain.ncTypeList = data.ncTypeList;
                     }

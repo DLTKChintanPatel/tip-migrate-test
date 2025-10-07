@@ -23,7 +23,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
   })
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
-    constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain,
             tipSharedService: TipSharedService, protected router: Router) {
         super("ncTypeSetupUiConfig", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }

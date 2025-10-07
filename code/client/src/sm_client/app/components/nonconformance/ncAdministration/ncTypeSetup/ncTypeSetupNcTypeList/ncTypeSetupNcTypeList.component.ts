@@ -59,7 +59,6 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -67,7 +66,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
-        
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
@@ -104,7 +103,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.ncTypeListGridData = this.ncTypeListGridData;
@@ -182,7 +181,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
-                        this.router.navigate([this.convertStateToRoute('app.nctypesetup.nctypesetupactivation.general')]);
+                        this.navigate(['/app/nctypesetup/nctypesetupactivation/general']);
                     });
                 } else {
                     setTimeout(() => {

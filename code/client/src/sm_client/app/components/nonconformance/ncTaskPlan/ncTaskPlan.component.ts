@@ -166,11 +166,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.thisContext = this;
 	}
 
-	protected convertStateToRoute(stateName: string): string {
-		// Convert UI-Router state format to Angular Router paths
-		// app.nonconformance.nctaskplan -> /app/nonconformance/nctaskplan
-		return stateName ? '/' + stateName.replace(/\./g, '/') : '';
-	}
 
 	ngOnInit(): void {
 		super.onInit();
@@ -782,7 +777,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 };
                 super.navigateToPage('ncclosure', params);
             } else {
-                if (this.fromState == "app.nonconformance.ncclosure") {
+                if (this.fromState == "/app/nonconformance/ncclosure") {
                     let params = {
                         "currentNumber":     this.currentNumber,
                         "validationMessage": this.validationMessage ? this.validationMessage : null
@@ -792,7 +787,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.router.navigate([this.convertStateToRoute(this.fromState)], { queryParams: params });
+                    this.navigate([this.fromState], params);
                 }
             }
 
@@ -802,7 +797,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.router.navigate([this.convertStateToRoute(this.fromState)]);
+            this.navigate([this.fromState], {});
         });
     }
 
@@ -1572,15 +1567,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    if ((!transitionInfo.goingToState.includes("/app/nonconformance") &&
+                         !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;

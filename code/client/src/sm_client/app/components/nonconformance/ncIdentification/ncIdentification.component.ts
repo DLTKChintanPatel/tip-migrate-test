@@ -13,6 +13,9 @@ import NonconformanceService from "../nonconformance.service";
 import { NcIdentificationService } from "./ncIdentification.service";
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
+import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
+import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -151,11 +154,15 @@ type physAccountabilityDataType = {
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
         WorkOrderFindFormComponent,
         TipUiSortableComponent,
         PartNumberFindFormComponent,
         GridComponent,
-        FormsModule,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         ModelNumberFindFormComponent,
@@ -471,9 +478,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.ncSerialListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_SERIAL_LIST_GRID_GENERIC_NAME; 
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return '/' + stateName.replace(/\./g, '/');
-    }
 
     ngOnInit(): void {
         super.onInit();
@@ -538,7 +542,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url, {});
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
@@ -547,7 +551,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.router.url, {});
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
@@ -557,8 +561,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
         
         this.cleanupAssocWO();
@@ -666,7 +670,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
-                        this.router.navigate([this.convertStateToRoute("app.nonconformance.ncapprovals")]);
+                        this.navigate(['/app/nonconformance/ncapprovals'], {});
                     } else {
                         this.stepQty = data.stepQty;
                         this.setAccess();
@@ -761,7 +765,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
+                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate") {
                     this.handleLinkedSerializedAssignment(true);
                 }
             } else if (this.stateParams.isCreateFromOtherMod) {
@@ -1154,9 +1158,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         }
 
                         if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
-                            if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdisposition") {
+                            if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "/app/nonconformance/ncdisposition" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "/app/shopfloorexecution/sfenonconformance/sfencdisposition") {
                                 ncRecordParams.createFromDisposition = true;
-                            } else if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.nonconformance.ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy") {
+                            } else if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "/app/nonconformance/ncdiscrepancy" || this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState == "/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy") {
                                 ncRecordParams.createFromDiscrepancy = true;
                             }
                             ncRecordParams.parentNcsn = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
@@ -5526,7 +5530,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
                 setTimeout(() => {
-                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                    this.navigate([this.goingToStateWithoutSaving], {});
                 }, 100);
                 this.ncRecord = this.ncData.ncRecord = lodash.cloneDeep(this.ncRecordOrig);
             });
@@ -5560,8 +5564,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -7721,7 +7725,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     navigateToChildNc(): void {
         if (this.ncRecord.modLinkSn) {
-            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": this.ncRecord.modLinkSn }});
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": this.ncRecord.modLinkSn });
         }
     }
 
@@ -8070,9 +8074,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
             if (!this.domain.isShopFloorNc) {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": data.ncsn } });
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": data.ncsn });
             } else {
-                this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: { "ncsn": data.ncsn } });
+                this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { "ncsn": data.ncsn });
             }
        }
 

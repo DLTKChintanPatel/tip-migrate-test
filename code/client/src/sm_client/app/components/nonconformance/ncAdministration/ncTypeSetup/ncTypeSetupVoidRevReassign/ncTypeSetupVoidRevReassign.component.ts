@@ -9,6 +9,7 @@ import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-void-rev-reassign',
@@ -16,15 +17,16 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
   })
 export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
         super("ncTypeSetupVoidRevReassign", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;

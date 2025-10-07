@@ -224,7 +224,7 @@ License: You must have a valid license purchased only from themeforest(the above
 							if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 								sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 							}
-							window.location.replace("index.spa.html#!/app/transfer");
+							window.location.replace("index.spa.html#/app/transfer");
 						  } else {
 							let warningMessage = result.message;
 							if (warningMessage) {

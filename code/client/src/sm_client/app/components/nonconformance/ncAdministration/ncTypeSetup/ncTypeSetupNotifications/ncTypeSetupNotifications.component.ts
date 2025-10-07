@@ -20,11 +20,11 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
     ],    
   })
 export class NcTypeSetupNotifications extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    constructor(ncTypeSetupNotificationsService: NcTypeSetupNotificationsService, 
+    constructor(ncTypeSetupNotificationsService: NcTypeSetupNotificationsService,
         ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupNotifications", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
 

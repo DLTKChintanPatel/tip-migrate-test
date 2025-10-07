@@ -1287,7 +1287,7 @@ export class NavigationService {
     'app.nctypesetup.nctypesetupintegration': '/app/nctypesetup/nctypesetupintegration',
     'app.nctypesetup.nctypesetupintegration.module': '/app/nctypesetup/nctypesetupintegration/module',
     'app.nctypesetup.nctypesetupintegration.type': '/app/nctypesetup/nctypesetupintegration/type',
-    'app.nctypesetup.nctypesetupnctypelist': '/app/nctypesetup/nctypesetupnctypelist',
+    'app.nctypesetup.nctypesetupnctypelist': '/app/nctypesetup/nctypelist',
     'app.nctypesetup.nctypesetupnotifications': '/app/nctypesetup/nctypesetupnotifications',
     'app.nctypesetup.nctypesetupnotifications.escalation': '/app/nctypesetup/nctypesetupnotifications/escalation',
     'app.nctypesetup.nctypesetupnotifications.notification': '/app/nctypesetup/nctypesetupnotifications/notification',
@@ -2112,13 +2112,13 @@ export class NavigationService {
       ? { ...stateData }
       : { ...this.stateInfoService.getCurrentStateParams() };
 
-    this.updateStateInfoImmediately([basePath], finalState);
+    //this.updateStateInfoImmediately([basePath], finalState);
     // Navigate using state only (not in URL)
     return this.router.navigate([basePath], { state: finalState });
   }
 
   navigate(url: any[], queryParams?: any): Promise<boolean> {
-    this.updateStateInfoImmediately(url, queryParams);
+    //this.updateStateInfoImmediately(url, queryParams);
     return this.router.navigate(url, { state: queryParams });
   }
 

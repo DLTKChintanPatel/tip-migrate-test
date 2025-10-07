@@ -12,6 +12,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-force',
@@ -19,7 +20,8 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],    
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
@@ -30,7 +32,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
     dispositionCodeList: GDispCodes[];
     processCodeList: GProcessCode[];
 
-    constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain, 
+    constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain,
         ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
         super("ncTypeSetupCodeUsageForce", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
@@ -42,6 +44,8 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
         this.causeCodeList = [];
         this.dispositionCodeList = [];
         this.processCodeList = [];
+
+        // Load data
         this.loadCauseCodeByNcType("T");
         this.loadDispositionCodeByNcType("T");
         this.loadProcessCodeList();
