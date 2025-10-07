@@ -904,6 +904,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
+      
+            // Check if there was an error during save
+            if (response && response.messageType === 'ERROR' && response.message) {
+                this.warningMessage = response.message;
+                this.showOkWarningMessageForTestInspCret(this.warningMessage, this.warningMessOkClick.bind(this));
+                return;
+            }
+
             this.updateDmWhereUsedList();
             let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && !isNullOrEmpty(response.woCloseVerificationMsg)) {

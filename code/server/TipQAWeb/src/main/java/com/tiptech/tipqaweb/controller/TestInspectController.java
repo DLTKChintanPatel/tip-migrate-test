@@ -328,17 +328,30 @@ public class TestInspectController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
+            logger.info("saveTestInspect called for WorkOrder: {}, Operation: {}, StepOrder: {}/{}, Serials: {}",
+                request.getWorkOrder(), request.getOperationCode(), request.getStepOrder(),
+                request.getStepOrderSub(), request.getSelectedSerials());
+
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = testInspectSaveService.saveTestInspect(request);
+                    logger.info("saveTestInspect completed for WorkOrder: {}, Response messageType: {}, message: {}",
+                        request.getWorkOrder(), response != null ? response.getMessageType() : "null",
+                        response != null ? response.getMessage() : "null");
+                } else {
+                    logger.warn("saveTestInspect - Request validation failed or request is null");
+                    response = new TestInspectSaveResponseDTO();
+                    response.setMessage("Request validation failed");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            logger.error("saveTestInspect ERROR for WorkOrder: {}, Exception: {}",
+                request != null ? request.getWorkOrder() : "unknown", e.getMessage(), e);
             response = new TestInspectSaveResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(e.getMessage() != null ? e.getMessage() : "An error occurred while saving test inspection");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

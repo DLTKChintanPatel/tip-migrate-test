@@ -142,6 +142,21 @@ public class TestInspectSaveService {
         requestDTO.isIsPass());
 
 
+        // Validate serial numbers for serialized parts
+        if (requestDTO.getSelectedSerials() == null || requestDTO.getSelectedSerials().isEmpty()) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
+            if (workOrder != null && workOrder.getPartNumber() != null) {
+                com.tiptech.tipqadatamodel.dao.ItemMasterDAO itemMasterDAO = new com.tiptech.tipqadatamodel.dao.ItemMasterDAO();
+                com.tiptech.tipqadatamodel.domain.GItemMaster itemMaster = itemMasterDAO.getItemMaster(
+                    workOrder.getPartNumber(), requestDTO.getBusinessUnit());
+                if (itemMaster != null && "T".equals(itemMaster.getTraceBySerialNumber())) {
+                    responseDTO.setMessage("Serial number(s) are required for serialized part: " + workOrder.getPartNumber());
+                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return responseDTO;
+                }
+            }
+        }
+
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
         setFailChainValues(requestDTO, responseDTO, snProcDTO);
         SnProcResponseDTO procResponse = null;
@@ -160,11 +175,15 @@ public class TestInspectSaveService {
             snProcDTO.setOperator(requestDTO.getOperator());
 
             procResponse = snProcService.executeSnProc(snProcDTO, doOutbound, false);
-            if (procResponse.isIsSuccess()) {
+            if (procResponse != null && procResponse.isIsSuccess()) {
                 saveProcDetails(requestDTO, procResponse);
+            } else if (procResponse != null) {
+                responseDTO.setMessage(procResponse.getMessage() != null ? procResponse.getMessage() : "Error occurred during test inspection processing");
+                responseDTO.setMessageType(procResponse.getMessageType() != null ? procResponse.getMessageType() : EnumTypes.MESSAGE_TYPE.ERROR);
+                return responseDTO;
             } else {
-                responseDTO.setMessage(procResponse.getMessage());
-                responseDTO.setMessageType(procResponse.getMessageType());
+                responseDTO.setMessage("No response received from test inspection processing");
+                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return responseDTO;
             }
             /** Intention is to write only one outbound record for an inspection */
