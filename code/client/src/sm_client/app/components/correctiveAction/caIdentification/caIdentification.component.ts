@@ -3252,6 +3252,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.caPn = selectedRow.partNumber;
 			this.loadedPartNumber = this.caRecord.caPn;
 			this.caRecord.caProject = selectedRow.project;
+			this.caRecord.caContract = selectedRow.contract;
+			this.caRecord.customerNumber = selectedRow.customerId;
 			// this.caRecord.caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
 			this.lookupPartNumber();
 			// this.focusId = "workOrder";
@@ -3308,6 +3310,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.caRecord.caPn = data.workOrder.partNumber;
 					this.loadedPartNumber = this.caRecord.caPn;
 					this.caRecord.caProject = data.workOrder.project;
+					this.caRecord.caContract = data.workOrder.contract;
+					this.caRecord.customerNumber = data.workOrder.customerId;
 					// this.caRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
 					this.lookupPartNumber();
 				}
