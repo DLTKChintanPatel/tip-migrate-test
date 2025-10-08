@@ -481,49 +481,63 @@ public class SqlSecurityUtil {
     
     /**
      * Validates that the URL pattern matches the expected format for the database type
+     * Simplified approach focusing on common vulnerabilities without strict format enforcement
      */
     private static boolean isValidDatabaseUrlPattern(String url, String dbType) {
-        if (dbType == null) {
+        // Step 1: Must start with jdbc:
+        if (!url.startsWith("jdbc:")) {
             return false;
         }
-        
-        String lowerDbType = dbType.toLowerCase();
-        
-        // First check if URL type matches database type
-        boolean urlContainsOracle = url.contains("oracle");
-        boolean urlContainsSqlServer = url.contains("sqlserver");
-        boolean urlContainsDdhybrid = url.contains("ddhybrid");
-        
-        // Validate database type consistency
-        switch (lowerDbType) {
-            case "oracle":
-                if (!urlContainsOracle) {
-                    return false;
-                }
-                // Oracle URL patterns: jdbc:oracle:thin:@host:port:sid or jdbc:oracle:thin:@//host:port/service
-                return url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+:[\\w\\.-]+") ||
-                       url.matches("jdbc:oracle:thin:@//[\\w\\.-]+:[0-9]+/[\\w\\.-]+") ||
-                       url.matches("jdbc:oracle:thin:@[\\w\\.-]+:[0-9]+/[\\w\\.-]+");
-                       
-            case "mssql":
-            case "sqlserver":
-                if (!urlContainsSqlServer) {
-                    return false;
-                }
-                // SQL Server URL pattern: jdbc:sqlserver://host:port;databaseName=dbname
-                return url.matches("jdbc:sqlserver://[\\w\\.-]+:[0-9]+;.*");
-                
-            case "ddhybrid":
-                if (!urlContainsDdhybrid) {
-                    return false;
-                }
-                // DDHybrid URL pattern: jdbc:ddhybrid:host:port;database=dbname
-                return url.matches("jdbc:ddhybrid:[\\w\\.-]+:[0-9]+;.*");
-                
-            default:
-                // For unknown database types, allow any valid JDBC URL
-                return true;
+
+        // Step 2: Must have basic structure jdbc:protocol:details
+        // Allow multi-segment protocols like jdbc:datadirect:ddhybrid or jdbc:oracle:thin
+        if (!url.matches("jdbc:[a-z0-9]+(:[a-z0-9]+)*:.*")) {
+            return false;
         }
+
+        // Step 3: Check for common dangerous properties
+        String lowerUrl = url.toLowerCase();
+
+        // Block dangerous MySQL/MariaDB file loading
+        if (lowerUrl.contains("allowloadlocalinfile=true")) {
+            return false;
+        }
+
+        // Block autoDeserialize vulnerabilities
+        if (lowerUrl.contains("autodeserialize=true")) {
+            return false;
+        }
+
+        // Step 4: Block path traversal
+        if (url.contains("../") || url.contains("..\\")) {
+            return false;
+        }
+
+        // Step 5: Block command injection characters (except in valid parameter context)
+        if (url.contains("|") || url.contains("`") || url.contains("$")) {
+            return false;
+        }
+
+        // Step 6: Ensure host portion doesn't have spaces (common injection technique)
+        // Check the entire URL after "jdbc:" for spaces before ; or ?
+        // This catches spaces in host/protocol/path portions
+        int semicolonPos = url.indexOf(';');
+        int questionPos = url.indexOf('?');
+        int endPos = url.length();
+
+        if (semicolonPos > 0) {
+            endPos = semicolonPos;
+        }
+        if (questionPos > 0 && questionPos < endPos) {
+            endPos = questionPos;
+        }
+
+        String beforeParams = url.substring(5, endPos); // Skip "jdbc:" prefix
+        if (beforeParams.contains(" ")) {
+            return false;
+        }
+
+        return true;
     }
     
     /**
