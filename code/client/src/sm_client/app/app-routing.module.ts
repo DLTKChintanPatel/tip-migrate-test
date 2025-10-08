@@ -2702,6 +2702,14 @@ export const routes: Routes = [
           {
             path: 'ipinspectinspect',
             loadComponent: () => import('./components/ipInspect/ipInspectInspect/ipInspectInspect.component').then(m => m.IpInspectInspect)
+          },
+          {
+            path: 'ipinspectcreateui',
+            loadComponent: () => import('./components/ipInspect/ipInspectCreateUi/ipInspectCreateUi.component').then(m => m.IpInspectCreateUi)
+          },
+          {
+            path: 'iptypelist',
+            loadComponent: () => import('./components/ipInspect/ipTypeList/ipTypeList.component').then(m => m.IpTypeList)
           }
         ]
       },
@@ -2709,6 +2717,18 @@ export const routes: Routes = [
       //   path: 'ip-inspection-administration',
       //   loadComponent: () => import('./components/ipInspectAdministration/ipInspectAdministration.component').then(m => m.IpInspectAdministrationComponent)
       // }, // Component not found - commented out
+      {
+        path: 'firstpassyield',
+        loadComponent: () => import('./components/ipInspect/ipReport/firstPassYield/firstPassYield.component').then(m => m.FirstPassYield)
+      },
+      {
+        path: 'ipfai',
+        loadComponent: () => import('./components/ipInspect/ipReport/ipFai/ipFai.component').then(m => m.IpFai)
+      },
+      {
+        path: 'iplotcertificationletter',
+        loadComponent: () => import('./components/ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.component').then(m => m.IpLotCertificationLetter)
+      },
       {
         path: 'logevents',
         loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)

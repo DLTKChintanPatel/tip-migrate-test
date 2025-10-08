@@ -40,6 +40,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
@@ -55,6 +58,9 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
         ProgramFindFormComponent,
         PartNumberFindFormComponent,
         CommodityFindFormComponent,
@@ -263,7 +269,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }

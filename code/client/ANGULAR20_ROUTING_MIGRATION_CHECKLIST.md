@@ -25,6 +25,19 @@
 - **Remove**: `convertStateToRoute` function from components (except `baseComponentController`)
 - **Keep**: Only the `convertStateToRoute` function in `baseComponentController`
 
+### 4.1 Replace convertStateToRoute() calls with actual URLs
+- **Context**: Find all usage of `convertStateToRoute()` function calls in code and templates
+- **Old Pattern**: `this.navigate([convertStateToRoute('app.module.component')], params)`
+- **New Pattern**: `this.navigate(['/app/module/component'], params)`
+- **Template Example (OLD)**: `[routerLink]="[convertStateToRoute('app.nctypesetup.popup')]"`
+- **Template Example (NEW)**: `[routerLink]="['/app/nctypesetup/popup']"`
+- **Action**:
+  1. Search for all `convertStateToRoute(` usage in TypeScript and HTML files
+  2. Look up the state name in `stateToRouteMap` or the corresponding `.state.ts` file to find the correct URL
+  3. Replace the function call with the actual URL string
+  4. Remove any hidden spans used solely for parent route activation (e.g., `<span [routerLink]="[convertStateToRoute('parent.route')]" style="display: none"></span>`)
+- **Note**: After migration, `convertStateToRoute()` should only be called from `baseComponentController`, never directly in component code or templates
+
 ### 5. Replace legacy state URLs with mapped route URLs
 - **Context**: Replace old state-based URLs (e.g., `app.sourceinspection.sourcenccriteriaselect`) with mapped route URLs
 - **Reference**: Check `stateToRouteMap` under navigation service for correct mappings
@@ -94,6 +107,41 @@ this.navigate(['/app/wostatus'], {}).then(() => window.location.reload());
 
 // NEW
 this.navigateWithReload(['/app/wostatus'], {});
+```
+
+### Replace convertStateToRoute() Calls
+```typescript
+// TypeScript Example
+// OLD
+this.navigate([convertStateToRoute('app.nctypesetup.popup')], { id: 123 });
+
+// NEW - Look up URL in stateToRouteMap or .state.ts file
+this.navigate(['/app/nctypesetup/popup'], { id: 123 });
+
+// Template Example
+// OLD
+<a [routerLink]="[convertStateToRoute('app.nctypesetup.validation')]">
+    Validation
+</a>
+
+// NEW
+<a [routerLink]="['/app/nctypesetup/validation']">
+    Validation
+</a>
+
+// Hidden Span Pattern (REMOVE COMPLETELY)
+// OLD
+<span [routerLink]="[convertStateToRoute('app.nctypesetup.nctypesetupcodeusage')]" style="display: none"></span>
+<a [routerLink]="[convertStateToRoute('app.nctypesetup.nctypesetupcodeusage.force')]">
+    Code Usage
+</a>
+
+// NEW - Use parent route with routerLinkActiveOptions instead
+<li routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
+    <a [routerLink]="['/app/nctypesetup/nctypesetupcodeusage']">
+        Code Usage
+    </a>
+</li>
 ```
 
 ### State URL to Route URL Mapping
@@ -219,6 +267,14 @@ This checklist applies to all Angular components that use routing, particularly:
 3. Search for `navigate` calls inside `subscribeToEventQueueService`
 3a. Search for `window.location.reload()` after `navigate` calls and replace with `navigateWithReload`
 4. Search for `convertStateToRoute` function definitions (remove except from baseComponentController)
+4a. **Search for `convertStateToRoute(` usage in all TypeScript and HTML files**
+   - Search pattern: `convertStateToRoute\(`
+   - Replace with actual URLs from `stateToRouteMap` or `.state.ts` files
+   - Remove hidden spans used for parent route activation
+   - Example searches:
+     - TypeScript: `this.navigate([convertStateToRoute(`
+     - HTML templates: `[routerLink]="[convertStateToRoute(`
+     - Event handlers: `(click)="navigate([convertStateToRoute(`
 5. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
 6. Search for state URL comparisons in conditional statements and replace with route URLs
 7. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
@@ -228,5 +284,6 @@ This checklist applies to all Angular components that use routing, particularly:
    - Verify all conditional URLs exist in app-routing.module.ts
 9. Verify all URLs in components exist as routes in `app-routing.module.ts`
 10. Add missing routes to `app-routing.module.ts` with correct component mappings
-11. Test navigation functionality after changes
-12. Verify query parameters are properly passed and received
+11. For parent tabs with child routes, use `[routerLinkActiveOptions]="{exact: false}"` to keep parent active
+12. Test navigation functionality after changes
+13. Verify query parameters are properly passed and received

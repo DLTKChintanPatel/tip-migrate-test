@@ -48,6 +48,7 @@ import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 var inputElem = null;
 
 @Component({
@@ -67,7 +68,8 @@ var inputElem = null;
         CommonCriteriaFindFormComponent,
         AssetNumberFindFormComponent,
         TipCritRecMeasurementPopUpComponent,
-        CritAssetUsageEntryComponent
+        CritAssetUsageEntryComponent,
+        CapitalizeDirective
     ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;
@@ -489,7 +491,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 

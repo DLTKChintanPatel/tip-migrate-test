@@ -114,7 +114,8 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
         FormsModule,
         GridComponent,
         TipQaUiComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        NcTypeListModal
     ],
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -46,7 +46,9 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     QueryBuilderComponent,
     CommonModule,
     DxCheckBoxModule,
-    GridComponent
+    GridComponent,
+    ItemMasterControlFindFormComponent,
+    TipSfeClockComponent
   ],
     selector: 'ip-inspect-list'
 })
@@ -289,7 +291,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
+                                this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                             }, 100);
                         });
                     });

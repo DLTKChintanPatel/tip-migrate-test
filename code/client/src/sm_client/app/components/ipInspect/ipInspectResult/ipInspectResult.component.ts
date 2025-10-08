@@ -59,6 +59,12 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
     consumed?: boolean,
@@ -114,7 +120,13 @@ export interface NonconformanceListDto  {
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipUidFormComponent,
-        SpcPastResultsDetailsStandaloneComponent
+        SpcPastResultsDetailsStandaloneComponent,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule
     ]
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
@@ -330,10 +342,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return '/' + stateName.replace(/\./g, '/');
-    }
-
     ngOnInit(): void {
         this.self = this;
         this.ipInspectResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_RESULT_TRACEABLE_CONTAINER;
@@ -546,9 +554,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             "stateToReturn": this.stateInfoService.getCurrentState()
                         };
                         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-                            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfenonconformance.sfencidentification')], { queryParams: params });
+                            this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], params);
                         } else {
-                            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: params });
+                            this.navigate(['/app/nonconformance/ncidentification'], params);
                         }
                     }
                 } else {
@@ -577,7 +585,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState() } });
+                    this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState() });
                 }
             }
         };
@@ -3433,9 +3441,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "accessType": "E"
                     };
                     if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params  });
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
                     } else {
-                        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')], { queryParams: params  });
+                        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
                     }
                 } else {
                     this.createTcForNonTraceableIp();
@@ -3521,9 +3529,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-            this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params  });
+            this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
         } else {
-            this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')], { queryParams: params  });
+            this.navigate(['/app/traceableconfiguration/tcdetail'], params);
         }
     }
 

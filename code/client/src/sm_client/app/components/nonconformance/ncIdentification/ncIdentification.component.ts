@@ -189,8 +189,9 @@ type physAccountabilityDataType = {
         WorkOrderFindFormComponent,
         ManufacturerFindFormComponent,
         WorkCenterFindFormComponent,
-        TipTwoPaneFormComponent
-    ],    
+        TipTwoPaneFormComponent,
+        NcTypeListModal
+    ],
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route

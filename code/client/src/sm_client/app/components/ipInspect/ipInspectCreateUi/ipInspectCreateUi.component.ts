@@ -16,6 +16,9 @@ import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicCompone
 import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {TipUiSortableComponent} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import {TipValidationTypeInfoComponent} from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
@@ -26,6 +29,10 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     imports: [
         CommonModule,
         FormsModule,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
         TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
@@ -56,7 +63,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
 
         this.iptypeparamsdomain = iptypeparamsdomain;
 
-    }
+            }
 
     ngOnInit(): void {
         super.onInit();

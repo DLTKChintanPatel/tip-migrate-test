@@ -11,7 +11,9 @@ import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export class IpInspectIdentService {
     locus: string;
     constructor ( public angularDataService: AngularDataService, public domain: IpInspectDomain) {}
