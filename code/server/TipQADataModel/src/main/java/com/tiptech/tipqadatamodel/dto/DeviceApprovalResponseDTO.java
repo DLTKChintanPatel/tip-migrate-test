@@ -16,9 +16,11 @@ public class DeviceApprovalResponseDTO extends BaseDTO {
     private Boolean canApprove;
     private SnUpperLevelDTO snUpperLevel;
     private List<String> results;
+    private List<WorkOrderValidationDTO> workOrderValidations;
 
     public DeviceApprovalResponseDTO() {
         results = new ArrayList<>();
+        workOrderValidations = new ArrayList<>();
     }
     
     public Boolean getDeviceHistoryExists() {
@@ -67,5 +69,13 @@ public class DeviceApprovalResponseDTO extends BaseDTO {
 
     public void setSnUpperLevel(SnUpperLevelDTO snUpperLevel) {
         this.snUpperLevel = snUpperLevel;
+    }
+
+    public List<WorkOrderValidationDTO> getWorkOrderValidations() {
+        return workOrderValidations;
+    }
+
+    public void setWorkOrderValidations(List<WorkOrderValidationDTO> workOrderValidations) {
+        this.workOrderValidations = workOrderValidations;
     }
 }
