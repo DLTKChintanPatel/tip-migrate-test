@@ -69,6 +69,11 @@
         <property name="defaultTargetUrl" value="/views/index.spa.html#!/app/transfer"/>
     </bean>
 
+    <bean id="customSuccessHandler"
+          class="com.tiptech.tipqaweb.security.CustomAuthenticaitonSuccessHandler">
+        <property name="defaultTargetUrl" value="/views/index.spa.html#!/app/transfer"/>
+    </bean>
+
     <!-- Handler deciding where to redirect user after failed login -->
     <bean id="failureRedirectHandler"
           class="org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler">
@@ -217,7 +222,7 @@
                 relying-party-registration-repository-ref="customRelyingPartyRegistration"
                 authentication-request-resolver-ref="customAuthenticationRequestResolve"
                                authentication-manager-ref="authenticationManager"
-                               authentication-success-handler-ref="successRedirectHandler"
+                               authentication-success-handler-ref="customSuccessHandler"
                                authentication-failure-handler-ref="failureRedirectHandler"
                 authentication-request-repository-ref="customRequestRepository"/>
         <security:saml2-logout logout-request-url="/saml/SingleLogout" logout-response-url="/saml/SingleLogout" relying-party-registration-repository-ref="customRelyingPartyRegistration"/>

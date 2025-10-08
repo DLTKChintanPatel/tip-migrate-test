@@ -70,6 +70,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     mechanicalLifeActionType: string = 'decrease';
     handlingLifeActionType: string = 'decrease';
 
+    // Update amount properties for toggle functionality
+    mechanicalLifeUpdateAmount: number = 0;
+
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
     @ViewChild("inventoryMasterMemoContainer") inventoryMasterMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("changeStatusMemoContainer") changeStatusMemoContainerComponent: DxHtmlEditorComponent;
@@ -385,10 +388,82 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     selectMechanicalAction(action: string) {
         this.mechanicalLifeActionType = action;
+        // Trigger calculation when toggle state changes
+        this.calculateNewAccumulatedTimeFromUpdate();
     }
 
     selectHandlingAction(action: string) {
         this.handlingLifeActionType = action;
+    }
+
+    /**
+     * Handles changes to mechanical life update amount field
+     * Triggers recalculation of New Accumulated Time based on toggle state
+     */
+    onMechanicalLifeUpdateChange(): void {
+        this.calculateNewAccumulatedTimeFromUpdate();
+    }
+
+    /**
+     * Handles changes to New Life Limit Expiration Date field
+     * Updates the mass update grid data with the new value
+     */
+    onNewLifeLimitExpDateChange(): void {
+        this.updateGridDataWithNewLifeLimitExpDate();
+    }
+
+    /**
+     * Updates the mass update grid data with the current newLifeLimitExpDate value
+     */
+    private updateGridDataWithNewLifeLimitExpDate(): void {
+        // Update the selected rows in curretnlySelectedInventoryMasterRows
+        if (this.domain.curretnlySelectedInventoryMasterRows && this.domain.curretnlySelectedInventoryMasterRows.length > 0) {
+            this.domain.curretnlySelectedInventoryMasterRows.forEach((selectedRow) => {
+                selectedRow.newLifeLimitExpDate = this.newLifeLimitExpDate;
+            });
+        }
+
+        // Clear newLifeLimitExpDate from ALL grid rows first, then update only selected ones
+        if (this.domain.inventoryMasterListGridData && this.domain.curretnlySelectedInventoryMasterRows) {
+            // Clear all rows first
+            this.domain.inventoryMasterListGridData.forEach(row => {
+                row.newLifeLimitExpDate = null;
+            });
+
+            // Update only the currently selected rows
+            this.domain.curretnlySelectedInventoryMasterRows.forEach((selectedRow) => {
+                const gridRowIndex = this.domain.inventoryMasterListGridData.findIndex(gridRow =>
+                    gridRow.inventoryItemNumber === selectedRow.inventoryItemNumber &&
+                    gridRow.tcmInventoryPk === selectedRow.tcmInventoryPk
+                );
+
+                if (gridRowIndex !== -1) {
+                    this.domain.inventoryMasterListGridData[gridRowIndex].newLifeLimitExpDate = this.newLifeLimitExpDate;
+                }
+            });
+        }
+    }
+
+    /**
+     * Calculates New Accumulated Time based on update amount and toggle state
+     * Formula: New Accumulated Time = (New Mechanical Life Minutes - Remaining Mechanical Life Minutes Update)
+     */
+    private calculateNewAccumulatedTimeFromUpdate(): void {
+        if (this.mechanicalLifeUpdateValue > 0 && this.mechanicalLifeUpdateAmount > 0) {
+            if (this.mechanicalLifeActionType === 'decrease') {
+                // Decrease: New Remaining = Current Remaining - Update Amount
+                const newRemaining = Math.max(0, this.newRemainingMechanicalLifeMinutes - this.mechanicalLifeUpdateAmount);
+                // New Accumulated Time = New Mechanical Life Minutes - New Remaining
+                this.newAccumulatedTime = this.mechanicalLifeUpdateValue - newRemaining;
+                this.newRemainingMechanicalLifeMinutes = newRemaining;
+            } else if (this.mechanicalLifeActionType === 'increase') {
+                // Increase: New Remaining = Current Remaining + Update Amount
+                const newRemaining = this.newRemainingMechanicalLifeMinutes + this.mechanicalLifeUpdateAmount;
+                // New Accumulated Time = New Mechanical Life Minutes - New Remaining
+                this.newAccumulatedTime = Math.max(0, this.mechanicalLifeUpdateValue - newRemaining);
+                this.newRemainingMechanicalLifeMinutes = newRemaining;
+            }
+        }
     }
 
     openChangeStatusPrompt() {
@@ -1379,6 +1454,32 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.onSelectionChanged = (e) => {
+            // Clear newLifeLimitExpDate from ALL rows when selection changes
+            if (this.domain.inventoryMasterListGridData) {
+                this.domain.inventoryMasterListGridData.forEach((row) => {
+                    if (row.newLifeLimitExpDate) {
+                        row.newLifeLimitExpDate = null;
+                    }
+                });
+            }
+
+            // Update the domain selection data with current grid selection
+            this.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
+
+            // Apply current form field value to newly selected rows if form has value
+            if (this.newLifeLimitExpDate && e.selectedRowsData.length > 0) {
+                e.selectedRowsData.forEach((row) => {
+                    const gridRowIndex = this.domain.inventoryMasterListGridData.findIndex(gridRow =>
+                        gridRow.inventoryItemNumber === row.inventoryItemNumber &&
+                        gridRow.tcmInventoryPk === row.tcmInventoryPk
+                    );
+                    if (gridRowIndex !== -1) {
+                        this.domain.inventoryMasterListGridData[gridRowIndex].newLifeLimitExpDate = this.newLifeLimitExpDate;
+                    }
+                });
+            }
+        };
         gridConfig.height = 300;
         return gridConfig;
     }
@@ -1406,6 +1507,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         switch (fieldName) {
             case 'mechanicalLifeUpdateValue':
                 this.recalculateRemainingMechanicalLife();
+                // Also trigger the update-based calculation if amount is set
+                this.calculateNewAccumulatedTimeFromUpdate();
                 break;
             case 'handlingLifeUpdateValue':
                 this.recalculateHandlingLifeFields();

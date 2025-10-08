@@ -5,7 +5,6 @@ import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from '../baseComponent.controller';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NcApprovalsService } from '../nonconformance/ncApprovals/ncApprovals.service';
 import { TransferDomain } from './transfer.domain';
 import { NcAppr } from '../../common/dataservice/domain/ncAppr.model';
@@ -21,7 +20,6 @@ import { ChIdentification } from '../../common/dataservice/domain/chIdentificati
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { INFO_DRILLDOWN_TYPE } from '../common/enums-angular';
-
 
 @Component({
     selector: 'transfer',
@@ -585,6 +583,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
             this.stateParams.apqsn = url.searchParams.get("apqsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.changemanagement")) {
+            this.stateParams.cmsn = url.searchParams.get("cmsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.riskmanagement")) {
+            this.stateParams.rsksn = url.searchParams.get("rsksn");
         }
     }
 
