@@ -988,6 +988,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } else {
                     if (this.isSpecificInstructionCommentUpdated) {
                         this.updateRecordChangedField();
+                    } else {
+                        console.log('DATASEGMENT_DEBUG: isSpecificInstructionCommentUpdated is FALSE - NOT updating comment field');
                     }
                     params = {
                         "isSpecificInstructionDetailUpdated":  true,
@@ -1109,13 +1111,34 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
+
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(shouldRemoveSpanElementIfRedundant(id, redundantElementIds, this.customDataCaptureView)) {
-                    saveHtml = removeSpanElementIfRedundant(saveHtml, id);
+
+                // Check if this span is in TinyMCE offscreen selection (should always be removed)
+                let isOffscreenSelection = elements[i].parentElement?.classList.contains('mce-offscreen-selection');
+                let shouldRemove = false;
+                if (isOffscreenSelection) {
+                    // Always remove TinyMCE offscreen selection duplicates
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - TinyMCE offscreen selection`);
+                    shouldRemove = true;
+                } else if (redundantElementIds.includes(id)) {
+                    // Remove legitimate duplicates (but this should be rare due to isDuplicateDataSegment prevention)
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - legitimate duplicate`);
+                    shouldRemove = true;
+                } else {
+                    // Keep the first visible span and mark ID as seen
+                    console.log(`DATASEGMENT_DEBUG: KEEPING span id=${id} - primary visible span`);
+                    redundantElementIds.push(id);
+                }
+
+                if(shouldRemove) {
+                    // Remove the specific span element, not just any span with this ID
+                    let spanHtml = elements[i].outerHTML;
+                    saveHtml = saveHtml.replace(spanHtml, "");
                     continue;
                 }
                 // remove all divs that is outside of the element span
