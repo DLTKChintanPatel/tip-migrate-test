@@ -23,7 +23,9 @@ import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/gri
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
-@Injectable()
+@Injectable({
+    providedIn: "root"
+})
 export  class IpInspectInspectService {
     constructor ( public angularDataService: AngularDataService) {}
 

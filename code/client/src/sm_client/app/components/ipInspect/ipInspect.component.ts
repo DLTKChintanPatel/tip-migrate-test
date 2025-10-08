@@ -77,6 +77,7 @@ import { QueryBuilderQueryType, QuerySourceType } from 'src/sm_client/app/compon
 import { map } from 'rxjs/operators';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
+import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
@@ -119,7 +120,9 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         ProductGroupFindFormComponent,
         ProductSubGroupFindFormComponent,
         TipInfoDrilldownComponent,
-        TipSfeIncompleteOperationComponent
+        TipSfeIncompleteOperationComponent,
+        TipNavigationBarComponent,
+        TipQaUiComponent
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -451,7 +454,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("state"))  {
             let stateName = url.searchParams.get("state");
-            if (stateName.includes("app.ipinspect.ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
+            if (stateName.includes("/app/ipinspect/ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
                 this.createIPInspect();
                 this.domain.ignoreUrl = true;
             }
@@ -477,7 +480,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipInspectService.getNcPwAdmin(params)
             .subscribe( data => {
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.ncPwAdmin = data.ncPwAdmin;
                 }
@@ -487,7 +490,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     getIpSetup() {
         this.ipInspectService.getIpSetup().subscribe( data => {
             if ( data.message ) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 this.domain.ipSetup = data.ipSetup;
             }
@@ -1341,18 +1344,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist'], { queryParams: params  });
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist'], params);
         } else {
-            this.router.navigate(['/app/ip-inspection/list'], { queryParams: params  });
+            this.navigate(['/app/ipinspect/ipinspectlist'], params);
         }
     }
 
     navigateToInspTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect'], { queryParams: params  });
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect'], params);
         } else {
-            this.router.navigate(['/app/ip-inspection/inspect'], { queryParams: params  });
+            this.navigate(['/app/ipinspect/ipinspectinspect'], params);
         }
     }
 
@@ -1479,10 +1482,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.router.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], { queryParams: {} });
-                    } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
+                        this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], {});
+                    } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
-                        this.router.navigate(['/app/ip-inspection/identification'], { queryParams: {} });
+                        this.navigate(['/app/ipinspect/ipinspectident'], {});
                     }
                 }
             });
@@ -1751,12 +1754,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     //Initiate IP
     initiateIPModal() {
-        if(this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipinspect.ipinspectident")) {
+        if(this.tipSharedService.stateInfoService.getCurrentState().includes("/app/ipinspect/ipinspectident")) {
             this.processIPInitiate();
         } else {
             this.navigateToIdentTab(true);
         }
-        
+
     }
 
     processIPInitiate() {
@@ -2397,7 +2400,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (!flag) {
             this.domain.ncHoldStatusWorkflow = true;
         }
-        if (!flag && this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect.ipinspectident")) {
+        if (!flag && this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect/ipinspectident")) {
             this.domain.dispatchEvent('IP_RECORD_CHANGED');
         }
         setTimeout(() => {
@@ -2422,17 +2425,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     updateIpTabUrls(fromSfe: boolean = false): void {
-        this.ipTabUrlMap.set("ipListing", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectlist" : "app.ipinspect.ipinspectlist"); 
-        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectident" : "app.ipinspect.ipinspectident"); 
-        this.ipTabUrlMap.set("ipInspection", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" : "app.ipinspect.ipinspectinspect"); 
-        this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
+        this.ipTabUrlMap.set("ipListing", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectlist" : "/app/ipinspect/ipinspectlist"); 
+        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectident" : "/app/ipinspect/ipinspectident"); 
+        this.ipTabUrlMap.set("ipInspection", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect" : "/app/ipinspect/ipinspectinspect"); 
+        this.ipTabUrlMap.set("ipResult", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" : "/app/ipinspect/ipinspectresult"); 
     }
 
     navigateToIpTab(tabKey: string): void {
         const stateUrl = this.ipTabUrlMap.get(tabKey);
         if (stateUrl) {
-            const routePath = this.convertStateToRoute(stateUrl);
-            this.router.navigate([routePath]);
+            const routePath = stateUrl;
+            this.navigate([routePath]);
         }
     }
 
@@ -2531,7 +2534,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     onDoneClick() {
         if (this.domain.stateToReturn) {
             const routePath = this.convertStateToRoute(this.domain.stateToReturn);
-            this.router.navigate([routePath], { queryParams: {"sessionSn": this.domain.sessionSn} });
+            this.navigate([routePath], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.ipsn = null;
             this.domain.ipSelectRow = null;
@@ -2544,7 +2547,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
-                this.router.navigate(['/app/nonconformance/identification'], { queryParams: { "ncsn": ncsn, "isHistoryModalOpen": true } });
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "isHistoryModalOpen": true });
             }, 0);
         }
     }
@@ -2561,7 +2564,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.ipinspect.ipinspectlist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/ipinspect/ipinspectlist';
      }
 
     navigationClicked(data): void {
@@ -2576,30 +2579,5 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.domain.dispatchEvent("IP_RECORD_CHANGED");
             }
         }
-    }
-
-    /**
-     * Converts UI-Router state names to Angular Router paths
-     * Following the directive: Convert dots to slashes, reference master branch for original states
-     */
-    protected convertStateToRoute(state: string): string {
-        if (!state) {
-            return '/app/ip-inspection'; // Default fallback
-        }
-        
-        // Convert common IP inspection states
-        const stateMap: { [key: string]: string } = {
-            'app.ipinspect.ipinspectlist': '/app/ip-inspection/list',
-            'app.ipinspect.ipinspectinspect': '/app/ip-inspection/inspect',
-            'app.ipinspect.ipinspectident': '/app/ip-inspection/identification',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectlist': '/app/shopfloorexecution/sfeipinspect/sfeipinspectlist',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect': '/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect',
-            'app.shopfloorexecution.sfeipinspect.sfeipinspectident': '/app/shopfloorexecution/sfeipinspect/sfeipinspectident',
-            'app.nonconformance.ncidentification': '/app/nonconformance/identification',
-            'app.dashboard': '/app/dashboard'
-        };
-        
-        // Return mapped route or convert dots to slashes as fallback
-        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
     }
 }
