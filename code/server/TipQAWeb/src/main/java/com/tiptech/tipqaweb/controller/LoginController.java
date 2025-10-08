@@ -302,8 +302,8 @@ public class LoginController {
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice()) {
-                    record NotificationPayload(String sessionId, String action) {}
-                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), "signout");
+                    record NotificationPayload(String sessionId, String loginId, String action) {}
+                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), response.getLoginId(), "signout");
                     pushNotificationService.publish("signout", payload);
                 }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();

@@ -22,19 +22,21 @@ BEGIN
             RETURN;
         End;
     Else
-        BEGIN
-		  Execute Immediate
-		  'ALTER TABLE SN_SETUP_EXT ADD EVAL_WO_COMP_FAIL_AS_EXCEPT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL '; 
-		EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-		END;
+		Begin
+			dbms_output.put_line(concat('execute ', filename));
+			BEGIN
+			  Execute Immediate
+			  'ALTER TABLE SN_SETUP_EXT ADD EVAL_WO_COMP_FAIL_AS_EXCEPT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL '; 
+			EXCEPTION
+			WHEN column_exists THEN
+			  NULL;
+			END;
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------
         update_end_step(filename);
         commit;
-       
+		End;
     End If;
 END;
 /
