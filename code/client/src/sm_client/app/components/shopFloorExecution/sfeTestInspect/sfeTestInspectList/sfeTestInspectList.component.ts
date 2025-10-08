@@ -27,7 +27,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipInfoDrilldownComponent
     ]
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
