@@ -8294,6 +8294,13 @@ public class InterfaceToTipQaDataService {
                                     acIdsBum.setAllowBuAccess("F");
                                 }
                                 acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+
+                                // Bug 2482409: Set audit tracking fields before saving.
+                                // StgPersonnelBum does not contain revisedBy/dateRevised fields, so copyProperties
+                                // leaves these as NULL. Must explicitly set them to ensure audit trail is populated.
+                                acIdsBum.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
+
                                 savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo,
                                         logId, logs);
 
