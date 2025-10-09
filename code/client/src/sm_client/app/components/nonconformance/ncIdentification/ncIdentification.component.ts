@@ -2806,12 +2806,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!listNullOrEmpty(this.associatedWoListGridData) || this.ncRecord.modLinkFrom == "IP") {
             this.lookUpUIElementById.get("workOrder").isReadOnly = true;
         }
-        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
+        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' ? true : false;
         if (this.lookUpUIElementById.get("workOrder").isAddButtonEnable) {
             this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = true;
-            if (!this.ncRecord || (this.ncRecord && (
-                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
-                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+            if (!this.ncRecord || (this.ncRecord && this.ncRecord.ncStatus != 'NEW')) {
                 this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = false;
             }
         }
