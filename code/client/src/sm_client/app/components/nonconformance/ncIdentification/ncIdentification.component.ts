@@ -724,9 +724,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
-                    this.handleLinkedSerializedAssignment(true);
-                }
+                // if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
+                //     this.handleLinkedSerializedAssignment(true);
+                // }
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
             } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
@@ -796,11 +796,26 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
     }
 
-    handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
-        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
-            this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
-        }
-    }
+    //TODO: Remove this code upon successful testing for TFS 2332697
+    // handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
+    //     if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
+    //         // Guard: Only call if we have partNumber or workOrder to filter serial numbers
+    //         // Without these, the query would return all serials for the business unit (Bug 2332697)
+    //         const hasPartNumber = !isNullOrEmptyString(this.ncRecord.ncPn);
+    //         const hasWorkOrder = !isNullOrEmptyString(this.ncRecord.workOrder);
+
+    //         if (hasPartNumber || hasWorkOrder) {
+    //             console.log("Calling openAllocateDeallocateWorkOrderModal right before ncRecord", this.ncRecord);
+    //             this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
+    //         } else {
+    //             // No filtering criteria available (e.g., child NC from failure chain with no part number)
+    //             // Skip serial allocation and continue with NC save
+    //             console.log("Skipping serial allocation - insufficient filtering criteria (no part number or work order). Continuing NC save without serials.");
+    //             this.serialsAlreadyAssigned = true;  // Prevent re-prompting for serial allocation
+    //             this.saveNcDataToDb();  // Continue with the save flow
+    //         }
+    //     }
+    // }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
@@ -873,18 +888,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then(() => {
-                            if (this.isSfeLinkedSerializedNc()) {
-                                this.handleLinkedSerializedAssignment(true);
-                            } else {
                                 this.popUpTracebilityModal();
-                            }
                         });
                     } else {
-                        if (this.isSfeLinkedSerializedNc()) {
-                            this.handleLinkedSerializedAssignment(true);
-                        } else {
                             this.popUpTracebilityModal();
-                        }
                     }
                 } else {
                     this.saveNcDataToDb();
@@ -6906,7 +6913,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openAllocateDeallocateWorkOrderModal(workOrder: string, defaultAssigned: boolean): void {
         this.tracebilityMode = 'WO';
-
         let params: FindFormSerialAssignRequestDTO = {
             "partNumber":   this.ncRecord.ncPn,
             "workOrder":    workOrder,
