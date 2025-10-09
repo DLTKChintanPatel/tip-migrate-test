@@ -758,11 +758,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WA' &&
-            !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')
+        || (this.domain.ncType.moveCcaToCls === 'T' && this.checkCurrentPage('causecorrectiveaction')))) {
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WD' &&
-            !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')
+        || (this.domain.ncType.moveCcaToCls === 'T' && this.checkCurrentPage('causecorrectiveaction')))) {
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WCA' &&
