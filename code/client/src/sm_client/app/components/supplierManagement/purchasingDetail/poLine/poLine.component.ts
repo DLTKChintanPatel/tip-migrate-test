@@ -569,6 +569,31 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     saveClause() {
         let self = this;
         var dataGrid = this.dataGrid.getGridInstance();
+
+        // If updating an existing record, delete the old one first
+        if (!this.relationNewRecord && this.selectedRelation.riPoLineItemClausePk &&
+            this.selectedRelationOriginalData && this.selectedRelationOriginalData.clauseCode !== this.selectedRelation.clauseCode) {
+
+            let deleteParams = this.purchasingDetailService.getParamBase();
+            deleteParams.riPoLineItemClausePk = this.selectedRelationOriginalData.riPoLineItemClausePk;
+
+            self.purchasingDetailService.deleteClause(deleteParams).subscribe(deleteResponse => {
+                if (deleteResponse != null && deleteResponse.completed) {
+                    // After successful deletion, create the new clause
+                    this.createNewClause();
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].UPDATE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            // For new records or if clause code didn't change, just create
+            this.createNewClause();
+        }
+    }
+
+    createNewClause() {
+        let self = this;
+        var dataGrid = this.dataGrid.getGridInstance();
         // save to db
         var params = this.purchasingDetailService.getParamBase();
         params.clauseCode = this.selectedRelation.clauseCode;
@@ -592,16 +617,9 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 } else {
                     // save to model
                     dataGrid.saveEditData();
-                    //
-                    var cl = self.purchasingDetailService.currentPOLine.clauses;
-                    for (var i = 0; i < cl.length; i++) {
-                        var c = cl[i];
-                        if (c.clauseCode !== this.selectedRelation.clauseCode) {
-                            continue;
-                        }
-                        c.riPoLineItemClausePk = response.riPoLineItemClausePk;
-                        break;
-                    }
+                    // Update the specific selected relation with the new primary key
+                    this.selectedRelation.riPoLineItemClausePk = response.riPoLineItemClausePk;
+
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
                     this.purchasingDetailService.activeNew = true;
@@ -672,7 +690,11 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             this.selectedRelation.clauseMtsn = data[0].clauseMtsn;
             this.selectedRelation.attachmentGrp = data[0].attachmentGrp;
             this.selectedRelation.gClauseCodePk = data[0].gClauseCodePk;
-            this.selectedRelation.riPoLineItemClausePk = 0;
+            // For new records, set riPoLineItemClausePk to 0. For existing records,
+            // keep the existing ID so save logic can properly handle updates
+            if (this.relationNewRecord) {
+                this.selectedRelation.riPoLineItemClausePk = 0;
+            }
             this.selectedRelation.purchaseNotesMtsn = data[0].clauseMtsn;
             this.relationDataEdited = true;
 
