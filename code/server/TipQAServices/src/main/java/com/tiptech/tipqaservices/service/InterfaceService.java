@@ -394,116 +394,48 @@ public class InterfaceService {
             logger.error("Invalid database connection URL: {}", validationResult.getMessage());
             throw new SecurityException("Connection URL validation failed: " + validationResult.getMessage());
         }
-
+        
         // Use the sanitized URL
         String sanitizedDbConnUrl = validationResult.getSanitizedQuery();
-
+        
         Connection conn = null;
-        String lowerCaseUrl = sanitizedDbConnUrl.toLowerCase();
-
+        Boolean foundDriver = false;
         try {
-            // Load appropriate JDBC driver based on URL protocol
-            String driverClass = getDriverClassName(lowerCaseUrl);
-
-            if (driverClass != null) {
-                try {
-                    Class.forName(driverClass);
-                    logger.debug("Loaded JDBC driver: {}", driverClass);
-                } catch (ClassNotFoundException e) {
-                    logger.warn("Driver class not found: {}. Attempting connection without explicit driver loading (JDBC 4.0+ auto-loading)", driverClass);
-                    // JDBC 4.0+ supports auto-loading, so continue anyway
-                }
-            }
-
-            // Special handling for DDHybrid - credentials go in URL
-            if (lowerCaseUrl.contains("ddhybrid")) {
+            if (sanitizedDbConnUrl.toLowerCase().contains("oracle")) {
+                Class.forName("oracle.jdbc.driver.OracleDriver");
+                foundDriver = true;
+            } else if (sanitizedDbConnUrl.toLowerCase().contains("sqlserver")) {
+                Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+                foundDriver = true;
+            } else if (sanitizedDbConnUrl.toLowerCase().contains("ddhybrid")) {
+                Class.forName("com.ddtek.jdbc.ddhybrid.DDHybridDriver");
+                foundDriver = false;
                 sanitizedDbConnUrl = HostConnectionUtils.addUserNamePasswordToConnectionUrl(sanitizedDbConnUrl,
                         schemaName, schemaPassword);
                 conn = DriverManager.getConnection(sanitizedDbConnUrl);
             } else {
-                // Standard JDBC connection with username/password
-                // Add encrypt=false for SQL Server if not already present
-                if (lowerCaseUrl.contains("sqlserver") && !lowerCaseUrl.contains("encrypt=")) {
-                    sanitizedDbConnUrl = sanitizedDbConnUrl + ";encrypt=false;";
+                logger.error("Unsupported database. DB Connection Url : " + sanitizedDbConnUrl);
+            }
+            if (foundDriver) {
+                if(dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                    // Note: encrypt=false is now handled in the sanitization method
+                    if (!sanitizedDbConnUrl.toLowerCase().contains("encrypt=")) {
+                        sanitizedDbConnUrl = sanitizedDbConnUrl + ";encrypt=false;";
+                    }
                 }
                 conn = DriverManager.getConnection(sanitizedDbConnUrl, schemaName, schemaPassword);
             }
-
-            if (conn == null) {
-                throw new SQLException("Failed to establish database connection");
-            }
-
-            logger.debug("Database connection established successfully");
         }
         catch (SQLException e) {
-            logger.error("Unable to connect to database: {}", e.getMessage());
-            throw new Exception("Database connection failed: " + e.getMessage(), e);
+            System.err.println("Unable to connect to database: " + e);
+            Exception exception = new Exception(e);
+            throw exception;
         }
-        catch (Exception e) {
-            logger.error("Unexpected error during database connection: {}", e.getMessage());
+        catch (ClassNotFoundException e){
             throw e;
         }
-
+        
         return conn;
-    }
-
-    /**
-     * Determines the JDBC driver class name based on the connection URL
-     * Supports all major database types
-     *
-     * @param lowerCaseUrl the JDBC URL in lowercase
-     * @return the fully qualified driver class name, or null if unknown
-     */
-    private static String getDriverClassName(String lowerCaseUrl) {
-        // Oracle
-        if (lowerCaseUrl.contains("oracle")) {
-            return "oracle.jdbc.driver.OracleDriver";
-        }
-        // SQL Server
-        else if (lowerCaseUrl.contains("sqlserver")) {
-            return "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-        }
-        // DDHybrid (Progress DataDirect)
-        else if (lowerCaseUrl.contains("ddhybrid")) {
-            return "com.ddtek.jdbc.ddhybrid.DDHybridDriver";
-        }
-        // MySQL
-        else if (lowerCaseUrl.contains("mysql")) {
-            return "com.mysql.cj.jdbc.Driver"; // MySQL Connector/J 8.0+
-        }
-        // MariaDB
-        else if (lowerCaseUrl.contains("mariadb")) {
-            return "org.mariadb.jdbc.Driver";
-        }
-        // PostgreSQL
-        else if (lowerCaseUrl.contains("postgresql")) {
-            return "org.postgresql.Driver";
-        }
-        // IBM DB2
-        else if (lowerCaseUrl.contains("db2")) {
-            return "com.ibm.db2.jcc.DB2Driver";
-        }
-        // H2 Database
-        else if (lowerCaseUrl.contains(":h2:")) {
-            return "org.h2.Driver";
-        }
-        // Apache Derby
-        else if (lowerCaseUrl.contains("derby")) {
-            return "org.apache.derby.jdbc.EmbeddedDriver";
-        }
-        // Sybase
-        else if (lowerCaseUrl.contains("sybase")) {
-            return "com.sybase.jdbc4.jdbc.SybDriver";
-        }
-        // HSQLDB
-        else if (lowerCaseUrl.contains("hsqldb")) {
-            return "org.hsqldb.jdbc.JDBCDriver";
-        }
-        // Unknown - rely on JDBC 4.0+ auto-loading
-        else {
-            logger.warn("Unknown database type in URL: {}. Will attempt JDBC 4.0+ auto-loading", lowerCaseUrl);
-            return null;
-        }
     }
     
     public BaseDTO testDbConnection(DbConnectionRequestDTO request) throws Exception {
