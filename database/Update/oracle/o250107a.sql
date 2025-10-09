@@ -3,7 +3,7 @@
      Copyright (C) TIP Technologies, Inc. 1989-2025
       mods by: TIP Technologies
          date: 07/10/2025
-     versions: 10.19.6
+     versions: 10.20.0
         issue: 2277154
          desc: Add "IP Type" field to Query Builder with predefined values from IP_TYPE table
   */
