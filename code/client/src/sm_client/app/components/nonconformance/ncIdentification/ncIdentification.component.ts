@@ -4605,9 +4605,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if(this.ncRecord.workOrder){
             this.oldWorkOrder = this.ncRecord.workOrder;
         }
-        if(this.ncRecord.ncRecNum){
-            this.loadedRecNum = this.ncRecord.ncRecNum;
-        }
         if(this.ncRecord.ncPo){
             this.oldPoNumber = this.ncRecord.ncPo;
         }
