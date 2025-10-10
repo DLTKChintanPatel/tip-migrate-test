@@ -3080,7 +3080,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
-                        this.ncRecord.ncLotQty = null;
+                        if (listNullOrEmpty(this.associatedWoListGridData)) {
+                            this.ncRecord.ncLotQty = null;
+                        }
+                        
                         this.stepQty = workOrder.orderQty;
                         if (this.ncRecord.stepOrder) {
                             this.getRouting().then(() => {
@@ -3171,7 +3174,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkNcQuantity(): void {
-        if (this.workOrder && this.stepQty > 0) {
+        if (this.workOrder && this.stepQty > 0 && listNullOrEmpty(this.associatedWoListGridData)) {
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.stepQty;
@@ -4645,6 +4648,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen(): void {
         this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
+        if(this.ncRecord.workOrder){
+            this.oldWorkOrder = this.ncRecord.workOrder;
+        }
+        if(this.ncRecord.ncRecNum){
+            this.loadedRecNum = this.ncRecord.ncRecNum;
+        }
+        if(this.ncRecord.ncPo){
+            this.oldPoNumber = this.ncRecord.ncPo;
+        }
         this.loadedPn = this.ncRecord.ncPn;        
         this.populateCodes();
         // getDefaultContacts
