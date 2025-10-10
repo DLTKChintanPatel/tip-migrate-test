@@ -12409,3 +12409,4 @@ EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_WARNING = Warning: SN: %1% PN: %
 EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_PREVENT = Exception - Unacceptable Open Work Order Status. Lot Code: %1% PN: %2% Work Order: %3% Status %4% Business Unit: %5%
 EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_WARNING = Warning: Lot Code: %1% PN: %2% Work Order: %3% Status %4% Business Unit: %5%, could potentially have open Operations within this Traceable Configuration. Continuing will remove this exception. Would you like to continue?
 DATE_EXTENDED_MUST_BE_GREATER_THAN_DATE_SKILL_EXPIRES=Date Extended must be greater than Date Skill Expires.
+PRIMARY_SECONDARY=Primary/Secondary
