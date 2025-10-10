@@ -98,7 +98,12 @@ export class InterceptorService implements HttpInterceptor {
         } else if (newHeaders.get('Content-Type') == ""){
             newHeaders = newHeaders.delete("Content-Type");
         }
-        newHeaders = this.updateHeaderProperties(newHeaders, 'Access-Control-Request-Headers', 'content-type');
+
+        // Bug 2416294: Removed manual setting of Access-Control-Request-Headers
+        // This header is restricted by browsers and is set automatically during CORS preflight requests.
+        // Manually setting it causes console error: "Refused to set unsafe header"
+       
+
         return newHeaders;
     }
 
