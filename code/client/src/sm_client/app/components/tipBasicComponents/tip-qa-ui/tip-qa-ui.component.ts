@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, DoCheck, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
@@ -16,7 +16,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class TipQaUiComponent implements AfterViewInit, OnChanges, DoCheck, OnInit {
+export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
@@ -31,6 +31,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, DoCheck, OnIn
 
     tipSharedService: TipSharedService;
     private previousElementValue: any;
+    private changeTimeout: any;
     
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
@@ -63,6 +64,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, DoCheck, OnIn
         if (currentValue !== this.previousElementValue) {
             this.previousElementValue = currentValue;
             this.cdr.markForCheck();
+        }
+    }
+
+    ngOnDestroy(): void {
+        if (this.changeTimeout) {
+            clearTimeout(this.changeTimeout);
         }
     }
 
@@ -138,12 +145,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, DoCheck, OnIn
             }
             
             // Use debounced change detection to reduce excessive calls
-            let changeTimeout: any;
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     // Debounce the change event to reduce excessive calls
-                    clearTimeout(changeTimeout);
-                    changeTimeout = setTimeout(() => {
+                    clearTimeout(this.changeTimeout);
+                    this.changeTimeout = setTimeout(() => {
                         this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
                         this.cdr.markForCheck();
                     }, 50); // Small delay to batch rapid typing
