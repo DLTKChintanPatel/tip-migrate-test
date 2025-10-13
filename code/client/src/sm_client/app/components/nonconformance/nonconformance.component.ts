@@ -1,4 +1,5 @@
 'use strict';
+
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
