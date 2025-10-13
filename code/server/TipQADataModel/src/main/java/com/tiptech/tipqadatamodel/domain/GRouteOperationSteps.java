@@ -21,7 +21,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private String routeCode;
      private String operationCode;
      private long stepOrder;
-     private long routeRev;
+     private long auditTrailRevision;
      private String altOperation;
      private BigDecimal operationHours;
      private String businessUnit;
@@ -52,7 +52,7 @@ public class GRouteOperationSteps  extends DomainBase {
      private long opcodeRevision;
      private Long planNumber;
      private Long planRevision;
-     private String mrpRouteRev;
+     private String routingRevision;
      private String alternate;
      private Long alternateGrp;
      private String operator;
@@ -115,12 +115,12 @@ public class GRouteOperationSteps  extends DomainBase {
     public void setStepOrder(long stepOrder) {
         this.stepOrder = stepOrder;
     }
-    public long getRouteRev() {
-        return this.routeRev;
+    public long getAuditTrailRevision() {
+        return this.auditTrailRevision;
     }
     
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     public String getAltOperation() {
         return this.altOperation;
@@ -321,12 +321,12 @@ public class GRouteOperationSteps  extends DomainBase {
         this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {
