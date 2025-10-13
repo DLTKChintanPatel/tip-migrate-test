@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'tip-auto-growable-text-box',
-  templateUrl: './auto-growable-text-box.html'
+  templateUrl: './auto-growable-text-box.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @Input() elementId: string | number;
@@ -28,7 +29,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     observer: ResizeObserver;
 
 
-    constructor() {
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngAfterViewInit(): void {
@@ -135,6 +136,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (this.onFocusOut) {
             this.onFocusOut.emit();
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     check(fromNgChange: boolean): void {
@@ -176,6 +179,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (fromNgChange) {
             this.textValueChange.emit(val);
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
     
 }
