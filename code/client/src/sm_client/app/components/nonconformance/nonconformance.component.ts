@@ -103,8 +103,7 @@ type SplitLetterDataType = {
 
 @Component({
 	selector: 'nonconformance',
-	templateUrl: './nonconformance.html',
-	changeDetection: ChangeDetectionStrategy.OnPush
+	templateUrl: './nonconformance.html'
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
@@ -252,8 +251,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, @Optional() public shopfloorexecutiondomain: ShopFloorExecutionDomain,
-        private cdr: ChangeDetectorRef) {
+        public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
@@ -314,7 +312,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.validateUnAuthorizedAccess('NCfrmNcProcess65');
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
-        if (this.domain.isShopFloorNc && this.shopfloorexecutiondomain) {
+        if (this.domain.isShopFloorNc) {
             this.domain.externalDomain = this.shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
@@ -968,8 +966,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     saveData(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent("NC_RECORD_SAVE");
-            // Trigger change detection for OnPush strategy
-            this.cdr.markForCheck();
         });
     }
 
@@ -980,12 +976,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }else{
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
-                // Trigger change detection for OnPush strategy
-                this.cdr.markForCheck();
             });
         }
         // Trigger change detection for OnPush strategy
-        this.cdr.markForCheck();
     }
 
     childNcCreationDone() {
@@ -1019,8 +1012,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.domain.dispatchEvent("NC_RECORD_CHANGED");
                         this.splitByChoices();
                         this.letterLists = null;
-                        // Trigger change detection for OnPush strategy
-                        this.cdr.markForCheck();
                     }
                 });
         }

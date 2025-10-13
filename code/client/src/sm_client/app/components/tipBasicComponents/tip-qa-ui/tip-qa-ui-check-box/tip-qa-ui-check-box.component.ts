@@ -21,11 +21,16 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
 
     ngOnInit(): void {
         this.setCheckBoxValue();
+        this.cdr.markForCheck();
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes["value"]) {
           this.setCheckBoxValue();
+          this.cdr.markForCheck();
+        }
+        if (changes["element"] && this.element) {
+          this.cdr.markForCheck();
         }
     }
 
@@ -49,6 +54,6 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
     setCheckBoxValue(): void {
         this.checkBoxValue = this.value == null ? undefined : 
             (this.value == "T") ? true : false;
-        
+        this.cdr.markForCheck();
     }
 }
