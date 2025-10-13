@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef, Optional } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -978,7 +978,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.dispatchEvent("NC_RECORD_PROCESS");
             });
         }
-        // Trigger change detection for OnPush strategy
     }
 
     childNcCreationDone() {
