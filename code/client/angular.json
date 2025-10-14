@@ -98,10 +98,15 @@
 								"input": "src/assets/plugins/tinymce",
 								"output": "/tinymce/plugins/"
 							},
-              { 
-                "glob": "**/*", 
-                "input": "node_modules/tinymce", 
-                "output": "/tinymce/" 
+              {
+                "glob": "**/*",
+                "input": "node_modules/tinymce",
+                "output": "/tinymce/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/app/components/common/delaAssistant/lib",
+                "output": "dela/"
               }
             ],
             "styles": [
@@ -212,6 +217,11 @@
                   "glob": "**/*",
                   "input": "src/sm_client/sfe",
                   "output": "sfe/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/app/components/common/delaAssistant/lib",
+                  "output": "dela/"
                 }
               ]
             }

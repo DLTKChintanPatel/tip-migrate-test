@@ -1126,6 +1126,33 @@ export default class AppComponent extends BaseComponentController implements OnI
         window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
+    /**
+     * Toggle Dela AI Assistant
+     * This method programmatically opens/closes the Dela chatbot
+     */
+    toggleDelaAssistant() {
+        try {
+            // Find the dela-assistant component
+            const delaElement = document.querySelector('dela-assistant');
+
+            if (delaElement) {
+                // Get the deltek-assistant web component inside
+                const delaWebComponent = delaElement.querySelector('deltek-assistant') as any;
+
+                if (delaWebComponent && typeof delaWebComponent.toggleExpand === 'function') {
+                    delaWebComponent.toggleExpand();
+                    $log.info('[App] Dela Assistant toggled from header icon');
+                } else {
+                    $log.warn('[App] Dela web component not ready yet');
+                }
+            } else {
+                $log.warn('[App] Dela assistant component not found');
+            }
+        } catch (error) {
+            $log.error('[App] Error toggling Dela assistant:', error);
+        }
+    }
+
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.uiRouter.stateService.go("app.dashboard");

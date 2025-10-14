@@ -61,6 +61,10 @@
                 <a (click)="launchNewTab()" class="header-icon">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
+                <!-- Dela AI Assistant Header Icon -->
+                <a (click)="toggleDelaAssistant()" class="header-icon" title="Ask Dela AI Assistant">
+                    <span class="dela-icon-header" style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 14px; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);">D</span>
+                </a>
                 <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
                     <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
                 </a>
@@ -783,6 +787,10 @@ uncomment it when can use migrated popTheMotdPopUp. -->
 </div>
 
 <motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>
+
+<!-- Dela AI Assistant Integration -->
+<dela-assistant *ngIf="userData"></dela-assistant>
+
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {
     $(this).siblings('.panel-heading').addClass('active');
