@@ -26,39 +26,19 @@ Begin
     --			Put all SQL statements here
     -- ----------------------------------------------------------------------
 
-    -- Add ROUTING_REVISION column to G_MANUFACTURING_PLAN table
+    -- Rename MRP_ROUTE_REV to ROUTING_REVISION in G_MANUFACTURING_PLAN table
     set @ex = dbo.columnExists('G_MANUFACTURING_PLAN', 'ROUTING_REVISION');
-	if @ex < 1
-	begin
-	  ALTER TABLE G_MANUFACTURING_PLAN ADD ROUTING_REVISION NVARCHAR(20);
-	end;
+    if @ex < 1
+    begin
+        EXEC sp_rename 'G_MANUFACTURING_PLAN.MRP_ROUTE_REV', 'ROUTING_REVISION', 'COLUMN';
+    end;
 
-    -- Add ROUTING_REVISION column to G_MANUFACTURING_PLAN_AUDIT table
+    -- Rename MRP_ROUTE_REV to ROUTING_REVISION in G_MANUFACTURING_PLAN_AUDIT table
     set @ex = dbo.columnExists('G_MANUFACTURING_PLAN_AUDIT', 'ROUTING_REVISION');
-	if @ex < 1
-	begin
-	  ALTER TABLE G_MANUFACTURING_PLAN_AUDIT ADD ROUTING_REVISION NVARCHAR(20);
-	end;
-
-    -- Migrate data from MRP_ROUTE_REV to ROUTING_REVISION in G_MANUFACTURING_PLAN
-    UPDATE G_MANUFACTURING_PLAN SET ROUTING_REVISION = MRP_ROUTE_REV WHERE MRP_ROUTE_REV IS NOT NULL;
-
-    -- Migrate data from MRP_ROUTE_REV to ROUTING_REVISION in G_MANUFACTURING_PLAN_AUDIT
-    UPDATE G_MANUFACTURING_PLAN_AUDIT SET ROUTING_REVISION = MRP_ROUTE_REV WHERE MRP_ROUTE_REV IS NOT NULL;
-
-    -- DROP OLD COLUMN MRP_ROUTE_REV FROM G_MANUFACTURING_PLAN AND G_MANUFACTURING_PLAN_AUDIT
-
-    SET @ex = dbo.columnExists('G_MANUFACTURING_PLAN', 'MRP_ROUTE_REV');
-    IF @ex > 0
-    BEGIN
-        ALTER TABLE G_MANUFACTURING_PLAN DROP COLUMN MRP_ROUTE_REV;
-    END;
-
-    SET @ex = dbo.columnExists('G_MANUFACTURING_PLAN_AUDIT', 'MRP_ROUTE_REV');
-    IF @ex > 0
-    BEGIN
-        ALTER TABLE G_MANUFACTURING_PLAN_AUDIT DROP COLUMN MRP_ROUTE_REV;
-    END;
+    if @ex < 1
+    begin
+        EXEC sp_rename 'G_MANUFACTURING_PLAN_AUDIT.MRP_ROUTE_REV', 'ROUTING_REVISION', 'COLUMN';
+    end;
 
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
