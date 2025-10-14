@@ -62,8 +62,8 @@
                     </div>
                     <div class="row" *ngIf="domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
-                            <input id='mdManufacturingPlanRoutingRoute7' type="text" capitalize="true" class="form-control"  [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord" maxlength="20" (ngModelChange)="startedEditing()" [(ngModel)]="gRouteCode.mrpRouteRev">
+                            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label><!-- TFS-2506384: Changed from MRP_REVISION -->
+                            <input id='mdManufacturingPlanRoutingRoute7' type="text" capitalize="true" class="form-control"  [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord" maxlength="20" (ngModelChange)="startedEditing()" [(ngModel)]="gRouteCode.routingRevision"><!-- TFS-2506384: Changed from mrpRouteRev -->
                         </div>
                     </div>
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING_TYPE}}" *ngIf="domain.displayDetail"
