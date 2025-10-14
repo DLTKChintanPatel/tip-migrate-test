@@ -453,7 +453,6 @@ type FindFormDataType = {
     auditTrailRevision?: number;
     routeNumber?: number;
     routingSequenceId?: number;
-    routingRevision?: string;
 }
 
 export type RouteCodeFindFormEvent = RouteCodeDTO[];
