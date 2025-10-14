@@ -145,7 +145,7 @@ public class GRouteCodeDAO extends BaseDAO{
     }
     
     public List<GRouteCode> getRouteCodeAuditList (String routeCode, long routingSequenceId, List<String> businessUnitList,
-                                                   Long routeNumber, String mrpRouteRev, String alternate, Long planNumber, Long planRevision){
+                                                   Long routeNumber, String routingRevision, String alternate, Long planNumber, Long planRevision){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
@@ -154,10 +154,10 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber == null ? 0L: routeNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber == null ? 0L: planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision == null ? 0L: planRevision));
-        if (mrpRouteRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if (routingRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
 
         if (!StringHelper.isNullorEmpty(alternate)) {
@@ -282,7 +282,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if( !isNull(req.getAuditTrailRevision()) && req.getAuditTrailRevision() != 0){
-            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :routeRev ");
+            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :auditTrailRevision ");
         }
 
         if( req.getParentPlanNumber() != -1 ) {
@@ -341,7 +341,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if( !isNull(req.getAuditTrailRevision()) && req.getAuditTrailRevision() != 0){
-            query.setParameter("routeRev", req.getAuditTrailRevision());
+            query.setParameter("auditTrailRevision", req.getAuditTrailRevision());
         }
 
         if( req.getParentPlanNumber() == -1 && req.getPlanNumber() != null){
@@ -623,7 +623,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(req.getAuditTrailRevision()!= null){
-            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :routeRev ");
+            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :auditTrailRevision ");
         }
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
@@ -841,7 +841,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(req.getAuditTrailRevision()!= null){
-            query.setParameter("routeRev", req.getAuditTrailRevision());
+            query.setParameter("auditTrailRevision", req.getAuditTrailRevision());
         }
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
@@ -1148,7 +1148,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
         
         if(req.getAuditTrailRevision()!= null){
-            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :routeRev "); 
+            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :auditTrailRevision "); 
         }
         
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
@@ -1324,7 +1324,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
         
         if(req.getAuditTrailRevision()!= null){
-            query.setParameter("routeRev", req.getAuditTrailRevision()); 
+            query.setParameter("auditTrailRevision", req.getAuditTrailRevision()); 
         }
         
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
@@ -1433,8 +1433,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND ").append(getFormattedConditionToJoinRouteAndSteps(tableAlias, "rd", "ALTERNATE", true));
     }
     
-    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, 
-            List<String> businessUnitList, String rStatus, long routeNumber, String mrpRouteRev, String alternate){
+    public GRouteCode getRouteCodeDetail (String routeCode,Long auditTrailRevision, Long routingSequenceId,
+            List<String> businessUnitList, String rStatus, long routeNumber, String routingRevision, String alternate){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
@@ -1442,14 +1442,14 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
-        if (routeRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if (auditTrailRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", auditTrailRevision));
         }
 
-        if (mrpRouteRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if (routingRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
 
         if (alternate != null) {
@@ -1472,9 +1472,9 @@ public class GRouteCodeDAO extends BaseDAO{
         }
     }
     
-    public GRouteCode getRouteCodeDetail (String routeCode, Long routeRev, 
-            Long routingSequenceId, List<String> businessUnitList, 
-            String rStatus, Long planNumber, Long planRevision, String mrpRouteRev, String alternate) {
+    public GRouteCode getRouteCodeDetail (String routeCode, Long auditTrailRevision,
+            Long routingSequenceId, List<String> businessUnitList,
+            String rStatus, Long planNumber, Long planRevision, String routingRevision, String alternate) {
         
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -1483,16 +1483,16 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        if (routeRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if (auditTrailRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", auditTrailRevision));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        if (mrpRouteRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if (routingRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
         
         if (alternate != null) {
@@ -1516,15 +1516,15 @@ public class GRouteCodeDAO extends BaseDAO{
         }
     }
     
-    public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, Long routeNumber, List<String> businessUnitList){
+    public List<GRouteCode> getRouteCodeList (String routeCode,Long auditTrailRevision, Long routeNumber, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(routeCode)){
             conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         }
-        if(routeRev != null){
-            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if(auditTrailRevision != null){
+            conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", auditTrailRevision));
         } 
         if(routeNumber != null){
             conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
@@ -1533,31 +1533,31 @@ public class GRouteCodeDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId,
+    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long auditTrailRevision, Long routingSequenceId,
             List<String> businessUnitList, long routeNumber, Long planNumber, Long planRevision,
-            String mrpRouteRev, String alternate){
-        return getRouteOperationDetail(routeCode, routeRev, routingSequenceId, businessUnitList, routeNumber, planNumber,
-                planRevision, mrpRouteRev, alternate,null);
+            String routingRevision, String alternate){
+        return getRouteOperationDetail(routeCode, auditTrailRevision, routingSequenceId, businessUnitList, routeNumber, planNumber,
+                planRevision, routingRevision, alternate,null);
     }
 
-    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId,
+    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long auditTrailRevision, Long routingSequenceId,
                                                                List<String> businessUnitList, long routeNumber, Long planNumber, Long planRevision,
-                                                               String mrpRouteRev, String alternate, List<String> launchExternalTypes){
+                                                               String routingRevision, String alternate, List<String> launchExternalTypes){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        if(routeRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if(auditTrailRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", auditTrailRevision));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        if(mrpRouteRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if(routingRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
         if(alternate != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
@@ -1573,13 +1573,13 @@ public class GRouteCodeDAO extends BaseDAO{
     }
 
     public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
-                                   long planNumber, long planRevision, String mrpRouteRev, String alternate) {
+                                   long planNumber, long planRevision, String routingRevision, String alternate) {
         return getRouteCode(routeCode, businessUnitList, routingSequenceId, routeNumber, planNumber, planRevision,
-                mrpRouteRev, alternate, "A");
+                routingRevision, alternate, "A");
     }
 
     public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
-                                   long planNumber, long planRevision, String mrpRouteRev, String alternate, String rStatus) {
+                                   long planNumber, long planRevision, String routingRevision, String alternate, String rStatus) {
         if (StringHelper.isNullorEmpty(rStatus)) {
             rStatus = "A";
         }
@@ -1593,10 +1593,10 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if (!StringHelper.isNullorEmpty(routingRevision)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
         
         if (!StringHelper.isNullorEmpty(alternate)) {
@@ -1605,14 +1605,14 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
 
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "routeRev"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "auditTrailRevision"));
 //        cr.setMaxResults(1);
 
         List<GRouteCode> routeCodeObjects = queryList(GRouteCode.class, conditions, orderConditions, session, 1);
         return routeCodeObjects.size() > 0 ? routeCodeObjects.get(0) : null;
     }
 
-    //Not plan specific (ignoring mrpRouteRev here)
+    //Not plan specific (ignoring routingRevision here)
     public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
                                    long planNumber, long planRevision, String alternate ){
         Session session = sessionFactory.getCurrentSession();
@@ -1632,14 +1632,14 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
 
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "routeRev"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "auditTrailRevision"));
 
         List<GRouteCode> routeCodeObjects = queryList(GRouteCode.class, conditions, orderConditions, session, null, 1);
         return routeCodeObjects.size() > 0 ? routeCodeObjects.get(0) : null;
     }
     
-    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, 
-            long routeNumber, String mrpRouteRev, String alternate  ){
+    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId,
+            long routeNumber, String routingRevision, String alternate  ){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -1648,10 +1648,10 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if (!StringHelper.isNullorEmpty(routingRevision)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
 
         if (!StringHelper.isNullorEmpty(alternate)) {
@@ -1659,7 +1659,7 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
         }
-        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "routeRev"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "auditTrailRevision"));
 
         List<GRouteCode> routeCodeObjects = queryList(GRouteCode.class, conditions, orderConditions, session, null, 1);
         return routeCodeObjects.size() > 0 ? routeCodeObjects.get(0) : null;
@@ -1677,16 +1677,16 @@ public class GRouteCodeDAO extends BaseDAO{
         return opCodes;
     }
 
-    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long routeRev, Long routeNumber,
+    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long auditTrailRevision, Long routeNumber,
                                                                           Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision,
-                                                                          String mrpRouteRev, String alternate) {
-        return getRouteOperationStepList(routeCode, routeRev, routeNumber, routingSequenceId, businessUnit, businessUnitList, planNumber, planRevision,
-                mrpRouteRev, alternate, null);
+                                                                          String routingRevision, String alternate) {
+        return getRouteOperationStepList(routeCode, auditTrailRevision, routeNumber, routingSequenceId, businessUnit, businessUnitList, planNumber, planRevision,
+                routingRevision, alternate, null);
     }
     
-    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long routeRev, Long routeNumber, 
-            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision, 
-            String mrpRouteRev, String alternate, List<String> launchExternalTypeList) {
+    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long auditTrailRevision, Long routeNumber,
+            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision,
+            String routingRevision, String alternate, List<String> launchExternalTypeList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_ROUTE_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC, ");
@@ -1719,16 +1719,16 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" LEFT JOIN G_OPERATION_HIST ON (G_OPERATION_HIST.G_OPERATION_HIST_PK = G_ROUTE_OPERATION_STEPS.G_OPERATION_HIST_PK) ");
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_HIST.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
         sql.append(" WHERE     ( G_ROUTE_OPERATION_STEPS.ROUTE_CODE = :routeCode )  ");
-        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.AUDIT_TRAIL_REVISION = :routeRev )  ");
+        sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.AUDIT_TRAIL_REVISION = :auditTrailRevision )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER = :routeNumber )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_NUMBER = :planNumber )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_REVISION = :planRevision )  ");
-        if(mrpRouteRev == null) {
+        if(routingRevision == null) {
             sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_REVISION IS NULL )  ");
         } else {
-            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_REVISION = :mrpRouteRev )  ");
+            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_REVISION = :routingRevision )  ");
         }
         if(alternate == null) {
             sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE IS NULL )  ");
@@ -1752,7 +1752,7 @@ public class GRouteCodeDAO extends BaseDAO{
         
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("routeCode", routeCode);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("auditTrailRevision", auditTrailRevision);
         query.setParameter("routeNumber", routeNumber);
         query.setParameter("routingSequenceId", routingSequenceId);
         query.setParameter("businessUnit", businessUnit);
@@ -1761,8 +1761,8 @@ public class GRouteCodeDAO extends BaseDAO{
         if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
             query.setParameter("launchExternalTypeList", launchExternalTypeList);
         }
-        if(mrpRouteRev != null) {
-            query.setParameter("mrpRouteRev", mrpRouteRev);
+        if(routingRevision != null) {
+            query.setParameter("routingRevision", routingRevision);
         } 
         if(alternate != null) {
             query.setParameter("alternate", alternate);
@@ -1962,8 +1962,8 @@ public class GRouteCodeDAO extends BaseDAO{
         return queryList(GRouteOperationSteps.class, conditions);
     }
     
-    public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum, 
-            Long planNumber, Long planRevision, String mrpRouteRev, String alternate) {
+    public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum,
+            Long planNumber, Long planRevision, String routingRevision, String alternate) {
         StringBuilder sql = new StringBuilder(1024);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("SELECT * FROM G_ROUTE_CODE");
@@ -1977,10 +1977,10 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION = :planRevision");
-        if(StringHelper.isNullorEmpty(mrpRouteRev)) {
+        if(StringHelper.isNullorEmpty(routingRevision)) {
             sql.append(" AND       ( ROUTING_REVISION IS NULL )  ");
         } else {
-            sql.append(" AND       ( ROUTING_REVISION = :mrpRouteRev )  ");
+            sql.append(" AND       ( ROUTING_REVISION = :routingRevision )  ");
         }
         if(StringHelper.isNullorEmpty(alternate)) {
             sql.append(" AND       ( ALTERNATE IS NULL )  ");
@@ -2001,8 +2001,8 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("routingSequenceNum", routingSequenceNum);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
-            query.setParameter("mrpRouteRev", mrpRouteRev);
+        if (!StringHelper.isNullorEmpty(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
         
         if (!StringHelper.isNullorEmpty(alternate)) {
@@ -2140,7 +2140,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if( !isNull(req.getAuditTrailRevision()) && req.getAuditTrailRevision() != 0){
-            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :routeRev ");
+            sql.append(" AND rc.AUDIT_TRAIL_REVISION = :auditTrailRevision ");
         } 
         
         if(!isNull(req.getPlanNumber())){
@@ -2223,7 +2223,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if( !isNull(req.getAuditTrailRevision()) && req.getAuditTrailRevision() != 0){
-            query.setParameter("routeRev", req.getAuditTrailRevision());
+            query.setParameter("auditTrailRevision", req.getAuditTrailRevision());
         }
 
         if(!isNull(req.getPlanNumber())){
@@ -2289,7 +2289,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" OR (rc.ALTERNATE is NULL AND  gmp.ALTERNATE is NULL))\n");
         sql.append( "WHERE rc.ROUTE_CODE = :routeCode\n ");
         if(mrpRevision != null) {
-            sql.append( " AND rc.ROUTING_REVISION = :mrpRouteRev\n ");
+            sql.append( " AND rc.ROUTING_REVISION = :routingRevision\n ");
         } else {
             sql.append(" AND rc.ROUTING_REVISION is NULL");
         }
@@ -2303,7 +2303,7 @@ public class GRouteCodeDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("routeCode", routeCode);
         if(mrpRevision != null) {
-            query.setParameter("mrpRouteRev", mrpRevision);
+            query.setParameter("routingRevision", mrpRevision);
         }
         query.setParameter("businessUnit", businessUnit);
 

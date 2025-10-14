@@ -38,7 +38,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev,
+                "routingRevision":       routeData.routingRevision,
                 "ignoreRouteRev":    true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))

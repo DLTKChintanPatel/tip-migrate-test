@@ -3315,7 +3315,7 @@ public class InterfaceToTipQaDataService {
     public void createWORoutingAndOperationSteps(GWorkOrders gWorkOrder,  RoutingListDTO routeCode) throws Exception {
         gWorkOrder.setTemplateRouteCodeUsed(routeCode.getRouteCode());
         gWorkOrder.setTemplateRoutingSeqIdUsed(routeCode.getRoutingSequenceId());
-        gWorkOrder.setTemplateRouteRevUsed(routeCode.getRouteRev());
+        gWorkOrder.setTemplateRouteRevUsed(routeCode.getAuditTrailRevision());
         gWorkOrder.setTemplateRouteNumberUsed(routeCode.getRouteNumber());
         workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
     }

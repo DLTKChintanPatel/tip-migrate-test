@@ -1118,7 +1118,7 @@ public class WorkOrderService {
                     if(routeListResponseDTO.getRouteList().size() > 0) {
                         workOrderNew.setTemplateRouteCodeUsed(routeListResponseDTO.getRouteList().get(0).getRouteCode());
                         workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
-                        workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getRouteRev());
+                        workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getAuditTrailRevision());
                         workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
                         AddWoOpStepRelation(workOrderNew, false);
                     }
@@ -1350,7 +1350,7 @@ public class WorkOrderService {
         if (routeListResponseDTO.getRouteList().size() > 0) {
             workOrderNew.setTemplateRouteCodeUsed(routeListResponseDTO.getRouteList().get(0).getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
-            workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getRouteRev());
+            workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getAuditTrailRevision());
             workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
             AddWoOpStepRelation(workOrderNew, mfgPlanSpecific);
         }
