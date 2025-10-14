@@ -405,12 +405,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.enableConfirmRow = this.savedEnableConfirmRow;
        this.showConfirmRow = this.allowShowConfirmRow;
        this.showUnconfirmRow = false;
-       // CRITICAL FIX: Read stateToReturn from stateParams (Test/Inspection passes it as URL param)
-       if (this.stateParams.stateToReturn) {
-           this.domain.stateToReturn = this.stateParams.stateToReturn;
-       } else {
-           this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.tipSharedService.stateInfoService.stateInfo.previousState;
-       }
+       this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.tipSharedService.stateInfoService.stateInfo.previousState;
        this.uidLowerEnabled = false;
        this.uidUpperEnabled = false;
        this.targetRow = null;
@@ -1744,17 +1739,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( !this.massDataEntry ) {
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
                 this.domain.partList = [];
-                let params: any = {
+                let params = {
                     "serialNumber": this.stateParams.serialNum,
                     "partNumber":   this.stateParams.partNumber,
                     "businessUnit": this.userData.businessUnit
                 };
-
-                // Include workOrder if available (needed for backend service routing)
-                if (this.stateParams.workOrder) {
-                    params.workOrder = this.stateParams.workOrder;
-                }
-
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
                     if ( message ) {
@@ -1809,17 +1798,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } );
             } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
                 this.domain.partList = [];
-                let params: any = {
+                let params = {
                     "workOrder":    this.stateParams.workOrder,
                     "partNumber":   this.stateParams.partNumber,
                     "businessUnit": this.userData.businessUnit
                 };
-
-                // Include serialNumber if available (backend will route to getTraceableConfigurationByTraceability)
-                if (this.stateParams.serialNum) {
-                    params.serialNumber = this.stateParams.serialNum;
-                }
-
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
                     if ( message ) {
@@ -4944,22 +4927,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     canClickDone() {
-        return this.stateParams.stateToReturn &&
-               (this.stateParams.stateToReturn.includes("ipinspectresult") ||
-                this.stateParams.stateToReturn.includes("traceableresult") ||
-                this.stateParams.stateToReturn.includes("testinspect") ||
-                this.domain.navigatingFromTcCompletionApprovalModal);
+        return this.domain.stateToReturn.includes("ipinspectresult") || this.domain.stateToReturn.includes("traceableresult") || this.domain.navigatingFromTcCompletionApprovalModal;
     }
 
     onDoneClick() {
-        const targetState = this.stateParams.stateToReturn || this.domain.stateToReturn;
-
-        if (targetState) {
-            this.tipSharedService.uiRouter.stateService.go(targetState);
-            this.domain.navigatingFromTcCompletionApprovalModal = false;
-            this.domain.snUpperLevelFromModal = this.snUpperLevel;
-            this.domain.stateToReturn = null;
-        }
+        this.tipSharedService.uiRouter.stateService.go(this.domain.stateToReturn);
+        this.domain.navigatingFromTcCompletionApprovalModal = false;
+        this.domain.snUpperLevelFromModal = this.snUpperLevel;
+        this.domain.stateToReturn = null;
     }
 
     openUidForm (upperLevel) {
