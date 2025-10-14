@@ -1101,6 +1101,7 @@ AUDIT_STATUS=Audit Status
 AUDIT_SUMMARY=Summary
 AUDIT_TRAIL=Audit Trail
 AUDIT_TRAIL_ROUTING_HEADER_REV=Audit Trail Routing Header Revision
+AUDIT_TRAIL_REVISION=Audit Trail Revision
 AUDIT_TYPE=Audit Type
 AUDIT_TYPE_LIST=Audit Type List
 AUDIT_TYPE_TO_COMMON_RELATION=Audit Type to Common Relation
