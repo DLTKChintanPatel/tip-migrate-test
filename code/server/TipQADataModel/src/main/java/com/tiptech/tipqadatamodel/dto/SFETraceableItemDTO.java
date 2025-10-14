@@ -53,7 +53,6 @@ public class SFETraceableItemDTO {
     private String project;
     private Long orderQty;
     private String templateRouterCodeUsed;
-    private Long templateRouteRevUsed;
     private String planner;
     @JsonSerialize( using = JsonDateSerializer.class )
     @JsonDeserialize( using = JsonDateDeserializer.class )
@@ -66,7 +65,7 @@ public class SFETraceableItemDTO {
     private String traceCode;
     private String partIsOnHold;
     private String partDesc;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private Long workOrderNoteMtsn;
     private Long templateRoutingSeqIdUsed;
     private String rStatus;
@@ -319,14 +318,6 @@ public class SFETraceableItemDTO {
         this.templateRouterCodeUsed = templateRouterCodeUsed;
     }
 
-    public Long getTemplateRouteRevUsed () {
-        return templateRouteRevUsed;
-    }
-
-    public void setTemplateRouteRevUsed ( Long templateRouteRevUsed ) {
-        this.templateRouteRevUsed = templateRouteRevUsed;
-    }
-
     public String getPlanner () {
         return planner;
     }
@@ -423,12 +414,12 @@ public class SFETraceableItemDTO {
         this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
     }
 
-    public Long getRouteRev () {
-        return routeRev;
+    public Long getAuditTrailRevision () {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev ( Long routeRev ) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision ( Long auditTrailRevision ) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getRStatus () {

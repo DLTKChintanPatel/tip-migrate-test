@@ -508,7 +508,7 @@ public class AuditTrailService {
                 "totalRunHours",
                 "mfgPercentageCmplt",
                 "stepQty",
-                "routeRev"
+                "auditTrailRevision"
         );
         List<AuditTrailColumnDTO> columnDtos = allColumns.stream().map(columnName -> {
                     AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();

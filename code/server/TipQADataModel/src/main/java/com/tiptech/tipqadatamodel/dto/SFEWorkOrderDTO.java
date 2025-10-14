@@ -57,17 +57,15 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String fracasIdentifier;
     private String workSupervisor;
     private String templateRouterCodeUsed;
-    private Long templateRouteRevUsed;
     private Long templateRouteNumberUsed;
-    private String woRoutingTemplate;
-    private Long woRoutingTemplateRev;
-    private long routeRev;
+    private String woTemplateRouteCode;
+    private long auditTrailRevision;
     private String whoModifiedRouting;
     @JsonSerialize( using = UTCDateSerializer.class )
     @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModifiedRouting;
     private String routingFromHost;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String repairNumber;
     private String hostOrganization;
     private String businessUnit;
@@ -367,14 +365,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.templateRouterCodeUsed = templateRouterCodeUsed;
     }
 
-    public Long getTemplateRouteRevUsed () {
-        return templateRouteRevUsed;
-    }
-
-    public void setTemplateRouteRevUsed ( Long templateRouteRevUsed ) {
-        this.templateRouteRevUsed = templateRouteRevUsed;
-    }
-
     public Long getTemplateRouteNumberUsed () {
         return templateRouteNumberUsed;
     }
@@ -383,28 +373,20 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
-    public String getWoRoutingTemplate () {
-        return woRoutingTemplate;
+    public String getWoTemplateRouteCode () {
+        return woTemplateRouteCode;
     }
 
-    public void setWoRoutingTemplate ( String woRoutingTemplate ) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    public void setWoTemplateRouteCode ( String woTemplateRouteCode ) {
+        this.woTemplateRouteCode = woTemplateRouteCode;
     }
 
-    public Long getWoRoutingTemplateRev () {
-        return woRoutingTemplateRev;
+    public long getAuditTrailRevision () {
+        return auditTrailRevision;
     }
 
-    public void setWoRoutingTemplateRev ( Long woRoutingTemplateRev ) {
-        this.woRoutingTemplateRev = woRoutingTemplateRev;
-    }
-
-    public long getRouteRev () {
-        return routeRev;
-    }
-
-    public void setRouteRev ( long routeRev ) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision ( long auditTrailRevision ) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getWhoModifiedRouting () {
@@ -431,12 +413,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.routingFromHost = routingFromHost;
     }
 
-    public String getMrpRouteRev () {
-        return mrpRouteRev;
+    public String getRoutingRevision () {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev ( String mrpRouteRev ) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision ( String routingRevision ) {
+        this.routingRevision = routingRevision;
     }
 
     public String getRepairNumber () {

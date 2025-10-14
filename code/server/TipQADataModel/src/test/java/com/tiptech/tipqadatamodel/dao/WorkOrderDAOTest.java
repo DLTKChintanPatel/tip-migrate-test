@@ -63,30 +63,30 @@ class WorkOrderDAOTest extends BaseDAOTest {
     }
 
     @Nested
-    @DisplayName("Route Revision Tests")
-    class RouteRevisionTests {
+    @DisplayName("Audit Trail Revision Tests")
+    class AuditTrailRevisionTests {
 
         @Test
-        @DisplayName("should get maximum route revision for work order")
-        void shouldGetMaxGWoOpStepsRouteRev() {
+        @DisplayName("should get maximum audit trail revision for work order")
+        void shouldGetMaxGWoOpStepsAuditTrailRevision() {
             // Arrange
             String workOrder = "WO123";
             String businessUnit = "TEST_BU";
-            BigDecimal expectedRouteRev = new BigDecimal(5);
-            
+            BigDecimal expectedAuditTrailRevision = new BigDecimal(5);
+
             // Reset the mock for this specific test
             reset(nativeQuery);
             when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
-            when(nativeQuery.uniqueResult()).thenReturn(expectedRouteRev);
+            when(nativeQuery.uniqueResult()).thenReturn(expectedAuditTrailRevision);
 
             // Act
-            Long result = workOrderDAO.getMaxGWoOpStepsRouteRev(session, workOrder, businessUnit);
+            Long result = workOrderDAO.getMaxGWoOpStepsAuditTrailRevision(session, workOrder, businessUnit);
 
             // Assert
             assertThat(result).isEqualTo(5L);
             verify(session).createNativeQuery(argThat(sql -> {
                 String sqlStr = sql.toString();
-                return sqlStr.contains("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS") &&
+                return sqlStr.contains("select max(AUDIT_TRAIL_REVISION) from G_WORK_ORDER_OPERATION_STEPS") &&
                        sqlStr.contains("WORK_ORDER = :WORK_ORDER") &&
                        sqlStr.contains("BUSINESS_UNIT = :BUSINESS_UNIT");
             }));
@@ -95,8 +95,8 @@ class WorkOrderDAOTest extends BaseDAOTest {
         }
 
         @Test
-        @DisplayName("should return null when no route revision found")
-        void shouldReturnNullWhenNoRouteRevisionFound() {
+        @DisplayName("should return null when no audit trail revision found")
+        void shouldReturnNullWhenNoAuditTrailRevisionFound() {
             // Arrange
             String workOrder = "NONEXISTENT_WO";
             String businessUnit = "TEST_BU";
@@ -306,14 +306,14 @@ class WorkOrderDAOTest extends BaseDAOTest {
             String workOrder = "WO123";
             String businessUnit = "TEST_BU";
             List<String> businessUnitList = Arrays.asList("TEST_BU", "OTHER_BU");
-            long routeRev = 1L;
+            long auditTrailRevision = 1L;
             boolean allowQueryLbu = true;
 
             when(nativeQuery.list()).thenReturn(Arrays.asList());
 
             // Act
             WorkOrderOperationsListResponseDTO result = workOrderDAO.getWorkOrderOperationsList(
-                workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu);
+                workOrder, businessUnit, businessUnitList, auditTrailRevision, allowQueryLbu);
 
             // Assert
             assertThat(result).isNotNull();
@@ -321,18 +321,18 @@ class WorkOrderDAOTest extends BaseDAOTest {
         }
 
         @Test
-        @DisplayName("should get work order operations list with route revision")
-        void shouldGetWorkOrderOperationsListWithRouteRev() {
+        @DisplayName("should get work order operations list with audit trail revision")
+        void shouldGetWorkOrderOperationsListWithAuditTrailRevision() {
             // Arrange
             String workOrder = "WO123";
-            long routeRev = 2L;
+            long auditTrailRevision = 2L;
             List<String> buList = Arrays.asList("TEST_BU");
 
             when(nativeQuery.list()).thenReturn(Arrays.asList());
 
             // Act
             List<WorkOrderOperationStepDTO> result = workOrderDAO.getWorkOrderOperationsList(
-                workOrder, routeRev, buList);
+                workOrder, auditTrailRevision, buList);
 
             // Assert
             assertThat(result).isNotNull();
@@ -455,14 +455,14 @@ class WorkOrderDAOTest extends BaseDAOTest {
             String businessUnit = "TEST_BU";
             String serialNumber = "SN123";
             String workCenter = "WC001";
-            long routeRev = 1L;
+            long auditTrailRevision = 1L;
             List<String> buList = Arrays.asList("TEST_BU", "OTHER_BU");
 
             when(nativeQuery.list()).thenReturn(Arrays.asList());
 
             // Act
             List<WorkOrderTravelerDetailReportDTO> result = workOrderDAO.getWorkOrderTravelerDetailRepor(
-                workOrder, businessUnit, serialNumber, workCenter, routeRev, buList);
+                workOrder, businessUnit, serialNumber, workCenter, auditTrailRevision, buList);
 
             // Assert
             assertThat(result).isNotNull();
@@ -532,7 +532,7 @@ class WorkOrderDAOTest extends BaseDAOTest {
         data[0] = "WO123"; // WORK_ORDER
         data[1] = 1L; // STEP_SN
         data[2] = 1L; // GROUP_ID
-        data[3] = 1L; // ROUTE_REV
+        data[3] = 1L; // AUDIT_TRAIL_REVISION
         data[4] = "OP001"; // OPERATION_CODE
         data[5] = 1L; // STEP_ORDER
         data[6] = "N"; // ALT_OPERATION

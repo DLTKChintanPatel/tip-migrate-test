@@ -33,7 +33,6 @@ public class GWorkOrdersAudit extends DomainBase{
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date schCompleteDate;
     private String templateRouteCodeUsed;
-    private Long templateRouteRevUsed;
     private String customerId;
     private Long woPriority;
     private BigDecimal woOffset;
@@ -50,14 +49,13 @@ public class GWorkOrdersAudit extends DomainBase{
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
-    private String woRoutingTemplate;
-    private Long woRoutingTemplateRev;
+    private String routingRevision;
+    private String woTemplateRouteCode;
     private String whoModifiedRouting;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModifiedRouting;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private String routingFromHost;
     private String acctClassCode;
     private BigDecimal totalIncurredCost;
@@ -170,10 +168,6 @@ public class GWorkOrdersAudit extends DomainBase{
         this.templateRouteCodeUsed = templateRouteCodeUsed;
     }
 
-    public void setTemplateRouteRevUsed(Long templateRouteRevUsed) {
-        this.templateRouteRevUsed = templateRouteRevUsed;
-    }
-
     public void setCustomerId(String customerId) {
         this.customerId = customerId;
     }
@@ -230,16 +224,12 @@ public class GWorkOrdersAudit extends DomainBase{
         this.workSupervisor = workSupervisor;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
-    }
-
-    public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
-        this.woRoutingTemplateRev = woRoutingTemplateRev;
+    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
+        this.woTemplateRouteCode = woTemplateRouteCode;
     }
 
     public void setWhoModifiedRouting(String whoModifiedRouting) {
@@ -250,8 +240,8 @@ public class GWorkOrdersAudit extends DomainBase{
         this.dateModifiedRouting = dateModifiedRouting;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public void setRoutingFromHost(String routingFromHost) {
@@ -414,10 +404,6 @@ public class GWorkOrdersAudit extends DomainBase{
         return templateRouteCodeUsed;
     }
 
-    public Long getTemplateRouteRevUsed() {
-        return templateRouteRevUsed;
-    }
-
     public String getCustomerId() {
         return customerId;
     }
@@ -474,16 +460,12 @@ public class GWorkOrdersAudit extends DomainBase{
         return workSupervisor;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
-    }
-
-    public Long getWoRoutingTemplateRev() {
-        return woRoutingTemplateRev;
+    public String getWoTemplateRouteCode() {
+        return woTemplateRouteCode;
     }
 
     public String getWhoModifiedRouting() {
@@ -494,8 +476,8 @@ public class GWorkOrdersAudit extends DomainBase{
         return dateModifiedRouting;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
     public String getRoutingFromHost() {
@@ -755,7 +737,6 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", RStatus='" + RStatus + '\'' +
                 ", schCompleteDate=" + schCompleteDate +
                 ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
-                ", templateRouteRevUsed=" + templateRouteRevUsed +
                 ", customerId='" + customerId + '\'' +
                 ", woPriority=" + woPriority +
                 ", woOffset=" + woOffset +
@@ -770,12 +751,11 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
-                ", woRoutingTemplateRev=" + woRoutingTemplateRev +
+                ", routingRevision='" + routingRevision + '\'' +
+                ", woTemplateRouteCode='" + woTemplateRouteCode + '\'' +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", routingFromHost='" + routingFromHost + '\'' +
                 ", acctClassCode='" + acctClassCode + '\'' +
                 ", totalIncurredCost=" + totalIncurredCost +

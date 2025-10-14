@@ -9,7 +9,7 @@ import java.util.List;
 public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private Long planNumber;
     private Long planRevision;
-    private String mrpRouteRev;
+    private String routingRevision;
     private Long specInstSn;
     private String operationCode;
     private GRouteCode routeCode;
@@ -33,12 +33,12 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
         return (planRevision != null ? planRevision : 0L);
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public void setPlanRevision(Long planRevision) {
@@ -146,7 +146,7 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
         return "MfgPlanApplyRoutingStepsRequestDTO{" +
                 "planNumber=" + planNumber +
                 ", planRevision=" + planRevision +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +
                 ", specInstSn=" + specInstSn +
                 ", operationCode='" + operationCode + '\'' +
                 ", routeCode=" + routeCode +

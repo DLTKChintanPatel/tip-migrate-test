@@ -6,7 +6,7 @@ public class PageHeaderInfoMfgPlanReportDTO {
     private long planRev;
     private String partNum;
     private String partRev;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String alternate;
     private String routeCode;
     private long routeNumber;
@@ -43,12 +43,12 @@ public class PageHeaderInfoMfgPlanReportDTO {
         this.partRev = partRev;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

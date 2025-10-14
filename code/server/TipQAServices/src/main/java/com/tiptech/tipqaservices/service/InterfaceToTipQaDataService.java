@@ -3124,8 +3124,8 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-        Long routeRev = gWorkOrder.getRouteRev();
-        gWorkOrder.setRouteRev(routeRev == null ? 1L : routeRev + 1L);
+        Long auditTrailRevision = gWorkOrder.getAuditTrailRevision();
+        gWorkOrder.setAuditTrailRevision(auditTrailRevision == null ? 1L : auditTrailRevision + 1L);
     }
 
     private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, List<String> workOrderUpdateList) throws Exception {
@@ -3213,15 +3213,15 @@ public class InterfaceToTipQaDataService {
                          "routing and steps",
                         logs);
                     populateWorkOrderRoutingInfoFromStage(gWorkOrder, stgWorkOrderRouteHeader);
-                    //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder
+                    //String routingRevision = gRouteCodeDAO.getMaxRoutingRevision(gWorkOrder.getWorkOrder(), gWorkOrder
                     // .getBusinessUnit());
-                    //gWorkOrder.setRoutingRevision(mrpRouteRev);
+                    //gWorkOrder.setRoutingRevision(routingRevision);
 
                     try {
                         gWorkOrder.setWorkOrderRevision(gWorkOrder.getWorkOrderRevision() + 1L);
                         workOrderDAO.saveGWorkOrders(gWorkOrder);
                         gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(),
-                                gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                                gWorkOrder.getBusinessUnit(), gWorkOrder.getAuditTrailRevision());
                         saveResult = true;
                     } catch (Exception e) {
                         saveResult = false;

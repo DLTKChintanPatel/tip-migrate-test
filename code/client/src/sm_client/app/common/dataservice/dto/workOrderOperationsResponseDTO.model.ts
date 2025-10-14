@@ -5,7 +5,7 @@ export interface WorkOrderOperationsResponseDTO {
     workOrder?: string;
     stepSn?: number;
     groupId?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;
     operationCode?: string;
     stepOrder?: number;
     altOperation?: string;

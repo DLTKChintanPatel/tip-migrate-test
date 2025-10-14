@@ -22,9 +22,9 @@
         <comment>The Login ID or the Approval Group that needs to approve the document.</comment>
       </column>
     </property>
-    <property name="routeRev" type="long">
-      <column name="ROUTE_REV" not-null="true" precision="10" scale="0">
-        <comment>Route Revision: Routing Revision for that part number.</comment>
+    <property name="auditTrailRevision" type="long">
+      <column name="AUDIT_TRAIL_REVISION" not-null="true" precision="10" scale="0">
+        <comment>Audit Trail Revision: Routing Revision for that part number.</comment>
       </column>
     </property>
     <property name="operationCode" type="string">
@@ -231,7 +231,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_WORK_ORDER_OPERATION_STEPS2" ON "G_WORK_ORDER_OPERATION_STEPS" ("WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTE_REV", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "G_WORK_ORDER_OPERATION_STEPS2" ON "G_WORK_ORDER_OPERATION_STEPS" ("WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "AUDIT_TRAIL_REVISION", "BUSINESS_UNIT") 
     </create>
     <drop></drop>
   </database-object>
@@ -260,7 +260,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS6" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "STEP_ORDER_DESC", "ROUTE_REV")
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS6" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "STEP_ORDER_DESC", "AUDIT_TRAIL_REVISION")
     </create>
     <drop></drop>
   </database-object>

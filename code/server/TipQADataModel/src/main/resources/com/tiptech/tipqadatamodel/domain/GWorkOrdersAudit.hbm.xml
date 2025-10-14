@@ -67,9 +67,6 @@
         <property name="templateRouteCodeUsed" type="string">
             <column length="50" name="TEMPLATE_ROUTE_CODE_USED"/>
         </property>
-        <property name="templateRouteRevUsed" type="java.lang.Long">
-            <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
-        </property>
         <property name="customerId" type="string">
             <column length="30" name="CUSTOMER_ID">
                 <comment>Customer Code : Customer Code developed and used by the Software Vendor</comment>
@@ -140,14 +137,11 @@
                     IP and CH.</comment>
             </column>
         </property>
-        <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
+        <property name="routingRevision" type="string">
+            <column length="20" name="ROUTING_REVISION"/>
         </property>
-        <property name="woRoutingTemplate" type="string">
-            <column length="50" name="WO_ROUTING_TEMPLATE"/>
-        </property>
-        <property name="woRoutingTemplateRev" type="java.lang.Long">
-            <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>
+        <property name="woTemplateRouteCode" type="string">
+            <column length="50" name="WO_TEMPLATE_ROUTE_CODE"/>
         </property>
         <property name="whoModifiedRouting" type="string">
             <column length="8" name="WHO_MODIFIED_ROUTING"/>
@@ -155,9 +149,9 @@
         <property name="dateModifiedRouting" type="timestamp">
             <column length="7" name="DATE_MODIFIED_ROUTING"/>
         </property>
-        <property name="routeRev" type="java.lang.Long">
-            <column name="ROUTE_REV" precision="10" scale="0">
-                <comment>Route Revision: Routing Revision for that part number.</comment>
+        <property name="auditTrailRevision" type="java.lang.Long">
+            <column name="AUDIT_TRAIL_REVISION" precision="10" scale="0">
+                <comment>Audit Trail Revision: Routing Revision for that part number.</comment>
             </column>
         </property>
         <property name="routingFromHost" type="string">

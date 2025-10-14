@@ -11,7 +11,7 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     private String routeCode;
     private String routeDesc;
     private String whoModified;
-    private long routeRev;
+    private long auditTrailRevision;
     private Date dateModified;
     private String businessUnit;
     private String ncnumber;
@@ -54,12 +54,12 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
         this.whoModified = whoModified;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public Date getDateModified() {

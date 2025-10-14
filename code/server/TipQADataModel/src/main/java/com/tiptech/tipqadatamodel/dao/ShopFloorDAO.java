@@ -1038,7 +1038,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getMrpRouteRev())){
-            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev \n");
+            sql.append("        AND A.MRP_ROUTE_REV = :routingRevision \n");
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1096,7 +1096,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getMrpRouteRev())){
-            query.setParameter("mrpRouteRev", request.getMrpRouteRev());
+            query.setParameter("routingRevision", request.getMrpRouteRev());
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1268,7 +1268,7 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
         if (!isNullorEmpty(req.getMrpRouteRev())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getMrpRouteRev()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -1379,7 +1379,7 @@ public class ShopFloorDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
         if (!isNullorEmpty(req.getMrpRouteRev())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getMrpRouteRev()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -3122,7 +3122,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getMrpRouteRev())){
-            predicates.add(builder.equal(root.get("mrpRouteRev"), request.getMrpRouteRev()));
+            predicates.add(builder.equal(root.get("routingRevision"), request.getMrpRouteRev()));
         }
 
         if(!isNullorEmpty(request.getAlternate())){

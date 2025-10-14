@@ -14,7 +14,7 @@ public class FindFormGWorkOrderOperationStepsDTO {
     private BigDecimal stepQty;
 
     //additional fields
-    private long routeRev;
+    private long auditTrailRevision;
     private String operationStatus;
     private Long GOperationHistPk;
 
@@ -28,7 +28,7 @@ public class FindFormGWorkOrderOperationStepsDTO {
         this.operationCode = (String) element[i++];
         this.operationDesc = (String) element[i++];
         this.businessUnit = (String) element[i++];
-        this.routeRev = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
+        this.auditTrailRevision = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
         this.workOrder = (String) element[i++];
         this.operationStatus = (String) element[i++];
         this.GOperationHistPk = element[i] == null ? null : ((Number) element[i]).longValue(); i++;
@@ -83,12 +83,12 @@ public class FindFormGWorkOrderOperationStepsDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getOperationStatus() {

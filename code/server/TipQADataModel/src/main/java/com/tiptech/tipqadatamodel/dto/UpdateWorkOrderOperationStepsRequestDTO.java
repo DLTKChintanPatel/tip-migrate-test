@@ -20,7 +20,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     private String whoModifiedStep;
     private long stepOrder;
     private long stepOrderSub;
-    private long routeRev;
+    private long auditTrailRevision;
     private Long mfgQty;
     private String partNumber;
     private String partRevision;
@@ -46,14 +46,14 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
     }
 
     public UpdateWorkOrderOperationStepsRequestDTO(String workOrder, String operationStatus, String operationCode, String whoModifiedStep,
-                                                   long stepOrder, long stepOrderSub, long routeRev, String partNumber, String altOperation, String businessUnit) {
+                                                   long stepOrder, long stepOrderSub, long auditTrailRevision, String partNumber, String altOperation, String businessUnit) {
         this.workOrder = workOrder;
         this.operationStatus = operationStatus;
         this.operationCode = operationCode;
         this.whoModifiedStep = whoModifiedStep;
         this.stepOrder = stepOrder;
         this.stepOrderSub = stepOrderSub;
-        this.routeRev = routeRev;
+        this.auditTrailRevision = auditTrailRevision;
         this.partNumber = partNumber;
         this.altOperation = altOperation;
         this.setBusinessUnit(businessUnit);
@@ -99,12 +99,12 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
         this.stepOrderSub = stepOrderSub;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public Long getMfgQty() {
@@ -280,7 +280,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO{
                 ", whoModifiedStep='" + whoModifiedStep + '\'' +
                 ", stepOrder=" + stepOrder +
                 ", stepOrderSub=" + stepOrderSub +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", mfgQty=" + mfgQty +
                 ", partNumber='" + partNumber + '\'' +
                 ", partRevision='" + partRevision + '\'' +

@@ -2754,7 +2754,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         stgRouting.setRouteCode(Objects.toString(queryResult[3], null));
                         stgRouting.setRouteDesc(Objects.toString(queryResult[4], null));
-                        stgRouting.setMrpRouteRev(Objects.toString(queryResult[5], null));
+                        stgRouting.setRoutingRevision(Objects.toString(queryResult[5], null));
                         stgRouting.setRouteType(Objects.toString(queryResult[6], null));
                         stgRouting.setRouteReleased(Objects.toString(queryResult[7], null));
                         stgRouting.setRouteNumber((queryResult[8] != null)? ((Number)queryResult[8]).longValue() : 1L);

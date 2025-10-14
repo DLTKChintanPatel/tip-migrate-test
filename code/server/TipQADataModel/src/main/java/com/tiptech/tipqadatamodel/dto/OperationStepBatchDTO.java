@@ -31,7 +31,7 @@ public class OperationStepBatchDTO {
     private long gOperationPk;
     private long opcodeRevision;
     private String businessUnit;
-    private long routeRev;
+    private long auditTrailRevision;
     private String opControlManufacturing;
     private String launchExternalType;
     private String allowProcessPreReleaseTcm; //op
@@ -230,12 +230,12 @@ public class OperationStepBatchDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public long getRevision() {

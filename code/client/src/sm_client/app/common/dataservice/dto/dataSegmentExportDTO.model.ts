@@ -3,7 +3,7 @@ export interface DataSegmentExportDTO {
     workOrder?: string;
     partNumber?: string;
     partRev?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     alternate?: string;
     stepOrder?: number;
     stepOrderSub?: number;

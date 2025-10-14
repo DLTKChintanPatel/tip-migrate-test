@@ -2551,7 +2551,7 @@ public class ManufacturingPlanService {
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
                     //TODO:From Host
                     
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());
+                    workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -2578,7 +2578,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);
-                        workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                        workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         if ("Y".equals(workOrderOperationSteps.getAltOperation())) {
                             workOrderOperationSteps.setOperationStatus("A");
@@ -3017,9 +3017,9 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
-        findWorkOrderReqDto.setMrpRouteRev(plan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
+        findWorkOrderReqDto.setRoutingRevision(plan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
         findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
-        findWorkOrderReqDto.setCheckMrpRouteRev(true);
+        findWorkOrderReqDto.setCheckRoutingRevision(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
         return findWorkOrderReqDto;
     }
@@ -3066,13 +3066,13 @@ public class ManufacturingPlanService {
                 workOrder.setAlternate(plan.getAlternate());
                 workOrder.setPlanApprovalStatus("APPROVED");
                 workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + (increment ? 1 : 0));
-                workOrder.setRouteRev(!isNull(workOrder.getRouteRev()) ? (workOrder.getRouteRev() + (increment ? 1L : 0L)) : 1L);
+                workOrder.setAuditTrailRevision(!isNull(workOrder.getAuditTrailRevision()) ? (workOrder.getAuditTrailRevision() + (increment ? 1L : 0L)) : 1L);
 
                 workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                 workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                 workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
+                workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
                 workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                 workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                 workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -3109,7 +3109,7 @@ public class ManufacturingPlanService {
                     } else {
                         workOrderOperationSteps.setOperationStatus("W");
                     }
-                    workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                    workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     workOrderOperationSteps.setMfgPercentageCmplt(0L);
@@ -3334,9 +3334,9 @@ public class ManufacturingPlanService {
                          gPlanAppr.setItemValue(String.valueOf(gWorkOrderResponse.getWorkOrder()));
                          response.setgWorkOrderResponse(gWorkOrderResponse);
                          
-                         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
-                                businessUnitList, 
-                                gWorkOrderResponse.getRouteRev(),
+                         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(),
+                                businessUnitList,
+                                gWorkOrderResponse.getAuditTrailRevision(),
                                  true);
                          if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
@@ -3346,7 +3346,7 @@ public class ManufacturingPlanService {
                             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                                 gWorkOrderOperationStepses.forEach(element -> {
                                         element.setPlanApprovalStatus("WAITING");
-                                        element.setRouteRev(gWorkOrderResponse.getRouteRev());
+                                        element.setAuditTrailRevision(gWorkOrderResponse.getAuditTrailRevision());
                                         element.setDateModifiedStep(gWorkOrderResponse.getDateModifiedRouting());
                                         element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
                                     }
@@ -3573,13 +3573,13 @@ public class ManufacturingPlanService {
                                     workOrderDAO.getGWorkOrder(session, request.getItemValue(), businessUnitList);
                             long changeEventNum = gWorkOrders.getChangeEventNum();
                             gWorkOrders.setChangeEventNum(changeEventNum - 1);
-                            long routeRev = gWorkOrders.getRouteRev();
-                            Long newRouteRev = workOrderDAO.getMaxGWoOpStepsRouteRev(session, request.getItemValue(), gWorkOrders.getBusinessUnit());
-                            if(isNull(newRouteRev) || newRouteRev < routeRev) {
-                                newRouteRev = routeRev;
+                            long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
+                            Long newAuditTrailRevision = workOrderDAO.getMaxGWoOpStepsAuditTrailRevision(session, request.getItemValue(), gWorkOrders.getBusinessUnit());
+                            if(isNull(newAuditTrailRevision) || newAuditTrailRevision < auditTrailRevision) {
+                                newAuditTrailRevision = auditTrailRevision;
                             }
-                            newRouteRev++;
-                            gWorkOrders.setRouteRev(newRouteRev);
+                            newAuditTrailRevision++;
+                            gWorkOrders.setAuditTrailRevision(newAuditTrailRevision);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
                             gWorkOrders.setHoldStepOrder(null);
@@ -3603,7 +3603,7 @@ public class ManufacturingPlanService {
                                 childWO.setPlanApprovalStatus("APPROVED");
                                 childWO.setHoldStepOrder(null);
                                 childWO.setHoldStepOrderSub(null);
-                                childWO.setRouteRev(childWO.getRouteRev() + 1);
+                                childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
                                 childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
                                 childWO.setWhoModifiedRouting(userInfo.getLoginId());
                                 childWO.setDateModifiedRouting(now);
@@ -3641,7 +3641,7 @@ public class ManufacturingPlanService {
                                 if(isNull(found)) {
                                     filteredOperationSteps.add(record);
                                 } else {
-                                    if(found.getRouteRev() < record.getRouteRev()) {
+                                    if(found.getAuditTrailRevision() < record.getAuditTrailRevision()) {
                                         filteredOperationSteps.remove(found);
                                         filteredOperationSteps.add(record);
                                     }
@@ -4367,7 +4367,7 @@ public class ManufacturingPlanService {
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
+                    workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -4393,7 +4393,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);
-                        workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                        workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         if("Y".equals(workOrderOperationSteps.getAltOperation())) {
                             workOrderOperationSteps.setOperationStatus("A");
@@ -5211,13 +5211,13 @@ public class ManufacturingPlanService {
         List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
-                workOrder.getRouteRev());
+                workOrder.getAuditTrailRevision());
         List<GWorkOrderOperationSteps> allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
-                businessUnitList, workOrder.getRouteRev(), false);
+                businessUnitList, workOrder.getAuditTrailRevision(), false);
 
         Date now = dateUtils.getCurrentUTCDate();
 
-        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+        workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
         workOrder.setDateModifiedRouting(now);
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
@@ -5283,7 +5283,7 @@ public class ManufacturingPlanService {
 
             newStep.setWhoModifiedStep(userInfo.getLoginId());
             newStep.setDateModifiedStep(now);
-            newStep.setRouteRev(workOrder.getRouteRev());
+            newStep.setAuditTrailRevision(workOrder.getAuditTrailRevision());
             newStep.setChangeEventNum(workOrder.getChangeEventNum());
             newStep.setStepSn(0L);
 
@@ -5514,7 +5514,7 @@ public class ManufacturingPlanService {
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(toPlan.getPartNumber());
             instruction.setPartRevision(toPlan.getPartRevision());
-            instruction.setMrpRouteRev(toPlan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
+            instruction.setRoutingRevision(toPlan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
             instruction.setAlternate(toPlan.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
@@ -5608,7 +5608,7 @@ public class ManufacturingPlanService {
         List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
-                workOrder.getRouteRev());
+                workOrder.getAuditTrailRevision());
         for(GWorkOrderOperationSteps oldStep : oldWoSteps) {
             String opStepKey = oldStep.getOperationCode() + oldStep.getStepOrder() + oldStep.getStepOrderSub();
             opStepToGroupIdMap.put(opStepKey, oldStep.getGroupId());
@@ -5708,7 +5708,7 @@ public class ManufacturingPlanService {
             childWO.setPlanApprovalStatus("APPROVED");
             childWO.setDateModifiedRouting(now);
             childWO.setChangeEventParentWorkOrder(null);
-            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
             childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
             childWO.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
             childWO.setHoldStepOrder(null);
@@ -5737,7 +5737,7 @@ public class ManufacturingPlanService {
                 copyProperties(parentOpStep, updatedChildOpStep);
                 updatedChildOpStep.setWorkOrder(childWO.getWorkOrder());
                 updatedChildOpStep.setBusinessUnit(childWO.getBusinessUnit());
-                updatedChildOpStep.setRouteRev(childWO.getRouteRev());
+                updatedChildOpStep.setAuditTrailRevision(childWO.getAuditTrailRevision());
                 updatedChildOpStep.setChangeEventNum(childWO.getChangeEventNum());
                 updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
                 updatedChildOpStep.setDateModifiedStep(now);
@@ -5819,8 +5819,8 @@ public class ManufacturingPlanService {
         mfgPlanPageHeaderInfo.setPlanRev(manufacturingPlan.getPlanRevision());
         mfgPlanPageHeaderInfo.setPartNum(manufacturingPlan.getPartNumber());
         mfgPlanPageHeaderInfo.setPartRev(manufacturingPlan.getPartRevision());
-       // mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
-        mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getRoutingRevision());
+       // mfgPlanPageHeaderInfo.setRoutingRevision(manufacturingPlan.getRoutingRevision());
+        mfgPlanPageHeaderInfo.setRoutingRevision(manufacturingPlan.getRoutingRevision());
         mfgPlanPageHeaderInfo.setAlternate(manufacturingPlan.getAlternate() != null ? manufacturingPlan.getAlternate() : "");
         mfgPlanPageHeaderInfo.setRouteCode(manufacturingPlan.getRouteCode());
         mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber()); // it is the route number of mfg plan not route code
@@ -6141,7 +6141,7 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(gWorkOrders.getBusinessUnit());
         List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder = getOpStepsOfLastApprovedWorkOrder(gWorkOrders, businessUnitList);
         List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(),
-                businessUnitList, gWorkOrders.getRouteRev());
+                businessUnitList, gWorkOrders.getAuditTrailRevision());
         checkAndIncreaseWorkOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
         checkAndDecreaseWordOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
     }
@@ -6169,8 +6169,8 @@ public class ManufacturingPlanService {
         if (approvedWorkOrderAudits.isEmpty() || approvedWorkOrderAudits.size() < 2) {
             return new ArrayList<>();
         }
-        long routeRevOfLastApprovedWorkOrder = approvedWorkOrderAudits.get(1).getRouteRev();
-        return workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(), businessUnitList, routeRevOfLastApprovedWorkOrder);
+        long auditTrailRevisionOfLastApprovedWorkOrder = approvedWorkOrderAudits.get(1).getAuditTrailRevision();
+        return workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(), businessUnitList, auditTrailRevisionOfLastApprovedWorkOrder);
     }
 
     public List<WoOpStepResultDTO> checkAndGetOpStepListForCallBoardIncrement(List<WoOpStepResultDTO> newAddedInspectionOpSteps, List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder) {

@@ -1994,7 +1994,7 @@ public class WorkOrderService {
             throw new IllegalArgumentException(objToString(req, WorkOrderCompleteRequest.class));
         }
         String defaultScrapOperation;
-        Long routeRev;
+        Long auditTrailRevision;
         BigDecimal orderQty;
         GBusinessUnit gBusinessUnit;
         GItemMaster gItemMaster;
@@ -2016,14 +2016,14 @@ public class WorkOrderService {
         if(gWorkOrders == null) {
             gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
         }
-        routeRev = gWorkOrders.getRouteRev();
+        auditTrailRevision = gWorkOrders.getAuditTrailRevision();
         orderQty = gWorkOrders.getOrderQty();
 
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
         if (!isBeforeCompletingStepOrder) {
-            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(req.getOrderNum(), req.getBusinessUnit(), auditTrailRevision);
         } else {
-            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+            gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), auditTrailRevision);
         }
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
@@ -2148,8 +2148,8 @@ public class WorkOrderService {
 
         // Check for Routed Operations do not have full Order Quantity completed
 
-        if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
-            logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
+        if(prvntWoCloseRoutedQty && (auditTrailRevision > 0) && !isBeforeCompletingStepOrder) {
+            logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + auditTrailRevision);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
 

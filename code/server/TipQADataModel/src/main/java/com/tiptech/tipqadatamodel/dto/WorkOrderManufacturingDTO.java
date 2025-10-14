@@ -14,7 +14,7 @@ public class WorkOrderManufacturingDTO {
     private String alternate;
     private String planApprovalStatus;
     private String priorPlanOnHold;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String message;
 
     public WorkOrderManufacturingDTO() {
@@ -26,7 +26,7 @@ public class WorkOrderManufacturingDTO {
 
     @Override
     public String toString() {
-        return "WorkOrderManufacturingDTO{" + "planNumber=" + getPlanNumber() + ", planRevision=" + getPlanRevision() + ", alternate=" + getAlternate() + ", planApprovalStatus=" + getPlanApprovalStatus() + ", priorPlanOnHold=" + getPriorPlanOnHold() + ", mrpRouteRev=" + getMrpRouteRev() + ", message=" + getMessage() + '}';
+        return "WorkOrderManufacturingDTO{" + "planNumber=" + getPlanNumber() + ", planRevision=" + getPlanRevision() + ", alternate=" + getAlternate() + ", planApprovalStatus=" + getPlanApprovalStatus() + ", priorPlanOnHold=" + getPriorPlanOnHold() + ", routingRevision=" + getRoutingRevision() + ", message=" + getMessage() + '}';
     }
 
 
@@ -70,12 +70,12 @@ public class WorkOrderManufacturingDTO {
         this.priorPlanOnHold = priorPlanOnHold;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getMessage() {

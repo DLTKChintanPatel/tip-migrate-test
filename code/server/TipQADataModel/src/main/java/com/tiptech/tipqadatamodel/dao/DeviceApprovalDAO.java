@@ -861,11 +861,11 @@ public class DeviceApprovalDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(200);
         NativeQuery queryWO = null;
         String workOrder = "";
-        BigDecimal routeRev = BigDecimal.ZERO;
+        BigDecimal auditTrailRevision = BigDecimal.ZERO;
         Boolean hasRouting = false;
         List<GWorkOrderOperationSteps> responseList = new ArrayList(0);
 
-        sb.append("select WORK_ORDER, ROUTE_REV ");
+        sb.append("select WORK_ORDER, AUDIT_TRAIL_REVISION ");
         sb.append("from G_WORK_ORDERS GWO  ");
         if (!nullOrEmpty(snUpperLevel.getWorkOrder())) {
             sb.append("where (WORK_ORDER = :WORK_ORDER)  ");
@@ -893,8 +893,8 @@ public class DeviceApprovalDAO extends BaseDAO{
             if (!resultList.isEmpty()) {
                 Object[] obj = resultList.get(0);
                 workOrder = (String) obj[0];
-                routeRev = (BigDecimal) obj[1];
-                hasRouting = (routeRev.intValue() > 0);
+                auditTrailRevision = (BigDecimal) obj[1];
+                hasRouting = (auditTrailRevision.intValue() > 0);
             }
 
             if (hasRouting) {
@@ -911,7 +911,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 sb.append("  select MAX(STEP_SN) from G_WORK_ORDER_OPERATION_STEPS  " + getNolockString());
                 sb.append("  where WORK_ORDER = :WORK_ORDER ");
                 sb.append("  and BUSINESS_UNIT = :BUSINESS_UNIT2 ");
-                sb.append("  and ROUTE_REV <= :ROUTE_REV ");
+                sb.append("  and AUDIT_TRAIL_REVISION <= :AUDIT_TRAIL_REVISION ");
                 sb.append("  group by GROUP_ID) ");
                 if (useDeviceHistoryOnly) {
                    sb.append("and operation_code in (select OPERATION_CODE from g_operation ");
@@ -925,7 +925,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                 query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
                 query.setParameter("WORK_ORDER", workOrder);
                 query.setParameter("BUSINESS_UNIT2", snUpperLevel.getBusinessUnit());
-                query.setParameter("ROUTE_REV", routeRev);
+                query.setParameter("AUDIT_TRAIL_REVISION", auditTrailRevision);
 
                 responseList = query.list();
             }
@@ -951,7 +951,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                     "   on o.G_OPERATION_PK = g_operation_ext.G_OPERATION_PK  and  o.REVISION = g_operation_ext.REVISION \n" +
                     "    , g_work_orders \n" +
                     "    , (select \n" +
-                    "            max(route_rev) route_rev\n" +
+                    "            max(audit_trail_revision) audit_trail_revision\n" +
                     "          , business_unit\n" +
                     "          , work_order\n" +
                     "          , group_id\n" +
@@ -967,7 +967,7 @@ public class DeviceApprovalDAO extends BaseDAO{
                     "  and gwo.business_unit     = mrr.business_unit\n" +
                     "  and gwo.work_order        = mrr.work_order\n" +
                     "  and gwo.group_id        = mrr.group_id\n" +
-                    "  and gwo.route_rev         = mrr.route_rev\n" +
+                    "  and gwo.audit_trail_revision         = mrr.audit_trail_revision\n" +
                     "  and  gwo.work_order = g_work_orders.work_order\n" +
                     "  and  gwo.business_unit = g_work_orders.business_unit\n" +
                     "  and o.use_as_devhist_rec = 'T' \n");

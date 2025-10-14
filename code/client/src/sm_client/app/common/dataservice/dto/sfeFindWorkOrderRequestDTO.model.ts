@@ -38,7 +38,7 @@ export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO, Paginate
     warehouse?: string;
     hostOrganization?: string;
     parametersNeedToBeChecked?: string[];
-    mrpRouteRev?: string;
+    routingRevision?: string;
     checkMrpRouteRev?: boolean;
     planNumber?: number
     planRevision?: number

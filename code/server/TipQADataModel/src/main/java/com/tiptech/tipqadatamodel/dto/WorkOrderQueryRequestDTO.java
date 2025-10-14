@@ -77,13 +77,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private BigDecimal actualCost;
     private BigDecimal totalIncurredCost;
     private String templateRouteCodeUsed;
-    private Long templateRouteRevUsed;
     private long templateRouteNumberUsed;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String routeReleased;
     private String routingFromHost;
-    private String woRoutingTemplate;
-    private Long woRoutingTemplateRev;
+    private String woTemplateRouteCode;
     private String routeType;
     private String selectedWorkOrderSteps;
     private List<Long> selectedWorkOrderStepsSnList;
@@ -412,14 +410,6 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.templateRouteCodeUsed = templateRouteCodeUsed;
     }
 
-    public Long getTemplateRouteRevUsed() {
-        return templateRouteRevUsed;
-    }
-
-    public void setTemplateRouteRevUsed(Long templateRouteRevUsed) {
-        this.templateRouteRevUsed = templateRouteRevUsed;
-    }
-
     public long getTemplateRouteNumberUsed() {
         return templateRouteNumberUsed;
     }
@@ -428,12 +418,12 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getRouteReleased() {
@@ -452,20 +442,12 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.routingFromHost = routingFromHost;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    public String getWoTemplateRouteCode() {
+        return woTemplateRouteCode;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
-    }
-
-    public Long getWoRoutingTemplateRev() {
-        return woRoutingTemplateRev;
-    }
-
-    public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
-        this.woRoutingTemplateRev = woRoutingTemplateRev;
+    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
+        this.woTemplateRouteCode = woTemplateRouteCode;
     }
 
     public String getRouteType() {
@@ -807,13 +789,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
                 ", actualCost=" + actualCost +
                 ", totalIncurredCost=" + totalIncurredCost +
                 ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
-                ", templateRouteRevUsed=" + templateRouteRevUsed +
                 ", templateRouteNumberUsed=" + templateRouteNumberUsed +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +
                 ", routeReleased='" + routeReleased + '\'' +
                 ", routingFromHost='" + routingFromHost + '\'' +
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
-                ", woRoutingTemplateRev=" + woRoutingTemplateRev +
+                ", woTemplateRouteCode='" + woTemplateRouteCode + '\'' +
                 ", routeType='" + routeType + '\'' +
                 ", selectedWorkOrderSteps='" + selectedWorkOrderSteps + '\'' +
                 ", selectedWorkOrderStepsSnList='" + selectedWorkOrderStepsSnList + '\'' +
