@@ -1087,6 +1087,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "dataField":    'origBusinessUnit',
                 "allowEditing": false,
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'routeCode',
+                "allowEditing": false,
+                "caption":      lang["AUDIT_TRAIL_REVISION"]
             }
         ];
         return columns;
