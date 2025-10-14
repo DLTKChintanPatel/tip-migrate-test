@@ -1369,7 +1369,7 @@ public class WorkOrderService {
         if(!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
             opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
-            opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
+            opStepReqDTO.setAuditTrailRevision(workOrder.getTemplateRouteRevUsed());
             opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
             opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
             opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
