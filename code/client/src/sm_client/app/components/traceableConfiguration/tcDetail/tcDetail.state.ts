@@ -18,8 +18,7 @@ export const TcDetailState: Ng2StateDeclaration = {
     "snSetup":        null,
     "snPwadmin":      null,
     "ulsn":           null,
-    "accessType":     null,
-    "stateToReturn":  null
+    "accessType":     null
 },
   
 };
