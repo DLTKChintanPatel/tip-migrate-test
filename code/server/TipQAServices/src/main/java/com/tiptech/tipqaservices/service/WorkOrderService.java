@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -729,6 +730,17 @@ public class WorkOrderService {
             gSerialUnassigned = gSerialUnassigned.stream().filter(serialListByStep::contains).collect(Collectors.toList());
         }
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
+
+        // CRITICAL FIX: Get serial list with configCreated flag instead of just strings
+        // This allows frontend to detect existing configs and navigate directly to TC Detail
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AssignedSerialNumberForWorkOrderResponseDTO assignedSerialsWithConfig =
+            gSerialAssignDAO.getAssignedSerialNumberForWO(businessUnits, request.getBusinessUnit(), request.getWorkOrder(), session, false);
+
+        // Set gSerialSelectedList with objects containing configCreated flag
+        if (assignedSerialsWithConfig != null && assignedSerialsWithConfig.getAssignedSerialNumberList() != null) {
+            response.setgSerialSelectedListWithConfig(assignedSerialsWithConfig.getAssignedSerialNumberList());
+        }
 
         if(!isNullorEmpty(request.getStartingSerial())){
             WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
