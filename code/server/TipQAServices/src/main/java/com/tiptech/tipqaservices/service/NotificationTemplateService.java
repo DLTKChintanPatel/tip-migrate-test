@@ -6653,7 +6653,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(manufacturingPlanDTO.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + manufacturingPlanDTO.getRouteNumber());
-        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(manufacturingPlanDTO.getMrpRouteRev()));
+      //  text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(manufacturingPlanDTO.getMrpRouteRev()));
+        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(manufacturingPlanDTO.getRoutingRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(manufacturingPlanDTO.getAlternate()));
         String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ),manufacturingPlanDTO.getBusinessUnit()).getText();
         text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));

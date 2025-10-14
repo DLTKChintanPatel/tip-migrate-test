@@ -710,7 +710,7 @@ public class ManufacturingPlanService {
                             plan.getPartRevision(),
                             plan.getPlanNumber(),
                             plan.getPlanRevision(),
-                            plan.getMrpRouteRev(),
+                            plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                             plan.getAlternate(),
                             plan.getBusinessUnit(),
                             //origOperation,
@@ -828,7 +828,7 @@ public class ManufacturingPlanService {
                 plan.getPartNumber(),
                 plan.getPartRevision(),
                 plan.getAlternate(),
-                plan.getMrpRouteRev(),
+                plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                 businessUnitService.getBusinessUnitList(plan.getBusinessUnit()),
                 plan.getPlanNumber(),
                 plan.getRouteNumber()
@@ -881,8 +881,9 @@ public class ManufacturingPlanService {
             plan.setAlternate(routeCode.getAlternate());
         }
         if (plan != null && routeCode != null) {
-            if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-                plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+            // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
+            if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getRoutingRevision())) {
+                plan.setRoutingRevision(routeCode.getMrpRouteRev());
             }
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
@@ -943,7 +944,7 @@ public class ManufacturingPlanService {
                         plan.getPartRevision(),
                         plan.getPlanNumber(),
                         plan.getPlanRevision(),
-                        plan.getMrpRouteRev(),
+                        plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         plan.getAlternate(),
                         plan.getBusinessUnit(),
                         instructionList,
@@ -1449,7 +1450,7 @@ public class ManufacturingPlanService {
             if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
                 //TODO: Time Lapse clone: Parameter passing
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero( addstep.getOperationCode(), addstep.getStepOrder(), addstep.getStepOrderSub(), plan.getPartNumber(), plan.getPartRevision(),
-                        plan.getPlanNumber(), plan.getPlanRevision(), plan.getMrpRouteRev(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,
+                        plan.getPlanNumber(), plan.getPlanRevision(), plan.getRoutingRevision(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,  // TFS-2506384: Changed from getMrpRouteRev()
                         routeCode.getRouteCode(), routeCode.getRouteNumber(), prevSpecInstPkToUpdatedSpecInstSn
                 );
             }
@@ -2286,9 +2287,10 @@ public class ManufacturingPlanService {
         if(validPartNumber == null) {
             errorMessage = "ENTER_VALID_PART_NUMBER";
         }
-        
-        if (isNullorEmpty(manufacturingPlan.getMrpRouteRev())) {
-            errorMessage = "ENTER_MRP_REVISION";
+
+        // TFS-2506384: Changed from getMrpRouteRev() to getRoutingRevision()
+        if (isNullorEmpty(manufacturingPlan.getRoutingRevision())) {
+            errorMessage = "ENTER_ROUTING_REVISION";  // TFS-2506384: Changed from ENTER_MRP_REVISION
         }
 
         if (manufacturingPlan.getRouteNumber() <= 0) {
@@ -2301,7 +2303,7 @@ public class ManufacturingPlanService {
                     null,
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
-                    manufacturingPlan.getMrpRouteRev(),
+                    manufacturingPlan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                     manufacturingPlan.getAlternate(),
                     null,
                     "A",
@@ -3013,7 +3015,7 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
-        findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
+        findWorkOrderReqDto.setMrpRouteRev(plan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
         findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
         findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
@@ -5510,7 +5512,7 @@ public class ManufacturingPlanService {
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(toPlan.getPartNumber());
             instruction.setPartRevision(toPlan.getPartRevision());
-            instruction.setMrpRouteRev(toPlan.getMrpRouteRev());
+            instruction.setMrpRouteRev(toPlan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
             instruction.setAlternate(toPlan.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
@@ -5815,7 +5817,8 @@ public class ManufacturingPlanService {
         mfgPlanPageHeaderInfo.setPlanRev(manufacturingPlan.getPlanRevision());
         mfgPlanPageHeaderInfo.setPartNum(manufacturingPlan.getPartNumber());
         mfgPlanPageHeaderInfo.setPartRev(manufacturingPlan.getPartRevision());
-        mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
+       // mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
+        mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getRoutingRevision());
         mfgPlanPageHeaderInfo.setAlternate(manufacturingPlan.getAlternate() != null ? manufacturingPlan.getAlternate() : "");
         mfgPlanPageHeaderInfo.setRouteCode(manufacturingPlan.getRouteCode());
         mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber()); // it is the route number of mfg plan not route code
@@ -5907,8 +5910,9 @@ public class ManufacturingPlanService {
                 routeCode.getPlanRevision(), businessUnitList, null);
         SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
         plan.setAlternate(routeCode.getAlternate());
-        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
+        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getRoutingRevision())) {
+            plan.setRoutingRevision(routeCode.getMrpRouteRev());
         }
         if(newRoute) {
             plan.setRouteNumber(routeCode.getRouteNumber());

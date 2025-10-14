@@ -15,6 +15,7 @@ export interface GRouteCode extends DomainBase {
     origRouteCode?: string;
     workOrder?: string;
     mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506384: Added for Manufacturing Plan module
     supersedePrev?: string;
     hostMrpType?: string;
     hostOrganization?: string;
