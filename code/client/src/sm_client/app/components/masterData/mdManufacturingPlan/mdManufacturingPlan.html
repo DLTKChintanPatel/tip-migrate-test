@@ -109,10 +109,10 @@
                         <!--  -->
                 </div>
                 <div class="col-md-6">
-                    <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label><span class="required">*</span>
-                    <input id='mdManufacturingPlan2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
+                    <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label><!-- TFS-2506384: Changed from MRP_REVISION --><span class="required">*</span>
+                    <input id='mdManufacturingPlan2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.routingRevision" capitalize="true"
                         [disabled]="disableMfgPlanHeaderSelectedFields()" (change)="recordChanged()" maxlength="20"
-                        (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" >
+                        (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" ><!-- TFS-2506384: Changed from mrpRouteRev, MRP_REVISION and MRP_Revision -->
                 </div>
             </div>
         </div>
