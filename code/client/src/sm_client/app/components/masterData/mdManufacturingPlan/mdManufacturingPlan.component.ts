@@ -262,7 +262,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
-            "mrpRouteRev":          "NEW",
+            "routingRevision":      "NEW",  // TFS-2506384: Changed from mrpRouteRev
             "routeNumber":          1,
             "approvalMtsn":         0,
             "attachGrpAppr":        0,
@@ -797,7 +797,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            "routingRevision":   routeData.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "rStatus":           "A"
         };
         return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params)

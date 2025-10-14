@@ -68,7 +68,7 @@ export class MdManufacturingPlanRoutingService {
         },
         {
             "alignment": 'center',
-            "dataField": 'mrpRouteRev',
+            "dataField": 'routingRevision',  // TFS-2506384: Changed from mrpRouteRev
             "caption":   lang["MPR_REVISION"]
         },
         {

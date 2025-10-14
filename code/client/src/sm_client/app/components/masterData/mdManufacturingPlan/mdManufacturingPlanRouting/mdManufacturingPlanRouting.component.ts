@@ -286,7 +286,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            "routingRevision":   routeData.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "rStatus":           "A"
         };
         if (limitOpMethods) {
@@ -410,7 +410,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "routingNumber":     routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingRevision":   routeData.routingRevision  // TFS-2506384: Changed from mrpRouteRev
 
         };
         this.mdManufacturingPlanRoutingService.getRoutingAuditList(params)
@@ -488,7 +488,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingRevision":   routeData.routingRevision  // TFS-2506384: Changed from mrpRouteRev
         };
         this.mdManufacturingPlanRoutingService.getRoutingData(params)
             .subscribe(data => {
@@ -675,7 +675,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     let params = {
                         "planNumber":             this.domain.currentSelectedRecord.planNumber,
                         "planRevision":           this.domain.currentSelectedRecord.planRevision,
-                        "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+                        "routingRevision":        this.domain.currentSelectedRecord.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
                         "routeCode":              this.domain.routingData.gRouteCode,
                         "businessUnit":           this.userData.businessUnit,
                         "overwritePlanAlternate": res == this.enums.MESSAGE_DIALOG_BOX.YES
@@ -690,7 +690,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                                         data.duplicatePlanDetails = {};
                                     }
 
-                                    const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev', 'routeNumber' ];
+                                    const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'routingRevision', 'routeNumber' ];  // TFS-2506384: Changed mrpRouteRev to routingRevision
                                     messageSubKeys.forEach(subKey => {
                                         msg = msg.replace(`%${subKey}%`, data.duplicatePlanDetails[subKey] ? data.duplicatePlanDetails[subKey] : 'null');
                                     });
@@ -710,8 +710,9 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                                 if (params.overwritePlanAlternate) {
                                     this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
                                 }
-                                if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.mrpRouteRev) && this.domain.currentSelectedRecord.mrpRouteRev == "NEW") {
-                                    this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
+                                // TFS-2506384: Changed mrpRouteRev to routingRevision
+                                if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.routingRevision) && this.domain.currentSelectedRecord.routingRevision == "NEW") {
+                                    this.domain.currentSelectedRecord.routingRevision = this.domain.routingData.gRouteCode.routingRevision;
                                 }
                                 this.domain.displayDetail = false;
                                 //marker
@@ -731,7 +732,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.currentSelectedRecordOriginalData.routeCode = routeCodeObj.routeCode;
         this.domain.currentSelectedRecordOriginalData.routeNumberOfRouteCode = routeCodeObj.routeNumber;
         if (updatedPlan) {
-            const fields = [ "routeNumber", "mrpRouteRev" ];
+            const fields = [ "routeNumber", "routingRevision" ];  // TFS-2506384: Changed mrpRouteRev to routingRevision
             fields.forEach(field => {
                 this.domain.currentSelectedRecord[field] = updatedPlan[field];
                 this.domain.currentSelectedRecordOriginalData[field] = updatedPlan[field];
