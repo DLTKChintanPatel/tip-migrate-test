@@ -951,7 +951,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue":    1441,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
@@ -2108,7 +2108,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue":    1441,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
