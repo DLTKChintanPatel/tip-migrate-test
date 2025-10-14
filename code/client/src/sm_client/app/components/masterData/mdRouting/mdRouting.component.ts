@@ -37,7 +37,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     newRouteCodeNumber: any;
     copyRoute: any;
     newRouteCodeDesc: any;
-    mrpRouteRev: any;
+    routingRevision: string;
     historyRouteCodeGridData: any[];
     historyRouteCodeGridContainer: string;
     historyRouteCodeGenericName: string;
@@ -160,7 +160,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev,
+                "routingRevision":       routeData.routingRevision,
                 "ignoreRouteRev":    true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
@@ -278,13 +278,13 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         if (this.validateNewRouteCodeData()) {
             this.domain.newRecord = true;
             this.domain.recordEdited = true;
-            this.copyRoute.routeRev = 1;
+            this.copyRoute.auditTrailRevision = 1;
             this.copyRoute.whoModified = this.userData.loginId;
             this.copyRoute.routingSequenceId = 0;
             this.copyRoute.routeCode = this.newRouteCode;
             this.copyRoute.routeNumber = this.newRouteCodeNumber;
             this.copyRoute.routeDesc = this.newRouteCodeDesc;
-            this.copyRoute.mrpRouteRev = this.mrpRouteRev;
+            this.copyRoute.routingRevision = this.routingRevision;
             // this.domain.routingData.routeCode.routeRev = 1;
             // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
             // this.domain.routingData.routeCode.routingSequenceId = 0;
@@ -301,7 +301,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
-        this.mrpRouteRev = null;
+        this.routingRevision = null;
         this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
         this.copyRoute.planNumber = null;
         this.copyRoute.planRevision = null;
@@ -355,7 +355,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.domain.screenIsViewOnly = false;
         this.domain.isRouteReadOnly = false;
         this.domain.routingData.routeCode = {
-            "routeRev":           1,
+            "auditTrailRevision":           1,
             "whoModified":        this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "workOrder":          "N/A",
@@ -405,12 +405,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         let params = {
             "businessUnit":      this.userData.businessUnit,
             "routeCode":         routeData.routeCode,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision":          routeData.auditTrailRevision,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingRevision":       routeData.routingRevision
         };
         this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ))
             .subscribe(data => {
@@ -493,7 +493,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routingNumber":     routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingRevision":       routeData.routingRevision
         };
         this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body ))
             .subscribe(data => {
@@ -572,14 +572,14 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         let params = {
             "businessUnit":      this.userData.businessUnit,
             "routeCode":         routeData.routeCode,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision":          routeData.auditTrailRevision,
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rstatus,
             "routingSequenceId": routeData.routingSequenceId,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
             "routeNumber":       routeData.routeNumber,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingRevision":       routeData.routingRevision
         };
         //marker 612
         this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
@@ -610,7 +610,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang["ROUTING_REVISION"]
+                "caption":   lang["AUDIT_TRAIL_REVISION"]
             },
             {
                 "alignment": 'center',
@@ -619,8 +619,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "dataField": 'routingRevision',
+                "caption":   lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',
