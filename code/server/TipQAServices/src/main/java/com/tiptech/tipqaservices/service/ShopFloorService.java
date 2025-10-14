@@ -1435,7 +1435,7 @@ public class ShopFloorService {
                         if(routeCode != null) {
                             specificInstructionToSave.setRouteCode(routeCode.getRouteCode());
                             specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());
-                            specificInstructionToSave.setMrpRouteRev(routeCode.getMrpRouteRev());
+                            specificInstructionToSave.setMrpRouteRev(routeCode.getRoutingRevision());
                             specificInstructionToSave.setAlternate(routeCode.getAlternate());
                         }
                     }
@@ -5322,7 +5322,7 @@ public class ShopFloorService {
         for(RouteCodeTemplateResponseDTO record : request.getRouteCodeTemplateList()){
             FindFormRouteCodeRequestDTO routeCodeRequest = new FindFormRouteCodeRequestDTO();
             routeCodeRequest.setRouteCode(record.getRouteCode());
-            routeCodeRequest.setRouteRev(record.getRouteRev());
+            routeCodeRequest.setAuditTrailRevision(record.getRouteRev());
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
@@ -5332,9 +5332,9 @@ public class ShopFloorService {
                 routeCodeRequest.setPlanNumber(0L);
             }
             if(record.getRouteRev() != 0){
-                routeCodeRequest.setRouteRev(record.getRouteRev());
+                routeCodeRequest.setAuditTrailRevision(record.getRouteRev());
             } else {
-                routeCodeRequest.setRouteRev(0L);
+                routeCodeRequest.setAuditTrailRevision(0L);
             }
             if(record.getPlanRevision() != 0){
                 routeCodeRequest.setPlanRevision(record.getPlanRevision());
@@ -5356,7 +5356,7 @@ public class ShopFloorService {
             gRouteCodeNew.setRStatus("A");
             gRouteCodeNew.setWhoModified(userInfo.getLoginId());
             gRouteCodeNew.setDateModified(dateUtils.getCurrentUTCDate());
-            gRouteCodeNew.setRouteRev(gRouteCodeOld.getRouteRev() + 1);
+            gRouteCodeNew.setAuditTrailRevision(gRouteCodeOld.getAuditTrailRevision() + 1);
             gRouteCodeNew.setGRouteCodePk(0);
             routeCodeDAO.saveOrUpdateRouteCode(gRouteCodeNew, true);
 
@@ -5364,12 +5364,12 @@ public class ShopFloorService {
             List<GRouteOperationSteps> gRouteOperationStepsOldList =  workOrderOperationStepsDAO.getGRouteOperationStepsRecord(
                     gRouteCodeOld.getRouteCode(),
                     gRouteCodeOld.getRouteNumber(),
-                    gRouteCodeOld.getRouteRev(),
+                    gRouteCodeOld.getAuditTrailRevision(),
                     gRouteCodeOld.getBusinessUnit(),
                     gRouteCodeOld.getHostOrganization(),
                     gRouteCodeOld.getPlanNumber(),
                     gRouteCodeOld.getPlanRevision(),
-                    gRouteCodeOld.getMrpRouteRev(),
+                    gRouteCodeOld.getRoutingRevision(),
                     gRouteCodeOld.getAlternate(),
                     gRouteCodeOld.getRoutingSequenceId());
 
@@ -5377,7 +5377,7 @@ public class ShopFloorService {
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
-                gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
+                gRouteOperationStepsNew.setAuditTrailRevision(gRouteCodeNew.getAuditTrailRevision());
                 if((record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) ||
                         (request.getOperationRecord() != null && request.getOperationRecord().getOperationCode() != null && request.getOperationRecord().getOperationCode().equals(gRouteOperationStepsNew.getOperationCode()))) {
                     gRouteOperationStepsNew.setOpControlManufacturing(request.getOperationRecord().getOpControlManufacturing());
@@ -5392,7 +5392,7 @@ public class ShopFloorService {
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(gRouteOperationStepsNew, true);
             }
-            record.setRouteRev(gRouteCodeNew.getRouteRev());
+            record.setRouteRev(gRouteCodeNew.getAuditTrailRevision());
         }
         workOrderOperationStepsDAO.updateGRouteOperationStepsRecordsPerOperation(request);
 
@@ -6062,15 +6062,15 @@ public class ShopFloorService {
         GetRouteOperationStepsForMassUpdateResponseDTO response = new GetRouteOperationStepsForMassUpdateResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setRouteOperationStepList(routeCodeDAO.getRouteOperationStepList(req.getRouteCode(),
-                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList,
-                req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate(), req.getLaunchExternalTypeList()));
+                req.getAuditTrailRevision(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList,
+                req.getPlanNumber(), req.getPlanRevision(), req.getRoutingRevision(), req.getAlternate(), req.getLaunchExternalTypeList()));
         return response;
     }
 
     public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForRoutingScreenMassUpdate(GetRouteOperationStepsForMassUpdateRequestDTO req) {
         GetOpenWorkOrdersResponseDTO response = new GetOpenWorkOrdersResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(req.getRouteCode(), req.getRouteNumber(), req.getRouteRev(), buList));
+        response.setWorkOrderList(workOrderDAO.getOpenWorkOrders(req.getRouteCode(), req.getRouteNumber(), req.getAuditTrailRevision(), buList));
         return response;
     }
 
@@ -6092,7 +6092,7 @@ public class ShopFloorService {
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             cloneSpecificInstruction.setAlternate(routeCode.getAlternate());
-            cloneSpecificInstruction.setMrpRouteRev(routeCode.getMrpRouteRev());
+            cloneSpecificInstruction.setMrpRouteRev(routeCode.getRoutingRevision());
             saveObjectList.add(cloneSpecificInstruction);
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);
@@ -6158,15 +6158,15 @@ public class ShopFloorService {
         stepsRequestDTO.setRouteCode(routeCode.getRouteCode());
         stepsRequestDTO.setAlternate(routeCode.getAlternate());
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
-        stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
+        stepsRequestDTO.setAuditTrailRevision(request.getNewRouteCodeRev());
         stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
-        stepsRequestDTO.setMrpRouteRev(routeCode.getMrpRouteRev());
+        stepsRequestDTO.setRoutingRevision(routeCode.getRoutingRevision());
         stepsRequestDTO.setrStatus("A");
 
         RoutingDataRequestDTO oldStepsRequestDTO = new RoutingDataRequestDTO();
         BeanUtils.copyProperties(stepsRequestDTO, oldStepsRequestDTO);
         oldStepsRequestDTO.setrStatus("I");
-        oldStepsRequestDTO.setRouteRev(routeCode.getRouteRev());
+        oldStepsRequestDTO.setAuditTrailRevision(routeCode.getAuditTrailRevision());
 
         List<GRouteOperationSteps> routeStepList = routingCodeService.getRoutingData(stepsRequestDTO).getOperationSteps();
         List<GRouteOperationSteps> oldRouteStepList = routingCodeService.getRoutingData(oldStepsRequestDTO).getOperationSteps();
