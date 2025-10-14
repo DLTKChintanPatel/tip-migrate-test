@@ -1491,8 +1491,8 @@ public class ManufacturingPlanService {
         customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
 
         response.setRouteCode(newRouteCode);
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
-                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getAuditTrailRevision(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
+                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getRoutingRevision(), newRouteCode.getAlternate()));
 
         return response;
     }
@@ -2446,7 +2446,7 @@ public class ManufacturingPlanService {
                         routeCodeToInactive.getRouteNumber(),
                         routeCodeToInactive.getPlanNumber(),
                         routeCodeToInactive.getPlanRevision(),
-                        routeCodeToInactive.getMrpRouteRev(),
+                        routeCodeToInactive.getRoutingRevision(),
                         routeCodeToInactive.getAlternate());
                 
                 if(stepsToInactive != null) {
@@ -2526,13 +2526,13 @@ public class ManufacturingPlanService {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),
                         priorPlanRouteCode.getAlternate());
                 
                 for(GWorkOrders workOrder : workOrders) {
@@ -2541,7 +2541,7 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                     
                     //WR-2019-MFG-PLAN-0022.32
@@ -2551,7 +2551,7 @@ public class ManufacturingPlanService {
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
                     //TODO:From Host
                     
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                    workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -2725,13 +2725,13 @@ public class ManufacturingPlanService {
             if (priorPlanRouteCode != null) {
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         priorPlanRouteCode.getAlternate());
                 for(GRouteOperationSteps step: priorRouteSteps) {
                     operationList.add(step.getOperationCode());
@@ -3044,13 +3044,13 @@ public class ManufacturingPlanService {
             List<Object> objectsToSaveOrUpdate = new ArrayList();
             List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                     priorPlanRouteCode.getRouteCode(),
-                    priorPlanRouteCode.getRouteRev(),
+                    priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                     priorPlanRouteCode.getRoutingSequenceId(),
                     businessUnitList,
                     priorPlanRouteCode.getRouteNumber(),
                     priorPlanRouteCode.getPlanNumber(),
                     priorPlanRouteCode.getPlanRevision(),
-                    priorPlanRouteCode.getMrpRouteRev(),
+                    priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                     priorPlanRouteCode.getAlternate());
 
             for (GWorkOrders workOrder : workOrders) {
@@ -3059,7 +3059,7 @@ public class ManufacturingPlanService {
                 populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                 workOrder.setPlanNumber(planNumber == null ? 0 : planNumber.longValue());
                 workOrder.setPlanRevision(planRevision == null ? 0 : planRevision.longValue());
@@ -3072,7 +3072,7 @@ public class ManufacturingPlanService {
                 workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                 workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
                 workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                 workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                 workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -3232,7 +3232,7 @@ public class ManufacturingPlanService {
                                  request.businessUnit,
                                  userInfo.getLoginId(),
                                  session);
-                         rivision = String.valueOf(gRouteCodeResponse.getRouteRev());
+                         rivision = String.valueOf(gRouteCodeResponse.getAuditTrailRevision());
                          gPlanAppr.setApprovedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setTransactedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setItemValue(gRouteCodeResponse.getRouteCode());
@@ -4345,13 +4345,13 @@ public class ManufacturingPlanService {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         priorPlanRouteCode.getAlternate());
 
                 for(GWorkOrders workOrder : workOrders) {
@@ -4360,14 +4360,14 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
 
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                    workOrder.setMrpRouteRev(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -6011,7 +6011,7 @@ public class ManufacturingPlanService {
                                     plan.getPartRevision(),
                                     step.getPlanNumber(),
                                     step.getPlanRevision(),
-                                    step.getMrpRouteRev(),
+                                    step.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                                     step.getAlternate(),
                                     step.getBusinessUnit(),
                                     instructionList,
