@@ -4810,11 +4810,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     lookUpPODetails() {
+        // Only process if PO-related values actually changed
+        if (!this.isPoValuesUpdated()) {
+            return;
+        }
+
+        // Only load PO and associated details if all three PO fields are populated
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
-        } else {
-            this.clearPartNumberAndRelatedFields();
         }
+        // Do not clear part fields when PO fields are incomplete - only load new data when all fields are complete
     }
 
     lookUpPO(): void {
