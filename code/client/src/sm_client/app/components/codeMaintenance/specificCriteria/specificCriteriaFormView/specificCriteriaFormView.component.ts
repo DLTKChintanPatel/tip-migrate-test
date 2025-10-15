@@ -1,4 +1,3 @@
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
@@ -62,14 +61,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-        TipDateFieldModule,
-        DxHtmlEditorModule,    DxTextBoxModule,
+    TipDateFieldComponent,
+    DxHtmlEditorModule,
+    DxTextBoxModule,
     TipAttachmentBarComponent,
     GridComponent,
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
-    DxHtmlEditorModule,
     TipInfoDrilldownComponent,
     TipAttributeDirectivesModule
   ]

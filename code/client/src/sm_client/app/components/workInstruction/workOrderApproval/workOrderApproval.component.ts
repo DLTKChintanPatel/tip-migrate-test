@@ -3,19 +3,20 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component} from "@angular/core";
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericApprovalComponent
     ]
 })
@@ -38,7 +39,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], {});
+            this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
         });
 
         // $scope.$on('tip:logout', () => {

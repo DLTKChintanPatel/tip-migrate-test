@@ -41,9 +41,11 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        ReassigneeFindFormComponent
     ]
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {

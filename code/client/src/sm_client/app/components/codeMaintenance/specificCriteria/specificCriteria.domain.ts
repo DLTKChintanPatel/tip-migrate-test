@@ -72,7 +72,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             this.menuAccessKey = 'IPfrmIpCriteria121';
         }
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         this.clear();
     }
 
@@ -107,9 +107,9 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     
     updateTabInfo() {
         if (this.fromWorkInstruction) {
-            this.tabInfoList = this.getTabInfoForWorkInstruction("app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccrit");
+            this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccrit");
         } else {
-            this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
+            this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         }
     }
     

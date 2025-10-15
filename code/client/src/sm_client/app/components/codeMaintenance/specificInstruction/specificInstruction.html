@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div #specificInstruction id="specificInstruction">
-<div class="page-bar" *ngIf="urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
+<div class="page-bar" *ngIf="urlNavigateToQuery == '/app/codemaintenance/specificinstruction/specificinstructionquery'">
     <ul class="page-breadcrumb">
         <li>
             <a (click)="goToDashboard()">{{vari[0].HOME}}</a>
@@ -182,26 +182,26 @@
     <as-split-area min-size="10">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" style="max-width:6em">
-                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" (click)="goToQuery()" 
+                <li id="query" routerLinkActive="active" role="presentation" style="max-width:6em">
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/specificinstruction/specificinstructionquery']" 
                         aria-controls="" role="tab">
                             {{vari[0].QUERY}}
                         </a>
                 </li>
-                <li id="list" role="presentation" style="max-width:6em">
-                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" (click)="goToList()" 
+                <li id="list" routerLinkActive="active" role="presentation" style="max-width:6em">
+                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/specificinstruction/specificinstructionlist']" 
                         aria-controls="" role="tab">
                             {{vari[0].LIST}}
                         </a>
                 </li>
-                <li id="specificinstruction" role="presentation" style="max-width:12em">
-                    <a id="tab_2_spec" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" (click)="goToDetails()" 
+                <li id="specificinstruction" routerLinkActive="active" role="presentation" style="max-width:12em">
+                    <a id="tab_2_spec" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/specificinstruction/specificinstructiondetails']" 
                         aria-controls="" role="tab">
                             {{vari[0].SPECIFIC_INSTRUCTIONS}}
                         </a>
                 </li>
-                <li id="approval" role="presentation" style="max-width:19em">
-                    <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" (click)="goToApprovals()"
+                <li id="approval" routerLinkActive="active" role="presentation" style="max-width:19em">
+                    <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/specificinstruction/specificinstructionapprovals']" 
                         aria-controls="" [hidden]="!isFromMfgPlan" role="tab">
                             {{vari[0].APPROVALS}}
                         </a>

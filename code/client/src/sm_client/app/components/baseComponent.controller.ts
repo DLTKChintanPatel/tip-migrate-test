@@ -2231,13 +2231,28 @@ class BaseComponentController {
      * Uses NavigationService for enterprise-level component reload management
      * @param url Current URL for component path extraction
      */
-    protected navigateWithReload(url?: string, queryParams?: any): Promise<boolean> {
-        const currentUrl = url || this.router.url;
+    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any): Promise<boolean> {
+        let currentUrl = this.getURLFromState(urlOrState);
         return this.navigationService.navigateWithReload(currentUrl, queryParams);
     }
 
-    protected navigate(url?: any[], queryParams?: any): Promise<boolean> {
-        return this.navigationService.navigate(url, queryParams);
+    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any): Promise<boolean> {
+        if (Array.isArray(urlOrState) && urlOrState.length > 0) {
+            return this.navigationService.navigate(urlOrState, queryParams);
+        } else if (urlOrState && typeof urlOrState === 'object' && !Array.isArray(urlOrState)) {
+            const url = urlOrState.url;
+            return this.navigationService.navigate([url], queryParams);
+        }
+    }
+
+    protected getURLFromState(urlOrState?: string | { name: string; url: string; params?: any }) {
+        if (urlOrState && typeof urlOrState === 'string') {
+            return urlOrState;
+        } else if (urlOrState && typeof urlOrState === 'object') {
+            return urlOrState.url || this.router.url;
+        } else {
+            return this.router.url;
+        }
     }
 
     /**
