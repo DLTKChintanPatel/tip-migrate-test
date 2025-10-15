@@ -84,6 +84,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ApprPassword: string;
 	thisContext: any;
     splittedWarningMsgs: string[];
+	private isProcessing: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, 
@@ -311,7 +312,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 }
             }
 
-            if (this.ncApprovalsGridData) {
+            if (this.ncApprovalsGridData && !this.isProcessing) {
                 if (this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA") {
                     this.process(this.stateParams.canAutoProcess);
                 }
@@ -466,7 +467,16 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
+        // Block if already processing
+        if (this.isProcessing) {
+            $log.info('Process already in progress, skipping duplicate call');
+            return;
+        }
+
         if (canAutoProcess) {
+            // Set the flag at the start of processing
+            this.isProcessing = true;
+
             let approvedList = [];
             for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
                 if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
@@ -481,7 +491,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
             if (count == 0) {
                 this.processToNextNcStatus();
+                // Flag will be cleared after status change or in error handler
             } else {
+                // Clear flag if processing doesn't proceed
+                this.isProcessing = false;
                 if (processButtonPressed) {
                     this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -496,43 +509,59 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(data => {
-            if (data.message) {
-				this.showNcApprovalsWarning(data.message);
-            } else {
-                if (data.approvalGroup && data.approvalGroup.length > 0) {
-                    this.nextStatusAssignee = data.approvalGroup;
-                    if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
-                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
-                        this.processToNextStatus();
-                    } else {
-                        let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
-                            "approvalGroup": this.nextStatusAssignee
-                        };
-                        this.ncApprovalsService.getApprovalData(params)
-                            .subscribe(result => {
-                                if (result.message) {
-									this.showNcApprovalsWarning(result.message);
-                                } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if (this.loginIdGridData && this.loginIdGridData.length > 0) {
-                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        this.doProcessToNextStatus = true;
-										this.approveStatus = "";
-                                        showModal('#loginIdModal');
-                                    } else {
-                                        this.ncRecord.ncWhoResp = result.approvalGroup;
-                                        this.processToNextStatus();
-                                    }
-                                }
-                            });
-                    }
+        this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(
+            data => {
+                if (data.message) {
+                    // Clear flag on error
+                    this.isProcessing = false;
+                    this.showNcApprovalsWarning(data.message);
                 } else {
-                    this.processToNextStatus();
+                    if (data.approvalGroup && data.approvalGroup.length > 0) {
+                        this.nextStatusAssignee = data.approvalGroup;
+                        if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
+                            this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                            this.processToNextStatus();
+                        } else {
+                            let params: ApprovalGroupRequestDTO = {
+                                "businessUnit":  this.userData.businessUnit,
+                                "approvalGroup": this.nextStatusAssignee
+                            };
+                            this.ncApprovalsService.getApprovalData(params)
+                                .subscribe(result => {
+                                    if (result.message) {
+                                        // Clear flag on error
+                                        this.isProcessing = false;
+                                        this.showNcApprovalsWarning(result.message);
+                                    } else {
+                                        this.loginIdGridData = result.loginIdList;
+                                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                            this.doProcessToNextStatus = true;
+                                            this.approveStatus = "";
+                                            showModal('#loginIdModal');
+                                            // Keep flag set as user will continue processing
+                                        } else {
+                                            this.ncRecord.ncWhoResp = result.approvalGroup;
+                                            this.processToNextStatus();
+                                        }
+                                    }
+                                }, error => {
+                                    // Clear flag on HTTP error
+                                    this.isProcessing = false;
+                                    $log.error('Error in getApprovalData', error);
+                                });
+                        }
+                    } else {
+                        this.processToNextStatus();
+                    }
                 }
+            },
+            error => {
+                // Clear flag on HTTP error
+                this.isProcessing = false;
+                $log.error('Error in getNextStatusAssignTo', error);
             }
-        });
+        );
     }
 
     handleReverse(): void {
@@ -640,55 +669,80 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
         this.ncApprovalsService.processToNextNcStatus(params)
-            .subscribe(data =>{
-                if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-						this.showNcApprovalsWarning();
-                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                        this.warningMessage = data.message;
-						this.showNcApprovalsWarning();
-                    } else if (data.message && data.messageType == "WARNING") {
-                        this.splittedWarningMsgs = data.message.split("%split%");
-                        this.showNextSplittedWarningMessage();
+            .subscribe(
+                data =>{
+                    if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
+                        // Clear flag on error
+                        this.isProcessing = false;
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                            this.showNcApprovalsWarning();
+                        } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = data.message;
+                            this.showNcApprovalsWarning();
+                        } else if (data.message && data.messageType == "WARNING") {
+                            // Keep flag set for warning messages that allow continuation
+                            this.splittedWarningMsgs = data.message.split("%split%");
+                            this.showNextSplittedWarningMessage();
+                        } else {
+                            // Clear flag on error
+                            this.isProcessing = false;
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                            this.showNcApprovalsWarning();
+                        }
                     } else {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-						this.showNcApprovalsWarning();
+                        if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                            this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                            this.showNcApprovalsWarning();
+                        }
+                        let reqParams: NonconformanceGetRequestDTO = {
+                            "ncnumber":       this.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           this.ncRecord.ncsn,
+                            "siteCode":       this.ncRecord.siteCode,
+                            "supplierNumber": this.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.ncApprovalsService.getNcRecord(reqParams)
+                            .subscribe(ncData => {
+                                if (ncData.message) {
+                                    // Clear flag on error
+                                    this.isProcessing = false;
+                                    this.warningMessage = ncData.message;
+                                    this.showNcApprovalsWarning();
+                                } else {
+                                    this.domain.setNcData(ncData);
+                                    this.ncRecord = ncData.ncRecord;
+                                    this.updateWithNcRecord(this.ncRecord);
+                                    // Based on NC status change the state
+                                    this.changeState();
+                                }
+                            }, error => {
+                                // Clear flag on HTTP error
+                                this.isProcessing = false;
+                                $log.error('Error in getNcRecord', error);
+                            });
                     }
-                } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-						this.showNcApprovalsWarning();
-                    }
-                    let reqParams: NonconformanceGetRequestDTO = {
-                        "ncnumber":       this.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           this.ncRecord.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
-                        "supplierNumber": this.ncRecord.ncSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.ncApprovalsService.getNcRecord(reqParams)
-                        .subscribe(ncData => {
-                            if (ncData.message) {
-                                this.warningMessage = ncData.message;
-								this.showNcApprovalsWarning();
-                            } else {
-                                this.domain.setNcData(ncData);
-                                this.ncRecord = ncData.ncRecord;
-                                this.updateWithNcRecord(this.ncRecord);
-                                // Based on NC status change the state
-                                this.changeState();
-                            }
-                        });
+                },
+                error => {
+                    // Clear flag on HTTP error
+                    this.isProcessing = false;
+                    $log.error('Error in processToNextNcStatus', error);
                 }
-            });
+            );
     }
 
     changeState(): void {
+        // Clear the processing flag as the process is complete
+        this.isProcessing = false;
+
         this.clearSelectedLetterAndLine();
         if (this.ncRecord.ncStatus == 'WA') {
             super.navigateToPage('ncapprovals');
@@ -989,6 +1043,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loginIdModalClickCancel(): void {
         //do nothing else for now this might be disabled in the future - rjs
+        // Clear the processing flag when user cancels
+        this.isProcessing = false;
         super.unlockNc(this.ncRecord.ncsn);
         hideModal('#loginIdModal');
     }
