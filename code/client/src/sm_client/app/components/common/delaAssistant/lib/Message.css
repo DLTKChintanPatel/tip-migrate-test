@@ -69,7 +69,7 @@ ol.audioclips li audio {
 
 ol.attachments li .filename {
   padding-left: 24px;
-  background-image: url("../heroicons/document.svg");
+  background-image: url("./heroicons/document.svg");
   background-color: transparent;
   background-repeat: no-repeat;
   background-position: left;
@@ -88,5 +88,5 @@ ol.attachments li .attributes {
 }
 
 button.filedownload {
-  background-image: url("../heroicons/download.svg");
+  background-image: url("./heroicons/download.svg");
 }

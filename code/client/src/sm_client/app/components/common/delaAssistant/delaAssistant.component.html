@@ -12,7 +12,7 @@
     <deltek-assistant
         [attr.endpoint]="delaEndpoint"
         [attr.fab]="'true'"
-        [attr.guidance]="'You are assisting with the TIP Quality Assurance application for ' + userData?.businessUnit">
+        [attr.guidance]="'You are assisting with the TIP Quality Assurance application for ' + (userData?.businessUnit || 'TIP')">
 
         <!-- Optional: Add custom buttons to Dela header using slots -->
         <!-- Uncomment if you want to add TIP-specific actions to the Dela header -->
