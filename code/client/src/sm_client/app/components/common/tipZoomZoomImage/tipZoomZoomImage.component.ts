@@ -62,7 +62,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
                 this.zoom = 1;
             }
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomOut () {
@@ -74,12 +74,12 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         } else if (this.zoom > 0.1) {
             this.zoom = this.zoom - 0.1;
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomOne() {
         this.zoom = 1;
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     zoomFit() {
@@ -90,10 +90,17 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
         } else {
             this.zoom = 500 / h;
         }
-        $( '#sfeImageDiv' + this.fieldName + ' img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+        this.applyZoom();
     }
 
     changeExpand() {
         this.expanded = this.expanded ? false : true;
+    }
+
+    applyZoom() {
+        $( '#sfeImageDiv' + this.fieldName + ' img' ).css({
+            'transform': 'scale(' + this.zoom + ')',
+            'transform-origin': 'left top'
+        });
     }
 }
