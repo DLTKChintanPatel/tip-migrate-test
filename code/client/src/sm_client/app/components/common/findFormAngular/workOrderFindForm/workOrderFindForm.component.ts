@@ -323,7 +323,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             fromScreen:                this.fromScreen,
             routeNumber:               this.findFormData.routeNumber,
             supplierSiteCodeMap:       this.userData.supplierSiteCodeMap,
-            exportingData:             this.isExporting
+            exportingData:             this.isExporting,
+            requiresSerial:            this.findFormData.requiresSerial
         };
 
         return params;
@@ -588,6 +589,7 @@ type FindFormDataType = {
     hostOrganization?: string;
     parametersNeedToBeChecked?: string[];
     routeNumber?: number;
+    requiresSerial?: boolean;
 
     // NOT BEING SET
     disableRouteNumber?: boolean;
