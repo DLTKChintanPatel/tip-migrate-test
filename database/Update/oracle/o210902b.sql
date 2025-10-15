@@ -11,7 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  
+  bu_ext_exists NUMBER;
   BusinessUnit varchar2(3 char);
   BusinessUnitPK NUMBER(10,0);
   BusinessUnitRev NUMBER(10,0); 
@@ -37,14 +37,11 @@ BEGIN
 		LOOP	
 			FETCH business_unit_cursor into BusinessUnit, BusinessUnitRev, BusinessUnitPK; 
 			EXIT WHEN business_unit_cursor%notfound;	
-			DECLARE bu_ext_exists NUMBER := 0;
-			BEGIN
-				SELECT COUNT(*) INTO bu_ext_exists FROM G_BUSINESS_UNIT_EXT WHERE G_BUSINESS_UNIT_PK = BusinessUnitPK;
-				IF (bu_ext_exists = 0) THEN
-					INSERT INTO G_BUSINESS_UNIT_EXT (G_BUSINESS_UNIT_PK, BUSINESS_UNIT, BUSINESS_UNIT_REV, TIME_ZONE_ID)
-					VALUES(BusinessUnitPK, BusinessUnit, BusinessUnitRev, :timeZoneId);
-				END IF;
-			END;
+			SELECT COUNT(*) INTO bu_ext_exists FROM G_BUSINESS_UNIT_EXT WHERE G_BUSINESS_UNIT_PK = BusinessUnitPK;
+			IF (bu_ext_exists = 0) THEN
+				INSERT INTO G_BUSINESS_UNIT_EXT (G_BUSINESS_UNIT_PK, BUSINESS_UNIT, BUSINESS_UNIT_REV, TIME_ZONE_ID)
+				VALUES(BusinessUnitPK, BusinessUnit, BusinessUnitRev, :timeZoneId);
+			END IF;
 		END LOOP;
 		CLOSE business_unit_cursor; 
 	  END;
