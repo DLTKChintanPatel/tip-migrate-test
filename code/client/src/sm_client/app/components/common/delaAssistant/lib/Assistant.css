@@ -90,7 +90,7 @@ deltek-assistant-conversation {
 }
 
 #fab button #logo {
-  background-image: url("../ask-dela.svg");
+  background-image: url("./ask-dela.svg");
   background-repeat: no-repeat;
   width: 48px;
   height: 48px;
@@ -142,7 +142,7 @@ deltek-assistant-conversation {
   display: inline-block;
   width: 15px;
   height: 15px;
-  background-image: url("../information-circle.svg");
+  background-image: url("./information-circle.svg");
   background-repeat: no-repeat;
   background-position: center;
   vertical-align: middle;
@@ -155,7 +155,7 @@ deltek-assistant-conversation {
 #closer {
   border: none;
   background-color: transparent;
-  background-image: url("../x-mark.svg");
+  background-image: url("./x-mark.svg");
   background-repeat: no-repeat;
   background-position: center;
   vertical-align: middle;

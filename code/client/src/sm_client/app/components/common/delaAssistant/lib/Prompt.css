@@ -78,7 +78,7 @@
 
 .attachments ol li .filename {
   padding-left: 24px;
-  background-image: url("../heroicons/document.svg");
+  background-image: url("./heroicons/document.svg");
   background-color: transparent;
   background-repeat: no-repeat;
   background-position: left;
@@ -90,7 +90,7 @@
 }
 
 .attachments ol li.error .filename {
-  background-image: url("../heroicons/exclamation-circle.svg");
+  background-image: url("./heroicons/exclamation-circle.svg");
   color: red;
 }
 
@@ -154,34 +154,34 @@ button:active {
 }
 
 button.microphone.recording {
-  background-image: url("../heroicons/microphone-active.svg");
+  background-image: url("./heroicons/microphone-active.svg");
   border-radius: 50%;
   width: 40px;
   background-color: rgba(137, 71, 255, 0.4);
 }
 
 button.send {
-  background-image: url("../heroicons/paper-airplane.svg");
+  background-image: url("./heroicons/paper-airplane.svg");
 }
 
 button.microphone {
-  background-image: url("../heroicons/microphone.svg");
+  background-image: url("./heroicons/microphone.svg");
 }
 
 button.audioclipdelete {
-  background-image: url("../heroicons/trash.svg");
+  background-image: url("./heroicons/trash.svg");
 }
 
 button.camera {
-  background-image: url("../heroicons/camera.svg");
+  background-image: url("./heroicons/camera.svg");
 }
 
 button.fileremove {
-  background-image: url("../heroicons/x-mark.svg");
+  background-image: url("./heroicons/x-mark.svg");
 }
 
 label.attach {
-  background-image: url("../heroicons/paper-clip.svg");
+  background-image: url("./heroicons/paper-clip.svg");
 }
 
 input.inputfile {
