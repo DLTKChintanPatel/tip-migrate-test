@@ -464,7 +464,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         // Block if already processing
         if (this.isProcessing) {
-            $log.info('Process already in progress, skipping duplicate call');
             return;
         }
 
@@ -543,7 +542,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 }, error => {
                                     // Clear flag on HTTP error
                                     this.isProcessing = false;
-                                    $log.error('Error in getApprovalData', error);
                                 });
                         }
                     } else {
@@ -554,7 +552,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             error => {
                 // Clear flag on HTTP error
                 this.isProcessing = false;
-                $log.error('Error in getNextStatusAssignTo', error);
             }
         );
     }
@@ -717,14 +714,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             }, error => {
                                 // Clear flag on HTTP error
                                 this.isProcessing = false;
-                                $log.error('Error in getNcRecord', error);
                             });
                     }
                 },
                 error => {
                     // Clear flag on HTTP error
                     this.isProcessing = false;
-                    $log.error('Error in processToNextNcStatus', error);
                 }
             );
     }
