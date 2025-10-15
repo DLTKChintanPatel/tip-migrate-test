@@ -6772,8 +6772,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addAssocWO() {
         this.addingAssociatedWO = true;
         this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
+        const findFormParams = this.ncRecord.ncSerials == 'T' ? { requiresSerial: true } : undefined;
         this.workOrderFindForm.loadComponent().then(element => {
-            element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
+            element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn, undefined, findFormParams);
         });
     }
 
