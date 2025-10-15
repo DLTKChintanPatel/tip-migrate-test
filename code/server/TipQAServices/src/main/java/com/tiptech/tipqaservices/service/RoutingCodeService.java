@@ -142,7 +142,7 @@ public class RoutingCodeService {
        RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), req.getRoutingSequenceId(), businessUnitList,
-               req.getRoutingNumber(), req.getRoutingRevisionSecond(), req.getAlternate(), req.getPlanNumber(), req.getPlanRevision()));
+               req.getRoutingNumber(), req.getRoutingRevision(), req.getAlternate(), req.getPlanNumber(), req.getPlanRevision()));
        return response;
    }
    
