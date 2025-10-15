@@ -1472,8 +1472,8 @@ public class GRouteCodeDAO extends BaseDAO{
         }
     }
     
-    public GRouteCode getRouteCodeDetail (String routeCode, Long auditTrailRevision, 
-            Long routingSequenceId, List<String> businessUnitList, 
+    public GRouteCode getRouteCodeDetail (String routeCode, Long auditTrailRevision,
+            Long routingSequenceId, List<String> businessUnitList,
             String rStatus, Long planNumber, Long planRevision, String routingRevision, String alternate) {
         
         Session session = sessionFactory.getCurrentSession();
@@ -1638,7 +1638,7 @@ public class GRouteCodeDAO extends BaseDAO{
         return routeCodeObjects.size() > 0 ? routeCodeObjects.get(0) : null;
     }
     
-    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, 
+    public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId,
             long routeNumber, String routingRevision, String alternate  ){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
@@ -1684,8 +1684,8 @@ public class GRouteCodeDAO extends BaseDAO{
                 routingRevision, alternate, null);
     }
     
-    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long auditTrailRevision, Long routeNumber, 
-            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision, 
+    public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long auditTrailRevision, Long routeNumber,
+            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision,
             String routingRevision, String alternate, List<String> launchExternalTypeList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_ROUTE_OPERATION_STEPS.STEP_ORDER, ");
@@ -1962,7 +1962,7 @@ public class GRouteCodeDAO extends BaseDAO{
         return queryList(GRouteOperationSteps.class, conditions);
     }
     
-    public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum, 
+    public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum,
             Long planNumber, Long planRevision, String routingRevision, String alternate) {
         StringBuilder sql = new StringBuilder(1024);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {

@@ -749,6 +749,15 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.enableDisableAttachSetting(this.changeCommentsAttachmentSettings);
         this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
     }
+
+     // TFS-2506384: Handle Part Revision change - auto-populate Routing Revision for DELTEK during initial insert
+    onPartRevisionChange() {
+        // For DELTEK interface during initial insert: Auto-populate Routing Revision from Part Revision
+        if (this.doesBuHaveDeltekInterfaceProfile() && this.domain.newRecord && this.domain.currentSelectedRecord.partRevision) {
+            this.domain.currentSelectedRecord.routingRevision = this.domain.currentSelectedRecord.partRevision;
+        }
+        this.recordChanged();
+    }
 }
 
 

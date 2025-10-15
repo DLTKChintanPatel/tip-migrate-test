@@ -70,7 +70,7 @@ public class GRouteCode  extends DomainBase {
         this.routeNumber = routeNumber;
         this.routingSequenceId = routingSequenceId;
     }
-    public GRouteCode(long GRouteCodePk, String routeCode, String routeDesc, long routeRev, String RStatus, String whoModified, Date dateModified, String businessUnit, Long ncsn, String ncnumber, String ncLetter, Long lineNumber, String origRouteCode, String workOrder, String mrpRouteRev, String supersedePrev, String hostMrpType, String hostOrganization, Date hostLastImportDate, String routeType, String routeReleased, long routeNumber, long routingSequenceId, String alternate) {
+    public GRouteCode(long GRouteCodePk, String routeCode, String routeDesc, long routeRev, String RStatus, String whoModified, Date dateModified, String businessUnit, Long ncsn, String ncnumber, String ncLetter, Long lineNumber, String origRouteCode, String workOrder, String routingRevision, String supersedePrev, String hostMrpType, String hostOrganization, Date hostLastImportDate, String routeType, String routeReleased, long routeNumber, long routingSequenceId, String alternate) {
        this.GRouteCodePk = GRouteCodePk;
        this.routeCode = routeCode;
        this.routeDesc = routeDesc;
@@ -85,7 +85,7 @@ public class GRouteCode  extends DomainBase {
        this.lineNumber = lineNumber;
        this.origRouteCode = origRouteCode;
        this.workOrder = workOrder;
-       this.routingRevision = mrpRouteRev;
+       this.routingRevision = routingRevision;
        this.supersedePrev = supersedePrev;
        this.hostMrpType = hostMrpType;
        this.hostOrganization = hostOrganization;

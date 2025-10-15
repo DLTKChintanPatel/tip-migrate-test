@@ -373,20 +373,20 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
 
-    public Long getMaxGWoOpStepsRouteRev(Session session, String workOrder, String businessUnit) {
+    public Long getMaxGWoOpStepsAuditTrailRevision(Session session, String workOrder, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS op "+getNolockString());
+        sql.append("select max(AUDIT_TRAIL_REVISION) from G_WORK_ORDER_OPERATION_STEPS op "+getNolockString());
         sql.append("where (WORK_ORDER = :WORK_ORDER) \n");
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        BigDecimal routeRev = (BigDecimal)query.uniqueResult();
-        if(isNull(routeRev)) {
+        BigDecimal auditTrailRevision = (BigDecimal)query.uniqueResult();
+        if(isNull(auditTrailRevision)) {
             return null;
         } else {
-            return routeRev.longValue();
+            return auditTrailRevision.longValue();
         }
     }
 
@@ -761,9 +761,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    public void revertGWorkOrderOperationSteps(Session session, GWorkOrderOperationSteps record, long routeRev, String loginId) {
+    public void revertGWorkOrderOperationSteps(Session session, GWorkOrderOperationSteps record, long auditTrailRevision, String loginId) {
         record.setRStatus("A");
-        record.setRouteRev(routeRev);
+        record.setAuditTrailRevision(auditTrailRevision);
         record.setWhoModifiedStep(loginId);
         record.setDateModifiedStep(dateUtils.getCurrentUTCDate());
         session.update(record);
@@ -1283,7 +1283,7 @@ public class WorkOrderDAO extends BaseDAO {
              request.getWorkOrder(), 
              businessUnit, 
              businessUnitList, 
-             request.getRouteRev(), allowQueryLbu,
+             request.getAuditTrailRevision(), allowQueryLbu,
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1806,7 +1806,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
         logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub() 
-            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getRouteRev());
+            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getAuditTrailRevision());
         logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
         if(success) {
@@ -2436,8 +2436,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNull(req.getDateReleasedTo())) {
             query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if ( !isNullorEmpty( req.getWoTemplateRouteCode() ) ) {
+            query.setParameter("woRoutingTemplate", req.getWoTemplateRouteCode());
         }
         if ( !isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
             query.setParameter("templateRouteCodeUsed", req.getTemplateRouteCodeUsed());
@@ -2572,10 +2572,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         if(req.getActualCost() != null){
             query.setParameter("actualCost", req.getActualCost());
-        }
-
-        if(req.getTemplateRouteRevUsed() != null) {
-            query.setParameter("templateRouteRevUsed", req.getTemplateRouteRevUsed());
         }
 
         if(req.getTemplateRouteNumberUsed() > 0) {
@@ -3269,8 +3265,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNull(req.getDateReleasedTo())) {
             query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if ( !isNullorEmpty( req.getWoTemplateRouteCode() ) ) {
+            query.setParameter("woTemplateRouteCode", req.getWoTemplateRouteCode());
         }
         if ( !isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
             query.setParameter("templateRouteCodeUsed", req.getTemplateRouteCodeUsed());
@@ -3400,10 +3396,6 @@ public class WorkOrderDAO extends BaseDAO {
 
         if(req.getActualCost() != null){
             query.setParameter("actualCost", req.getActualCost());
-        }
-
-        if(req.getTemplateRouteRevUsed() != null) {
-            query.setParameter("templateRouteRevUsed", req.getTemplateRouteRevUsed());
         }
 
         if(req.getTemplateRouteNumberUsed() > 0) {
@@ -3892,7 +3884,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
-    public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev, List<String> buList) {
+    public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long auditTrailRevision, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.STEP_ORDER_SUB, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS, \n");
@@ -3922,7 +3914,7 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("auditTrailRevision", auditTrailRevision);
         if (!isNullorEmpty(workCenter)) {
            query.setParameter("workCenter", workCenter);
         }
@@ -4342,12 +4334,12 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
-                                                                                      List<String> businessUnitList, Long routeRev) {
-        return getWorkOrderOpStepRelationWithOperationPlan(workOrder, businessUnit, businessUnitList, routeRev, null);
+                                                                                      List<String> businessUnitList, Long auditTrailRevision) {
+        return getWorkOrderOpStepRelationWithOperationPlan(workOrder, businessUnit, businessUnitList, auditTrailRevision, null);
     }
 
     public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
-                                                                               List<String> businessUnitList, Long routeRev,
+                                                                               List<String> businessUnitList, Long auditTrailRevision,
                                                                                List<String> launchExternalTypeList) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT * FROM ( ");
@@ -4446,11 +4438,11 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
         logger.debug("TWJ-8149: Work Order:" + workOrder);
-        logger.debug("TWJ-8149: Route Rev:" + routeRev);
+        logger.debug("TWJ-8149: Audit Trail Revision:" + auditTrailRevision);
         logger.debug("TWJ-8149: launchExternalTypeList:" + StringUtils.join(launchExternalTypeList, ", "));
         logger.debug("TWJ-8149: Ended Params Listing: ");
         query.setParameter("workOrder", workOrder);
-        query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
+        query.setParameter("auditTrailRevision", auditTrailRevision == null ? 0L : auditTrailRevision);
         if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
             query.setParameter("launchExternalTypeList", launchExternalTypeList);
         }

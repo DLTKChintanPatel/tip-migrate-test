@@ -56,7 +56,7 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
     private String hostOrganization;
     private List<String> parametersNeedToBeChecked;
     private String routingRevision;
-    private boolean checkMrpRouteRev;
+    private boolean checkRoutingRevision;
     private Long planNumber;
     private Long planRevision;
     private String fromScreen;
@@ -364,12 +364,12 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
         this.routingRevision = routingRevision;
     }
 
-    public boolean isCheckMrpRouteRev() {
-        return checkMrpRouteRev;
+    public boolean isCheckRoutingRevision() {
+        return checkRoutingRevision;
     }
 
-    public void setCheckMrpRouteRev(boolean checkMrpRouteRev) {
-        this.checkMrpRouteRev = checkMrpRouteRev;
+    public void setCheckRoutingRevision(boolean checkRoutingRevision) {
+        this.checkRoutingRevision = checkRoutingRevision;
     }
 
     public String getFromScreen() {

@@ -2541,7 +2541,6 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                     
                     //WR-2019-MFG-PLAN-0022.32
@@ -3059,7 +3058,6 @@ public class ManufacturingPlanService {
                 populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                 workOrder.setPlanNumber(planNumber == null ? 0 : planNumber.longValue());
                 workOrder.setPlanRevision(planRevision == null ? 0 : planRevision.longValue());
@@ -3658,7 +3656,7 @@ public class ManufacturingPlanService {
                             }
 
                             for (GWorkOrderOperationSteps record : filteredOperationSteps) {
-                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, newRouteRev, userInfo.getLoginId());
+                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, newAuditTrailRevision, userInfo.getLoginId());
                             }
 
                             WorkOrderQueryResult result = new WorkOrderQueryResult();
@@ -4360,7 +4358,6 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
 
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
@@ -5107,7 +5104,7 @@ public class ManufacturingPlanService {
                 ":"+ snSpecInstructions.getOperationCode() +
                 ":" + snSpecInstructions.getRouteCode() +
                 ":" + snSpecInstructions.getRouteNumber()  +
-                ":" + snSpecInstructions.getMrpRouteRev() +
+                ":" + snSpecInstructions.getRoutingRevision() +
                 ":" + snSpecInstructions.getAttachmentGrp() +
                 ":"+ snSpecInstructions.getAttachmentGrpViewable() +
                 ":" + snSpecInstructions.getSpecInstMtsn() +
@@ -5388,7 +5385,7 @@ public class ManufacturingPlanService {
         }
 
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(),
-                workOrder.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
+                workOrder.getBusinessUnit(), businessUnitList, workOrder.getAuditTrailRevision());
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
@@ -5832,7 +5829,7 @@ public class ManufacturingPlanService {
                 "Rev: " + mfgPlanPageHeaderInfo.getPlanRev() + spaceAfterAttribute +
                 "PN: " + mfgPlanPageHeaderInfo.getPartNum() + spaceAfterAttribute +
                 "Rev: " + mfgPlanPageHeaderInfo.getPartRev() + spaceAfterAttribute +
-                "Routing Rev: " + mfgPlanPageHeaderInfo.getMrpRouteRev() + spaceAfterAttribute +
+                "Routing Rev: " + mfgPlanPageHeaderInfo.getRoutingRevision() + spaceAfterAttribute +
                 "Alternate: " + mfgPlanPageHeaderInfo.getAlternate() + spaceAfterAttribute +
                 "Route Code: " + mfgPlanPageHeaderInfo.getRouteCode() + spaceAfterAttribute +
                 "Route Number: " + mfgPlanPageHeaderInfo.getRouteNumber();
@@ -5914,7 +5911,8 @@ public class ManufacturingPlanService {
         plan.setAlternate(routeCode.getAlternate());
 
         // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
-        if(!isNullorEmpty(routeCode.getRoutingRevision()) && "NEW".equals(plan.getRoutingRevision())) {
+        //Manufacturing plan header's routing revision should be updated regardless of the value
+        if(!isNullorEmpty(routeCode.getRoutingRevision())) {
             plan.setRoutingRevision(routeCode.getRoutingRevision());
         }
         if(newRoute) {

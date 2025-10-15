@@ -103,7 +103,7 @@ class WorkOrderDAOTest extends BaseDAOTest {
             when(nativeQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            Long result = workOrderDAO.getMaxGWoOpStepsRouteRev(session, workOrder, businessUnit);
+            Long result = workOrderDAO.getMaxGWoOpStepsAuditTrailRevision(session, workOrder, businessUnit);
 
             // Assert
             assertThat(result).isNull();

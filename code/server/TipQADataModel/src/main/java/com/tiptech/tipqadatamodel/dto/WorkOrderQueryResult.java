@@ -59,14 +59,13 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
-    private String woRoutingTemplate;
-    private Long woRoutingTemplateRev;
+    private String routingRevision;
+    private String woTemplateRouteCode;
     private String whoModifiedRouting;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModifiedRouting;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private String routingFromHost;
     private String acctClassCode;
     private BigDecimal totalIncurredCost;
@@ -353,29 +352,22 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.workSupervisor = workSupervisor;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    public String getWoTemplateRouteCode() {
+        return woTemplateRouteCode;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
+        this.woTemplateRouteCode = woTemplateRouteCode;
     }
 
-    public Long getWoRoutingTemplateRev() {
-        return woRoutingTemplateRev;
-    }
-
-    public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
-        this.woRoutingTemplateRev = woRoutingTemplateRev;
-    }
 
     public String getWhoModifiedRouting() {
         return whoModifiedRouting;
@@ -393,12 +385,12 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.dateModifiedRouting = dateModifiedRouting;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getRoutingFromHost() {
@@ -846,12 +838,11 @@ public class WorkOrderQueryResult extends BaseDTO{
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
-                ", woRoutingTemplateRev=" + woRoutingTemplateRev +
+                ", routingRevision='" + routingRevision + '\'' +
+                ", woRoutingTemplate='" + woTemplateRouteCode + '\'' +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", routingFromHost='" + routingFromHost + '\'' +
                 ", acctClassCode='" + acctClassCode + '\'' +
                 ", totalIncurredCost=" + totalIncurredCost +

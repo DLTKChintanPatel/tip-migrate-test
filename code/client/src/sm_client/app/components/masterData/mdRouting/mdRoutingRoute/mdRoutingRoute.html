@@ -46,10 +46,10 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
+                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label>
                                 <input id='mdRoutingRoute5' type="text" capitalize="true" class="form-control"
                                     [disabled]="domain.screenIsViewOnly || !domain.newRecord" maxlength="20"
-                                    (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.mrpRouteRev" autocomplete="off">
+                                    (ngModelChange)="startedEditing()" [(ngModel)]="routeCode.routingRevision" autocomplete="off">
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING_TYPE}}" (focus)="helpModalListener(vari[0].ROUTING_TYPE, 'Routing_Type', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:6')" >{{vari[0].ROUTING_TYPE}}</label>
@@ -91,9 +91,9 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                                <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}">{{vari[0].AUDIT_TRAIL_REVISION}}</label>
                                 <input id='mdRoutingRoute12' type="text" class="form-control" [(ngModel)]="routeCode.routeRev"  readonly name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:13')" >
+                                (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Revision', 'b68005507f0f1ee909a0c0f47c1f8f5c89502db92548c8b4cff5496176815900:13')" >
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
