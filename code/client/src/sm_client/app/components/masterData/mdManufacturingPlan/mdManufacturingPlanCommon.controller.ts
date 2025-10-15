@@ -158,4 +158,10 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
     isRecordLocked(): boolean {
         return this.domain.lockedSn != 0 || this.domain.lockedByOther;
     }
+
+     // TFS-2506384: Check if business unit has DELTEK interface profile
+    doesBuHaveDeltekInterfaceProfile(): boolean {
+        return this.userData.interfaceProfileListForCurrentBU?.find(item => item.mrpType === 'DELTEK') != null;
+    }
+
 }

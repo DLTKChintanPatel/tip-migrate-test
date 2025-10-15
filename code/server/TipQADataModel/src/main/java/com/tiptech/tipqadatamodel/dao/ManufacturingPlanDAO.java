@@ -194,11 +194,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingPlan.class, conditions);
     }
 
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList, Long routeNumber) {
-        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType, rStatus, businessUnitList, null, false, false, routeNumber);
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList, Long routeNumber) {
+        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType, rStatus, businessUnitList, null, false, false, routeNumber);
     }
 
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
                                                           String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm, Long routeNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(4096);
@@ -207,18 +207,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" FROM G_MANUFACTURING_PLAN gmp \n");
         sql.append("WHERE gmp.BUSINESS_UNIT in (:businessUnitList)\n");
 
-        addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+        addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType,
                 rStatus, planApprovalStatus, fetchLatestRevision, ignoreFirstPlanRevisionForCm, routeNumber);
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
 
-        populateParametersForGetMfgPlanSql(query, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+        populateParametersForGetMfgPlanSql(query, planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType,
                 rStatus, businessUnitList, planApprovalStatus, routeNumber);
 
         return query.list();
     }
 
-    private void populateParametersForGetMfgPlanSql(NativeQuery query, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+    private void populateParametersForGetMfgPlanSql(NativeQuery query, Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
                                                     String planApprovalStatus, Long routeNumber) {
         query.setParameterList("businessUnitList", businessUnitList);
         if(planNumber != null) {
@@ -234,8 +234,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if(!isNullorEmpty(partRevision)) {
             query.setParameter("partRevision", partRevision);
         }
-        if(!isNullorEmpty(mrbRevision)) {
-            query.setParameter("mrpRouteRev", mrbRevision);
+        if(!isNullorEmpty(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
         if(!isNullorEmpty(alternate)) {
             query.setParameter("alternate", alternate);
@@ -254,7 +254,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
     }
 
-    private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus,
+    private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus,
                                                              String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm, Long routeNumber) {
         if(planNumber != null) {
             sql.append(" AND gmp.PLAN_NUMBER = :planNumber");
@@ -277,11 +277,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 sql.append(" AND gmp.PART_REVISION = :partRevision");
             }
         }
-        if(!isNullorEmpty(mrbRevision)) {
-            if(mrbRevision.contains("%") || mrbRevision.contains("_")) {
-                sql.append(" AND gmp.MRP_ROUTE_REV LIKE :mrpRouteRev");
+        if(!isNullorEmpty(routingRevision)) {
+            if(routingRevision.contains("%") || routingRevision.contains("_")) {
+                sql.append(" AND gmp.ROUTING_REVISION LIKE :routingRevision");
             } else {
-                sql.append(" AND gmp.MRP_ROUTE_REV = :mrpRouteRev");
+                sql.append(" AND gmp.ROUTING_REVISION = :routingRevision");
             }
         }
         if(!isNullorEmpty(alternate)) {
@@ -343,7 +343,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("gmp.WHO_MODIFIED,\n");
         sql.append("gmp.DATE_MODIFIED,\n");
         sql.append("gmp.ALTERNATE,\n");
-        sql.append("gmp.MRP_ROUTE_REV,\n");
+        sql.append("gmp.ROUTING_REVISION,\n");
         sql.append("gmp.CM_RECORD_PK,\n");
         sql.append("gmp.SHOP_FLOOR_HEADER_MTSN,\n");
         sql.append("gmp.SHOP_FLOOR_HEADER_ATTACH_GRP,\n");
@@ -371,7 +371,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE,");
-        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
+        sql.append("        G_MANUFACTURING_PLAN.ROUTING_REVISION,");
         sql.append("        G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
         sql.append("        G_ITEM_MASTER.PART_PLANNER,");
@@ -415,7 +415,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE, \n");
-        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV, \n");
+        sql.append("        G_MANUFACTURING_PLAN.ROUTING_REVISION, \n");
         sql.append("        (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 ");
         sql.append("WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT "); 
         sql.append("AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER) AS LATEST_PLAN_REVISION, \n");
@@ -1815,7 +1815,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.ALTERNATE,");
-        sql.append(" G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
+        sql.append(" G_MANUFACTURING_PLAN.ROUTING_REVISION,");
         sql.append(" G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append(" G_ITEM_MASTER.PART_DESC,");
         sql.append(" G_ITEM_MASTER.PART_PLANNER,");

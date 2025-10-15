@@ -12416,3 +12416,4 @@ ROUTING_REVISION=Routing Revision
 ENTER_ROUTING_REVISION=Please enter Routing Revision before continuing
 NEW_ROUTING_REVISION=New Routing Revision
 OLD_ROUTING_REVISION=Old Routing Revision
+PREVENT_UM_0003=The Part Revision %1% does not match the Routing Revision %2%.
