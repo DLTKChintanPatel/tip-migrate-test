@@ -105,7 +105,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     navToSpecificInstructions(): void {
-        this.router.navigate([this.convertStateToRoute(this.detailsState)]);
+        this.navigate([this.detailsState], {});
     }
 
     //navigation
@@ -190,7 +190,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.navigationService.getCurrentState())], {});
+            this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
         });
     }
 
@@ -595,12 +595,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     initializeStateVariables(): void {
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.listState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist";
-            this.detailsState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionsdata";
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
+            this.listState = "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist";
+            this.detailsState = "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionsdata";
         } else {
-            this.listState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist";
-            this.detailsState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
+            this.listState = "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist";
+            this.detailsState = "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata";
         }
     }
 

@@ -34,8 +34,6 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -47,7 +45,6 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,
         FormsModule,
         DxCheckBoxModule,
         WorkOrderFindFormComponent,

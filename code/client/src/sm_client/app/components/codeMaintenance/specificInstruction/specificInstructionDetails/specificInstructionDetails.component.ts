@@ -243,7 +243,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "CURRENT_OPERATION_SWITCH_TOGGLED", () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
+                this.navigateWithReload('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist', {});
             }
         });
        
@@ -265,7 +265,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -284,12 +284,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         super.onInit();
         this.stateParams = this.navigationService.getCurrentParams();
         if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             } else {
                 this.domain.goToFormViewWithSingleInst = false;
             }
-        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/codemaintenance/specificinstruction")) {
             this.domain.clearDomain();
             this.displaySpecInstHeader = false;
         }
@@ -584,7 +584,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     checkForEditable () {
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
+            this.navigate(['error'], { "data": this.warningMessage });
         } else {
             this.domain.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
                 || this.domain.accessType != 'E'
@@ -1449,14 +1449,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
                 if (this.isInMfgPlanSpecificInstruction()) {
-                    this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
+                    this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
                 } else {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructionlist')]);
+                    this.navigate(['/app/codemaintenance/specificinstruction/specificinstructionlist'], {});
                 }
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
-                this.router.navigate([this.convertStateToRoute(this.urlNavigateToList)]);
+                this.navigate([this.urlNavigateToList], {});
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {

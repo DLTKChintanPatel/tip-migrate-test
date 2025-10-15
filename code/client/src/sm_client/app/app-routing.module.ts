@@ -972,7 +972,145 @@ export const routes: Routes = [
       },
       {
         path: 'workinstruction',
-        loadComponent: () => import('./components/workInstruction/workInstruction.component').then(m => m.WorkInstructionController)
+        loadComponent: () => import('./components/workInstruction/workInstruction.component').then(m => m.WorkInstructionController),
+        children: [
+          {
+            path: 'workinstructionquery',
+            loadComponent: () => import('./components/workInstruction/workInstructionQuery/workInstructionQuery.component').then(m => m.WorkInstructionQueryComponent)
+          },
+          {
+            path: 'workinstructionlist',
+            loadComponent: () => import('./components/workInstruction/workInstructionList/workInstructionList.component').then(m => m.WorkInstructionListComponent)
+          },
+          {
+            path: 'workinstructionspecificinstructions',
+            loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent),
+            children: [
+              {
+                path: 'workinstructionspecificinstructionsdata',
+                loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component').then(m => m.WorkInstructionSpecificInstructionsDataComponent)
+              },
+              {
+                path: 'workinstructionspecificinstructionslist',
+                loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList.component').then(m => m.WorkInstructionSpecificInstructionsListComponent)
+              }
+            ]
+          },
+          {
+            path: 'workinstructionspecificcriteria',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteria.component').then(m => m.SpecificCriteria),
+            children: [
+              {
+                path: 'workinstructionspeccritformview',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component').then(m => m.SpecificCriteriaFormView)
+              },
+              {
+                path: 'workinstructionspeccritlist',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component').then(m => m.SpecificCriteriaList)
+              },
+              {
+                path: 'workinstructionspeccritreview',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component').then(m => m.SpecificCriteriaReview)
+              },
+              {
+                path: 'workinstructionspeccritusage',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component').then(m => m.SpecificCriteriaUsage)
+              }
+            ]
+          },
+          {
+            path: 'workinstructionsteprelation',
+            loadComponent: () => import('./components/workInstruction/workInstructionStepRelation/workInstructionStepRelation.component').then(m => m.WorkInstructionStepRelationComponent),
+            children: [
+              {
+                path: 'workinstructionstepspecificinstructions',
+                loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent),
+                children: [
+                  {
+                    path: 'workinstructionstepspecificinstructionsdata',
+                    loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component').then(m => m.WorkInstructionSpecificInstructionsDataComponent)
+                  },
+                  {
+                    path: 'workinstructionstepspecificinstructionslist',
+                    loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList.component').then(m => m.WorkInstructionSpecificInstructionsListComponent)
+                  }
+                ]
+              },
+              {
+                path: 'workinstructionstepspecificcriteria',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteria.component').then(m => m.SpecificCriteria),
+                children: [
+                  {
+                    path: 'workinstructionstepspeccritdetail',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component').then(m => m.SpecificCriteriaFormView)
+                  },
+                  {
+                    path: 'workinstructionstepspeccritlist',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component').then(m => m.SpecificCriteriaList)
+                  },
+                  {
+                    path: 'workinstructionstepspeccritreview',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component').then(m => m.SpecificCriteriaReview)
+                  },
+                  {
+                    path: 'workinstructionstepspeccritusage',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component').then(m => m.SpecificCriteriaUsage)
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            path: 'workordersteprelation',
+            loadComponent: () => import('./components/workInstruction/workOrderStepRelation/workOrderStepRelation.component').then(m => m.WorkOrderStepRelationComponent),
+            children: [
+              {
+                path: 'workorderstepspecificinstructions',
+                loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent),
+                children: [
+                  {
+                    path: 'workorderstepspecificinstructionsdata',
+                    loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component').then(m => m.WorkInstructionSpecificInstructionsDataComponent)
+                  },
+                  {
+                    path: 'workorderstepspecificinstructionslist',
+                    loadComponent: () => import('./components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructionsList/workInstructionSpecificInstructionsList.component').then(m => m.WorkInstructionSpecificInstructionsListComponent)
+                  }
+                ]
+              },
+              {
+                path: 'workorderstepspecificcriteria',
+                loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteria.component').then(m => m.SpecificCriteria),
+                children: [
+                  {
+                    path: 'workorderstepspeccritformview',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component').then(m => m.SpecificCriteriaFormView)
+                  },
+                  {
+                    path: 'workorderstepspeccritlist',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component').then(m => m.SpecificCriteriaList)
+                  },
+                  {
+                    path: 'workorderstepspeccritreview',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component').then(m => m.SpecificCriteriaReview)
+                  },
+                  {
+                    path: 'workorderstepspeccritusage',
+                    loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component').then(m => m.SpecificCriteriaUsage)
+                  }
+                ]
+              },
+              {
+                path: 'workorderstepworkorderapproval',
+                loadComponent: () => import('./components/workInstruction/workOrderApproval/workOrderApproval.component').then(m => m.WorkOrderApprovalComponent)
+              }
+            ]
+          },
+          {
+            path: 'workorderapproval',
+            loadComponent: () => import('./components/workInstruction/workOrderApproval/workOrderApproval.component').then(m => m.WorkOrderApprovalComponent)
+          }
+        ]
       },
       {
         path: 'cavoid',
@@ -1343,17 +1481,25 @@ export const routes: Routes = [
             children: [
               {
                 path: '',
-                redirectTo: 'query',
+                redirectTo: 'specificinstructionquery',
                 pathMatch: 'full'
               },
               {
-                path: 'query',
+                path: 'specificinstructiondetails',
+                loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionDetails/specificInstructionDetails.component').then(m => m.SpecificInstructionDetailsComponent)
+              },
+              {
+                path: 'specificinstructionquery',
                 loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component').then(m => m.SpecificInstructionQueryComponent)
               },
               {
                 path: 'specificinstructionlist',
                 loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component').then(m => m.SpecificInstructionListComponent)
               },
+              {
+                path: 'specificinstructionapprovals',
+                loadComponent: () => import('./components/codeMaintenance/specificInstruction/specificInstructionApprovals/specificInstructionApprovals.component').then(m => m.SpecificInstructionApprovalsComponent)
+              }
             ]
           },
           {
@@ -2546,6 +2692,37 @@ export const routes: Routes = [
           {
             path: 'sourcenccriteriaselect',
             loadComponent: () => import('./components/sourceInspection/sourceNcCriteriaSelect/sourceNcCriteriaSelect.component').then(m => m.SourceNcCriteriaSelectComponent)
+          }
+        ]
+      },
+      {
+        path: 'specificcriteria',
+        loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteria.component').then(m => m.SpecificCriteria),
+        children: [
+          {
+            path: '',
+            redirectTo: 'specificcriteriaquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'specificcriteriaquery',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaQuery/specificCriteriaQuery.component').then(m => m.SpecificCriteriaQuery)
+          },
+          {
+            path: 'specificcriterialist',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component').then(m => m.SpecificCriteriaList)
+          },
+          {
+            path: 'specificcriteriaformview',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component').then(m => m.SpecificCriteriaFormView)
+          },
+          {
+            path: 'specificcriteriareview',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component').then(m => m.SpecificCriteriaReview)
+          },
+          {
+            path: 'specificcriteriausage',
+            loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component').then(m => m.SpecificCriteriaUsage)
           }
         ]
       },

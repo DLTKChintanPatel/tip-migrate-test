@@ -40,7 +40,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.specificInstructionListService = specificInstructionListService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         if(this.isFromMfgPlan) {
@@ -60,7 +60,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     isInMfgPlanSpecificInstruction() {
         let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
-        return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
+        return !(currentUrl.includes('/app/codemaintenance/specificinstruction'));
     }
 
     setCurrentOpFilter(flag) {
@@ -273,7 +273,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist']);
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
     }
 
     initStateForManufacturingPlan() {
@@ -285,9 +285,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   false
             };
 
-            this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
-            this.urlNavigateToList = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist";
-            this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
+            this.urlNavigateToQuery = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionquery";
+            this.urlNavigateToList = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist";
+            this.urlNavigateToDetails = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails";
         } else {
             this.domain.hideField = {
                 "planNumber":     true,
@@ -296,9 +296,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "planRevision":   true
             };
 
-            this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
-            this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
-            this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
+            this.urlNavigateToQuery = "/app/codemaintenance/specificinstruction/specificinstructionquery";
+            this.urlNavigateToList = "/app/codemaintenance/specificinstruction/specificinstructionlist";
+            this.urlNavigateToDetails = "/app/codemaintenance/specificinstruction/specificinstructiondetails";
         }
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
     }
@@ -354,7 +354,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     checkGoingToStateToSaveModifiedData (transitionInfo) {
         let goingToState = transitionInfo.goingToState;
-        if ( goingToState == "app.codemaintenance.specificinstruction.specificinstructiondetails" ) {
+        if ( goingToState == "/app/codemaintenance/specificinstruction/specificinstructiondetails" ) {
             return false;
         }
         return true;

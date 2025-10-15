@@ -18,7 +18,6 @@ import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import * as lodash from 'lodash';
 
 import { CommonModule } from '@angular/common';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'work-instruction-list',
@@ -26,8 +25,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        GridModule
+        GridComponent
     ]
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {

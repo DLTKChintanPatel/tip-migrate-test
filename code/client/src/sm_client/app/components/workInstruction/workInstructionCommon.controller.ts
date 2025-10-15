@@ -23,7 +23,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
     
     navigateToListTab () {
-        this.router.navigate(['/app/workinstruction/workinstructionlist']);
+        this.navigate(['/app/workinstruction/workinstructionlist'], {});
     }
 
     setHeader () {
@@ -70,7 +70,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     allowApprovalTab() {
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes('app.workinstruction.workinstructionquery')) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionquery')) {
             return false;
         }
         if (this.domain.workInstructions.queryType == 'routing') {
@@ -206,23 +206,23 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     navigationToIpSpecificCriteriaTab() {
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.router.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']).then(() => window.location.reload());
-        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workordersteprelation")) {
-            this.router.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccritlist']).then(() => window.location.reload());
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
+            this.navigateWithReload('/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist', {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation")) {
+            this.navigateWithReload('/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccritlist', {});
         }
     }
 
     navigateToSpecificInstructionTab () {
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.router.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist']);
-        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workordersteprelation")) {
-            this.router.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist']);
-        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionlist")) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
+            this.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist'], {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation")) {
+            this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionlist")) {
             if (this.domain.workInstructions.queryType == "routing") {
-                this.router.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist']);
+                this.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist'], {});
             } else {
-                this.router.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist']);
+                this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
             }
         }
     }

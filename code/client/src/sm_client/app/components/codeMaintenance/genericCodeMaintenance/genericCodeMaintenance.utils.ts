@@ -18,8 +18,8 @@ export class GenericCodeMaintenanceUtils {
     * @returns tab info for 3 tabs - query, list, form view
     */
     static getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
@@ -43,13 +43,13 @@ export class GenericCodeMaintenanceUtils {
     /**
      * getCustomTabInfoList can generate a large amount of tabs when needed by the user. Simply declare a list of tab settings and a base URL
      * provide it to this method and apply it to the tabInfoList of generic module.
-     * @param baseUrl the state url of the parent module, i.e. countryCode.module
+     * @param baseUrl the route url of the parent module, i.e. /app/codemaintenance/countrycode
      * @param settings Settings array for the tabs to be displayed.
      */
     static getCustomTabInfoList(baseUrl: string, settings: CustomTabInfoListSettings) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
+
         let tabInfoList = [];
         for(let setting of settings) {
             tabInfoList.push({
@@ -58,7 +58,7 @@ export class GenericCodeMaintenanceUtils {
                 title: setting.title,
             });
         }
-        
+
         return tabInfoList;
     }
 

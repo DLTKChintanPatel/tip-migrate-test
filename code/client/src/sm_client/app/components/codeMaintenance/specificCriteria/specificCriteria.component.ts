@@ -142,8 +142,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     ngAfterViewInit(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.specificcriteria") 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/specificcriteria") 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.domain.ipSetup = null;
         }
         this.getIpPwAdmin();
@@ -644,14 +644,14 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     updateNcTabUrls(fromSfe: boolean = false): void {
-        this.tabUrlMap.set("ncList", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenclist" : "app.nonconformance.nclist"); 
-        this.tabUrlMap.set("ncIdentification", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencidentification" : "app.nonconformance.ncidentification"); 
-        this.tabUrlMap.set("ncDiscrepancy", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy" : "app.nonconformance.ncdiscrepancy"); 
-        this.tabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction" : "app.nonconformance.nccausecorrectiveaction"); 
-        this.tabUrlMap.set("ncDisposition", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdisposition" : "app.nonconformance.ncdisposition"); 
-        this.tabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
-        this.tabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
-        this.tabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
+        this.tabUrlMap.set("ncList", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenclist" : "/app/nonconformance/nclist");
+        this.tabUrlMap.set("ncIdentification", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencidentification" : "/app/nonconformance/ncidentification");
+        this.tabUrlMap.set("ncDiscrepancy", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy" : "/app/nonconformance/ncdiscrepancy");
+        this.tabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenccausecorrectiveaction" : "/app/nonconformance/nccausecorrectiveaction");
+        this.tabUrlMap.set("ncDisposition", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdisposition" : "/app/nonconformance/ncdisposition");
+        this.tabUrlMap.set("ncApprovals", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencapprovals" : "/app/nonconformance/ncapprovals");
+        this.tabUrlMap.set("ncClosure", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencclosure" : "/app/nonconformance/ncclosure");
+        this.tabUrlMap.set("ncActionHistory", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencactionhistory" : "/app/nonconformance/ncactionhistory");
     }
 
 	reactivateSelectedRecord() {

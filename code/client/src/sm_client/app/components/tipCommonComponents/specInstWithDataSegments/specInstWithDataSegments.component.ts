@@ -8,6 +8,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: "spec-inst-with-data-segments",
@@ -16,7 +17,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipQaUiComponent
     ],    
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {

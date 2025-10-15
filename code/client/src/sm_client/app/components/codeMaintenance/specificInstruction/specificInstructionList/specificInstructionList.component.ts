@@ -84,14 +84,14 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         }
         this.getSnSetUp();
         if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             }
             this.domain.operationStepsLoaded = false;
             this.getOperationStepsOfRoutingUnderMFGPlan();
             this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
             this.domain.deleteDisable = !this.canEditSpecInst();
-        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/codemaintenance/specificinstruction")) {
             this.domain.clearDomain();
         }
 
@@ -101,7 +101,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.router.navigate([this.convertStateToRoute(this.urlNavigateToDetails)]);
+            this.navigate([this.urlNavigateToDetails], {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_UPDATED', () => {
@@ -304,9 +304,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate([this.convertStateToRoute('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
+                        this.navigate(['/app/codemaintenance/specificinstruction/specificinstructiondetails'], {});
                     } else {
-                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]);
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails'], {});
                     }
                 } else {
                     this.domain.currentSelectedSpecificInstructionRecord = e.data;
