@@ -5914,7 +5914,8 @@ public class ManufacturingPlanService {
         plan.setAlternate(routeCode.getAlternate());
 
         // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
-        if(!isNullorEmpty(routeCode.getRoutingRevision()) && "NEW".equals(plan.getRoutingRevision())) {
+        //Manufacturing plan header's routing revision should be updated regardless of the value
+        if(!isNullorEmpty(routeCode.getRoutingRevision())) {
             plan.setRoutingRevision(routeCode.getRoutingRevision());
         }
         if(newRoute) {
