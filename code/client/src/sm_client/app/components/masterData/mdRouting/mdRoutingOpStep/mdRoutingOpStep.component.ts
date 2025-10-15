@@ -1090,7 +1090,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeCode',
+                "dataField":    'auditTrailRevision',
                 "allowEditing": false,
                 "caption":      lang["AUDIT_TRAIL_REVISION"]
             }

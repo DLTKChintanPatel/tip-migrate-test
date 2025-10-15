@@ -609,7 +609,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeRev',
+                "dataField": 'auditTrailRevision',
                 "caption":   lang["AUDIT_TRAIL_REVISION"]
             },
             {
