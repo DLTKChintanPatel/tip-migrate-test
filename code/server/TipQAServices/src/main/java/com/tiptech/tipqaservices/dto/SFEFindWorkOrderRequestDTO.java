@@ -60,6 +60,7 @@ public class SFEFindWorkOrderRequestDTO {
     private String fromScreen;
     private Long routeNumber;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean requiresSerial;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -406,6 +407,14 @@ public class SFEFindWorkOrderRequestDTO {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public boolean isRequiresSerial() {
+        return requiresSerial;
+    }
+
+    public void setRequiresSerial(boolean requiresSerial) {
+        this.requiresSerial = requiresSerial;
     }
 
 }

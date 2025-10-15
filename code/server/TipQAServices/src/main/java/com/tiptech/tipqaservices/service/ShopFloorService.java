@@ -3667,6 +3667,11 @@ public class ShopFloorService {
             sb.append(likeOrEqual("SERIALNUM", req.getSerialnum()));
             sb.append(" AND WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
             criteria.add(sb.toString());
+        } else if (req.isRequiresSerial()) {
+            StringBuilder sb = new StringBuilder(256);
+            sb.append("EXISTS (SELECT 'X' FROM G_SERIAL_ASSIGN WHERE ");
+            sb.append("WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ) ");
+            criteria.add(sb.toString());
         }
 
         str = likeOrEqual("G_WORK_ORDERS.PART_REVISION", req.getPartRevision());

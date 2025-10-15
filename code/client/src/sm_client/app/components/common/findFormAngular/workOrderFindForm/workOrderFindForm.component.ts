@@ -295,7 +295,8 @@ export class WorkOrderFindFormComponent implements OnInit {
             parametersNeedToBeChecked: this.findFormData.parametersNeedToBeChecked ? this.findFormData.parametersNeedToBeChecked : [],
             fromScreen:                this.fromScreen,
             routeNumber:               this.findFormData.routeNumber,
-            supplierSiteCodeMap:       this.userData.supplierSiteCodeMap
+            supplierSiteCodeMap:       this.userData.supplierSiteCodeMap,
+            requiresSerial:            this.findFormData.requiresSerial
         };
         this.angularDataService.findWorkOrderList( params ).subscribe( data => {
             if ( data?.message ) {
@@ -536,6 +537,7 @@ type FindFormDataType = {
     hostOrganization?: string;
     parametersNeedToBeChecked?: string[];
     routeNumber?: number;
+    requiresSerial?: boolean;
 
     // NOT BEING SET
     disableRouteNumber?: boolean;
