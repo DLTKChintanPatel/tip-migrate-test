@@ -7054,7 +7054,7 @@ export class AngularDataService {
     }
 
     getPopupListData(params: GDllFormsRequestDTO) {
-        return this.doPut<GDllFormsResponseDTO>('nc/getPopupListData', params);
+        return this.doPut<GDllFormsResponseDTO>(`ca/getPopupListData`, params);
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
