@@ -904,7 +904,7 @@ public class WorkOrderService {
                 if(isNull(routeCode)) {
                     response.setMessage("ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
-                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoTemplateRouteCode())) {
+                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWorkOrderTemplateUsed())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
@@ -1406,8 +1406,8 @@ public class WorkOrderService {
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
-        } else if(!isNullorEmpty(workOrder.getWoTemplateRouteCode())) {
-            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoTemplateRouteCode(), workOrder.getBusinessUnit(), businessUnits, workOrder.getAuditTrailRevision());
+        } else if(!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrderTemplateUsed(), workOrder.getBusinessUnit(), businessUnits, workOrder.getAuditTrailRevision());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps, new String[]{ "GWorkOrderOperStepsPk", "stepSn", "groupId" });
@@ -2839,7 +2839,7 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setStepOrderSub(woOpStepResult.getStepOrderSub());
             copiedSnSpecInstruction.setPlanNumber(woOpStepResult.getPlanNumber());
             copiedSnSpecInstruction.setPlanRevision(woOpStepResult.getPlanRevision());
-            copiedSnSpecInstruction.setRoutingRevision(workOrderNew.getRoutingRevision());
+            copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getRoutingRevision());
             copiedSnSpecInstruction.setRouteCode(null);
             copiedSnSpecInstruction.setRouteNumber(null);
             specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);

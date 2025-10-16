@@ -1143,7 +1143,7 @@ public class ShopFloorService {
         requestSpecificInstructionExistInDb.setSubStepOrder(headerParams.getStepOrderSub());
         requestSpecificInstructionExistInDb.setRouteCode(headerParams.getRouteCode());
         requestSpecificInstructionExistInDb.setRouteNumber(headerParams.getRouteNumber());
-        requestSpecificInstructionExistInDb.setRoutingRevision(headerParams.getRoutingRevision());
+        requestSpecificInstructionExistInDb.setMrpRouteRev(headerParams.getMrpRouteRev());
         requestSpecificInstructionExistInDb.setAlternate(headerParams.getAlternate());
         requestSpecificInstructionExistInDb.setrStatus("A");
         List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();

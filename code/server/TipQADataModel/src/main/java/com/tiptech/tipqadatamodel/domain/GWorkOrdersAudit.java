@@ -50,7 +50,7 @@ public class GWorkOrdersAudit extends DomainBase{
     private BigDecimal actualCost;
     private String workSupervisor;
     private String routingRevision;
-    private String woTemplateRouteCode;
+    private String workOrderTemplateUsed;
     private String whoModifiedRouting;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
@@ -228,8 +228,8 @@ public class GWorkOrdersAudit extends DomainBase{
         this.routingRevision = routingRevision;
     }
 
-    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
-        this.woTemplateRouteCode = woTemplateRouteCode;
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public void setWhoModifiedRouting(String whoModifiedRouting) {
@@ -464,8 +464,8 @@ public class GWorkOrdersAudit extends DomainBase{
         return routingRevision;
     }
 
-    public String getWoTemplateRouteCode() {
-        return woTemplateRouteCode;
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
     public String getWhoModifiedRouting() {
@@ -752,7 +752,7 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
                 ", routingRevision='" + routingRevision + '\'' +
-                ", woTemplateRouteCode='" + woTemplateRouteCode + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
                 ", auditTrailRevision=" + auditTrailRevision +

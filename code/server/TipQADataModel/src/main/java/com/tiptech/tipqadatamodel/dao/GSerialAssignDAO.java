@@ -1011,7 +1011,6 @@ public class GSerialAssignDAO extends BaseDAO {
         sql.append(",\n");
         sql.append( "         G_WORK_ORDERS.PROJECT,\n" +
                     "         G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
-                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
                     "         G_WORK_ORDERS.PLANNER,\n" +
                     "         G_WORK_ORDERS.JOBDATE,\n" +
                     "         G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
@@ -1281,9 +1280,10 @@ public class GSerialAssignDAO extends BaseDAO {
                 sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED = :routeTempUsed) \n");
             }
         }
-        if(!isNull(routeTempRev) && routeTempRev > 0){
-           sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = :routeTempRev) \n");
-        }
+        // TEMPLATE_ROUTE_REV_USED column removed - Task 2506375
+        // if(!isNull(routeTempRev) && routeTempRev > 0){
+        //    sql.append(" AND (G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = :routeTempRev) \n");
+        // }
         if(!isNullorEmpty(planner)){
             if(planner.contains("%") || planner.contains("_")){
                 sql.append(" AND (G_WORK_ORDERS.PLANNER like :planner) \n");

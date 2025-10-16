@@ -38,7 +38,7 @@ public class SnSpecInstructions extends DomainBase {
     private Long stepOrderSub;
     private String partRevision;
     private Long routeNumber;
-    private String routingRevision;
+    private String mrpRouteRev;
     private String alternate;
     private long changeEventNum;
 
@@ -294,14 +294,13 @@ public class SnSpecInstructions extends DomainBase {
         return planningApprovalType;
     }
 
-    public String getRoutingRevision() {
-        return routingRevision;
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
     }
 
-    public void setRoutingRevision(String routingRevision) {
-        this.routingRevision = routingRevision;
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
     }
-
     public String getAlternate() {
         return alternate;
     }
@@ -369,7 +368,7 @@ public class SnSpecInstructions extends DomainBase {
                 ", stepOrderSub=" + stepOrderSub +
                 ", partRevision='" + partRevision + '\'' +
                 ", routeNumber=" + routeNumber +
-                ", routingRevision='" + routingRevision + '\'' +
+                ", mrpRouteRev='" + mrpRouteRev + '\'' +
                 ", alternate='" + alternate + '\'' +
                 ", changeEventNum=" + changeEventNum +
                 ", planNumber=" + planNumber +

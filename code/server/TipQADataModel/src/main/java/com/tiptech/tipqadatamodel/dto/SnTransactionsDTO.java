@@ -109,7 +109,7 @@ public class SnTransactionsDTO {
      private String overrideBy;
      private Long overrideMtsn;
      private String project;
-     private String woTemplateRouteCode;
+     private String workOrderTemplateUsed;
      private String planner;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -759,12 +759,12 @@ public class SnTransactionsDTO {
         this.project = project;
     }
 
-    public String getWoTemplateRouteCode() {
-        return woTemplateRouteCode;
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
-        this.woTemplateRouteCode = woTemplateRouteCode;
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public String getPlanner() {

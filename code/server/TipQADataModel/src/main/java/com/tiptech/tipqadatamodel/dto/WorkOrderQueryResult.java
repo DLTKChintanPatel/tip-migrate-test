@@ -60,7 +60,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private BigDecimal actualCost;
     private String workSupervisor;
     private String routingRevision;
-    private String woTemplateRouteCode;
+    private String workOrderTemplateUsed;
     private String whoModifiedRouting;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -360,12 +360,12 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.routingRevision = routingRevision;
     }
 
-    public String getWoTemplateRouteCode() {
-        return woTemplateRouteCode;
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
-        this.woTemplateRouteCode = woTemplateRouteCode;
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
 
@@ -839,7 +839,7 @@ public class WorkOrderQueryResult extends BaseDTO{
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
                 ", routingRevision='" + routingRevision + '\'' +
-                ", woRoutingTemplate='" + woTemplateRouteCode + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
                 ", auditTrailRevision=" + auditTrailRevision +

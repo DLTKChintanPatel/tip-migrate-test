@@ -955,7 +955,7 @@ public class InspectionService {
             gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), buList );
         }
         if(gWorkOrders != null && !isNull(req.isIsFromSfe()) && (req.isIsFromSfe() == true)){
-            List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
+            List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getAuditTrailRevision(), buList );
 
             WorkOrderOperationStepDTO selectedWorkOrderOperationStep = opStepList.stream()
                     .filter(operationStep -> operationStep.getOperationCode().equals(reqRec.getOperationCode())
@@ -7007,10 +7007,10 @@ public class InspectionService {
 
                     if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                         gWorkOrders.setWorkOrderStatus("WIP");
-                        if(gWorkOrders.getRouteRev() == null) {
-                            gWorkOrders.setRouteRev(0L);
+                        if(gWorkOrders.getAuditTrailRevision() == null) {
+                            gWorkOrders.setAuditTrailRevision(0L);
                         }
-                        gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                        gWorkOrders.setAuditTrailRevision(gWorkOrders.getAuditTrailRevision() + 1);
                         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
                         gWorkOrders.setWhoModifiedRouting(userInfo.getLoginId());
                         gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());

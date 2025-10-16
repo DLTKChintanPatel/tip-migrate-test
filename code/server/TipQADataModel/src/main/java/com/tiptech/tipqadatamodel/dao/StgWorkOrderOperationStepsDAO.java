@@ -118,7 +118,7 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
         sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
         if(auditTrailRevision != null) {
-            sql.append(" AND gwoos2.ROUTE_REV <= :auditTrailRevision \n");
+            sql.append(" AND gwoos2.AUDIT_TRAIL_REVISION <= :auditTrailRevision \n");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" AND ROWNUM = 1");

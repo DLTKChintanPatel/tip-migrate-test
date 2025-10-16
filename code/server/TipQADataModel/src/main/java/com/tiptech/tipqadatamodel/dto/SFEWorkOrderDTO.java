@@ -58,7 +58,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String workSupervisor;
     private String templateRouterCodeUsed;
     private Long templateRouteNumberUsed;
-    private String woTemplateRouteCode;
+    private String workOrderTemplateUsed;
     private long auditTrailRevision;
     private String whoModifiedRouting;
     @JsonSerialize( using = UTCDateSerializer.class )
@@ -373,12 +373,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
-    public String getWoTemplateRouteCode () {
-        return woTemplateRouteCode;
+    public String getWorkOrderTemplateUsed () {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoTemplateRouteCode ( String woTemplateRouteCode ) {
-        this.woTemplateRouteCode = woTemplateRouteCode;
+    public void setWorkOrderTemplateUsed ( String workOrderTemplateUsed ) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public long getAuditTrailRevision () {

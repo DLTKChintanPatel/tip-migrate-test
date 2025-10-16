@@ -81,7 +81,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String routingRevision;
     private String routeReleased;
     private String routingFromHost;
-    private String woTemplateRouteCode;
+    private String workOrderTemplateUsed;
     private String routeType;
     private String selectedWorkOrderSteps;
     private List<Long> selectedWorkOrderStepsSnList;
@@ -442,12 +442,12 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.routingFromHost = routingFromHost;
     }
 
-    public String getWoTemplateRouteCode() {
-        return woTemplateRouteCode;
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoTemplateRouteCode(String woTemplateRouteCode) {
-        this.woTemplateRouteCode = woTemplateRouteCode;
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public String getRouteType() {
@@ -793,7 +793,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
                 ", routingRevision='" + routingRevision + '\'' +
                 ", routeReleased='" + routeReleased + '\'' +
                 ", routingFromHost='" + routingFromHost + '\'' +
-                ", woTemplateRouteCode='" + woTemplateRouteCode + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +
                 ", routeType='" + routeType + '\'' +
                 ", selectedWorkOrderSteps='" + selectedWorkOrderSteps + '\'' +
                 ", selectedWorkOrderStepsSnList='" + selectedWorkOrderStepsSnList + '\'' +
