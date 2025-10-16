@@ -107,11 +107,11 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.subscribeToEventQueueService(this.domain, 'CHANGE_CURRENT_PLAN', () => {
             this.filterChange(this);
         });
-        if (!this.navigationService.getCurrentState().name.includes("app.operationcode")) {
-            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (!this.navigationService.getCurrentState().name.includes("/app/operationcode")) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
                 this.domain.clearDomain();
             }
-        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.operationcode")) {
+        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/operationcode")) {
             this.domain.clearDomain();
         }
     }
@@ -133,12 +133,15 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     }
 
     loadData() {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length < 1) {
                 this.getOperationCodeForPlan();
             }
-        } else if (!this.domain.operationCodeGridData) {
-            this.domain.operationCodeGridData = [];
+        } else {
+            // Initialize empty array if operationCodeGridData is null or undefined
+            if (!this.domain.operationCodeGridData) {
+                this.domain.operationCodeGridData = [];
+            }
         }
 
         this.operationCodeListGridConfig = this.listGetGridConfig(this);
@@ -275,10 +278,10 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
+                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails'], {});
                     } else {
-                        this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodedetails')]);
+                        this.navigate(['/app/operationcode/operationcodedetails'], {});
                     }
                 } else {
                     this.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.data);

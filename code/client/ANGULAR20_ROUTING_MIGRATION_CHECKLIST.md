@@ -51,7 +51,29 @@
 - **Example**: Replace `this.siState == "app.sourceinspection.sourcenccriteriaselect"` with `this.siState == "/app/source-inspection/sourcenccriteriaselect"`
 - **Action**: Find all state URL comparisons and replace with corresponding route URLs from `stateToRouteMap`
 
-### 7. Verify and add missing routes to app-routing.module.ts
+### 7. Convert state strings to URL paths in state comparisons
+- **Context**: When checking current state using `this.navigationService.getCurrentState().name.includes()`, convert state strings to URL paths
+- **Old Pattern**: `this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")`
+- **New Pattern**: `this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")`
+- **Action**: Replace dot-separated state strings with slash-separated URL paths
+- **Example Conversions**:
+  - `"app.operationcode.operationcodequery"` → `"/app/operationcode/operationcodequery"`
+  - `"app.masterdata.mdmanufacturingplan"` → `"/app/masterdata/mdmanufacturingplan"`
+
+### 8. Use getCurrentState() for navigateWithReload when URL is unknown
+- **Context**: When using `navigateWithReload` but the specific URL path is not known or needs to be dynamic
+- **Pattern**: `this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {})`
+- **Usage**: `this.tipSharedService.stateInfoService.getCurrentState()` returns the current URL path
+- **Example**:
+```typescript
+// In RECORD_REFRESHED event handler when you need to reload current page
+this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+    console.log('Record Refreshed');
+    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+});
+```
+
+### 9. Verify and add missing routes to app-routing.module.ts
 - **Context**: After completing all changes, verify that all URLs found in components exist in the routes under `app-routing.module.ts`
 - **Action**: If any URL does not exist in the routes, add the correct route with the correct component
 - **Example**: The URL `/app/source-inspection/sourcenccriteriaselect` does not have any route in `app-routing.module.ts` and needs to be added
@@ -186,6 +208,54 @@ if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate
 }
 ```
 
+### State String to URL Path Conversion in getCurrentState().name.includes()
+```typescript
+// OLD - Using dot-separated state strings
+if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+    // do something for manufacturing plan
+}
+
+// NEW - Using slash-separated URL paths
+if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
+    // do something for manufacturing plan
+}
+
+// EXAMPLE - Multiple state checks
+// OLD
+if (this.navigationService.getCurrentState().name.includes("app.operationcode.operationcodequery")) {
+    this.queryState = "app.operationcode.operationcodequery";
+}
+
+// NEW
+if (this.navigationService.getCurrentState().name.includes("/app/operationcode/operationcodequery")) {
+    this.queryState = "/app/operationcode/operationcodequery";
+}
+```
+
+### Using getCurrentState() for Dynamic URL Reload
+```typescript
+// EXAMPLE 1 - Reload current page in event handler
+// When you need to reload the current page but don't know the specific URL
+this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+    console.log('Record Refreshed');
+    // Use getCurrentState() to get current URL dynamically
+    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+});
+
+// EXAMPLE 2 - Reload with parameters
+this.subscribeToEventQueueService(this.domain, "DATA_UPDATED", () => {
+    const currentUrl = this.tipSharedService.stateInfoService.getCurrentState();
+    this.navigateWithReload([currentUrl], { refreshData: true });
+});
+
+// EXAMPLE 3 - Conditional reload based on state
+this.subscribeToEventQueueService(this.domain, "APPROVAL_CHANGED", () => {
+    if (this.needsReload) {
+        this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+    }
+});
+```
+
 ### Route Verification and Addition
 ```typescript
 // STEP 1: Check if route exists in app-routing.module.ts
@@ -277,13 +347,20 @@ This checklist applies to all Angular components that use routing, particularly:
      - Event handlers: `(click)="navigate([convertStateToRoute(`
 5. Search for legacy state URLs (e.g., `app.module.component`) and replace with mapped route URLs
 6. Search for state URL comparisons in conditional statements and replace with route URLs
-7. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
-8. **CRITICAL**: Check URLs in conditional statements (e.g., `this.siState == "/app/..."`)
+7. **Search for state string comparisons in `getCurrentState().name.includes()`**
+   - Search pattern: `getCurrentState\(\)\.name\.includes\(['"](app\..*?)['"]`
+   - Replace dot-separated state strings with slash-separated URL paths
+   - Example: `"app.operationcode.query"` → `"/app/operationcode/query"`
+8. **Search for `navigateWithReload` without URL parameter**
+   - If navigating to current page, use: `this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {})`
+   - This retrieves the current URL dynamically
+9. Validate raw URLs in `this.navigate` calls exist in `stateToRouteMap`
+10. **CRITICAL**: Check URLs in conditional statements (e.g., `this.siState == "/app/..."`)
    - Search for: `this\.siState\s*(==|!=)\s*['\"].*['\"]`
    - These URLs are also used for navigation but may be missed in direct navigate() calls
    - Verify all conditional URLs exist in app-routing.module.ts
-9. Verify all URLs in components exist as routes in `app-routing.module.ts`
-10. Add missing routes to `app-routing.module.ts` with correct component mappings
-11. For parent tabs with child routes, use `[routerLinkActiveOptions]="{exact: false}"` to keep parent active
-12. Test navigation functionality after changes
-13. Verify query parameters are properly passed and received
+11. Verify all URLs in components exist as routes in `app-routing.module.ts`
+12. Add missing routes to `app-routing.module.ts` with correct component mappings
+13. For parent tabs with child routes, use `[routerLinkActiveOptions]="{exact: false}"` to keep parent active
+14. Test navigation functionality after changes
+15. Verify query parameters are properly passed and received

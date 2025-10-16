@@ -20,13 +20,13 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     mdManufacturingPlanDomain : MdManufacturingPlanDomain;
     domain: OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    
+
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService, router: Router) {
         super(name, angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = operationcodedomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
             console.log('Record Refreshed');

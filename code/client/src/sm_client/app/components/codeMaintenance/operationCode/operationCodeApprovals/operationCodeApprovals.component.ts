@@ -1,6 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
@@ -24,6 +25,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     templateUrl: './operationCodeApprovals.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericApprovalComponent
     ]
   })
@@ -59,7 +61,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.viewOnlyCheck();
@@ -80,15 +82,13 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
     viewOnlyCheck() {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if (!this.domain.accessType) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.router.navigate(['error'], { queryParams: {
-                    "data": this.warningMessage
-                } });
+                this.navigate(['error'], { "data": this.warningMessage });
             } else if (this.domain.accessType == "V") {
                 this.domain.createNewDisable = true;
             }

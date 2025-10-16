@@ -43,6 +43,9 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
 	selector: 'operation-custom-data-capture',
@@ -56,7 +59,10 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
         TipOperationUpdateFormComponent,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        DxTextBoxModule
     ],  })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;
@@ -146,8 +152,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-    
+
         super.activate();
+
+        // Initialize all objects to prevent undefined errors (Phase 3.1)
         let self = this;
         this.enableCustomDataCapture = false;
         this.dateModified = "";
@@ -164,12 +172,39 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.currentInvItemNumberSelectedRecord = {};
         this.domain.createNewDisable = false;
         this.angularDataService = tipSharedService.angularDataService;
-        
+
         this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.clickedElement = {};
         this.customDataCalcGridData = {};
+
+        // Initialize additional objects
+        this.operationRecord = {};
+        this.isDataModified = false;
+        this.customDataCaptureView = [];
+        this.segmentRecord = {};
+        this.enableCustomDataCaptureOriginal = false;
+        this.requiredToolsList = [];
+        this.originalOperationRecord = {};
+        this.isNew = false;
+        this.isFromMfgPlan = false;
+        this.originalCustomDataCaptureView = {};
+        this.pieceLevelElementsGridData = [];
+        this.pieceLevelElementsGridCanEdit = false;
+        this.pieceLevelElementsConfigGenericName = "";
+        this.submitData = {invItemNumber: ""};
+        this.elementTypes = [];
+        this.timeLapseEventListData = [];
+        this.operationCodes = [];
+        this.operationCodeCollections = {};
+        this.retrievalMethods = [];
+        this.selectedRecordAssetRowIndex = -1;
+        this.printLabel = "F";
+        this.labelHeader = "";
+        this.disableEditPieceLevelData = false;
+        this.screenIsViewOnly = false;
+        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
        
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self.initializeVariables();
@@ -199,11 +234,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
-        
-        super.activate();
-        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
 
     }
 
@@ -242,19 +274,19 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
+                this.navigate(['error'], { "data": this.warningMessage });
             }
         } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
-        if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (!lodash.isEqual(this.operationRecord, {})) {
                 if (this.operationRecord.planApprovalStatus != "NEW") {
                     this.screenIsViewOnly = true;
