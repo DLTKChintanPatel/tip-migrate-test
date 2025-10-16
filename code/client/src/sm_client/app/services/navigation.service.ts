@@ -705,6 +705,14 @@ export class NavigationService {
     'app.codemaintenance.costworktype.costworktypeformview': '/app/codemaintenance/costworktype/costworktypeformview',
     'app.codemaintenance.costworktype.costworktypelist': '/app/codemaintenance/costworktype/costworktypelist',
     'app.codemaintenance.costworktype.costworktypequery': '/app/codemaintenance/costworktype/costworktypequery',
+    'app.operationcode': '/app/code-maintenance/operationcode',
+    'app.operationcode.operationcodequery': '/app/operationcode/operationcodequery',
+    'app.operationcode.operationcodelist': '/app/operationcode/operationcodelist',
+    'app.operationcode.operationcodedetails': '/app/operationcode/operationcodedetails',
+    'app.operationcode.operationcustomdatacapture': '/app/operationcode/operationcustomdatacapture',
+    'app.operationcode.operationcodeskilllevelrelation': '/app/operationcode/operationcodeskilllevelrelation',
+    'app.operationcode.operationcodedefectrelation': '/app/operationcode/operationcodedefectrelation',
+    'app.operationcode.operationcodeapprovals': '/app/operationcode/operationcodeapprovals',
     'app.codemaintenance.specificinstruction': '/app/codemaintenance/specificinstruction',
     'app.codemaintenance.specificinstruction.specificinstructiondetails': '/app/codemaintenance/specificinstruction/specificinstructiondetails',
     'app.codemaintenance.specificinstruction.specificinstructionlist': '/app/codemaintenance/specificinstruction/specificinstructionlist',
@@ -1998,7 +2006,7 @@ export class NavigationService {
   getCurrentState(): any {
     // Convert current Angular route to UI-Router-like state object
     const url = this.router.url;
-    const stateName = this.routeToStateName(url);
+    const stateName = url;
     
     return {
       name: stateName,

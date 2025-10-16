@@ -91,7 +91,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
     }
 
@@ -115,11 +115,11 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     initializeVariables() {
-        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
+                this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
@@ -187,7 +187,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
     loadDefectRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;

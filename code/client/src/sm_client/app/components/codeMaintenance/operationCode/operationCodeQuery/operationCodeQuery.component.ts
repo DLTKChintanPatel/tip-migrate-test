@@ -111,7 +111,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.operationcode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/operationcode")) {
             this.domain.clearDomain();
         }
         if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType) {
@@ -253,21 +253,21 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                 this.domain.gridSettings = null;
                 this.domain.currentSelectedOperationRecord = {};
                 this.domain.showCurrentOperationSelected = false;
-                if (this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
                     if (this.domain.operationCodeGridData.length == 1) {
                         this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                         this.domain.currentRecordIndex = 0;
-                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails')]);
+                        this.navigate(['/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails'], {});
                     } else {
-                        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist')]);
+                        this.navigate(['/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist'], {});
                     }
                 } else if (this.navigationService.getCurrentParams().operationCode && this.domain.operationCodeGridData.length > 0) {
                     this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
                     this.domain.currentRecordIndex = 0;
-                    this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodedetails')]);
-                    
+                    this.navigate(['/app/operationcode/operationcodedetails'], {});
+
                 } else {
-                    this.router.navigate([this.convertStateToRoute('app.operationcode.operationcodelist')]);
+                    this.navigate(['/app/operationcode/operationcodelist'], {});
                 }
             }
         });

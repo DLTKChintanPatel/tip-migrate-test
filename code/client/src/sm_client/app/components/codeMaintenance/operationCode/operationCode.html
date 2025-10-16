@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion --> 
-<div class="page-bar" *ngIf="queryState == 'app.operationcode.operationcodequery'">
+<div class="page-bar" *ngIf="queryState == '/app/operationcode/operationcodequery'">
     <ul class="page-breadcrumb">
         <li>
             <a (click)="goToDashboard()">{{vari[0].HOME}}</a>
@@ -161,44 +161,44 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="query" role="presentation" style="max-width:6em">
-            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" (click)="goToQuery()"
+        <li id="query" routerLinkActive="active" role="presentation" style="max-width:6em">
+            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[queryState]"
                 aria-controls="" role="tab">
                     {{vari[0].QUERY}}
                 </a>
         </li>
-        <li id="list" role="presentation" style="max-width:6em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" (click)="goToList()"
+        <li id="list" routerLinkActive="active" role="presentation" style="max-width:6em">
+            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="[listState]"
                 aria-controls="" role="tab">
                     {{vari[0].LIST}}
                 </a>
         </li>
-        <li id="opeartionCode" role="presentation" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" (click)="goToCodeDetails()"
+        <li id="opeartionCode" routerLinkActive="active" role="presentation" style="max-width:12em">
+            <a id="tab_2" attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" [routerLink]="[codeDetailsState]"
                 aria-controls="" role="tab">
                     {{vari[0].OPERATION_CODE}}
                 </a>
         </li>
-        <li id="dataCapture" role="presentation" style="max-width:12em">
-            <a id="tab_3" attr.title="{{vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" (click)="goToDataCapture()"
+        <li id="dataCapture" routerLinkActive="active" role="presentation" style="max-width:12em">
+            <a id="tab_3" attr.title="{{vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" [routerLink]="[dataCaptureState]"
                 aria-controls="" role="tab">
                     {{vari[0].DATA_CAPTURE}}
                 </a>
         </li>
-        <li id="skillLevelRelation" role="presentation" style="max-width:19em">
-            <a id="tab_4" attr.title="{{vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" (click)="goToSkillLevelRelation()"
+        <li id="skillLevelRelation" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_4" attr.title="{{vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="[skillLevelRelationState]"
                 aria-controls="" role="tab">
                     {{vari[0].SKILL_LEVEL_RELATION}}
                 </a>
         </li>
-        <li id="defectCodeRelation" role="presentation" style="max-width:19em">
-            <a id="tab_5" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" (click)="goToDefectCodeRelation()"
+        <li id="defectCodeRelation" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_5" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="[defectCodeRelationState]"
                 aria-controls="" role="tab">
                     {{vari[0].DEFECT_CODE_RELATION}}
                 </a>
         </li>
-        <li id="approval" role="presentation" style="max-width:19em">
-            <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" (click)="goToApprovals()"
+        <li id="approval" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[approvalStateUrl]"
                 aria-controls="" role="tab" [hidden] = "!isFromMfgPlan">
                     {{vari[0].APPROVALS}}
                 </a>
