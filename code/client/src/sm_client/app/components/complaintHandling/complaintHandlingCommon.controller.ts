@@ -230,7 +230,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return;
         }
         this.domain.setChData(data);
-        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
+        this.domain.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.setHeaderInfo(data.chRecord);
         this.domain.setChType(data.chRecord.chType);
         this.domain.chTypeObject = data.chTypeObject;
@@ -483,7 +483,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     unlockCh(chsn: number, cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
-        if (chsn != 0 && !this.domain.lockedByOther ) {
+        if (chsn != 0) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -706,6 +706,29 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.domain.externalDomain.refreshData = true;
         }
         this.domain.serialsAddedToCh = false;
+    }
+
+    override hasUnsavedChanges(): boolean {
+        // Check if user is currently creating or updating a CH record
+        if (this.domain.isChCreating || this.domain.isChUpdating) {
+            return true;
+        }
+        // Check if form data has been modified by comparing with original copy
+        if (this.domain.chData && this.domain.chDataCopy) {
+            // Use lodash deep equality check to detect any changes in the data
+            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.domain.chDataCopy);
+            if (hasDataChanges) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        // Unlock the current CH record if it exists
+        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
+            this.unlockCh(this.domain.chData.chRecord.chsn, true);
+        }
     }
 
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
