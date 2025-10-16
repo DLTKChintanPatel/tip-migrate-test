@@ -140,8 +140,8 @@
         <property name="routingRevision" type="string">
             <column length="20" name="ROUTING_REVISION"/>
         </property>
-        <property name="woTemplateRouteCode" type="string">
-            <column length="50" name="WO_TEMPLATE_ROUTE_CODE"/>
+        <property name="workOrderTemplateUsed" type="string">
+            <column length="50" name="WORK_ORDER_TEMPLATE_USED"/>
         </property>
         <property name="whoModifiedRouting" type="string">
             <column length="8" name="WHO_MODIFIED_ROUTING"/>
