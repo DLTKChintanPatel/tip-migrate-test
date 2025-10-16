@@ -818,7 +818,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision": routeData.auditTrailRevision,  // TFS-2506384: Changed from routeRev to auditTrailRevision
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
@@ -861,9 +861,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         // Disable Alternate   
         return this.domain.isScreenReadOnly 
         || !this.isMfgPlanFormView()
-        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) ;
-        //  || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
-        // && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW')
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
+         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
     }
 
 
@@ -873,12 +873,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         if (this.doesBuHaveDeltekInterfaceProfile()) {
             return this.domain.isScreenReadOnly
                 || !this.isMfgPlanFormView()
-                || this.domain.sfeSetup.alwEditMfgPlanHeader != 'T';
-
-                //Removed following condition as user shouldn't be prevented from editing header
-                //based on paln approval status when menu item acess parameter is true
-                // || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'
-                // && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW')
+                || this.domain.sfeSetup.alwEditMfgPlanHeader != 'T'
+                || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'
+                && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
         }
         // For non-DELTEK interface: Use standard header field logic
         return this.disableMfgPlanHeaderSelectedFields();
