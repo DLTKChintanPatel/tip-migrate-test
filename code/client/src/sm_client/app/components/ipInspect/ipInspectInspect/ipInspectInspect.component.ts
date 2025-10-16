@@ -1427,7 +1427,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.loadMemoTexts();
             this.resultRemarksAttachSettings.attachmentGrp = this.domain.selectedCriteria.resultAttachmentGrp;
             this.instructionAttachSettings.attachmentGrp = this.domain.selectedCriteria.attachmentGrp;
-
             if ( this.domain.selectedCriteria.attachment != null ) {
                 this.inspectionImage = this.domain.selectedCriteria.attachment;
                 let objectURL = 'data:image/png;base64,' + this.inspectionImage;
@@ -1437,7 +1436,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let objectURL = 'data:image/png;base64,' + this.inspectionImage;
                 this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
             }
-
             this.tryAutoExpandInstructions();
         }
         const current: InspectionSaveCritDTO = this.domain.selectedCriteria;
