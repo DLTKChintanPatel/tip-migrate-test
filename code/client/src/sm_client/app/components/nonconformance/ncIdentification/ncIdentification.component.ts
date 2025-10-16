@@ -4814,9 +4814,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     lookUpPODetails() {
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
+            // All three PO fields filled - proceed with validation
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
-        } else {
-            this.clearPartNumberAndRelatedFields();
         }
     }
 

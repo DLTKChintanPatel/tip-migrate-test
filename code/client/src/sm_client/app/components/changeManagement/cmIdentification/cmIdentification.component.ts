@@ -1927,8 +1927,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getCmType()?.poNumberValidate));
-            } else {
-                this.updateSupplierAndSiteCodeField();
             }
         }
     }
