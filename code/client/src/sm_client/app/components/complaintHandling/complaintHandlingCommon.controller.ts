@@ -709,22 +709,32 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     override hasUnsavedChanges(): boolean {
+        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
+
         // Check if user is currently creating or updating a CH record
         if (this.domain.isChCreating || this.domain.isChUpdating) {
+            $log.info("CH has unsaved changes - creating/updating flag is true");
             return true;
         }
+
         // Check if form data has been modified by comparing with original copy
         if (this.domain.chData && this.domain.chDataCopy) {
             // Use lodash deep equality check to detect any changes in the data
             const hasDataChanges = !lodash.isEqual(this.domain.chData, this.domain.chDataCopy);
+            $log.info("CH data comparison - hasDataChanges:", hasDataChanges);
             if (hasDataChanges) {
+                $log.info("CH form has unsaved changes detected via data comparison");
                 return true;
             }
+        } else {
+            $log.info("CH data or chDataCopy is null - chData:", !!this.domain.chData, "chDataCopy:", !!this.domain.chDataCopy);
         }
+
         return false;
     }
 
     override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CH records on confirmed exit");
         // Unlock the current CH record if it exists
         if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
             this.unlockCh(this.domain.chData.chRecord.chsn, true);
