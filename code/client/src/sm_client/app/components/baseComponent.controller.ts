@@ -134,11 +134,37 @@ class BaseComponentController {
             }
         };
 
-        this.beforeunloadHandler = () => {
+        this.beforeunloadHandler = (event?: BeforeUnloadEvent) => {
             $log.info("CAPTURED beforeUnload event.");
             if (this.angularDataService.deleteOnUnload) {
                 this.angularDataService.deleteFilesFromDirectory();
             }
+
+            // Check if there are unsaved changes
+            const hasUnsavedChanges = this.hasUnsavedChanges();
+            $log.info("hasUnsavedChanges check result:", hasUnsavedChanges);
+
+            if (hasUnsavedChanges) {
+                $log.info("Unsaved changes detected - showing alert and unlocking records");
+
+                // Unlock records immediately before page unloads
+                // This runs synchronously to ensure completion before browser closes
+                this.unlockRecordsOnExit();
+
+                // Show browser confirmation dialog
+                const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                    ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                    : "You have unsaved changes. Are you sure you want to exit?";
+
+                // Modern browsers ignore custom messages, but we set it anyway for older browsers
+                if (event) {
+                    event.preventDefault();
+                    event.returnValue = confirmationMessage;
+                }
+
+                return confirmationMessage;
+            }
+
             this.cleanup("tip:download");
         };
 
@@ -449,6 +475,17 @@ class BaseComponentController {
         $log.info("Saml Logout");
         window.localStorage.clear();
         window.location.replace("../saml/logout");
+    }
+
+    hasUnsavedChanges(): boolean {
+        // Base implementation returns false
+        // Child controllers should override this to check for unsaved changes
+        return false;
+    }
+
+    unlockRecordsOnExit(): void {
+        // Base implementation does nothing
+        // Child controllers should override this to unlock records
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
