@@ -3513,7 +3513,7 @@ public class WorkOrderService {
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(isNullorEmpty(workOrder.getPartNumber()) ? snSetup.getSubstPartNumber() : workOrder.getPartNumber());
             instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRevSpecInst() : workOrder.getPartRevision());
-            instruction.setRoutingRevision(workOrder.getRoutingRevision());
+            instruction.setMrpRouteRev(workOrder.getRoutingRevision());
             instruction.setAlternate(workOrder.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
