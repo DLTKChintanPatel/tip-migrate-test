@@ -165,6 +165,10 @@ import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 
+import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
+import com.tiptech.tipqaservices.service.NcPopupService;
+
 /**
  *
  * @author Anand
@@ -197,6 +201,9 @@ public class CorrectiveActionController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private NcPopupService ncPopupService;
 
     
     @LoggableList
@@ -2330,6 +2337,28 @@ public class CorrectiveActionController {
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ca/getPopupListData", method = RequestMethod.PUT)
+    public @ResponseBody GDllFormsResponseDTO getPopupListData(@RequestBody GDllFormsRequestDTO req) {
+        GDllFormsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = ncPopupService.getGDllFormsRecords(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            response = new GDllFormsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
