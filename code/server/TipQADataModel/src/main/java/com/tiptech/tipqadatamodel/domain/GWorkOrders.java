@@ -60,7 +60,7 @@ public class GWorkOrders  extends DomainBase {
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
@@ -168,7 +168,7 @@ public class GWorkOrders  extends DomainBase {
        this.fracasIdentifier = fracasIdentifier;
        this.actualCost = actualCost;
        this.workSupervisor = workSupervisor;
-       this.mrpRouteRev = mrpRouteRev;
+       this.routingRevision = mrpRouteRev;  // TFS-2506375: Map to new field name
        this.woRoutingTemplate = woRoutingTemplate;
        this.woRoutingTemplateRev = woRoutingTemplateRev;
        this.whoModifiedRouting = whoModifiedRouting;
@@ -395,12 +395,13 @@ public class GWorkOrders  extends DomainBase {
     public void setWorkSupervisor(String workSupervisor) {
         this.workSupervisor = workSupervisor;
     }
-    public String getMrpRouteRev() {
-        return this.mrpRouteRev;
+    // TFS-2506375: New getters/setters (renamed from getMrpRouteRev/setMrpRouteRev)
+    public String getRoutingRevision() {
+        return this.routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
     public String getWoRoutingTemplate() {
         return this.woRoutingTemplate;
@@ -795,7 +796,7 @@ public class GWorkOrders  extends DomainBase {
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: New field (renamed from mrpRouteRev)
                 ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +

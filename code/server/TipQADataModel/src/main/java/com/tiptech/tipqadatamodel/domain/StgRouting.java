@@ -26,7 +26,7 @@ public class StgRouting extends StgMasterBase {
     private String routeCode;
     private String operationCode;
     private String workOrder;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String routeDesc;
     private String supersedePrev;
     private long stepOrder;
@@ -100,12 +100,13 @@ public class StgRouting extends StgMasterBase {
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getRouteDesc() {
@@ -361,7 +362,7 @@ public class StgRouting extends StgMasterBase {
                 ", routeCode='" + routeCode + '\'' +
                 ", operationCode='" + operationCode + '\'' +
                 ", workOrder='" + workOrder + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: Renamed from mrpRouteRev
                 ", routeDesc='" + routeDesc + '\'' +
                 ", supersedePrev='" + supersedePrev + '\'' +
                 ", stepOrder=" + stepOrder +
@@ -399,7 +400,8 @@ public class StgRouting extends StgMasterBase {
             .thenComparingLong(StgRouting::getRoutingSequenceId)
             .thenComparingLong(StgRouting::getRouteNumber)
             .thenComparing(StgRouting::getBusinessUnit)
-            .thenComparing(StgRouting::getMrpRouteRev, Comparator.nullsFirst(Comparator.naturalOrder()))
+            // .thenComparing(StgRouting::getMrpRouteRev, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(StgRouting::getRoutingRevision, Comparator.nullsFirst(Comparator.naturalOrder()))  // TFS-2506375: Renamed from getMrpRouteRev
             .thenComparing(StgRouting::getAlternate, Comparator.nullsFirst(Comparator.naturalOrder()))
             .compare(stgRouting1, stgRouting2);
 

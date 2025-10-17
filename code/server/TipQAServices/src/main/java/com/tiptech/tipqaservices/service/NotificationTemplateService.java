@@ -4142,7 +4142,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(gWorkOrders.getWorkOrder()));
         text = text.replace(generateKeyForFields("Part Number"), itemMaster.getPartNumber());
         text = text.replace(generateKeyForFields("Part Revision"), sanitizeString(itemMaster.getPartRevision()));
-        text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getMrpRouteRev());
+        text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getRoutingRevision());  // TFS-2506375
         text = text.replace(generateKeyForFields("Alternate"),
                 gWorkOrders.getAlternate() != null ? gWorkOrders.getAlternate() : "NULL");
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
@@ -6686,7 +6686,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(workOrder.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + workOrder.getRouteNumber());
-        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(workOrder.getMrpRouteRev()));
+        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(workOrder.getRoutingRevision()));  // TFS-2506375
         text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(workOrder.getAlternate()));
         String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ), manufacturingPlanDTO.getBusinessUnit()).getText();
         text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));

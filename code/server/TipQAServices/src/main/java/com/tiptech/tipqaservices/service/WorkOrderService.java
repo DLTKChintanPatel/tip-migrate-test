@@ -1068,7 +1068,7 @@ public class WorkOrderService {
                             request.getWorkOrderRecord().getPartNumber(),
                             request.getWorkOrderRecord().getPartRevision(),
                             request.getWorkOrderRecord().getAlternate(),
-                            request.getWorkOrderRecord().getMrpRouteRev(),
+                            request.getWorkOrderRecord().getRoutingRevision(),  // TFS-2506375
                             request.getWorkOrderRecord().getRouteNumber(),
                             businessUnits);
                     if (woManufacturingList.isEmpty()) {
@@ -2842,7 +2842,7 @@ public class WorkOrderService {
             copiedSnSpecInstruction.setStepOrderSub(woOpStepResult.getStepOrderSub());
             copiedSnSpecInstruction.setPlanNumber(woOpStepResult.getPlanNumber());
             copiedSnSpecInstruction.setPlanRevision(woOpStepResult.getPlanRevision());
-            copiedSnSpecInstruction.setMrpRouteRev(workOrderNew.getMrpRouteRev());
+            copiedSnSpecInstruction.setRoutingRevision(workOrderNew.getRoutingRevision());  // TFS-2506375
             copiedSnSpecInstruction.setRouteCode(null);
             copiedSnSpecInstruction.setRouteNumber(null);
             specInstructionService.copyAttachmentsAndUpdateDmWhereUsed(instruction, true);
@@ -3001,7 +3001,7 @@ public class WorkOrderService {
                 req.getPartNumber(),
                 req.getPartRevision(),
                 req.getAlternate(),
-                req.getMrpRouteRev(),
+                req.getRoutingRevision(),  // TFS-2506375
                 req.getRouteNumber(),
                 businessUnits
         );
@@ -3516,7 +3516,7 @@ public class WorkOrderService {
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(isNullorEmpty(workOrder.getPartNumber()) ? snSetup.getSubstPartNumber() : workOrder.getPartNumber());
             instruction.setPartRevision(isNullorEmpty(workOrder.getPartRevision()) ? snSetup.getSubstPartRevSpecInst() : workOrder.getPartRevision());
-            instruction.setMrpRouteRev(workOrder.getMrpRouteRev());
+            instruction.setRoutingRevision(workOrder.getRoutingRevision());  // TFS-2506375
             instruction.setAlternate(workOrder.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
@@ -3564,7 +3564,7 @@ public class WorkOrderService {
 
             if(clonePlanZeroInstruction && (operation.getPlanNumber() == 0 && !"T".equals(operation.getCommonOperation()) || ("T".equals(operation.getCommonOperation()) && !ignoreCloningSpecInst))){
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero(operation.getOperationCode(), woOpStepResult.getStepOrder(), woOpStepResult.getStepOrderSub(), workOrder.getPartNumber(),
-                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate(), workOrder.getBusinessUnit(),
+                        workOrder.getPartRevision(), woOpStepResult.getPlanNumber(), woOpStepResult.getPlanRevision(), workOrder.getRoutingRevision(), workOrder.getAlternate(), workOrder.getBusinessUnit(),  // TFS-2506375
                         instructions, dataSegmentsOfPlanZeroInsts, businessUnits, null, null, previousSpecInstPkToUpdateSpecInstSn);
 
             }

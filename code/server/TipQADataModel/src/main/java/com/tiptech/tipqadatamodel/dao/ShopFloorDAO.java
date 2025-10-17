@@ -580,7 +580,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setWhoModifiedRouting( (String) item[index++] );
             dto.setDateModifiedRouting( (Date) item[index++] );
             dto.setRoutingFromHost( (String) item[index++] );
-            dto.setMrpRouteRev( (String) item[index++] );
+            dto.setRoutingRevision( (String) item[index++] );  // TFS-2506375
             dto.setRepairNumber( (String) item[index++] );
             dto.setHostOrganization( (String) item[index++] );
             dto.setBusinessUnit( (String) item[index++] );
@@ -1037,7 +1037,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("        AND A.ROUTE_NUMBER = :routeNumber \n");
         }
 
-        if(!isNullorEmpty(request.getMrpRouteRev())){
+        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
             sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev \n");
         }
 
@@ -1095,8 +1095,8 @@ public class ShopFloorDAO extends BaseDAO {
             query.setParameter("routeNumber", request.getRouteNumber());
         }
 
-        if(!isNullorEmpty(request.getMrpRouteRev())){
-            query.setParameter("mrpRouteRev", request.getMrpRouteRev());
+        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
+            query.setParameter("mrpRouteRev", request.getRoutingRevision());  // TFS-2506375
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1145,7 +1145,7 @@ public class ShopFloorDAO extends BaseDAO {
             index++;
             snSpecInstructions.setAttachGrpAppr( item[index] == null ? null : ((Number) item[index]).longValue());
             index++;
-            snSpecInstructions.setMrpRouteRev((String) item[index++]);
+            snSpecInstructions.setRoutingRevision((String) item[index++]);  // TFS-2506375
             snSpecInstructions.setAlternate((String) item[index++]);
             snSpecInstructions.setChangeEventNum( item[index] == null ? 0l : ((Number) item[index]).longValue());
             index++;
@@ -1267,8 +1267,8 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getMrpRouteRev())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
+        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getRoutingRevision()));  // TFS-2506375
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -1378,8 +1378,8 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getMrpRouteRev())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getMrpRouteRev()));
+        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getRoutingRevision()));  // TFS-2506375
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -3121,8 +3121,8 @@ public class ShopFloorDAO extends BaseDAO {
              predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
 
-        if(!isNullorEmpty(request.getMrpRouteRev())){
-            predicates.add(builder.equal(root.get("mrpRouteRev"), request.getMrpRouteRev()));
+        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
+            predicates.add(builder.equal(root.get("mrpRouteRev"), request.getRoutingRevision()));  // TFS-2506375
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -3524,7 +3524,7 @@ public class ShopFloorDAO extends BaseDAO {
             snSpecInstructions.setPlanApprovalStatus((String) item[21]);
             snSpecInstructions.setApprovalMtsn( item[22] == null ? null : ((Number) item[22]).longValue());
             snSpecInstructions.setAttachGrpAppr( item[23] == null ? null : ((Number) item[23]).longValue());
-            snSpecInstructions.setMrpRouteRev((String) item[24]);
+            snSpecInstructions.setRoutingRevision((String) item[24]);  // TFS-2506375
             snSpecInstructions.setAlternate((String) item[25]);
             snSpecInstructions.setChangeEventNum( item[26] == null ? null : ((Number) item[26]).longValue());
 
