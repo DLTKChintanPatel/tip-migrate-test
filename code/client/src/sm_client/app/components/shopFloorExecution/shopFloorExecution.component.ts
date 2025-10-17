@@ -288,7 +288,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     partRevision: string;
     dateInSystem: string;
     dateReleased: string;
-    routingRevision: string;  // TFS-2506375: Renamed from mrpRevision
+    mrpRevision: string;
     alternate: string;
     dateCompletionScheduled: string;
     routeRevision: number;
