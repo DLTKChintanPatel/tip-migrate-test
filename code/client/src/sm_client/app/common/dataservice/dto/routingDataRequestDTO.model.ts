@@ -4,7 +4,7 @@ export interface RoutingDataRequestDTO extends BaseRequestDTO {
     alternate?: string;
     mrpRouteRev?: string;
     routingRevision?: string;  // TFS-2506384: Added for Manufacturing Plan module
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506384: Changed from routeRev
     routeNumber?: number;
     routingSequenceId?: number;
     planNumber?: number;
