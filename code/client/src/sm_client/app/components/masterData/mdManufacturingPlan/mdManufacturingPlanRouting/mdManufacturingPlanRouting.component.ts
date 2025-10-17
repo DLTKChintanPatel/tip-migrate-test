@@ -282,7 +282,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "auditTrailRevision": routeData.auditTrailRevision,  // TFS-2506384: Changed from routeRev to auditTrailRevision
+            "routeRev":          routeData.routeRev,
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
@@ -340,7 +340,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.newRouteRecord = true;
         this.domain.displayDetail = true;
         this.domain.routingData.gRouteCode = {
-            "auditTrailRevision": 1,  // TFS-2506384: Changed from routeRev to auditTrailRevision
+            "routeRev":           1,
             "whoModified":        this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "workOrder":          "N/A",
@@ -481,7 +481,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         let params = {
             "businessUnit":      this.userData.businessUnit,
             "routeCode":         routeData.routeCode,
-            "auditTrailRevision": routeData.auditTrailRevision,  // TFS-2506384: Changed from routeRev to auditTrailRevision
+            "routeRev":          routeData.routeRev,
             "alternate":         routeData.alternate,
             "rStatus":           routeData.rStatus,
             "routingSequenceId": routeData.routingSequenceId,
@@ -537,7 +537,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     openMassUpdate() {
         //marker
         //need to change this after migration
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode?.auditTrailRevision);  // TFS-2506384: Changed from routeRev to auditTrailRevision
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode?.routeRev);
     }
 
     findRouting() {
@@ -580,109 +580,16 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 if (this.fromCopyPlan) {
                     this.initSelectRouteStepModal(data);
                 } else {
-                    const selectedRouteCode = (data as RoutingDataResponseDTO).routeCode;
-                    const interfaceType = this.userData.interfaceProfileListForCurrentBU?.find(item =>
-                        item.mrpType === 'ORACLE' || item.mrpType === 'DELTEK'
-                    )?.mrpType;
-
-                    // TFS-2506384: ORACLE interface - Check if Routing Revisions match
-                    if (interfaceType === 'ORACLE') {
-                        const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
-                        const selectedRoutingRevision = selectedRouteCode?.routingRevision;
-
-                        // Skip warning if current Routing Revision is 'NEW' or matches selected route
-                        if (currentRoutingRevision !== selectedRoutingRevision && currentRoutingRevision !== 'NEW') {
-                            let message = this.getVariMessage('SOFT_UM_0001')
-                                .replace('%1%', selectedRoutingRevision)
-                                .replace('%2%', currentRoutingRevision);
-
-                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    // Update Routing Revision, Routing Number, and Alternate for ORACLE
-                                    this.updateRoutingRevisionForOracle(selectedRouteCode);
-                                    this.applyFoundRouting(data, routeCode);
-                                }
-                                // If NO, do nothing (don't apply the routing)
-                            });
-                            return;
-                        }
-
-                        // No warning needed - but update Routing Revision, Routing Number, and Alternate if current is 'NEW'
-                        if (currentRoutingRevision === 'NEW') {
-                            this.updateRoutingRevisionForOracle(selectedRouteCode);
-                        }
-                        this.applyFoundRouting(data, routeCode);
-
-                    // TFS-2506384: DELTEK interface - Check if Part Revision matches Routing Revision
-                    } else if (interfaceType === 'DELTEK') {
-                        const currentPartRevision = this.domain.currentSelectedRecord?.partRevision;
-                        const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
-                        const routingRevision = selectedRouteCode?.routingRevision;
-
-                        // Skip warning if current Routing Revision is 'NEW' or if Part Revision matches Routing Revision
-                        if (currentPartRevision !== routingRevision && currentRoutingRevision !== 'NEW') {
-                            let message = this.getVariMessage('SOFT_UM_0002')
-                                .replace('%1%', currentPartRevision)
-                                .replace('%2%', routingRevision);
-
-                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    // Update plan header fields to match route code for DELTEK
-                                    this.updatePlanHeaderFromRouteCode(selectedRouteCode, routeCode);
-                                    this.applyFoundRouting(data, routeCode);
-                                }
-                                // If NO, do nothing (don't apply the routing)
-                            });
-                            return;
-                        }
-                        // If Part Revision matches or Routing Revision is NEW, apply routing directly
-                        this.applyFoundRouting(data, routeCode);
-
-                    // No specific interface or other interface - apply routing directly
-                    } else {
-                        this.applyFoundRouting(data, routeCode);
-                    }
+                    this.domain.findRoutingStart = true;
+                    this.domain.displayDetail = true;
+                    this.domain.routingData.gRouteCode = (data as RoutingDataResponseDTO).routeCode;
+                    this.domain.routingData.gRouteCode.partNumber = routeCode.partNumber;
+                    this.domain.routingData.gRouteCode.partRevision = routeCode.partRevision;
+                    this.domain.routingData.operationSteps = (data as RoutingDataResponseDTO).operationSteps;
+                    this.domain.dispatchEvent("ROUTING_CHANGED");
                 }
             }
         });
-    }
-
-    // TFS-2506384: Helper method to apply found routing
-    private applyFoundRouting(data: RoutingDataResponseDTO, routeCode: any) {
-        this.domain.findRoutingStart = true;
-        this.domain.displayDetail = true;
-        this.domain.routingData.gRouteCode = data.routeCode;
-        this.domain.routingData.gRouteCode.partNumber = routeCode.partNumber;
-        this.domain.routingData.gRouteCode.partRevision = routeCode.partRevision;
-        this.domain.routingData.operationSteps = data.operationSteps;
-        this.domain.dispatchEvent("ROUTING_CHANGED");
-    }
-
-    // TFS-2506384: Update Routing Revision, Routing Number, and Alternate for ORACLE
-    private updateRoutingRevisionForOracle(selectedRouteCode: GRouteCode) {
-        this.domain.currentSelectedRecord.routingRevision = selectedRouteCode.routingRevision;
-        this.domain.currentSelectedRecordOriginalData.routingRevision = selectedRouteCode.routingRevision;
-
-        this.domain.currentSelectedRecord.routeNumber = selectedRouteCode.routeNumber;
-        this.domain.currentSelectedRecordOriginalData.routeNumber = selectedRouteCode.routeNumber;
-
-        this.domain.currentSelectedRecord.alternate = selectedRouteCode.alternate;
-        this.domain.currentSelectedRecordOriginalData.alternate = selectedRouteCode.alternate;
-    }
-
-    // TFS-2506384: Update plan header fields from route code for DELTEK
-    private updatePlanHeaderFromRouteCode(selectedRouteCode: GRouteCode, routeCode: any) {
-        // Update Part Number from routeCode parameter
-        this.domain.currentSelectedRecord.partNumber = routeCode.partNumber;
-        this.domain.currentSelectedRecordOriginalData.partNumber = routeCode.partNumber;
-
-        // Update Routing Revision from selectedRouteCode
-        this.domain.currentSelectedRecord.routingRevision = selectedRouteCode.routingRevision;
-        this.domain.currentSelectedRecordOriginalData.routingRevision = selectedRouteCode.routingRevision;
-
-        // Update Route Number from selectedRouteCode
-        this.domain.currentSelectedRecord.routeNumber = selectedRouteCode.routeNumber;
-        this.domain.currentSelectedRecordOriginalData.routeNumber = selectedRouteCode.routeNumber;
     }
 
     loadRoutingOperationsData(routeCode) {
@@ -825,7 +732,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.currentSelectedRecordOriginalData.routeCode = routeCodeObj.routeCode;
         this.domain.currentSelectedRecordOriginalData.routeNumberOfRouteCode = routeCodeObj.routeNumber;
         if (updatedPlan) {
-            const fields = [ "routeNumber", "routingRevision", "partRevision" ];  // TFS-2506384: Changed mrpRouteRev to routingRevision
+            const fields = [ "routeNumber", "routingRevision" ];  // TFS-2506384: Changed mrpRouteRev to routingRevision
             fields.forEach(field => {
                 this.domain.currentSelectedRecord[field] = updatedPlan[field];
                 this.domain.currentSelectedRecordOriginalData[field] = updatedPlan[field];
@@ -873,22 +780,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.domain.routingData = {
                         "gRouteCode": data.routeCode
                     };
-
-                    // TFS-2506384: Update plan header fields after removing routing
-                    if (data.updatedPlan) {
-                        // Set Routing Revision to 'NEW'
-                        this.domain.currentSelectedRecord.routingRevision = data.updatedPlan.routingRevision;
-                        this.domain.currentSelectedRecordOriginalData.routingRevision = data.updatedPlan.routingRevision;
-
-                        // Set Route Number to 1
-                        this.domain.currentSelectedRecord.routeNumber = data.updatedPlan.routeNumber;
-                        this.domain.currentSelectedRecordOriginalData.routeNumber = data.updatedPlan.routeNumber;
-
-                        // Set Alternate to blank
-                        this.domain.currentSelectedRecord.alternate = data.updatedPlan.alternate;
-                        this.domain.currentSelectedRecordOriginalData.alternate = data.updatedPlan.alternate;
-                    }
-
+                    this.populateRouteFieldsOfCurrentSelectedPlan({});
                     this.domain.fromRemoveRouting = true;
                     this.domain.clonedRoutingData = {};
                     this.domain.dispatchEvent("ROUTING_CHANGED");

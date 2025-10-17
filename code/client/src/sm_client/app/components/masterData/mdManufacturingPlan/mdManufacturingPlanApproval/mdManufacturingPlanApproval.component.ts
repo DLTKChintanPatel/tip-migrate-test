@@ -387,22 +387,6 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     async readyForApproval() {
-        // TFS-2506384: For DELTEK, validate Part Revision matches Routing Revision before Ready For Approval
-        if (this.doesBuHaveDeltekInterfaceProfile()) {
-            const currentPartRevision = this.domain.currentSelectedRecord?.partRevision;
-            const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
-
-            if (currentPartRevision !== currentRoutingRevision) {
-                let preventMessage = this.getVariMessage('PREVENT_UM_0003')
-                    .replace('%1%', currentPartRevision)
-                    .replace('%2%', currentRoutingRevision);
-
-                await this.messageDialogBoxService.show(preventMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                // Cancel the Ready For Approval operation
-                return;
-            }
-        }
-
         let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
         const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

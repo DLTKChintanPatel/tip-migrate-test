@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -69,7 +68,6 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
@@ -348,9 +346,6 @@ public class ManufacturingPlanService {
 
     @Autowired
     private DashboardService dashboardService;
-
-    @Autowired
-    private InterfaceDAO interfaceDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -891,10 +886,6 @@ public class ManufacturingPlanService {
             if(!isNullorEmpty(routeCode.getRoutingRevision()) && "NEW".equals(plan.getRoutingRevision())) {
                 plan.setRoutingRevision(routeCode.getRoutingRevision());
 
-                // TODO TFS-2506384: Verify if DELTEK Part Revision update logic should also apply here
-                // This is the addRouteToPlan() method - different from updatePlanFromRoute()
-                // If DELTEK interface, should we also update: plan.setPartRevision(routeCode.getRoutingRevision())?
-                // Check if this scenario requires Part Revision to match Routing Revision for DELTEK
             }
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
@@ -2046,7 +2037,7 @@ public class ManufacturingPlanService {
         return result;
     }
     
-    public RoutingUpdateResponseDTO removeRoutingFromPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, IOException {
+    public RoutingUpdateResponseDTO removeRoutingFromPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<Object> saveObjectList = new ArrayList<>();
@@ -2054,31 +2045,6 @@ public class ManufacturingPlanService {
         long planNumber = routeCode.getPlanNumber();
         long planRevision = routeCode.getPlanRevision();
         routeCode.setRStatus("I");
-
-        // TFS-2506384: Update manufacturing plan header when removing routing
-        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
-        if (plan != null) {
-            // Set Routing Revision to 'NEW'
-            plan.setRoutingRevision("NEW");
-
-            // Set Route Number to 1
-            plan.setRouteNumber(1);
-
-            // Set Alternate to blank
-            plan.setAlternate("");
-
-            // TODO TFS-2506384: Verify if Part Revision should also be cleared for DELTEK interface when removing routing
-            // If DELTEK requires Part Revision to match Routing Revision, consider clearing Part Revision here as well
-
-            // Save the updated plan
-            SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
-            savePlanReq.setManufacturingPlan(plan);
-            savePlanReq.setActivateOrInactivate(false);
-            saveUpdateManufacturingPlan(savePlanReq);
-
-            // TFS-2506384: Set the updated plan in response so client can update the header
-            response.setUpdatedPlan(new ManufacturingPlanDTO(plan));
-        }
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
             op.setRStatus("I");
@@ -5951,13 +5917,6 @@ public class ManufacturingPlanService {
         //Manufacturing plan header's routing revision should be updated regardless of the value
         if(!isNullorEmpty(routeCode.getRoutingRevision())) {
             plan.setRoutingRevision(routeCode.getRoutingRevision());
-
-            // TFS-2506384: For DELTEK interface, also update Part Revision to match Routing Revision
-            if (hasDeltekInterfaceProfile(plan.getBusinessUnit())) {
-                logger.info("DELTEK interface detected for business unit " + plan.getBusinessUnit() +
-                    " - updating Part Revision to match Routing Revision: " + routeCode.getRoutingRevision());
-                plan.setPartRevision(routeCode.getRoutingRevision());
-            }
         }
         if(newRoute) {
             plan.setRouteNumber(routeCode.getRouteNumber());
@@ -5971,20 +5930,6 @@ public class ManufacturingPlanService {
             );
         }
         return savePlanResp;
-    }
-
-    // TFS-2506384: Check if business unit has DELTEK interface profile
-    private boolean hasDeltekInterfaceProfile(String businessUnit) {
-        try {
-            List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
-            if (interfaceProfiles != null) {
-                return interfaceProfiles.stream()
-                    .anyMatch(profile -> EnumTypes.MRP_TYPE.DELTEK.getValue().equals(profile.getMrpType()));
-            }
-        } catch (Exception e) {
-            logger.error("Error checking DELTEK interface profile for business unit: " + businessUnit, e);
-        }
-        return false;
     }
 
     private void inactivateExistingSpecificInstructions(List<SnSpecInstructions> specificInstructionsList) {

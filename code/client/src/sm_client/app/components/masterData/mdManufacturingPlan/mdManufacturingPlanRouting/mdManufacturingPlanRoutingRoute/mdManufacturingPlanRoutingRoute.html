@@ -114,9 +114,9 @@
                     </div>
                     <div class="row" *ngIf="domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}">{{vari[0].AUDIT_TRAIL_REVISION}}</label><!-- TFS-2506384: Changed from REVISION to AUDIT_TRAIL_REVISION -->
-                            <input id='mdManufacturingPlanRoutingRoute14' type="text" class="form-control" [value]="gRouteCode.auditTrailRevision ?? ''" readonly
-                            (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Revision', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:15')" ><!-- TFS-2506384: Changed from REVISION to AUDIT_TRAIL_REVISION, routeRev to auditTrailRevision -->
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute14' type="text" class="form-control" [value]="gRouteCode.routeRev ?? ''" readonly
+                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:15')" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
