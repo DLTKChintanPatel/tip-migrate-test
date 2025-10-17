@@ -19,21 +19,47 @@ function keycloakUrl() {
   return serviceUrl("keycloak");
 }
 
+/**
+ * TIP Integration: Session-Based Authentication
+ *
+ * TIP uses session-based authentication with HTTP-only cookies, not JWT tokens.
+ * This function returns null to indicate that authentication should be handled
+ * via session cookies (withCredentials: true in fetch requests).
+ *
+ * This approach aligns with TIP's existing authentication methodology as seen in
+ * interceptorService.service.ts where all requests use withCredentials: true.
+ */
 export function getAuthToken() {
+  // Check if we're in TIP environment (localhost or TIP domain)
+  const isTipEnvironment = window.location.hostname === 'localhost' ||
+                           window.location.hostname === '127.0.0.1' ||
+                           window.location.pathname.includes('/TipQAWeb/');
+
+  if (isTipEnvironment) {
+    // TIP uses session cookies - return null to indicate session-based auth
+    // The A2AClient will handle authentication via withCredentials: true
+    console.info('[Dela Auth] Using TIP session-based authentication (cookies)');
+    return null;
+  }
+
+  // For Deltek Cloud environments, use Keycloak (original behavior)
   const realm = localStorage.getItem("realm");
 
   if (!realm) {
-    return {};
+    console.warn('[Dela Auth] No realm found in localStorage');
+    return null;
   }
 
   const session = sessionStorage.getItem(`${realm}-cred`);
 
   if (!session) {
-    return {};
+    console.warn('[Dela Auth] No Keycloak session found');
+    return null;
   }
 
   const auth = JSON.parse(session);
 
+  console.info('[Dela Auth] Using Keycloak token authentication');
   return auth.token;
 }
 
