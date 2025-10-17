@@ -12304,7 +12304,6 @@ MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE=The Plan Approval Status %1
 THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS = The deletion/removal of the valid Approval Group shall remove all associated Work Order Callboard Records. Do you wish to continue?
 DELIVERY_ACTIVITY=Delivery Activity
 REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER=Requested file cannot be generated as no Record(s) exist in the Header/List
-<<<<<<< HEAD
 DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA = You must delete the higher letter(s) first before you can delete this.
 LICENSE_COUNT_EXCEEDED_YES_NO=The number of licensed users has been exceeded. Please contact your Administrator as needed. Do you want to continue with the login?
 NO_DATA_TO_EXPORT=There is no data to be exported. Please adjust filters or query and try again.
