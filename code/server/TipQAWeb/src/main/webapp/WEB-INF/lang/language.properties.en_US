@@ -12404,3 +12404,4 @@ EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_PREVENT = Exception - Unacceptab
 EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_WARNING = Warning: SN: %1% PN: %2% Work Order: %3% Status %4% Business Unit: %5%, could potentially have open Operations within this Traceable Configuration. Continuing will remove this exception. Would you like to continue?
 EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_PREVENT = Exception - Unacceptable Open Work Order Status. Lot Code: %1% PN: %2% Work Order: %3% Status %4% Business Unit: %5%
 EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_WARNING = Warning: Lot Code: %1% PN: %2% Work Order: %3% Status %4% Business Unit: %5%, could potentially have open Operations within this Traceable Configuration. Continuing will remove this exception. Would you like to continue?
+WORK_ORDER_SERIAL_NUMBERS_NOT_ALL_ALLOCATED=The Selected Work Order does not have all Serial Numbers allocated to the Work Order, so it cannot be added to the NC at this time.
