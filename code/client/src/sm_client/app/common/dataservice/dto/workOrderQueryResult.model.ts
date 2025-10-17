@@ -12,7 +12,7 @@ export interface WorkOrderQueryResult extends BaseDTO {
     planner?: string;
     rstatus?: string;
     schCompleteDate?: string;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
     customerId?: string;
     woPriority?: number;
@@ -46,7 +46,7 @@ export interface WorkOrderQueryResult extends BaseDTO {
     workOrderStatus?: string;
     routeType?: string;
     routeReleased?: string;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
     contract?: string;
     factoryCode?: string;
     templateRoutingSeqIdUsed?: number;

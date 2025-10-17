@@ -26,7 +26,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long routeNumber;
     private Long planNumber;
     private Long planRevision;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String alternate;
     private boolean isFromSFEInstruction;
     private String operator;
@@ -162,12 +162,12 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         this.routeNumber = routeNumber;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

@@ -2859,7 +2859,7 @@ public class InterfaceToTipQaDataService {
             workOrder.setWorkOrderStatus("REL");
             workOrder.setRouteType("S");
             workOrder.setRouteReleased("T");
-            workOrder.setTemplateRouteNumberUsed(0L);
+            workOrder.setRoutingNumber(0L);
             workOrder.setAdddate(dateUtils.getDate());
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setRouteRev(1L);
@@ -3316,7 +3316,7 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setTemplateRouteCodeUsed(routeCode.getRouteCode());
         gWorkOrder.setTemplateRoutingSeqIdUsed(routeCode.getRoutingSequenceId());
         gWorkOrder.setTemplateRouteRevUsed(routeCode.getAuditTrailRevision());
-        gWorkOrder.setTemplateRouteNumberUsed(routeCode.getRouteNumber());
+        gWorkOrder.setRoutingNumber(routeCode.getRouteNumber());
         workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
     }
 
@@ -3796,9 +3796,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private long getRouteNumberOrDefault(StgWorkOrderRouteHeader routeHeader) {
-        return (routeHeader == null || routeHeader.getTemplateRouteNumberUsed() == null || routeHeader.getTemplateRouteNumberUsed() < 1)
+        return (routeHeader == null || routeHeader.getRoutingNumber() == null || routeHeader.getRoutingNumber() < 1)
                 ? 1
-                : routeHeader.getTemplateRouteNumberUsed();
+                : routeHeader.getRoutingNumber();
     }
     private long getRouteNumberOrDefault(StgRouting routing) {
         return (routing == null || routing.getRouteNumber() < 1)
@@ -3877,7 +3877,7 @@ public class InterfaceToTipQaDataService {
             workOrderNew.setTemplateRouteCodeUsed(routeListResponse.getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.getRoutingSequenceId());
             workOrderNew.setTemplateRouteRevUsed(routeListResponse.getAuditTrailRevision());
-            workOrderNew.setTemplateRouteNumberUsed(routeListResponse.getRouteNumber());
+            workOrderNew.setRoutingNumber(routeListResponse.getRouteNumber());
             workOrderNew.setMrpRouteRev(routeListResponse.getRoutingRevision());
             workOrderNew.setWhoModifiedRouting(routeListResponse.getWhoModified());
             workOrderNew.setDateModifiedRouting(routeListResponse.getDateModified());
@@ -3892,7 +3892,7 @@ public class InterfaceToTipQaDataService {
         Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
-                    workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),
+                    workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getRouteNumber(),
                     workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getMrpRouteRev(),
                     workOrder.getAlternate());
             logger.debug(
@@ -4733,7 +4733,7 @@ public class InterfaceToTipQaDataService {
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
                         mrbUploadReq.setBusinessUnit(businessUnit);
-                        mrbUploadReq.setRouteRev(woOpStep.getRouteRev());
+                        mrbUploadReq.setAuditTrailRevision(woOpStep.getRouteRev());
                         mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
                         mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
                         mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());

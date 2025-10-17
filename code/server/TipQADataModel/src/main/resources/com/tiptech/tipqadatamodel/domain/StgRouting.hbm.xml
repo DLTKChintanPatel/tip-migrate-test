@@ -29,7 +29,9 @@
             <column name="WORK_ORDER" length="50"/>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column name="MRP_ROUTE_REV" length="20"/>
+            <column name="ROUTING_REVISION" length="20">
+                <comment>Routing Revision: The revision of the routing. Previously named MRP_ROUTE_REV.</comment>
+            </column>
         </property>
         <property name="routeDesc" type="string">
             <column name="ROUTE_DESC" length="60"/>

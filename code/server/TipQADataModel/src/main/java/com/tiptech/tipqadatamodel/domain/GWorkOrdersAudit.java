@@ -72,7 +72,7 @@ public class GWorkOrdersAudit extends DomainBase{
     private String workOrderStatus;
     private String routeType;
     private String routeReleased;
-    private long templateRouteNumberUsed;
+    private long routingNumber;
     private String contract;
     private String factoryCode;
     private Long templateRoutingSeqIdUsed;
@@ -302,8 +302,8 @@ public class GWorkOrdersAudit extends DomainBase{
         this.routeReleased = routeReleased;
     }
 
-    public void setTemplateRouteNumberUsed(long templateRouteNumberUsed) {
-        this.templateRouteNumberUsed = templateRouteNumberUsed;
+    public void setRoutingNumber(long routingNumber) {
+        this.routingNumber = routingNumber;
     }
 
     public void setContract(String contract) {
@@ -546,8 +546,8 @@ public class GWorkOrdersAudit extends DomainBase{
         return routeReleased;
     }
 
-    public long getTemplateRouteNumberUsed() {
-        return templateRouteNumberUsed;
+    public long getRoutingNumber() {
+        return routingNumber;
     }
 
     public String getContract() {
@@ -788,7 +788,7 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", workOrderStatus='" + workOrderStatus + '\'' +
                 ", routeType='" + routeType + '\'' +
                 ", routeReleased='" + routeReleased + '\'' +
-                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
+                ", routingNumber=" + routingNumber +
                 ", contract='" + contract + '\'' +
                 ", factoryCode='" + factoryCode + '\'' +
                 ", templateRoutingSeqIdUsed=" + templateRoutingSeqIdUsed +

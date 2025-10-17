@@ -17,7 +17,7 @@ public class AdditionalParamsToFetchInstruction {
     private boolean naRouteCodeAllowed;
     private boolean nullRouteCodeAllowed;
     private Long routeNumber;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String alternate;
 
     public AdditionalParamsToFetchInstruction() {
@@ -36,7 +36,7 @@ public class AdditionalParamsToFetchInstruction {
         routeNumber = req.getRouteNumber();
     }
     public void setAlternateAndMrpRouteRev(SFEInstructionDataRequestDTO req) {
-        mrpRouteRev = req.getMrpRouteRev();
+        routingRevision = req.getRoutingRevision();
         alternate = req.getAlternate();
     }
 
@@ -161,11 +161,11 @@ public class AdditionalParamsToFetchInstruction {
     }
 
     public String getMrpRouteRev() {
-        return mrpRouteRev;
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setMrpRouteRev(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

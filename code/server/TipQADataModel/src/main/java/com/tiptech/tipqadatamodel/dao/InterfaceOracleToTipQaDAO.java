@@ -1264,7 +1264,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgWoRouteHeader.setWorkOrder((String) queryResult[5]);
 
-                        stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
+                        stgWoRouteHeader.setRoutingNumber(1L);
                         stgWoRouteHeader.setWorkOrderStatus("REL");
 
                         response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);

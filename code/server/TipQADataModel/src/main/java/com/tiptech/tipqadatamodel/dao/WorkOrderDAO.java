@@ -67,7 +67,7 @@ public class WorkOrderDAO extends BaseDAO {
         fracasIdentifier(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "FRACAS_IDENTIFIER", "dataType", "string")),
         actualCost(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ACTUAL_COST", "dataType", "number")),
         workSupervisor(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_SUPERVISOR", "dataType", "string")),
-        mrpRouteRev(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "MRP_ROUTE_REV", "dataType", "string")),
+        mrpRouteRev(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTING_REVISION", "dataType", "string")),
         woRoutingTemplate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_ROUTING_TEMPLATE", "dataType", "string")),
         woRoutingTemplateRev(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_ROUTING_TEMPLATE_REV", "dataType", "number")),
         whoModifiedRouting(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WHO_MODIFIED_ROUTING", "dataType", "string")),
@@ -1284,7 +1284,7 @@ public class WorkOrderDAO extends BaseDAO {
              request.getWorkOrder(), 
              businessUnit, 
              businessUnitList, 
-             request.getRouteRev(), allowQueryLbu,
+             request.getAuditTrailRevision(), allowQueryLbu,
              0, showBatchOp,
              (request.isCheckChangeEventNumber() && request.getChangeEventNumber() != null) ? request.getChangeEventNumber(): null);
  }
@@ -1807,7 +1807,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         logger.error("TCS-2246: Work order operation step is updating with new mfgQty and status");
         logger.error("TCS-2246: Work order: " +  request.getWorkOrder() + ", step order: " + request.getStepOrder() +", step order sub: " + request.getStepOrderSub() 
-            + ", record business unit: " + request.getBusinessUnit() + ", route rev: " + request.getRouteRev());
+            + ", record business unit: " + request.getBusinessUnit() + ", audit trail revision: " + request.getAuditTrailRevision());
         logger.error("TCS-2246: Updated mfg qty: " + request.getMfgQty() + ", Updated status: " + request.getOperationStatus());
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, session);
         if(success) {
@@ -1973,7 +1973,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.FRACAS_IDENTIFIER, \n ");
         sb.append("G_WORK_ORDERS.ACTUAL_COST, \n ");
         sb.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n ");
-        sb.append("G_WORK_ORDERS.MRP_ROUTE_REV, \n ");
+        sb.append("G_WORK_ORDERS.ROUTING_REVISION, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n ");
         sb.append("G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n ");
@@ -2146,7 +2146,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" :workOrderType \n ");
         }
         if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
-            sb.append("AND G_WORK_ORDERS.MRP_ROUTE_REV ");
+            sb.append("AND G_WORK_ORDERS.ROUTING_REVISION ");
             sb.append( (( req.getMrpRouteRev().contains("%") || req.getMrpRouteRev().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :mrpRouteRev \n ");
         }
@@ -2774,7 +2774,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.FRACAS_IDENTIFIER, \n ");
         sb.append("G_WORK_ORDERS.ACTUAL_COST, \n ");
         sb.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n ");
-        sb.append("G_WORK_ORDERS.MRP_ROUTE_REV, \n ");
+        sb.append("G_WORK_ORDERS.ROUTING_REVISION, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n ");
         sb.append("G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n ");
@@ -2948,7 +2948,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" :workOrderType \n ");
         }
         if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
-            sb.append("AND G_WORK_ORDERS.MRP_ROUTE_REV ");
+            sb.append("AND G_WORK_ORDERS.ROUTING_REVISION ");
             sb.append( (( req.getMrpRouteRev().contains("%") || req.getMrpRouteRev().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :mrpRouteRev \n ");
         }
@@ -3584,7 +3584,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_MANUFACTURING_PLAN.ALTERNATE, \n ");
         sb.append("G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS, \n ");
         sb.append("G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD, \n ");
-        sb.append("G_MANUFACTURING_PLAN.MRP_ROUTE_REV \n ");
+        sb.append("G_MANUFACTURING_PLAN.ROUTING_REVISION \n ");
         sb.append("FROM G_MANUFACTURING_PLAN \n ");
         sb.append("WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("      AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber \n");
@@ -3603,9 +3603,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         
         if (Strings.isNotBlank(mrpRouteRev)) {
-            sb.append("      AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV = :mrpRouteRev \n");
+            sb.append("      AND G_MANUFACTURING_PLAN.ROUTING_REVISION = :mrpRouteRev \n");
         } else {
-            sb.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
+            sb.append("        AND G_MANUFACTURING_PLAN.ROUTING_REVISION IS NULL ");
         }
 
         if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){

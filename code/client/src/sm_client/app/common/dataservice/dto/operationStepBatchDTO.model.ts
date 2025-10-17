@@ -14,7 +14,7 @@ export interface OperationStepBatchDTO extends BaseInterface {
     gOperationPk?: number;
     opcodeRevision?: number;
     businessUnit?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     opControlManufacturing?: string;
     launchExternalType?: string;
     allowProcessPreReleaseTcm?: string;
@@ -58,7 +58,7 @@ export interface OperationStepBatchDTO extends BaseInterface {
     partRevision?: string;
     templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
 
 
 

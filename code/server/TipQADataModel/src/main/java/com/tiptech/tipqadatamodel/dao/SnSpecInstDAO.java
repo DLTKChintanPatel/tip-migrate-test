@@ -393,7 +393,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 sql.append(" AND sn1.ALTERNATE = :alternate ");
             }
             if (additionalParams.getMrpRouteRev() != null) {
-                sql.append(" AND sn1.MRP_ROUTE_REV = :mrpRouteRev ");
+                sql.append(" AND sn1.ROUTING_REVISION = :mrpRouteRev ");
             }
         }
 

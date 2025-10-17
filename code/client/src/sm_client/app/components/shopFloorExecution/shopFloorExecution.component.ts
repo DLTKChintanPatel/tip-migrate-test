@@ -288,10 +288,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     partRevision: string;
     dateInSystem: string;
     dateReleased: string;
-    mrpRevision: string;
+    routingRevision: string;
     alternate: string;
     dateCompletionScheduled: string;
-    routeRevision: number;
+    auditTrailRevision: number;
     isSerialized: boolean;
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
@@ -1020,16 +1020,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (data.changeEventNum) {
                 this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
             }
-            if (data.routingRev && this.domain.selectedWorkOrderData.routeRev < data.routingRev) {
-                this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+            if (data.routingRev && this.domain.selectedWorkOrderData.auditTrailRevision < data.routingRev) {
+                this.domain.selectedWorkOrderData.auditTrailRevision = data.routingRev;
             }
         }
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
                 if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
                     this.setApprovalStatusAndHoldStepInfo(data, workOrderObj);
-                    if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
-                        workOrderObj.routeRev = data.routingRev;
+                    if (data.routingRev && workOrderObj.auditTrailRevision < data.routingRev) {
+                        workOrderObj.auditTrailRevision = data.routingRev;
                     }
                     if (!this.isNullOrUndefined(data.changeEventNum)) {
                         workOrderObj.changeEventNum = data.changeEventNum;
@@ -1173,7 +1173,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     isNotificationOlderThanWorkOrder(notificationData: any, workOrderObj: any): boolean {
-        return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev;
+        return notificationData.routingRev && workOrderObj.auditTrailRevision > notificationData.routingRev;
     }
 
     setCurrentWorkOrderReadOnly(data: any): void {
@@ -3600,7 +3600,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
             "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
             "operationStatus": currentOp.woOperationStepRecord.operationStatus,
-            "routeRev":        currentOp.woOperationStepRecord.routeRev,
+            "auditTrailRevision":        currentOp.woOperationStepRecord.auditTrailRevision,
             "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
             "quantity":        this.witnessQuantity,
             "witnessId":       this.witnessLoginId,
@@ -8643,7 +8643,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     "stepOrder":            record.stepOrder,
                                     "subStepOrder":         record.stepOrderSub,
                                     "routeCode":            record.templateRouterCodeUsed,
-                                    "routeNumber":          record.templateRouteNumberUsed,
+                                    "routeNumber":          record.routingNumber,
                                     "businessUnit":         this.userData.businessUnit,
                                     'planNumber':           record.planNumber ? record.planNumber : null,
                                     'planRevision':         record.planRevision ? record.planRevision : null,
@@ -10345,8 +10345,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "workOrder":            operationStepData.workOrder,
             "stepOrder":            operationStepData.stepOrder,
             "subStepOrder":         operationStepData.stepOrderSub,
-            "routeCode":            workOrderData.templateRouteCodeUsed,
-            "routeNumber":          workOrderData.templateRouteNumberUsed,
+            "routeCode":            workOrderData.templateRouterCodeUsed,
+            "routeNumber":          workOrderData.routingNumber,
             "businessUnit":         this.userData.businessUnit,
             'planNumber':           operationStepData.planNumber,
             'planRevision':         operationStepData.planRevision,

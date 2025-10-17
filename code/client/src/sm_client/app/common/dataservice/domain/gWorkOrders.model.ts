@@ -14,7 +14,7 @@ export interface GWorkOrders extends DomainBase {
     planner?: string;
     rstatus?: string;
     schCompleteDate?: string;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
     customerId?: string;
     woPriority?: number;
@@ -48,7 +48,7 @@ export interface GWorkOrders extends DomainBase {
     workOrderStatus?: string;
     routeType?: string;
     routeReleased?: string;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
     contract?: string;
     factoryCode?: string;
     templateRoutingSeqIdUsed?: number;

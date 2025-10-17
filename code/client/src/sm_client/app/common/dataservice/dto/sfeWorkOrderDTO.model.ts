@@ -30,14 +30,14 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     workSupervisor?: string;
     templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
     woRoutingTemplate?: string;
     woRoutingTemplateRev?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
     routingFromHost?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     repairNumber?: string;
     hostOrganization?: string;
     businessUnit?: string;

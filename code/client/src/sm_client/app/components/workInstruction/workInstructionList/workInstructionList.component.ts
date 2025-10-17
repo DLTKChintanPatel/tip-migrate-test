@@ -569,7 +569,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteCodeUsed',
+                "dataField": 'templateRouterCodeUsed',
                 "caption":   lang.ROUTING_TEMPLATE_USED
             },
             {
@@ -589,7 +589,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteNumberUsed',
+                "dataField": 'routingNumber',
                 "caption":   lang.ROUTE_TEMPLATE_NUM
             },
             {

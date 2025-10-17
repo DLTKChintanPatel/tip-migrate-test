@@ -183,8 +183,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                                 });
                         } else {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
-                            params.routeCode = selectedRecord.templateRouteCodeUsed;
-                            params.routeNumber = selectedRecord.templateRouteNumberUsed;
+                            params.routeCode = selectedRecord.templateRouterCodeUsed;
+                            params.routeNumber = selectedRecord.routingNumber;
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
                                 .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;

@@ -635,7 +635,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "WORK_CENTER, " +
                 "ROUTE_CODE, " +
                 "STEP_ORDER_DESC, " +
-                "MRP_ROUTE_REV, " +
+                "ROUTING_REVISION, " +
                 "REWORK_STEP, " +
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +
@@ -671,7 +671,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " PART_KEY, " +
                 " WORK_ORDER, " +
                 " ROUTE_CODE, " +
-                " MRP_ROUTE_REV, " +
+                " ROUTING_REVISION, " +
                 " ROUTE_TYPE, " +
                 " ROUTE_RELEASED, " +
                 " ROUTE_NUMBER, " + // 8
@@ -933,7 +933,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(routeViewName + ".PART_KEY, " );
         sql.add(routeViewName + ".ROUTE_CODE, " );
         sql.add(routeViewName + ".ROUTE_DESC, " );
-        sql.add(routeViewName + ".MRP_ROUTE_REV, " );
+        sql.add(routeViewName + ".ROUTING_REVISION, " );
         sql.add(routeViewName + ".ROUTE_TYPE, " );
         sql.add(routeViewName + ".ROUTE_RELEASED, " );
         sql.add(routeViewName + ".ROUTE_NUMBER, " );
@@ -956,7 +956,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.add(" AND ");
         sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTE_NUMBER"));
         sql.add(" AND ");
-        sql.add(getViewJoinString(routeViewName, operationViewName, "MRP_ROUTE_REV"));
+        sql.add(getViewJoinString(routeViewName, operationViewName, "ROUTING_REVISION"));
         sql.add(" WHERE 1 = 1 ");
 
         setLastRunFilter(sql, viewNames.get(0));
@@ -1790,7 +1790,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
                 "WORK_CENTER, " +
                 "ROUTE_CODE, " +
                 "STEP_ORDER_DESC, " +
-                "MRP_ROUTE_REV, " +
+                "ROUTING_REVISION, " +
                 "REWORK_STEP, " +
                 "ORG_ID, " +
                 "ORG_ABBRV_CD, " +

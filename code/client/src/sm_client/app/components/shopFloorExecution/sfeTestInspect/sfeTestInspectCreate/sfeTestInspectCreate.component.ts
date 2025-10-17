@@ -1458,10 +1458,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateOperationStepRow(): void {
-        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.routeRev) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision) {
             let params: WorkOrderOperationRequestDTO = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "routeRev":      this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                "auditTrailRevision":      this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision,
                 "businessUnit":  this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
@@ -1824,7 +1824,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if ("T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) {
             let openParams: WorkOrderSnOperationsListRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "routeRev":     this.domain.selectedWorkOrderData.routeRev,
+                "auditTrailRevision":     this.domain.selectedWorkOrderData.auditTrailRevision,
                 "businessUnit": this.userData.businessUnit,
 
                 "serialNumList": this.domain.assignedSerialNumbers,

@@ -40,7 +40,7 @@ export interface SFETraceableItemDTO {
     traceCode?: string;
     partIsOnHold?: string;
     partDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     workOrderNoteMtsn?: number;
     templateRoutingSeqIdUsed?: number;
     rStatus?: string;

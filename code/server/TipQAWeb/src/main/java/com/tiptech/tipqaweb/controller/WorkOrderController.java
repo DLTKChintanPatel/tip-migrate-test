@@ -191,7 +191,7 @@ public class WorkOrderController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 logger.debug("TWJ-8149: Started Fetching Operation List.");
-                if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
+                if (request.getWorkOrder() != null && request.getAuditTrailRevision() != 0 && request.validate()) {
                     response = workOrderService.getWorkOrderOperationsList(request);
                 }
             }else{

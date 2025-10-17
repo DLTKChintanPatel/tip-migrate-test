@@ -33,9 +33,9 @@ export interface WorkOrderQueryRequestDTO extends BaseDTO {
     partStdCost?: number;
     actualCost?: number;
     totalIncurredCost?: number;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
     mrpRouteRev?: string;
     routeReleased?: string;
     routingFromHost?: string;

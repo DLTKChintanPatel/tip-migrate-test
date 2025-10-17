@@ -141,7 +141,9 @@
             </column>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
+            <column length="20" name="ROUTING_REVISION">
+                <comment>Routing Revision: The revision of the routing associated with this work order. Previously named MRP_ROUTE_REV.</comment>
+            </column>
         </property>
         <property name="woRoutingTemplate" type="string">
             <column length="50" name="WO_ROUTING_TEMPLATE"/>
@@ -200,8 +202,10 @@
         <property name="routeReleased" type="string">
             <column length="1" name="ROUTE_RELEASED" not-null="true"/>
         </property>
-        <property name="templateRouteNumberUsed" type="long">
-            <column name="TEMPLATE_ROUTE_NUMBER_USED" not-null="true" precision="10" scale="0"/>
+        <property name="routingNumber" type="long">
+            <column name="ROUTING_NUMBER_USED" not-null="true" precision="10" scale="0">
+                <comment>Routing Number Used: The routing number used for this work order (audit trail). Property renamed from templateRouteNumberUsed to routingNumber. Column renamed from TEMPLATE_ROUTE_NUMBER_USED to ROUTING_NUMBER_USED.</comment>
+            </column>
         </property>
         <property name="contract" type="string">
             <column length="130" name="CONTRACT"/>

@@ -360,7 +360,7 @@ export class TraceableElementTransactionsFormViewService {
             {
 				"id":	'traceableElementTransactionsFormViewGrid42',
                 "alignment": 'center',
-                "dataField": 'templateRouteCodeUsed',
+                "dataField": 'templateRouterCodeUsed',
                 "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
             },
             {

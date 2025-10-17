@@ -149,7 +149,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
     routeCodeFindFormGridClickOK(selectedRow: any): void {
         if (selectedRow[0]) {
-            this.record.templateRouteCodeUsed = selectedRow[0].routeCode;
+            this.record.templateRouterCodeUsed = selectedRow[0].routeCode;
         }
     }
 
@@ -230,7 +230,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         params.printOneReportForEachSerial = this.record.printOneReportForEachSerial ? this.record.printOneReportForEachSerial : false;
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
-        params.templateRouteCodeUsed = this.record.templateRouteCodeUsed ? this.record.templateRouteCodeUsed : "";
+        params.templateRouterCodeUsed = this.record.templateRouterCodeUsed ? this.record.templateRouterCodeUsed : "";
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
@@ -249,7 +249,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
     isInputEmpty(): boolean {
         return !(this.record.serialNmber || this.record.partNumber || this.record.partRevision
-             || this.record.workOrder || this.record.workCenter || this.record.project || this.record.templateRouteCodeUsed);
+             || this.record.workOrder || this.record.workCenter || this.record.project || this.record.templateRouterCodeUsed);
     }
 
     updateLocalStorage(): void {

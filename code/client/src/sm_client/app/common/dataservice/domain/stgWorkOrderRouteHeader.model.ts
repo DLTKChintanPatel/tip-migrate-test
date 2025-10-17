@@ -3,8 +3,8 @@ export interface StgWorkOrderRouteHeader extends StgMasterBase {
     workOrderRouteHeaderId?: number;
     workOrder?: string;
     mrpRouteRev?: string;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
     workOrderStatus?: string;
 }
