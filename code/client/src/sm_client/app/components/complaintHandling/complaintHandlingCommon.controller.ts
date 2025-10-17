@@ -230,7 +230,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return;
         }
         this.domain.setChData(data);
-        this.domain.chDataCopy = lodash.cloneDeep(this.domain.getChData());
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.setHeaderInfo(data.chRecord);
         this.domain.setChType(data.chRecord.chType);
         this.domain.chTypeObject = data.chTypeObject;
@@ -708,6 +708,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.serialsAddedToCh = false;
     }
 
+     /**
+     * Override base method to detect unsaved changes in CH module
+     * @returns true if there are unsaved changes, false otherwise
+     */
     override hasUnsavedChanges(): boolean {
         $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
 
@@ -718,21 +722,24 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
 
         // Check if form data has been modified by comparing with original copy
-        if (this.domain.chData && this.domain.chDataCopy) {
+        if (this.domain.chData && this.chDataCopy) {
             // Use lodash deep equality check to detect any changes in the data
-            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.domain.chDataCopy);
+            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.chDataCopy);
             $log.info("CH data comparison - hasDataChanges:", hasDataChanges);
             if (hasDataChanges) {
                 $log.info("CH form has unsaved changes detected via data comparison");
                 return true;
             }
         } else {
-            $log.info("CH data or chDataCopy is null - chData:", !!this.domain.chData, "chDataCopy:", !!this.domain.chDataCopy);
+            $log.info("CH data or chDataCopy is null - chData:", !!this.domain.chData, "chDataCopy:", !!this.chDataCopy);
         }
 
         return false;
     }
 
+    /**
+     * Override base method to unlock CH records when user confirms exit
+     */
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking CH records on confirmed exit");
         // Unlock the current CH record if it exists
