@@ -6930,6 +6930,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (!this.validateWorkOrderSerialAllocation(data)) {
+                return;
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.traceGridContainer);
                 this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.assignGridContainer);
@@ -7015,6 +7017,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (!this.validateWorkOrderSerialAllocation(data)) {
+                return;
             } else {
                 let serials = data.serialAssignList;
                 let serialNumbers = [];
@@ -8115,6 +8119,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.dmWhereUsedDataChanged = true;
     }
 
+<<<<<<< HEAD
     workOrderMatchedWithNCTraceability(): Promise<boolean> {
         if (!isNullOrEmpty(this.ncRecord.workOrder)) {
             let params = {
@@ -8496,5 +8501,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.isNcUpdating = true;
             this.saveData();
         }
+    }
+
+    /**
+     * Validates if the work order has all serial numbers allocated.
+     * Checks if serialAssignList.length is less than woQtyToAdd.
+     * If validation fails, shows a warning message and returns false.
+     * @param data - Response data from findSerialAssignList
+     * @returns true if validation passes, false if validation fails
+     */
+    validateWorkOrderSerialAllocation(data: any): boolean {
+        if (data && data.serialAssignList && data.serialAssignList.length < this.woQtyToAdd) {
+            this.tipSharedService.messageDialogBoxService.show(
+                this.getVariMessage("WORK_ORDER_SERIAL_NUMBERS_NOT_ALL_ALLOCATED"),
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
+            return false;
+        }
+        return true;
     }
 }
