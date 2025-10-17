@@ -103,14 +103,36 @@ var A2AClient = class {
       // Cast because TParams structure varies per method
       id: requestId,
     };
+
+    // TIP Integration: Build headers with optional Authorization
+    const headers = {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    // TIP Integration: If token is null, skip Authorization header (session-based auth)
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        // Only add Authorization if token is not null/undefined/empty
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        } else {
+          console.info('[A2AClient] Skipping Authorization header - using session-based auth');
+        }
+      }
+    }
+
+    // TIP Integration: Use credentials: 'include' for session-based auth
+    // This is equivalent to Angular's withCredentials: true
+    // Session cookies will be sent automatically with the request
     const httpResponse = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        // Expect JSON response for non-streaming requests
-      },
+      headers: headers,
       body: JSON.stringify(rpcRequest),
+      credentials: 'include',  // Send cookies for same-origin or CORS requests
     });
     if (!httpResponse.ok) {
       let errorBodyText = "(empty or non-JSON response)";
@@ -181,15 +203,33 @@ var A2AClient = class {
       params,
       id: clientRequestId,
     };
+    // TIP Integration: Build headers with optional Authorization
+    const headers = {
+      "Content-Type": "application/json",
+      Accept: "text/event-stream",  // Crucial for SSE
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    // TIP Integration: If token is null, skip Authorization header (session-based auth)
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        // Only add Authorization if token is not null/undefined/empty
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        } else {
+          console.info('[A2AClient] Skipping Authorization header - using session-based auth');
+        }
+      }
+    }
+
+    // TIP Integration: Use credentials: 'include' for session-based auth
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "text/event-stream",
-        // Crucial for SSE
-        ...(this.authStrategy !== null ? await this.authStrategy(this) : {}),
-      },
+      headers: headers,
       body: JSON.stringify(rpcRequest),
+      credentials: 'include',  // Send cookies for same-origin or CORS requests
     });
     if (!response.ok) {
       let errorBody = "";
@@ -282,13 +322,33 @@ var A2AClient = class {
       params,
       id: clientRequestId,
     };
+    // TIP Integration: Build headers with optional Authorization
+    const headers = {
+      "Content-Type": "application/json",
+      Accept: "text/event-stream",
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    // TIP Integration: If token is null, skip Authorization header (session-based auth)
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        // Only add Authorization if token is not null/undefined/empty
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        } else {
+          console.info('[A2AClient] Skipping Authorization header - using session-based auth');
+        }
+      }
+    }
+
+    // TIP Integration: Use credentials: 'include' for session-based auth
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "text/event-stream",
-      },
+      headers: headers,
       body: JSON.stringify(rpcRequest),
+      credentials: 'include',  // Send cookies for same-origin or CORS requests
     });
     if (!response.ok) {
       let errorBody = "";
