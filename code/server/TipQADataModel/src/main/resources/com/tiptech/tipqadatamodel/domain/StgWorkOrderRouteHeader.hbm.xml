@@ -22,7 +22,8 @@
         <property name="transType" type="string">
             <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
-        <property name="mrpRouteRev" type="string">
+        <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
+        <property name="routingRevision" type="string">
             <column name="MRP_ROUTE_REV" length="20"/>
         </property>
 

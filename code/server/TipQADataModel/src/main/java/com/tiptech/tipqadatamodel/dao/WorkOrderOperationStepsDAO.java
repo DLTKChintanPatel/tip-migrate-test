@@ -214,7 +214,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                         "       AND (STEP_ORDER = :stepOrder)\n" +
                         "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
                         "       AND (BUSINESS_UNIT = :businessUnit)");
-            if(routeCodeTemplate.getMrpRouteRev() == null) {
+            if(routeCodeTemplate.getRoutingRevision() == null) {  // TFS-2506375
                 sb.append(" AND       ( MRP_ROUTE_REV IS NULL )  ");
             } else {
                 sb.append(" AND       ( MRP_ROUTE_REV = :mrpRouteRev )  ");
@@ -241,8 +241,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
             query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
             query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
-            if(routeCodeTemplate.getMrpRouteRev() != null) {
-                query.setParameter("mrpRouteRev", routeCodeTemplate.getMrpRouteRev());
+            if(routeCodeTemplate.getRoutingRevision() != null) {  // TFS-2506375
+                query.setParameter("mrpRouteRev", routeCodeTemplate.getRoutingRevision());  // TFS-2506375
             }
             if(routeCodeTemplate.getAlternate() != null) {
                 query.setParameter("alternate", routeCodeTemplate.getAlternate());

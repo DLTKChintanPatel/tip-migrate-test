@@ -100,7 +100,7 @@ public class StgRouting extends StgMasterBase {
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
+        public String getMrpRouteRev() {
         return mrpRouteRev;
     }
 

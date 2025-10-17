@@ -60,7 +60,7 @@ public class GWorkOrders  extends DomainBase {
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
@@ -139,7 +139,7 @@ public class GWorkOrders  extends DomainBase {
         this.templateRouteNumberUsed = templateRouteNumberUsed;
         setDefaultValues();
     }
-    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String mrpRouteRev, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
+    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String routingRevision, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
        this.GWorkOrdersPk = GWorkOrdersPk;
        this.workOrder = workOrder;
        this.partNumber = partNumber;
@@ -168,7 +168,7 @@ public class GWorkOrders  extends DomainBase {
        this.fracasIdentifier = fracasIdentifier;
        this.actualCost = actualCost;
        this.workSupervisor = workSupervisor;
-       this.mrpRouteRev = mrpRouteRev;
+       this.routingRevision = routingRevision;  // TFS-2506375: Map to new field name
        this.woRoutingTemplate = woRoutingTemplate;
        this.woRoutingTemplateRev = woRoutingTemplateRev;
        this.whoModifiedRouting = whoModifiedRouting;
@@ -395,12 +395,13 @@ public class GWorkOrders  extends DomainBase {
     public void setWorkSupervisor(String workSupervisor) {
         this.workSupervisor = workSupervisor;
     }
-    public String getMrpRouteRev() {
-        return this.mrpRouteRev;
+    // TFS-2506375: New getters/setters (renamed from getMrpRouteRev/setMrpRouteRev)
+    public String getRoutingRevision() {
+        return this.routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
     public String getWoRoutingTemplate() {
         return this.woRoutingTemplate;
@@ -795,7 +796,7 @@ public class GWorkOrders  extends DomainBase {
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: New field (renamed from mrpRouteRev)
                 ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +

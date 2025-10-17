@@ -261,9 +261,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PARTREV_REQUIRED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.setFieldFocus("partRevision");
             });
-        } else if (this.isManufacturingPlanRequired() && this.isNullOrEmpty(this.workOrderData.mrpRouteRev)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ENTER_MRP_REVISION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.setFieldFocus("mrpRouteRev");
+        } else if (this.isManufacturingPlanRequired() && this.isNullOrEmpty(this.workOrderData.routingRevision)) {  // TFS-2506375
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ENTER_ROUTING_REVISION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.setFieldFocus("routingRevision");  // TFS-2506375
             });
         } else if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             let warningMessage = this.vari[0].ENTER_ORDER_QTY;
@@ -658,7 +658,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.templateRouteCodeUsed = "";
                         this.workOrderData.templateRouteRevUsed = null;
                         this.workOrderData.templateRouteNumberUsed = null;
-                        this.workOrderData.mrpRouteRev = "";
+                        this.workOrderData.routingRevision = "";  // TFS-2506375
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
                         this.getWorkOrderAssociatedPlan();
@@ -755,7 +755,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
                     this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
                     this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-                    //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+                    // this.workOrderData.routingRevision = routeCodeRowData.mrpRouteRev;  // TFS-2506375: Commented out
                     this.workOrderData.planNumber = routeCodeRowData.planNumber;
                     this.workOrderData.planRevision = routeCodeRowData.planRevision;
                     this.workOrderData.woRoutingTemplate = "";
@@ -907,7 +907,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "partNumber":   this.workOrderData.partNumber,
             "partRevision": this.workOrderData.partRevision,
             "alternate":    this.workOrderData.alternate,
-            "mrpRouteRev":  this.workOrderData.mrpRouteRev,
+            "routingRevision":  this.workOrderData.routingRevision,  // TFS-2506375: Renamed from mrpRouteRev
             "routeNumber":  lodash.get(this, "workOrderData.routeNumber", 1),
             "businessUnit": this.userData.businessUnit
         };
