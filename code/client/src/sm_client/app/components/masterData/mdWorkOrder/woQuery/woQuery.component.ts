@@ -356,7 +356,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow: RouteCodeFindFormEvent): void {
-        this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow[0].routeCode;
+        //this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow[0].routeCode;
+        this.dataObject.mdTemplateRouteCodeUsed = routeCodeSelectedRow[0].routeCode;
     }
 
     openLoginFindForm(): void {
@@ -429,10 +430,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             "partStdCost":             this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
             "actualCost":              this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed":   this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            //"templateRouteCodeUsed":   this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteCodeUsed":   this.dataObject.mdTemplateRouteCodeUsed ? this.dataObject.mdTemplateRouteCodeUsed : null,
             "templateRouteRevUsed":    this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
-            "mrpRouteRev":             this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
+            "routingRevision":         this.dataObject.mdRoutingRev ? this.dataObject.mdRoutingRev : null,  // TFS-2506375: Renamed from mrpRouteRev
             "routeReleased":           this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
             "routingFromHost":         this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
             "woRoutingTemplate":       this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
@@ -489,10 +491,11 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.dataObject.mdPartStandardCost = null;
         this.dataObject.mdActualCost = null;
         this.dataObject.mdTotalIncurCost = null;
-        this.dataObject.mdRoutingTemplateUsed = "";
+        //this.dataObject.mdRoutingTemplateUsed = "";
+        this.dataObject.mdTemplateRouteCodeUsed = "";
         this.dataObject.mdRoutingTemplateRev = null;
         this.dataObject.mdRoutingNum = null;
-        this.dataObject.mdMRPRev = "";
+        this.dataObject.mdRoutingRev = "";
         this.dataObject.routingReleased = undefined;
         this.dataObject.fromHost = undefined;
         this.dataObject.mdWOTemplateUsed = "";
