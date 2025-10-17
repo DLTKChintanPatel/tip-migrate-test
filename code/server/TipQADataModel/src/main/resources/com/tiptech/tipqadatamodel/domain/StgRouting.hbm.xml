@@ -28,8 +28,7 @@
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50"/>
         </property>
-        <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
-        <property name="routingRevision" type="string">
+        <property name="mrpRouteRev" type="string">
             <column name="MRP_ROUTE_REV" length="20"/>
         </property>
         <property name="routeDesc" type="string">
