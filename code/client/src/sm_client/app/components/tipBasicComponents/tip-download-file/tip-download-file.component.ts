@@ -327,6 +327,19 @@ export class TipDownloadFileComponent implements OnInit {
         document.body.removeChild(dllink);
         return true;
       }
+    }).catch((error) => {
+      this.angularDataService.updateResponses(false);
+      let message = "An error occurred while downloading the file.";
+      
+      // Check if it's the specific routing error
+      if (error && error.headers && error.headers.get('Warning')) {
+        message = error.headers.get('Warning');
+      } else if (error && error.message && error.message.includes('NO_ROUTING_EXISTS_FOR_WORK_ORDER')) {
+        message = "No Routing exists for this Work Order.";
+      }
+      
+      this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+      return false;
     });
   }
   /**

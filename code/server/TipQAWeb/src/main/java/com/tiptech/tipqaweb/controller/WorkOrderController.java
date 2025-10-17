@@ -599,6 +599,9 @@ public class WorkOrderController {
             logger.error(e.getMessage(), e);
             try {
                 String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+                if (message.contains("NO_ROUTING_EXISTS_FOR_WORK_ORDER")) {
+                    message = "No Routing exists for this Work Order.";
+                }
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 response.setHeader("Warning", message);
                 response.setHeader("Access-Control-Expose-Headers", "Warning");
