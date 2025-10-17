@@ -242,6 +242,14 @@ export class MdManufacturingPlanRoutingOpStepService {
             "allowEditing": false,
             "dataType":     'number'
         },
+        {
+            "alignment":    'center',
+            "dataField":    'auditTrailRevision',
+            "caption":      lang["AUDIT_TRAIL_REVISION"],
+            "allowEditing": false,
+            "cssClass":     'readonly',
+            "dataType":     'number'
+        },
         ];
         return columns;
     }
