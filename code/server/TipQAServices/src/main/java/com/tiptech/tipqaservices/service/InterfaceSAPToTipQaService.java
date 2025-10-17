@@ -2209,7 +2209,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         StgWorkOrderRouteHeader stgWorkOrderRouteHeader = new StgWorkOrderRouteHeader();
         stgWorkOrderRouteHeader.generateDefaultValues(agentInfo);
         stgWorkOrderRouteHeader.setWorkOrder(hostRouteHeader.get("Aufnr").asText());
-        stgWorkOrderRouteHeader.setRoutingNumber(1L);
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(1L);
         stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
         return stgWorkOrderRouteHeader;
     }

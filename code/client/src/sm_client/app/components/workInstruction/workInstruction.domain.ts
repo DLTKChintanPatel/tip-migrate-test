@@ -439,7 +439,7 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
     projectDesc?: string;
     templateRoutingSeqIdUsed?: number;
     templateRouteRevUsed?: number;
-    routingNumber?: number;
+    templateRouteNumberUsed?: number;
     routeCodeSn?: number
 
 }

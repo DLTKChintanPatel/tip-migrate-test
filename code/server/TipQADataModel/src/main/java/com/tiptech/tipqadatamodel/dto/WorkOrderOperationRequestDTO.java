@@ -13,7 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     
     private String workOrder;
-    private long auditTrailRevision;
+    private long routeRev;
     private String partNumber;
     private long planNumber;
     private long planRevision;
@@ -44,12 +44,12 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
         this.workOrder = workOrder;
     }
 
-    public long getAuditTrailRevision() {
-        return auditTrailRevision;
+    public long getRouteRev() {
+        return routeRev;
     }
 
-    public void setAuditTrailRevision(long auditTrailRevision) {
-        this.auditTrailRevision = auditTrailRevision;
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
     }
 
     public void setPartNumber(String partNumber) {

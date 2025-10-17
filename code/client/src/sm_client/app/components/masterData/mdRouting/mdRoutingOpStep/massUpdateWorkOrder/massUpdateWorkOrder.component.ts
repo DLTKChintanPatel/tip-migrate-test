@@ -108,8 +108,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "workOrder":      this.currentStep.workOrder,
             "stepOrder":      this.currentStep.stepOrder,
             "subStepOrder":   this.currentStep.stepOrderSub,
-            "routeCode":      this.currentWorkOrder.templateRouterCodeUsed,
-            "routeNumber":    this.currentWorkOrder.routingNumber,
+            "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
+            "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
             "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
             "businessUnit":   this.userData.businessUnit
         };
@@ -418,7 +418,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "allowEditing": false
         }, {
             "alignment":    'center',
-            "dataField":    'templateRouterCodeUsed',
+            "dataField":    'templateRouteCodeUsed',
             "caption":      lang["ROUTING_TEMPLATE_USED"],
             "allowEditing": false
         }, {

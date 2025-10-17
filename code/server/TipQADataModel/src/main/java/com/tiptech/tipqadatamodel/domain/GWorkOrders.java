@@ -82,7 +82,7 @@ public class GWorkOrders  extends DomainBase {
     private String workOrderStatus;
     private String routeType;
     private String routeReleased;
-    private long routingNumber;
+    private long templateRouteNumberUsed;
     private String contract;
     private String factoryCode;
     private Long templateRoutingSeqIdUsed;
@@ -124,7 +124,7 @@ public class GWorkOrders  extends DomainBase {
     }
 
 
-    public GWorkOrders(long GWorkOrdersPk, String workOrder, String RStatus, String businessUnit, String workOrderType, String routingFromHost, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long routingNumber) {
+    public GWorkOrders(long GWorkOrdersPk, String workOrder, String RStatus, String businessUnit, String workOrderType, String routingFromHost, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed) {
         this.GWorkOrdersPk = GWorkOrdersPk;
         this.workOrder = workOrder;
         this.RStatus = RStatus;
@@ -136,10 +136,10 @@ public class GWorkOrders  extends DomainBase {
         this.workOrderStatus = workOrderStatus;
         this.routeType = routeType;
         this.routeReleased = routeReleased;
-        this.routingNumber = routingNumber;
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
         setDefaultValues();
     }
-    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String mrpRouteRev, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long routingNumber, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
+    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String mrpRouteRev, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
        this.GWorkOrdersPk = GWorkOrdersPk;
        this.workOrder = workOrder;
        this.partNumber = partNumber;
@@ -186,7 +186,7 @@ public class GWorkOrders  extends DomainBase {
        this.workOrderStatus = workOrderStatus;
        this.routeType = routeType;
        this.routeReleased = routeReleased;
-       this.routingNumber = routingNumber;
+       this.templateRouteNumberUsed = templateRouteNumberUsed;
        this.contract = contract;
        this.factoryCode = factoryCode;
        this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
@@ -521,12 +521,12 @@ public class GWorkOrders  extends DomainBase {
     public void setRouteReleased(String routeReleased) {
         this.routeReleased = routeReleased;
     }
-    public long getRoutingNumber() {
-        return this.routingNumber;
+    public long getTemplateRouteNumberUsed() {
+        return this.templateRouteNumberUsed;
     }
 
-    public void setRoutingNumber(long routingNumber) {
-        this.routingNumber = routingNumber;
+    public void setTemplateRouteNumberUsed(long templateRouteNumberUsed) {
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
     public String getContract() {
         return this.contract;
@@ -813,7 +813,7 @@ public class GWorkOrders  extends DomainBase {
                 ", workOrderStatus='" + workOrderStatus + '\'' +
                 ", routeType='" + routeType + '\'' +
                 ", routeReleased='" + routeReleased + '\'' +
-                ", routingNumber=" + routingNumber +
+                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
                 ", contract='" + contract + '\'' +
                 ", factoryCode='" + factoryCode + '\'' +
                 ", templateRoutingSeqIdUsed=" + templateRoutingSeqIdUsed +

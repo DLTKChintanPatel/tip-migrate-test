@@ -1595,7 +1595,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
         stgWorkOrderRouteHeader.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[3]));
         stgWorkOrderRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-        stgWorkOrderRouteHeader.setRoutingNumber(stgWorkOrderRouteHeader.convertToLong(queryResult[8]));
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.convertToLong(queryResult[8]));
         stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
     }
 

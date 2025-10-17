@@ -7,7 +7,7 @@ export interface UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO 
     whoModifiedStep?: string;
     stepOrder?: number;
     stepOrderSub?: number;
-    auditTrailRevision?: number;
+    routeRev?: number;
     mfgQty?: number;
     partNumber?: string;
     partRevision?: string;

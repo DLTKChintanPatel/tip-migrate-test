@@ -492,7 +492,7 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         // Update route revision
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
-        request.setAuditTrailRevision(gWorkOrder.getRouteRev().longValue());
+        request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         logger.debug("TWJ-8149: Started Fetching Operation List.");
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList, "F");
 
@@ -509,7 +509,7 @@ public class WorkOrderService {
         Map<Long, String> operationMap = new HashMap<>();
 
         if (!isNull(gWorkOrder.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrder.getPlanApprovalStatus())) {
-            List<WorkOrderOperationStepModifiedResponseDTO> modifiedOperations = workOrderDAO.getOperationStepsModifiedNotApproved(request.getWorkOrder(), request.getBusinessUnit(), request.getAuditTrailRevision());
+            List<WorkOrderOperationStepModifiedResponseDTO> modifiedOperations = workOrderDAO.getOperationStepsModifiedNotApproved(request.getWorkOrder(), request.getBusinessUnit(), request.getRouteRev());
             if(!isNull(modifiedOperations) && modifiedOperations.size() > 0) {
                 response.setOperationListModifiedNotApproved(modifiedOperations);
             }
@@ -1056,7 +1056,7 @@ public class WorkOrderService {
                 }
                 workOrderNew.setAdddate(now);
                 workOrderNew.setWorkOrderNoteMtsn(0);
-                workOrderNew.setRoutingNumber(0);
+                workOrderNew.setTemplateRouteNumberUsed(0);
                 workOrderNew.setRoutingFromHost("F");
                 workOrderNew.setRouteReleased("T");
                 workOrderNew.setRStatus("A");
@@ -1119,7 +1119,7 @@ public class WorkOrderService {
                         workOrderNew.setTemplateRouteCodeUsed(routeListResponseDTO.getRouteList().get(0).getRouteCode());
                         workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
                         workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getAuditTrailRevision());
-                        workOrderNew.setRoutingNumber(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
+                        workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
                         AddWoOpStepRelation(workOrderNew, false);
                     }
                 }
@@ -1351,7 +1351,7 @@ public class WorkOrderService {
             workOrderNew.setTemplateRouteCodeUsed(routeListResponseDTO.getRouteList().get(0).getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
             workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getAuditTrailRevision());
-            workOrderNew.setRoutingNumber(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
+            workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
             AddWoOpStepRelation(workOrderNew, mfgPlanSpecific);
         }
     }
@@ -1372,7 +1372,7 @@ public class WorkOrderService {
             opStepReqDTO.setAuditTrailRevision(workOrder.getTemplateRouteRevUsed());
             opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
             opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
-            opStepReqDTO.setRouteNumber(workOrder.getRoutingNumber());
+            opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
             opStepReqDTO.setPlanNumber(workOrder.getPlanNumber());
             opStepReqDTO.setPlanRevision(workOrder.getPlanRevision());
             RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO, mfgPlanSpecific);
@@ -2964,7 +2964,7 @@ public class WorkOrderService {
         requestDTO.setPartNumber(workOrderRecord != null ? workOrderRecord.getPartNumber() : null);
         requestDTO.setPartRevision(workOrderRecord != null ? workOrderRecord.getPartRevision() : null);
         requestDTO.setRouteCode(workOrderRecord != null ? workOrderRecord.getTemplateRouteCodeUsed() : null);
-        requestDTO.setRouteNumber(workOrderRecord != null ? workOrderRecord.getRoutingNumber() : null);
+        requestDTO.setRouteNumber(workOrderRecord != null ? workOrderRecord.getTemplateRouteNumberUsed() : null);
         requestDTO.setBusinessUnit(workOrderRecord != null ? workOrderRecord.getBusinessUnit() : null);
         requestDTO.setGOperationHistPk(operationStepsRecord.getGOperationHistPk());
         requestDTO.setIsFromSFEInstruction(true);

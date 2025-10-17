@@ -239,7 +239,7 @@ export class SerialNumAssignmentsTransactionsService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
+                "dataField": 'templateRouteCodeUsed',
                 "caption":   lang["WORK_ORDER_ROUTING_TEMPLATE_USED"]
             },
             {

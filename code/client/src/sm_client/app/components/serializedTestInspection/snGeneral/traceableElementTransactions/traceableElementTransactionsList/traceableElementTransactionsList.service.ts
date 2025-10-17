@@ -291,7 +291,7 @@ export class TraceableElementTransactionsListService {
           {
 				"id":	'traceableElementTransactionsListGrid40',
               "alignment": 'center',
-              "dataField": 'templateRouterCodeUsed',
+              "dataField": 'templateRouteCodeUsed',
               "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
           },
           {

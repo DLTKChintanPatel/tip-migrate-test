@@ -2096,7 +2096,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
 
         if (!isNullorEmpty(mrpRouteRev)) {
-            sql.append("        AND A.ROUTING_REVISION = :mrpRouteRev");
+            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
         }
 
         if (!isNullorEmpty(alternate)) {

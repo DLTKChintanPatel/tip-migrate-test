@@ -16,7 +16,7 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
     
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
-    private Long routingNumber;
+    private Long templateRouteNumberUsed;
     private String workOrderStatus;
 
     public StgWorkOrderRouteHeader() {
@@ -62,12 +62,12 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
         this.templateRouteRevUsed = templateRouteRevUsed;
     }
 
-    public Long getRoutingNumber() {
-        return routingNumber;
+    public Long getTemplateRouteNumberUsed() {
+        return templateRouteNumberUsed;
     }
 
-    public void setRoutingNumber(Long routingNumber) {
-        this.routingNumber = routingNumber;
+    public void setTemplateRouteNumberUsed(Long templateRouteNumberUsed) {
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
     public String getWorkOrderStatus() {
@@ -86,7 +86,7 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
                 ", mrpRouteRev='" + mrpRouteRev + '\'' +
                 ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
                 ", templateRouteRevUsed=" + templateRouteRevUsed +
-                ", routingNumber=" + routingNumber +
+                ", templateRouteNumberUsed=" + templateRouteNumberUsed +
                 ", workOrderStatus='" + workOrderStatus + '\'' +
                 '}';
     }

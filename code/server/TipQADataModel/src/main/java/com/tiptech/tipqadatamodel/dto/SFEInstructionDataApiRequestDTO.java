@@ -15,7 +15,7 @@ public class SFEInstructionDataApiRequestDTO extends BaseRequestDTO{
     private String rStatus;
     private long specInstSn;
     private long specInstRev;
-    private String routingRevision;
+    private String mrpRouteRev;
     private String alternate;
     private boolean includeAllRevision;
 
@@ -109,12 +109,12 @@ public class SFEInstructionDataApiRequestDTO extends BaseRequestDTO{
         this.includeAllRevision = includeAllRevision;
     }
 
-    public String getRoutingRevision() {
-        return routingRevision;
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
     }
 
-    public void setRoutingRevision(String routingRevision) {
-        this.routingRevision = routingRevision;
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
     }
 
     public String getAlternate() {

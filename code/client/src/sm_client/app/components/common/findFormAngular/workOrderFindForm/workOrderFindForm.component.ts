@@ -168,7 +168,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             },
             {
                 alignment: 'center',
-                dataField: 'templateRouterCodeUsed',
+                dataField: 'templateRouteCodeUsed',
                 caption:   this.lang.ROUTE_TEMPLATE
             },
             {
@@ -303,7 +303,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             woPriority:                this.findFormData.woPriority,
             woOffset:                  this.findFormData.woOffset,
             workSupervisor:            this.findFormData.workSupervisor,
-            templateRouterCodeUsed:     this.findFormData.templateRouterCodeUsed,
+            templateRouteCodeUsed:     this.findFormData.templateRouteCodeUsed,
             templateRouteRevUsed:      this.findFormData.templateRouteRevUsed,
             routeType:                 this.findFormData.routeType,
             traceMethod:               this.traceMethod,
@@ -570,7 +570,7 @@ type FindFormDataType = {
     woPriority?: number;
     woOffset?: number;
     workSupervisor?: string;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
     routeType?: string;
     traceMethod?: string;

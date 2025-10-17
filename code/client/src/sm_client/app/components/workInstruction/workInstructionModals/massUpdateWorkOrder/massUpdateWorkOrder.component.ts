@@ -113,8 +113,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "planRevision":   this.currentStep.planRevision,
                 "subStepOrder":   this.currentStep.stepOrderSub,
                 "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-                "routeCode":      this.currentWorkOrder.templateRouterCodeUsed,
-                "routeNumber":    this.currentWorkOrder.routingNumber,
+                "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
+                "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
                 "businessUnit":   this.userData.businessUnit
             };
         } else {
@@ -494,7 +494,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "allowEditing": false
         }, {
             "alignment":    'center',
-            "dataField":    'templateRouterCodeUsed',
+            "dataField":    'templateRouteCodeUsed',
             "caption":      lang.ROUTING_TEMPLATE_USED,
             "allowEditing": false
         }, {

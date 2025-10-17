@@ -147,7 +147,7 @@ export class WOListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
+                "dataField": 'templateRouteCodeUsed',
                 "caption":   lang.ROUTING_TEMPLATE_USED
             },
             {
@@ -162,7 +162,7 @@ export class WOListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'routingNumber',
+                "dataField": 'templateRouteNumberUsed',
                 "caption":   lang.ROUTE_TEMPLATE_NUM
             },
             {

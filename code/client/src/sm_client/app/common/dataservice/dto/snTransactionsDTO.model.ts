@@ -79,7 +79,7 @@ export interface SnTransactionsDTO extends BaseInterface {
     overrideBy?: string;
     overrideMtsn?: number;
     project?: string;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
     planner?: string;
     jobDate?: string;

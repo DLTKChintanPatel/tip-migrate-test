@@ -655,9 +655,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.woRoutingTemplate = woData.workOrder;
                         this.workOrderData.woRoutingTemplateRev = woData.routeRev;
                         this.workOrderData.templateRoutingSeqIdUsed = null;
-                        this.workOrderData.templateRouterCodeUsed = "";
+                        this.workOrderData.templateRouteCodeUsed = "";
                         this.workOrderData.templateRouteRevUsed = null;
-                        this.workOrderData.routingNumber = null;
+                        this.workOrderData.templateRouteNumberUsed = null;
                         this.workOrderData.mrpRouteRev = "";
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
@@ -751,9 +751,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.okClick();
                     })
-                    this.workOrderData.templateRouterCodeUsed = routeCodeRowData.routeCode;
+                    this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
                     this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
-                    this.workOrderData.routingNumber = routeCodeRowData.routeNumber;
+                    this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
                     this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
                     //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
                     this.workOrderData.planNumber = routeCodeRowData.planNumber;

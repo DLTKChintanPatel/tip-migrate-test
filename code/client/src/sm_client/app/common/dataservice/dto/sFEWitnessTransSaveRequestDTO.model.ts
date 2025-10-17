@@ -13,6 +13,6 @@ export interface SFEWitnessTransSaveRequestDTO {
     attachmentGroup?: number;
     operationStatus?: string;
     partNumber?: string;
-    auditTrailRevision?: number;
+    routeRev?: number;
     whoModifiedStep?: string;
 }

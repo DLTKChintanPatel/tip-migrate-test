@@ -1236,7 +1236,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
             "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "auditTrailRevision":        this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision ? this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision : 0,
+            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
             "mfgQty":          null,
             "partNumber":      this.domain.selectedWorkOrderData.partNumber
         };
@@ -1252,7 +1252,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
             "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "auditTrailRevision":        selectedRow.auditTrailRevision ? selectedRow.auditTrailRevision : 0,
+            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
             "mfgQty":          null,
             "partNumber":      selectedRow.partNumber
         };

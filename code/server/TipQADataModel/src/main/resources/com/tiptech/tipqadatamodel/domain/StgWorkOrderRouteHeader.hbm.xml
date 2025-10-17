@@ -23,9 +23,7 @@
             <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column name="ROUTING_REVISION" length="20">
-                <comment>Routing Revision: The revision of the routing. Previously named MRP_ROUTE_REV.</comment>
-            </column>
+            <column name="MRP_ROUTE_REV" length="20"/>
         </property>
 
         <property name="errorCode" type="java.lang.Integer">
@@ -54,10 +52,8 @@
         <property name="templateRouteRevUsed" type="java.lang.Long">
             <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
         </property>
-        <property name="routingNumber" type="java.lang.Long">
-            <column name="ROUTING_NUMBER_USED" precision="10" scale="0" not-null="true" default="1">
-                <comment>Routing Number Used: The routing number used for this work order route header (staging). Property renamed from templateRouteNumberUsed to routingNumber. Column renamed from TEMPLATE_ROUTE_NUMBER_USED to ROUTING_NUMBER_USED.</comment>
-            </column>
+        <property name="templateRouteNumberUsed" type="java.lang.Long">
+            <column name="TEMPLATE_ROUTE_NUMBER_USED" precision="10" scale="0" not-null="true" default="1"/>
         </property>
         <property name="workOrderStatus" type="string">
             <column name="WORK_ORDER_STATUS" length="3" not-null="true" default="'REL'"/>

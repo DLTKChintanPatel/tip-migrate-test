@@ -2791,7 +2791,7 @@ public class InterfaceD365ToTipQaService extends InterfaceD365Service {
         StgWorkOrderRouteHeader stgWorkOrderRouteHeader = new StgWorkOrderRouteHeader();
         stgWorkOrderRouteHeader.generateDefaultValues(agentInfo);
         stgWorkOrderRouteHeader.setWorkOrder(hostRouteHeader.get("ProductionOrderNumber").asText());
-        stgWorkOrderRouteHeader.setRoutingNumber(1L);
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(1L);
         stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
         stgWorkOrderRouteHeader.setHostLastModifiedDate(getDateObjectFromHostRecord(hostRouteHeader.get("TTModifiedDateTime_ProdRoute")));
         stgWorkOrderRouteHeader.setHostOrganization(hostRouteHeader.get("dataAreaId").asText());

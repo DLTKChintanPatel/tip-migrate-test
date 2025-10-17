@@ -1,7 +1,7 @@
 
 export interface WorkOrderSnOperationsListRequestDTO {
     workOrder?: string;
-    auditTrailRevision?: number;
+    routeRev?: number;
     businessUnit?: string;
     serialNumList?: string[];
     operationCode?: string;

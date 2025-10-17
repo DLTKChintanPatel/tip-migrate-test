@@ -2542,7 +2542,7 @@ public class ManufacturingPlanService {
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());
-                    workOrder.setRoutingNumber(priorPlanRouteCode.getRouteNumber());
+                    workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                     
                     //WR-2019-MFG-PLAN-0022.32
                     //TODO: Need to get confirmation from badri for From Host
@@ -3017,9 +3017,9 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
-        findWorkOrderReqDto.setRoutingRevision(plan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
+        findWorkOrderReqDto.setMrpRouteRev(plan.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
         findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
-        findWorkOrderReqDto.setCheckRoutingRevision(true);
+        findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
         return findWorkOrderReqDto;
     }
@@ -3060,7 +3060,7 @@ public class ManufacturingPlanService {
 
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                 workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
-                workOrder.setRoutingNumber(priorPlanRouteCode.getRouteNumber());
+                workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                 workOrder.setPlanNumber(planNumber == null ? 0 : planNumber.longValue());
                 workOrder.setPlanRevision(planRevision == null ? 0 : planRevision.longValue());
                 workOrder.setAlternate(plan.getAlternate());
@@ -4361,7 +4361,7 @@ public class ManufacturingPlanService {
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
                     workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
-                    workOrder.setRoutingNumber(priorPlanRouteCode.getRouteNumber());
+                    workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
 
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());

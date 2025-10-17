@@ -129,7 +129,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION, \n" +
                     "                  G_ROUTE_CODE.PLAN_NUMBER,\n" +
                     "                  G_ROUTE_CODE.PLAN_REVISION,\n" +
-                    "                  G_ROUTE_CODE.ROUTING_REVISION,\n" +
+                    "                  G_ROUTE_CODE.MRP_ROUTE_REV,\n" +
                     "                  G_ROUTE_CODE.ALTERNATE\n" +
                     "    FROM G_ROUTE_CODE \n" +
                     GRouteCodeDAO.getSQLToJoinRouteOperationStepsAndRouteCode(null, null, true, null) +
@@ -215,9 +215,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                         "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
                         "       AND (BUSINESS_UNIT = :businessUnit)");
             if(routeCodeTemplate.getMrpRouteRev() == null) {
-                sb.append(" AND       ( ROUTING_REVISION IS NULL )  ");
+                sb.append(" AND       ( MRP_ROUTE_REV IS NULL )  ");
             } else {
-                sb.append(" AND       ( ROUTING_REVISION = :mrpRouteRev )  ");
+                sb.append(" AND       ( MRP_ROUTE_REV = :mrpRouteRev )  ");
             }
             if(routeCodeTemplate.getAlternate()== null) {
                 sb.append(" AND       ( ALTERNATE IS NULL )  ");

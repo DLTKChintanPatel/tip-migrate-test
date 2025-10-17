@@ -243,7 +243,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 "routeCode":              this.domain.selectedWorkOrderData.templateRouterCodeUsed,
-                "routeNumber":            this.domain.selectedWorkOrderData.routingNumber,
+                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,

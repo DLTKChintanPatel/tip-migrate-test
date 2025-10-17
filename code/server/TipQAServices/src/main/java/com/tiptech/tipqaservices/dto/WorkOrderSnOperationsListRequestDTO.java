@@ -13,7 +13,7 @@ import java.util.List;
  */
 public class WorkOrderSnOperationsListRequestDTO {
     private String workOrder;
-    private long auditTrailRevision;
+    private long routeRev;
     private String businessUnit;
     
     private List<String> serialNumList;
@@ -29,12 +29,12 @@ public class WorkOrderSnOperationsListRequestDTO {
         this.workOrder = workOrder;
     }
 
-    public long getAuditTrailRevision() {
-        return auditTrailRevision;
+    public long getRouteRev() {
+        return routeRev;
     }
 
-    public void setAuditTrailRevision(long auditTrailRevision) {
-        this.auditTrailRevision = auditTrailRevision;
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
     }
 
     public String getBusinessUnit() {

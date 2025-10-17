@@ -9,7 +9,7 @@ export interface WoOperationStepCompletionQtyUpdateRequestDTO {
     serializedWorkOrder?: boolean;
     serialNumbers?: string[];
     customElementsData?: SnCustomData[];
-    auditTrailRevision?: number;
+    routeRev?: number;
     planNumber?: number;
     planRevision?: number;
     batchNumber?: string;
