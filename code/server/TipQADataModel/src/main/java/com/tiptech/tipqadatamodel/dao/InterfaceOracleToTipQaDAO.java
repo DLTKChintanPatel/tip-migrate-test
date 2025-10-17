@@ -4136,7 +4136,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setTypeRecord((queryResult[2] != null)? queryResult[2].toString() : "");
                         stgRouting.setRouteCode((String) queryResult[4]);
                         stgRouting.setRouteDesc((String) queryResult[5]);
-                        stgRouting.setRoutingRevision((String) queryResult[6]);  // TFS-2506375
+                        stgRouting.setMrpRouteRev((String) queryResult[6]);
                         stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
                         stgRouting.setOperationCode(operationCodeValue);
                         stgRouting.setStepOrderDesc((String) queryResult[9]);

@@ -6018,7 +6018,7 @@ public class InterfaceToTipQaDataService {
                 long routeNumber = getRouteNumberOrDefault(stgRouting);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
                         routeNumber,
-                        businessUnit, stgRouting.getRoutingRevision(),  // TFS-2506375
+                        businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate(), childParentbuList);
                  boolean shouldSkipRoute = (!(businessUnit.equals(gRouting.getBusinessUnit())) && "A".equals(gRouting.getRStatus()))
                          || (businessUnit.equals(gRouting.getBusinessUnit()) && "I".equals(gRouting.getRStatus()));
@@ -6037,7 +6037,7 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getRouteCode(),
                         routeNumber,
                         stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
-                        stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getRoutingRevision(),  // TFS-2506375
+                        stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
                         stgRouting.getAlternate(), gRouting.getAuditTrailRevision());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
@@ -6177,7 +6177,7 @@ public class InterfaceToTipQaDataService {
                             op.setHostMrpType(stgRouting.getHostMrpType());
                             op.setHostLastImportDate(stgRouting.getHostLastImportDate());
                             op.setHostOrganization(stgRouting.getHostOrganization());
-                            op.setRoutingRevision(stgRouting.getRoutingRevision());  // TFS-2506375
+                            op.setRoutingRevision(stgRouting.getMrpRouteRev());
                             op.setAlternate(stgRouting.getAlternate());
                             op.setWorkCenter(stgRouting.getWorkCenter());
                             op.setOperationHours(stgRouting.getOperationHours());
