@@ -589,7 +589,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.woChangeCommentsAttachSettings.attachmentGrp = rowData.attachGrpChangeComments;
             scope.partIsOnHold = (rowData.partIsOnHold == "T");
             this.domain.woIsActive = (rowData.rstatus == "A");
-            scope.routingRevision = rowData.routingRevision;  // TFS-2506375: Renamed from mrpRevision and mrpRouteRev
+            scope.mrpRevision = rowData.mrpRouteRev;
             scope.alternate = rowData.alternate;
             scope.populateSfHeaderTextAndImage(rowData);
             scope.highestChangeEvent = rowData.changeEventNum;

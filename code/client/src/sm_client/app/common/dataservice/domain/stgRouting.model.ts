@@ -4,7 +4,7 @@ export interface StgRouting extends StgMasterBase {
     routeCode?: string;
     operationCode?: string;
     workOrder?: string;
-    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
+    mrpRouteRev?: string;  // TFS-2506375: Renamed from mrpRouteRev
     routeDesc?: string;
     supersedePrev?: string;
     stepOrder?: number;

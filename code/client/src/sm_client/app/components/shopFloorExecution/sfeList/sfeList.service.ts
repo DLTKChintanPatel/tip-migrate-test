@@ -484,7 +484,7 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'routingRevision',  // TFS-2506375: Renamed from mrpRouteRev
+                "dataField": 'mrpRouteRev',  
                 "caption":   lang["MRP_REVISION"],
             },
             {
