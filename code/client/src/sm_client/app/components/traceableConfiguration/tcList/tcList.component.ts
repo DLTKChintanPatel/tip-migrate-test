@@ -90,11 +90,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.accessType = stateParams.accessType;
        }
 
-       // Store stateToReturn for Done button (Test/Inspection, Receiving Inspection, IP Inspection)
-       if (stateParams && stateParams.stateToReturn) {
-           this.domain.stateToReturn = stateParams.stateToReturn;
-       }
-
        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
      
        this.needListRefresh = false;
@@ -881,22 +876,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
             this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
-
-       }
-
-       // Done button functionality for Test/Inspection, Receiving Inspection, IP Inspection
-       canClickDone() {
-           return this.domain.stateToReturn &&
-                  (this.domain.stateToReturn.includes("testinspect") ||
-                   this.domain.stateToReturn.includes("ipinspectresult") ||
-                   this.domain.stateToReturn.includes("traceableresult"));
-       }
-
-       onDoneClick() {
-           if (this.domain.stateToReturn) {
-               this.tipSharedService.uiRouter.stateService.go(this.domain.stateToReturn);
-               this.domain.stateToReturn = null;
-           }
+       
        }
 
        checkRecordLockStatus(lockSn) {
