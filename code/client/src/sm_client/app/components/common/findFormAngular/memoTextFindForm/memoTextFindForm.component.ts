@@ -110,7 +110,7 @@ export class MemoTextFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            description:  this.findFormData.description,
+            shortDesc:  this.findFormData.description,
             businessUnit: this.userData.businessUnit,
             moduleType: this.moduleType,
         };

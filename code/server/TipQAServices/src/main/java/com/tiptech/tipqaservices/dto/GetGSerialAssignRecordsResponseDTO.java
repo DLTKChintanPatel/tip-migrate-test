@@ -7,7 +7,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -20,7 +19,6 @@ public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
     private boolean serializedWorkOrder;
     private List<String> gSerialUnassigned;
     private List<String> gSerialSelectedList;
-    private List<AssignedSerialNumberForWorkOrderDTO> gSerialSelectedListWithConfig;
 
     public List<String> getgSerialUnassigned() {
         return gSerialUnassigned;
@@ -52,13 +50,5 @@ public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
 
     public void setgSerialSelectedList(List<String> gSerialSelectedList) {
         this.gSerialSelectedList = gSerialSelectedList;
-    }
-
-    public List<AssignedSerialNumberForWorkOrderDTO> getgSerialSelectedListWithConfig() {
-        return gSerialSelectedListWithConfig;
-    }
-
-    public void setgSerialSelectedListWithConfig(List<AssignedSerialNumberForWorkOrderDTO> gSerialSelectedListWithConfig) {
-        this.gSerialSelectedListWithConfig = gSerialSelectedListWithConfig;
     }
 }

@@ -1125,8 +1125,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "partNumber":     this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "snSetup":        this.snSetup,
             "snPwadmin":      this.snPwadmin,
-            "accessType":     "E",
-            "stateToReturn":  "app.receivinginspection.traceableresult"
+            "accessType":     "E"
         };
         this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
     }
