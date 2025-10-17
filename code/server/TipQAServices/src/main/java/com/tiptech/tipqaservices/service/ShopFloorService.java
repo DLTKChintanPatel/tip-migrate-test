@@ -3733,7 +3733,7 @@ public class ShopFloorService {
             criteria.add(str);
         }
 
-        if (isListNullOrEmpty(request.getWorkOrderStatus())) {
+        if (!isListNullOrEmpty(request.getWorkOrderStatus())) {
             List<String> workOrderStatus = request.getWorkOrderStatus();
             StringBuilder sb = new StringBuilder(128);
             sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS IN (");
