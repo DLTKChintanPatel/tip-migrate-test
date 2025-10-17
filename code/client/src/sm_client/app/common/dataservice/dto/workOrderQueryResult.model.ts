@@ -28,7 +28,7 @@ export interface WorkOrderQueryResult extends BaseDTO {
     fracasIdentifier?: string;
     actualCost?: number;
     workSupervisor?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     woRoutingTemplate?: string;
     woRoutingTemplateRev?: number;
     whoModifiedRouting?: string;

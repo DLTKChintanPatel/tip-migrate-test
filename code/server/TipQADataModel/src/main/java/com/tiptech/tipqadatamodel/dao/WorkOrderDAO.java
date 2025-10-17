@@ -2145,9 +2145,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( (( req.getWorkOrderType().contains("%") || req.getWorkOrderType().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :workOrderType \n ");
         }
-        if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
+        if ( !isNullorEmpty( req.getRoutingRevision()) ) {  // TFS-2506375
             sb.append("AND G_WORK_ORDERS.MRP_ROUTE_REV ");
-            sb.append( (( req.getMrpRouteRev().contains("%") || req.getMrpRouteRev().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append( (( req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );  // TFS-2506375
             sb.append(" :mrpRouteRev \n ");
         }
         if ( !isNullorEmpty( req.getAcctClassCode()) ) {
@@ -2452,8 +2452,8 @@ public class WorkOrderDAO extends BaseDAO {
         if ( !isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
             query.setParameter("templateRouteCodeUsed", req.getTemplateRouteCodeUsed());
         }
-        if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
-            query.setParameter("mrpRouteRev", req.getMrpRouteRev());
+        if ( !isNullorEmpty( req.getRoutingRevision()) ) {  // TFS-2506375
+            query.setParameter("mrpRouteRev", req.getRoutingRevision());  // TFS-2506375
         }
         if ( !isNullorEmpty( req.getAcctClassCode()) ) {
             query.setParameter("acctClassCode", req.getAcctClassCode());
@@ -2628,7 +2628,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setFracasIdentifier((String) element[24]);
             record.setActualCost(((BigDecimal) element[25]));
             record.setWorkSupervisor((String) element[26]);
-            record.setMrpRouteRev((String) element[27]);
+            record.setRoutingRevision((String) element[27]);  // TFS-2506375
             record.setWoRoutingTemplate((String) element[28]);
             record.setWoRoutingTemplateRev((element[29] != null) ? ((BigDecimal) element[29]).longValue() : 0);
             record.setWhoModifiedRouting((String) element[30]);
@@ -2947,9 +2947,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( (( req.getWorkOrderType().contains("%") || req.getWorkOrderType().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :workOrderType \n ");
         }
-        if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
+        if ( !isNullorEmpty( req.getRoutingRevision()) ) {  // TFS-2506375
             sb.append("AND G_WORK_ORDERS.MRP_ROUTE_REV ");
-            sb.append( (( req.getMrpRouteRev().contains("%") || req.getMrpRouteRev().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append( (( req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );  // TFS-2506375
             sb.append(" :mrpRouteRev \n ");
         }
         if ( !isNullorEmpty( req.getAcctClassCode()) ) {
@@ -3296,8 +3296,8 @@ public class WorkOrderDAO extends BaseDAO {
         if ( !isNullorEmpty( req.getTemplateRouteCodeUsed() ) ) {
             query.setParameter("templateRouteCodeUsed", req.getTemplateRouteCodeUsed());
         }
-        if ( !isNullorEmpty( req.getMrpRouteRev()) ) {
-            query.setParameter("mrpRouteRev", req.getMrpRouteRev());
+        if ( !isNullorEmpty( req.getRoutingRevision()) ) {  // TFS-2506375
+            query.setParameter("mrpRouteRev", req.getRoutingRevision());  // TFS-2506375
         }
         if ( !isNullorEmpty( req.getAcctClassCode()) ) {
             query.setParameter("acctClassCode", req.getAcctClassCode());
@@ -3474,7 +3474,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setFracasIdentifier((String) element[24]);
             record.setActualCost(((BigDecimal) element[25]));
             record.setWorkSupervisor((String) element[26]);
-            record.setMrpRouteRev((String) element[27]);
+            record.setRoutingRevision((String) element[27]);  // TFS-2506375
             record.setWoRoutingTemplate((String) element[28]);
             record.setWoRoutingTemplateRev((element[29] != null) ? ((BigDecimal) element[29]).longValue() : 0);
             record.setWhoModifiedRouting((String) element[30]);
@@ -3653,7 +3653,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setAlternate((String) element[2]);
             record.setPlanApprovalStatus((String) element[3]);
             record.setPriorPlanOnHold((String) element[4]);
-            record.setMrpRouteRev((String) element[5]);
+            record.setRoutingRevision((String) element[5]);  // TFS-2506375
             record.setMessage(null);
 
             response.add(record);

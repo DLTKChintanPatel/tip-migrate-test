@@ -137,8 +137,14 @@
                     IP and CH.</comment>
             </column>
         </property>
-        <property name="mrpRouteRev" type="string">
+        <!-- <property name="mrpRouteRev" type="string">
             <column length="20" name="MRP_ROUTE_REV"/>
+        </property> -->
+        <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
+        <property name="routingRevision" type="string">
+            <column length="20" name="MRP_ROUTE_REV">
+                <comment>Routing Revision: The revision of the routing associated with this work order. Previously named MRP_ROUTE_REV.</comment>
+            </column>
         </property>
         <property name="woRoutingTemplate" type="string">
             <column length="50" name="WO_ROUTING_TEMPLATE"/>

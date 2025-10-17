@@ -1017,7 +1017,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWarehouse(queryResult[17] != null ? String.valueOf(queryResult[17]) : "");
                         stgWorkOrder.setPlanningGroup(queryResult[18] != null ? String.valueOf(queryResult[18]) : "");
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
-                        stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
+                        stgWorkOrder.setRoutingRevision((String)queryResult[20]);  // TFS-2506375
                         stgWorkOrder.setAlternate((String)queryResult[21]);
                         stgWorkOrder.setLotCode(queryResult[22] != null ? (String)queryResult[22]
                                 : "T".equals(assignWoAsLotCode) ? stgWorkOrder.getWorkOrder() : null);

@@ -1143,7 +1143,7 @@ public class ShopFloorService {
         requestSpecificInstructionExistInDb.setSubStepOrder(headerParams.getStepOrderSub());
         requestSpecificInstructionExistInDb.setRouteCode(headerParams.getRouteCode());
         requestSpecificInstructionExistInDb.setRouteNumber(headerParams.getRouteNumber());
-        requestSpecificInstructionExistInDb.setMrpRouteRev(headerParams.getMrpRouteRev());
+        requestSpecificInstructionExistInDb.setRoutingRevision(headerParams.getRoutingRevision());  // TFS-2506375
         requestSpecificInstructionExistInDb.setAlternate(headerParams.getAlternate());
         requestSpecificInstructionExistInDb.setrStatus("A");
         List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
@@ -1435,7 +1435,7 @@ public class ShopFloorService {
                         if(routeCode != null) {
                             specificInstructionToSave.setRouteCode(routeCode.getRouteCode());
                             specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());
-                            specificInstructionToSave.setMrpRouteRev(routeCode.getRoutingRevision());
+                            specificInstructionToSave.setRoutingRevision(routeCode.getRoutingRevision());  // TFS-2506375
                             specificInstructionToSave.setAlternate(routeCode.getAlternate());
                         }
                     }
@@ -1476,7 +1476,7 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setSubStepOrder(specificInstructionToSave.getStepOrderSub());
                 requestSpecificInstructionExistInDb.setRouteCode(specificInstructionToSave.getRouteCode());
                 requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
-                requestSpecificInstructionExistInDb.setMrpRouteRev(specificInstructionToSave.getMrpRouteRev());
+                requestSpecificInstructionExistInDb.setRoutingRevision(specificInstructionToSave.getRoutingRevision());  // TFS-2506375
                 requestSpecificInstructionExistInDb.setAlternate(specificInstructionToSave.getAlternate());
                 requestSpecificInstructionExistInDb.setrStatus("A");
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
@@ -1786,7 +1786,7 @@ public class ShopFloorService {
                             : shopFloorDAO.getSpecificInstructionsRoute(req, buList, true, snSetup);
                     if(checkChangeEventNumber) {
                         // Following the conditions of above function, if any change occurred in above function, please review the below conditions
-                        additionalParams.setAlternateAndMrpRouteRev(req);
+                        additionalParams.setAlternateAndRoutingRevision(req);  // TFS-2506375
                         additionalParams.setZeroStepOrderAllowed(true);
                         additionalParams.setNullStepOrderAllowed(true);
                         additionalParams.setZeroStepOrderSubAllowed(true);
@@ -3886,8 +3886,8 @@ public class ShopFloorService {
             }
         }
 
-        if(!isNullorEmpty(req.getMrpRouteRev())) {
-            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = "+ StringHelper.stringToSQLString(req.getMrpRouteRev()) + " " );
+        if(!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
+            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = "+ StringHelper.stringToSQLString(req.getRoutingRevision()) + " " );  // TFS-2506375
         } else if (req.isCheckMrpRouteRev()) {
             criteria.add( " (G_WORK_ORDERS.MRP_ROUTE_REV IS NULL OR G_WORK_ORDERS.MRP_ROUTE_REV = '')" );
         }
@@ -6092,7 +6092,7 @@ public class ShopFloorService {
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             cloneSpecificInstruction.setAlternate(routeCode.getAlternate());
-            cloneSpecificInstruction.setMrpRouteRev(routeCode.getRoutingRevision());
+            cloneSpecificInstruction.setRoutingRevision(routeCode.getRoutingRevision());  // TFS-2506375
             saveObjectList.add(cloneSpecificInstruction);
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);

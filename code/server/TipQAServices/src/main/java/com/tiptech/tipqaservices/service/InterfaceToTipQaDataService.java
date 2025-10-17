@@ -2878,7 +2878,7 @@ public class InterfaceToTipQaDataService {
         applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), propertiesToSkip);
         workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
-        workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
+        workOrder.setRoutingRevision(stgWorkOrder.getRoutingRevision());  // TFS-2506375
         workOrder.setAlternate(stgWorkOrder.getAlternate());
     }
 
@@ -3740,7 +3740,7 @@ public class InterfaceToTipQaDataService {
                 "T")) {
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                     gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                    gWorkOrders.getMrpRouteRev(), gWorkOrders.getRouteNumber(), businessUnitList);
+                    gWorkOrders.getRoutingRevision(), gWorkOrders.getRouteNumber(), businessUnitList);  // TFS-2506375
             logger.debug("MFGDEBUG =>WorkOrderManufacturingDTO records are " + woManufacturingList);
             if (!woManufacturingList.isEmpty()) {
                 logger.debug("MFGDEBUG =>PLAN LIST FOR THE WO IS NOT EMPTY ");
@@ -3750,7 +3750,7 @@ public class InterfaceToTipQaDataService {
                     gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
                     gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
-                    gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
+                    gWorkOrders.setRoutingRevision(planWithMaxRevision.getRoutingRevision());  // TFS-2506375
                     integrateRoutingWithWo(gWorkOrders, businessUnitList);
                 } else {
                     logger.debug("MFGDEBUG =>BUT THE PLANWithMaxRevision is NOT APPROVED");
@@ -3764,7 +3764,7 @@ public class InterfaceToTipQaDataService {
                                 gWorkOrders.setPlanNumber(record.getPlanNumber());
                                 gWorkOrders.setPlanRevision(record.getPlanRevision());
                                 gWorkOrders.setAlternate(record.getAlternate());
-                                gWorkOrders.setMrpRouteRev(record.getMrpRouteRev());
+                                gWorkOrders.setRoutingRevision(record.getRoutingRevision());  // TFS-2506375
                                 logger.debug("MFGDEBUG =>ASSOCIATING A PRIOR PLAN WITH WO " + record);
                                 integrateRoutingWithWo(gWorkOrders, businessUnitList);
                                 break;
@@ -3817,7 +3817,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = new ArrayList<>();
         List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                 gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                gWorkOrders.getMrpRouteRev(), getRouteNumberOrDefault(routeHeader), businessUnitList);
+                gWorkOrders.getRoutingRevision(), getRouteNumberOrDefault(routeHeader), businessUnitList);  // TFS-2506375
 
         //send email if no plan or max rev plan is not approved
         if (woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())) {
@@ -3878,7 +3878,7 @@ public class InterfaceToTipQaDataService {
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.getRoutingSequenceId());
             workOrderNew.setTemplateRouteRevUsed(routeListResponse.getAuditTrailRevision());
             workOrderNew.setTemplateRouteNumberUsed(routeListResponse.getRouteNumber());
-            workOrderNew.setMrpRouteRev(routeListResponse.getRoutingRevision());
+            workOrderNew.setRoutingRevision(routeListResponse.getRoutingRevision());  // TFS-2506375
             workOrderNew.setWhoModifiedRouting(routeListResponse.getWhoModified());
             workOrderNew.setDateModifiedRouting(routeListResponse.getDateModified());
             addWoOpStepRelation(workOrderNew, businessUnitList);
@@ -3893,7 +3893,7 @@ public class InterfaceToTipQaDataService {
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
                     workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),
-                    workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getMrpRouteRev(),
+                    workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getRoutingRevision(),  // TFS-2506375
                     workOrder.getAlternate());
             logger.debug(
                     "MFGDEBUG =>The Route Code retrieved since Template Route Code is available in WO is " + routeCode);

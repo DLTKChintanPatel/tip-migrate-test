@@ -59,7 +59,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
+    // private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
@@ -353,12 +354,21 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.workSupervisor = workSupervisor;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // public String getMrpRouteRev() {
+    //     return mrpRouteRev;
+    // }
+
+    // public void setMrpRouteRev(String mrpRouteRev) {
+    //     this.mrpRouteRev = mrpRouteRev;
+    // }
+
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getWoRoutingTemplate() {
@@ -846,7 +856,8 @@ public class WorkOrderQueryResult extends BaseDTO{
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                // ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: Renamed from mrpRouteRev
                 ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
