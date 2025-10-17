@@ -50,7 +50,7 @@ public class GWorkOrdersAudit extends DomainBase{
     private String fracasIdentifier;
     private BigDecimal actualCost;
     private String workSupervisor;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
@@ -230,8 +230,9 @@ public class GWorkOrdersAudit extends DomainBase{
         this.workSupervisor = workSupervisor;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    // TFS-2506375: New setter (renamed from setMrpRouteRev)
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public void setWoRoutingTemplate(String woRoutingTemplate) {
@@ -474,8 +475,10 @@ public class GWorkOrdersAudit extends DomainBase{
         return workSupervisor;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+
+    // TFS-2506375: New getter (renamed from getMrpRouteRev)
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
     public String getWoRoutingTemplate() {
@@ -770,7 +773,7 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", fracasIdentifier='" + fracasIdentifier + '\'' +
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: New field (renamed from mrpRouteRev)
                 ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +

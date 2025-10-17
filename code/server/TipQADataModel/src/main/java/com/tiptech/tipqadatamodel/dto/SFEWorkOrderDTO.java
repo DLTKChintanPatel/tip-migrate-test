@@ -67,7 +67,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModifiedRouting;
     private String routingFromHost;
-    private String mrpRouteRev;
+    // private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String repairNumber;
     private String hostOrganization;
     private String businessUnit;
@@ -431,12 +432,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.routingFromHost = routingFromHost;
     }
 
-    public String getMrpRouteRev () {
-        return mrpRouteRev;
+     // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision () {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev ( String mrpRouteRev ) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision ( String routingRevision ) {
+        this.routingRevision = routingRevision;
     }
 
     public String getRepairNumber () {
