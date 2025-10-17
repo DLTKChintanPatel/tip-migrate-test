@@ -37,7 +37,7 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
     routingFromHost?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     repairNumber?: string;
     hostOrganization?: string;
     businessUnit?: string;

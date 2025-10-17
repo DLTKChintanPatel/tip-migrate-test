@@ -55,12 +55,12 @@
                     (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:4')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="mrpRouteRev">{{vari[0].MRP_REVISION}}</label>
-                <input id="mrpRouteRev" class="form-control input-sm"
+                <label for="routingRevision">{{vari[0].ROUTING_REVISION}}</label>
+                <input id="routingRevision" class="form-control input-sm"
                     [ngClass]="{'required-field': domain.newRecord && isManufacturingPlanRequired()}"
-                    [disabled]="viewOnlyState" [(ngModel)]="workOrderData.mrpRouteRev" capitalize="true"
+                    [disabled]="viewOnlyState" [(ngModel)]="workOrderData.routingRevision" capitalize="true"
                     (ngModelChange)="dataChanged()" (blur)="getWorkOrderAssociatedPlan()" maxlength="20"
-                    (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
+                    (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
             </div>
         </div>
 
