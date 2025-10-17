@@ -221,6 +221,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.zip.ZipOutputStream;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
@@ -3732,7 +3733,7 @@ public class ShopFloorService {
             criteria.add(str);
         }
 
-        if (request.getWorkOrderStatus() != null && !request.getWorkOrderStatus().isEmpty()) {
+        if (isListNullOrEmpty(request.getWorkOrderStatus())) {
             List<String> workOrderStatus = request.getWorkOrderStatus();
             StringBuilder sb = new StringBuilder(128);
             sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS IN (");
@@ -9846,7 +9847,7 @@ public class ShopFloorService {
 
     public void saveToolUsageOnOperationStepCompletion(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = shopFloorDAO.getSFEToolUSageListForRecord(req);
-        if (!ListUtils.isListNullOrEmpty(sfeToolUsageList)) {
+        if (!isListNullOrEmpty(sfeToolUsageList)) {
             List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
             for (SFEToolUsage toolUsage: sfeToolUsageList) {
                 gtMasterUsageList.add(getGtMasterUsageFromSFEToolUsage(toolUsage));
