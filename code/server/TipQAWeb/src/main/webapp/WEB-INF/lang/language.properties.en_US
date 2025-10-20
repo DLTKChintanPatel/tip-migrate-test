@@ -12419,4 +12419,5 @@ OLD_ROUTING_REVISION=Old Routing Revision
 PREVENT_UM_0003=The Part Revision %1% does not match the Routing Revision %2%.
 SOFT-UM-0001=The Routing Revision %1% from the selected Route Code Record does not match the current Mfg. Plan Header value %2%. Continuing will update the header value. Would you like to continue?
 SOFT-UM-0002=The Part Revision %1% does not match the Routing Revision %2%. Continuing will update the Part Revision and Routing Revision to match. Would you like to continue?
-TEMPLATE_ROUTE_CODE_USED=Template Route Code used
+TEMPLATE_ROUTE_CODE_USED=Template Route Code Used
+CURR_AUDIT_TRAIL_REVISION=Current Audit Trail Revision
