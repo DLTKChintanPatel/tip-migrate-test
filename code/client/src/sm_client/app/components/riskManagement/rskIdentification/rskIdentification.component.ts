@@ -1798,10 +1798,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getRskType()?.poNumberValidate));
-            } else {
-                this.rskRecord.rskSupplier = "";
-                this.rskRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
             }
         }
     }
