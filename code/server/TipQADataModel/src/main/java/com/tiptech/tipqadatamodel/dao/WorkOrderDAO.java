@@ -3584,7 +3584,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_MANUFACTURING_PLAN.ALTERNATE, \n ");
         sb.append("G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS, \n ");
         sb.append("G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD, \n ");
-        sb.append("G_MANUFACTURING_PLAN.MRP_ROUTE_REV \n ");
+        sb.append("G_MANUFACTURING_PLAN.ROUTING_REVISION \n ");
         sb.append("FROM G_MANUFACTURING_PLAN \n ");
         sb.append("WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("      AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber \n");
@@ -3603,9 +3603,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         
         if (Strings.isNotBlank(mrpRouteRev)) {
-            sb.append("      AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV = :mrpRouteRev \n");
+            sb.append("      AND G_MANUFACTURING_PLAN.ROUTING_REVISION = :mrpRouteRev \n");
         } else {
-            sb.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
+            sb.append("        AND G_MANUFACTURING_PLAN.ROUTING_REVISION IS NULL ");
         }
 
         if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){

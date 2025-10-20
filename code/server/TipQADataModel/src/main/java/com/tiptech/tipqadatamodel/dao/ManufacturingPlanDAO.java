@@ -2012,7 +2012,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     public List<GManufacturingPlan> getAllPlanMatchingHeader(String partNumber,
                                                              String partRevision,
                                                              String alternate,
-                                                             String mrpRouteRev,
+                                                             String routingRevision,
                                                              List<String> busienssUnitList,
                                                              Long ignoringPlanNumber,
                                                              long routeNumber) {
@@ -2023,7 +2023,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
-        conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        conditions.add(new QueryCondition(isNullorEmpty(routingRevision) ? ConditionType.NULL: ConditionType.EQ, "routingRevision", routingRevision));
         if(ignoringPlanNumber != null){
             conditions.add(new QueryCondition(ConditionType.NE, "planNumber" ,ignoringPlanNumber));
         }
