@@ -148,13 +148,14 @@ export class WOListService {
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED  // TFS-2506375: Re-labeled from "Routing Template Used" to "Template Route Code used"
             },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang.ROUTE_TEMPLATE_REV
-            },
+            //  TFS-2506375: Removed 'Routing Template Revision' column from List Tab
+            //{
+            //     "alignment": 'center',
+            //     "dataField": 'templateRouteRevUsed',
+            //     "caption":   lang.ROUTE_TEMPLATE_REV
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
@@ -170,11 +171,12 @@ export class WOListService {
                 "dataField": 'woRoutingTemplate',
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
-            {
-                "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang.WO_TEMPLATE_REV
-            },
+            // TFS-2506375: Removed 'Work Order Template Revision' column from List Tab
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'woRoutingTemplateRev',
+            //     "caption":   lang.WO_TEMPLATE_REV
+            // },
             {
                 "alignment": 'center',
                 "dataField": '', // FInd value

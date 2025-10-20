@@ -402,8 +402,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
         return column;
     });
-
-    const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded");
+    // TFS-2506375: Exclude templateRouteRevUsed and woRoutingTemplateRev from Work Order Audit Trail only
+    const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded" && !(this.auditTrailModule === "G" && column.dataField === "templateRouteRevUsed"  || column.dataField === "woRoutingTemplateRev"));
     return filteredColumns;
 }
 
