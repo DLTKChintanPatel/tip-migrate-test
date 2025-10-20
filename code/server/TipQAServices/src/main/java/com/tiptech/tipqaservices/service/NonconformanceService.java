@@ -8413,7 +8413,7 @@ public class NonconformanceService {
                         serialMaster.setSn(item);
                         serialMasterList.add(serialMaster);
                     }
-                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty);
+                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty, aRequest.getWorkOrder());
                 }
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
