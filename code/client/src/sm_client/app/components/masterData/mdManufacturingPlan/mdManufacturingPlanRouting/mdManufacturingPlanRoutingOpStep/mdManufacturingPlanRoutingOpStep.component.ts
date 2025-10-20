@@ -93,8 +93,9 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         var self = this;
         this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        
-        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+
+        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
+        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
         }

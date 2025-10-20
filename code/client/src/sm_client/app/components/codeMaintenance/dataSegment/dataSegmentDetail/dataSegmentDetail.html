@@ -40,11 +40,11 @@
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
-                    <input id='dataSegmentDetail5' type="text" class="form-control" [(ngModel)]="segmentRecord.defaultSelectedOption" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail5' type="text" class="form-control" [(ngModel)]="segmentRecord.defaultSelectedOption" (ngModelChange)="dataModified(); updatePreviewElement();" (blur)="validateDefaultRadioGroupOption();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'radiogroup'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RADIO_GROUP_OPTIONS}}">{{vari[0].RADIO_GROUP_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>
-                    <input id='dataSegmentDetail6' type="text" trimCommaSeparatedString class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
+                    <input id='dataSegmentDetail6' type="text" trimCommaSeparatedString class="form-control" [(ngModel)]="segmentRecord.radioGroupOptions" (ngModelChange)="dataModified(); updatePreviewElement();" (blur)="validateDefaultRadioGroupOption();" name="none" autocomplete="off" [disabled]="domain.viewOnly || screenIsViewOnly">
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'dropdown'">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DROP_DOWN_OPTIONS}}">{{vari[0].DROP_DOWN_OPTIONS}}({{vari[0].COMMA_SEPARATED}})</label><span class="required">*</span>

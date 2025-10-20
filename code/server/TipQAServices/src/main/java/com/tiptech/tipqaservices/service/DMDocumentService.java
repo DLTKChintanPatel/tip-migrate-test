@@ -716,7 +716,7 @@ public class DMDocumentService {
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll(
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
-        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(),
                 req.getDmsn());
@@ -737,6 +737,11 @@ public class DMDocumentService {
                 //setting parent record for tree view with parentId of 0(top node)
                 DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
                 BeanUtils.copyProperties(parentTree, upperLevel);
+                // Get documentStoredAs from DM_RELEASED table
+                DmReleased dmReleased = dmDocumentDAO.getDmReleased(upperLevel.getBusinessUnit(), upperLevel.getDmsn(), upperLevel.getDocRev());
+                if (dmReleased != null) {
+                    parentTree.setDocumentStoredAs(dmReleased.getDocumentStoredAs());
+                }
                 parentTree.setKeyId(upperLevel.getDmDocumentHistPk());
                 parentTree.setParentId(0L);
                 tempTree.add(parentTree);
@@ -768,6 +773,7 @@ public class DMDocumentService {
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
                 if ( upperLevel != null ) {
                     BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setDocumentStoredAs(lowerList1.getDocumentStoredAs());
                     tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );

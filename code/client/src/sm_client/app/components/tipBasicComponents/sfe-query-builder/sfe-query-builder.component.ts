@@ -1267,7 +1267,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     prepareAllowedSecGrpList(securityGroupList: LoginIdSecurityGroupDTO[]): void {
         this.allowedSecurityGroups = securityGroupList.map((row: SfeQueryBuilderSecurityGroupType) => {
-            row.label = row.securityGroup;
+            row.label = row.securityDesc;
             return row;
         });
     }

@@ -2342,9 +2342,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             "modLinkSn":            this.ncRecord.ncsn,
             "originatingWorkOrder": this.ncRecord.workOrder,
             "ncEndItemSn":          this.ncRecord.ncEndItemSn,
-            "ncLotQty":             this.ncLineItem.lineQty,
-            "ncQtyInsp":            this.ncLineItem.lineQty,
-            "ncQtyNc":              this.ncLineItem.lineQty,
+            // Bug 2332697: When serial number (dispPnSn) is provided from parent NC disposition,
+            // set quantity to 1 since we're tracking a single serialized item.
+            // This matches the serial allocation count and prevents quantity mismatch.
+            "ncLotQty":             !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
+            "ncQtyInsp":            !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
+            "ncQtyNc":              !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
         };
         this.ncData.ncRecord = newNcRecord;
         this.ncData.serialMaster = [];
@@ -2352,9 +2355,27 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.ncData.ncPn = this.ncLineItem.dispPn;
             this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
         }
-        if (this.ncLineItem.dispPnSn) {
+        // Bug 2332697: Only copy serial number if it has a valid non-empty value
+        if (!isNullOrEmptyString(this.ncLineItem.dispPnSn)) {
             this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
             this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+
+            // Add serial number to serialMaster array for automatic allocation (Bug 2332697)
+            // This prevents the traceability prompt from appearing on child NC by pre-populating
+            // the serial number in the traceability system
+            let serialMasterElement = {
+                "businessUnit":              this.userData.businessUnit,
+                "transactSn":                0,
+                "serialNumber":              this.ncLineItem.dispPnSn,
+                "dateCode":                  null,
+                "heatCode":                  null,
+                "lotCode":                   null,
+                "quantity":                  1,
+                "modLinkTransactSn":         null,
+                "modLinkFrom":               null,
+                "isSerialNumberTraceable":   true
+            };
+            this.ncData.serialMaster.push(serialMasterElement);
         }
         this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
             this.domain.setNcData(this.ncData);
