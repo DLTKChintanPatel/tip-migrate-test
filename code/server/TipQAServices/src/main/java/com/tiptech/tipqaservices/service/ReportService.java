@@ -126,6 +126,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
@@ -1714,13 +1715,101 @@ public class ReportService {
         }
     }
 
-    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
-        if(mtsn == 0) {
-            return null;
+    /**
+     * Retrieves memo text as plain HTML string with images removed for PDF reports.
+     * Filters content for PDF compatibility and strips image tags.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return filtered HTML string without images, or empty string if mtsn is null/0
+     */
+    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        if(isNull(mtsn) || mtsn == 0) {
+            return "";
         }
         MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.removeImageTagFromHtml(text);
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     * This is a wrapper method that always fetches latest record.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return list of rich content DTOs, or empty list if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        return this.getPrintableMemoTextDtoFromMtsn(moduleType, businessUnit, mtsn, "F");
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @param useHistory "T" to use historical memo text, "F" for current text
+     * @return list of rich content DTOs, or empty list if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn, String useHistory) {
+        if(isNull(mtsn) || mtsn.equals(0L)) {
+            return new ArrayList<>();
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        return this.getPrintableMemoTextDtoFromText(memoResponse.getText());
+    }
+
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
+        memoText = this.formatMemoTextForReport(memoText);
+        String text = StringHelper.filterMemoTextForPdf(memoText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
+    public String formatMemoTextForReport(String text) {
+        if (!isNull(text) && text.startsWith("{\\rtf1")) {
+            text = MemoService.convertRTFToHTMLText(text);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            text = text.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        return text;
+    }
+
+    /**
+     * Loads properties from a file and converts them to a String key-value map.
+     * Used primarily for loading language/localization properties for report generation.
+     */
+    public Map<String, String> getProcessReportProperties(String filePath) throws IOException {
+        logger.info("Loading language properties from: {}", filePath);
+
+        File file = new File(filePath);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Properties file not found: " + filePath);
+        }
+        if (!file.canRead()) {
+            throw new IOException("Cannot read properties file: " + filePath);
+        }
+
+        Properties properties = new Properties();
+        try (FileInputStream fileInput = new FileInputStream(file)) {
+            properties.load(fileInput);
+        }
+
+        Map<String, String> propertyMap = new HashMap<>();
+        for (String key : properties.stringPropertyNames()) {
+            propertyMap.put(key, properties.getProperty(key));
+        }
+
+        return propertyMap;
     }
 }
