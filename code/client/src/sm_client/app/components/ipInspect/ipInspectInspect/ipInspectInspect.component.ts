@@ -1691,6 +1691,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.selectedCriteria.instructions = data.memoHtml;
+                this.processInstructions(this.domain.selectedCriteria);
                 this.tryAutoExpandInstructions();
             }
         }); 
@@ -1698,6 +1699,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
                     if (this.domain.selectedCriteria) {
                         this.domain.selectedCriteria.result = data;
+                        this.processResultsRemarks(this.domain.selectedCriteria);
                     }
                 }).catch(err => {
                     this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3624,6 +3626,15 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                this.previousCriteria.critSN !== current.critSN ||
                this.previousCriteria.critType !== current.critType ||
                this.previousCriteria.critCode !== current.critCode;
+    }
+
+    processInstructions ( rowData ) {
+        let  critList = this.domain.ipInspectInspectionGridData.filter( c =>{
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.instructions = rowData.instructions;
+        } );
     }
 }
 
