@@ -12,7 +12,8 @@ public class NcAssocWorkOrdersListRequestDTO {
 
     private Long ncsn;
     private String businessUnit;
-    private String workOrder;    
+    private String associatedWorkOrder;
+    private String workOrder;
     private boolean isSerialized;
     private List<NcAssocWorkOrder> workOrderList;
     private List<String> traceabilityList;
@@ -33,6 +34,14 @@ public class NcAssocWorkOrdersListRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getAssociatedWorkOrder() {
+        return associatedWorkOrder;
+    }
+
+    public void setAssociatedWorkOrder(String associateWorkOrder) {
+        this.associatedWorkOrder = associateWorkOrder;
     }
 
     public String getWorkOrder() {

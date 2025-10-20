@@ -7051,14 +7051,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
         let params: NcAssocWorkOrdersListRequestDTO = {
-            "ncsn":                  this.ncRecord.ncsn,
-            "businessUnit":          this.userData.businessUnit,
-            "workOrder":             this.assocWo.workOrder,
-            "workOrderList":         this.associatedWoListGridData,
-            "selectedNcLetterLines": selectedNcLetterLines,
-            "traceabilityList":      serialNumbers,
-            "isSerialized":          (this.ncRecord.ncSerials == 'T'),
-            "ncQtyToAddOrRemove":    this.ncQtyToAddOrRemove
+            "ncsn":                           this.ncRecord.ncsn,
+            "businessUnit":                   this.userData.businessUnit,
+            "associatedWorkOrder":             this.assocWo.workOrder,
+            "workOrderList":                  this.associatedWoListGridData,
+            "selectedNcLetterLines":          selectedNcLetterLines,
+            "traceabilityList":               serialNumbers,
+            "isSerialized":                   (this.ncRecord.ncSerials == 'T'),
+            "ncQtyToAddOrRemove":             this.ncQtyToAddOrRemove,
+            "workOrder":                      this.ncRecord.workOrder
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
