@@ -658,7 +658,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.templateRouteCodeUsed = "";
                         this.workOrderData.templateRouteRevUsed = null;
                         this.workOrderData.templateRouteNumberUsed = null;
-                        this.workOrderData.routingRevision = "";  // TFS-2506375
+                        this.workOrderData.routingRevision = woData.routingRevision || "";  // TFS-2506375: Auto-populate Routing Revision from Work Order if exists
+                        this.workOrderData.planNumber = woData.planNumber;  // TFS-2506375: Auto-populate Plan Number from Work Order
+                        this.workOrderData.planRevision = woData.planRevision;  // TFS-2506375: Auto-populate Plan Revision from Work Order
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
                         this.getWorkOrderAssociatedPlan();
@@ -755,7 +757,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
                     this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
                     this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-                    // this.workOrderData.routingRevision = routeCodeRowData.mrpRouteRev;  // TFS-2506375: Commented out
+                     this.workOrderData.routingRevision = routeCodeRowData.routingRevision;  // TFS-2506375 Obtain Routing Revision from Route Code
                     this.workOrderData.planNumber = routeCodeRowData.planNumber;
                     this.workOrderData.planRevision = routeCodeRowData.planRevision;
                     this.workOrderData.woRoutingTemplate = "";
