@@ -22,6 +22,7 @@ type EditingConfig = {
 }
 type FilterRowConfig = {
     visible?: DxoFilterRowComponent["visible"]
+    applyFilter?: DxoFilterRowComponent["applyFilter"]
 }
 type HeaderFilterConfig = {
     visible?: DxoHeaderFilterComponent["visible"]

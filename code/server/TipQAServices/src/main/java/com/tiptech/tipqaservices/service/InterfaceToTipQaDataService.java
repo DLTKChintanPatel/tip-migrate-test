@@ -6370,7 +6370,9 @@ public class InterfaceToTipQaDataService {
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
                         gOperation.setCommonOperation("T");
-                        propertiesToSkip = nullPropertyNames;
+                        String[] stgOnlyProperties = {"departmentId"};
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
+                                Arrays.stream(stgOnlyProperties)).toArray(String[]::new);
                     } else {
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
@@ -6378,7 +6380,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setRevision", "setReworkStep", "businessUnit"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep", "businessUnit", "departmentId"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }
@@ -8294,6 +8296,13 @@ public class InterfaceToTipQaDataService {
                                     acIdsBum.setAllowBuAccess("F");
                                 }
                                 acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+
+                                // Bug 2482409: Set audit tracking fields before saving.
+                                // StgPersonnelBum does not contain revisedBy/dateRevised fields, so copyProperties
+                                // leaves these as NULL. Must explicitly set them to ensure audit trail is populated.
+                                acIdsBum.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
+
                                 savePersonnelOrAcidsBum = acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, newRecord, agentInfo,
                                         logId, logs);
 

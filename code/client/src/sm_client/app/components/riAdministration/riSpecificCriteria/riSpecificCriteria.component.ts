@@ -339,8 +339,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError);
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError, true);
         gridConfig.height = 400;
+        gridConfig.editing = {
+            mode: 'batch',
+            allowUpdating: true,
+            selectTextOnEditStart: true,
+            startEditAction: 'click'
+        };
         gridConfig.stateStoring = this.newSpecCritWizDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.newSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -465,12 +471,31 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         }
     }
 
+    //closes modal after successful criteria creation
+    doneFunction() {
+        this.createCritFromWizard();
+        setTimeout(() => {
+            if (this.domain.isCritCreated) {
+                hideModal('#copyWizardModal');
+            }
+        }, 100);
+    }
+
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.createCritFromWizard();
+                        // After saving, restart the wizard
+                        setTimeout(() => {
+                            this.initializeWizardObjs();
+                        }, 100);
+                    } else {
+                        this.initializeWizardObjs();
+                    }
+                });
         } else {
             this.initializeWizardObjs();
         }
@@ -479,9 +504,12 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     copyCritCancelClick() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        hideModal('#copyWizardModal');
+                    }
+                });
         } else {
             hideModal('#copyWizardModal');
         }
@@ -665,5 +693,26 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
         openTabFunction(event, id, specificTab);
+    }
+
+    createCritFromWizard() {
+        // Capture edited values from the grid before saving
+        this.captureEditedGridData();
+        // Call the parent method to save
+        super.createCritFromWizard();
+    }
+
+    captureEditedGridData() {
+        if (this.newSpecCritWizDataGrid && this.newSpecCritWizDataGrid.getGridInstance()) {
+            const gridInstance = this.newSpecCritWizDataGrid.getGridInstance();
+            // Save any pending edits in the grid
+            gridInstance.saveEditData();
+            // Get the current data source which includes all edits
+            const editedData = gridInstance.getDataSource().items();
+            if (editedData && editedData.length > 0) {
+                // Update the domain with edited data
+                this.domain.newSpecCritList = editedData;
+            }
+        }
     }
 }

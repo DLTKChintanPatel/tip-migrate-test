@@ -124,7 +124,7 @@ export class DmReleasedDocumentService {
             {
                 "dataField": "documentStoredAs",
                 "dataType":  'string',
-                "caption":   lang["DOCUMENT_RELEASED"],
+                "caption":   lang["PRIMARY_SECONDARY"] ,
                 "alignment": "center",
             }
         ];
