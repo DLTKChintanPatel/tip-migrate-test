@@ -576,64 +576,61 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     reprocessForAutomation() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        if (dataGrid) {
-            let receiverList = [];
-            let selectedRows = dataGrid.getSelectedRowKeys();
-            if (selectedRows?.length) {
-                for (const element of selectedRows) {
-                    receiverList.push(element.receiverNum);
-                }
+        let receiverList = [];
+        let selectedRows = this.domain.getAllSelectedListRows();
+        if (selectedRows?.length) {
+            for (const element of selectedRows) {
+                receiverList.push(element.receiverNum);
             }
-            let params = {
-                "inspectionList": receiverList,
-                "businessUnit":   this.userData.businessUnit
-            };
-            this.receivingInspectionListService.reProcessForAutomation(params).subscribe(data => {
-                $log.info("getRIIdent results: ", data);
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.automatedReceivers || data.notAutomatedReceiver) {
-                    let message = "";
-                    let automatedReceivers = data.automatedReceivers;
-                    if (!objectIsEmpty(automatedReceivers)) {
-                        message = message + this.vari[0].FOLLOWING_RECEIVER_AUTOMATED + "\n";
-                        for (let receiverNum in automatedReceivers) {
-                            if (automatedReceivers[receiverNum] == "SKIP_LOT") {
-                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
-                                message += tempMsg;
-                            } else if (automatedReceivers[receiverNum] == "CERTIFIED_SUP_PART") {
-                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
-                                message += tempMsg;
-                            } else {
-                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
-                                message += tempMsg;
-                            }
-                        }
-                        message += "\n";
-                    }
-
-                    let notAutomatedReceiver = data.notAutomatedReceiver;
-                    if (!objectIsEmpty(notAutomatedReceiver)) {
-                        message = message + this.vari[0].FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
-                        for (let receiverNum in notAutomatedReceiver) {
-                            let tempMsg = receiverNum + ": " + this.getAutomationValidationError(notAutomatedReceiver[receiverNum]) + "\n";
+        }
+        let params = {
+            "inspectionList": receiverList,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.receivingInspectionListService.reProcessForAutomation(params).subscribe(data => {
+            $log.info("getRIIdent results: ", data);
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.automatedReceivers || data.notAutomatedReceiver) {
+                let message = "";
+                let automatedReceivers = data.automatedReceivers;
+                if (!objectIsEmpty(automatedReceivers)) {
+                    message = message + this.vari[0].FOLLOWING_RECEIVER_AUTOMATED + "\n";
+                    for (let receiverNum in automatedReceivers) {
+                        if (automatedReceivers[receiverNum] == "SKIP_LOT") {
+                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
+                            message += tempMsg;
+                        } else if (automatedReceivers[receiverNum] == "CERTIFIED_SUP_PART") {
+                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
+                            message += tempMsg;
+                        } else {
+                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
                             message += tempMsg;
                         }
                     }
-
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK && !objectIsEmpty(automatedReceivers)) {
-                            //Change the status in the List or requery
-                            this.refreshList();
-                        }
-                    });
-                } else {
-                    //Change the status in the List or requery
-                    this.refreshList();
+                    message += "\n";
                 }
-            });
-        }
+
+                let notAutomatedReceiver = data.notAutomatedReceiver;
+                if (!objectIsEmpty(notAutomatedReceiver)) {
+                    message = message + this.vari[0].FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
+                    for (let receiverNum in notAutomatedReceiver) {
+                        let tempMsg = receiverNum + ": " + this.getAutomationValidationError(notAutomatedReceiver[receiverNum]) + "\n";
+                        message += tempMsg;
+                    }
+                }
+
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK && !objectIsEmpty(automatedReceivers)) {
+                        //Change the status in the List or requery
+                        this.refreshList();
+                    }
+                });
+            } else {
+                //Change the status in the List or requery
+                this.refreshList();
+            }
+        });
     }
 
     getAutomationValidationError(message) {
