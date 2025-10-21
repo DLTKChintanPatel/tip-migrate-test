@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="chTabsSubreport" pageWidth="536" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="536" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="chTabsSubreport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1"/>
 	<property name="ireport.x" value="0"/>
@@ -33,10 +33,10 @@
 	<field name="attachmentNames2" class="java.util.List"/>
 	<field name="attachmentNames3" class="java.util.List"/>
 	<field name="attachmentNames4" class="java.util.List"/>
-	<field name="descriptionText1" class="java.util.List"/>
-	<field name="descriptionText2" class="java.util.List"/>
-	<field name="descriptionText3" class="java.util.List"/>
-	<field name="descriptionText4" class="java.util.List"/>
+	<field name="descText1" class="java.util.List"/>
+	<field name="descText2" class="java.util.List"/>
+	<field name="descText3" class="java.util.List"/>
+	<field name="descText4" class="java.util.List"/>
 	<field name="custom1" class="java.util.List"/>
 	<field name="custom2" class="java.util.List"/>
 	<field name="custom3" class="java.util.List"/>
@@ -55,7 +55,7 @@
 				<subreportParameter name="letter">
 					<subreportParameterExpression><![CDATA[$F{letter}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="descriptionText1">
+				<subreportParameter name="descText1">
 					<subreportParameterExpression><![CDATA[$F{contents1}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents1})]]></dataSourceExpression>
@@ -74,15 +74,15 @@
 		</band>
 		<band height="38" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{descriptionText1} != null]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{descText1} != null]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="15" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$F{descriptionText1} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{descText1} != null]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descriptionText1})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descText1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
@@ -139,7 +139,7 @@
 				<subreportParameter name="letter">
 					<subreportParameterExpression><![CDATA[$F{letter}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="descriptionText1">
+				<subreportParameter name="descText1">
 					<subreportParameterExpression><![CDATA[$F{contents1}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents2})]]></dataSourceExpression>
@@ -161,15 +161,15 @@
 		</band>
 		<band height="38" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{descriptionText2} != null && $P{printEmergencyResponse}]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{descText2} != null && $P{printEmergencyResponse}]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="15" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$F{descriptionText2} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{descText2} != null]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descriptionText2})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descText2})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
@@ -236,7 +236,7 @@
 				<subreportParameter name="letter">
 					<subreportParameterExpression><![CDATA[$F{letter}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="descriptionText1">
+				<subreportParameter name="descText1">
 					<subreportParameterExpression><![CDATA[$F{contents1}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents3})]]></dataSourceExpression>
@@ -245,15 +245,15 @@
 		</band>
 		<band height="38" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{descriptionText3} != null && ($P{printContainment} == Boolean.TRUE )]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{descText3} != null && ($P{printContainment} == Boolean.TRUE )]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="15" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$F{descriptionText3} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{descText3} != null]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descriptionText3})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descText3})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isBlankWhenNull="true">
@@ -307,7 +307,7 @@
 				<subreportParameter name="letter">
 					<subreportParameterExpression><![CDATA[$F{letter}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="descriptionText1">
+				<subreportParameter name="descText1">
 					<subreportParameterExpression><![CDATA[$F{contents1}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents4})]]></dataSourceExpression>
@@ -327,15 +327,15 @@
 			</textField>
 		</band>
 		<band height="38" splitType="Stretch">
-			<printWhenExpression><![CDATA[$F{descriptionText4} != null && ($P{printUseRiskAssessment} == Boolean.TRUE)]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{descText4} != null && ($P{printUseRiskAssessment} == Boolean.TRUE)]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="15" width="555" height="20" uuid="f2f8fe4f-652a-4566-a181-17cad4e81eed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$F{descriptionText4} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{descText4} != null]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descriptionText4})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{descText4})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
 			</subreport>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
