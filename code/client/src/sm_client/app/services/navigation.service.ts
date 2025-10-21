@@ -1200,7 +1200,7 @@ export class NavigationService {
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep',
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute',
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions',
-    'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionapprovals',
+    'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mdmanufacturingplanspecificsnstructionapprovals': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mdmanufacturingplanspecificsnstructionapprovals',
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails',
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist',
     'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery': '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionquery',

@@ -43,7 +43,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        WorkOrderFindFormComponent
+        WorkOrderFindFormComponent,
+        FindFormComponent
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
@@ -89,8 +90,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     ngOnInit(): void {
-        super.onInit(); 
-        if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan") {
+        super.onInit();
+        if (this.tipSharedService.stateInfoService.getPreviousState() != "/app/masterdata/mdmanufacturingplan") {
             this.domain.clear();
             this.domain.clearFlags();
             console.log("Inside the stateInfoService condition Here is the recordEdited", this.domain.recordEdited);
@@ -261,7 +262,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.domain.summeryChanges = [];
         this.getNewManufacturingPlanRecord();
         this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']);
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
     }
 
     getNewManufacturingPlanRecord() {
@@ -438,7 +439,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 return;
             }
             this.updatePlanRevision().then(()=>{
-                this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']);
+                this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
             });
         }
     }

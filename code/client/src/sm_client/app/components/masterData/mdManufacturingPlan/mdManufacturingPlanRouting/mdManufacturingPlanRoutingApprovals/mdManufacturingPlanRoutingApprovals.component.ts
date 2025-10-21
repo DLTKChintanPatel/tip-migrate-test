@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 // MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -22,6 +23,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     templateUrl: './mdManufacturingPlanRoutingApprovals.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericApprovalComponent
     ]
 })
@@ -68,7 +70,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {

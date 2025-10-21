@@ -19,11 +19,18 @@ import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        QueryBuilderComponent,
+        GridComponent
+    ]
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;
@@ -57,7 +64,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         
         this.mdManufacturingPlanComponent = mdManufacturingPlanComponent;
         //marker
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('mdmanufacturingplan')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('/mdmanufacturingplan')) {
             this.domain.displayDetail = false;
         }
 
@@ -249,7 +256,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
-                    this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview')]);
+                    this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
                 } else {
                     self.domain.currentSelectedRecordOriginalData = e.data;
                     self.domain.currentSelectedRecord = lodash.cloneDeep(self.domain.currentSelectedRecordOriginalData);

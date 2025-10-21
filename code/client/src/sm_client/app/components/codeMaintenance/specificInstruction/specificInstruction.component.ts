@@ -123,7 +123,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             this.navigate(['error'], { "data": this.warningMessage });
         }
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
-        this.approvalStateUrl = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionapprovals";
+        this.approvalStateUrl = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mdmanufacturingplanspecificsnstructionapprovals";
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "/app/codemaintenance/specificinstructionapprovals";
         }
