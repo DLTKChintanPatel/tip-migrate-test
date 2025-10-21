@@ -110,7 +110,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 && !this.planAccessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.router.navigate(['/error'], { queryParams: { "data": this.warningMessage } });
+                this.navigate(['/error'], { "data": this.warningMessage });
             }
         }
 
@@ -134,7 +134,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.isBUOracleERPIntegrated = data;
         });
         //marker
-        if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
+        if (this.tipSharedService.stateInfoService.getPreviousState() != "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting") {
             this.getSfeSetup();
         }
 
@@ -246,7 +246,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     navigateToRouteTab() {
-        this.router.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute']);
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute'], {});
     }
 
     getSfeSetup() {

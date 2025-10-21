@@ -24,6 +24,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
     templateUrl: './mdManufacturingPlanRoutingOpStep.html',
@@ -34,7 +35,8 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         GridComponent,
         OperationFindFormComponent,
         WorkCenterFindFormComponent,
-        DepartmentFindFormComponent
+        DepartmentFindFormComponent,
+        DxTextBoxModule
     ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
@@ -145,8 +147,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
             self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
             self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
-            this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
-        
+            this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
+
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
             self.domain.routeScreenReadOnly = true;
@@ -1214,7 +1216,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     navigateToRouteTab() {
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute')]);
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute'], {});
     }
 
     canAddToPlan(): boolean {

@@ -119,6 +119,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         super.onInit();
         this.domain.clear();
         this.domain.fromWorkInstruction = this.tipSharedService.stateInfoService.getCurrentState().includes('workinstruction');
+        this.domain.fromWorkInstructionRouting = this.tipSharedService.stateInfoService.getCurrentState().includes("/app/workinstruction/workinstructionsteprelation");
         this.domain.updateTabInfo();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.prevSpecCritList = [];

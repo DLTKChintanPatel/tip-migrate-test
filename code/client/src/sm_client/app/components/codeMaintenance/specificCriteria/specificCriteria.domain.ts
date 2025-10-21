@@ -62,6 +62,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     isCritCreated: boolean;
     newSpecCritList: IpCriteria[];
     fromWorkInstruction: boolean;
+    fromWorkInstructionRouting: boolean;
 
     constructor () {
         super();
@@ -107,7 +108,11 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     
     updateTabInfo() {
         if (this.fromWorkInstruction) {
-            this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccrit");
+            if (this.fromWorkInstructionRouting) {
+                this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccrit");
+            } else {
+                this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccrit");
+            }
         } else {
             this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         }
@@ -157,6 +162,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         this.copyWizQuery = {};
         this.newHeaderObj = {};
         this.charDimProperties = {};
+        this.fromWorkInstructionRouting = false;
     }
 
     getOriginalGridData() {

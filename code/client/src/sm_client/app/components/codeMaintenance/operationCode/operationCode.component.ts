@@ -154,7 +154,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.isFromMfgPlan = this.navigationService.getCurrentState().name
             .includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode');
 
-        this.approvalStateUrl = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodeapprovals";
+        this.approvalStateUrl = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodeapprovals";
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "/app/operationcode/operationcodeapprovals";
            // this.mdManufacturingPlanDomain = {};
@@ -280,7 +280,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
         //oopCodeScope and state.go??
         if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
-            this.navigate(['/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails'], {});
+            this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails'], {});
         } else {
             this.navigate(['/app/operationcode/operationcodedetails'], {});
         }
@@ -391,12 +391,12 @@ export class OperationCodeComponent extends  BaseComponentController implements 
 
     initializeStateVariables(): void {
         if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
-            this.queryState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodequery";
-            this.listState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist";
-            this.codeDetailsState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails";
-            this.dataCaptureState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedatacapture";
-            this.skillLevelRelationState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodeskilllevelrelation";
-            this.defectCodeRelationState = "/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedefectcoderelation";
+            this.queryState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodequery";
+            this.listState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist";
+            this.codeDetailsState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedetails";
+            this.dataCaptureState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedatacapture";
+            this.skillLevelRelationState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodeskilllevelrelation";
+            this.defectCodeRelationState = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodedefectcoderelation";
         } else {
             this.queryState = "/app/operationcode/operationcodequery";
             this.listState = "/app/operationcode/operationcodelist";
@@ -590,13 +590,13 @@ export class OperationCodeComponent extends  BaseComponentController implements 
                 if (this.domain.currentOperationCodeGridResults.length == 0) {
                     this.domain.clearDomain();
                     if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
-                        this.navigate(['/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodequery'], {});
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodequery'], {});
                     } else {
                         this.navigate(['/app/operationcode/operationcodequery'], {});
                     }
                 } else {
                     if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
-                        this.navigate(['/app/masterdata/manufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist'], {});
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist'], {});
                     } else {
                         this.navigate(['/app/operationcode/operationcodelist'], {});
                     }
