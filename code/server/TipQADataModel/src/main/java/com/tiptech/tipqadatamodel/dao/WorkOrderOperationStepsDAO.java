@@ -129,7 +129,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION, \n" +
                     "                  G_ROUTE_CODE.PLAN_NUMBER,\n" +
                     "                  G_ROUTE_CODE.PLAN_REVISION,\n" +
-                    "                  G_ROUTE_CODE.MRP_ROUTE_REV,\n" +
+                    "                  G_ROUTE_CODE.ROUTING_REVISION,\n" +
                     "                  G_ROUTE_CODE.ALTERNATE\n" +
                     "    FROM G_ROUTE_CODE \n" +
                     GRouteCodeDAO.getSQLToJoinRouteOperationStepsAndRouteCode(null, null, true, null) +
@@ -163,8 +163,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
 
+    // TFS-2434522 / TFS-2506384: Changed parameter name from mrpRouteRev to routingRevision to match GRouteOperationSteps entity
     public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String businessUnit,
-                    String hostOrganization, Long planNumber, Long planRevision, String mrpRouteRev, String alternate, long routingSequenceId){
+                    String hostOrganization, Long planNumber, Long planRevision, String routingRevision, String alternate, long routingSequenceId){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
@@ -181,10 +182,11 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
 
-        if(mrpRouteRev != null) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        // TFS-2434522 / TFS-2506384: Changed property name from "mrpRouteRev" to "routingRevision" to match GRouteOperationSteps entity
+        if(routingRevision != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", routingRevision));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+            conditions.add(new QueryCondition(ConditionType.NULL, "routingRevision", null));
         }
 
         if(alternate != null) {
@@ -215,9 +217,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                         "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
                         "       AND (BUSINESS_UNIT = :businessUnit)");
             if(routeCodeTemplate.getRoutingRevision() == null) {  // TFS-2506375
-                sb.append(" AND       ( MRP_ROUTE_REV IS NULL )  ");
+                sb.append(" AND       ( ROUTING_REVISION IS NULL )  ");
             } else {
-                sb.append(" AND       ( MRP_ROUTE_REV = :mrpRouteRev )  ");
+                sb.append(" AND       ( ROUTING_REVISION = :routingRevision )  ");
             }
             if(routeCodeTemplate.getAlternate()== null) {
                 sb.append(" AND       ( ALTERNATE IS NULL )  ");
@@ -242,7 +244,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
             query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
             if(routeCodeTemplate.getRoutingRevision() != null) {  // TFS-2506375
-                query.setParameter("mrpRouteRev", routeCodeTemplate.getRoutingRevision());  // TFS-2506375
+                query.setParameter("routingRevision", routeCodeTemplate.getRoutingRevision());  // TFS-2506375
             }
             if(routeCodeTemplate.getAlternate() != null) {
                 query.setParameter("alternate", routeCodeTemplate.getAlternate());
