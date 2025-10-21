@@ -56,9 +56,9 @@ export interface OperationStepBatchDTO extends BaseInterface {
     planNumber?: number;
     planRevision?: number;
     partRevision?: string;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
 
 
 

@@ -571,7 +571,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.partRevision = rowData.partRevision;
             scope.orderQty = rowData.orderQty;
             this.domain.orderQty = scope.orderQty;
-            scope.routeRevision = rowData.routeRev;
+            scope.auditTrailRevision = rowData.auditTrailRevision;
             scope.dateInSystem = rowData.adddate;
             scope.dateReleased = rowData.jobdate;
             scope.dateCompletionScheduled = rowData.schCompleteDate;
@@ -581,7 +581,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.planNumber = rowData.planNumber;
             scope.planRevision = rowData.planRevision;
             scope.routeNumber = rowData.routeNumber;
-            scope.routeCode = rowData.templateRouterCodeUsed;
+            scope.routeCode = rowData.templateRouteCodeUsed;
             if (scope.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 scope.loadMemoText(rowData);
             }
@@ -589,7 +589,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             scope.woChangeCommentsAttachSettings.attachmentGrp = rowData.attachGrpChangeComments;
             scope.partIsOnHold = (rowData.partIsOnHold == "T");
             this.domain.woIsActive = (rowData.rstatus == "A");
-            scope.mrpRevision = rowData.mrpRouteRev;
+            scope.routingRevision = rowData.routingRevision;
             scope.alternate = rowData.alternate;
             scope.populateSfHeaderTextAndImage(rowData);
             scope.highestChangeEvent = rowData.changeEventNum;
@@ -719,7 +719,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     loadWoOperationsList(selectedWorkOrderData: ShopFloorWorkOrderItem, fromNotification = false, reselect = true, afterCompletion = false): Promise<void> {
         return new Promise<void>((resolve) => {
-            if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
+            if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.auditTrailRevision) {
                 let params = this.getWoOpStepListParams(selectedWorkOrderData);
                 this.domain.opListResPromise = firstValueFrom(this.shopFloorExecutionService.getOperationsList(params)).then(data => {
                     this.performOpStepListUpdate(data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, resolve);
@@ -736,7 +736,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getWoOpStepListParams(selectedWorkOrderData: ShopFloorWorkOrderItem): WorkOrderOperationRequestDTO {
         return {
             "workOrder":              selectedWorkOrderData.workOrder,
-            "routeRev":               selectedWorkOrderData.routeRev,
+            "routeRev":               selectedWorkOrderData.auditTrailRevision,
             "businessUnit":           selectedWorkOrderData.businessUnit,
             "allowQueryLbu":          this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && this.userData.businessUnitObj.buIsMasterBu == 'T' ? 'T' : 'F',
             "partNumber":             selectedWorkOrderData.partNumber,
@@ -1164,7 +1164,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         var params: TimeLapseWarningDataRequestDTO = {
             "businessUnit":    this.userData.businessUnit,
             "workOrder":       objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
-            "routeRev":        objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
+            "routeRev":        objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.auditTrailRevision : groupManagementInfo.auditTrailRevision,
             "moduleName":      "SN",
             "operationStepPk": isCompletion ? currentStepPk : 0
         };
@@ -1753,8 +1753,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 "workOrder":              operationStepObj.workOrder,
                 "stepOrder":              operationStepObj.stepOrder,
                 "subStepOrder":           operationStepObj.stepOrderSub,
-                "routeCode":              workOrderObj.templateRouterCodeUsed,
-                "routeNumber":            workOrderObj.templateRouteNumberUsed,
+                "routeCode":              workOrderObj.templateRouteCodeUsed,
+                "routeNumber":            workOrderObj.routingNumber,
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             operationStepObj.planNumber,
                 'planRevision':           operationStepObj.planRevision,
@@ -1911,7 +1911,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     getLatestRequiredTools(): Promise<void> {
-        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.selectedWorkOrderData.routeRev
+        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.selectedWorkOrderData.auditTrailRevision
             && this.domain.currentOperationInfo.woOperationStepRecord) {
             let params = {
                 "workOrder":      this.domain.selectedWorkOrderData.workOrder,
@@ -5533,7 +5533,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "serializedWorkOrder":    (serialNumberList && serialNumberList.length > 0) ? true : false,
             "serialNumbers":          serialNumberList ? serialNumberList : [],
             "customElementsData":     this.customElementsDataFromDb,
-            "routeRev":               objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.routeRev : groupManagementInfo.routeRev,
+            "routeRev":               objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.auditTrailRevision : groupManagementInfo.auditTrailRevision,
             "planNumber":             objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.planNumber : groupManagementInfo.planNumber,
             "planRevision":           objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.planRevision : groupManagementInfo.planRevision,
             "batchNumber":            batchNumber,
@@ -6129,8 +6129,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "workOrder":            stepObj.workOrder,
             "stepOrder":            stepObj.stepOrder,
             "subStepOrder":         stepObj.stepOrderSub,
-            "routeCode":            workOrderObj.templateRouterCodeUsed,
-            "routeNumber":          workOrderObj.templateRouteNumberUsed,
+            "routeCode":            workOrderObj.templateRouteCodeUsed,
+            "routeNumber":          workOrderObj.routingNumber,
             "businessUnit":         this.userData.businessUnit,
             'planNumber':           workOrderObj.planNumber,
             'planRevision':         workOrderObj.planRevision,
@@ -6647,7 +6647,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "stepOrder":                  operationStepObj.stepOrder,
             "stepOrderSub":               operationStepObj.stepOrderSub,
             "businessUnit":               operationStepObj.businessUnit,
-            "routeRev":                   operationStepObj.routeRev,
+            "routeRev":                   operationStepObj.auditTrailRevision,
             "partNumber":                 workOrderObj.partNumber,
             "partRevision":               workOrderObj.partRevision,
             "dateCodeQuantity":           this.completionQty == null ? 0 : this.completionQty,
@@ -8597,7 +8597,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
             "serialNumbers":          serialNumbers,
             "customElementsData":     this.customElementsDataFromDb,
-            "routeRev":               this.domain.selectedWorkOrderData.routeRev,
+            "routeRev":               this.domain.selectedWorkOrderData.auditTrailRevision,
             "planNumber":             this.domain.selectedWorkOrderData.planNumber,
             "planRevision":           this.domain.selectedWorkOrderData.planRevision,
             "batchNumber":            null,

@@ -559,13 +559,13 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setProductSubgroup( (String) item[index++] );
             dto.setFracasIdentifier( (String) item[index++] );
             dto.setWorkSupervisor( (String) item[index++] );
-            dto.setTemplateRouterCodeUsed( (String) item[index++] );
+            dto.setTemplateRouteCodeUsed( (String) item[index++] );
             if ( item[index] != null ) {
                 dto.setTemplateRouteRevUsed( ( (BigDecimal) item[index] ).longValue() );
             }
             index++;
             if ( item[index] != null ) {
-                dto.setTemplateRouteNumberUsed( ( (BigDecimal) item[index] ).longValue() );
+                dto.setRoutingNumber( ( (BigDecimal) item[index] ).longValue() );
             }
             index++;
             dto.setWoRoutingTemplate( (String) item[index++] );
@@ -574,7 +574,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             index++;
             if ( item[index] != null ) {
-                dto.setRouteRev( ( (BigDecimal) item[index] ).longValue() );
+                dto.setAuditTrailRevision( ( (BigDecimal) item[index] ).longValue() );
             }
             index++;
             dto.setWhoModifiedRouting( (String) item[index++] );
@@ -860,7 +860,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
             dto.setOrderQty( item[27] != null ? ( new BigDecimal( ( (Number) item[27] ).toString() ) ).longValue() : Long.parseLong( "0" ) );
-            dto.setTemplateRouterCodeUsed( (String) item[28] );
+            dto.setTemplateRouteCodeUsed( (String) item[28] );
             if ( item[29] != null ) {
                 dto.setTemplateRouteRevUsed( ( (BigDecimal) item[29] ).longValue() );
             }
@@ -884,7 +884,7 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setTemplateRoutingSeqIdUsed( ( (BigDecimal) item[41] ).longValue() );
             }
             if ( item[42] != null ) {
-                dto.setRouteRev( ( (BigDecimal) item[42] ).longValue() );
+                dto.setAuditTrailRevision( ( (BigDecimal) item[42] ).longValue() );
             }
             dto.setRStatus( (String) item[43] );
             if ( item[44] != null ) {
@@ -1095,8 +1095,8 @@ public class ShopFloorDAO extends BaseDAO {
             query.setParameter("routeNumber", request.getRouteNumber());
         }
 
-        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
-            query.setParameter("mrpRouteRev", request.getRoutingRevision());  // TFS-2506375
+        if(!isNullorEmpty(request.getRoutingRevision())){
+            query.setParameter("routingRevision", request.getRoutingRevision());
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1267,8 +1267,8 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getRoutingRevision()));  // TFS-2506375
+        if (!isNullorEmpty(req.getRoutingRevision())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -1378,8 +1378,8 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", req.getRoutingRevision()));  // TFS-2506375
+        if (!isNullorEmpty(req.getRoutingRevision())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -2058,7 +2058,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartRevision((String) item[7]);
             dto.setPlanner((String) item[8]);
             dto.setSchCompleteDate((Date) item[9]);
-            dto.setTemplateRouterCodeUsed((String) item[10]);
+            dto.setTemplateRouteCodeUsed((String) item[10]);
             if (item[11] != null) {
                 dto.setTemplateRouteRevUsed(((BigDecimal) item[11]).longValue());
             }
@@ -2251,7 +2251,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartRevision( (String) item[7] );
             dto.setPlanner( (String) item[8] );
             dto.setSchCompleteDate( (Date) item[9] );
-            dto.setTemplateRouterCodeUsed( (String) item[10] );
+            dto.setTemplateRouteCodeUsed( (String) item[10] );
             if ( item[11] != null ) {
                 dto.setTemplateRouteRevUsed( ( (BigDecimal) item[11] ).longValue() );
             }
@@ -3121,8 +3121,8 @@ public class ShopFloorDAO extends BaseDAO {
              predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
 
-        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
-            predicates.add(builder.equal(root.get("mrpRouteRev"), request.getRoutingRevision()));  // TFS-2506375
+        if(!isNullorEmpty(request.getRoutingRevision())){
+            predicates.add(builder.equal(root.get("routingRevision"), request.getRoutingRevision()));
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -4601,7 +4601,7 @@ public class ShopFloorDAO extends BaseDAO {
             it++;
             sfeWorkOrder.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
             it++;
-            sfeWorkOrder.setRouteRev((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            sfeWorkOrder.setAuditTrailRevision((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             if(hasOperationStepRelatedConditions) {
                 it++;
                 sfeWorkOrder.setGWorkOrderOperStepsPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
