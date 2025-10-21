@@ -1,10 +1,11 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter} from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-check-box',
-  templateUrl: './tip-qa-ui-check-box.html'
+  templateUrl: './tip-qa-ui-check-box.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
@@ -15,16 +16,21 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
 
     checkBoxValue: boolean;
     
-    constructor() {
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngOnInit(): void {
         this.setCheckBoxValue();
+        this.cdr.markForCheck();
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes["value"]) {
           this.setCheckBoxValue();
+          this.cdr.markForCheck();
+        }
+        if (changes["element"] && this.element) {
+          this.cdr.markForCheck();
         }
     }
 
@@ -41,11 +47,13 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
         if (this.element.ngChangeCheckboxEvent) {
             this.element.ngChangeCheckboxEvent(event, this.element);
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     setCheckBoxValue(): void {
         this.checkBoxValue = this.value == null ? undefined : 
             (this.value == "T") ? true : false;
-        
+        this.cdr.markForCheck();
     }
 }

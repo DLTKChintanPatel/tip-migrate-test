@@ -1,6 +1,6 @@
 'use strict';
 import $log from 'hlog';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { OnInit, AfterViewInit, OnChanges, SimpleChanges, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
   selector: 'tip-zoom-zoom-image',
   templateUrl: './tipZoomZoomImage.html'
 })
-export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
+export class TipZoomZoomImageComponent implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: any;
     @Input() fieldName: any;
     @Input() visibleImage: any;
@@ -39,6 +39,12 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit(): void {
         this.activate();
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['visibleImage'] && !changes['visibleImage'].firstChange) {
+            this.activate();
+        }
     }
 
     activate() {
