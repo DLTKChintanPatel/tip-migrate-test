@@ -6,7 +6,7 @@
 	<property name="ireport.y" value="0"/>
 	<property name="net.sf.jasperreports.print.create.bookmarks" value="true"/>
 	<parameter name="chApprovalAttachments" class="java.util.List"/>
-	<parameter name="chApprovalText" class="java.lang.String"/>
+	<parameter name="chApprovalText" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -142,7 +142,7 @@
 				<textFieldExpression><![CDATA[$F{approvalStatus}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="43" splitType="Stretch">
+		<band height="54" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="5" y="5" width="530" height="15" backcolor="#F0F0F0" uuid="d4ead43c-72d1-4e19-b093-c5a1812d40d4">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -152,21 +152,19 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="6" y="20" width="529" height="15" isRemoveLineWhenBlank="true" uuid="2d6af0ef-2121-4ae5-aa5f-6fb067d674c9">
+			<subreport>
+				<reportElement positionType="Float" x="6" y="23" width="525" height="31" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{chApprovalText} != null && !$P{chApprovalText}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{chApprovalText}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{chApprovalText})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
-		<band height="26" splitType="Stretch">
+		<band height="33" splitType="Stretch">
 			<printWhenExpression><![CDATA[$P{chApprovalAttachments} != null && $P{chApprovalAttachments}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="20" y="3" width="200" height="20" uuid="047c0680-d727-416b-a200-8264ce8dc2c0">
+				<reportElement x="20" y="9" width="200" height="20" uuid="047c0680-d727-416b-a200-8264ce8dc2c0">
 					<printWhenExpression><![CDATA[AND($P{chApprovalAttachments} != null, NOT($P{chApprovalAttachments}.isEmpty()))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{chApprovalAttachments})]]></dataSourceExpression>
