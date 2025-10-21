@@ -72,13 +72,7 @@
             <column name="ATTACH_GRP_APPR" precision="10" scale="0">
             </column>
         </property>
-        <!-- TFS-2506384: Commented out old mapping - replaced by routingRevision -->
-        <!--
-        <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
-        </property>
-        -->
-        <!-- TFS-2506384: New column mapping (read-only until ROUTING_REVISION column is added to database) -->
+        <!-- TFS-2506384: New column mapping  -->
         <property name="routingRevision" type="string">
             <column length="20" name="ROUTING_REVISION">
                 <comment>Routing Revision: The revision of the routing associated with this manufacturing plan. Previously named MRP_ROUTE_REV.</comment>

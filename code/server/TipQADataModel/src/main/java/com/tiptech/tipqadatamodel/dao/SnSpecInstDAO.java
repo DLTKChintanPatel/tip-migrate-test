@@ -393,7 +393,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 sql.append(" AND sn1.ALTERNATE = :alternate ");
             }
             if (additionalParams.getRoutingRevision() != null) {  // TFS-2506375
-                sql.append(" AND sn1.MRP_ROUTE_REV = :mrpRouteRev ");
+                sql.append(" AND sn1.ROUTING_REVISION = :routingRevision ");
             }
         }
 
@@ -428,7 +428,7 @@ public class SnSpecInstDAO extends BaseDAO {
                 query.setParameter("alternate", additionalParams.getAlternate());
             }
             if (!StringHelper.isNullorEmpty(additionalParams.getRoutingRevision())) {  // TFS-2506375
-                query.setParameter("mrpRouteRev", additionalParams.getRoutingRevision());  // TFS-2506375
+                query.setParameter("routingRevision", additionalParams.getRoutingRevision());  // TFS-2506375
             }
         }
         List<SnSpecInstructions> snSpecInstructionsList = query.list();
