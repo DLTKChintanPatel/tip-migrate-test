@@ -15,7 +15,7 @@
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="pageHeader" class="java.lang.String"/>
 	<parameter name="chNumber" class="java.lang.String"/>
-	<parameter name="chApprovalText" class="java.lang.String"/>
+	<parameter name="chApprovalText" class="java.util.List"/>
 	<parameter name="chApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="chIdentDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
