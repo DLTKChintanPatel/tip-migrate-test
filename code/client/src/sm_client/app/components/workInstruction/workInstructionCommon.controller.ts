@@ -325,7 +325,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 "routingSequenceId": req.routingSequenceId,
                 "planNumber":        req.planNumber,
                 "planRevision":      req.planRevision,
-                "mrpRouteRev":       req.mrpRouteRev
+                // TFS-2434522 / TFS-2506384: Changed from mrpRouteRev to routingRevision to match RoutingDataRequestDTO
+                "routingRevision":   req.routingRevision
             };
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {

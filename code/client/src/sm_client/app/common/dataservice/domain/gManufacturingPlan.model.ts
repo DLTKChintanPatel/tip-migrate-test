@@ -20,8 +20,6 @@ export class GManufacturingPlan {
     dateModified?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;
-    // TFS-2506384: Commented out old property - replaced by routingRevision
-    // mrpRouteRev?: string;
     routingRevision?: string;  // TFS-2506384: New property name (renamed from mrpRouteRev)
     cmRecordPk?: number;
     cmNumber?: string;

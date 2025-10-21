@@ -288,7 +288,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     partRevision: string;
     dateInSystem: string;
     dateReleased: string;
-    mrpRevision: string;
+    // TFS-2434522 / TFS-2506384: Renamed from mrpRevision to routingRevision to match backend field
+    routingRevision: string;
     alternate: string;
     dateCompletionScheduled: string;
     routeRevision: number;
