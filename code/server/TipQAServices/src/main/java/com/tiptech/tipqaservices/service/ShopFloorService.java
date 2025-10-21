@@ -7588,8 +7588,8 @@ public class ShopFloorService {
                             batchDto.setPartRevision(partDetail != null ? partDetail.getPartRevision() : null);
                             batchDto.setManufacturingPlanRequired(partDetailExt != null ? partDetailExt.getManufacturingPlanRequired() : null);
                             batchDto.setWorkOrderQty(workOrderData.getOrderQty());
-                            batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
-                            batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
+                            batchDto.setRoutingNumber(workOrderData.getTemplateRouteNumberUsed());
+                            batchDto.setTemplateRouteCodeUsed(workOrderData.getTemplateRouteCodeUsed());
                             batchDto.setTemplateRouteRevUsed(workOrderData.getTemplateRouteRevUsed());
                             batchDto.setHostOrganization(workOrderData.getHostOrganization());
                             batchDto.setOpenNcCount(workOrderDAO.getOpenNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
