@@ -121,7 +121,7 @@
         </property>
         <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
         <property name="routingRevision" type="string">
-            <column name="MRP_ROUTE_REV" length="20"/>
+            <column name="ROUTING_REVISION length="20"/>
         </property>
         <property name="alternate" type="string">
             <column name="ALTERNATE" length="60"/>

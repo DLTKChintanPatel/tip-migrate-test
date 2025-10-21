@@ -92,7 +92,7 @@
     </property>
     <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
     <property name="routingRevision" type="string">
-      <column name="MRP_ROUTE_REV" length="20">
+      <column name="ROUTING_REVISION" length="20">
         <comment>The revision version of the routing</comment>
       </column>
     </property>
