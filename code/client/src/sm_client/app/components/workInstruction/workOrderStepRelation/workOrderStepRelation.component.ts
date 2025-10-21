@@ -1682,7 +1682,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            // TFS-2434522 / TFS-2506384: Changed from mrpRouteRev to routingRevision to match RoutingDataRequestDTO
+            "routingRevision":   routeData.routingRevision,
             "rStatus":           "A"
         };
 
