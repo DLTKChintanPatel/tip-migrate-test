@@ -137,9 +137,6 @@
                     IP and CH.</comment>
             </column>
         </property>
-        <!-- <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
-        </property> -->
         <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
         <property name="routingRevision" type="string">
             <column length="20" name="MRP_ROUTE_REV">

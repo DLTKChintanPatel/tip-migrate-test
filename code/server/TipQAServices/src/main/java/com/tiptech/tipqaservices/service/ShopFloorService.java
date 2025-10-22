@@ -3887,9 +3887,9 @@ public class ShopFloorService {
         }
 
         if(!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
-            criteria.add( " G_WORK_ORDERS.MRP_ROUTE_REV = "+ StringHelper.stringToSQLString(req.getRoutingRevision()) + " " );  // TFS-2506375
+            criteria.add( " G_WORK_ORDERS.ROUTING_REVISION = "+ StringHelper.stringToSQLString(req.getRoutingRevision()) + " " );  // TFS-2506375
         } else if (req.isCheckMrpRouteRev()) {
-            criteria.add( " (G_WORK_ORDERS.MRP_ROUTE_REV IS NULL OR G_WORK_ORDERS.MRP_ROUTE_REV = '')" );
+            criteria.add( " (G_WORK_ORDERS.ROUTING_REVISION IS NULL OR G_WORK_ORDERS.ROUTING_REVISION = '')" );
         }
 
         if(req.getRouteNumber() != null) {

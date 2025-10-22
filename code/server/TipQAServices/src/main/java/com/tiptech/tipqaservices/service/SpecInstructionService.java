@@ -204,7 +204,7 @@ public class SpecInstructionService {
                                                      String partRevision,
                                                      Long planNumber,
                                                      Long planRevision,
-                                                     String mrpRouteRev,
+                                                     String routingRevision,
                                                      String alternate,
                                                      String currentBU,
                                                      List<SnSpecInstructions> instructionsList,
@@ -318,7 +318,7 @@ public class SpecInstructionService {
             concatenatedInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
             concatenatedInstruction.setPartNumber(isNullorEmpty(partNumber) ? snSetup.getSubstPartNumber() : partNumber);
             concatenatedInstruction.setPartRevision(isNullorEmpty(partRevision) ? snSetup.getSubstPartRevSpecInst() : partRevision);
-            concatenatedInstruction.setRoutingRevision(mrpRouteRev);
+            concatenatedInstruction.setRoutingRevision(routingRevision);
             concatenatedInstruction.setAlternate(alternate);
             concatenatedInstruction.setStepOrder(stepOrder);
             concatenatedInstruction.setStepOrderSub(subStepOrder);
