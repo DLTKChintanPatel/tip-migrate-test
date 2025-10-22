@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GtNumResult;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -668,10 +669,7 @@ public class GtProcessDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Map<Long, List<GtProcessItemDTO>> resultMap = new HashMap<>();
         List<GtProcessItemDTO> records = new ArrayList<>();
-        
-        // Clear any previous filter parameters for this thread
-        paginationUtilDAO.clearParameterBindingFilterParameters();
-        
+
         // Extract pagination parameters
         Long skipRows = 0L;
         Long takeRows = 0L;
@@ -681,25 +679,30 @@ public class GtProcessDAO extends BaseDAO {
         if (loadOptions != null && loadOptions.containsKey("take")) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        
+
         // Handle sorting following NC pattern
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions != null && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
-        
-        // Handle filtering following NC pattern
+
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
+
         if (loadOptions != null && loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = GtProcessColumns.toMap();
-            
+
             // CHANGE: 2025-01-08 11:25 - Pre-process filter JSON to remove problematic numeric column searches
             String originalFilter = loadOptions.get("filter");
             String cleanedFilter = removeProblematicNumericFilters(originalFilter);
-            filterString = paginationUtilDAO.handleGtProcessSpecialFields(cleanedFilter);
-            if (StringHelper.isNullorEmpty(filterString)) {
-                filterString = paginationUtilDAO.getFilterStringWithParameterBinding(cleanedFilter, columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.handleGtProcessSpecialFieldsWithParams(cleanedFilter);
+            if (filterCriteria == null) {
+                filterCriteria = paginationUtilDAO.getFilterStringWithParameters(cleanedFilter, columnMapping);
             }
+
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
+
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
             
             // Apply GT Process specific filter clause modifications
@@ -929,17 +932,12 @@ public class GtProcessDAO extends BaseDAO {
         for(String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
         }
-        
-        // Bind filter parameters collected during parameter binding query building
-        Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
+
         for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
             query.setParameter(entry.getKey(), entry.getValue());
         }
-        
+
         List<Object[]> queryResponse = query.list();
-        
-        // Clear filter parameters after binding to prevent memory leaks
-        paginationUtilDAO.clearParameterBindingFilterParameters();
         
         Long totalCount = 0L;
         
