@@ -65,9 +65,10 @@
 </tip-code-maintenance-query>
 
 <tip-reassignee-find-form
-    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" 
-    fromModuleScreen="MASS_DOC_REASSIGNMENT" 
-    [parentScope]="this">
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)"
+    fromModuleScreen="MASS_DOC_REASSIGNMENT"
+    [parentScope]="this"
+    [includeInactive]="true">
 </tip-reassignee-find-form>
 
 <tip-login-id-find-form
