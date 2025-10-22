@@ -455,23 +455,12 @@ public class PaginationUtilDAO extends BaseDAO {
      * Parameter binding version of getFilterString with module-specific handling
      * @param filterOption JSON filter string from DevExtreme
      * @param columnMapping Column mapping configuration
-     * @param moduleType Module identifier (e.g., "GT_PROCESS", "NONCONFORMANCE", etc.)
      * @return Generated SQL filter string
      */
-    public String getFilterStringWithParameterBinding(String filterOption, Map<String, Map<String,String>> columnMapping, String moduleType) {
+    public String getFilterStringWithParameterBinding(String filterOption, Map<String, Map<String,String>> columnMapping) {
         String filterString = "";
         try {
             JsonNode rootNode = objectMapper.readTree(filterOption);
-            
-            // Handle module-specific complex fields
-            if ("GT_PROCESS".equals(moduleType)) {
-                String specialFilter = handleGtProcessSpecialFields(rootNode, columnMapping);
-                if (specialFilter != null) {
-                    return specialFilter;
-                }
-            }
-            
-            // Continue with standard parsing for regular fields
             filterString = parseFilterOptionsToSqlStringWithParameterBinding(rootNode, columnMapping);
         } catch (IOException e) {
             e.printStackTrace();
@@ -481,12 +470,12 @@ public class PaginationUtilDAO extends BaseDAO {
 
     /**
      * Handle GT Process module-specific complex fields like inspStatus and procedureCodeToDisplay
-     * @param rootNode JSON filter node
-     * @param columnMapping Column mapping configuration
+     * @param filterOption JSON filter string from DevExtreme
      * @return SQL filter string if handled, null if should use standard processing
      */
-    private String handleGtProcessSpecialFields(JsonNode rootNode, Map<String, Map<String,String>> columnMapping) {
+    public String handleGtProcessSpecialFields(String filterOption) {
         try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
             // Only handle simple special field filters, let complex filters use standard processing
             if (rootNode.isArray() && rootNode.size() == 3) {
                 String fieldName = rootNode.get(0).asText();
