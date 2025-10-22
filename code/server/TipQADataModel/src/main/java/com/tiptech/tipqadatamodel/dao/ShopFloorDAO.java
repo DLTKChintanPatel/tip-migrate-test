@@ -254,7 +254,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
         sb.append( "G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n" );
         sb.append( "G_WORK_ORDERS.ROUTING_FROM_HOST, \n" );
-        sb.append( "G_WORK_ORDERS.MRP_ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTING_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.REPAIR_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.HOST_ORGANIZATION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
@@ -938,7 +938,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "EXT.PLAN_APPROVAL_STATUS,\n"
                 + "EXT.APPROVAL_MTSN, \n"
                 + "EXT.ATTACH_GRP_APPR,"
-                + "A.MRP_ROUTE_REV,\n"
+                + "A.ROUTING_REVISION,\n"
                 + "A.ALTERNATE, \n"
                 + "A.CHANGE_EVENT_NUM, \n"
                 + "MFG_PLAN.PLANNING_APPROVAL_TYPE, \n"
@@ -1038,7 +1038,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
-            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev \n");
+            sql.append("        AND A.ROUTING_REVISION = :routingRevision \n");
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1095,8 +1095,8 @@ public class ShopFloorDAO extends BaseDAO {
             query.setParameter("routeNumber", request.getRouteNumber());
         }
 
-        if(!isNullorEmpty(request.getRoutingRevision())){
-            query.setParameter("routingRevision", request.getRoutingRevision());
+        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
+            query.setParameter("routingRevision", request.getRoutingRevision());  // TFS-2506375
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -1267,8 +1267,9 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getRoutingRevision())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));
+        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
+            // TFS-2434522 / TFS-2506384: Changed property name from "mrpRouteRev" to "routingRevision" to match SnSpecInstructions entity
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));  // TFS-2506375
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -1378,8 +1379,9 @@ public class ShopFloorDAO extends BaseDAO {
         if (req.getSpecInstRev() != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", req.getSpecInstRev()));
         }
-        if (!isNullorEmpty(req.getRoutingRevision())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));
+        if (!isNullorEmpty(req.getRoutingRevision())) {  // TFS-2506375
+            // TFS-2434522 / TFS-2506384: Changed property name from "mrpRouteRev" to "routingRevision" to match SnSpecInstructions entity
+            conditions.add(new QueryCondition(ConditionType.EQ, "routingRevision", req.getRoutingRevision()));  // TFS-2506375
         }
         if (!isNullorEmpty(req.getAlternate())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "alterNate", req.getAlternate()));
@@ -3121,8 +3123,9 @@ public class ShopFloorDAO extends BaseDAO {
              predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
 
-        if(!isNullorEmpty(request.getRoutingRevision())){
-            predicates.add(builder.equal(root.get("routingRevision"), request.getRoutingRevision()));
+        if(!isNullorEmpty(request.getRoutingRevision())){  // TFS-2506375
+            // TFS-2434522 / TFS-2506384: Changed property name from "mrpRouteRev" to "routingRevision" to match SnSpecInstructions entity
+            predicates.add(builder.equal(root.get("routingRevision"), request.getRoutingRevision()));  // TFS-2506375
         }
 
         if(!isNullorEmpty(request.getAlternate())){
@@ -3454,7 +3457,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "EXT.PLAN_APPROVAL_STATUS,\n"
                 + "EXT.APPROVAL_MTSN, \n"
                 + "EXT.ATTACH_GRP_APPR,"
-                + "A.MRP_ROUTE_REV,\n"
+                + "A.ROUTING_REVISION,\n"
                 + "A.ALTERNATE, \n"
                 + "A.CHANGE_EVENT_NUM"
                 + " FROM SN_SPEC_INSTRUCTIONS A");
@@ -4325,7 +4328,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" SELECT SN_TRANS_HIST.WORK_ORDER, \n"); //0
         sql.append(" SN_TRANS_HIST.PART_NUMBER, \n");
         sql.append(" SN_TRANS_HIST.PART_REV, \n");
-        sql.append(" G_WORK_ORDERS.MRP_ROUTE_REV, \n");
+        sql.append(" G_WORK_ORDERS.ROUTING_REVISION, \n");
         sql.append(" G_WORK_ORDERS.ALTERNATE, \n"); //4
         sql.append(" SN_TRANS_HIST.STEP_ORDER, \n");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, \n");

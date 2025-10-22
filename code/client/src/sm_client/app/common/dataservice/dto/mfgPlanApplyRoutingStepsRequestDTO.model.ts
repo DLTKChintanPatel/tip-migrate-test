@@ -4,7 +4,7 @@ import { GRouteOperationSteps } from '../domain/gRouteOperationSteps.model';
 export interface MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO {
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     specInstSn?: number;
     operationCode?: string;
     routeCode?: GRouteCode;

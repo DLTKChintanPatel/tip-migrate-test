@@ -2037,7 +2037,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       long planRevision,
                                                                       String partNumber,
                                                                       String partRevision,
-                                                                      String mrpRouteRev,
+                                                                      String routingRevision,
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder) {
@@ -2049,7 +2049,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 planRevision,
                 partNumber,
                 partRevision,
-                mrpRouteRev,
+                routingRevision,
                 alternate,
                 businessUnitList,
                 substituteWorkOrder,
@@ -2063,7 +2063,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       long planRevision,
                                                                       String partNumber,
                                                                       String partRevision,
-                                                                      String mrpRouteRev,
+                                                                      String routingRevision,
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder,
@@ -2095,8 +2095,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append("        AND A.PART_REVISION = :partRevision");
         }
 
-        if (!isNullorEmpty(mrpRouteRev)) {
-            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
+        if (!isNullorEmpty(routingRevision)) {
+            sql.append("        AND A.ROUTING_REVISION = :routingRevision");
         }
 
         if (!isNullorEmpty(alternate)) {
@@ -2142,8 +2142,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         query.setParameterList("businessUnitList", businessUnitList);
 
-        if (!isNullorEmpty(mrpRouteRev)) {
-            query.setParameter("mrpRouteRev", mrpRouteRev);
+        if (!isNullorEmpty(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
 
         if (!isNullorEmpty(alternate)) {
