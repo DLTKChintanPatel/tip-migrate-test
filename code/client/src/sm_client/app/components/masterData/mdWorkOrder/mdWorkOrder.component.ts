@@ -17,6 +17,8 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import * as lodash from 'lodash';
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 
 @Component({
     selector: 'md-work-order',
@@ -27,7 +29,9 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipAuditTrailComponent
+        TipAuditTrailComponent,
+        TipNavigationBarComponent,
+        CapitalizeDirective
     ],})
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
@@ -76,7 +80,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         if (this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
@@ -88,21 +92,21 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //     this.domain.screenIsViewOnly = true;
         //     if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
+        //         this.navigate(['error'], { "data": this.warningMessage });
         //     }
         // }
        
     }
 
     navigateToListTab(): void {
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.wolist')]);
+        this.navigate(['/app/masterdata/mdworkorder/wolist']);
     }
 
     navigateToWorkOrderTab(): void {
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.workorder')]);
+        this.navigate(['/app/masterdata/mdworkorder/workorder']);
     }
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.wolist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.woquery'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/wolist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdworkorder/woquery'){
             return true;
         }else{
             return false;
@@ -381,7 +385,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                                 }
                             }
                             this.domain.selectedListRow = {};
-                            this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.wolist')]);
+                            this.navigate(['/app/masterdata/mdworkorder/wolist']);
                         }
                     });
                 }

@@ -28,6 +28,8 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-query',
@@ -36,7 +38,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        CustomerFindFormComponent,
+        RouteCodeFindFormComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];
@@ -269,7 +284,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
         this.domain.query = params;
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdworkorder.wolist')]);
+        this.navigate(['/app/masterdata/mdworkorder/wolist']);
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
     

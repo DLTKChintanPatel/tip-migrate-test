@@ -16,6 +16,8 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/ap
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPriorityService } from "./woPriority.service";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-priority',
@@ -23,7 +25,11 @@ import { WOPriorityService } from "./woPriority.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        ContractFindFormComponent,
+        ProjectFindFormComponent
     ],})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

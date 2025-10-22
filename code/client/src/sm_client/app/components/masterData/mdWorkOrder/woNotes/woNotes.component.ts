@@ -141,7 +141,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
@@ -169,7 +169,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;
