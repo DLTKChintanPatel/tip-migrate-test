@@ -26,6 +26,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'md-routing-op-step',
@@ -35,7 +36,8 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
         CommonModule,
         GridComponent,
         FormsModule,
-        MassUpdateWorkOrderComponent
+        MassUpdateWorkOrderComponent,
+        DxTextBoxModule
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

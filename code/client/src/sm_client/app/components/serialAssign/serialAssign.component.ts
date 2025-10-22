@@ -33,6 +33,7 @@ import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 import { NavigationService } from '../../services/navigation.service';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'serial-assign',
@@ -48,7 +49,8 @@ import { NavigationService } from '../../services/navigation.service';
         ItemMasterControlFindFormComponent,
         OperationFindFormComponent,
         WorkOrderFindFormComponent,
-        CustomerFindFormComponent
+        CustomerFindFormComponent,
+        TipQaUiComponent
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;
@@ -208,7 +210,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 if (this.accessType == "N") {
                     this.warningMessage = "You are not authorized to access serial assignment";
                     // MIGRATION: UI-Router stateService replaced with Angular Router
-                    this.router.navigate(['/error'], { queryParams: { data: this.warningMessage } });
+                    this.navigate(['/error'], { data: this.warningMessage });
                 } else if (this.accessType == "E") {
                     this.viewOnly = false;
                 } else if (this.accessType == "V") {
@@ -473,7 +475,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             };
 
             // MIGRATION: UI-Router stateService replaced with Angular Router
-            this.router.navigate(['/app/traceableconfiguration/tcdetail'], { queryParams: params });
+            this.navigate(['/app/traceableconfiguration/tcdetail'], params);
         }
     }
 

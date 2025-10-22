@@ -16,6 +16,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 let childScope = {};
 let parentScope = {};
@@ -28,8 +29,10 @@ let parentScope = {};
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
-    ],  })
+        TipAttachmentBarComponent,
+        ValidateNumber
+    ]
+})
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;
     userData: any;
