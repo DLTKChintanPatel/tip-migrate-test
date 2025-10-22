@@ -43,7 +43,6 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         super.onInit();
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPC_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPC_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME;
-        this.loadData();
 
         this.subscribeToEventQueueService(this.domain, "SPC_PARAMETERS_RECORD_CHANGED", () => {
             this.changeSelectedRow();
@@ -55,7 +54,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.setupGrid();
+          this.loadData();
     }
 
     setupGrid() {

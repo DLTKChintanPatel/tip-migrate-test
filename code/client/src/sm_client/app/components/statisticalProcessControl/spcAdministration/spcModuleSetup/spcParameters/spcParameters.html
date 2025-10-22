@@ -19,7 +19,7 @@
                 </div>
                 <div class="col-sm-3">
                     <input id='spcParameters2' type="text" class="form-control input-sm"
-                           [value]="domain.currentSelectedRecord?.revisionDate"
+                           [value]="domain.currentSelectedRecord?.revisionDate | date:'MM/dd/yyyy hh:mm:ss a'"
                            readonly name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd7d7ebc8397f4d9b63f0dc166110d465308d9a292415931d73b5a280f7640a00:1')">
                 </div>

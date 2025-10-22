@@ -32,7 +32,8 @@ export class SpcParametersRevisionHistoryService {
 				"id":	'spcParametersRevisionHistoryGrid2',
                 alignment: 'center',
                 dataField: 'revisionDate',
-                dataType: 'date',
+                dataType: 'datetime',
+                format: 'MM/dd/yyyy hh:mm:ss a',
                 caption: lang['DATE_REVISED']
             },
             {
