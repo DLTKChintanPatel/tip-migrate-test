@@ -36,6 +36,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() approvalOnly: boolean;
     @Input() showCCLoginFld: boolean;
     @Input() parentType: any;
+    @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
@@ -253,6 +254,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             "siteCode":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.siteCode,
             "supplier":                        this.restrictedUser() && this.searchBy != 'supplier' ? '' : this.assigneeFindForm.supplier,
             "includeInternalContact":          this.assigneeFindForm.includeInternalContact,
+            "includeInactive":                 this.includeInactive,
             "supplierSiteCodeMap":             this.userData.supplierSiteCodeMap
         };
         if (params.searchByCustomerContact) {
@@ -810,7 +812,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                 } else if (this.fromModuleScreen == "MASS_DOC_REASSIGNMENT" || this.fromModuleScreen == "DM_ESC") {
                     let assignedToValue = "";
                     if (assigneeRowData) {
-                        if (this.searchBy == "person") {
+                        if (this.searchBy == "person" || this.searchBy == 'commCode' || this.searchBy == 'endUsePartOrModelNum') {
                             assignedToValue = assigneeRowData.loginId;
                         } else if (this.searchBy == "apprGroup") {
                             assignedToValue = assigneeRowData.apprGrp;
