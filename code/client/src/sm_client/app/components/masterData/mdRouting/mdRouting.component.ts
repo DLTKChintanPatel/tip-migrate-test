@@ -22,6 +22,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingCommonController } from './mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing',
@@ -29,9 +30,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,
-        FormsModule
-    ],})
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        CapitalizeDirective
+    ]
+})
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     mdRoutingService: MdRoutingService;
@@ -82,7 +86,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdrouting")){
             this.getSfeSetup();
         }
 
@@ -97,7 +101,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             this.domain.screenIsViewOnly = true;
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
@@ -181,11 +185,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     navigateToListTab() {
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdrouting.mdroutinglist')]);
+        this.navigate(['/app/masterdata/mdrouting/mdroutinglist'], {});
     }
 
     navigateToRouteTab() {
-        this.router.navigate([this.convertStateToRoute('app.masterdata.mdrouting.mdroutingroute')]);
+        this.navigate(['/app/masterdata/mdrouting/mdroutingroute'], {});
     }
 
     //navigation
@@ -511,7 +515,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             }
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }
-        if (this.navigationService.getCurrentState().name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
+        if (this.navigationService.getCurrentState().name?.includes("/app/masterdata/mdrouting/mdroutinglist")) {
            // this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
             this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {

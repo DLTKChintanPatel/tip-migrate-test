@@ -18,6 +18,8 @@ import { MdRoutingRouteService } from "./mdRoutingRoute.service";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing-route',
@@ -26,8 +28,11 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     imports: [
         CommonModule,
         FormsModule,
-        MassUpdateWorkOrderComponent
-    ],})
+        MassUpdateWorkOrderComponent,
+        ValidateNumber,
+        CapitalizeDirective
+    ]
+})
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
     mdRoutingRouteService: MdRoutingRouteService;
@@ -110,7 +115,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.appyMenuAccess();

@@ -993,6 +993,33 @@ export const routes: Routes = [
             ]
           },
           {
+            path: 'mdrouting',
+            loadComponent: () => import('./components/masterData/mdRouting/mdRouting.component').then(m => m.MdRoutingComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'mdroutingquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'mdroutingquery',
+                loadComponent: () => import('./components/masterData/mdRouting/mdRoutingQuery/mdRoutingQuery.component').then(m => m.MdRoutingQueryComponent)
+              },
+              {
+                path: 'mdroutinglist',
+                loadComponent: () => import('./components/masterData/mdRouting/mdRoutingList/mdRoutingList.component').then(m => m.MdRoutingListComponent)
+              },
+              {
+                path: 'mdroutingroute',
+                loadComponent: () => import('./components/masterData/mdRouting/mdRoutingRoute/mdRoutingRoute.component').then(m => m.MdRoutingRouteComponent)
+              },
+              {
+                path: 'mdroutingopstep',
+                loadComponent: () => import('./components/masterData/mdRouting/mdRoutingOpStep/mdRoutingOpStep.component').then(m => m.MdRoutingOpStepComponent)
+              }
+            ]
+          },
+          {
             path: 'mdworkorder',
             loadComponent: () => import('./components/masterData/mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent),
             children: [

@@ -30,6 +30,8 @@ import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/fi
 import { ProcessFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module';
 import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing-query',
@@ -46,8 +48,11 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         DepartmentFindFormModule,
         ProcessFindFormModule,
         AssetNumberFindFormModule,
-        SkillLevelFindFormModule
-    ],})
+        SkillLevelFindFormModule,
+        ValidateNumber,
+        CapitalizeDirective
+    ]
+})
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
