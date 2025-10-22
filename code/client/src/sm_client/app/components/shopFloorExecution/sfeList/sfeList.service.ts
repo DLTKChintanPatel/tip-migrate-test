@@ -175,7 +175,7 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteCodeUsed',
+                "dataField": 'templateRouterCodeUsed',
                 "caption":   lang["WO_ROUTE_TEMPLATE"],
             },
             {
