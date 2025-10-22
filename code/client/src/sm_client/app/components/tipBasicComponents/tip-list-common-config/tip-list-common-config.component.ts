@@ -41,4 +41,10 @@ export class TipListCommonConfigComponent implements OnInit {
     }
   }
 
+  onConfigNameBlur() {
+    if(this.listHelper.selectedLayoutConfig.configName) {
+      this.listHelper.selectedLayoutConfig.configName = this.listHelper.selectedLayoutConfig.configName.trim();
+    }
+  }
+
 }

@@ -11,8 +11,11 @@
                             <label title="{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}" class="wrap-lablel"
                                 style="width:95px">{{lang[typeSpecificLangKeys.SAVE_CONFIG_AS]}}:</label>
                             <input id='tip-list-common-config.component1' type="text" maxlength="20" class="form-control"
+                                [style.border-color]="(!listHelper.selectedLayoutConfig.configName || listHelper.selectedLayoutConfig.configName.trim() === '') ? 'red' : ''"
                                 [(ngModel)]="listHelper.selectedLayoutConfig.configName"
-                                (ngModelChange)="!isConfigNameEmpty()" name="none"
+                                (ngModelChange)="!isConfigNameEmpty()"
+                                (blur)="onConfigNameBlur()"
+                                name="none"
                                 autocomplete="off" />
                         </div>
                         <div>
@@ -38,7 +41,7 @@
                 <button id='tip-list-common-config.componentButton1' type="button" class="btn-sm"
                     (click)="closeModal(container+'Config')">{{lang.CANCEL}}</button>
                 <button id='tip-list-common-config.componentButton2' type="button" class="btn-sm btn-primary"
-                    [disabled]="!listHelper.selectedLayoutConfig.canEdit"
+                    [disabled]="!listHelper.selectedLayoutConfig.canEdit || !listHelper.selectedLayoutConfig.configName || listHelper.selectedLayoutConfig.configName.trim() === ''"
                     (click)="listHelper.saveGridConfigOkClick(false)">{{lang.OK}}</button>
             </div>
         </div>
