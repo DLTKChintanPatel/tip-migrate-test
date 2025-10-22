@@ -6,4 +6,5 @@ export interface GetCommodityCodesRequestDTO extends BaseRequestDTO {
     parentBusinessUnit?: string;
     allowQueryLbuCodeMaint?: string;
     usingChildren?: boolean;
+    includeInactive?: boolean;
 }

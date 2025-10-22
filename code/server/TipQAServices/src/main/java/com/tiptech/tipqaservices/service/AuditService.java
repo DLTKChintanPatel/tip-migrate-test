@@ -1727,7 +1727,7 @@ public class AuditService {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
 
-        List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
+        List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList, request.getIncludeInactive());
         response.setCommodityCodeList(commCodeList);
         return response;
     }

@@ -18,6 +18,7 @@ public class GetCommodityCodesRequestDTO {
     private String allowQueryLbuCodeMaint;
     private boolean usingChildren;
     private Boolean queryLbu = false;
+    private boolean includeInactive;
 
     public Boolean getQueryLbu() {
         return queryLbu;
@@ -74,7 +75,15 @@ public class GetCommodityCodesRequestDTO {
     public void setUsingChildren(boolean usingChildren) {
         this.usingChildren = usingChildren;
     }
-    
+
+    public boolean getIncludeInactive() {
+        return includeInactive;
+    }
+
+    public void setIncludeInactive(boolean includeInactive) {
+        this.includeInactive = includeInactive;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
 //        if (this.getBusinessUnit() == null) {
