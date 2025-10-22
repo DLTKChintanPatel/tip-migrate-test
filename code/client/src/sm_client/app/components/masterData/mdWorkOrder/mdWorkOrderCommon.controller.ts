@@ -14,7 +14,7 @@ export class MdWorkOrderCommonController extends BaseComponentController {
     }
 
     workOrderScreen () {
-        this.router.navigate(["/app/master-data/work-order/query"]);
+        this.navigate(["/app/masterdata/mdworkorder/woquery"]);
     }
 
     convertDates( elem: WorkOrderQueryResultMod ) {

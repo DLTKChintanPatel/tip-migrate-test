@@ -12,11 +12,19 @@ import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domai
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'sfe-work-order-priority-form-view',
     templateUrl: './sfeWorkOrderPriorityFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;

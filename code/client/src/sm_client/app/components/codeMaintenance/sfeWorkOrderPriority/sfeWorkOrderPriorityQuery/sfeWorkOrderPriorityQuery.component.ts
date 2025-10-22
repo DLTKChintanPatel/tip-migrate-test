@@ -14,16 +14,19 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'sfe-work-order-priority-query',
 	templateUrl: './sfeWorkOrderPriorityQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        GenericCodeMaintenanceComponent,
+        FormsModule,
         GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent]
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
 })
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;

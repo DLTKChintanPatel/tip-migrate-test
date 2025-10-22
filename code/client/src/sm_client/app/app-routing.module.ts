@@ -991,6 +991,57 @@ export const routes: Routes = [
                 ]
               }
             ]
+          },
+          {
+            path: 'mdworkorder',
+            loadComponent: () => import('./components/masterData/mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'woquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'woquery',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woQuery/woQuery.component').then(m => m.WOQueryComponent)
+              },
+              {
+                path: 'wolist',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woList/woList.component').then(m => m.WOListComponent)
+              },
+              {
+                path: 'workorder',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/workOrder/workOrder.component').then(m => m.WorkOrderComponent)
+              },
+              {
+                path: 'wopriority',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woPriority/woPriority.component').then(m => m.WOPriorityComponent)
+              },
+              {
+                path: 'wonotes',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woNotes/woNotes.component').then(m => m.WONotesComponent)
+              },
+              {
+                path: 'woserialnumbers',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woSerialNumbers/woSerialNumbers.component').then(m => m.WOSerialNumbersComponent)
+              },
+              {
+                path: 'wopicklist',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woPickList/woPickList.component').then(m => m.WOPickListComponent)
+              },
+              {
+                path: 'wobom',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woBOM/woBom.component').then(m => m.WOBomComponent)
+              },
+              {
+                path: 'woopsteprel',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/woOpStepRel/woOpStepRel.component').then(m => m.WOOpStepRelComponent)
+              },
+              {
+                path: 'mdworkorderapprovals',
+                loadComponent: () => import('./components/masterData/mdWorkOrder/mdWorkOrderApproval/mdWorkOrderApprovals.component').then(m => m.MdWorkOrderApprovalsComponent)
+              }
+            ]
           }
         ]
       },
@@ -4128,12 +4179,37 @@ export const routes: Routes = [
         ]
       },
       
+      // Code Maintenance - SFE Work Order Priority
+      {
+        path: 'codemaintenance/sfeworkorderpriority',
+        loadComponent: () => import('./components/codeMaintenance/sfeWorkOrderPriority/sfeWorkOrderPriority.component').then(m => m.SfeWorkOrderPriority),
+        children: [
+          {
+            path: '',
+            redirectTo: 'sfeworkorderpriorityquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'sfeworkorderpriorityquery',
+            loadComponent: () => import('./components/codeMaintenance/sfeWorkOrderPriority/sfeWorkOrderPriorityQuery/sfeWorkOrderPriorityQuery.component').then(m => m.SfeWorkOrderPriorityQuery)
+          },
+          {
+            path: 'sfeworkorderprioritylist',
+            loadComponent: () => import('./components/codeMaintenance/sfeWorkOrderPriority/sfeWorkOrderPriorityList/sfeWorkOrderPriorityList.component').then(m => m.SfeWorkOrderPriorityList)
+          },
+          {
+            path: 'sfeworkorderpriorityformview',
+            loadComponent: () => import('./components/codeMaintenance/sfeWorkOrderPriority/sfeWorkOrderPriorityFormView/sfeWorkOrderPriorityFormView.component').then(m => m.SfeWorkOrderPriorityFormView)
+          }
+        ]
+      },
+
       // CM Notification Template
       {
         path: 'cmnotificationtemplate',
         loadComponent: () => import('./components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component').then(m => m.GenericNotificationTemplate)
       },
-      
+
       // Code Maintenance - Notification Template
       {
         path: 'codemaintenance/notificationtemplate',

@@ -24,6 +24,7 @@ import { WOQueryService } from "../woQuery/woQuery.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResponseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-list',
@@ -31,8 +32,10 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        GridComponent,
-        FormsModule
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        ValidateNumber
     ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
@@ -256,13 +259,13 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     }
     navigateToDetailPage() : void {
-        this.navToTab('app.masterdata.mdworkorder.workorder');
+        this.navToTab('/app/masterdata/mdworkorder/workorder');
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
+            this.navigateWithReload(url);
         } else {
-            this.router.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url]);
         }
 
     }

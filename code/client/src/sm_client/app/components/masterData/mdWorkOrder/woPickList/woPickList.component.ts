@@ -96,8 +96,8 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.router.navigate(['error'], { queryParams: { data: data.message } });
-                    } 
+                        this.navigate(['error'], { data: data.message });
+                    }
                     else{
                         this.woPickListGridData = data.gWoPickList;
                     }

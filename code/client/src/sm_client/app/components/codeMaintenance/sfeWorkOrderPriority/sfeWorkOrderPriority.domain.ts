@@ -35,7 +35,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SFEfrmSfeWorkOrderPriority828';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.sfeworkorderpriority", "SFE_WORK_ORDER_PRIORITY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/sfeworkorderpriority", "SFE_WORK_ORDER_PRIORITY");
         this.clear();
     }
 

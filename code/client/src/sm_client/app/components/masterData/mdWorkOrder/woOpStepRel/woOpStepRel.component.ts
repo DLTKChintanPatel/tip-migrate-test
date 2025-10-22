@@ -30,6 +30,8 @@ import NonconformanceService from "../../../nonconformance/nonconformance.servic
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 export type StepOrderStepOrderSubPair = {
     stepOrder?: number,
@@ -50,7 +52,15 @@ export type WoOpStepRelAuditParam = {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        DepartmentFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProcessFindFormComponent,
+        AssetNumberFindFormComponent,
+        SkillLevelFindFormComponent,
+        OperationFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
     ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
