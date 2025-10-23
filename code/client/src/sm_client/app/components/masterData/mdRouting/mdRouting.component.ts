@@ -93,7 +93,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         //var self = this;
-        let stateParams = this.activatedRoute.snapshot.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.getAccessTypeForCurrentModule(stateParams);
         this.validateUnAuthorizedAccessByAccessType(this.domain.accessType, "NOT_AUTHORIZED_ROUTING");
         

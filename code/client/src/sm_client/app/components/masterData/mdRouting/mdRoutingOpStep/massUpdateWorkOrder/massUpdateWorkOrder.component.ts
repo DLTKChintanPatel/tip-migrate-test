@@ -70,8 +70,9 @@ export class MassUpdateWorkOrderComponent implements OnInit{
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-    
+
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.enums = new Enums();
         this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
         this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
         childScope = this;

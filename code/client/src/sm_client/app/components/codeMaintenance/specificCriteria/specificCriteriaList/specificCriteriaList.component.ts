@@ -15,12 +15,11 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 import * as lodash from 'lodash';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'specific-criteria-list',
 	templateUrl: './specificCriteriaList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;

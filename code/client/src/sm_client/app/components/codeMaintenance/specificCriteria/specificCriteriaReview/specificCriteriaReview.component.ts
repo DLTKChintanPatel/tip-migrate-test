@@ -14,7 +14,6 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriter
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
@@ -24,9 +23,9 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-        DxHtmlEditorModule
+        GenericCodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule,
+        GridComponent
     ]
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
