@@ -30,7 +30,7 @@ public class WorkOrderOperationsResponseDTO {
     private String workOrder;
     private long stepSn;
     private long groupId;
-    private long routeRev;
+    private long auditTrailRevision;
     private String operationCode;
     private long stepOrder;
     private String altOperation;
@@ -137,7 +137,7 @@ public class WorkOrderOperationsResponseDTO {
         this.workOrder = (String) element[0];
         this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
         this.groupId = ( element[2] != null ) ? ( (BigDecimal) element[2] ).longValue() : 0;
-        this.routeRev = ( element[3] != null ) ? ( (BigDecimal) element[3] ).longValue() : 0;
+        this.auditTrailRevision = ( element[3] != null ) ? ( (BigDecimal) element[3] ).longValue() : 0;
         this.operationCode = (String) element[4];
         this.stepOrder = ( element[5] != null ) ? ( (BigDecimal) element[5] ).longValue() : 0;
         this.altOperation = (String) element[6];
@@ -235,12 +235,12 @@ public class WorkOrderOperationsResponseDTO {
         this.groupId = groupId;
     }
 
-    public long getRouteRev () {
-        return routeRev;
+    public long getAuditTrailRevision () {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev ( long routeRev ) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision ( long auditTrailRevision ) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getOperationCode () {
@@ -883,7 +883,7 @@ public class WorkOrderOperationsResponseDTO {
                 ", workOrder='" + workOrder + '\'' +
                 ", stepSn=" + stepSn +
                 ", groupId=" + groupId +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", operationCode='" + operationCode + '\'' +
                 ", stepOrder=" + stepOrder +
                 ", altOperation='" + altOperation + '\'' +

@@ -79,7 +79,7 @@ public class WorkOrderCompleteService {
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
         GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
-        routeRev = gWorkOrders.getRouteRev();
+        routeRev = gWorkOrders.getAuditTrailRevision();
         orderQty = gWorkOrders.getOrderQty();
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(workOrderCompleteRequest.getBusinessUnit());

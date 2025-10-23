@@ -2862,7 +2862,7 @@ public class InterfaceToTipQaDataService {
             workOrder.setTemplateRouteNumberUsed(0L);
             workOrder.setAdddate(dateUtils.getDate());
             workOrder.setPlanApprovalStatus("APPROVED");
-            workOrder.setRouteRev(1L);
+            workOrder.setAuditTrailRevision(1L);
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
         }
         
@@ -2870,8 +2870,8 @@ public class InterfaceToTipQaDataService {
             workOrder.setOrderQty(stgWorkOrder.getOrderQty());
         }
 
-        if (workOrder.getRouteRev() == null) {
-            workOrder.setRouteRev(1L);
+        if (workOrder.getAuditTrailRevision() == null) {
+            workOrder.setAuditTrailRevision(1L);
         }
 
         String[] propertiesToSkip = {"orderQty"}; 
@@ -3009,10 +3009,10 @@ public class InterfaceToTipQaDataService {
 
                         if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", logs);
-                            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                            workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
                             //Setting the work order's route revision
                             gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
-                                    workOrder.getBusinessUnit(), workOrder.getRouteRev());
+                                    workOrder.getBusinessUnit(), workOrder.getAuditTrailRevision());
                         }
                         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
                         if(!routingExists && newRecord) {
@@ -3124,8 +3124,8 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-        Long routeRev = gWorkOrder.getRouteRev();
-        gWorkOrder.setRouteRev(routeRev == null ? 1L : routeRev + 1L);
+        Long auditTrailRevision = gWorkOrder.getAuditTrailRevision();
+        gWorkOrder.setAuditTrailRevision(auditTrailRevision == null ? 1L : auditTrailRevision + 1L);
     }
 
     private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, List<String> workOrderUpdateList) throws Exception {
@@ -3221,7 +3221,7 @@ public class InterfaceToTipQaDataService {
                         gWorkOrder.setWorkOrderRevision(gWorkOrder.getWorkOrderRevision() + 1L);
                         workOrderDAO.saveGWorkOrders(gWorkOrder);
                         gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(),
-                                gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                                gWorkOrder.getBusinessUnit(), gWorkOrder.getAuditTrailRevision());
                         saveResult = true;
                     } catch (Exception e) {
                         saveResult = false;
@@ -3230,7 +3230,7 @@ public class InterfaceToTipQaDataService {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "Saved Work order: " + gWorkOrder.getWorkOrder() +
                                 "; Business Unit: " + gWorkOrder.getBusinessUnit() +
-                                "; Route Rev: " + gWorkOrder.getRouteRev() +
+                                "; Audit Trail Revision: " + gWorkOrder.getAuditTrailRevision() +
                                 "; Exception: " + e.getMessage(),
                                 logs);
                     }
@@ -3374,7 +3374,7 @@ public class InterfaceToTipQaDataService {
                     stgWorkOrderRouteHeader.getWorkOrder(),
                     stgWoOpStep.getStepOrder(),
                     ((stgWoOpStep.getStepOrderSub() == null) ? 1L : stgWoOpStep.getStepOrderSub()),
-                    gWorkOrder.getRouteRev(),
+                    gWorkOrder.getAuditTrailRevision(),
                     stgWorkOrderRouteHeader.getHostOrganization(),
                     0L,
                     businessUnit);
@@ -3393,7 +3393,7 @@ public class InterfaceToTipQaDataService {
                 populateGWorkOrderOperationStepsDefaultValues(gWoOpSteps);
                 gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
                 gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
-                gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
+                gWoOpSteps.setAuditTrailRevision((gWorkOrder.getAuditTrailRevision() != null) ? gWorkOrder.getAuditTrailRevision() : 1L);
                 gWoOpSteps.setStepQty(gWorkOrder.getOrderQty());
                 String[] ignoreProperties = {"RStatus"};
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
@@ -3437,7 +3437,7 @@ public class InterfaceToTipQaDataService {
                     gWoOpSteps.setStepQty(gWorkOrder.getOrderQty());
                 }
                 if ("D".equals(stgWoOpStep.getTransType())) {
-                    gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev() - 1);
+                    gWoOpSteps.setAuditTrailRevision(gWoOpSteps.getAuditTrailRevision() - 1);
                 }
             }
             if (null != gWoOpSteps.getAltOperation()) {
@@ -3493,7 +3493,7 @@ public class InterfaceToTipQaDataService {
             gWoOpSteps.setPlanApprovalStatus(EnumTypes.PLAN_APPROVAL_STATUS.NEW.getValue());
             // Change Event updates the following field values in Work Order but not in Operation Step
             gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum() + 1L);
-            gWoOpSteps.setRouteRev(gWorkOrder.getRouteRev() + 1L);
+            gWoOpSteps.setAuditTrailRevision(gWorkOrder.getAuditTrailRevision() + 1L);
         } else {
             // Planning Approval Status WAITING: Cancel Approval function updates operation steps based on Status WAITING
             // Planning Approval Status NEW: Syncing Operation Step with Work Order Change Event fields is sufficient
@@ -3935,7 +3935,7 @@ public class InterfaceToTipQaDataService {
                 // GRouteOperationSteps does not have MfgPercentageCmplt field
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
 
-                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -3971,7 +3971,7 @@ public class InterfaceToTipQaDataService {
                 }
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 
-                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
@@ -4733,7 +4733,7 @@ public class InterfaceToTipQaDataService {
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
                         mrbUploadReq.setBusinessUnit(businessUnit);
-                        mrbUploadReq.setRouteRev(woOpStep.getRouteRev());
+                        mrbUploadReq.setAuditTrailRevision(woOpStep.getAuditTrailRevision());
                         mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
                         mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
                         mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());

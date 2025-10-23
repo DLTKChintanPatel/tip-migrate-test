@@ -404,7 +404,7 @@ public class InfoDrilldownService {
             response.put("PART_REVISION", workOrder.getPartRevision());
             response.put("ORDER_QTY", workOrder.getOrderQty() != null ? workOrder.getOrderQty().toString() : null);
             response.put("ROUTE_CODE", workOrder.getRouteType());
-            response.put("ROUTE_REVISION", workOrder.getRouteRev() != null ? workOrder.getRouteRev().toString() : null);
+            response.put("ROUTE_REVISION", workOrder.getAuditTrailRevision() != null ? workOrder.getAuditTrailRevision().toString() : null);
             response.put("PLANNER", workOrder.getPlanner());
             response.put("WORK_ORDER_TYPE", workOrder.getWorkOrderType());
             response.put("DATE_ADDED_TO_SYSTEM", workOrder.getAdddate() != null ? workOrder.getAdddate().toString() : null);
@@ -412,7 +412,7 @@ public class InfoDrilldownService {
             response.put("DATE_SCHEDULED", workOrder.getSchCompleteDate() != null ? workOrder.getSchCompleteDate().toString() : null);
             response.put("WORK_ORDER_TEMPLATE_REVISION", workOrder.getWoRoutingTemplateRev() != null ? workOrder.getWoRoutingTemplateRev().toString() : null);
             response.put("ROUTING_FROM_HOST", workOrder.getRoutingFromHost());
-            response.put("ROUTING_HEADER_REVISION", workOrder.getRouteRev() != null ? workOrder.getRouteRev().toString() : null);
+            response.put("ROUTING_HEADER_REVISION", workOrder.getAuditTrailRevision() != null ? workOrder.getAuditTrailRevision().toString() : null);
             response.put("ROUTING_REVISED_BY", workOrder.getWhoModifiedRouting());
             response.put("DATE_ROUTING_REVISED", workOrder.getDateModifiedRouting() != null ? workOrder.getDateModifiedRouting().toString() : null);
             response.put("WORK_ORDER_PRIORITY", workOrder.getWoPriority() != null ? workOrder.getWoPriority().toString() : "");

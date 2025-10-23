@@ -2302,7 +2302,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
         sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
-        sql.append(" AND gwoos2.ROUTE_REV  <= (select ROUTE_REV from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        sql.append(" AND gwoos2.ROUTE_REV  <= (select AUDIT_TRAIL_REVISION from G_WORK_ORDERS where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) \n");
         sql.append(" GROUP BY GROUP_ID) \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
