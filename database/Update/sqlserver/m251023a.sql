@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude Code
+   mods by: Sandesh
    date: 10/23/2025
    versions: 10.20
    issue: TFS-2506375, SUBTASK1
@@ -86,75 +86,6 @@ Begin
         CREATE INDEX G_WORK_ORDER_OPERATION_STEPS6 ON G_WORK_ORDER_OPERATION_STEPS (BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, STEP_ORDER_DESC, AUDIT_TRAIL_REVISION);
         PRINT 'Recreated index G_WORK_ORDER_OPERATION_STEPS6 with AUDIT_TRAIL_REVISION';
     END
-
-    -- Update extended property for G_WORK_ORDERS.AUDIT_TRAIL_REVISION
-    IF EXISTS (SELECT * FROM sys.extended_properties
-               WHERE major_id = OBJECT_ID('G_WORK_ORDERS')
-               AND minor_id = (SELECT column_id FROM sys.columns
-                              WHERE object_id = OBJECT_ID('G_WORK_ORDERS')
-                              AND name = 'AUDIT_TRAIL_REVISION')
-               AND name = 'MS_Description')
-    BEGIN
-        EXEC sys.sp_dropextendedproperty
-            @name = N'MS_Description',
-            @level0type = N'SCHEMA', @level0name = 'dbo',
-            @level1type = N'TABLE',  @level1name = 'G_WORK_ORDERS',
-            @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    END
-
-    EXEC sys.sp_addextendedproperty
-        @name = N'MS_Description',
-        @value = N'Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.',
-        @level0type = N'SCHEMA', @level0name = 'dbo',
-        @level1type = N'TABLE',  @level1name = 'G_WORK_ORDERS',
-        @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    PRINT 'Updated description for G_WORK_ORDERS.AUDIT_TRAIL_REVISION';
-
-    -- Update extended property for G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION
-    IF EXISTS (SELECT * FROM sys.extended_properties
-               WHERE major_id = OBJECT_ID('G_WORK_ORDER_OPERATION_STEPS')
-               AND minor_id = (SELECT column_id FROM sys.columns
-                              WHERE object_id = OBJECT_ID('G_WORK_ORDER_OPERATION_STEPS')
-                              AND name = 'AUDIT_TRAIL_REVISION')
-               AND name = 'MS_Description')
-    BEGIN
-        EXEC sys.sp_dropextendedproperty
-            @name = N'MS_Description',
-            @level0type = N'SCHEMA', @level0name = 'dbo',
-            @level1type = N'TABLE',  @level1name = 'G_WORK_ORDER_OPERATION_STEPS',
-            @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    END
-
-    EXEC sys.sp_addextendedproperty
-        @name = N'MS_Description',
-        @value = N'Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.',
-        @level0type = N'SCHEMA', @level0name = 'dbo',
-        @level1type = N'TABLE',  @level1name = 'G_WORK_ORDER_OPERATION_STEPS',
-        @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    PRINT 'Updated description for G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION';
-
-    -- Update extended property for G_WORK_ORDERS_AUDIT.AUDIT_TRAIL_REVISION
-    IF EXISTS (SELECT * FROM sys.extended_properties
-               WHERE major_id = OBJECT_ID('G_WORK_ORDERS_AUDIT')
-               AND minor_id = (SELECT column_id FROM sys.columns
-                              WHERE object_id = OBJECT_ID('G_WORK_ORDERS_AUDIT')
-                              AND name = 'AUDIT_TRAIL_REVISION')
-               AND name = 'MS_Description')
-    BEGIN
-        EXEC sys.sp_dropextendedproperty
-            @name = N'MS_Description',
-            @level0type = N'SCHEMA', @level0name = 'dbo',
-            @level1type = N'TABLE',  @level1name = 'G_WORK_ORDERS_AUDIT',
-            @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    END
-
-    EXEC sys.sp_addextendedproperty
-        @name = N'MS_Description',
-        @value = N'Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.',
-        @level0type = N'SCHEMA', @level0name = 'dbo',
-        @level1type = N'TABLE',  @level1name = 'G_WORK_ORDERS_AUDIT',
-        @level2type = N'COLUMN', @level2name = 'AUDIT_TRAIL_REVISION';
-    PRINT 'Updated description for G_WORK_ORDERS_AUDIT.AUDIT_TRAIL_REVISION';
 
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again

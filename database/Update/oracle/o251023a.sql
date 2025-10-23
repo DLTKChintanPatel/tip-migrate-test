@@ -1,7 +1,7 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude Code
+   mods by: Sandesh
    date: 10/23/2025
    versions: 10.20
    issue: TFS-2506375, SUBTASK1
@@ -96,31 +96,6 @@ BEGIN
     EXCEPTION
         WHEN OTHERS THEN
             dbms_output.put_line('Could not recreate index G_WORK_ORDER_OPERATION_STEPS6');
-    END;
-
-    -- Update column comments for the renamed columns
-    BEGIN
-        EXECUTE IMMEDIATE 'COMMENT ON COLUMN G_WORK_ORDERS.AUDIT_TRAIL_REVISION IS ''Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.''';
-        dbms_output.put_line('Updated comment for G_WORK_ORDERS.AUDIT_TRAIL_REVISION');
-    EXCEPTION
-        WHEN OTHERS THEN
-            dbms_output.put_line('Could not update comment for G_WORK_ORDERS.AUDIT_TRAIL_REVISION');
-    END;
-
-    BEGIN
-        EXECUTE IMMEDIATE 'COMMENT ON COLUMN G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION IS ''Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.''';
-        dbms_output.put_line('Updated comment for G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION');
-    EXCEPTION
-        WHEN OTHERS THEN
-            dbms_output.put_line('Could not update comment for G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION');
-    END;
-
-    BEGIN
-        EXECUTE IMMEDIATE 'COMMENT ON COLUMN G_WORK_ORDERS_AUDIT.AUDIT_TRAIL_REVISION IS ''Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.''';
-        dbms_output.put_line('Updated comment for G_WORK_ORDERS_AUDIT.AUDIT_TRAIL_REVISION');
-    EXCEPTION
-        WHEN OTHERS THEN
-            dbms_output.put_line('Could not update comment for G_WORK_ORDERS_AUDIT.AUDIT_TRAIL_REVISION');
     END;
 
     -- ----------------------------------------------------------------------
