@@ -4034,15 +4034,15 @@ public class ShopFloorService {
         boolean isStepReversedEarlier = Objects.equals(isStepReversedFromComplete, "T");
         //Updating route revision is necessary for the case when the work order or the operation steps get updated elsewhere while current user was working on shop floor
         //in that case, the client side will send out backdated route revision which will cause issue
-        long latestRouteRev = gWorkOrder != null ? gWorkOrder.getAuditTrailRevision().longValue() : request.getRouteRev();
-        logger.error("TCS-2246: Route revision sent from ui: " + request.getRouteRev() + ", latest route revision from api: " + latestRouteRev);
+        long latestAuditTrailRevision = gWorkOrder != null ? gWorkOrder.getAuditTrailRevision().longValue() : request.getAuditTrailRevision();
+        logger.error("TCS-2246: Audit Trail Revision sent from ui: " + request.getAuditTrailRevision() + ", latest audit trail revision from api: " + latestAuditTrailRevision);
         logger.error("TCS-2246: Order quantity of work order: " + gWorkOrder.getOrderQty() + " completion quantity: " + request.getWorkOrderOperationStep().getMfgQty());
         logger.error("TCS-2246: Intended operation status after completion: " + request.getWorkOrderOperationStep().getOperationStatus());
         logger.error("TCS-2246: " + request.toString());
-        request.setRouteRev(latestRouteRev);
-        request.getWorkOrderOperationStep().setAuditTrailRevision(latestRouteRev);
+        request.setAuditTrailRevision(latestAuditTrailRevision);
+        request.getWorkOrderOperationStep().setAuditTrailRevision(latestAuditTrailRevision);
         List<WorkOrderOperationsResponseDTO> operationStepInfoListForTheWo = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList,
-                request.getRouteRev(), false, 0, "F", null, null);
+                request.getAuditTrailRevision(), false, 0, "F", null, null);
         if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
             WorkOrderOperationsResponseDTO nextOp = operationStepInfoListForTheWo.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
                     && (!"P".equals(operationStep.getLaunchExternalType())) && (!operationStep.getOperationCode().equals(request.getWorkOrderOperationStep().getOperationCode())
@@ -4142,7 +4142,7 @@ public class ShopFloorService {
         logger.debug("QARBON start serializedWoCompletionUpdate");
         LocalDateTime startTime = LocalDateTime.now();
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(gWorkOrder,
-                request.getRouteRev(),
+                request.getAuditTrailRevision(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
                 request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList, operationStepInfoListForTheWo);
         LocalDateTime endTime = LocalDateTime.now();
@@ -4460,7 +4460,7 @@ public class ShopFloorService {
         logger.debug("QARBON start nonWoCompletionUpdate");
         LocalDateTime startTime = LocalDateTime.now();
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(gWorkOrder,
-                request.getRouteRev(),
+                request.getAuditTrailRevision(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
                 request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList, operationStepInfoListForTheWo);
         LocalDateTime endTime = LocalDateTime.now();

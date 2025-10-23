@@ -59,7 +59,7 @@ public class WorkOrderCompleteService {
             throw new IllegalArgumentException(objToString(workOrderCompleteRequest, WorkOrderCompleteRequest.class));
         }
         String defaultScrapOperation;
-        Long routeRev;
+        Long auditTrailRevision;
         BigDecimal orderQty;
         GBusinessUnit gBusinessUnit;
         GItemMaster gItemMaster;
@@ -79,7 +79,7 @@ public class WorkOrderCompleteService {
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
 
         GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
-        routeRev = gWorkOrders.getAuditTrailRevision();
+        auditTrailRevision = gWorkOrders.getAuditTrailRevision();
         orderQty = gWorkOrders.getOrderQty();
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(workOrderCompleteRequest.getBusinessUnit());
@@ -196,13 +196,13 @@ public class WorkOrderCompleteService {
             throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
         }
         if((gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG))
-                && (routeRev > 0)) {
-            logger.debug("WO NUM : " + workOrderCompleteRequest.getOrderNum() + ", BUSINESS UNIT : " + workOrderCompleteRequest.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
+                && (auditTrailRevision > 0)) {
+            logger.debug("WO NUM : " + workOrderCompleteRequest.getOrderNum() + ", BUSINESS UNIT : " + workOrderCompleteRequest.getBusinessUnit() + ", AUDIT_TRAIL_REVISION : " + auditTrailRevision);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
                     = workOrderDAO.getGWorkOrderOperationSteps(
                             workOrderCompleteRequest.getOrderNum(),
                             workOrderCompleteRequest.getBusinessUnit(),
-                            routeRev);
+                            auditTrailRevision);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
 
