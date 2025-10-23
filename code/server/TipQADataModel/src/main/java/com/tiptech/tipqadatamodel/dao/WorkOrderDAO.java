@@ -1829,7 +1829,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public boolean updateWORouteRev(String workOrder, long auditTrailRevision, long workOrderRevision, String businessUnit) {
         String sql = " UPDATE G_WORK_ORDERS\n"
-                + "   SET AUDIT_TRAIL_REVISION = :newRouteRev, \n"
+                + "   SET AUDIT_TRAIL_REVISION = :newAuditTrailRevision, \n"
                 + "   WORK_ORDER_REVISION = :newWorkOrderRevision \n"
                 + " WHERE     (WORK_ORDER = :workOrder )\n"
                 + "       AND (AUDIT_TRAIL_REVISION = :auditTrailRevision)\n"
@@ -1845,14 +1845,14 @@ public class WorkOrderDAO extends BaseDAO {
 
 
         boolean success = true;
-        long newRouteRev = auditTrailRevision + 1L;
+        long newAuditTrailRevision = auditTrailRevision + 1L;
         long newWorkOrderRevision = workOrderRevision + 1L;
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("auditTrailRevision", auditTrailRevision);
-        query.setParameter("newRouteRev", newRouteRev);
+        query.setParameter("newAuditTrailRevision", newAuditTrailRevision);
         query.setParameter("workOrderRevision", workOrderRevision);
         query.setParameter("newWorkOrderRevision", newWorkOrderRevision);
         query.executeUpdate();
