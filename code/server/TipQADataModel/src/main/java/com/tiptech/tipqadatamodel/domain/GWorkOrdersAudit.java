@@ -51,7 +51,7 @@ public class GWorkOrdersAudit extends DomainBase{
     private BigDecimal actualCost;
     private String workSupervisor;
     private String routingRevision;  // TFS-2506375: New property name (renamed from mrpRouteRev)
-    private String woRoutingTemplate;
+    private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
     @JsonSerialize(using = UTCDateSerializer.class)
@@ -235,8 +235,9 @@ public class GWorkOrdersAudit extends DomainBase{
         this.routingRevision = routingRevision;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    // TFS-2506375: Renamed from setWoRoutingTemplate
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
@@ -481,8 +482,9 @@ public class GWorkOrdersAudit extends DomainBase{
         return routingRevision;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    // TFS-2506375: Renamed from getWoRoutingTemplate
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
     public Long getWoRoutingTemplateRev() {
@@ -774,7 +776,7 @@ public class GWorkOrdersAudit extends DomainBase{
                 ", actualCost=" + actualCost +
                 ", workSupervisor='" + workSupervisor + '\'' +
                 ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: New field (renamed from mrpRouteRev)
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +  // TFS-2506375: Renamed from woRoutingTemplate
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +

@@ -248,7 +248,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n" );
-        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED, \n" );
         sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
         sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
@@ -568,7 +568,7 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setRoutingNumber( ( (BigDecimal) item[index] ).longValue() );
             }
             index++;
-            dto.setWoRoutingTemplate( (String) item[index++] );
+            dto.setWorkOrderTemplateUsed( (String) item[index++] );
             if ( item[index] != null ) {
                 dto.setWoRoutingTemplateRev( ( (BigDecimal) item[index] ).longValue() );
             }

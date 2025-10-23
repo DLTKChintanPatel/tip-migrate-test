@@ -165,7 +165,7 @@ export class RepairOrderWorkOrdersService {
         },
         {
             "alignment": 'center',
-            "dataField": 'woRoutingTemplate',
+            "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
             "caption":   lang['WO_TEMPLATE_USED']
         },
         {

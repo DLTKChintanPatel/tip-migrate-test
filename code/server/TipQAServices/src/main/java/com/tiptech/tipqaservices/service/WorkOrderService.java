@@ -904,7 +904,7 @@ public class WorkOrderService {
                 if(isNull(routeCode)) {
                     response.setMessage("ROUTE_ASSOCIATED_WITH_ITEM_MASTER_NOT_FOUND");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
-                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
+                } else if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWorkOrderTemplateUsed())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
@@ -1409,8 +1409,8 @@ public class WorkOrderService {
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
-        } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
-            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+        } else if(!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrderTemplateUsed(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps, new String[]{ "GWorkOrderOperStepsPk", "stepSn", "groupId" });

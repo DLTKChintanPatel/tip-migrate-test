@@ -594,7 +594,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
             {

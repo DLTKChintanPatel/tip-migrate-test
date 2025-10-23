@@ -631,7 +631,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
         } else if (this.queryWOTemplateUsed) {
-            this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
+            this.domain.currentWorkOrderData.workOrderTemplateUsed = data.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
         } else {
             if (data.workOrder) {
                 let params: WorkOrderRequestDTO = {
@@ -646,13 +646,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         })
                     } else if (data.workOrder) {
                         let woData = data.workOrder;
-                        this.domain.currentWorkOrderData.woRoutingTemplate = woData.workOrder;
+                        this.domain.currentWorkOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
                         let warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
                         warningMessage = warningMessage.replace("%1%", woData.workOrder);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
-                        this.workOrderData.woRoutingTemplate = woData.workOrder;
+                        this.workOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
                         this.workOrderData.woRoutingTemplateRev = woData.routeRev;
                         this.workOrderData.templateRoutingSeqIdUsed = null;
                         this.workOrderData.templateRouteCodeUsed = "";
@@ -760,7 +760,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                      this.workOrderData.routingRevision = routeCodeRowData.routingRevision;  // TFS-2506375 Obtain Routing Revision from Route Code
                     this.workOrderData.planNumber = routeCodeRowData.planNumber;
                     this.workOrderData.planRevision = routeCodeRowData.planRevision;
-                    this.workOrderData.woRoutingTemplate = "";
+                    this.workOrderData.workOrderTemplateUsed = "";  // TFS-2506375: Renamed from woRoutingTemplate
                     this.workOrderData.woRoutingTemplateRev = null;
                     this.skipSpecificRouting = false;
                     this.domain.recordEdited = true;

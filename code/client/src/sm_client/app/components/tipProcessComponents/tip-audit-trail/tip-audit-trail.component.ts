@@ -49,6 +49,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   auditTrailGridData: any[];
   auditTrailMemoAttach: AuditMemoAttach[][];
   auditTrailModule: string;
+  originalModuleName: string;  // TFS-2506375: Track original module name to differentiate audit trails
   memoAttachModule: string;
   currentResultRemarkMemoText: string;
   customDataParams: AuditTrailCustomDataParams;
@@ -127,6 +128,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.customDataParams = customDataParams;
     this.allAuditTrails = [];
     this.expandedRows = new Map();
+    this.originalModuleName = moduleName;  // TFS-2506375: Store original module name before conversion
     switch(moduleName) {
       case "GT_CAL_RESULT":
         this.auditTrailModule = "GT";
@@ -398,6 +400,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             column.caption = "New Remaining Mechanical Life Minutes";
         } else if (nameObj.dataField === 'roomLifeWarningMinutes') {
             column.caption = "Mechanical Life Warning Minutes";
+        } else if (this.auditTrailModule === 'G' && nameObj.dataField === 'auditTrailRevision') {
+            // TFS-2506375: Different labels for Work Order vs Step Order audit trails
+            if (this.originalModuleName === 'G') {
+                column.caption = "Current Audit Trail Revision";  // Work Order Audit Trail
+            } else if (this.originalModuleName === 'WO_OP') {
+                column.caption = "Audit Trail Revision";  // Step Order / Sub Step Order Audit Trail
+            }
         }
 
         return column;

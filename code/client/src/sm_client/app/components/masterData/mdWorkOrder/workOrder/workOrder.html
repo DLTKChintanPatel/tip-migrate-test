@@ -319,8 +319,8 @@
                 </div>-->
                  <!-- TFS-2506375: Moved 'Work Order Template Used' from Row 4 to Row 1 Column 2 -->
                   <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                      <label for="woRoutingTemplate">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                      <input id='workOrder32' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplate" capitalize="true"
+                      <label for="workOrderTemplateUsed">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
+                      <input id='workOrder32' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.workOrderTemplateUsed" capitalize="true"
                       (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'Template_Name', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:41')" >       
                       <span class="form-control-feedback" [hidden]="viewOnlyState || domain.newRecord" (click)="queryWorkOrderRouting()" style="pointer-events:auto;cursor:pointer;left: calc(100% - 46px)">
                           <i class="fa fa-ellipsis-v"></i>
