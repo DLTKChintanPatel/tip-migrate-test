@@ -400,7 +400,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             column.caption = "New Remaining Mechanical Life Minutes";
         } else if (nameObj.dataField === 'roomLifeWarningMinutes') {
             column.caption = "Mechanical Life Warning Minutes";
-        } else if (this.auditTrailModule === 'G' && nameObj.dataField === 'routeRev') {
+        } else if (this.auditTrailModule === 'G' && nameObj.dataField === 'auditTrailRevision') {
             // TFS-2506375: Different labels for Work Order vs Step Order audit trails
             if (this.originalModuleName === 'G') {
                 column.caption = "Current Audit Trail Revision";  // Work Order Audit Trail
