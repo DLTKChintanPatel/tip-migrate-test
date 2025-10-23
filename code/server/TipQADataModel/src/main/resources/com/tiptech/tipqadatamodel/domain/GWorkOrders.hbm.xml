@@ -140,7 +140,7 @@
         <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
         <property name="routingRevision" type="string">
             <column length="20" name="ROUTING_REVISION">
-                <comment>Routing Revision: The revision of the routing associated with this work order. Database column renamed from MRP_ROUTE_REV to ROUTING_REVISION.</comment>
+                <comment>Routing Revision: The revision of the routing associated with this work order. Previously named MRP_ROUTE_REV.</comment>
             </column>
         </property>
         <property name="woRoutingTemplate" type="string">

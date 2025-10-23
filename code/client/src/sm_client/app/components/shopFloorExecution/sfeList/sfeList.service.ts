@@ -439,18 +439,13 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
-                "caption":   lang["ROUTE_TEMPLATE"],
+                "dataField": 'templateRouteCodeUsed',
+                "caption":   lang["TEMPLATE_ROUTE_CODE_USED"],
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang["ROUTE_TEMPLATE_REV"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteNumberUsed',
-                "caption":   lang["ROUTE_TEMPLATE_NUM"],
+                "dataField": 'routingNumber',
+                "caption":   lang["ROUTING_NUMBER"],
             },
             {
                 "alignment": 'center',
@@ -459,13 +454,8 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang["WO_TEMPLATE_REV"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang["ROUTE_HEADER_REV"],
+                "dataField": 'auditTrailRevision',
+                "caption":   lang["AUDIT_TRAIL_REVISION"],
             },
             {
                 "alignment": 'center',
@@ -484,7 +474,7 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',  
+                "dataField": 'mrpRouteRev',
                 "caption":   lang["MRP_REVISION"],
             },
             {
@@ -592,7 +582,7 @@ export class SfeListService {
                 "dataField": 'nextWorkCenter',
                 "caption":   lang["NEXT_WORK_CENTER"],
             },
-            
+
         ];
         return columns;
     }
@@ -925,18 +915,13 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
-                "caption":   lang["ROUTE_TEMPLATE"],
+                "dataField": 'templateRouteCodeUsed',
+                "caption":   lang["TEMPLATE_ROUTE_CODE_USED"],
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang["ROUTE_TEMPLATE_REV"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteNumberUsed',
-                "caption":   lang["ROUTE_TEMPLATE_NUM"],
+                "dataField": 'routingNumber',
+                "caption":   lang["ROUTING_NUMBER"],
             },
             {
                 "alignment": 'center',
@@ -945,13 +930,8 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang["WO_TEMPLATE_REV"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang["ROUTE_HEADER_REV"],
+                "dataField": 'auditTrailRevision',
+                "caption":   lang["AUDIT_TRAIL_REVISION"],
             },
             {
                 "alignment": 'center',
