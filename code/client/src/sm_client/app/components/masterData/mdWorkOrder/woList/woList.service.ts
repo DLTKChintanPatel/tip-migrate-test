@@ -168,7 +168,7 @@ export class WOListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
             // TFS-2506375: Removed 'Work Order Template Revision' column from List Tab

@@ -59,7 +59,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String templateRouterCodeUsed;
     private Long templateRouteRevUsed;
     private Long templateRouteNumberUsed;
-    private String woRoutingTemplate;
+    private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
     private long auditTrailRevision;
     private String whoModifiedRouting;
@@ -384,12 +384,14 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
-    public String getWoRoutingTemplate () {
-        return woRoutingTemplate;
+    // TFS-2506375: Renamed from getWoRoutingTemplate
+    public String getWorkOrderTemplateUsed () {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoRoutingTemplate ( String woRoutingTemplate ) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    // TFS-2506375: Renamed from setWoRoutingTemplate
+    public void setWorkOrderTemplateUsed ( String workOrderTemplateUsed ) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public Long getWoRoutingTemplateRev () {

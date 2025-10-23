@@ -146,8 +146,11 @@
                 <comment>Routing Revision: The revision of the routing associated with this work order. Database columc renamed from MRP_ROUTE_REV to ROUTING_REVISION.</comment>
             </column>
         </property>
-        <property name="woRoutingTemplate" type="string">
-            <column length="50" name="WO_ROUTING_TEMPLATE"/>
+        <!-- TFS-2506375: Renamed property from woRoutingTemplate to workOrderTemplateUsed, and column from WO_ROUTING_TEMPLATE to WORK_ORDER_TEMPLATE_USED -->
+        <property name="workOrderTemplateUsed" type="string">
+            <column length="50" name="WORK_ORDER_TEMPLATE_USED">
+                <comment>Work Order Template Used: The routing template code that was used to create this work order's routing.</comment>
+            </column>
         </property>
         <property name="woRoutingTemplateRev" type="java.lang.Long">
             <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>

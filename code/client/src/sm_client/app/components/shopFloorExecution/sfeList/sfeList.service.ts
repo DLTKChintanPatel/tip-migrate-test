@@ -454,7 +454,7 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang["WO_TEMPLATE"],
             },
             {
@@ -940,7 +940,7 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang["WO_TEMPLATE"],
             },
             {
