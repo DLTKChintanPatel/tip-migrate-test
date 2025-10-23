@@ -1138,11 +1138,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setWhoModifiedRouting(whoModified);
             workOrder.setDateModifiedRouting(now);
-            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
             workOrder.setHoldStepOrder(null);
             workOrder.setHoldStepOrderSub(null);
-            item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            item.setRevision(String.valueOf(workOrder.getAuditTrailRevision()));
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
             copyProperties(workOrder, gWorkOrdersAudit);
@@ -1150,7 +1150,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(), 
                     businessUnitList, 
-                    workOrder.getRouteRev(),
+                    workOrder.getAuditTrailRevision(),
                     true);
             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                 gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
@@ -1160,7 +1160,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                     gWorkOrderOperationStepses.forEach(element -> {
                             element.setPlanApprovalStatus("APPROVED");
-                            element.setRouteRev(workOrder.getRouteRev());
+                            element.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                             element.setDateModifiedStep(workOrder.getDateModifiedRouting());
                             element.setWhoModifiedStep(workOrder.getWhoModifiedRouting());
                         }
@@ -1275,13 +1275,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GWorkOrders gWorkOrders = querySingle(session, GWorkOrders.class, conditions);
-        long routeRev = gWorkOrders.getRouteRev();
+        long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
 
         try {
             gWorkOrders.setPlanApprovalStatus("WAITING");
             gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
-            gWorkOrders.setRouteRev(routeRev + 1);
+            gWorkOrders.setAuditTrailRevision(auditTrailRevision + 1);
             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
@@ -1310,12 +1310,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GWorkOrders gWorkOrders = querySingle(session, GWorkOrders.class, conditions);
-        long routeRev = gWorkOrders.getRouteRev();
+        long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
 
         gWorkOrders.setPlanApprovalStatus("NEW");
         gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrders.setWhoModifiedRouting(loginId);
-        gWorkOrders.setRouteRev(routeRev + 1);
+        gWorkOrders.setAuditTrailRevision(auditTrailRevision + 1);
         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1L);
         gWorkOrders.setPlanningApprovalType(planningApprovalType);
         GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
@@ -1325,7 +1325,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrders.getWorkOrder(),
                 businessUnitList,
-                gWorkOrders.getRouteRev(),
+                gWorkOrders.getAuditTrailRevision(),
                 true);
         if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
@@ -1335,7 +1335,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
                 gWorkOrderOperationStepses.forEach(element -> {
                             element.setPlanApprovalStatus("NEW");
-                            element.setRouteRev(gWorkOrders.getRouteRev());
+                            element.setAuditTrailRevision(gWorkOrders.getAuditTrailRevision());
                             element.setDateModifiedStep(gWorkOrders.getDateModifiedRouting());
                             element.setWhoModifiedStep(gWorkOrders.getWhoModifiedRouting());
                         }
@@ -2174,7 +2174,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             childWO.setWhoModifiedRouting(loginId);
             childWO.setPlanApprovalStatus(approvalStatus);
             childWO.setPlanningApprovalType(planApprovalType);
-            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
             childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
             GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
             copyProperties(childWO, workOrderAudit);

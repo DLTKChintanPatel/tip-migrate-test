@@ -574,7 +574,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             index++;
             if ( item[index] != null ) {
-                dto.setRouteRev( ( (BigDecimal) item[index] ).longValue() );
+                dto.setAuditTrailRevision( ( (BigDecimal) item[index] ).longValue() );
             }
             index++;
             dto.setWhoModifiedRouting( (String) item[index++] );
@@ -884,7 +884,7 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setTemplateRoutingSeqIdUsed( ( (BigDecimal) item[41] ).longValue() );
             }
             if ( item[42] != null ) {
-                dto.setRouteRev( ( (BigDecimal) item[42] ).longValue() );
+                dto.setAuditTrailRevision( ( (BigDecimal) item[42] ).longValue() );
             }
             dto.setRStatus( (String) item[43] );
             if ( item[44] != null ) {
@@ -3153,8 +3153,8 @@ public class ShopFloorDAO extends BaseDAO {
                 workOrderDao.getGWorkOrder(session, operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit())
                 : workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = session != null ?
-                workOrderOperationStepsDao.getWOOperationStepsRecord(session, operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit())
-                : workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
+                workOrderOperationStepsDao.getWOOperationStepsRecord(session, operationStepsReq.getWorkOrder(), operationStepsReq.getAuditTrailRevision(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit())
+                : workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getAuditTrailRevision(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
         if("T".equals(steps.getFromHost())) {
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SFE");
@@ -4604,7 +4604,7 @@ public class ShopFloorDAO extends BaseDAO {
             it++;
             sfeWorkOrder.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
             it++;
-            sfeWorkOrder.setRouteRev((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            sfeWorkOrder.setAuditTrailRevision((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             if(hasOperationStepRelatedConditions) {
                 it++;
                 sfeWorkOrder.setGWorkOrderOperStepsPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);

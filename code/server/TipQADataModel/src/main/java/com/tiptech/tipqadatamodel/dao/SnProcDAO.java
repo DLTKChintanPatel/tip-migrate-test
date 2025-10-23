@@ -474,7 +474,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         StringBuilder sb = new StringBuilder( 300 );
-        sb.append( "select ROUTE_REV from G_WORK_ORDERS " );
+        sb.append( "select AUDIT_TRAIL_REVISION from G_WORK_ORDERS " );
         sb.append( " where (WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) " );
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "WORK_ORDER", workOrder );
@@ -1121,7 +1121,7 @@ public class SnProcDAO extends BaseDAO {
         GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
         List<GWorkOrderOperationSteps> stepList = null;
         if(wo != null) {
-            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev(), Arrays.asList("W", "S"), true);
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getAuditTrailRevision(), Arrays.asList("W", "S"), true);
         }
         GWorkOrderOperationSteps nextStep = null;
         if(stepList != null && !stepList.isEmpty()) {
