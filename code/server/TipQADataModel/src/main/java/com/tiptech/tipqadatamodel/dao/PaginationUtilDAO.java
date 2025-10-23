@@ -495,25 +495,6 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     /**
-     * Check if the filter JSON contains filtering for a specific special field
-     */
-    private boolean isSpecialFieldFilter(JsonNode node, String fieldName) {
-        if (node.isArray() && node.size() >= 3) {
-            // Simple filter: ["fieldName", "contains", "value"]
-            String nodeFieldName = node.get(0).asText();
-            return fieldName.equals(nodeFieldName);
-        } else if (node.isArray() && node.size() > 0) {
-            // Complex filter with AND/OR operations
-            for (JsonNode child : node) {
-                if (isSpecialFieldFilter(child, fieldName)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
      * Generate SQL filter for inspStatus field based on business logic
      */
     private String generateInspStatusFilter(JsonNode filterNode) {
@@ -612,30 +593,6 @@ public class PaginationUtilDAO extends BaseDAO {
                 return "LOWER(" + columnName + ") = LOWER(:" + paramName + ")";
             default:
                 return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
-        }
-    }
-
-    /**
-     * Generate LIKE filter for a specific column (simple version without parameter binding for special cases)
-     * Note: This is safe because the columnName is hardcoded and value is properly escaped
-     */
-    private String generateSimpleLikeFilter(String columnName, String operator, String value) {
-        // Escape single quotes and Hibernate brace characters to prevent SQL injection and parsing errors
-        String escapedValue = value.replace("'", "''")
-                                   .replace("{", "\\{")
-                                   .replace("}", "\\}");
-        
-        switch (operator.toLowerCase()) {
-            case "contains":
-                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "%')";
-            case "startswith":
-                return "LOWER(" + columnName + ") LIKE LOWER('" + escapedValue + "%')";
-            case "endswith":
-                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "')";
-            case "=":
-                return "LOWER(" + columnName + ") = LOWER('" + escapedValue + "')";
-            default:
-                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "%')";
         }
     }
 
