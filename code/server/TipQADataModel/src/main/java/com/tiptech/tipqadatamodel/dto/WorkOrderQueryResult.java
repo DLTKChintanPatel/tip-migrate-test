@@ -67,7 +67,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModifiedRouting;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private String routingFromHost;
     private String acctClassCode;
     private BigDecimal totalIncurredCost;
@@ -403,12 +403,12 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.dateModifiedRouting = dateModifiedRouting;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getRoutingFromHost() {
@@ -862,7 +862,7 @@ public class WorkOrderQueryResult extends BaseDTO{
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", routingFromHost='" + routingFromHost + '\'' +
                 ", acctClassCode='" + acctClassCode + '\'' +
                 ", totalIncurredCost=" + totalIncurredCost +
