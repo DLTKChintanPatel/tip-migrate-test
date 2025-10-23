@@ -61,7 +61,7 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String workSupervisor;
     // private String mrpRouteRev;
     private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
-    private String woRoutingTemplate;
+    private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
     @JsonSerialize(using=UTCDateSerializer.class)
@@ -371,12 +371,14 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.routingRevision = routingRevision;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    // TFS-2506375: Renamed from getWoRoutingTemplate
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    // TFS-2506375: Renamed from setWoRoutingTemplate
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public Long getWoRoutingTemplateRev() {
@@ -858,7 +860,7 @@ public class WorkOrderQueryResult extends BaseDTO{
                 ", workSupervisor='" + workSupervisor + '\'' +
                 // ", mrpRouteRev='" + mrpRouteRev + '\'' +
                 ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: Renamed from mrpRouteRev
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +  // TFS-2506375: Renamed from woRoutingTemplate
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +

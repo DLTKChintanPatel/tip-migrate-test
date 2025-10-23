@@ -494,7 +494,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "mrpRouteRev":             this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
             "routeReleased":           this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
             "routingFromHost":         this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
-            "woRoutingTemplate":       this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
+            "workOrderTemplateUsed":   this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,  // TFS-2506375: Renamed from woRoutingTemplate
             "woRoutingTemplateRev":    this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType":               this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
             "changeEventParent":       this.isNullOrUndefined(this.domain.queryData.changeEventParent) ? null : (this.domain.queryData.changeEventParent ? "T" : "F"),

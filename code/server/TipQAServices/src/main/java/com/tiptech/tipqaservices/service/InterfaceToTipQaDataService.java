@@ -3942,10 +3942,10 @@ public class InterfaceToTipQaDataService {
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
-        } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+        } else if (!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
             logger.debug("MFGDEBUG =>The WO did not have Template Route Code SET ");
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(
-                    workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits,
+                    workOrder.getWorkOrderTemplateUsed(), workOrder.getBusinessUnit(), businessUnits,
                     workOrder.getWoRoutingTemplateRev());
             logger.debug("MFGDEBUG =>Associating these WO Operation Steps to the WO " + woOpStepRelList);
             for (WoOpStepResultDTO opSp : woOpStepRelList) {

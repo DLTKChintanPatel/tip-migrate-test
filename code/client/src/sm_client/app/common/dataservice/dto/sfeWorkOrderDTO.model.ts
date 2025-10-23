@@ -31,7 +31,7 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
     templateRouteNumberUsed?: number;
-    woRoutingTemplate?: string;
+    workOrderTemplateUsed?: string;  // TFS-2506375: Renamed from woRoutingTemplate
     woRoutingTemplateRev?: number;
     routeRev?: number;
     whoModifiedRouting?: string;

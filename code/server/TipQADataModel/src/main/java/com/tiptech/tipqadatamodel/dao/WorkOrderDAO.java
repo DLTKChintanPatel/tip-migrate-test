@@ -68,7 +68,7 @@ public class WorkOrderDAO extends BaseDAO {
         actualCost(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ACTUAL_COST", "dataType", "number")),
         workSupervisor(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_SUPERVISOR", "dataType", "string")),
         routingRevision(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTING_REVISION", "dataType", "string")),
-        woRoutingTemplate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_ROUTING_TEMPLATE", "dataType", "string")),
+        workOrderTemplateUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_ORDER_TEMPLATE_USED", "dataType", "string")),
         woRoutingTemplateRev(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WO_ROUTING_TEMPLATE_REV", "dataType", "number")),
         whoModifiedRouting(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WHO_MODIFIED_ROUTING", "dataType", "string")),
         dateModifiedRouting(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "DATE_MODIFIED_ROUTING", "dataType", "date")),
@@ -1974,7 +1974,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.ACTUAL_COST, \n ");
         sb.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n ");
         sb.append("G_WORK_ORDERS.ROUTING_REVISION, \n ");
-        sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n ");
         sb.append("G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n ");
         sb.append("G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n ");
@@ -2114,10 +2114,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( (( req.getProject().contains("%") || req.getProject().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :project \n ");
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE ");
-            sb.append( (( req.getWoRoutingTemplate().contains("%") || req.getWoRoutingTemplate().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
-            sb.append(" :woRoutingTemplate \n ");
+        if ( !isNullorEmpty( req.getWorkOrderTemplateUsed() ) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED ");
+            sb.append( (( req.getWorkOrderTemplateUsed().contains("%") || req.getWorkOrderTemplateUsed().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :workOrderTemplateUsed \n ");
         }
         if ( req.getWoRoutingTemplateRev() != null ) {
             sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV = :woRoutingTemplateRev ");
@@ -2406,8 +2406,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNullorEmpty(req.getProject())) {
             query.setParameter("project", req.getProject());
         }
-        if (!isNullorEmpty(req.getWoRoutingTemplate())) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if (!isNullorEmpty(req.getWorkOrderTemplateUsed())) {
+            query.setParameter("workOrderTemplateUsed", req.getWorkOrderTemplateUsed());
         }
         if (!isNull(req.getSchCompleteDateFrom())) {
             query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
@@ -2443,8 +2443,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNull(req.getDateReleasedTo())) {
             query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if ( !isNullorEmpty( req.getWorkOrderTemplateUsed() ) ) {
+            query.setParameter("workOrderTemplateUsed", req.getWorkOrderTemplateUsed());
         }
         if ( req.getWoRoutingTemplateRev() != null ) {
             query.setParameter("woRoutingTemplateRev", req.getWoRoutingTemplateRev());
@@ -2629,7 +2629,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setActualCost(((BigDecimal) element[25]));
             record.setWorkSupervisor((String) element[26]);
             record.setRoutingRevision((String) element[27]);  // TFS-2506375
-            record.setWoRoutingTemplate((String) element[28]);
+            record.setWorkOrderTemplateUsed((String) element[28]);
             record.setWoRoutingTemplateRev((element[29] != null) ? ((BigDecimal) element[29]).longValue() : 0);
             record.setWhoModifiedRouting((String) element[30]);
             record.setDateModifiedRouting((element[31] != null) ? (Date) element[31] : null);
@@ -2775,7 +2775,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.ACTUAL_COST, \n ");
         sb.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n ");
         sb.append("G_WORK_ORDERS.ROUTING_REVISION, \n ");
-        sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED, \n ");
         sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n ");
         sb.append("G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n ");
         sb.append("G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n ");
@@ -2915,10 +2915,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append( (( req.getProject().contains("%") || req.getProject().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
             sb.append(" :project \n ");
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE ");
-            sb.append( (( req.getWoRoutingTemplate().contains("%") || req.getWoRoutingTemplate().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
-            sb.append(" :woRoutingTemplate \n ");
+        if ( !isNullorEmpty( req.getWorkOrderTemplateUsed() ) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED ");
+            sb.append( (( req.getWorkOrderTemplateUsed().contains("%") || req.getWorkOrderTemplateUsed().contains("_")) && !ignorWildCard ) ? "LIKE" : "=" );
+            sb.append(" :workOrderTemplateUsed \n ");
         }
         if ( req.getWoRoutingTemplateRev() != null ) {
             sb.append("AND G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV = :woRoutingTemplateRev ");
@@ -3250,8 +3250,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNullorEmpty(req.getProject())) {
             query.setParameter("project", req.getProject());
         }
-        if (!isNullorEmpty(req.getWoRoutingTemplate())) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if (!isNullorEmpty(req.getWorkOrderTemplateUsed())) {
+            query.setParameter("workOrderTemplateUsed", req.getWorkOrderTemplateUsed());
         }
         if (!isNull(req.getSchCompleteDateFrom())) {
             query.setParameter("schCompleteDateFrom", req.getSchCompleteDateFrom());
@@ -3287,8 +3287,8 @@ public class WorkOrderDAO extends BaseDAO {
         if (!isNull(req.getDateReleasedTo())) {
             query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
         }
-        if ( !isNullorEmpty( req.getWoRoutingTemplate() ) ) {
-            query.setParameter("woRoutingTemplate", req.getWoRoutingTemplate());
+        if ( !isNullorEmpty( req.getWorkOrderTemplateUsed() ) ) {
+            query.setParameter("workOrderTemplateUsed", req.getWorkOrderTemplateUsed());
         }
         if ( req.getWoRoutingTemplateRev() != null ) {
             query.setParameter("woRoutingTemplateRev", req.getWoRoutingTemplateRev());
@@ -3475,7 +3475,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setActualCost(((BigDecimal) element[25]));
             record.setWorkSupervisor((String) element[26]);
             record.setRoutingRevision((String) element[27]);  // TFS-2506375
-            record.setWoRoutingTemplate((String) element[28]);
+            record.setWorkOrderTemplateUsed((String) element[28]);
             record.setWoRoutingTemplateRev((element[29] != null) ? ((BigDecimal) element[29]).longValue() : 0);
             record.setWhoModifiedRouting((String) element[30]);
             record.setDateModifiedRouting((element[31] != null) ? (Date) element[31] : null);
