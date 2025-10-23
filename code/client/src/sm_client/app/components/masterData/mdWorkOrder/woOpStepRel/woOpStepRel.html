@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-3 col-lg-3">
             <label for="mdRoutingNum">{{vari[0].CURR_AUDIT_TRAIL_REVISION}}</label>  <!-- TFS-2506375: Re-labeled from "Current Routing Header Revision" to "Current Audit Trail Revision" -->
-            <input id='woOpStepRel1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.routeRev" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_AUDIT_TRAIL_REVISION, 'Route_Revision')">
+            <input id='woOpStepRel1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.auditTrailRevision" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision')">
         </div>
         <div class="col-sm-12 col-md-3 col-lg-3">
             <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>

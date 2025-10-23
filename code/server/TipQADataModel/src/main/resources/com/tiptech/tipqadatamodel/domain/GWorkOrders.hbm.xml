@@ -155,9 +155,10 @@
         <property name="dateModifiedRouting" type="timestamp">
             <column length="7" name="DATE_MODIFIED_ROUTING"/>
         </property>
-        <property name="routeRev" type="java.lang.Long">
-            <column name="ROUTE_REV" precision="10" scale="0">
-                <comment>Route Revision: Routing Revision for that part number.</comment>
+        <!-- TFS-2506375: Renamed property from routeRev to auditTrailRevision, and column from ROUTE_REV to AUDIT_TRAIL_REVISION -->
+        <property name="auditTrailRevision" type="java.lang.Long">
+            <column name="AUDIT_TRAIL_REVISION" precision="10" scale="0">
+                <comment>Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.</comment>
             </column>
         </property>
         <property name="routingFromHost" type="string">

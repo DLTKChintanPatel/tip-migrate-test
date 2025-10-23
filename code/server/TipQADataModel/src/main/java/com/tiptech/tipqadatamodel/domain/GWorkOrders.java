@@ -67,7 +67,7 @@ public class GWorkOrders  extends DomainBase {
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModifiedRouting;
-    private Long routeRev;
+    private Long auditTrailRevision;  // TFS-2506375: Renamed from routeRev
     private String routingFromHost;
     private String acctClassCode;
     private BigDecimal totalIncurredCost;
@@ -139,7 +139,7 @@ public class GWorkOrders  extends DomainBase {
         this.templateRouteNumberUsed = templateRouteNumberUsed;
         setDefaultValues();
     }
-    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String routingRevision, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long routeRev, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
+    public GWorkOrders(long GWorkOrdersPk, String workOrder, String partNumber, String subjobNum, Date adddate, Date jobdate, String project, BigDecimal orderQty, String partRevision, String planner, String RStatus, Date schCompleteDate, String templateRouteCodeUsed, Long templateRouteRevUsed, String customerId, Long woPriority, BigDecimal woOffset, String snPattern, String businessUnit, BigDecimal partStdCost, String workOrderType, Date configEffDate, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, BigDecimal actualCost, String workSupervisor, String routingRevision, String woRoutingTemplate, Long woRoutingTemplateRev, String whoModifiedRouting, Date dateModifiedRouting, Long auditTrailRevision, String routingFromHost, String acctClassCode, BigDecimal totalIncurredCost, String repairNumber, String hostMrpType, String hostOrganization, Date hostLastImportDate, long workOrderNoteMtsn, long attachmentGrp, String workOrderStatus, String routeType, String routeReleased, long templateRouteNumberUsed, String contract, String factoryCode, Long templateRoutingSeqIdUsed, String warehouse, String completionSubinventory) {
        this.GWorkOrdersPk = GWorkOrdersPk;
        this.workOrder = workOrder;
        this.partNumber = partNumber;
@@ -173,7 +173,7 @@ public class GWorkOrders  extends DomainBase {
        this.woRoutingTemplateRev = woRoutingTemplateRev;
        this.whoModifiedRouting = whoModifiedRouting;
        this.dateModifiedRouting = dateModifiedRouting;
-       this.routeRev = routeRev;
+       this.auditTrailRevision = auditTrailRevision;  // TFS-2506375: Map to new field name
        this.routingFromHost = routingFromHost;
        this.acctClassCode = acctClassCode;
        this.totalIncurredCost = totalIncurredCost;
@@ -431,12 +431,12 @@ public class GWorkOrders  extends DomainBase {
     public void setDateModifiedRouting(Date dateModifiedRouting) {
         this.dateModifiedRouting = dateModifiedRouting;
     }
-    public Long getRouteRev() {
-        return this.routeRev;
+    public Long getAuditTrailRevision() {
+        return this.auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     public String getRoutingFromHost() {
         return this.routingFromHost;
@@ -801,7 +801,7 @@ public class GWorkOrders  extends DomainBase {
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", whoModifiedRouting='" + whoModifiedRouting + '\'' +
                 ", dateModifiedRouting=" + dateModifiedRouting +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", routingFromHost='" + routingFromHost + '\'' +
                 ", acctClassCode='" + acctClassCode + '\'' +
                 ", totalIncurredCost=" + totalIncurredCost +
