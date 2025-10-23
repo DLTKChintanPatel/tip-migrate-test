@@ -33,6 +33,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
@@ -49,7 +51,9 @@ let inputElem = null;
         OperationFindFormComponent,
         ProcessFindFormComponent,
         CustomerFindFormComponent,
-        PartNumberFindFormComponent
+        PartNumberFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
     ]
 })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{

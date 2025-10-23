@@ -6,7 +6,7 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a routerLink="/app/ip-common-criteria/ip-common-criteria-query">{{vari[0].COMMON_CRITERIA}}</a>
+            <a routerLink="/app/ipcommoncriteria/ipcommoncriteriaquery">{{vari[0].COMMON_CRITERIA}}</a>
         </li>
     </ul>
 </div>
@@ -75,26 +75,26 @@
 <div>
 <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipTypes" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="iptype" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" routerLink="/app/ip-common-criteria/ip-common-criteria-query"
+            <li id="ipTypes" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
+                <a id="iptype" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipcommoncriteria/ipcommoncriteriaquery']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].QUERY}}
                     </a>
             </li>
-            <li id="ipListing" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="iplist" attr.title={{vari[0].LISTING}} class="inner_tab wrap-lablel" routerLink="/app/ip-common-criteria/ip-common-criteria-list"
+            <li id="ipListing" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
+                <a id="iplist" attr.title={{vari[0].LISTING}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipcommoncriteria/ipcommoncriterialist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LIST}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="ipIdent" attr.title={{vari[0].COMMON_CRITERIA}} class="inner_tab wrap-lablel" routerLink="/app/ip-common-criteria/ip-common-criteria-detail"
+            <li id="ipIdentification" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
+                <a id="ipIdent" attr.title={{vari[0].COMMON_CRITERIA}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipcommoncriteria/ipcommoncriteriadetail']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].COMMON_CRITERIA}}
                     </a>
             </li>
-            <li id="ipInspection" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="ipInspect" attr.title={{vari[0].REVIEW_APPROVAL}} class="inner_tab wrap-lablel" routerLink="/app/ip-common-criteria/ip-common-criteria-review"
+            <li id="ipInspection" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
+                <a id="ipInspect" attr.title={{vari[0].REVIEW_APPROVAL}} class="inner_tab wrap-lablel" [routerLink]="['/app/ipcommoncriteria/ipcommoncriteriareview']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].REVIEW_APPROVAL}}
                     </a>

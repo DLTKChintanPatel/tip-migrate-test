@@ -3102,6 +3102,33 @@ export const routes: Routes = [
       //   loadComponent: () => import('./components/ipInspectAdministration/ipInspectAdministration.component').then(m => m.IpInspectAdministrationComponent)
       // }, // Component not found - commented out
       {
+        path: 'ipcommoncriteria',
+        loadComponent: () => import('./components/codeMaintenance/ipCommonCriteria/ipCommonCriteria.component').then(m => m.IpCommonCriteria),
+        children: [
+          {
+            path: '',
+            redirectTo: 'ipcommoncriteriaquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'ipcommoncriteriaquery',
+            loadComponent: () => import('./components/codeMaintenance/ipCommonCriteria/ipCommonCriteriaQuery/ipCommonCriteriaQuery.component').then(m => m.IpCommonCriteriaQuery)
+          },
+          {
+            path: 'ipcommoncriterialist',
+            loadComponent: () => import('./components/codeMaintenance/ipCommonCriteria/ipCommonCriteriaList/ipCommonCriteriaList.component').then(m => m.IpCommonCriterialist)
+          },
+          {
+            path: 'ipcommoncriteriadetail',
+            loadComponent: () => import('./components/codeMaintenance/ipCommonCriteria/ipCommonCriteriaDetail/ipCommonCriteriaDetail.component').then(m => m.IpCommonCriteriaDetail)
+          },
+          {
+            path: 'ipcommoncriteriareview',
+            loadComponent: () => import('./components/codeMaintenance/ipCommonCriteria/ipCommonCriteriaReview/ipCommonCriteriaReview.component').then(m => m.IpCommonCriteriaReview)
+          }
+        ]
+      },
+      {
         path: 'firstpassyield',
         loadComponent: () => import('./components/ipInspect/ipReport/firstPassYield/firstPassYield.component').then(m => m.FirstPassYield)
       },

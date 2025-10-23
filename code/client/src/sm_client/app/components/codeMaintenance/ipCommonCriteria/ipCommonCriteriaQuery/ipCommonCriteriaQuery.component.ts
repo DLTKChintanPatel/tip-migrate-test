@@ -26,6 +26,7 @@ import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ip-common-criteria-query',
@@ -35,7 +36,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        DefectLocationFindFormComponent,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        CriteriaClassCodeFindFormComponent,
+        CapitalizeDirective
     ]
 })
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
@@ -113,7 +120,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.router.navigate([this.convertStateToRoute('app.ipcommoncriteria.ipcommoncriterialist')]);
+                this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
             }
         } );
     }

@@ -37,7 +37,10 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
         GridComponent,
         FormsModule,
         MassUpdateWorkOrderComponent,
-        DxTextBoxModule
+        DxTextBoxModule,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

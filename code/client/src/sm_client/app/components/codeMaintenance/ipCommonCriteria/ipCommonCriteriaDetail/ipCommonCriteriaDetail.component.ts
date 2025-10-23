@@ -40,6 +40,7 @@ import { ExtendedIpCommCrit } from "src/sm_client/app/common/dataservice/domain/
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ip-common-criteria-detail',
@@ -51,7 +52,11 @@ import { Router } from '@angular/router';
         DxHtmlEditorModule,
         DxCheckBoxModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        TipInfoDrilldownComponent,
+        CapitalizeDirective
     ]
 })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {

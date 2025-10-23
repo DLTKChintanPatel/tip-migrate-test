@@ -9,6 +9,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ip-common-criteria',
@@ -17,7 +18,8 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective
     ]
 })
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {

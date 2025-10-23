@@ -178,7 +178,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.displayToleranceWarning = false;
         this.ipCommonCriteriaDomain.isReactivating = false;
         this.ipCommonCriteriaDomain.dispatchEvent( 'CREATE_NEW_CRIT' );
-        this.router.navigate([this.convertStateToRoute('app.ipcommoncriteria.ipcommoncriteriadetail')]);
+        this.navigate(['/app/ipcommoncriteria/ipcommoncriteriadetail'], {});
     }
 
     deleteRecord () {
@@ -217,7 +217,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.ipCommonCriteriaDomain.modifiedCritRecord = {};
                     self.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.router.navigate([this.convertStateToRoute('app.ipcommoncriteria.ipcommoncriterialist')]);
+                    this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
                 }
             } );
         }
