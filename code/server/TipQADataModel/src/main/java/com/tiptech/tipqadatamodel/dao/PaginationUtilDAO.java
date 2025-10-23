@@ -470,27 +470,34 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     /**
-     * Handle GT Process module-specific complex fields like inspStatus and procedureCodeToDisplay
+     * Handle GT Process special fields returning ParameterizedFilter.
+     * Returns both the SQL filter string and parameter bindings for special fields like
+     * inspStatus and procedureCodeToDisplay.
+     *
      * @param filterOption JSON filter string from DevExtreme
-     * @return SQL filter string if handled, null if should use standard processing
+     * @return ParameterizedFilter containing filter string and parameter bindings, or null if not a special field
      */
-    public String handleGtProcessSpecialFields(String filterOption) {
+    public ParameterizedFilter handleGtProcessSpecialFields(String filterOption) {
         try {
             JsonNode rootNode = objectMapper.readTree(filterOption);
-            // Only handle simple special field filters, let complex filters use standard processing
+
             if (rootNode.isArray() && rootNode.size() == 3) {
                 String fieldName = rootNode.get(0).asText();
                 if ("inspStatus".equals(fieldName)) {
-                    return generateInspStatusFilter(rootNode);
+                    String filterString = generateInspStatusFilter(rootNode);
+                    return new ParameterizedFilter(filterString, new HashMap<>());
                 } else if ("procedureCodeToDisplay".equals(fieldName)) {
-                    return generateProcedureCodeFilter(rootNode);
+                    Map<String, Object> parameters = new HashMap<>();
+                    int[] paramCounter = {0};
+                    String filterString = generateProcedureCodeFilter(rootNode, parameters, paramCounter);
+                    return new ParameterizedFilter(filterString, parameters);
                 }
             }
-            // For complex filters, return null so standard processing handles all fields
             return null;
+
         } catch (Exception e) {
             logger.error("Error handling GT Process special fields: " + e.getMessage(), e);
-            return null; // Use standard processing
+            return null;
         }
     }
 
@@ -529,7 +536,7 @@ public class PaginationUtilDAO extends BaseDAO {
      * Generate SQL filter for procedureCodeToDisplay field
      * Business Logic: Maps to either crCommRefNum (PM) or commRefNum (Calibration) based on context
      */
-    private String generateProcedureCodeFilter(JsonNode filterNode) {
+    private String generateProcedureCodeFilter(JsonNode filterNode, Map<String, Object> parameters, int[] paramCounter) {
         if (filterNode.isArray() && filterNode.size() >= 3) {
             String fieldName = filterNode.get(0).asText();
             String operator = filterNode.get(1).asText();
@@ -537,63 +544,20 @@ public class PaginationUtilDAO extends BaseDAO {
 
             if ("procedureCodeToDisplay".equals(fieldName)) {
                 logger.info("Processing procedureCodeToDisplay filter with value: " + value);
-                
-                // Use parameter binding to avoid Hibernate brace interpretation issues
-                String paramName1 = addParameterToCurrentThread(value, operator);
-                String paramName2 = addParameterToCurrentThread(value, operator);
-                
-                // Generate parameter-based filter conditions
-                String pmCommRefFilter = generateParameterBasedLikeFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
-                String calCommRefFilter = generateParameterBasedLikeFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
-                
+
+                // Register two bound parameters (one for each column we're searching)
+                String paramName1 = registerBoundFilterParameter(value, operator, parameters, paramCounter);
+                String paramName2 = registerBoundFilterParameter(value, operator, parameters, paramCounter);
+
+                // Generate parameterized filter conditions for both columns
+                String pmCommRefFilter = buildParameterizedColumnFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
+                String calCommRefFilter = buildParameterizedColumnFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
+
                 // Return OR condition to search both fields
                 return "(" + pmCommRefFilter + " OR " + calCommRefFilter + ")";
             }
         }
         return null;
-    }
-
-    /**
-     * Add parameter to ThreadLocal storage and return parameter name
-     */
-    private String addParameterToCurrentThread(String value, String operator) {
-        Map<String, Object> parameters = parameterBindingFilterParameters.get();
-        Integer counter = parameterBindingCounter.get();
-        
-        String paramName = "param" + (counter + 1);
-        parameterBindingCounter.set(counter + 1);
-        
-        // Format value based on operator
-        String paramValue;
-        switch (operator.toLowerCase()) {
-            case "contains":
-                paramValue = "%" + value + "%";
-                break;
-            case "startswith":
-                paramValue = value + "%";
-                break;
-            case "endswith":
-                paramValue = "%" + value;
-                break;
-            default:
-                paramValue = value;
-                break;
-        }
-        
-        parameters.put(paramName, paramValue);
-        return paramName;
-    }
-
-    /**
-     * Generate parameter-based LIKE filter
-     */
-    private String generateParameterBasedLikeFilter(String columnName, String operator, String paramName) {
-        switch (operator.toLowerCase()) {
-            case "=":
-                return "LOWER(" + columnName + ") = LOWER(:" + paramName + ")";
-            default:
-                return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
-        }
     }
 
     private Pair<String, List<String>> getTableAndColumnsNameForFiltering(final Map<String, String> mappedColumn) {
@@ -1042,41 +1006,6 @@ public class PaginationUtilDAO extends BaseDAO {
         }
     }
 
-    /**
-     * Handle GT Process special fields returning ParameterizedFilter.
-     * Returns both the SQL filter string and parameter bindings for special fields like
-     * inspStatus and procedureCodeToDisplay.
-     *
-     * @param filterOption JSON filter string from DevExtreme
-     * @return ParameterizedFilter containing filter string and parameter bindings, or null if not a special field
-     */
-    public ParameterizedFilter handleGtProcessSpecialFieldsWithParams(String filterOption) {
-        try {
-            JsonNode rootNode = objectMapper.readTree(filterOption);
-
-            // Only handle simple special field filters (not complex filters with AND/OR)
-            if (rootNode.isArray() && rootNode.size() == 3) {
-                String fieldName = rootNode.get(0).asText();
-
-                if ("inspStatus".equals(fieldName)) {
-                    String filterString = generateInspStatusFilter(rootNode);
-                    return new ParameterizedFilter(filterString, new HashMap<>());
-
-                } else if ("procedureCodeToDisplay".equals(fieldName)) {
-                    Map<String, Object> parameters = new HashMap<>();
-                    int[] paramCounter = {0};
-                    String filterString = generateProcedureCodeFilterWithParams(rootNode, parameters, paramCounter);
-                    return new ParameterizedFilter(filterString, parameters);
-                }
-            }
-            return null;
-
-        } catch (Exception e) {
-            logger.error("Error handling GT Process special fields: " + e.getMessage(), e);
-            return null;
-        }
-    }
-
     private String parseFilterOptionsWithParameters(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping,
                                                     Map<String, Object> parameters, int[] paramCounter) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
@@ -1170,30 +1099,6 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = ":" + paramName;
         }
         return filterValue;
-    }
-
-    private String generateProcedureCodeFilterWithParams(JsonNode filterNode, Map<String, Object> parameters, int[] paramCounter) {
-        if (filterNode.isArray() && filterNode.size() >= 3) {
-            String fieldName = filterNode.get(0).asText();
-            String operator = filterNode.get(1).asText();
-            String value = filterNode.get(2).asText();
-
-            if ("procedureCodeToDisplay".equals(fieldName)) {
-                logger.info("Processing procedureCodeToDisplay filter with value: " + value);
-
-                // Register two bound parameters (one for each column we're searching)
-                String paramName1 = registerBoundFilterParameter(value, operator, parameters, paramCounter);
-                String paramName2 = registerBoundFilterParameter(value, operator, parameters, paramCounter);
-
-                // Generate parameterized filter conditions for both columns
-                String pmCommRefFilter = buildParameterizedColumnFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
-                String calCommRefFilter = buildParameterizedColumnFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
-
-                // Return OR condition to search both fields
-                return "(" + pmCommRefFilter + " OR " + calCommRefFilter + ")";
-            }
-        }
-        return null;
     }
 
     private String registerBoundFilterParameter(String value, String operator, Map<String, Object> parameters, int[] paramCounter) {

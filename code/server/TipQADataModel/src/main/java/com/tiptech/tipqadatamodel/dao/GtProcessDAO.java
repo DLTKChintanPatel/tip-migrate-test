@@ -695,7 +695,7 @@ public class GtProcessDAO extends BaseDAO {
             // CHANGE: 2025-01-08 11:25 - Pre-process filter JSON to remove problematic numeric column searches
             String originalFilter = loadOptions.get("filter");
             String cleanedFilter = removeProblematicNumericFilters(originalFilter);
-            ParameterizedFilter filterCriteria = paginationUtilDAO.handleGtProcessSpecialFieldsWithParams(cleanedFilter);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.handleGtProcessSpecialFields(cleanedFilter);
             if (filterCriteria == null) {
                 filterCriteria = paginationUtilDAO.getFilterStringWithParameters(cleanedFilter, columnMapping);
             }
