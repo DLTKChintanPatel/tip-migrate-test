@@ -83,7 +83,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String routeReleased;
     private String routingFromHost;
-    private String woRoutingTemplate;
+    private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
     private String routeType;
     private String selectedWorkOrderSteps;
@@ -462,12 +462,14 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.routingFromHost = routingFromHost;
     }
 
-    public String getWoRoutingTemplate() {
-        return woRoutingTemplate;
+    // TFS-2506375: Renamed from getWoRoutingTemplate
+    public String getWorkOrderTemplateUsed() {
+        return workOrderTemplateUsed;
     }
 
-    public void setWoRoutingTemplate(String woRoutingTemplate) {
-        this.woRoutingTemplate = woRoutingTemplate;
+    // TFS-2506375: Renamed from setWoRoutingTemplate
+    public void setWorkOrderTemplateUsed(String workOrderTemplateUsed) {
+        this.workOrderTemplateUsed = workOrderTemplateUsed;
     }
 
     public Long getWoRoutingTemplateRev() {
@@ -823,7 +825,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
                 ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: Renamed from mrpRouteRev
                 ", routeReleased='" + routeReleased + '\'' +
                 ", routingFromHost='" + routingFromHost + '\'' +
-                ", woRoutingTemplate='" + woRoutingTemplate + '\'' +
+                ", workOrderTemplateUsed='" + workOrderTemplateUsed + '\'' +  // TFS-2506375: Renamed from woRoutingTemplate
                 ", woRoutingTemplateRev=" + woRoutingTemplateRev +
                 ", routeType='" + routeType + '\'' +
                 ", selectedWorkOrderSteps='" + selectedWorkOrderSteps + '\'' +

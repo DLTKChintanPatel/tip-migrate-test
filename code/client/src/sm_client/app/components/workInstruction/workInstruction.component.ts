@@ -746,7 +746,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
-        params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
+        params.workOrderTemplateUsed = this.domain.workInstructions.selectedWo.workOrderTemplateUsed ? this.domain.workInstructions.selectedWo.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
         params.allStepCount = this.opGridData.length;

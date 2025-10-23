@@ -437,7 +437,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             "routingRevision":         this.dataObject.mdRoutingRev ? this.dataObject.mdRoutingRev : null,  // TFS-2506375: Renamed from mrpRouteRev
             "routeReleased":           this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
             "routingFromHost":         this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
-            "woRoutingTemplate":       this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
+            "workOrderTemplateUsed":   this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,  // TFS-2506375: Renamed from woRoutingTemplate
             "woRoutingTemplateRev":    this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType":               this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
             'planNumber':              this.dataObject.planNumber,
