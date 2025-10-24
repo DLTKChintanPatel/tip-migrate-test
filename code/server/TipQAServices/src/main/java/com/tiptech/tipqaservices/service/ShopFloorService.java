@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUp
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RadioOptionsSubReportDTO;
@@ -3752,6 +3753,7 @@ public class ShopFloorService {
         
         // Add sorting if specified in loadOptions
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        ParameterizedFilter filterCriteria = null;
         if (loadOptions != null && loadOptions.containsKey("sort")) {
             // Use the PaginationUtilDAO to parse the sort options
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -3765,7 +3767,7 @@ public class ShopFloorService {
             Map<String, Map<String,String>> result = com.tiptech.tipqadatamodel.enums.WorkOrderFindFromColumns.toMap();
             // Parse the filter options into SQL using PaginationUtilDAO
             filterOptions = filterOptions.replaceAll("templateRouterCodeUsed", "templateRouteCodeUsed");
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
             // Replace table references if needed (similar to how partNumberList does it)
           //  filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
         }
@@ -3776,7 +3778,7 @@ public class ShopFloorService {
             bu, customer, criteria, joins, dates, 
             skipRows, takeRows, isSupplierRestricted, 
             supplierSiteCodeMap, activeBySiteCode, 
-            sortOptions, filterString);
+            sortOptions, filterCriteria);
         
         // Process results through export restriction check if needed
         if (result != null && result.getRight() != null) {

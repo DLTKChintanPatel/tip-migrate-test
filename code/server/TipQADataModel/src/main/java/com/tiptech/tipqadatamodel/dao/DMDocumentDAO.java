@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -3585,9 +3586,12 @@ public class DMDocumentDAO extends BaseDAO {
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
+        Map<String, Object> filterParams = new HashMap<>();
         Map<String, Map<String,String>> columnMapping = DmDocumentColumns.toMap();
         if (loadOptions.containsKey("filter")) {
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -3654,6 +3658,10 @@ public class DMDocumentDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<DmDocumentResultDTO> response = new ArrayList<>();

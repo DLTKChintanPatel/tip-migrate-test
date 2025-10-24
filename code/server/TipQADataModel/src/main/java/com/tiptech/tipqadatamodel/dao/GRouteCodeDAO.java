@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -523,10 +524,13 @@ public class GRouteCodeDAO extends BaseDAO{
 //            }
 //        }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> columnMapping = GRouteCodeDAO.RouteCodeListColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         if (loadOptions.containsKey("take")) {
@@ -924,12 +928,9 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("partRevision", req.getPartRevision());
         }
 
-//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
-//            query.setParameter("skipRows", skipRows);
-//            if(takeRows > 0) {
-//                query.setParameter("takeRows", takeRows);
-//            }
-//        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
 
         query.setParameter("skipRows", skipRows);
             if(takeRows > 0) {

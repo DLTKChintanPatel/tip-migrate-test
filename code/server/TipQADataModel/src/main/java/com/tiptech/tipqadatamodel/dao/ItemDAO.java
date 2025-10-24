@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseWithPickListDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
@@ -1746,10 +1747,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = PartNumberFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
         }
         if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -2002,6 +2006,11 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getBusinessUnit() )) {
             query.setParameter("businessUnit", request.getBusinessUnit());
         }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
         query.setParameter("loginId", loginId);
         if(exportingData != null && !exportingData) {
             query.setParameter("skipRows", skipRows);
@@ -4739,10 +4748,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ItemMasterListColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         Map<Long, List<GetItemMasterQueryResponseObject>> resultMap = new HashMap<>();
@@ -5891,8 +5903,6 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("partType", request.getPartType());
         }
 
-//        query.setParameter("rStatus", request.getrStatus());
-
         query.setParameter("loginId", loginId);
         query.setParameterList("buList", businessUnitList); // For BusinessUnitsCTE
         
@@ -5906,6 +5916,9 @@ public class ItemDAO extends BaseDAO {
             if(takeRows != null && takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<Object[]> resultList = query.list();
