@@ -6982,6 +6982,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             for (let i = 0; i < selectedNcLineRows.length; i++) {
                 selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
             }
+
+            // Filtering out duplicate Letters
+            selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
         }
 
         let serialNumbers = [];
@@ -7050,6 +7053,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
+        selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
         let params: NcAssocWorkOrdersListRequestDTO = {
             "ncsn":                           this.ncRecord.ncsn,
             "businessUnit":                   this.userData.businessUnit,
