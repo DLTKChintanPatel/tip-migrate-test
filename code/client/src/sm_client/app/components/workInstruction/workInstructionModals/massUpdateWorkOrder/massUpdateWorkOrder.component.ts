@@ -502,12 +502,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'templateRouteRevUsed',
             "caption":      lang.ROUTE_TEMPLATE_REV,
             "allowEditing": false
-        }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang.WO_TEMPLATE_REV,
-            "allowEditing": false
-        }, {
+        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from mass update grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment":    'center',
+        //     "dataField":    'woRoutingTemplateRev',
+        //     "caption":      lang.WO_TEMPLATE_REV,
+        //     "allowEditing": false
+        // },
+        {
             "alignment":    'center',
             "dataField":    'productGroup',
             "caption":      lang.PRODUCT_GROUP,
