@@ -17,7 +17,7 @@ public class RouteCodeTemplateResponseDTO {
     private String updated;
     private String routeCode;
     private String routeDesc;
-    private long routeRev;
+    private long auditTrailRevision;
     private long routeNumber;
     private String operationCode;
     private String launchExternalType;
@@ -44,7 +44,7 @@ public class RouteCodeTemplateResponseDTO {
         this.updated = (String) element[1];
         this.routeCode = (String)(element[2]);
         this.routeDesc = (String)element[3];
-        this.routeRev = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
+        this.auditTrailRevision = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
         this.routeNumber  = (element[5] != null)?((BigDecimal)element[5]).longValueExact() : 0;
         this.operationCode  = (String)element[6];
         this.launchExternalType = (String)element[7];
@@ -96,14 +96,6 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setRouteDesc(String routeDesc) {
         this.routeDesc = routeDesc;
-    }
-
-    public long getRouteRev() {
-        return routeRev;
-    }
-
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
     }
 
     public long getRouteNumber() {
@@ -241,6 +233,14 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
+    }
+
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     
 }

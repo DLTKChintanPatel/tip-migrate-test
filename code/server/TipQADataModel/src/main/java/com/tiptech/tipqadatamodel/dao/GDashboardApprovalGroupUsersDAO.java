@@ -1125,7 +1125,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
                     gwoos2.BUSINESS_UNIT, 
                     gwoos2.STEP_ORDER, 
                     gwoos2.STEP_ORDER_SUB, 
-                    MAX(gwoos2.ROUTE_REV) ROUTE_REV
+                    MAX(gwoos2.AUDIT_TRAIL_REVISION) AUDIT_TRAIL_REVISION
                 FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 %s
                 GROUP BY 
                     gwoos2.WORK_ORDER, 
@@ -1160,7 +1160,7 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
                 AND gwoos3.BUSINESS_UNIT  = gwoos.BUSINESS_UNIT 
                 AND gwoos3.STEP_ORDER = gwoos.STEP_ORDER 
                 AND gwoos3.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB 
-                AND gwoos3.ROUTE_REV = gwoos.ROUTE_REV
+                AND gwoos3.AUDIT_TRAIL_REVISION = gwoos.AUDIT_TRAIL_REVISION
             INNER JOIN G_OPERATION_EXT goe %s ON 
                 goe.OPERATION_CODE = gwoos.OPERATION_CODE 
                 AND goe.BUSINESS_UNIT IN (:businessUnitList) 

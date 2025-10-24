@@ -43,7 +43,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(1024);
         sb.append("  SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER,\n" +
                     "                  G_WORK_ORDERS.PART_NUMBER,\n" +
-                    "                  G_WORK_ORDERS.ROUTE_REV,\n" +
+                    "                  G_WORK_ORDERS.AUDIT_TRAIL_REVISION,\n" +
                     "                  G_WORK_ORDERS.WORK_ORDER_REVISION,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC,\n" +
@@ -82,7 +82,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','A'))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode\n" +
-                    "         AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV\n" +
+                    "         AND G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION <= G_WORK_ORDERS.AUDIT_TRAIL_REVISION\n" +
                     "ORDER BY G_WORK_ORDERS.WORK_ORDER");
 
         Session session = sessionFactory.getCurrentSession();
@@ -113,7 +113,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         };
         sb.append(  "                  G_ROUTE_CODE.ROUTE_CODE,\n" +
                     "                  G_ROUTE_CODE.ROUTE_DESC,\n" +
-                    "                  G_ROUTE_CODE.ROUTE_REV,\n" +
+                    "                  G_ROUTE_CODE.AUDIT_TRAIL_REVISION,\n" +
                     "                  G_ROUTE_CODE.ROUTE_NUMBER,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.OPERATION_CODE,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE,\n" +
@@ -211,7 +211,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                         "       REWORK_STEP = :reworkStep \n" +
                         " WHERE     (ROUTE_CODE = :routeCode)\n" +
                         "       AND (ROUTE_NUMBER = :routeNumber)\n" +
-                        "       AND (ROUTE_REV = :routeRev)\n" +
+                        "       AND (AUDIT_TRAIL_REVISION = :auditTrailRevision)\n" +
                         "       AND (OPERATION_CODE = :operationCode)\n" +
                         "       AND (STEP_ORDER = :stepOrder)\n" +
                         "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
@@ -239,7 +239,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("reworkStep", request.getOperationRecord().getReworkStep());
             query.setParameter("routeCode", routeCodeTemplate.getRouteCode());
             query.setParameter("routeNumber", routeCodeTemplate.getRouteNumber());
-            query.setParameter("routeRev", routeCodeTemplate.getRouteRev());
+            query.setParameter("auditTrailRevision", routeCodeTemplate.getAuditTrailRevision());
             query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
             query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
             query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
@@ -260,16 +260,16 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
     }
     
 
-    public GWorkOrderOperationSteps getWOOperationStepsRecord(Session session, String workOrder, long routeRev, String operationCode, long stepOrder, long stepOrderSub, String businessUnit){
+    public GWorkOrderOperationSteps getWOOperationStepsRecord(Session session, String workOrder, long auditTrailRevision, String operationCode, long stepOrder, long stepOrderSub, String businessUnit){
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
         GWorkOrderOperationSteps record = null;
         StringBuilder SQL_QUERY = new StringBuilder(1024);
-        SQL_QUERY.append("SELECT MAX (ROUTE_REV)\n" +
+        SQL_QUERY.append("SELECT MAX (AUDIT_TRAIL_REVISION)\n" +
                                 "                  FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString() +
                                 "                 WHERE     (WORK_ORDER = :workOrder)\n" +
-                                "                       AND (ROUTE_REV <= :routeRev)\n" +
+                                "                       AND (AUDIT_TRAIL_REVISION <= :auditTrailRevision)\n" +
                                 "                       AND (OPERATION_CODE = :operationCode)\n" +
                                 "                       AND (STEP_ORDER = :stepOrder)\n" +
                                 "                       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
@@ -278,16 +278,16 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(SQL_QUERY.toString());
         query.setParameter("operationCode", operationCode);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("auditTrailRevision", auditTrailRevision);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("stepOrderSub", stepOrderSub);
         query.setParameter("businessUnit", businessUnit);
-        List maxRouteRev = query.list();
-        if (!isNull(maxRouteRev.get(0))) {
+        List maxAuditTrailRevision = query.list();
+        if (!isNull(maxAuditTrailRevision.get(0))) {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            conditions.add(new QueryCondition(ConditionType.LT, "routeRev", routeRev+1));
-            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", ((Number)maxRouteRev.get(0)).longValue()));
+            conditions.add(new QueryCondition(ConditionType.LT, "auditTrailRevision", auditTrailRevision+1));
+            conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", ((Number)maxAuditTrailRevision.get(0)).longValue()));
             conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
             conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
             conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
