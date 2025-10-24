@@ -8,7 +8,7 @@ public class GetWorkOrderOperationStepsForMassUpdateRequestDTO extends BaseReque
     private String operationCode;
     private String stepOrder;
     private String stepOrderSub;
-    private long routeRev;
+    private long auditTrailRevision;
     private boolean fromRoutingScreen;
     private Long planNumber;
     private Long planRevision;
@@ -54,12 +54,12 @@ public class GetWorkOrderOperationStepsForMassUpdateRequestDTO extends BaseReque
         this.stepOrderSub = stepOrderSub;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public GetWorkOrderOperationStepsForMassUpdateRequestDTO() {

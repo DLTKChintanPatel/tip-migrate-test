@@ -3601,7 +3601,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
             "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
             "operationStatus": currentOp.woOperationStepRecord.operationStatus,
-            "routeRev":        currentOp.woOperationStepRecord.routeRev,
+            "auditTrailRevision": currentOp.woOperationStepRecord.auditTrailRevision,
             "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
             "quantity":        this.witnessQuantity,
             "witnessId":       this.witnessLoginId,
