@@ -393,7 +393,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.mdRoutingTemplateUsed = "";
         this.domain.dataObject.mdRoutingTemplateRev = undefined;
         this.domain.dataObject.mdRoutingNum = undefined;
-        this.domain.dataObject.mdMRPRev = "";
+        this.domain.dataObject.mdRoutingRev = "";  // TFS-2506384: Renamed from mdMRPRev
         this.domain.dataObject.mdWOTemplateUsed = "";
         this.domain.dataObject.mdWOTemplateRev = undefined;
         this.domain.dataObject.mdRoutingType = "";
@@ -491,7 +491,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "templateRouteCodeUsed":   this.domain.dataObject.mdRoutingTemplateUsed ? this.domain.dataObject.mdRoutingTemplateUsed : null,
             "templateRouteRevUsed":    this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
-            "mrpRouteRev":             this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
+            "routingRevision":         this.domain.dataObject.mdRoutingRev ? this.domain.dataObject.mdRoutingRev : null,  // TFS-2506384: Renamed from mdMRPRev
             "routeReleased":           this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
             "routingFromHost":         this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
             "workOrderTemplateUsed":   this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,  // TFS-2506375: Renamed from woRoutingTemplate

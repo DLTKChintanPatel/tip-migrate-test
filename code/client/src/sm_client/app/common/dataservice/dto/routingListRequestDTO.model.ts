@@ -25,7 +25,6 @@ export interface RoutingListRequestDTO extends BaseRequestDTO {
     planRevision?: number;
     workCenterDesc?: string;
     allowMaxRecordsLimit?: boolean;
-    //mrpRouteRev?: string;
     partNumber?: string;
     partRevision?: string;
     loadOptions?: any;
