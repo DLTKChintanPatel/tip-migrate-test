@@ -197,7 +197,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat10\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.19.6"
+call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.19.6.1"
 
 del .\build_root\apache-tomcat.zip
 
