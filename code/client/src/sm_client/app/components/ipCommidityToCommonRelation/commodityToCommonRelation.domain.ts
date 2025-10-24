@@ -23,7 +23,6 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     originalGridData: (GCommCode) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,17 +45,17 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                "url":      "/app/ipcommoditytocommonrelation/commoditytocommonquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.ipcommoditytocommonrelation.commoditytocommonlist",
+                "url":      "/app/ipcommoditytocommonrelation/commoditytocommonlist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":     "app.ipcommoditytocommonrelation.commoditytocommoncriteria",
+                "url":     "/app/ipcommoditytocommonrelation/commoditytocommoncriteria",
                 "title":    "COMMODITY_TO_COMMON_RELATION"
             }
         ]
@@ -72,10 +71,6 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -183,10 +178,6 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

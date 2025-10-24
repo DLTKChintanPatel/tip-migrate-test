@@ -20,7 +20,6 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     usingChildren: boolean;
     businessUnit: string;
     queryData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
-    userData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
     partGroupToCommonGridData : (GPartGroup) [];
     firstLoad : boolean;
     currentSelectedPartGroupRecord : GPartGroup;
@@ -40,16 +39,15 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     constructor () {
         super();
         this.queryData = {partGroup : "", partGroupDesc : "", usingChildren: false};
-        this.userData = {partGroup : "", partGroupDesc : "", usingChildren: false};
         this.usingChildren = false;
         this.menuAccessKey = 'IPfrmIpPgrpToCrit121';
-        this.tabInfoList = this.getDefaultTabInfoList("app.partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
    
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = "partgrouptocommon";
-        baseUrl = baseUrl + "." + baseScreenName;
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
@@ -173,11 +171,6 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
 
     clearQueryData(){
         this.queryData = {
-            partGroup: "",
-            partGroupDesc: "",
-            usingChildren: false
-        };
-        this.userData = {
             partGroup: "",
             partGroupDesc: "",
             usingChildren: false

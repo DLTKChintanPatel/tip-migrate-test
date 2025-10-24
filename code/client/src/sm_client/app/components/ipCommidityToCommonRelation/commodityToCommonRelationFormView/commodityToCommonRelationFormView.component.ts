@@ -23,6 +23,8 @@ import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dat
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
 import { CommodityToCommonRelationService } from '../commodityToCommonRelation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxNumberBoxModule } from 'devextreme-angular/ui/number-box';
 
 @Component({
     selector: 'commodity-to-common-relation-form-view',
@@ -34,7 +36,9 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
         FormsModule,
         OperationFindFormComponent,
         WarehouseFindFormComponent,
-        CommonCriteriaFindFormComponent
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule,
+        DxNumberBoxModule
     ],    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {

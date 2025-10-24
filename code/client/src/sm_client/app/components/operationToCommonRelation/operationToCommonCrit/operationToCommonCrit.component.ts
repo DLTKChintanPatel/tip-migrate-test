@@ -20,6 +20,7 @@ import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/comm
 import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
 import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import DevExpress from "devextreme";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'operation-to-common-criteria',
@@ -29,8 +30,10 @@ import DevExpress from "devextreme";
         CommonModule,
         GridComponent,
         FormsModule,
-        CommonCriteriaFindFormComponent
-    ],    
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent,
+        DxTextBoxModule
+    ],
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string;

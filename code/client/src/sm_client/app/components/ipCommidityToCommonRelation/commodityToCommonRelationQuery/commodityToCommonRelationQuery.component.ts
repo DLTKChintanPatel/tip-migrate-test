@@ -1,3 +1,4 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
@@ -9,6 +10,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonRelationQueryService } from './commodityToCommonRelationQuery.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -67,16 +69,16 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     }
 
     queryData(){
-        if (this.domain.userData.commodityCode) {
-            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
+        if (this.domain.queryData.commodityCode) {
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
         }
         let params = {
-            "commodityCode":          this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : "",
-            "description":            this.domain.userData.description,
+            "commodityCode":          this.domain.queryData.commodityCode ? this.domain.queryData.commodityCode.toUpperCase() : "",
+            "description":            this.domain.queryData.description,
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "queryLbu":               this.domain.userData.usingChildren
+            "queryLbu":               this.domain.queryData.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info( "performQuery", data );
@@ -91,7 +93,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
                 this.domain.newQueryExecuted = true;
                 this.domain.currentSelectedRecord = {};
                 this.domain.currentRecordIndex = 0;
-                this.router.navigate([this.convertStateToRoute('app.ipcommoditytocommonrelation.commoditytocommonlist')]);
+                this.navigate(["/app/ipcommoditytocommonrelation/commoditytocommonlist"]);
             }
         });
     }
@@ -103,7 +105,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     }
 
     commodityCodeFindFormGridClickOK(selectedRows: GCommCode) {
-        this.domain.userData.commodityCode = selectedRows[0].commRefNum;
+        this.domain.queryData.commodityCode = selectedRows[0].commRefNum;
     }
 
 }
