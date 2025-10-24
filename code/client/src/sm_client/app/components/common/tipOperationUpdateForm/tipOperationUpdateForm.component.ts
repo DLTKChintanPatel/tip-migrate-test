@@ -182,8 +182,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         },
         {
             "alignment":    'center',
-            "dataField":    'routeRev',
-            "caption":      this.lang.ROUTE_REVISION,
+            "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+            "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             "allowEditing": false
         },
         {
@@ -346,8 +346,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       },
       {
           "alignment":    'center',
-          "dataField":    'routeRev',
-          "caption":      this.lang.ROUTE_REVISION,
+          "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+          "caption":      this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
           "allowEditing": false
       },
       {
