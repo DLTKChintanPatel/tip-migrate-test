@@ -23,6 +23,7 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'process-to-common-criteria',
@@ -31,7 +32,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonCriteriaService: ProcessToCommonCriteriaService;

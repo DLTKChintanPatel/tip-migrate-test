@@ -39,7 +39,7 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         this.buIndependent = false;
         
         this.menuAccessKey = 'IPfrmIpProcessToCrit121';
-        this.tabInfoList = this.getDefaultTabInfoList("app.processtocommonrelation", "COMMON_CRITERIA_RELATION", "PROCESS_LIST");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/processtocommonrelation", "COMMON_CRITERIA_RELATION", "PROCESS_LIST");
         this.clear();
     }
 
@@ -160,17 +160,17 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".processtocommonrelationquery",
+                "url":      baseUrl + "/processtocommonrelationquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".processtocommonrelationlist",
+                "url":      baseUrl + "/processtocommonrelationlist",
                 "title":    listTabTitle ? listTabTitle : "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.processtocommoncriteria',
+                "url":      baseUrl + '/processtocommoncriteria',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

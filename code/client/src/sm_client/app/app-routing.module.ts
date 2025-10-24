@@ -2840,8 +2840,27 @@ export const routes: Routes = [
         loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
-        path: 'processcommonrelation',
-        loadComponent: () => import('./components/processToCommonRelation/processToCommonRelation.component').then(m => m.ProcessToCommonRelation)
+        path: 'processtocommonrelation',
+        loadComponent: () => import('./components/processToCommonRelation/processToCommonRelation.component').then(m => m.ProcessToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'processtocommonrelationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'processtocommonrelationquery',
+            loadComponent: () => import('./components/processToCommonRelation/processToCommonRelationQuery/processToCommonRelationQuery.component').then(m => m.ProcessToCommonRelationQuery)
+          },
+          {
+            path: 'processtocommonrelationlist',
+            loadComponent: () => import('./components/processToCommonRelation/processToCommonRelationList/processToCommonRelationList.component').then(m => m.ProcessToCommonRelationList)
+          },
+          {
+            path: 'processtocommoncriteria',
+            loadComponent: () => import('./components/processToCommonRelation/processToCommonCriteria/processToCommonCriteria.component').then(m => m.ProcessToCommonCriteria)
+          }
+        ]
       },
       {
         path: 'operationcommonrelation',
