@@ -219,7 +219,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     loadWorkOrder() {
         let params = {
             "routeCode":    this.routeCode.routeCode,
-            "routeRev":     this.routeCode.routeRev,
+            "auditTrailRevision":     this.routeCode.auditTrailRevision,
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
@@ -254,7 +254,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         } else {
             let params = {
                 "workOrder":         this.currentWorkOrder.workOrder,
-                "routeRev":          this.currentWorkOrder.routeRev,
+                "auditTrailRevision":          this.currentWorkOrder.auditTrailRevision,
                 "fromRoutingScreen": true,
                 "businessUnit":      this.userData.businessUnit
             };

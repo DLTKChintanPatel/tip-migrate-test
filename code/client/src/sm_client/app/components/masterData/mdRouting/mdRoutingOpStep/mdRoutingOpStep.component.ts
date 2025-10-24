@@ -1099,7 +1099,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.auditTrailRevision, true);
     }
 
     openOperationFindForm(index) {

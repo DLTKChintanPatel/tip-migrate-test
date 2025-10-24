@@ -35,7 +35,7 @@ export interface GWorkOrders extends DomainBase {
     woRoutingTemplateRev?: number;
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
-    routeRev?: number;
+    //routeRev?: number;
     auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev
     routingFromHost?: string;
     acctClassCode?: string;

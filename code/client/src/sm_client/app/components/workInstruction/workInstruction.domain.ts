@@ -352,8 +352,8 @@ export type QueryType = {
     description?: string
     routingNumber?: number
     routingReleased?: boolean
-    routeRev?: number
-    mrpRevision?: string
+    auditTrailRevision?: number
+    routingRevision?: string
     alternate?: string
     hostOrganization?: string
     orgRouteCode?: string

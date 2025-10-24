@@ -2149,7 +2149,7 @@ public class WorkOrderService {
         // Check for Routed Operations do not have full Order Quantity completed
 
         if(prvntWoCloseRoutedQty && (auditTrailRevision > 0) && !isBeforeCompletingStepOrder) {
-            logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + auditTrailRevision);
+            logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", AUDIT_TRAIL_REVISION : " + auditTrailRevision);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
 
