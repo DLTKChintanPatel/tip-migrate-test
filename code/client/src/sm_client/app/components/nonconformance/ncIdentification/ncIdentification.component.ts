@@ -6982,6 +6982,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             for (let i = 0; i < selectedNcLineRows.length; i++) {
                 selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
             }
+
+            // Filtering out duplicate Letters
             selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
         }
 
