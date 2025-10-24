@@ -540,8 +540,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     activate(isFromNavigation?: boolean) {
         if (this.domain.workInstructions.selectedWo) {
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         } else {
             this.domain.auditTrailRouteRev = null;
             this.domain.maxRouteRev = null;
@@ -933,8 +933,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                         this.convertDates(this.domain.workInstructions.selectedWo);
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.opStepListGridData = data.woOperationStepsList;
                         this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
@@ -970,7 +970,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             return;
         }
         let selectedWo = this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex];
-        selectedWo.routeRev = updatedWo.routeRev;
+        selectedWo.auditTrailRevision = updatedWo.auditTrailRevision;
         selectedWo.whoModifiedRouting = updatedWo.whoModifiedRouting;
         selectedWo.dateModifiedRouting = updatedWo.dateModifiedRouting;
         selectedWo.workOrderRevision = updatedWo.workOrderRevision;
@@ -1455,10 +1455,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     getRouteCodeData() {
-        if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.routeRev && this.domain.auditTrailRouteRev != null) {
+        if (this.domain.workInstructions.selectedWo && this.domain.auditTrailRouteRev <= this.domain.workInstructions.selectedWo.auditTrailRevision && this.domain.auditTrailRouteRev != null) {
             let params = {
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
-                "routeRev":     this.domain.auditTrailRouteRev,
+                "auditTrailRevision":     this.domain.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -1678,7 +1678,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision": routeData.auditTrailRevision,
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
@@ -1938,8 +1938,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                 this.convertDates(this.domain.workInstructions.selectedWo);
 
-                this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                 this.opStepListGridData = data.woOperationStepsList;
                 this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                 this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
