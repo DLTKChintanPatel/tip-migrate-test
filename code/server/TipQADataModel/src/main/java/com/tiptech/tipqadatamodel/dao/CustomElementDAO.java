@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.enums.DataSegmentColumns;
@@ -1496,10 +1497,13 @@ public class CustomElementDAO extends BaseDAO {
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
-        
+
+        Map<String, Object> filterParams = new HashMap<>();
         Map<String, Map<String,String>> columnMapping = DataSegmentColumns.toMap();
         if (loadOptions.containsKey("filter")) {
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replaceAll("G_UI_ELEMENTS\\.", "A.");
         }
         
@@ -1558,6 +1562,10 @@ public class CustomElementDAO extends BaseDAO {
             if (takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         if(!isNullorEmpty(forEventType) && !isNullorEmpty(forEventBusinessUnit)) {

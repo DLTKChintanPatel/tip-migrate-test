@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
@@ -1763,9 +1764,12 @@ public class AuditDAO extends BaseDAO{
         }
 
         // Get filter string using PaginationUtilDAO with column mapping
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions != null && loadOptions.containsKey("filter")) {
             Map<String, Map<String, String>> columnMapping = AuditListCoulmns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         // Extract pagination parameters from loadOptions
@@ -2127,6 +2131,10 @@ public class AuditDAO extends BaseDAO{
         Map<String, Date> dates = qOptions.getDates();
         for (String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         // Set pagination parameters (skipRows and takeRows) when not exporting data

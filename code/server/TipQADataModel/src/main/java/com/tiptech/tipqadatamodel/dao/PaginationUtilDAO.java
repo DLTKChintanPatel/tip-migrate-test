@@ -150,11 +150,12 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
-        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false);
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> parameters, int[] paramCounter) {
+        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, parameters, paramCounter);
     }
 
-    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean shouldSkipDateConversion) {
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean shouldSkipDateConversion,
+                                                Map<String, Object> parameters, int[] paramCounter) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
@@ -175,7 +176,7 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, parameters, paramCounter);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -203,7 +204,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion, parameters, paramCounter)).append(")");
                 shouldSkipDateConversion = false;
             }
         }
@@ -293,18 +294,21 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
+                                  Map<String, Object> parameters, int[] paramCounter) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
             if ("contains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                String paramName = "filterParam" + paramCounter[0]++;
+                parameters.put(paramName, "%" + filterValueNode.asText() + "%");
+                filterValue = ":" + paramName;
             } else {
                 filterValue = filterValueNode.asText();
             }
         } else if (filterValueNode.isBoolean()) {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
-        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
+        } else if (DateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
             /*
                 Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
@@ -321,16 +325,18 @@ public class PaginationUtilDAO extends BaseDAO {
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
             // Handle user input
+            String paramName = "filterParam" + paramCounter[0]++;
             String userInput = filterValueNode.asText();
             if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                filterValue = "'%" + userInput + "%'";
+                parameters.put(paramName, "%" + userInput + "%");
             } else if ("startswith".equals(operator)) {
-                filterValue = "'" + userInput + "%'";
+                parameters.put(paramName, userInput + "%");
             } else if ("endswith".equals(operator)) {
-                filterValue = "'%" + userInput + "'";
+                parameters.put(paramName, "%" + userInput);
             } else {
-                filterValue = "'" + userInput + "'";
+                parameters.put(paramName, userInput);
             }
+            filterValue = ":" + paramName;
         }
         return filterValue;
     }
@@ -469,17 +475,6 @@ public class PaginationUtilDAO extends BaseDAO {
             e.printStackTrace();
         }
         return result;
-    }
-
-    public String getFilterString(String filterOption, Map<String, Map<String,String>> columnMapping) {
-        String filterString = "";
-        try {
-            JsonNode rootNode = objectMapper.readTree(filterOption);
-            filterString = parseFilterOptionsToSqlString(rootNode, columnMapping);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return filterString;
     }
 
     public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias,
@@ -640,8 +635,11 @@ public class PaginationUtilDAO extends BaseDAO {
 
         Map<String, String> loadOptions = params.getLoadOptions();
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions != null && loadOptions.containsKey("filter")) {
-            filterString = getFilterString(loadOptions.get("filter"), params.getColumnMapping());
+            ParameterizedFilter filterCriteria = getFilterStringWithParameters(loadOptions.get("filter"), params.getColumnMapping());
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             if (params.getFilterClauseModifier() != null) {
                 filterString = params.getFilterClauseModifier().apply(filterString);
             }
@@ -724,6 +722,9 @@ public class PaginationUtilDAO extends BaseDAO {
             for (var entry : dates.entrySet()) {
                 query.setParameter(entry.getKey(), entry.getValue());
             }
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         if (params.getQueryParametersSetter() != null) {
@@ -864,107 +865,12 @@ public class PaginationUtilDAO extends BaseDAO {
             Map<String, Object> parameters = new HashMap<>();
             int[] paramCounter = {0};
 
-            String filterString = parseFilterOptionsWithParameters(rootNode, columnMapping, parameters, paramCounter);
+            String filterString = parseFilterOptionsToSqlString(rootNode, columnMapping, parameters, paramCounter);
             return new ParameterizedFilter(filterString, parameters);
         } catch (IOException e) {
             logger.error("Error parsing filter options", e);
             return new ParameterizedFilter("", new HashMap<>());
         }
-    }
-
-    private String parseFilterOptionsWithParameters(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping,
-                                                    Map<String, Object> parameters, int[] paramCounter) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
-                && isComparisonOperator(filterOptions.get(1).asText())) {
-            StringBuilder dbColumnInfo = new StringBuilder();
-            String columnName = filterOptions.get(0).asText();
-            Map<String, String> mappedColumn = columnMapping.get(columnName);
-            if (mappedColumn == null) {
-                mappedColumn = DynamicColumnManager.getDynamicColumnProperties(columnName);
-            }
-
-            if (mappedColumn == null) {
-                dbColumnInfo.append("#").append(columnName);
-            } else {
-                Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(mappedColumn);
-                dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
-            }
-
-            StringBuilder baseResultInfo = new StringBuilder();
-            String operator = filterOptions.get(1).asText();
-            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
-            String filterValue = buildFilterValue(operator, filterOptions.get(2), skipDateConversion, parameters, paramCounter);
-
-            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
-                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
-                        .append(" LOWER(").append(filterValue).append(") ");
-            } else if ("notcontains".equals(operator)) {
-                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
-                        .append(" LOWER(").append(filterValue).append(") ");
-            } else {
-                if ("'null'".equals(filterValue)) {
-                    filterValue = "NULL";
-                    operator = "=".equals(operator) ? "IS" : "<>".equals(operator) ? "IS NOT" : operator;
-                }
-                baseResultInfo.append(dbColumnInfo + " " + operator + " " + filterValue);
-            }
-
-            return baseResultInfo.toString();
-        }
-
-        StringBuilder filterString = new StringBuilder();
-        filterOptions = removeNullFromFilterOption(filterOptions);
-        for (int i = 0; i < filterOptions.size(); i++) {
-            JsonNode element = filterOptions.get(i);
-
-            if (element.isTextual() && isLogicalOperator(element.asText())) {
-                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
-            } else if (element.isArray()) {
-                filterString.append("(").append(parseFilterOptionsWithParameters(element, columnMapping, parameters, paramCounter)).append(")");
-            }
-        }
-
-        return filterString.toString();
-    }
-
-    private String buildFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
-                                    Map<String, Object> parameters, int[] paramCounter) {
-        String filterValue = "";
-
-        if (filterValueNode.isNumber()) {
-            if ("contains".equals(operator)) {
-                String paramName = "filterParam" + paramCounter[0]++;
-                parameters.put(paramName, "%" + filterValueNode.asText() + "%");
-                filterValue = ":" + paramName;
-            } else {
-                filterValue = filterValueNode.asText();
-            }
-        } else if (filterValueNode.isBoolean()) {
-            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
-        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
-            Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
-            boolean isTimeDifferenceOneMinute = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;
-            if ("<".equals(operator) && isTimeDifferenceOneMinute) {
-                skipDateConversion = true;
-            }
-            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
-            filterValue = isMSSQLDatabase() ? "'" + value + "'" :
-                    "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
-        } else {
-            String paramName = "filterParam" + paramCounter[0]++;
-            String userInput = filterValueNode.asText();
-            if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                parameters.put(paramName, "%" + userInput + "%");
-            } else if ("startswith".equals(operator)) {
-                parameters.put(paramName, userInput + "%");
-            } else if ("endswith".equals(operator)) {
-                parameters.put(paramName, "%" + userInput);
-            } else {
-                parameters.put(paramName, userInput);
-            }
-            filterValue = ":" + paramName;
-        }
-        return filterValue;
     }
 
     private String registerBoundFilterParameter(String value, String operator, Map<String, Object> parameters, int[] paramCounter) {
