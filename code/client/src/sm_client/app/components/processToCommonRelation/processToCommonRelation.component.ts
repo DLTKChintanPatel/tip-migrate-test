@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
@@ -20,7 +20,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent
+    GenericCodeMaintenanceTabsComponent,
+    RouterModule
   ]
   })
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{

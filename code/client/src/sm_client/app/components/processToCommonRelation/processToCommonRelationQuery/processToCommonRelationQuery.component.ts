@@ -40,21 +40,33 @@ export class ProcessToCommonRelationQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
+   
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
     queryProcessCodeList() {
         let params: GetProcessCodesRequestDTO = {
-            businessUnit: this.userData.businessUnit
-        };
-
-        this.processToCommonRelationQueryService.findProcessCodeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.processCodesList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
+            "processCode":  this.domain.queryData.process ? this.domain.queryData.process.toUpperCase() : "",
+            "description":  this.domain.queryData.processDesc,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        }
+        this.processToCommonRelationQueryService.findProcessCodeList(params).subscribe(data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = lodash.get(data, 'processCodeList', []);
+                this.domain.currentRecordIndex  = 0;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        })
+    
     }
+
 }
