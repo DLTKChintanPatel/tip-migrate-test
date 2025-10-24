@@ -175,14 +175,15 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
-                "caption":   lang["WO_ROUTE_TEMPLATE"],
+                "dataField": 'templateRouteCodeUsed',  // TFS-2506384: Fixed typo from templateRouterCodeUsed to templateRouteCodeUsed
+                "caption":   lang["TEMPLATE_ROUTE_CODE_USED"],  // TFS-2506375: Updated caption key to match standard across modules
             },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang["WO_ROUTE_TEMPLATE_REV"],
-            },
+            // TFS-2506375: Removed WO_ROUTE_TEMPLATE_REV column per requirements. Field still exists in backend data but should not be displayed to users.
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'templateRouteRevUsed',
+            //     "caption":   lang["WO_ROUTE_TEMPLATE_REV"],
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
