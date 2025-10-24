@@ -530,7 +530,7 @@ type upperDataObject = {
     originalRouteCode?: string;
     routingNumber?: number;
     description?: string;
-    mrpRevision?: string;
+   // mrpRevision?: string;
     alternate?: string;
     hostOrganization?: string;
     orgRouteCode?: string;
