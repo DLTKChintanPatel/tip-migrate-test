@@ -755,7 +755,7 @@
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <dx-html-editor id='specificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly || !domain.newRecord"
+                    <dx-html-editor id='specificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:71')"></dx-html-editor>
                 </div>
             </div>
