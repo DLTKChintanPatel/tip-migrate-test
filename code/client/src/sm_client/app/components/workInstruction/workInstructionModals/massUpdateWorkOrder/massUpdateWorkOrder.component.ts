@@ -319,7 +319,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "workOrder":                this.currentWorkOrder.workOrder,
                 "stepOrder":                this.specificInstruction.stepOrder,
                 "stepOrderSub":             this.specificInstruction.stepOrderSub,
-                "routeRev":                 this.currentWorkOrder.routeRev,
+                "auditTrailRevision":       this.currentWorkOrder.auditTrailRevision,
                 "operationCode":            this.specificInstruction.operationCode,
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null

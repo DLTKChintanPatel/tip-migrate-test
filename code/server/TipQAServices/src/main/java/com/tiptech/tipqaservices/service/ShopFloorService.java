@@ -144,7 +144,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.*;
-import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
+import com.tiptech.tipqaservices.dto .TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateAllRecordAssetElementDataRequestDTO;
@@ -5322,7 +5322,7 @@ public class ShopFloorService {
         for(RouteCodeTemplateResponseDTO record : request.getRouteCodeTemplateList()){
             FindFormRouteCodeRequestDTO routeCodeRequest = new FindFormRouteCodeRequestDTO();
             routeCodeRequest.setRouteCode(record.getRouteCode());
-            routeCodeRequest.setAuditTrailRevision(record.getRouteRev());
+            routeCodeRequest.setAuditTrailRevision(record.getAuditTrailRevision());
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
@@ -5331,8 +5331,8 @@ public class ShopFloorService {
             } else {
                 routeCodeRequest.setPlanNumber(0L);
             }
-            if(record.getRouteRev() != 0){
-                routeCodeRequest.setAuditTrailRevision(record.getRouteRev());
+            if(record.getAuditTrailRevision() != 0){
+                routeCodeRequest.setAuditTrailRevision(record.getAuditTrailRevision());
             } else {
                 routeCodeRequest.setAuditTrailRevision(0L);
             }
@@ -5392,7 +5392,7 @@ public class ShopFloorService {
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(gRouteOperationStepsNew, true);
             }
-            record.setRouteRev(gRouteCodeNew.getAuditTrailRevision());
+            record.setAuditTrailRevision(gRouteCodeNew.getAuditTrailRevision());
         }
         workOrderOperationStepsDAO.updateGRouteOperationStepsRecordsPerOperation(request);
 
@@ -5452,7 +5452,7 @@ public class ShopFloorService {
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<SnTransHist> finishedOperations = gSerialAssignDAO.getMultSnOperationTransHist(serialNumList, req.getWorkOrder(), businessUnitList);
-        List<WorkOrderOperationsResponseDTO> allOperations = workOrderDAO.getWorkOrderOperationsList(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev(), false).getWorkOrderOperationsList();
+        List<WorkOrderOperationsResponseDTO> allOperations = workOrderDAO.getWorkOrderOperationsList(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getAuditTrailRevision(), false).getWorkOrderOperationsList();
 
         List<WorkOrderOperationsResponseDTO> operationsToCheck = new ArrayList<WorkOrderOperationsResponseDTO>();
 
@@ -6050,10 +6050,10 @@ public class ShopFloorService {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         if (req.isFromRoutingScreen()) {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), true, false));
+                    req.getStepOrderSub(), req.getAuditTrailRevision(), buList, req.getBusinessUnit(), true, false));
         } else {
             response.setWorkOrderOperationStepList(workOrderDAO.getWoOpStepRelForMassUpdate(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(),
-                    req.getStepOrderSub(), req.getRouteRev(), buList, req.getBusinessUnit(), false, req.isForChangeEventMassUpdate()));
+                    req.getStepOrderSub(), req.getAuditTrailRevision(), buList, req.getBusinessUnit(), false, req.isForChangeEventMassUpdate()));
         }
         return response;
     }
@@ -6398,7 +6398,7 @@ public class ShopFloorService {
     public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()),  0, "F");
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getAuditTrailRevision(), "T".equals(request.getAllowQueryLbu()),  0, "F");
         if (request.getOperationStepPk() != 0) {
             operationList = operationList.stream().filter(op -> op.getGWorkOrderOperStepsPk() == request.getOperationStepPk()).collect(Collectors.toList());
         }

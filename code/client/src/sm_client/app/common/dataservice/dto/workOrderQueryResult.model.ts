@@ -33,7 +33,7 @@ export interface WorkOrderQueryResult extends BaseDTO {
     woRoutingTemplateRev?: number;
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
-    routeRev?: number;
+   // routeRev?: number;
     auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev
     routingFromHost?: string;
     acctClassCode?: string;

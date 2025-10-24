@@ -227,7 +227,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         //Updates work order route revision
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append("SET AUDIT_TRAIL_REVISION = :routeRev ");
+        sql.append("SET AUDIT_TRAIL_REVISION = :auditTrailRevision ");
         sql.append("WHERE WORK_ORDER = :workOrder ");
         sql.append("AND BUSINESS_UNIT = :businessUnit ");
         sql.append("AND R_STATUS = 'A' ");
