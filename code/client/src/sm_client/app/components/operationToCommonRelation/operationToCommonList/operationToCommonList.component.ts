@@ -143,7 +143,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     }
 
     navToRelTab() {
-        this.router.navigate([this.convertStateToRoute('app.operationtocommonrelation.operationtocommoncriteria')]);
+        this.navigate(['/app/operationtocommonrelation/operationtocommoncriteria'], {});
     }
 
     changeSelectedRow () {

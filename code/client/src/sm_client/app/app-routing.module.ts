@@ -2848,8 +2848,27 @@ export const routes: Routes = [
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
       },
       {
-        path: 'partgroupcommonrelation',
-        loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation)
+        path: 'partgrouptocommonrelation',
+        loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'partgrouptocommonquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'partgrouptocommonquery',
+            loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonQuery/partGroupToCommonQuery.component').then(m => m.PartGroupToCommonQuery)
+          },
+          {
+            path: 'partgrouptocommonlist',
+            loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonList/partGroupToCommonList.component').then(m => m.PartGroupToCommonList)
+          },
+          {
+            path: 'partgrouptocommoncriteria',
+            loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonCriteria/partGroupToCommonCriteria.component').then(m => m.PartGroupToCommonCriteria)
+          }
+        ]
       },
       {
         path: 'receivinginspection',
@@ -3129,6 +3148,52 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'ipcommoditytocommonrelation',
+        loadComponent: () => import('./components/ipCommidityToCommonRelation/commodityToCommonRelation.component').then(m => m.CommodityToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'commoditytocommonquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'commoditytocommonquery',
+            loadComponent: () => import('./components/ipCommidityToCommonRelation/commodityToCommonRelationQuery/commodityToCommonRelationQuery.component').then(m => m.CommodityToCommonQuery)
+          },
+          {
+            path: 'commoditytocommonlist',
+            loadComponent: () => import('./components/ipCommidityToCommonRelation/commodityToCommonRelationList/commodityToCommonRelationList.component').then(m => m.CommodityToCommonList)
+          },
+          {
+            path: 'commoditytocommoncriteria',
+            loadComponent: () => import('./components/ipCommidityToCommonRelation/commodityToCommonRelationFormView/commodityToCommonRelationFormView.component').then(m => m.CommodityToCommonCriteria)
+          }
+        ]
+      },
+      {
+        path: 'operationtocommonrelation',
+        loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'operationtocommonquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'operationtocommonquery',
+            loadComponent: () => import('./components/operationToCommonRelation/operationToCommonQuery/operationToCommonQuery.component').then(m => m.OperationToCommonQuery)
+          },
+          {
+            path: 'operationtocommonlist',
+            loadComponent: () => import('./components/operationToCommonRelation/operationToCommonList/operationToCommonList.component').then(m => m.OperationToCommonList)
+          },
+          {
+            path: 'operationtocommoncriteria',
+            loadComponent: () => import('./components/operationToCommonRelation/operationToCommonCrit/operationToCommonCrit.component').then(m => m.OperationToCommonCrit)
+          }
+        ]
+      },
+      {
         path: 'firstpassyield',
         loadComponent: () => import('./components/ipInspect/ipReport/firstPassYield/firstPassYield.component').then(m => m.FirstPassYield)
       },
@@ -3155,10 +3220,6 @@ export const routes: Routes = [
       {
         path: 'operationcommonrelation',
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
-      },
-      {
-        path: 'partgroupcommonrelation',
-        loadComponent: () => import('./components/partGroupToCommonRelation/partGroupToCommonRelation.component').then(m => m.PartGroupToCommonRelation)
       },
       {
         path: 'receivinginspection',

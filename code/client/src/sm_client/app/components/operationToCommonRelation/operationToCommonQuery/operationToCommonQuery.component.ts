@@ -22,8 +22,9 @@ import {
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],    
+        FormsModule,
+        OperationFindFormComponent
+    ],
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
 
@@ -48,6 +49,10 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
 
+        // Initialize domain objects to prevent undefined errors
+        if (!this.domain.queryObject) {
+            this.domain.queryObject = {};
+        }
     }
 
     ngOnInit(): void {
@@ -87,7 +92,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.router.navigate([this.convertStateToRoute('app.operationtocommonrelation.operationtocommonlist')]);
+                this.navigate(['/app/operationtocommonrelation/operationtocommonlist'], {});
             }
         } );
     }

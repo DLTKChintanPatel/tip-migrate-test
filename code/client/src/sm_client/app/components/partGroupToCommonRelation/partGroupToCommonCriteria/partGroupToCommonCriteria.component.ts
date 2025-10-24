@@ -29,6 +29,7 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
 import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'part-group-to-common-criteria',
     templateUrl: './partGroupToCommonCriteria.html',
@@ -39,8 +40,9 @@ import { Router } from '@angular/router';
         FormsModule,
         OperationFindFormComponent,
         WarehouseFindFormComponent,
-        CommonCriteriaFindFormComponent
-    ],    
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule
+    ],
 })
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
@@ -136,7 +138,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             let params : PartGroupToCommonCriteriaRequestDTO = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup?.toUpperCase(),
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
