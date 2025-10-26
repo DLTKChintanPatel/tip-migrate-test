@@ -1203,7 +1203,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append(" AND PLAN_NUMBER = :planNumber\n");
             sql.append(" AND PLAN_REVISION = :planRevision\n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit\n");
-            sql.append(" AND ROUTE_REV = (select max(ROUTE_REV) from\n");
+            sql.append(" AND AUDIT_TRAIL_REVISION = (select max(AUDIT_TRAIL_REVISION) from\n");
             sql.append(" G_ROUTE_OPERATION_STEPS\n");
             sql.append(" WHERE OPERATION_CODE = :operationCode \n");
             sql.append(" AND PLAN_NUMBER = :planNumber\n");

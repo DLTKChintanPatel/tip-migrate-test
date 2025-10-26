@@ -352,8 +352,8 @@ export type QueryType = {
     description?: string
     routingNumber?: number
     routingReleased?: boolean
-    routeRev?: number
-    mrpRevision?: string
+    auditTrailRevision?: number
+    routingRevision?: string
     alternate?: string
     hostOrganization?: string
     orgRouteCode?: string
@@ -412,7 +412,7 @@ export type DataObject = {
     mdRoutingTemplateUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
-    mdMRPRev?: string
+    mdRoutingRev?: string  // TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION
     mdWOTemplateUsed?: string
     mdWOTemplateRev?: number
     mdRoutingType?: string

@@ -494,7 +494,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "    where (WORK_ORDER = :WORK_ORDER) " );
         sb.append( "    and ((ALT_OPERATION IS NULL) or (ALT_OPERATION in ('N', ''))) " );
         sb.append( "    and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
-        sb.append( "    and (ROUTE_REV <= " ).append( revision ).append( ") " );  // couldn't get this to bind as a param... why?
+        sb.append( "    and (AUDIT_TRAIL_REVISION <= " ).append( revision ).append( ") " );  // couldn't get this to bind as a param... why?
         sb.append( "    group by GROUP_ID) " );
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
         sb.append( "and op.WORK_ORDER = :WORK_ORDER " );

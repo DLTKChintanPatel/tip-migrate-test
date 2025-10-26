@@ -683,8 +683,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         }
         let manufacturingPlanRequired = lodash.cloneDeep(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
         this.domain.workInstructions.selectedWo = workOrder;
-        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
         this.convertDates(this.domain.workInstructions.selectedWo);
         if (this.domain.workInstructions.workOrderList) {
