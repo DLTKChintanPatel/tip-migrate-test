@@ -219,7 +219,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     loadWorkOrder() {
         let params = {
             "routeCode":    this.routeCode.routeCode,
-            "routeRev":     this.routeCode.routeRev,
+            "auditTrailRevision":     this.routeCode.auditTrailRevision,
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
@@ -254,7 +254,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
         } else {
             let params = {
                 "workOrder":         this.currentWorkOrder.workOrder,
-                "routeRev":          this.currentWorkOrder.routeRev,
+                "auditTrailRevision":          this.currentWorkOrder.auditTrailRevision,
                 "fromRoutingScreen": true,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -426,12 +426,15 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "dataField":    'templateRouteRevUsed',
             "caption":      lang["ROUTE_TEMPLATE_REV"],
             "allowEditing": false
-        }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang["WO_TEMPLATE_REV"],
-            "allowEditing": false
-        }, {
+        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from mass update grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment":    'center',
+        //     "dataField":    'woRoutingTemplateRev',
+        //     "caption":      lang["WO_TEMPLATE_REV"],
+        //     "allowEditing": false
+        // },
+        {
             "alignment":    'center',
             "dataField":    'productGroup',
             "caption":      lang["PRODUCT_GROUP"],

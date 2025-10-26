@@ -3041,7 +3041,7 @@ public class InterfaceService {
                 break;
             case SAP:
                 // TFS-2434522 / TFS-2506384: Changed MRP_ROUTE_REV to ROUTING_REVISION to match G_ROUTE_CODE column name
-                missingColumns = new String[]{"ROUTE_DESC", "ROUTE_REV", "LINE_NUMBER", "ROUTING_REVISION", "SUPERSEDE_PREV", "ROUTE_TYPE",
+                missingColumns = new String[]{"ROUTE_DESC", "AUDIT_TRAIL_REVISION", "LINE_NUMBER", "ROUTING_REVISION", "SUPERSEDE_PREV", "ROUTE_TYPE",
                         "ROUTE_RELEASED", "ROUTE_NUMBER", "ALTERNATE", "PLAN_NUMBER", "PLAN_REVISION"};
                 break;
             default:

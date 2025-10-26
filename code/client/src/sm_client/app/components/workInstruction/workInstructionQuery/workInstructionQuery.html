@@ -48,12 +48,12 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}" >{{vari[0].ROUTE_REVISION}}</label>
-                                <input id='workInstructionQuery6' type="text" validate-number class="form-control" name="none" [(ngModel)]="domain.queryData.routeRev" (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:5')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}" >{{vari[0].AUDIT_TRAIL_REVISION}}</label>
+                                <input id='workInstructionQuery6' type="text" validate-number class="form-control" name="none" [(ngModel)]="domain.queryData.auditTrailRevision" (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:5')">
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}" >{{vari[0].MRP_REVISION}}</label>
-                                <input id='workInstructionQuery7' type="text" class="form-control" [(ngModel)]="domain.queryData.mrpRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:6')">
+                                <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}" >{{vari[0].ROUTING_REVISION}}</label>
+                                <input id='workInstructionQuery7' type="text" class="form-control" [(ngModel)]="domain.queryData.routingRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:6')">
                             </div>
                         </div>
                         <div class="row">
@@ -503,8 +503,8 @@
                             <input id='workInstructionQuery52' class="form-control   input-sm" validate-number [(ngModel)]="domain.dataObject.mdRoutingNum" name="none" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:59')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="mdMRPRev" >{{vari[0].MRP_REVISION}}</label>
-                            <input id='workInstructionQuery53' class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdMRPRev" name="none" capitalize="true" (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:60')">
+                            <label for="mdRoutingRev" >{{vari[0].ROUTING_REVISION}}</label><!-- TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION -->
+                            <input id='workInstructionQuery53' class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdRoutingRev" name="none" capitalize="true" (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:60')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -539,10 +539,11 @@
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
+                        <!-- TFS-2506375: Removed WO_TEMPLATE_REV field from UI per requirements. Field still exists in database for historical data but should not be displayed or queryable by users. -->
+                        <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdWOTemplateRev" >{{vari[0].WO_TEMPLATE_REV}}</label>
                             <input id='workInstructionQuery55' type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOTemplateRev"  name="none" (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:64')">
-                        </div>
+                        </div> -->
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
                     </div>

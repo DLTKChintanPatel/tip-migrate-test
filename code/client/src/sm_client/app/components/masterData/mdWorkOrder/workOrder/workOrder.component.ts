@@ -653,7 +653,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                             this.okClick();
                         })
                         this.workOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
-                        this.workOrderData.woRoutingTemplateRev = woData.routeRev;
+                        this.workOrderData.woRoutingTemplateRev = woData.auditTrailRevision;
                         this.workOrderData.templateRoutingSeqIdUsed = null;
                         this.workOrderData.templateRouteCodeUsed = "";
                         this.workOrderData.templateRouteRevUsed = null;
@@ -754,7 +754,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.okClick();
                     })
                     this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
-                    this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
+                    this.workOrderData.templateRouteRevUsed = routeCodeRowData.auditTrailRevision;// May be it's a counter.
                     this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
                     this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
                      this.workOrderData.routingRevision = routeCodeRowData.routingRevision;  // TFS-2506375 Obtain Routing Revision from Route Code
@@ -804,7 +804,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
             let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
-                "routeRev":     this.domain.selectedListRow.routeRev,
+                "auditTrailRevision":     this.domain.selectedListRow.auditTrailRevision,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
