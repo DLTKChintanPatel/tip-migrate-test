@@ -3578,6 +3578,19 @@ public class ReceivingInspectionService {
         return count;
     }
 
+    private BigDecimal calculateMeanForRICriteria(List<RICriteriaRecordDTO> criteriaRecords) {
+        BigDecimal sumMeasures = BigDecimal.ZERO;
+        int numMeasurements = 0;
+        for (RICriteriaRecordDTO record : criteriaRecords) {
+            if (!isNull(record.getMeasure()) && record.getMeasurementType().equals("V")) {
+                sumMeasures = sumMeasures.add(record.getMeasure());
+                numMeasurements++;
+            }
+        }
+        numMeasurements = Math.max(numMeasurements, 1);
+        return sumMeasures.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP);
+    }
+
     public RICriteriaListResponseDTO saveRiCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
@@ -3613,6 +3626,8 @@ public class ReceivingInspectionService {
                 List<RICriteriaRecordDTO> critData = new ArrayList<>();
                 List<RICriteriaRecordDTO> validationData = new ArrayList<>();
                 // find unprocessed and pull the set for the next unprocessed
+
+                BigDecimal mean = calculateMeanForRICriteria(data);
                 for(RICriteriaRecordDTO item : data) {
                     if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
                         continue;
@@ -3859,6 +3874,7 @@ public class ReceivingInspectionService {
                     } else {
                         copyProperties(receiverResult, riResult);
                         riResult.setRisn(req.getRisn());
+                        riResult.setMean(mean);
                         riResultDAO.saveRiResult(session, riResult);
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getResultAttachmentGrp(), "Result");
