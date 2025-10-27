@@ -21,6 +21,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { Router, RouterLink } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'work-order-traveller',
@@ -36,7 +37,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
         RouteCodeFindFormComponent,
         TipDownloadFileComponent,
         RouterLink,
-        DxCheckBoxModule
+        DxCheckBoxModule,
+        CapitalizeDirective
     ]
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {

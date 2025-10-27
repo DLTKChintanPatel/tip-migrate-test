@@ -5,7 +5,6 @@ import { DataSegmentExportDomain } from './dataSegmentExport.domain';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -15,9 +14,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
-        FormsModule
-    ],})
+        RouterModule
+    ],
+})
 
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {
     constructor(public domain: DataSegmentExportDomain,

@@ -736,7 +736,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.navigate(['/app/chang-management/cmlist']);
+                this.navigate(['/app/changemanagement/cmlist']);
             }
         });
     }

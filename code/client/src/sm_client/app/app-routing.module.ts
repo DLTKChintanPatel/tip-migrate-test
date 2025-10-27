@@ -2817,7 +2817,18 @@ export const routes: Routes = [
       },
       {
         path: 'datasegmentexport',
-        loadComponent: () => import('./components/dataSegmentExport/dataSegmentExport.component').then(m => m.DataSegmentExportComponent)
+        loadComponent: () => import('./components/dataSegmentExport/dataSegmentExport.component').then(m => m.DataSegmentExportComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'datasegmentexportlist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'datasegmentexportlist',
+            loadComponent: () => import('./components/dataSegmentExport/dataSegmentExportList/dataSegmentExportList.component').then(m => m.DataSegmentExportListComponent)
+          }
+        ]
       },
       {
         path: 'documentviewer',

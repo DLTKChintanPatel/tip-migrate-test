@@ -15,12 +15,17 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'data-segment-export-list',
     templateUrl: './dataSegmentExportList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, GridComponent] 
+    imports: [
+        CommonModule,
+        QueryBuilderComponent,
+        GridComponent
+    ]
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -31,7 +36,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
-    constructor(private dataSegmentExportListService: DataSegmentExportListService, public domain: DataSegmentExportDomain, 
+    constructor(private dataSegmentExportListService: DataSegmentExportListService, public domain: DataSegmentExportDomain,
         public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService, protected router: Router) {
         super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService, router);
 
