@@ -10911,6 +10911,10 @@ export class AngularDataService {
         return this.doPut<IPInspectionResponseDTO>('ip/inspectDetail', qryParms);
     }
 
+    loadIpAttachments(qryParms: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/loadAttachments', qryParms, true);
+    }
+
     getIPInstructionsTextList(qryParms: IPInstructionsListRequestDTO) {
         return this.doPut<IPInstructionsListResponseDTO>('IPInspection/instructionslist', qryParms);
     }
