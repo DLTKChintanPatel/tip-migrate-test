@@ -1926,10 +1926,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         });
     }
 
-    /**
-     * Override base method to detect unsaved changes in CA module
-     * @returns true if there are unsaved changes, false otherwise
-     */
     override hasUnsavedChanges(): boolean {
         $log.info("CA hasUnsavedChanges called - isCaCreating:", this.domain.getIsCaCreating(), "isCaUpdating:", this.domain.getIsCaUpdating());
 
@@ -1954,9 +1950,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return false;
     }
 
-    /**
-     * Override base method to unlock CA records when user confirms exit
-     */
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking CA records on confirmed exit");
         // Unlock if we have a valid casn, regardless of lockedSn state

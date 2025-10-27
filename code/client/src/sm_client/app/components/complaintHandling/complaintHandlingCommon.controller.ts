@@ -708,46 +708,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.serialsAddedToCh = false;
     }
 
-     /**
-     * Override base method to detect unsaved changes in CH module
-     * @returns true if there are unsaved changes, false otherwise
-     */
-    override hasUnsavedChanges(): boolean {
-        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
-
-        // Check if user is currently creating or updating a CH record
-        if (this.domain.isChCreating || this.domain.isChUpdating) {
-            $log.info("CH has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        // Check if form data has been modified by comparing with original copy
-        if (this.domain.chData && this.chDataCopy) {
-            // Use lodash deep equality check to detect any changes in the data
-            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.chDataCopy);
-            $log.info("CH data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("CH form has unsaved changes detected via data comparison");
-                return true;
-            }
-        } else {
-            $log.info("CH data or chDataCopy is null - chData:", !!this.domain.chData, "chDataCopy:", !!this.chDataCopy);
-        }
-
-        return false;
-    }
-
-    /**
-     * Override base method to unlock CH records when user confirms exit
-     */
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking CH records on confirmed exit");
-        // Unlock the current CH record if it exists
-        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
-            this.unlockCh(this.domain.chData.chRecord.chsn, true);
-        }
-    }
-
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
         if (pagePath.indexOf('app.complainthandling') != -1) {
@@ -1533,5 +1493,34 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 target.caStatus = data.caStatus;
             }
         });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
+
+        // Check if user is currently creating or updating a CH record
+        if (this.domain.isChCreating || this.domain.isChUpdating) {
+            $log.info("CH has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        if (this.domain.chData && this.chDataCopy) {
+            // Use lodash deep equality check to detect any changes in the data
+            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.chDataCopy);
+            $log.info("CH data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("CH form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CH records on confirmed exit");
+        // Unlock the current CH record if it exists
+        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
+            this.unlockCh(this.domain.chData.chRecord.chsn, true);
+        }
     }
 }
