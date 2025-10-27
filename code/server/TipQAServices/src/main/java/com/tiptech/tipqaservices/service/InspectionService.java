@@ -3402,7 +3402,7 @@ public class InspectionService {
         BigDecimal sumMeasures = BigDecimal.ZERO;
         int numMeasurements = 0;
         for ( IpNumResult inr : ipNumResultList) {
-            if ("V".equals(inr.getCritType()) && inr.getMeasure() != null && inr.getNumResultSn() != critNumResultSn) {
+            if ("V".equals(inr.getMeasurementType()) && inr.getMeasure() != null && inr.getNumResultSn() != critNumResultSn) {
                 numMeasurements++;
                 sumMeasures = sumMeasures.add(inr.getMeasure());
             }
