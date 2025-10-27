@@ -1208,10 +1208,6 @@ export class DmProcessCommonController extends BaseComponentController {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 
-    /**
-     * Override base method to detect unsaved changes in DM module
-     * @returns true if there are unsaved changes, false otherwise
-     */
     override hasUnsavedChanges(): boolean {
         $log.info("DM hasUnsavedChanges called - saveDataDisable:", this.domain.saveDataDisable);
 
@@ -1234,9 +1230,6 @@ export class DmProcessCommonController extends BaseComponentController {
         return false;
     }
 
-    /**
-     * Override base method to unlock DM records when user confirms exit
-     */
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking DM records on confirmed exit");
         if (this.domain.dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {

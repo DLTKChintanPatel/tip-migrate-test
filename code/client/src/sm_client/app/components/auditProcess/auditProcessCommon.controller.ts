@@ -726,10 +726,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         });
     }
 
-    /**
-     * Unlock audit record
-     * @param cleanup - whether to perform cleanup
-     */
     unlockAudit(cleanup?: boolean): void {
         if (!this.domain.lockedByOther && this.domain.amRecord?.amsn) {
             let params: RecordLockingRequestDTO = {
@@ -744,10 +740,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         }
     }
 
-    /**
-     * Override base method to detect unsaved changes in Audit module
-     * @returns true if there are unsaved changes, false otherwise
-     */
     override hasUnsavedChanges(): boolean {
         $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged);
 
@@ -760,9 +752,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         return false;
     }
 
-    /**
-     * Override base method to unlock Audit records when user confirms exit
-     */
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking Audit records on confirmed exit");
         if (this.domain.amRecord?.amsn && this.domain.lockedSn !== 0) {
