@@ -1,22 +1,15 @@
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
 
-import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
-// // 
+//
 import { RouterModule } from "@angular/router";
-// MIGRATION: State files will be converted to Angular Router routes
-// 
-// MIGRATION: State import disabled
-import { CommonModule } from "@angular/common";
-import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: Standalone components now import their own dependencies
 @NgModule({
     imports: [
-        CommonModule,
-        GridModule,
-        QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
@@ -24,9 +17,5 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
     ],
-    declarations: [
-    ],
-    exports: [
-        ]
 })
 export class DataSegmentExportListModule{}
