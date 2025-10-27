@@ -1,6 +1,6 @@
 'use strict';
 import moment from 'moment';
-import lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -2021,7 +2021,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
                                                 this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
-                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
                                             }
                                         } else {
                                             if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
@@ -2029,7 +2028,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
                                                 this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
-                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
+                                            }
+                                        }
+
+                                        if (this.inspectionData.specificCriteriaDTOList[j].critSN == result.ipCrit[i].critSN) {
+                                            if(!isNull(this.inspectionData.specificCriteriaDTOList[j].measure)) {
+                                               this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
+                                            } else {
+                                                this.inspectionData.specificCriteriaDTOList[j].mean = 0;
                                             }
                                         }
                                     }
