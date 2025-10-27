@@ -35,7 +35,6 @@ import { DmWhereUsedRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'fai-inspect',
@@ -44,8 +43,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
+        TipQaUiComponent,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LoginIdFindFormComponent,
         StandardTextFindFormComponent,
         TipZoomMemoFormComponent
     ],})
@@ -894,7 +898,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.router.navigate([this.convertStateToRoute('app.fai.failist')]);
+                        this.navigate(['/app/fai/failist']);
                     }
                 } );
             } else {
@@ -1156,7 +1160,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.currentModified = false;
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }

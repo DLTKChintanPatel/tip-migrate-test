@@ -48,7 +48,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
   constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
     super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService, router);
 
-    domain = domain;
+    this.domain = domain;
     this.ipGlobalParamsHistoryService = ipGlobalParamsCriteriaService;
  }
 
@@ -272,7 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.router.navigate([this.convertStateToRoute('app.ipglobalparams.ipglobalparamsactivation')]);
+        this.router.navigate(['/app/ipglobalparams/ipglobalparamsactivation']);
     }
 }
 

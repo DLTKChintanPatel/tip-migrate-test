@@ -94,7 +94,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParmas;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         return false;
                     } else {
@@ -117,8 +117,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
     checkShouldPreventStateChange(transitionInfo) {
         let goingToState = transitionInfo.goingToState;
         let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
-        shouldPreventStateChange = shouldPreventStateChange 
-                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig')
+        shouldPreventStateChange = shouldPreventStateChange
+                    && (!goingToState.startsWith('/app/iptypeparams/iptypeparamsuiconfig')
                     && !goingToState.includes("iptypeparams"))
         return shouldPreventStateChange;
     }

@@ -2,7 +2,9 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { IpGlobalParamsController } from "../ipGlobalParams.controller";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.service";
 
@@ -12,8 +14,9 @@ import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.serv
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 

@@ -11,6 +11,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ip-type-params-report-stup',
@@ -19,8 +20,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;

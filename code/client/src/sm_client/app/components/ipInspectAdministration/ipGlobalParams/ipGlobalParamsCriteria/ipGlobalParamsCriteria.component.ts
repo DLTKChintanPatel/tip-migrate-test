@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
@@ -15,9 +17,10 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule,
+        ReassigneeFindFormComponent
+    ],
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 

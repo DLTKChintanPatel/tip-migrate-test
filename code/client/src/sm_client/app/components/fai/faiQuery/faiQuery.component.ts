@@ -20,7 +20,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'fai-query',
@@ -28,7 +28,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipQaUiComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LoginIdFindFormComponent
     ],})
 
 export class FaiQueryComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {    
@@ -585,7 +591,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             } else {
                 this.domain.faiListData = data.faiList;
                 this.domain.selectedRow = null;
-                this.router.navigate([this.convertStateToRoute('app.fai.failist')]);
+                this.navigate(['/app/fai/failist']);
             }
         } );
     }

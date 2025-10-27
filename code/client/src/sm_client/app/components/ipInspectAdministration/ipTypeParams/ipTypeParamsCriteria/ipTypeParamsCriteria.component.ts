@@ -7,6 +7,7 @@ import { Router } from '@angular/router';import { IpTypeParamsCriteriaService } 
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ip-type-params-criteria',
@@ -14,7 +15,8 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],    
   })
 export class IpTypeParamsCriteria extends IpTypeParamsCommonController implements OnInit, OnDestroy {

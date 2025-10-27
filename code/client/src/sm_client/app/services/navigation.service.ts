@@ -1108,6 +1108,13 @@ export class NavigationService {
     // Ipinspectadministration module
     'app.ipinspectadministration': '/app/ipinspectadministration',
     'app.ipinspectadministration.ipglobalparams': '/app/ipinspectadministration/globalparams',
+    'app.ipinspectadministration.ipglobalparams.history': '/app/ipinspectadministration/globalparams/history',
+    'app.ipinspectadministration.ipglobalparams.activation': '/app/ipinspectadministration/globalparams/activation',
+    'app.ipinspectadministration.ipglobalparams.autosampling': '/app/ipinspectadministration/globalparams/autosampling',
+    'app.ipinspectadministration.ipglobalparams.validation': '/app/ipinspectadministration/globalparams/validation',
+    'app.ipinspectadministration.ipglobalparams.criteria': '/app/ipinspectadministration/globalparams/criteria',
+    'app.ipinspectadministration.ipglobalparams.default': '/app/ipinspectadministration/globalparams/default',
+    'app.ipinspectadministration.ipglobalparams.comments': '/app/ipinspectadministration/globalparams/comments',
     'app.ipinspectadministration.ipmain': '/app/ipinspectadministration/main',
     'app.ipinspectadministration.ipskiplot': '/app/ipinspectadministration/skiplot',
     

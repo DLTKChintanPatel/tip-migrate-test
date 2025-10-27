@@ -100,14 +100,9 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         super.onDestroy();
     }
 
-    protected convertStateToRoute(state: string): string {
-        if (!state) return '';
-        return state.replace(/^app\./, '/').replace(/\./g, '/');
-    }
-
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.iptypeparams.iptypeparamsuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/iptypeparams/iptypeparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -324,7 +319,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.selectedListRow = {};
                         this.domain.originalRecord = {};
                         this.resetFlags();
-                        this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamslist')], { queryParams: {} });
+                        this.navigate(['/app/iptypeparams/iptypeparamslist'], {});
                         return;
                     }
 
@@ -336,10 +331,10 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                     if (params.isUpdating || params.isCreating) {
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig')) {
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
-                                this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification')], { queryParams: {} });
-                            } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
-                                this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')], { queryParams: {} });
+                            if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig/ipinspectidentuiconfigidentification')) {
+                                this.navigate(['/app/iptypeparams/iptypeparamsuiconfig/ipinspectidentuiconfigidentification'], {});
+                            } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig/ipinspectcreateuiuiconfigcreate')) {
+                                this.navigate(['/app/iptypeparams/iptypeparamsuiconfig/ipinspectcreateuiuiconfigcreate'], {});
                             }
                         }
                     }
@@ -466,7 +461,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );
         this.dataChanged();
-        this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamsactivation')], { queryParams: {} });
+        this.navigate(['/app/iptypeparams/iptypeparamsactivation'], {});
     }
 
     getHistoryList() {
@@ -489,7 +484,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.selectedListRow = {};
                 this.resetFlags();
-                this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamslist')], { queryParams: {} });
+                this.navigate(['/app/iptypeparams/iptypeparamslist'], {});
                 setTimeout(() => {
                     this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
                 }, 400);

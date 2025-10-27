@@ -244,9 +244,9 @@ export class IpGlobalParamsController extends BaseComponentController {
         if (this.isNullOrEmpty(this.domain.selectedListRow.dfltKeyValue)) {
             let warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipglobalparams.ipglobalparamsvalidation")) {
-                this.router.navigate(["/app/ip-inspection-administration/global-params/validation"]);
-            } 
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/ipglobalparams/ipglobalparamsvalidation")) {
+                this.router.navigate(["/app/ipglobalparams/ipglobalparamsvalidation"]);
+            }
             return;
         }
         let warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
