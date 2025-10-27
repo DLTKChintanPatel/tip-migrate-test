@@ -90,9 +90,19 @@ export class TcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncDateCls',				
+                "dataField": 'ncDateCls',
                 "dataType":  "date",
                 "caption":   lang['DATE_NC_CLOSED'],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDrawNum',
+                "caption":   lang['NC_DRAWING_NUMBER'],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDrawRev',
+                "caption":   lang['NC_DRAWING_REVISION'],
             },
             {
                 "alignment":          'center',
