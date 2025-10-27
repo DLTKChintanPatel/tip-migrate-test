@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
@@ -116,6 +117,9 @@ public class AuditTrailService {
 
     @Autowired
     private ItemDAO itemDAO;
+
+    @Autowired
+    private ReceivingDAO receivingDAO;
 
     private Map<String, Map<Class<?>, String>> auditTrailTableByModule = new HashMap<>();
     private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
@@ -227,9 +231,12 @@ public class AuditTrailService {
         //Source Inspection audit trail config
         Map siHistTables = new LinkedHashMap();
         siHistTables.put(RiRecordAudit.class, "risn");
-        siHistTables.put(RiResultAudit.class, "risn");
-        siHistTables.put(RiSrcResultAudit.class, "srcsn");
+        addMemoAttach(RiRecordAudit.class.getSimpleName(), "REVERSAl_CLOSURE_EDIT_COMMENT", "editReversalMtsn", "attachmentGrp");
+        addMemoAttach(RiRecordAudit.class.getSimpleName(), "INSPECTOR_REMARKS", "lotResultMtsn", "attachmentGrp");
         siHistTables.put(RiTransactHist.class, "receiverNum");
+        siHistTables.put(RiResultAudit.class, "risn");
+        addMemoAttach(RiResultAudit.class.getSimpleName(), "COMMENTS", "resultMtsn", "resultAttachmentGrp");
+        addMemoAttach(RiSrcResultAudit.class.getSimpleName(), "COMMENTS", "resultMtsn", "resultAttachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
 
         //IP Inspection audit trail config
@@ -357,11 +364,13 @@ public class AuditTrailService {
         }
 
         for(Class classType : auditTrailTables.keySet()){
-            //1
+            if (EnumTypes.MODULE_NAME.RI.toString().equals(moduleName) &&
+                (classType.equals(RiResultAudit.class) || classType.equals(RiSrcResultAudit.class))) {
+                continue;
+            }
+
             AuditTrailRecordDTO auditTrailRecord = new AuditTrailRecordDTO();
-            //2
             auditTrailRecord.setTableName(classType.getSimpleName());
-            //3
             List<Field> allFields = getAllFields(new ArrayList(), classType);
             List<AuditTrailColumnDTO> columnNames = new ArrayList<>();
             String fieldName = null;
@@ -374,16 +383,19 @@ public class AuditTrailService {
                 }
             }
             auditTrailRecord.setColumnNames(columnNames);
-            //4
             Map<String, Object> criteria = new HashMap<>();
             
             if(auditTrailTables.get(classType).equals("toolNum") || EnumTypes.MODULE_NAME.IM.toString().equals(moduleName)){
                 criteria.put(auditTrailTables.get(classType), moduleParam);
             }else if(auditTrailTables.get(classType).equals("receiverNum")){
-                //Exclusive for one case only
-                //Other way of doing the same is to do join with main table of the module
-                long moduleSn = Long.parseLong(moduleParam);
-                criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
+                if(EnumTypes.MODULE_NAME.RI.toString().equals(moduleName)){
+                    Integer risn = Integer.valueOf(moduleParam);
+                    String receiverNum = receivingDAO.getReceiverNumByRisn(risn, businessUnit);
+                    criteria.put(auditTrailTables.get(classType), receiverNum);
+                }else{
+                    long moduleSn = Long.parseLong(moduleParam);
+                    criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
+                }
             }else if(auditTrailTables.get(classType).equals("workOrder")) {
                 criteria.put(auditTrailTables.get(classType), moduleParam);
                 List<String> removedColumns = Arrays.asList(
@@ -398,7 +410,6 @@ public class AuditTrailService {
                         collect(Collectors.toList());
                 auditTrailRecord.setColumnNames(columnNames);
             }else{
-                //For rest cases
                 long moduleSn = Long.parseLong(moduleParam);
                 criteria.put(auditTrailTables.get(classType), moduleSn);
             }
@@ -413,14 +424,62 @@ public class AuditTrailService {
                 );
             }
             auditTrailRecord.setRowData(rowData);
-            //5
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
-            
-            //Do not display audit trail if no data
-//            if(!rowData.isEmpty()){
-                records.add(auditTrailRecord);
-//            }
+            records.add(auditTrailRecord);
         }
+
+        if (EnumTypes.MODULE_NAME.RI.toString().equals(moduleName)) {
+            Map<String, Object> inspectionInfo = receivingDAO.getInspectionTypeInfo(Integer.valueOf(moduleParam), businessUnit);
+            String inspOrigin = (String) inspectionInfo.get("inspOrigin");
+            Long srcsn = (Long) inspectionInfo.get("srcsn");
+
+            Class<?> criteriaAuditClass;
+            String criteriaKeyField;
+            long criteriaKeyValue;
+
+            if ("S".equals(inspOrigin)) {
+                criteriaAuditClass = RiSrcResultAudit.class;
+                criteriaKeyField = "srcsn";
+                criteriaKeyValue = srcsn != null ? srcsn : 0L;
+            } else {
+                criteriaAuditClass = RiResultAudit.class;
+                criteriaKeyField = "risn";
+                criteriaKeyValue = Long.parseLong(moduleParam);
+            }
+
+            AuditTrailRecordDTO criteriaAuditRecord = new AuditTrailRecordDTO();
+            criteriaAuditRecord.setTableName(criteriaAuditClass.getSimpleName());
+
+            List<String> requiredFields = Arrays.asList(
+                "passQty", "failQty", "operationStatus", "defectCode", "isTextRevised", "resultMtsn",
+                "revision", "loginId", "revisionDate", "originatingBusinessUnit",
+                "resultAttachmentGrp", "instAttachmentGrp", "businessUnit"
+            );
+
+            List<AuditTrailColumnDTO> columnNames = new ArrayList<>();
+            for (String fieldName : requiredFields) {
+                AuditTrailColumnDTO dataField = new AuditTrailColumnDTO();
+                dataField.setDataField(fieldName);
+                columnNames.add(dataField);
+            }
+            criteriaAuditRecord.setColumnNames(columnNames);
+
+            Map<String, Object> criteria = new HashMap<>();
+            criteria.put(criteriaKeyField, criteriaKeyValue);
+
+            @SuppressWarnings("unchecked")
+            List<Object> rowData = (List<Object>) auditTrailDao.getAuditTrail(
+                criteriaAuditClass,
+                criteria,
+                businessUnit,
+                null
+            );
+            criteriaAuditRecord.setRowData(rowData);
+            criteriaAuditRecord.setMemoAttachments(getAllMemoAttach(criteriaAuditClass.getSimpleName()));
+
+            records.add(criteriaAuditRecord);
+        }
+
         response.setAuditTrailRecords(records);
         return response;
     }
