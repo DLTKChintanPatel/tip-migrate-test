@@ -72,6 +72,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     zoom:number;
     inspectionImage:any;
     transparentImage:any;
+    previousCriteria: {
+        pk?: number;
+        critSN?: number;
+        critType?: string;
+        critCode?: string;
+    };
     ipInspectInspectiongridCanEdit:boolean;
     critRequiredTools:IpCritRequiredToolsExtended[];
     ipToolUsageData:IpToolUsageDTO[];
@@ -211,6 +217,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
+        this.previousCriteria = {};
         this.validationData = null;
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
@@ -486,6 +493,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+            this.previousCriteria = {};
             this.getInspectionData().then( data => {
                 this.inspectionData = this.domain.inspectDetails;
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
@@ -1414,20 +1422,28 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     loadInspectionData () {
         this.zoom = 1;
-        this.loadMemoTexts();
-        this.resultRemarksAttachSettings.attachmentGrp = this.domain.selectedCriteria.resultAttachmentGrp;
-        this.instructionAttachSettings.attachmentGrp = this.domain.selectedCriteria.attachmentGrp;
-        if ( this.domain.selectedCriteria.attachment != null ) {
-            this.inspectionImage = this.domain.selectedCriteria.attachment;
-            let objectURL = 'data:image/png;base64,' + this.inspectionImage;
-            this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-        } else {
-            this.inspectionImage = this.transparentImage;
-            let objectURL = 'data:image/png;base64,' + this.inspectionImage;
-            this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+        if (this.isCriteriaChanged()) {
+            this.loadMemoTexts();
+            this.resultRemarksAttachSettings.attachmentGrp = this.domain.selectedCriteria.resultAttachmentGrp;
+            this.instructionAttachSettings.attachmentGrp = this.domain.selectedCriteria.attachmentGrp;
+            if ( this.domain.selectedCriteria.attachment != null ) {
+                this.inspectionImage = this.domain.selectedCriteria.attachment;
+                let objectURL = 'data:image/png;base64,' + this.inspectionImage;
+                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+            } else {
+                this.inspectionImage = this.transparentImage;
+                let objectURL = 'data:image/png;base64,' + this.inspectionImage;
+                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+            }
+            this.tryAutoExpandInstructions();
         }
-        this.tryAutoExpandInstructions();
-        this.changeSelectedRow();
+        const current: InspectionSaveCritDTO = this.domain.selectedCriteria;
+        this.previousCriteria = {
+            pk: current.pk,
+            critSN: current.critSN,
+            critType: current.critType,
+            critCode: current.critCode
+        };
     }
 
     openInsertCriteria () {
@@ -1675,6 +1691,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.selectedCriteria.instructions = data.memoHtml;
+                this.processInstructions(this.domain.selectedCriteria);
                 this.tryAutoExpandInstructions();
             }
         }); 
@@ -1682,6 +1699,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
                     if (this.domain.selectedCriteria) {
                         this.domain.selectedCriteria.result = data;
+                        this.processResultsRemarks(this.domain.selectedCriteria);
                     }
                 }).catch(err => {
                     this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3606,6 +3624,23 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             grid.focus(grid.getCellElement(index, "serialNumber"));
             grid.editCell(index, "serialNumber");
         }
+    }
+
+    isCriteriaChanged(): boolean {
+        const current: InspectionSaveCritDTO = this.domain.selectedCriteria;
+        return this.previousCriteria.pk !== current.pk ||
+               this.previousCriteria.critSN !== current.critSN ||
+               this.previousCriteria.critType !== current.critType ||
+               this.previousCriteria.critCode !== current.critCode;
+    }
+
+    processInstructions ( rowData ) {
+        let  critList = this.domain.ipInspectInspectionGridData.filter( c =>{
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.instructions = rowData.instructions;
+        } );
     }
 }
 

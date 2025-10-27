@@ -257,6 +257,8 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+
+import java.util.concurrent.CompletableFuture;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -596,7 +598,9 @@ public class InspectionService {
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
-        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn()));
+        // Check if attachment loading should be restricted via DTO field (default: false = load attachments)
+        boolean restrictAttachmentLoading = req.getRestrictAttachmentLoading() != null ? req.getRestrictAttachmentLoading() : false;
+        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn(), restrictAttachmentLoading));
 
         if(response.getSpecificCriteriaDTOList() != null && !response.getSpecificCriteriaDTOList().isEmpty()) {
             List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList<>();
@@ -1541,6 +1545,10 @@ public class InspectionService {
             IPInspectDetailRequestDTO newReq = new IPInspectDetailRequestDTO();
             newReq.setIpRecordPk( ipRecord.getIpRecordPk() );
             newReq.setLockRecord( false );
+            // Only restrict attachments during CREATE, not UPDATE
+            if (isCreate) {
+                newReq.setRestrictAttachmentLoading( true );
+            }
 
             response = getIPInspectDetail( newReq );
 
@@ -2006,7 +2014,7 @@ public class InspectionService {
         return resultMap;
     }
 
-    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn) throws Exception {
+    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn, boolean restrictAttachmentLoading) throws Exception {
         if ( isNull( ipType ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipType, IpType.class ) );
         }
@@ -2171,24 +2179,14 @@ public class InspectionService {
                     inspectionCriteriaDTO.getInstructionsMTSN(),
                     usingHist ? "T" : "F"
             ));
-            /**
-             * load viewable Attachment, if available
-             */
-            if (inspectionCriteriaDTO.getAttachmentGrpViewable() > 0) {
-                AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
-                attachRequest.setAtRev(0);
-                attachRequest.setAtSn(0);
-                attachRequest.setAttachmentGrp(inspectionCriteriaDTO.getAttachmentGrpViewable());
-                attachRequest.setModuleType("IP");
-                attachRequest.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
-                attachRequest.setrStatus("A");
-                AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
-                if (attachResponse != null) {
-                    inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
-                }
-            }
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
+
+        // Load attachments if not restricted - reuse the optimized method
+        if (!restrictAttachmentLoading) {
+            inspectionCriteriaDTOList = loadAttachmentsForCriteria(inspectionCriteriaDTOList);
+        }
+
         //Sort based on sort order.
         sortCriteria( inspectionCriteriaDTOList );
 
@@ -7989,8 +7987,9 @@ public class InspectionService {
         List<SerialDTO> lotControlledTransactionList = serialDTOList.stream().filter(transaction -> !isNullorEmpty(transaction.getLotCode())).toList();
         ipLotCertificationLetter.setIpLotControlledTransactionList(lotControlledTransactionList);
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
+        // For reports, load attachments (false = don't restrict)
         List<InspectionCriteriaDTO> criteriaList = transformIpResults(
-                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn());
+                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn(), false);
         criteriaList.forEach(criteria -> {
             if (criteria.getPassQty() != null) {
                 criteria.setPassQty(criteria.getPassQty().setScale(4, RoundingMode.HALF_UP));
@@ -8136,5 +8135,80 @@ public class InspectionService {
             }
         }
         return response;
+    }
+
+    /**
+     * Load attachments for IP inspection (async endpoint)
+     */
+    public IPInspectionResponseDTO loadAttachmentsForInspection(IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = new IPInspectionResponseDTO();
+        if (req != null && req.getIpRec() != null && req.getSpecificCriteriaDTOList() != null) {
+            List<InspectionCriteriaDTO> updatedCriteria =
+                loadAttachmentsForCriteria(req.getSpecificCriteriaDTOList());
+            response.setSpecificCriteriaDTOList(updatedCriteria);
+        }
+        return response;
+    }
+
+    /**
+     * Load attachments for IP inspection criteria (internal method)
+     * Uses parallel loading + deduplication for optimal performance
+     */
+    private List<InspectionCriteriaDTO> loadAttachmentsForCriteria(List<InspectionCriteriaDTO> criteriaList) {
+        // Validate inputs
+        if (criteriaList == null || criteriaList.isEmpty()) {
+            return criteriaList;
+        }
+
+        // Use Map to deduplicate attachments - avoid downloading same attachmentGrpViewable multiple times
+        Map<Long, CompletableFuture<AttachmentResponseDTO>> attachmentCache = new HashMap<>();
+        List<CompletableFuture<Void>> attachmentFutures = new ArrayList<>();
+
+        // Step 1: Queue attachment loading for parallel execution with deduplication
+        for (InspectionCriteriaDTO dto : criteriaList) {
+            if (dto.getAttachmentGrpViewable() != null && dto.getAttachmentGrpViewable() > 0) {
+                final Long attachmentGrp = dto.getAttachmentGrpViewable();
+                final String businessUnit = dto.getBusinessUnit();
+
+                // Check if this attachment is already being downloaded
+                CompletableFuture<AttachmentResponseDTO> cachedFuture = attachmentCache.get(attachmentGrp);
+
+                if (cachedFuture == null) {
+                    // First time seeing this attachmentGrp - start download
+                    cachedFuture = CompletableFuture.supplyAsync(() -> {
+                        try {
+                            AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+                            attachRequest.setAtRev(0);
+                            attachRequest.setAtSn(0);
+                            attachRequest.setAttachmentGrp(attachmentGrp);
+                            attachRequest.setModuleType("IP");
+                            attachRequest.setBusinessUnit(businessUnit);
+                            attachRequest.setrStatus("A");
+                            return attachmentService.getAttachment(attachRequest);
+                        } catch (Exception e) {
+                            logger.error("Error loading attachment for group " + attachmentGrp, e);
+                            return null;
+                        }
+                    });
+                    attachmentCache.put(attachmentGrp, cachedFuture);
+                }
+
+                // Set attachment when future completes (whether from cache or new download)
+                CompletableFuture<Void> setAttachmentFuture = cachedFuture.thenAccept(attachResponse -> {
+                    if (attachResponse != null) {
+                        dto.setAttachment(attachResponse.getAttachment());
+                    }
+                });
+
+                attachmentFutures.add(setAttachmentFuture);
+            }
+        }
+
+        // Step 2: Wait for all attachments to finish loading in parallel
+        if (!attachmentFutures.isEmpty()) {
+            CompletableFuture.allOf(attachmentFutures.toArray(new CompletableFuture[0])).join();
+        }
+
+        return criteriaList;
     }
 }
