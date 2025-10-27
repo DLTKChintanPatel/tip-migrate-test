@@ -536,13 +536,15 @@ public class GtReportService {
         List<PmScheduleListDTO> reportList = new ArrayList<>();
         List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
-        for(PmScheduleDTO grp : scheduleGroups){
+        for (PmScheduleDTO grp : scheduleGroups) {
             PmScheduleListDTO tmp = new PmScheduleListDTO(grp.getLocation(), grp.getLocationDesc(), grp.getgType(), grp.getStockRoom());
             List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom(), childParentBuList);
-            for(PmScheduleObjDTO obj : objList) {
-                totalCount = totalCount + obj.getCount();
+            Long subCount = 0L;
+            for (PmScheduleObjDTO obj : objList) {
+                subCount += obj.getCount();
             }
-            tmp.setSubCount(totalCount);
+            totalCount += subCount;
+            tmp.setSubCount(subCount);
             tmp.setPmScheduleObj(objList);
             reportList.add(tmp);
         }
