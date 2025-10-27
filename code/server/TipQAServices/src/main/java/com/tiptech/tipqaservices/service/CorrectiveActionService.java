@@ -122,6 +122,7 @@ import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
@@ -206,6 +207,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
@@ -504,6 +506,10 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private RskTypeDAO rskTypeDAO;
+
+    @Autowired
+    private AttachmentsService attachmentsService;
+
 
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1933,6 +1939,8 @@ public class CorrectiveActionService extends BaseDAO {
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);
                 correctiveActionDAO.updateCalineCaCo(calineCaCoUpdate);
             }
+
+            autoFillTaskPlan(calineCaCoUpdate, req.getLoginId());
             calineCaCoRespList.add(calineCaCoUpdate);
             BeanUtils.copyProperties(calineCaCoUpdate, calineCaCo, PropertyHelper.getNullPropertyNames(calineCaCoUpdate));
         }
@@ -2143,9 +2151,11 @@ public class CorrectiveActionService extends BaseDAO {
                             calineCaCoTemp.setContainImplemented("F");
                             correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
                             calineCaCoList.add(calineCaCoTemp);
+                            autoFillTaskPlan(calineCaCoTemp, req.getLoginId());
                         } else {
                             calineCaCoList.add(calineCaCo);
                         }
+
                     }
                     response.setCalineCaCo(calineCaCoList);
                 }
@@ -2376,6 +2386,113 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return response;
+    }
+
+    public void autoFillTaskPlan(CalineCaCo calineCaCo, String loginId) throws Exception {
+
+        if("F".equals(calineCaCo.getDetailTaskPlanReq())) {
+            return;
+        }
+
+        Correct correct = correctiveActionDAO.getCaRecords(calineCaCo.getBusinessUnit(), calineCaCo.getCasn());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(calineCaCo.getBusinessUnit());
+        CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(correct.getCaType(), correct.getTypeRev(), businessUnitList);
+
+        List<CaTypeTaskPlanTemplate> caTypeTaskPlanTemplate = caTypeDAO.getCaTypeRelDataByCaTypes(Arrays.asList(caTypeHist.getType()), businessUnitList, CaTypeTaskPlanTemplate.class);
+
+        List<CaTaskPlanDTO> taskPlans = new ArrayList<>();
+        List<String > letterList = new ArrayList<>();
+
+        if (caTypeTaskPlanTemplate != null && caTypeTaskPlanTemplate.size() == 1) {
+
+            if("F".equals(caTypeHist.getConsolidateTaskPlan())){
+                letterList.add(calineCaCo.getCaLetter());
+            }
+
+            List<CaTaskPlan> caTaskPlanFromDb = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), letterList);
+            if(!caTaskPlanFromDb.isEmpty()) {
+                return ;
+            }
+
+            List<CaTaskPlanTemplateUpperDTO> caTaskPlanTemplateUpperList = caTaskPlanDAO.getTaskPlanTemplateUpper(caTypeTaskPlanTemplate.get(0).getTemplateName(),
+                    Arrays.asList(caTypeTaskPlanTemplate.get(0).getBusinessUnit()));
+
+            List<CaTaskPlanTemplateLowerDTO> lowerTaskPlanList = new ArrayList<>();
+
+            if(!caTaskPlanTemplateUpperList.isEmpty()) {
+                lowerTaskPlanList = caTaskPlanDAO.getTaskPlanTemplateLower(caTaskPlanTemplateUpperList.get(0).getTemplateUlsn(), caTaskPlanTemplateUpperList.get(0).getBusinessUnit());
+            }
+
+            for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
+
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", Long.valueOf(caTaskPlanTemplateLower.getTaskPlanMtsn()), caTaskPlanTemplateLower.getBusinessUnit());
+                MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
+
+                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+                AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
+                attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromAttachment);
+
+                AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());;
+                attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToAttachment);
+
+                caTaskPlanTemplateLower.setAttachGrpTaskPlan(attachmentsService.copyAttachments(attachmentCopyRequestDTO));
+
+
+                CaTaskPlanDTO caTaskPlan = new CaTaskPlanDTO(
+                        0,                                                         // index
+                        0L,                                                             // tpsn
+                        0L,                                                             // parentTpsn
+                        calineCaCo.getCasn(),                                          // casn
+                        calineCaCo.getCaLetter(),                                      // caLetter
+                        caTypeHist.getBusinessUnit(),                                  // businessUnit
+                        caTaskPlanTemplateLower.getCorrectCode(),                      // correctCode
+                        caTaskPlanTemplateLower.getCorrectLongDesc(),                  // correctLongDesc
+                        0L,                                                             // taskPlanMtsn
+                        caTaskPlanTemplateLower.getAttachGrpTaskPlan(),                // attachGrpTaskPlan
+                        memoResponseDTO.getText() != null && !memoResponseDTO.getText().isEmpty() ? "T" : "F", // isTaskPlanTextRevised
+                        "C",                                                            // correctOrPrevent
+                        null,                                                           // assignTo
+                        (short) 0,                                                      // daysRequired
+                        null,                                                           // dateActionDue
+                        null,                                                           // dateExtended
+                        null,                                                           // extendedBy
+                        null,                                                           // dateVerified
+                        null,                                                           // verifiedBy
+                        null,                                                           // nextEscDate
+                        null,                                                           // lastEscLoginid
+                        1,                                                              // revision
+                        loginId,                                                        // whoModified
+                        null,                                                           // dateModified
+                        1L,                                                             // taskId
+                        0L,                                                             // predecessorId
+                        null,                                                           // caLetterOrd
+                        0L,                                                             // followupMtsn
+                        0L,                                                             // attachGrpFollowup
+                        "F",                                                            // isFollowupTextRevised
+                        1L,                                                             // escsn
+                        caTaskPlanTemplateLower.getTaskSequence(),                      // taskSequence
+                        null,                                                           // followupText
+                        memoResponseDTO.getMemoHtml(),                                 // taskPlanText
+                        ""                                                              // reasonDateExtended
+                );
+
+                taskPlans.add(caTaskPlan);
+            }
+
+            CaTaskPlanUpdateDTO caTaskPlanUpdateDTO = new CaTaskPlanUpdateDTO();
+            caTaskPlanUpdateDTO.setBusinessUnit(caTypeHist.getBusinessUnit());
+            caTaskPlanUpdateDTO.setLoginId(loginId);
+            caTaskPlanUpdateDTO.setLetters(letterList);
+            caTaskPlanUpdateDTO.setCasn(calineCaCo.getCasn());
+
+            if(!taskPlans.isEmpty()) {
+                caTaskPlanUpdateDTO.setCaTaskPlans(taskPlans);
+                updateCaTaskPlan(caTaskPlanUpdateDTO);
+
+            }
+
+        }
+
     }
 
     public void addApprovalAftereProcessOrReversetoWA( Correct correctObj, CaTypeHistDTO caTypeObj, List<String>businessUnitList, CaProcessRequestDTO req, CaBaseDTO response, Boolean isProcessing) throws Exception {
