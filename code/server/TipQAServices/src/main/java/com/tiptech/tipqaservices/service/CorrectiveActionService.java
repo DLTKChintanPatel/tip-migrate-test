@@ -2428,7 +2428,6 @@ public class CorrectiveActionService extends BaseDAO {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
                 MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
 
-
                 AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
                 AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());;
                 AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
