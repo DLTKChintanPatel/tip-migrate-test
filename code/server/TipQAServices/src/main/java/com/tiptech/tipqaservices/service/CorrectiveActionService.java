@@ -2472,7 +2472,6 @@ public class CorrectiveActionService extends BaseDAO {
                         memoResponseDTO.getMemoHtml(),                                 // taskPlanText
                         ""                                                              // reasonDateExtended
                 );
-
                 taskPlans.add(caTaskPlan);
             }
 
