@@ -678,39 +678,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
-    override hasUnsavedChanges(): boolean {
-        $log.info("NC hasUnsavedChanges called - isNcCreating:", this.domain.isNcCreating, "isNcUpdating:", this.domain.isNcUpdating);
-
-        // Check if user is currently creating or updating an NC record
-        if (this.domain.isNcCreating || this.domain.isNcUpdating) {
-            $log.info("NC has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        // Check if form data has been modified by comparing with original copy
-        if (this.domain.ncData && this.ncDataCopy) {
-            // Use lodash deep equality check to detect any changes in the data
-            const hasDataChanges = !lodash.isEqual(this.domain.ncData, this.ncDataCopy);
-            $log.info("NC data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("NC form has unsaved changes detected via data comparison");
-                return true;
-            }
-        } else {
-            $log.info("NC data or ncDataCopy is null - ncData:", !!this.domain.ncData, "ncDataCopy:", !!this.ncDataCopy);
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking NC records on confirmed exit");
-        // Unlock the current NC record if it exists
-        if (this.domain.ncData?.ncRecord?.ncsn && this.domain.lockedNcsn !== 0) {
-            this.unlockNc(this.domain.ncData.ncRecord.ncsn, true);
-        }
-    }
-
     emptyHeaderInfo(): void {
         this.domain.headerInfo = {}
     }
@@ -2497,5 +2464,36 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     isPopupRequiredIdn(): boolean{
         return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("NC hasUnsavedChanges called - isNcCreating:", this.domain.isNcCreating, "isNcUpdating:", this.domain.isNcUpdating);
+
+        // Check if user is currently creating or updating an NC record
+        if (this.domain.isNcCreating || this.domain.isNcUpdating) {
+            $log.info("NC has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        // Check if form data has been modified by comparing with original copy
+        if (this.domain.ncData && this.ncDataCopy) {
+            // Use lodash deep equality check to detect any changes in the data
+            const hasDataChanges = !lodash.isEqual(this.domain.ncData, this.ncDataCopy);
+            $log.info("NC data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("NC form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+        
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking NC records on confirmed exit");
+        // Unlock the current NC record if it exists
+        if (this.domain.ncData?.ncRecord?.ncsn && this.domain.lockedNcsn !== 0) {
+            this.unlockNc(this.domain.ncData.ncRecord.ncsn, true);
+        }
     }
 }

@@ -68,7 +68,6 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     chType: string;
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
-    chDataCopy: ComplaintHandlingDTO;
     siState: string;
     lockedChsn: number;
     defaultContacts: SupplierContactDTO[];

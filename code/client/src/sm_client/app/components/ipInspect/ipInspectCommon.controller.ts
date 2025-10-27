@@ -4335,10 +4335,6 @@ export class IpInspectCommonController extends BaseComponentController {
         return lodash.get(this.newRec, "partRevision", null);
     } 
 
-     /**
-     * Override base method to detect unsaved changes in IP module
-     * @returns true if there are unsaved changes, false otherwise
-     */
     override hasUnsavedChanges(): boolean {
         $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
 
@@ -4361,9 +4357,6 @@ export class IpInspectCommonController extends BaseComponentController {
         return false;
     }
 
-    /**
-     * Override base method to unlock IP records when user confirms exit
-     */
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking IP records on confirmed exit");
         if (this.domain.inspectDetails?.ipRec?.ipsn && this.domain.lockedSn !== 0) {
