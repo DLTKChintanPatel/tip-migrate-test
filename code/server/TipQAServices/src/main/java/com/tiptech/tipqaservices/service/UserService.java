@@ -279,7 +279,7 @@ public class UserService {
         defaultBU = acIds.getDfltBusinessUnit();
         //AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, businessUnitName);
-        if(isNull(acIdsBum)) {
+        if(isNull(acIdsBum) || "F".equals(acIdsBum.getAllowBuAccess())) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
             logger.debug("User does not have access to business unit : " + businessUnitName);
