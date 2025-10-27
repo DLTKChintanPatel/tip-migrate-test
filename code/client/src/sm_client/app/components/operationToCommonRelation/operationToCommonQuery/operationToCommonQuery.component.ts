@@ -49,10 +49,6 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
 
-        // Initialize domain objects to prevent undefined errors
-        if (!this.domain.queryObject) {
-            this.domain.queryObject = {};
-        }
     }
 
     ngOnInit(): void {

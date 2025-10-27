@@ -2,7 +2,6 @@
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -28,9 +27,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ],
   })
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipTypeParamsService: IpTypeParamsService;
@@ -199,7 +197,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     navigateToActivationPage() {
-        this.router.navigate([this.convertStateToRoute('app.iptypeparams.iptypeparamsactivation')]);
+        this.navigate(['/app/iptypeparams/iptypeparamsactivation']);
     }
     
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

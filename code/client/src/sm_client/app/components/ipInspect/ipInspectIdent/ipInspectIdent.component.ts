@@ -202,7 +202,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.historyRecord = (this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory) ? true : false;
         this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
-        if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.iptypeparams")) {
+        if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/iptypeparams")) {
             this.isFromIpUiConfig = true;
             this.domain.setIsStateFromIpUIConfig( true );
             this.setLanguageFromUiConfiguration();

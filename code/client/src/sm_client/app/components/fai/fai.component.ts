@@ -117,7 +117,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canDeleteFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.userCanEdit &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.userCanEdit &&
                 this.domain.selectedRow && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
@@ -126,7 +126,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canSaveFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord && this.domain.currentModified ) {
             return true;
         } else {
@@ -135,7 +135,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canCancelFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord &&
                 ( this.domain.currentModified || this.domain.isNewRecord ) ) {
             return true;
@@ -145,7 +145,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canViewAudits () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.selectedRow &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.selectedRow &&
                 !this.domain.currentModified && !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -154,7 +154,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canDownload () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.selectedRow &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.selectedRow &&
                 !this.domain.currentModified && !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -164,7 +164,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
 
     allowPrevFai () {
         if ( this.domain.gridResults.length > 0 && this.domain.faiListIdx > 0 &&
-                this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && !this.domain.currentModified &&
+                this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -175,7 +175,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     allowNextFai () {
         if ( this.domain.gridResults.length > 0 &&
                 this.domain.faiListIdx < this.domain.gridResults.length - 1 &&
-                this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && !this.domain.currentModified &&
+                this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -189,7 +189,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
-                this.router.navigate([this.convertStateToRoute('app.fai.faiquery')]);
+                this.navigate(['/app/fai/faiquery']);
             } else {
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
             }
@@ -197,7 +197,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     createFaiButton () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' ) {
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' ) {
             if ( this.domain.currentModified ) {
                 this.faiYN = "createRecord";
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
@@ -212,7 +212,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             }
         } else {
             this.domain.isNewRecord = true;
-            this.router.navigate([this.convertStateToRoute('app.fai.faiinspect')]);
+            this.navigate(['/app/fai/faiinspect']);
         }
     }
 
@@ -249,9 +249,9 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = null;
                         if ( this.domain.faiListData.length > 0 ) {
-                            this.router.navigate([this.convertStateToRoute('app.fai.failist')]);
+                            this.navigate(['/app/fai/failist']);
                         } else {
-                            this.router.navigate([this.convertStateToRoute('app.fai.faiquery')]);
+                            this.navigate(['/app/fai/faiquery']);
                         }
                     }
                 } else {
