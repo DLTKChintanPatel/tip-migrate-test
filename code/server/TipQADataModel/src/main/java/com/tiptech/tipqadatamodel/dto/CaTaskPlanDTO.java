@@ -69,6 +69,59 @@ public class CaTaskPlanDTO {
     private String taskPlanText;
     private String reasonDateExtended;
 
+    // Default constructor
+    public CaTaskPlanDTO() {
+    }
+
+    // Parameterized constructor for creating task plan from template
+    public CaTaskPlanDTO(int index, long tpsn, long parentTpsn, long casn, String caLetter,
+                         String businessUnit, String correctCode, String correctLongDesc,
+                         Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised,
+                         String correctOrPrevent, String assignTo, Short daysRequired,
+                         Date dateActionDue, Date dateExtended, String extendedBy,
+                         Date dateVerified, String verifiedBy, Date nextEscDate,
+                         String lastEscLoginid, long revision, String whoModified,
+                         Date dateModified, Long taskId, Long predecessorId, Long caLetterOrd,
+                         Long followupMtsn, long attachGrpFollowup, String isFollowupTextRevised,
+                         Long escsn, Long taskSequence, String followupText, String taskPlanText,
+                         String reasonDateExtended) {
+        this.index = index;
+        this.tpsn = tpsn;
+        this.parentTpsn = parentTpsn;
+        this.casn = casn;
+        this.caLetter = caLetter;
+        this.businessUnit = businessUnit;
+        this.correctCode = correctCode;
+        this.correctLongDesc = correctLongDesc;
+        this.taskPlanMtsn = taskPlanMtsn;
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+        this.correctOrPrevent = correctOrPrevent;
+        this.assignTo = assignTo;
+        this.daysRequired = daysRequired;
+        this.dateActionDue = dateActionDue;
+        this.dateExtended = dateExtended;
+        this.extendedBy = extendedBy;
+        this.dateVerified = dateVerified;
+        this.verifiedBy = verifiedBy;
+        this.nextEscDate = nextEscDate;
+        this.lastEscLoginid = lastEscLoginid;
+        this.revision = revision;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.taskId = taskId;
+        this.predecessorId = predecessorId;
+        this.caLetterOrd = caLetterOrd;
+        this.followupMtsn = followupMtsn;
+        this.attachGrpFollowup = attachGrpFollowup;
+        this.isFollowupTextRevised = isFollowupTextRevised;
+        this.escsn = escsn;
+        this.taskSequence = taskSequence;
+        this.followupText = followupText;
+        this.taskPlanText = taskPlanText;
+        this.reasonDateExtended = reasonDateExtended;
+    }
+
     public int getIndex() {
         return index;
     }
