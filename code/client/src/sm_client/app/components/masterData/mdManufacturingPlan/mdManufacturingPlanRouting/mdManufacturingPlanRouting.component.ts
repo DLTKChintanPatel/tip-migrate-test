@@ -592,7 +592,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
                         // Skip warning if current Routing Revision is 'NEW' or matches selected route
                         if (currentRoutingRevision !== selectedRoutingRevision && currentRoutingRevision !== 'NEW') {
-                            let message = this.getVariMessage('SOFT_UM_0001')
+                            let message = this.getVariMessage('SOFT-UM-0001')
                                 .replace('%1%', selectedRoutingRevision)
                                 .replace('%2%', currentRoutingRevision);
 
@@ -619,15 +619,19 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
                         const routingRevision = selectedRouteCode?.routingRevision;
 
-                        // Skip warning if current Routing Revision is 'NEW' or if Part Revision matches Routing Revision
-                        if (currentPartRevision !== routingRevision && currentRoutingRevision !== 'NEW') {
-                            let message = this.getVariMessage('SOFT_UM_0002')
+                        // TFS-2506384 JMW-0009.02: Skip warning if (Part Revision AND Routing Revision both match Route Code's Routing Revision) OR Routing Revision is 'NEW'
+                        const bothMatch = (currentPartRevision === routingRevision && currentRoutingRevision === routingRevision);
+                        const isNew = currentRoutingRevision === 'NEW';
+
+                        if (!bothMatch && !isNew) {
+                            // TFS-2506384 JMW-0009.03: Show SOFT-UM-0002 warning
+                            let message = this.getVariMessage('SOFT-UM-0002')
                                 .replace('%1%', currentPartRevision)
                                 .replace('%2%', routingRevision);
 
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    // Update plan header fields to match route code for DELTEK
+                                    // TFS-2506384 JMW-0009.04: Update plan header fields to match route code for DELTEK
                                     this.updatePlanHeaderFromRouteCode(selectedRouteCode, routeCode);
                                     this.applyFoundRouting(data, routeCode);
                                 }
@@ -635,7 +639,11 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                             });
                             return;
                         }
-                        // If Part Revision matches or Routing Revision is NEW, apply routing directly
+
+                        // TFS-2506384 JMW-0009.02: No warning needed - update Part Revision and Routing Revision if current is 'NEW'
+                        if (isNew) {
+                            this.updatePlanHeaderFromRouteCode(selectedRouteCode, routeCode);
+                        }
                         this.applyFoundRouting(data, routeCode);
 
                     // No specific interface or other interface - apply routing directly
@@ -670,11 +678,11 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain.currentSelectedRecordOriginalData.alternate = selectedRouteCode.alternate;
     }
 
-    // TFS-2506384: Update plan header fields from route code for DELTEK
+    // TFS-2434522: Update plan header fields from route code for DELTEK
     private updatePlanHeaderFromRouteCode(selectedRouteCode: GRouteCode, routeCode: any) {
-        // Update Part Number from routeCode parameter
-        this.domain.currentSelectedRecord.partNumber = routeCode.partNumber;
-        this.domain.currentSelectedRecordOriginalData.partNumber = routeCode.partNumber;
+        // Update Part Revision to match Routing Revision (DELTEK requirement: Part Revision must equal Routing Revision)
+        this.domain.currentSelectedRecord.partRevision = selectedRouteCode.routingRevision;
+        this.domain.currentSelectedRecordOriginalData.partRevision = selectedRouteCode.routingRevision;
 
         // Update Routing Revision from selectedRouteCode
         this.domain.currentSelectedRecord.routingRevision = selectedRouteCode.routingRevision;
