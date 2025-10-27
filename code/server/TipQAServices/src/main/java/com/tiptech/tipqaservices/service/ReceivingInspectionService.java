@@ -7331,13 +7331,6 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getLocation())) {
             riRecord.setLocation(req.getLocation());
         }
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            response.setMessage(tempMessage.trim());
-            return response;
-        }
-
         if("T".equals(riSetup.getReqInspectorAttach()) && (req.getAttachmentGrp() == null || req.getAttachmentGrp() == 0)) {
             response.setMessage("REQ_ONE_ATTACHMENT");
             return response;
@@ -7347,7 +7340,6 @@ public class ReceivingInspectionService {
             response.setMessage("INSPECT_REMARKS_HARD");
             return response;
         }
-
         String busUnit;
         if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
             busUnit = gBusinessUnit.getParentBu();
@@ -7424,6 +7416,7 @@ public class ReceivingInspectionService {
                 if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
+                    Map<String, String[]> fails = new LinkedHashMap<>();
                     if("M".equals(riSetup.getInvokeTraceControl())) {
                         resultPair.setMessage("TRACE_MISSING_WARN");
                         addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
@@ -7441,6 +7434,20 @@ public class ReceivingInspectionService {
             }
         }
 
+        // Auto-fill RI criteria from SI BEFORE validation
+        if (sourceInspection != null) {
+            autoFillRiCriteriaUsingSi(riRecord, tlist, sourceInspection.getRisn(), riSetup, null);
+            riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
+        }
+
+        // Now validate RI result after SI data has been populated
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
+        if(fails.size() > 0) {
+            String tempMessage = new ObjectMapper().writeValueAsString(fails);
+            response.setMessage(tempMessage.trim());
+            return response;
+        }
+
         // save memo
         String memoText = req.getLotResultText();
         if(memoText != null){
@@ -7449,10 +7456,7 @@ public class ReceivingInspectionService {
             memoText = "";
         }
         long mtsn = memosDAO.updateMemo(session, "RI", memoText, req.getBusinessUnit(), 0);
-        if (sourceInspection != null) {
-            autoFillRiCriteriaUsingSi(riRecord, tlist, sourceInspection.getRisn(), riSetup, null);
-            riRecord = receivingDAO.getRiRecord(riRecord.getBusinessUnit(), riRecord.getRisn(), null);
-        }
+
         riRecord.setLotResultMtsn(mtsn);
 
         // updateRelation riRecord
@@ -9791,6 +9795,7 @@ public class ReceivingInspectionService {
                                 riCriteria.setMeasure(siCriteria.getMeasure());
                             }
                             riCriteria.setOperationStatus("SOURCE");
+                            riCriteria.setSerialNum(siCriteria.getSerialNum());
 
                             RiResult riResult = riResult = riResultDAO.getRiResult(riCriteria.getRiResultPk());
                             copyProperties(riCriteria, riResult);
