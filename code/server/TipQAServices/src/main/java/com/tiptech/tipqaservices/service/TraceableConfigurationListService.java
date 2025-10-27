@@ -2420,6 +2420,8 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
                             ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                             ncTreeListItem.setResp(nc.getNcWhoResp());
+                            ncTreeListItem.setNcDrawNum(nc.getNcDrawNum());
+                            ncTreeListItem.setNcDrawRev(nc.getNcDrawRev());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
                             //Issue was occurring when tc had same part number with different serial numbers in tree view. Both part/sn combos were in
                             //same nonconformance so using ULSN/NCSN combo for key id was causing dev extreme to only display it once
@@ -2437,6 +2439,8 @@ public class TraceableConfigurationListService {
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
                             ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                            ncChildChart.setNcDrawNum(nc.getNcDrawNum());
+                            ncChildChart.setNcDrawRev(nc.getNcDrawRev());
                             ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                             lastChildren.add(ncChildChart);
                         }
@@ -2520,6 +2524,8 @@ public class TraceableConfigurationListService {
                         ncTreeListItem.setNcStatus(nc.getNcStatus());
                         ncTreeListItem.setNcsn(nc.getNcsn());
                         ncTreeListItem.setNcDateCls(nc.getNcDateCls());
+                        ncTreeListItem.setNcDrawNum(nc.getNcDrawNum());
+                        ncTreeListItem.setNcDrawRev(nc.getNcDrawRev());
                         ncTreeListItem.setParentId(req.getUlsn());
                         ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
                         responseTree.add(0, ncTreeListItem);
@@ -2533,6 +2539,8 @@ public class TraceableConfigurationListService {
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
                         ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                        ncChildChart.setNcDrawNum(nc.getNcDrawNum());
+                        ncChildChart.setNcDrawRev(nc.getNcDrawRev());
                         ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                         chartChildren.add(ncChildChart);
                     }
@@ -4445,6 +4453,8 @@ public class TraceableConfigurationListService {
         entries.put( "ncnumber", "NCNUMBER");
         entries.put( "ncStatus", "NC_STATUS");
         entries.put( "dateNcClosed", "DATE_NC_CLOSED");
+        entries.put( "ncDrawNum", "NC_DRAW_NUM");
+        entries.put( "ncDrawRev", "NC_DRAW_REV");
         entries.put( "externallyManaged", "EXTERNALLY_MANAGED");
         entries.put( "partCriticality", "PART_CRITICALITY_CODE");
         entries.put( "systemVersion", "SYSTEM_VERSION");
@@ -4553,6 +4563,12 @@ public class TraceableConfigurationListService {
             }
             if(!isNull(printableItem.getLeft().getNcDateCls())) {
                 entry.put("dateNcClosed", df.format(dateUtils.convertTimezoneUTCToUser(printableItem.getLeft().getNcDateCls())));
+            }
+            if(printableItem.getLeft().getNcDrawNum()!= null) {
+                entry.put("ncDrawNum", printableItem.getLeft().getNcDrawNum());
+            }
+            if(printableItem.getLeft().getNcDrawRev()!= null) {
+                entry.put("ncDrawRev", printableItem.getLeft().getNcDrawRev());
             }
             if(printableItem.getLeft().getExternallyManaged()!= null) {
                 entry.put("externallyManaged", printableItem.getLeft().getExternallyManaged());
