@@ -3571,20 +3571,20 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
-        } 
+        }
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
-        if (loadOptions.containsKey("sort")) {
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
         Map<String, Map<String,String>> columnMapping = DmDocumentColumns.toMap();
-        if (loadOptions.containsKey("filter")) {
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
         }
 
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
