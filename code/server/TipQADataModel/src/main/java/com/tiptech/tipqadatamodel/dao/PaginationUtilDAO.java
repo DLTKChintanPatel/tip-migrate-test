@@ -150,12 +150,12 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> filterParameters, int[] paramCounter) {
-        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, filterParameters, paramCounter);
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> filterParameters) {
+        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, filterParameters);
     }
 
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean shouldSkipDateConversion,
-                                                Map<String, Object> filterParameters, int[] paramCounter) {
+                                                Map<String, Object> filterParameters) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
@@ -176,7 +176,7 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, filterParameters, paramCounter);
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, filterParameters);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -204,7 +204,7 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion, filterParameters, paramCounter)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion, filterParameters)).append(")");
                 shouldSkipDateConversion = false;
             }
         }
@@ -295,12 +295,12 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
-                                  Map<String, Object> filterParameters, int[] paramCounter) {
+                                  Map<String, Object> filterParameters) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
             if ("contains".equals(operator)) {
-                String paramName = "filterParam" + paramCounter[0]++;
+                String paramName = "filterParam" + filterParameters.size();
                 filterParameters.put(paramName, "%" + filterValueNode.asText() + "%");
                 filterValue = ":" + paramName;
             } else {
@@ -325,7 +325,7 @@ public class PaginationUtilDAO extends BaseDAO {
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
             // Handle user input
-            String paramName = "filterParam" + paramCounter[0]++;
+            String paramName = "filterParam" + filterParameters.size();
             String userInput = filterValueNode.asText();
             if ("contains".equals(operator) || "notcontains".equals(operator)) {
                 filterParameters.put(paramName, "%" + userInput + "%");
@@ -360,8 +360,7 @@ public class PaginationUtilDAO extends BaseDAO {
                     return new ParameterizedFilter(filterString, new HashMap<>());
                 } else if ("procedureCodeToDisplay".equals(fieldName)) {
                     Map<String, Object> filterParameters = new HashMap<>();
-                    int[] paramCounter = {0};
-                    String filterString = generateProcedureCodeFilter(rootNode, filterParameters, paramCounter);
+                    String filterString = generateProcedureCodeFilter(rootNode, filterParameters);
                     return new ParameterizedFilter(filterString, filterParameters);
                 }
             }
@@ -408,7 +407,7 @@ public class PaginationUtilDAO extends BaseDAO {
      * Generate SQL filter for procedureCodeToDisplay field
      * Business Logic: Maps to either crCommRefNum (PM) or commRefNum (Calibration) based on context
      */
-    private String generateProcedureCodeFilter(JsonNode filterNode, Map<String, Object> filterParameters, int[] paramCounter) {
+    private String generateProcedureCodeFilter(JsonNode filterNode, Map<String, Object> filterParameters) {
         if (filterNode.isArray() && filterNode.size() >= 3) {
             String fieldName = filterNode.get(0).asText();
             String operator = filterNode.get(1).asText();
@@ -418,8 +417,8 @@ public class PaginationUtilDAO extends BaseDAO {
                 logger.info("Processing procedureCodeToDisplay filter with value: " + value);
 
                 // Register two bound parameters (one for each column we're searching)
-                String paramName1 = registerBoundFilterParameter(value, operator, filterParameters, paramCounter);
-                String paramName2 = registerBoundFilterParameter(value, operator, filterParameters, paramCounter);
+                String paramName1 = registerBoundFilterParameter(value, operator, filterParameters);
+                String paramName2 = registerBoundFilterParameter(value, operator, filterParameters);
 
                 // Generate parameterized filter conditions for both columns
                 String pmCommRefFilter = buildParameterizedColumnFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
@@ -863,9 +862,8 @@ public class PaginationUtilDAO extends BaseDAO {
         try {
             JsonNode rootNode = objectMapper.readTree(filterOption);
             Map<String, Object> filterParameters = new HashMap<>();
-            int[] paramCounter = {0};
 
-            String filterString = parseFilterOptionsToSqlString(rootNode, columnMapping, filterParameters, paramCounter);
+            String filterString = parseFilterOptionsToSqlString(rootNode, columnMapping, filterParameters);
             return new ParameterizedFilter(filterString, filterParameters);
         } catch (IOException e) {
             logger.error("Error parsing filter options", e);
@@ -873,8 +871,8 @@ public class PaginationUtilDAO extends BaseDAO {
         }
     }
 
-    private String registerBoundFilterParameter(String value, String operator, Map<String, Object> filterParameters, int[] paramCounter) {
-        String paramName = "filterParam" + paramCounter[0]++;
+    private String registerBoundFilterParameter(String value, String operator, Map<String, Object> filterParameters) {
+        String paramName = "filterParam" + filterParameters.size();
         String paramValue;
         switch (operator.toLowerCase()) {
             case "contains":
