@@ -2425,18 +2425,15 @@ public class CorrectiveActionService extends BaseDAO {
 
             for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
 
-                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", Long.valueOf(caTaskPlanTemplateLower.getTaskPlanMtsn()), caTaskPlanTemplateLower.getBusinessUnit());
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
                 MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
 
-                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
-                AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
-                attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromAttachment);
 
+                AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
                 AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());;
-                attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToAttachment);
+                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
 
                 caTaskPlanTemplateLower.setAttachGrpTaskPlan(attachmentsService.copyAttachments(attachmentCopyRequestDTO));
-
 
                 CaTaskPlanDTO caTaskPlan = new CaTaskPlanDTO(
                         0,                                                         // index
@@ -2490,9 +2487,7 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaTaskPlan(caTaskPlanUpdateDTO);
 
             }
-
         }
-
     }
 
     public void addApprovalAftereProcessOrReversetoWA( Correct correctObj, CaTypeHistDTO caTypeObj, List<String>businessUnitList, CaProcessRequestDTO req, CaBaseDTO response, Boolean isProcessing) throws Exception {
