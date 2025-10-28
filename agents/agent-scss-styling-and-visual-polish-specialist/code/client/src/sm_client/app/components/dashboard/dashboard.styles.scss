@@ -1,0 +1,567 @@
+// ============================================================================
+// Dashboard Component Styles
+// Modern, accessible styling for dashboard charts and UI elements
+// Compatible with Bootstrap 5.3.3 and DevExtreme
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Variables - Primary Colors and Spacing
+// ----------------------------------------------------------------------------
+$primary-color: #007bff;
+$primary-hover: #0056b3;
+$background-white: #ffffff;
+$box-shadow-base: 0 4px 6px rgba(0, 0, 0, 0.07);
+$box-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.12);
+$border-radius-base: 12px;
+$border-radius-button: 6px;
+$spacing-base: 20px;
+$spacing-margin: 24px;
+$transition-base: all 0.3s ease;
+
+// Accessibility colors
+$focus-outline-color: #4d90fe;
+$high-contrast-border: #000000;
+
+// ----------------------------------------------------------------------------
+// Chart Container Base Styling
+// Modern card-style containers with hover effects
+// ----------------------------------------------------------------------------
+.dashboard-chart-container,
+.dashboard-chart-1,
+.dashboard-chart-2,
+.dashboard-chart-3,
+.dashboard-chart-4,
+.dashboard-chart-5,
+.dashboard-chart-6 {
+  background: $background-white;
+  border-radius: $border-radius-base;
+  box-shadow: $box-shadow-base;
+  padding: $spacing-base;
+  margin-bottom: $spacing-margin;
+  transition: $transition-base;
+  position: relative;
+
+  // Smooth hover effects with elevation
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow-hover;
+  }
+
+  // Ensure content doesn't overflow rounded corners
+  overflow: hidden;
+
+  // High contrast mode support
+  @media (prefers-contrast: high) {
+    border: 2px solid $high-contrast-border;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Individual Chart Container Styling
+// Each chart can have specific styling if needed
+// ----------------------------------------------------------------------------
+.dashboard-chart-1 {
+  // First chart - can add specific styling if needed
+}
+
+.dashboard-chart-2 {
+  // Second chart - can add specific styling if needed
+}
+
+.dashboard-chart-3 {
+  // Third chart - can add specific styling if needed
+}
+
+.dashboard-chart-4 {
+  // Fourth chart - can add specific styling if needed
+}
+
+.dashboard-chart-5 {
+  // Fifth chart - can add specific styling if needed
+}
+
+.dashboard-chart-6 {
+  // Sixth chart - can add specific styling if needed
+}
+
+// ----------------------------------------------------------------------------
+// Tab Navigation Styling
+// Modern tab design with active indicators and hover effects
+// ----------------------------------------------------------------------------
+.nav-tabs {
+  border-bottom: 2px solid #dee2e6;
+
+  // Tab items
+  .nav-item,
+  li[role="presentation"] {
+    margin-bottom: 0;
+
+    // Tab links
+    a,
+    .inner_tab {
+      padding: 12px 24px;
+      border: none;
+      background: transparent;
+      color: #495057;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition-base;
+      border-bottom: 3px solid transparent;
+      display: inline-block;
+      text-decoration: none;
+
+      // Hover effect
+      &:hover {
+        color: $primary-color;
+        background-color: rgba($primary-color, 0.05);
+        border-bottom-color: rgba($primary-color, 0.3);
+      }
+
+      // Focus indicator for accessibility
+      &:focus,
+      &:focus-visible {
+        outline: 2px solid $focus-outline-color;
+        outline-offset: 2px;
+        z-index: 1;
+      }
+    }
+
+    // Active tab styling
+    &.active,
+    &.tablinks.active {
+      a,
+      .inner_tab {
+        color: $primary-color;
+        border-bottom: 3px solid $primary-color;
+        background-color: rgba($primary-color, 0.05);
+      }
+    }
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Button Styling
+// Modern button design with consistent hover effects
+// ----------------------------------------------------------------------------
+.btn,
+button[class*="dashboardButton"],
+button[id*="dashboardButton"] {
+  border-radius: $border-radius-button;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: $transition-base;
+
+  // Hover effects
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  // Active state
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  // Focus indicator for accessibility
+  &:focus,
+  &:focus-visible {
+    outline: 2px solid $focus-outline-color;
+    outline-offset: 2px;
+  }
+
+  // Disabled state
+  &:disabled,
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+// Primary button specific styling
+.btn-primary {
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+    border-color: $primary-hover;
+  }
+}
+
+// Chart action buttons (refresh, remove)
+.refresh-chart-control,
+.remove-chart-control {
+  position: absolute;
+  top: 10px;
+  z-index: 10;
+  padding: 8px;
+  border-radius: $border-radius-button;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6c757d;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    transform: scale(1.1);
+    background: $background-white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: $primary-color;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: 2px solid $focus-outline-color;
+    outline-offset: 2px;
+  }
+}
+
+.refresh-chart-control {
+  right: 40px;
+}
+
+.remove-chart-control {
+  right: 10px;
+}
+
+// ----------------------------------------------------------------------------
+// Loading State Animation
+// Gradient shimmer effect for loading states
+// ----------------------------------------------------------------------------
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-shimmer,
+.dashboard-loading,
+[data-loading="true"] {
+  position: relative;
+  overflow: hidden;
+  background: #f6f7f8;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+// Loading skeleton for chart placeholders
+.chart-loading-skeleton {
+  width: 100%;
+  height: 400px;
+  background: #f6f7f8;
+  border-radius: $border-radius-base;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Responsive Design - Mobile and Tablet Breakpoints
+// Following Bootstrap 5.3.3 grid system
+// ----------------------------------------------------------------------------
+
+// Tablet devices (768px and up)
+@media (max-width: 991.98px) {
+  .dashboard-chart-container,
+  .dashboard-chart-1,
+  .dashboard-chart-2,
+  .dashboard-chart-3,
+  .dashboard-chart-4,
+  .dashboard-chart-5,
+  .dashboard-chart-6 {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .nav-tabs {
+    .nav-item,
+    li[role="presentation"] {
+      a,
+      .inner_tab {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .btn,
+  button[class*="dashboardButton"] {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+// Mobile devices (576px and below)
+@media (max-width: 767.98px) {
+  .dashboard-chart-container,
+  .dashboard-chart-1,
+  .dashboard-chart-2,
+  .dashboard-chart-3,
+  .dashboard-chart-4,
+  .dashboard-chart-5,
+  .dashboard-chart-6 {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+
+    // Reduce elevation on mobile
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+
+    .nav-item,
+    li[role="presentation"] {
+      a,
+      .inner_tab {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+    }
+  }
+
+  .btn,
+  button[class*="dashboardButton"] {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .refresh-chart-control,
+  .remove-chart-control {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .refresh-chart-control {
+    right: 35px;
+  }
+
+  .remove-chart-control {
+    right: 5px;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Accessibility Enhancements
+// ----------------------------------------------------------------------------
+
+// Focus indicators for keyboard navigation
+*:focus-visible {
+  outline: 2px solid $focus-outline-color;
+  outline-offset: 2px;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .dashboard-chart-container,
+  .dashboard-chart-1,
+  .dashboard-chart-2,
+  .dashboard-chart-3,
+  .dashboard-chart-4,
+  .dashboard-chart-5,
+  .dashboard-chart-6 {
+    border: 2px solid $high-contrast-border;
+  }
+
+  .btn,
+  button {
+    border: 2px solid currentColor;
+  }
+
+  .nav-tabs {
+    .nav-item,
+    li[role="presentation"] {
+      &.active,
+      &.tablinks.active {
+        a,
+        .inner_tab {
+          border-bottom: 4px solid $high-contrast-border;
+        }
+      }
+    }
+  }
+}
+
+// Reduced motion support for accessibility
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// DevExtreme Chart Compatibility
+// Ensure our styles don't conflict with DevExtreme components
+// ----------------------------------------------------------------------------
+dx-chart,
+dx-circular-gauge {
+  // Allow DevExtreme to handle its own styling
+  .dxc-chart,
+  .dxg-gauge {
+    // No conflicting overrides
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Bootstrap 5.3.3 Compatibility
+// Ensure proper integration with Bootstrap grid and utilities
+// ----------------------------------------------------------------------------
+.col-md-6,
+.col-sm-12,
+.col-lg-8,
+.col-lg-4 {
+  // Respect Bootstrap padding
+  > .dashboard-chart-container,
+  > .dashboard-chart-1,
+  > .dashboard-chart-2,
+  > .dashboard-chart-3,
+  > .dashboard-chart-4,
+  > .dashboard-chart-5,
+  > .dashboard-chart-6 {
+    // Charts inside grid columns maintain spacing
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Print Styles
+// Optimize for printing
+// ----------------------------------------------------------------------------
+@media print {
+  .dashboard-chart-container,
+  .dashboard-chart-1,
+  .dashboard-chart-2,
+  .dashboard-chart-3,
+  .dashboard-chart-4,
+  .dashboard-chart-5,
+  .dashboard-chart-6 {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+    page-break-inside: avoid;
+  }
+
+  .refresh-chart-control,
+  .remove-chart-control {
+    display: none;
+  }
+
+  .btn {
+    box-shadow: none;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Additional UI Enhancements
+// ----------------------------------------------------------------------------
+
+// White background sections
+.white-bk {
+  background: $background-white;
+  border-radius: $border-radius-base;
+  padding: $spacing-base;
+  margin-bottom: $spacing-margin;
+}
+
+// Tab content sections
+.tabcontent {
+  animation: fadeIn 0.3s ease-in;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// Widget styling
+.widget {
+  &.widget-chart {
+    position: relative;
+
+    &.red-border-top {
+      border-top: 3px solid #dc3545;
+    }
+  }
+}
+
+// Form horizontal spacing
+.form-horizontal {
+  .btn {
+    margin-right: 8px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+// Modal enhancements
+.modal-content {
+  border-radius: $border-radius-base;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  border-bottom: 2px solid #dee2e6;
+  padding: 16px 24px;
+
+  .modal-title {
+    font-weight: 600;
+    color: #212529;
+  }
+}
+
+.modal-footer {
+  border-top: 1px solid #dee2e6;
+  padding: 16px 24px;
+}
+
+// Grid enhancements
+tip-grid {
+  .dx-datagrid {
+    border-radius: $border-radius-button;
+    overflow: hidden;
+  }
+}
