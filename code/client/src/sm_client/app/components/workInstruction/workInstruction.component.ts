@@ -1094,7 +1094,7 @@ export type DataObject = {
     mdPartStandardCost?: number
     mdActualCost?: number
     mdTotalIncurCost?: number
-    mdRoutingTemplateUsed?: string
+    mdTemplateRouteCodeUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
     mdRoutingRev?: string  // TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION
