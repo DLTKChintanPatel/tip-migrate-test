@@ -82,7 +82,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             "accessName":          '',
             "useDefault":          true,
             "loadFunction":        this.queryData,
-            "autoLoad":            false,
+            "autoLoad":            true,
             "ctx":                 this,
             "addCol":              this.domain.addCol,
             "hideQueryBuilder":    true,
