@@ -887,14 +887,16 @@ public class ManufacturingPlanService {
         }
         if (plan != null && routeCode != null) {
 
-            // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
-            if(!isNullorEmpty(routeCode.getRoutingRevision()) && "NEW".equals(plan.getRoutingRevision())) {
+            // TFS-2506384: Always update Routing Revision to match the route code being added
+            if(!isNullorEmpty(routeCode.getRoutingRevision())) {
                 plan.setRoutingRevision(routeCode.getRoutingRevision());
 
-                // TODO TFS-2506384: Verify if DELTEK Part Revision update logic should also apply here
-                // This is the addRouteToPlan() method - different from updatePlanFromRoute()
-                // If DELTEK interface, should we also update: plan.setPartRevision(routeCode.getRoutingRevision())?
-                // Check if this scenario requires Part Revision to match Routing Revision for DELTEK
+                // TFS-2506384: For DELTEK interface, Part Revision must match Routing Revision (per requirement JMW-0009.04)
+                if (hasDeltekInterfaceProfile(plan.getBusinessUnit())) {
+                    logger.info("DELTEK interface detected for business unit " + plan.getBusinessUnit() +
+                        " - updating Part Revision to match Routing Revision: " + routeCode.getRoutingRevision());
+                    plan.setPartRevision(routeCode.getRoutingRevision());
+                }
             }
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
