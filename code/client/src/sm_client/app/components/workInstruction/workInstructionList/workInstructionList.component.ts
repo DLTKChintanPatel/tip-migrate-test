@@ -570,7 +570,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED
             },
             {
                 "alignment": 'center',
