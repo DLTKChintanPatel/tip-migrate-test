@@ -397,7 +397,14 @@
                     <input id='woQuery43' class="form-control   input-sm" [(ngModel)]="dataObject.mdRoutingTemplateRev" capitalize="true"
                     (focus)="helpModalListener(vari[0].ROUTE_TEMPLATE_REV, 'Route_Revision', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:43')">
                 </div>  -->
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <!-- TFS-2506375: Moved 'Work Order Template Used' from below Routing Released to beside Template Route Code Used -->
+                <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                    <label for="mdWOTemplateUsed">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
+                    <input id='woQuery43' class="form-control input-sm" [(ngModel)]="dataObject.mdWOTemplateUsed" capitalize="true"
+                    (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'Template_Name', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:48')">
+                    <span class="form-control-feedback" (click)="queryWorkOrder('mdWOTemplateUsed')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
 
@@ -417,26 +424,29 @@
             </div>
 
             <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
-                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased" name="routingReleased" [(value)]="dataObject.routingReleased" 
-                    class="dx-check-box-font-fix" 
+                <!-- TFS-2506375: Removed 'Routing Released' checkbox from Query Tab -->
+                <!-- <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased" name="routingReleased" [(value)]="dataObject.routingReleased"
+                    class="dx-check-box-font-fix"
                     (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:46')">
                     </dx-check-box>
                     <label style="margin-left:5px;">{{vari[0].ROUTING_RELEASED}}</label>
-                </div>
+                </div> -->
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="dataObject.fromHost" 
-                    class="dx-check-box-font-fix" 
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="fromHost" name="fromHost" [(value)]="dataObject.fromHost"
+                    class="dx-check-box-font-fix"
                     (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:47')">
                     </dx-check-box>
                     <label style="margin-left:5px;">{{vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
             </div>
 
-
-            <div class="row">
+            <!-- TFS-2506375: Removed 'Work Order Template Used' row - moved beside Template Route Code Used above -->
+            <!-- <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="mdWOTemplateUsed">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
                     <input id='woQuery46' class="form-control   input-sm" [(ngModel)]="dataObject.mdWOTemplateUsed" capitalize="true"
@@ -445,16 +455,16 @@
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
+                </div> -->
                  <!-- TFS-2506375: Removed 'Work Order Template Revision' field from Query Tab UI -->
                <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mdWOTemplateRev">{{vari[0].WO_TEMPLATE_REV}}</label>
                     <input id='woQuery47' class="form-control   input-sm" [(ngModel)]="dataObject.mdWOTemplateRev" capitalize="true"
                     (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:49')" >
                 </div>
-                -->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
-            </div>
+            </div> -->
 
             <div class="row">
                 <!--planNumber-->

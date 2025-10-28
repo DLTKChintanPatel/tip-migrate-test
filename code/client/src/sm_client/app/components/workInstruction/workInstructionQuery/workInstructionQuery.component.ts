@@ -390,7 +390,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.mdPartStandardCost = undefined;
         this.domain.dataObject.mdActualCost = undefined;
         this.domain.dataObject.mdTotalIncurCost = undefined;
-        this.domain.dataObject.mdRoutingTemplateUsed = "";
+        this.domain.dataObject.mdTemplateRouteCodeUsed = "";
         this.domain.dataObject.mdRoutingTemplateRev = undefined;
         this.domain.dataObject.mdRoutingNum = undefined;
         this.domain.dataObject.mdRoutingRev = "";  // TFS-2506384: Renamed from mdMRPRev
@@ -488,7 +488,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "partStdCost":             this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
             "actualCost":              this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed":   this.domain.dataObject.mdRoutingTemplateUsed ? this.domain.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteCodeUsed":   this.domain.dataObject.mdTemplateRouteCodeUsed ? this.domain.dataObject.mdTemplateRouteCodeUsed : null,
             "templateRouteRevUsed":    this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
             "routingRevision":         this.domain.dataObject.mdRoutingRev ? this.domain.dataObject.mdRoutingRev : null,  // TFS-2506384: Renamed from mdMRPRev
@@ -582,7 +582,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
-        this.domain.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+        this.domain.dataObject.mdTemplateRouteCodeUsed = routeCodeSelectedRow.routeCode;
     }
 
     drilldownPlanner() {
