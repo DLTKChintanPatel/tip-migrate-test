@@ -3412,7 +3412,6 @@ public class InterfaceService {
             }
             activeDirContext.search(
                     query()
-                            .base("cn=users")
                             .attributes("cn")
                             .where("objectclass").isPresent(),
                     (AttributesMapper<Attributes>) attrs -> attrs);
