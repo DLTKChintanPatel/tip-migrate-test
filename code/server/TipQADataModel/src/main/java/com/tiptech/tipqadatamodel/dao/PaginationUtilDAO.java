@@ -333,10 +333,10 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterParameters.put(paramName, userInput + "%");
             } else if ("endswith".equals(operator)) {
                 filterParameters.put(paramName, "%" + userInput);
-            } else {
+            } else if (!"null".equalsIgnoreCase(userInput)) {
                 filterParameters.put(paramName, userInput);
             }
-            filterValue = ":" + paramName;
+            filterValue = "null".equalsIgnoreCase(userInput) ? "'" + userInput + "'" : ":" + paramName;
         }
         return filterValue;
     }
