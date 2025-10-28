@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
@@ -718,7 +719,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             loadOptions.put("filter", "[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]");
             
             // Mock the filter string processing to return a valid filter
-            when(paginationUtilDAO.getFilterString(anyString(), any(Map.class))).thenReturn("NC_STATUS = 'NEW'");
+            when(paginationUtilDAO.getFilterStringWithParameters(anyString(), any(Map.class))).thenReturn(new ParameterizedFilter("NC_STATUS = :filterParam0", Map.of("filterParam0", "NEW")));
             
             // Note: Filter transformation methods are internal to the implementation
             // We test the overall behavior rather than mocking internal methods
@@ -734,7 +735,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
 
             // Assert
             assertNotNull(result, "Result should not be null");
-            verify(paginationUtilDAO, times(1)).getFilterString(eq("[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]"), any(Map.class));
+            verify(paginationUtilDAO, times(1)).getFilterStringWithParameters(eq("[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]"), any(Map.class));
         }
 
         @Test

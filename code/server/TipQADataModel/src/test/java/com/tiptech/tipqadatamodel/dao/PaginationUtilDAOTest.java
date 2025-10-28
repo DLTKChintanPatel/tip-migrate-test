@@ -21,6 +21,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -250,75 +251,98 @@ class PaginationUtilDAOTest extends BaseDAOTest {
     class FilterOptionsParsingTests {
 
         @Test
-        @DisplayName("should handle simple filter parsing with current implementation limitations")
-        void shouldHandleSimpleFilterParsingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle simple filter parsing correctly")
+        void shouldHandleSimpleFilterParsingCorrectly() throws Exception {
             // Arrange
             String filterJson = "[[\"customer\", \"=\", \"TEST_CUST\"]]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> customerMapping = new HashMap<>();
-            customerMapping.put("column", "customer_code");
-            customerMapping.put("dataType", "string");
+            customerMapping.put("dbName", "CUSTOMER_TABLE");
+            customerMapping.put("columnName1", "CUSTOMER_CODE");
             columnMapping.put("customer", customerMapping);
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
+
+            // Assert
+            assertThat(result).isNotEmpty();
+            assertThat(result).contains(":filterParam0");
+            assertThat(filterParameters).hasSize(1);
+            assertThat(filterParameters).containsEntry("filterParam0", "TEST_CUST");
         }
 
         @Test
-        @DisplayName("should handle multiple filter parsing with current implementation limitations")
-        void shouldHandleMultipleFilterParsingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle multiple filter parsing correctly")
+        void shouldHandleMultipleFilterParsingCorrectly() throws Exception {
             // Arrange
             String filterJson = "[[\"customer\", \"=\", \"TEST_CUST\"], \"and\", [\"status\", \"=\", \"A\"]]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
             Map<String, Map<String, String>> columnMapping = createTestColumnMapping();
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
+
+            // Assert
+            assertThat(result).isNotEmpty();
+            assertThat(result).contains("AND");
+            assertThat(result).contains(":filterParam0");
+            assertThat(result).contains(":filterParam1");
+            assertThat(filterParameters).hasSize(2);
+            assertThat(filterParameters).containsEntry("filterParam0", "TEST_CUST");
+            assertThat(filterParameters).containsEntry("filterParam1", "A");
         }
 
         @Test
-        @DisplayName("should handle numeric filter parsing with current implementation limitations")
-        void shouldHandleNumericFilterParsingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle numeric filter parsing correctly")
+        void shouldHandleNumericFilterParsingCorrectly() throws Exception {
             // Arrange
             String filterJson = "[[\"amount\", \">\", 100]]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> amountMapping = new HashMap<>();
-            amountMapping.put("column", "amount_value");
-            amountMapping.put("dataType", "number");
+            amountMapping.put("dbName", "AMOUNT_TABLE");
+            amountMapping.put("columnName1", "AMOUNT_VALUE");
             columnMapping.put("amount", amountMapping);
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
+
+            // Assert
+            assertThat(result).isNotEmpty();
+            assertThat(result).contains("> 100");
+            assertThat(filterParameters).isEmpty(); // Numeric literals don't create parameters
         }
 
         @Test
-        @DisplayName("should handle LIKE filter parsing with current implementation limitations")
-        void shouldHandleLikeFilterParsingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle LIKE filter parsing correctly")
+        void shouldHandleLikeFilterParsingCorrectly() throws Exception {
             // Arrange
             String filterJson = "[[\"name\", \"startswith\", \"TEST%\"]]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> nameMapping = new HashMap<>();
-            nameMapping.put("column", "name_field");
-            nameMapping.put("dataType", "string");
+            nameMapping.put("dbName", "NAME_TABLE");
+            nameMapping.put("columnName1", "NAME_FIELD");
             columnMapping.put("name", nameMapping);
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
+
+            // Assert
+            assertThat(result).isNotEmpty();
+            assertThat(result).contains("LIKE");
+            assertThat(result).contains(":filterParam0");
+            assertThat(filterParameters).hasSize(1);
+            assertThat(filterParameters).containsEntry("filterParam0", "TEST%%"); // startswith adds %
         }
 
         @Test
@@ -326,9 +350,10 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         void shouldReturnEmptyStringForNullFilterOptions() throws Exception {
             // Arrange - Use empty array instead of null
             JsonNode emptyFilter = objectMapper.readTree("[]");
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
             // Act
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(emptyFilter, new HashMap<>());
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(emptyFilter, new HashMap<>(), filterParameters);
 
             // Assert
             assertThat(result).isEmpty();
@@ -449,50 +474,62 @@ class PaginationUtilDAOTest extends BaseDAOTest {
     class FilterStringGenerationTests {
 
         @Test
-        @DisplayName("should handle filter processing with current implementation limitations")
-        void shouldHandleFilterProcessingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle filter processing and return ParameterizedFilter")
+        void shouldHandleFilterProcessingAndReturnParameterizedFilter() throws Exception {
             // Arrange
             String filterOption = "[[\"customer\", \"=\", \"TEST_CUST\"]]";
             Map<String, Map<String, String>> columnMapping = createTestColumnMapping();
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.getFilterString(filterOption, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).isNotEmpty();
+            assertThat(result.getParameters()).hasSize(1);
+            assertThat(result.getParameters()).containsEntry("filterParam0", "TEST_CUST");
         }
 
         @Test
-        @DisplayName("should handle greater than filter processing with current implementation limitations")
-        void shouldHandleGreaterThanFilterProcessingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle greater than filter processing with ParameterizedFilter")
+        void shouldHandleGreaterThanFilterProcessingWithParameterizedFilter() throws Exception {
             // Arrange
             String filterOption = "[[\"amount\", \">\", 100]]";
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> amountMapping = new HashMap<>();
-            amountMapping.put("column", "amount_value");
-            amountMapping.put("dataType", "number");
+            amountMapping.put("dbName", "TRANSACTIONS");
+            amountMapping.put("columnName1", "AMOUNT");
             columnMapping.put("amount", amountMapping);
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.getFilterString(filterOption, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).contains("AMOUNT > 100");
+            assertThat(result.getParameters()).isEmpty(); // Numeric values don't create parameters
         }
 
         @Test
-        @DisplayName("should handle contains filter processing with current implementation limitations")
-        void shouldHandleContainsFilterProcessingWithCurrentImplementationLimitations() throws Exception {
+        @DisplayName("should handle contains filter processing with ParameterizedFilter")
+        void shouldHandleContainsFilterProcessingWithParameterizedFilter() throws Exception {
             // Arrange
             String filterOption = "[[\"description\", \"contains\", \"test\"]]";
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> descMapping = new HashMap<>();
-            descMapping.put("column", "description_text");
-            descMapping.put("dataType", "string");
+            descMapping.put("dbName", "RECORDS");
+            descMapping.put("columnName1", "DESCRIPTION");
             columnMapping.put("description", descMapping);
 
-            // Act & Assert - Current implementation has IndexOutOfBoundsException at line 256  
-            assertThatThrownBy(() -> {
-                paginationUtilDAO.getFilterString(filterOption, columnMapping);
-            }).isInstanceOf(IndexOutOfBoundsException.class);
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).contains("LIKE");
+            assertThat(result.getFilterString()).contains(":filterParam0");
+            assertThat(result.getParameters()).hasSize(1);
+            assertThat(result.getParameters()).containsEntry("filterParam0", "%test%");
         }
     }
 
@@ -505,11 +542,12 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         void shouldHandleInvalidJsonInFilterOptions() {
             // Arrange
             String invalidJson = "{invalid json}";
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // Act & Assert
             assertThatThrownBy(() -> {
                 paginationUtilDAO.parseFilterOptionsToSqlString(
-                    objectMapper.readTree(invalidJson), new HashMap<>());
+                    objectMapper.readTree(invalidJson), new HashMap<>(), filterParameters);
             }).isInstanceOf(Exception.class);
         }
 
@@ -519,29 +557,152 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             // Arrange
             String filterJson = "[[\"unknown_field\", \"=\", \"test\"]]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // Act
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, new HashMap<>());
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, new HashMap<>(), filterParameters);
 
             // Assert - Implementation uses field name as fallback when mapping is missing
-            assertThat(result).contains("unknown_field = 'test'");
+            assertThat(result).contains("unknown_field = :filterParam0");
+            assertThat(filterParameters).containsEntry("filterParam0", "test");
+        }
+    }
+
+    @Nested
+    @DisplayName("ParameterizedFilter Tests")
+    class ParameterizedFilterTests {
+
+        @Test
+        @DisplayName("should return ParameterizedFilter with filter string and parameters")
+        void shouldReturnParameterizedFilterWithFilterStringAndParameters() throws Exception {
+            // Arrange
+            String filterOption = "[[\"customer\", \"contains\", \"TestValue\"]]";
+            Map<String, Map<String, String>> columnMapping = createTestColumnMapping();
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).contains("LIKE");
+            assertThat(result.getParameters()).hasSize(1);
+            assertThat(result.getParameters().values()).contains("%TestValue%");
+        }
+
+        @Test
+        @DisplayName("should generate unique parameter names for multiple filters")
+        void shouldGenerateUniqueParameterNamesForMultipleFilters() throws Exception {
+            // Arrange
+            String filterOption = "[[\"customer\", \"=\", \"Value1\"], \"and\", [\"status\", \"=\", \"Value2\"]]";
+            Map<String, Map<String, String>> columnMapping = createTestColumnMapping();
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result.getParameters()).hasSize(2);
+            assertThat(result.getParameters()).containsEntry("filterParam0", "Value1");
+            assertThat(result.getParameters()).containsEntry("filterParam1", "Value2");
+        }
+
+        @Test
+        @DisplayName("should handle empty filter and return empty ParameterizedFilter")
+        void shouldHandleEmptyFilterAndReturnEmptyParameterizedFilter() throws Exception {
+            // Arrange
+            String filterOption = "[]";
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).isEmpty();
+            assertThat(result.getParameters()).isEmpty();
+        }
+
+        @Test
+        @DisplayName("should handle numeric values without creating parameters")
+        void shouldHandleNumericValuesWithoutCreatingParameters() throws Exception {
+            // Arrange
+            String filterOption = "[[\"amount\", \">\", 100]]";
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            Map<String, String> amountMapping = new HashMap<>();
+            amountMapping.put("dbName", "TRANSACTIONS");
+            amountMapping.put("columnName1", "AMOUNT");
+            columnMapping.put("amount", amountMapping);
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result.getFilterString()).contains("AMOUNT > 100");
+            assertThat(result.getParameters()).isEmpty(); // No parameters for numeric literals
+        }
+
+        @Test
+        @DisplayName("should create parameters for string operators (contains, startswith, endswith)")
+        void shouldCreateParametersForStringOperators() throws Exception {
+            // Arrange
+            String filterOption = "[[\"name\", \"startswith\", \"Test\"], \"or\", [\"name\", \"endswith\", \"ing\"]]";
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            Map<String, String> nameMapping = new HashMap<>();
+            nameMapping.put("dbName", "RECORDS");
+            nameMapping.put("columnName1", "NAME");
+            columnMapping.put("name", nameMapping);
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result.getParameters()).hasSize(2);
+            assertThat(result.getParameters()).containsValue("Test%");   // startswith
+            assertThat(result.getParameters()).containsValue("%ing");     // endswith
+            assertThat(result.getFilterString()).contains(":filterParam0");
+            assertThat(result.getFilterString()).contains(":filterParam1");
+        }
+
+        @Test
+        @DisplayName("should use filterParameters.size() to generate sequential parameter names")
+        void shouldUseFilterParametersSizeToGenerateSequentialParameterNames() throws Exception {
+            // Arrange
+            String filterOption = "[[\"field1\", \"=\", \"val1\"], \"and\", [\"field2\", \"=\", \"val2\"], \"and\", [\"field3\", \"=\", \"val3\"]]";
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            for (String field : Arrays.asList("field1", "field2", "field3")) {
+                Map<String, String> mapping = new HashMap<>();
+                mapping.put("dbName", "TABLE");
+                mapping.put("columnName1", field.toUpperCase());
+                columnMapping.put(field, mapping);
+            }
+
+            // Act
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
+
+            // Assert
+            assertThat(result.getParameters()).hasSize(3);
+            assertThat(result.getParameters()).containsEntry("filterParam0", "val1");
+            assertThat(result.getParameters()).containsEntry("filterParam1", "val2");
+            assertThat(result.getParameters()).containsEntry("filterParam2", "val3");
+            assertThat(result.getFilterString()).contains(":filterParam0");
+            assertThat(result.getFilterString()).contains(":filterParam1");
+            assertThat(result.getFilterString()).contains(":filterParam2");
         }
     }
 
     // Helper methods
     private Map<String, Map<String, String>> createTestColumnMapping() {
         Map<String, Map<String, String>> columnMapping = new HashMap<>();
-        
+
         Map<String, String> customerMapping = new HashMap<>();
-        customerMapping.put("column", "customer_code");
-        customerMapping.put("dataType", "string");
+        customerMapping.put("dbName", "CUSTOMER_TABLE");
+        customerMapping.put("columnName1", "CUSTOMER_CODE");
         columnMapping.put("customer", customerMapping);
-        
+
         Map<String, String> statusMapping = new HashMap<>();
-        statusMapping.put("column", "status_code");
-        statusMapping.put("dataType", "string");
+        statusMapping.put("dbName", "STATUS_TABLE");
+        statusMapping.put("columnName1", "STATUS_CODE");
         columnMapping.put("status", statusMapping);
-        
+
         return columnMapping;
     }
 
@@ -613,22 +774,26 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         @DisplayName("Should parse simple comparison filter correctly")
         void shouldParseSimpleComparisonFilter() throws Exception {
             JsonNode filterNode = objectMapper.readTree("[\"chSn\", \"=\", \"12345\"]");
-            
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping);
-            
-            assertThat(result).contains("CH_HEADER.CHSN = '12345'");
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping, filterParameters);
+
+            assertThat(result).contains("CH_HEADER.CHSN = :filterParam0");
+            assertThat(filterParameters).containsEntry("filterParam0", "12345");
         }
 
         @Test
         @DisplayName("Should parse contains filter correctly")
         void shouldParseContainsFilter() throws Exception {
             JsonNode filterNode = objectMapper.readTree("[\"customer\", \"contains\", \"Test\"]");
-            
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping, filterParameters);
+
             assertThat(result).contains("LIKE");
             assertThat(result).contains("LOWER");
-            assertThat(result).contains("%Test%");
+            assertThat(result).contains(":filterParam0");
+            assertThat(filterParameters).containsEntry("filterParam0", "%Test%");
         }
 
         @Test
@@ -637,12 +802,17 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             JsonNode filterNode = objectMapper.readTree(
                 "[[\"chSn\", \"=\", \"12345\"], \"and\", [\"customer\", \"contains\", \"Test\"]]"
             );
-            
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping, filterParameters);
+
             assertThat(result).contains("AND");
-            assertThat(result).contains("CH_HEADER.CHSN = '12345'");
+            assertThat(result).contains("CH_HEADER.CHSN = :filterParam0");
             assertThat(result).contains("LIKE");
+            assertThat(result).contains(":filterParam1");
+            assertThat(filterParameters).hasSize(2);
+            assertThat(filterParameters).containsEntry("filterParam0", "12345");
+            assertThat(filterParameters).containsEntry("filterParam1", "%Test%");
         }
 
         @ParameterizedTest
@@ -663,10 +833,12 @@ class PaginationUtilDAOTest extends BaseDAOTest {
         @DisplayName("Should handle null filter values correctly")
         void shouldHandleNullFilterValuesCorrectly() throws Exception {
             JsonNode filterNode = objectMapper.readTree("[\"chSn\", \"=\", \"null\"]");
-            
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping);
-            
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping, filterParameters);
+
             assertThat(result).contains("IS NULL");
+            assertThat(filterParameters).isEmpty(); // null values don't create parameters
         }
 
         @Test
@@ -946,9 +1118,9 @@ class PaginationUtilDAOTest extends BaseDAOTest {
 
     static Stream<Arguments> provideFilterTestCases() {
         return Stream.of(
-            Arguments.of("[\"chSn\", \"=\", \"12345\"]", "CH_HEADER.CHSN = '12345'"),
-            Arguments.of("[\"customer\", \"contains\", \"Test\"]", "LIKE.*%Test%"),
-            Arguments.of("[\"chSn\", \">\", \"1000\"]", "CH_HEADER.CHSN > '1000'")
+            Arguments.of("[\"chSn\", \"=\", \"12345\"]", "CH_HEADER.CHSN = :filterParam0"),
+            Arguments.of("[\"customer\", \"contains\", \"Test\"]", "LIKE.*:filterParam0"),
+            Arguments.of("[\"chSn\", \">\", \"1000\"]", "CH_HEADER.CHSN > :filterParam0")
         );
     }
 
@@ -957,9 +1129,11 @@ class PaginationUtilDAOTest extends BaseDAOTest {
     @DisplayName("Should parse various filter cases correctly")
     void shouldParseVariousFilterCasesCorrectly(String filterJson, String expectedPattern) throws Exception {
         JsonNode filterNode = objectMapper.readTree(filterJson);
-        
-        String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping);
-        
+        Map<String, Object> filterParameters = new HashMap<>();
+
+        String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterNode, testColumnMapping, filterParameters);
+
         assertThat(result).containsPattern(expectedPattern);
+        assertThat(filterParameters).hasSize(1); // Each test case has exactly one parameter
     }
 }
