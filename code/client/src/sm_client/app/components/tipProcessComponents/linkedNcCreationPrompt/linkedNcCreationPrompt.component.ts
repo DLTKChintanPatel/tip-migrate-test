@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from '../../../services/navigation.service';
 import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -125,9 +124,8 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        FormsModule
-    ],    
+        GridComponent
+    ],
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {
@@ -659,31 +657,31 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
             //For GT REPAIR
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncType": ncType }});
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else  if (this.parentModule == 'CH') {
-            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { 
-                ncType: ncType }});
+            this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                ncType: ncType });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
@@ -922,15 +920,4 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         return translatedi18nPropertyValue;
     }
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
-}// Missing CommonModule export
+}

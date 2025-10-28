@@ -40,7 +40,8 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
-        TipEmailReportComponent
+        TipEmailReportComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
@@ -345,11 +346,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.router.navigate([this.convertStateToRoute('app.gtmaster.gtmastergridview')]);
+        this.navigate(['/app/gtmaster/gtmastergridview'], {});
     }
 
     navToQueryTab() {
-        this.router.navigate([this.convertStateToRoute('app.gtmaster.gtmastergridview')]);
+        this.navigate(['/app/gtmaster/gtmastergridview'], {});
     }
 
     convertCheckbox(value) {
@@ -502,7 +503,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.router.navigate([this.convertStateToRoute('app.gtmaster.gtmastergridview')], { queryParams: { "refreshData": true } });
+                            this.navigate(['/app/gtmaster/gtmastergridview'], { "refreshData": true });
                         }
                     }
                 });

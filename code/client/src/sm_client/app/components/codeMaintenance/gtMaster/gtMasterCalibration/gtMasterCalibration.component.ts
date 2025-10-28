@@ -29,6 +29,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_c
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-calibration',
@@ -38,7 +39,14 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        ProcedureCodeFindFormComponent,
+        AssetFamilyFindFormComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipValidationTypeInfoComponent
     ]
 })
 
@@ -102,15 +110,15 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -139,8 +147,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
     }
 
@@ -985,9 +993,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
-                                (goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
-                                (goingToState != "app.gtmaster.gtmastercalibration") &&
-                                (goingToState != "app.gtmaster.gtmasteridentification")) ||
+                                (goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
+                                (goingToState != "/app/gtmaster/gtmastercalibration") &&
+                                (goingToState != "/app/gtmaster/gtmasteridentification")) ||
                                 (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = goingToState;
                             doLogout = false;

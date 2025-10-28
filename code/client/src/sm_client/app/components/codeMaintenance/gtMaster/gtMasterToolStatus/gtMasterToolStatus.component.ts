@@ -36,6 +36,7 @@ import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -50,6 +51,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         TipAttachmentBarComponent,
         TipQaUiComponent,
         TipDownloadFileComponent,
+        TipValidationTypeInfoComponent,
         LocationFindFormComponent,
         AssetLimitationFindFormComponent,
         DepartmentFindFormComponent,
@@ -126,7 +128,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -140,11 +142,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -153,7 +155,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         });
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -168,8 +170,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             this.dataModified();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.stateName, {});
         });
     }
 

@@ -58,7 +58,6 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        GenericCodeMaintenanceQueryComponent,
         StandardTextFindFormComponent,
         CommonCriteriaFindFormComponent,
         AssetNumberFindFormComponent,
@@ -210,7 +209,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            this.router.navigate([this.convertStateToRoute('app.gtprocess.gtprocesstoolcriteria')], { queryParams: {} });
+            this.navigateWithReload(['/app/gtprocess/gtprocesstoolcriteria'], {});
         } );
     }
 
@@ -1569,13 +1568,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.domain.recordEdited = false;
-                                this.router.navigate([this.convertStateToRoute(goingTo)]);
+                                this.navigate([goingTo], {});
                                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                                 }
                                 //this.domain.lockedByOther = false;
                                 this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
-                                if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                                if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                                     this.clearStatusList();
                                 }
                             }

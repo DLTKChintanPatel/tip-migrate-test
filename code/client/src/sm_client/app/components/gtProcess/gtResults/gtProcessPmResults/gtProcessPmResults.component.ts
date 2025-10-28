@@ -1,6 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -23,6 +24,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -59,10 +61,19 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        StandardTextFindFormComponent
+        TipQaUiComponent,
+        StandardTextFindFormComponent,
+        AssetNumberFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        TipLinkedNcCreationPromptComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        MaintenanceDetailsComponent
     ],})
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -164,7 +175,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,  'GT_PROCESS_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         } );
 
         this.initializeData();
@@ -1280,7 +1291,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                         this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                         super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     }
-                    if (transitionInfo.goingToState.includes("app.gtprocess")) {
+                    if (transitionInfo.goingToState.includes("/app/gtprocess")) {
                         this.clearStatusList();
                     }
                 }

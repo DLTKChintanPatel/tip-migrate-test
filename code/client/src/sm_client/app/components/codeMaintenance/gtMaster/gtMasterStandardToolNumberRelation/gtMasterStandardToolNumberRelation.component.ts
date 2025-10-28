@@ -24,6 +24,8 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -40,7 +42,10 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        AssetNumberFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

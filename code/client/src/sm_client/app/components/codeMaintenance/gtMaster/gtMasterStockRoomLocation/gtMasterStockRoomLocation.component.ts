@@ -25,6 +25,8 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'gt-master-stock-room-location',
@@ -33,7 +35,10 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        StockRoomLocFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -30,7 +30,6 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipZoomMemoFormComponent
     ],  })
@@ -72,7 +71,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            this.router.navigate([this.convertStateToRoute('app.gtprocess.gtprocessident')], { queryParams: {} });
+            this.navigateWithReload(['/app/gtprocess/gtprocessident'], {});
         } );
 
         this.sro = true;
@@ -582,7 +581,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 }
                 //this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
-                if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                     this.clearStatusList();
                 }
                 break;

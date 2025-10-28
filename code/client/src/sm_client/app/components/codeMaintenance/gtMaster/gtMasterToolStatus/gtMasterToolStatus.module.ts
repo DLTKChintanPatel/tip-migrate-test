@@ -7,9 +7,6 @@ import { GtMasterToolStatusComponent } from "./gtMasterToolStatus.component"
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module"
 import { AssetLimitationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetLimitationFindForm/assetLimitationFindForm.module"
 import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module"
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// 
-import { gtMasterToolStatusRoute } from "./gtMasterToolStatus.state"
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module"
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module"
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module"

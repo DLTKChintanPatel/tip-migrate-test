@@ -36,12 +36,13 @@ import { map } from 'rxjs/operators';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, FormsModule, GridComponent]
+    imports: [CommonModule, FormsModule, QueryBuilderComponent, GridComponent]
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -187,7 +188,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         return this.gtProcessListService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
@@ -503,7 +504,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                         this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
                         this.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
                         if (navigateToPage && !this.domain.isRecordRefreshing) {
-                            this.navigateToState('app.gtprocess.gtprocessident');
+                            this.navigate(['/app/gtprocess/gtprocessident']);
                         }
                         this.domain.isRecordRefreshing = false;
                     }
@@ -524,7 +525,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         switch (eventType) {
             case "stateChange":
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                     this.clearStatusList();
                 }
                 break;
@@ -545,7 +546,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.gtData.gtype = gtData.gtype;
         this.domain.gtData.stockroom = gtData.stockroom;
         this.domain.gtProcessListGridData = [];
-        this.navigateToState("app.gtprocess.gtprocesslist", {}, true);
+        this.navigateWithReload('/app/gtprocess/gtprocesslist', {});
     }
 
     clearChoices() {
