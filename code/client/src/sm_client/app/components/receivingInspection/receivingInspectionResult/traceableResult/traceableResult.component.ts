@@ -1012,20 +1012,21 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         });
     }
 
-    viewAuditTrail() {
-        if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "isTraceControlled": this.isTraceControlled(),
-                "riSetup": this.domain.riSetup
-            };
-            this.riAuditTrailModal.loadComponent().then(element => {
-                element.openRiAuditTrailModal(params);
-            });
-        }
-    }
+    // Old viewAuditTrail method - Commented out as new generic tip-audit-trail component is now used via history icon
+    // viewAuditTrail() {
+    //     if (this.domain.modifiedRiIdentRec.riRecord) {
+    //         let params: RiAuditTrailModalParams = {
+    //             "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
+    //             "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+    //             "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+    //             "isTraceControlled": this.isTraceControlled(),
+    //             "riSetup": this.domain.riSetup
+    //         };
+    //         this.riAuditTrailModal.loadComponent().then(element => {
+    //             element.openRiAuditTrailModal(params);
+    //         });
+    //     }
+    // }
 
     // BEGIN CODE COPIED FROM IP INSPECTION RESULT
 

@@ -235,8 +235,8 @@ public class AuditTrailService {
         addMemoAttach(RiRecordAudit.class.getSimpleName(), "INSPECTOR_REMARKS", "lotResultMtsn", "attachmentGrp");
         siHistTables.put(RiTransactHist.class, "receiverNum");
         siHistTables.put(RiResultAudit.class, "risn");
-        addMemoAttach(RiResultAudit.class.getSimpleName(), "COMMENTS", "resultMtsn", "resultAttachmentGrp");
-        addMemoAttach(RiSrcResultAudit.class.getSimpleName(), "COMMENTS", "resultMtsn", "resultAttachmentGrp");
+        addMemoAttach(RiResultAudit.class.getSimpleName(), "RESULT_TEXT", "resultMtsn", "resultAttachmentGrp");
+        addMemoAttach(RiSrcResultAudit.class.getSimpleName(), "RESULT_TEXT", "resultMtsn", "resultAttachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
 
         //IP Inspection audit trail config
