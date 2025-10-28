@@ -49,7 +49,7 @@ Begin
           drop index G_ROUTE_CODE.G_ROUTE_CODE001;
         if Not exists (select * from sysindexes where name = 'G_ROUTE_CODE001')
           CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, AUDIT_TRAIL_REVISION, ROUTE_NUMBER, BUSINESS_UNIT,
-  PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION);
+  PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION, ALTERNATE);
     
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
