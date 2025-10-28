@@ -5562,6 +5562,7 @@ LIMIT_HISTORY=Limit History
 LIMIT_RATING_PERIOD_TO=Limit Rating Period to Current Year
 LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY=Limit Suppliers to "Vendor" Type Suppliers Only
 LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY=Limit Supplier Sites to "Purchase Sites" Only
+LIMITED_TO_DOCUMENT_MANAGEMENT_MODES_ONLY=Limited to Document Management Modes only
 LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY=Limit the Supplier to Tool Manufacturing Suppliers Only
 LIMIT_TOOL_REPAIR_TRANSACTIONS_TO_CURRENT_GT_TYPE=Limit Asset Repair Transactions to Current Asset Type
 LIMIT_TO_LEVEL_ONE=Limit to Level 1
