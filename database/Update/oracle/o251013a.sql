@@ -16,15 +16,13 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
   duplicate_column_name EXCEPTION;
   PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
 BEGIN
   filename := 'o251013a';
-  res := update_begin_step(filename, '10.19.20');
+  res := update_begin_step(filename, '10.20');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -91,7 +89,7 @@ BEGIN
       END;
 
       BEGIN
-        EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, AUDIT_TRAIL_REVISION, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION)';
+        EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, AUDIT_TRAIL_REVISION, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION, ALTERNATE)';
         dbms_output.put_line('Created index G_ROUTE_CODE001 with new column names');
         EXCEPTION
         WHEN object_exists THEN
