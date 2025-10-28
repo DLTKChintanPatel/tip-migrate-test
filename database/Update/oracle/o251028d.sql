@@ -1,15 +1,15 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude AI
-   date: 01/16/2025
+   mods by: Nikita Patel
+   date: 10/28/2025
    versions: 10.20
    issue: TFS-2434522 / TFS-2506384
    desc: Update notification template placeholders from <MRP Revision> to <Routing Revision>
 */
 
 DECLARE
-    v_filename VARCHAR2(10) := 'o251013d';
+    v_filename VARCHAR2(10) := 'o251028d';
     v_res NUMBER;
     v_row_count NUMBER;
 BEGIN

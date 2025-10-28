@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Sandesh
-   date: 10/23/2025
+   date: 10/28/2025
    versions: 10.20
    issue: TFS-2506375, SUBTASK1
    desc: Rename WO_ROUTING_TEMPLATE to WORK_ORDER_TEMPLATE_USED in Work Order tables
@@ -16,7 +16,7 @@ DECLARE
     duplicate_column_name EXCEPTION;
     PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
 BEGIN
-    filename := 'o251023b';
+    filename := 'o251028f';
     res := update_begin_step(filename, '10.20');
 
     IF res = 1 THEN
