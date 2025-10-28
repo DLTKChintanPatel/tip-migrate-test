@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Sandesh
-   date: 10/23/2025
+   date: 10/28/2025
    versions: 10.20
    issue: TFS-2506375, SUBTASK1
    desc: Rename ROUTE_REV to AUDIT_TRAIL_REVISION in Work Order tables
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
     DECLARE @res int
     DECLARE @ex int
-    select @filename = 'm251023a'
+    select @filename = 'm251028e'
 
     execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
     if @res = 1

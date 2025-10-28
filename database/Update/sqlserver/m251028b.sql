@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
    mods by: Nikita Patel
-   date: 10/13/2025
+   date: 10/28/2025
    versions: 10.20
    issue: TFS-2506384
    desc: Add ROUTING_REVISION column to Manufacturing Plan tables (renamed from MRP_ROUTE_REV)
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
     DECLARE @res int
     DECLARE @ex int
-    select @filename = 'm251013b'
+    select @filename = 'm251028b'
 
     execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
     if @res = 1

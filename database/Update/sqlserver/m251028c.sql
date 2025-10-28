@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude AI
-   date: 01/16/2025
+   mods by: Krishna M.
+   date: 10/28/2025
    versions: 10.20
    issue: TFS-2434522 / TFS-2506384
    desc: Rename MRP_ROUTE_REV to ROUTING_REVISION in STG_ROUTE_CODE table
@@ -12,7 +12,7 @@ DECLARE @filename varchar(10)
     DECLARE @res int
     DECLARE @ex int
     DECLARE @rowCount int
-    select @filename = 'm251013c'
+    select @filename = 'm251028c'
 
     execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
     if @res = 1

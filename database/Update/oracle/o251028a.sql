@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-    mods by: TIP Technologies
-       date: 10/13/2025
+    mods by: TIP Technologies Krishna M.
+       date: 10/28/2025
    versions: 10.20
       issue: TFS-2434519 / TFS-2506384
        desc: Rename ROUTE_REV and MRP_ROUTE_REV columns in G_ROUTE_CODE and G_ROUTE_OPERATION_STEPS tables
@@ -21,7 +21,7 @@ DECLARE
   duplicate_column_name EXCEPTION;
   PRAGMA EXCEPTION_INIT(duplicate_column_name, -957);
 BEGIN
-  filename := 'o251013a';
+  filename := 'o251028a';
   res := update_begin_step(filename, '10.20');
   if res = 1 then
     Begin
