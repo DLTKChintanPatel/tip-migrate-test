@@ -16,6 +16,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-process',
@@ -27,7 +28,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        TipEmailReportComponent
+        TipEmailReportComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{

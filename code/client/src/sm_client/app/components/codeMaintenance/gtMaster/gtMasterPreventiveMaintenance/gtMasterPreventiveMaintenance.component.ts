@@ -29,6 +29,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { MaintenanceDetailsComponent } from '../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     isNew?: boolean;
@@ -45,7 +46,8 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
         SupplierFindFormComponent,
         ProcedureCodeFindFormComponent,
         MaintenanceDetailsComponent,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        DxTextBoxModule
     ]
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

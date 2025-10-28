@@ -1241,11 +1241,11 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     navToFormViewTab( forceReload?: boolean, params? ) {
-        let pagePath = 'app.gtmaster.gtmasteridentification';
+        let pagePath = '/app/gtmaster/gtmasteridentification';
         if (forceReload) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params || {});
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params || {});
         }
     }
 

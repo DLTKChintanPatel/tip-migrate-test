@@ -29,6 +29,8 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-property-record',
@@ -40,6 +42,8 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
         ContractFindFormComponent,
         CustomerFindFormComponent,
         DepartmentFindFormComponent,
@@ -105,7 +109,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -118,11 +122,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -131,7 +135,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -142,8 +146,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.stateName, {});
         });
     }
 
@@ -164,11 +168,6 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         if (lang) {
             this.vari = [ lang ];
         }
-    }
-
-    protected convertStateToRoute(state: string): string {
-        if (!state) return '';
-        return state.replace(/^app\./, '/').replace(/\./g, '/');
     }
 
     activate() {
@@ -1102,9 +1101,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
-                                (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) ||
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
+                                (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) ||
                                 (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;

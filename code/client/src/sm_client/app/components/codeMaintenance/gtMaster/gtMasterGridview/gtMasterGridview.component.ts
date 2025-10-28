@@ -211,7 +211,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
             .then(data => {
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                     let stockRoomMap = {};
@@ -341,7 +341,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.router.navigate([this.convertStateToRoute('app.gtmaster.gtmasteridentification')]);
+        this.navigate(['/app/gtmaster/gtmasteridentification'], {});
     }
 
     queryData(queryParams: QueryParamsType) {

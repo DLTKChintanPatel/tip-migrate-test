@@ -29,6 +29,8 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTstStationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface GtTstStationResponseDTOExtendedType extends GtTstStationResponseDTO {
     dateModified?: string;
@@ -42,7 +44,10 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        AssetNumberFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

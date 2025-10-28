@@ -282,7 +282,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 if (this.isInit) {
                     this.isInit = false;
-                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                    this.navigateWithReload('/app/gtprocess/gtprocesstoolcriteria', {});
                 }
             }
         });
@@ -419,7 +419,7 @@ export class GtProcessCommonController extends BaseComponentController {
                     this.domain.dispatchEvent('CANCEL_DATA');
                 } else {
                     this.domain.saveCancel();
-                    this.navigateToState('app.gtprocess.gtprocesslist');
+                    this.navigate(['/app/gtprocess/gtprocesslist']);
                 }
             } else {
                 this.domain.saveCancel();
@@ -449,7 +449,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     saveGtProcessDataToDb() {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesspmresults") || this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesscaliresults")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtprocess/gtprocesspmresults") || this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtprocess/gtprocesscaliresults")) {
             this.domain.dispatchEvent('SAVE_DATA');
         } else {
             if (this.domain.recordEdited && this.domain.gtSelectRow.toolNum) {
@@ -479,13 +479,13 @@ export class GtProcessCommonController extends BaseComponentController {
         }
     }
 
-    navigateToState(stateName, params?, reloadPage?) {
-        if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(stateName)], { queryParams: { ...params, "reload": stateName } }).then(() => window.location.reload());
-        } else {
-            this.router.navigate([this.convertStateToRoute(stateName)], { queryParams: params });
-        }
-    }
+    // MIGRATION: Removed navigateToState - use direct Angular Router navigation
+    // Legacy state names mapped to Angular routes:
+    // 'app.gtprocess.gtprocesslist' -> '/app/gtprocess/gtprocesslist'
+    // 'app.gtprocess.gtprocessident' -> '/app/gtprocess/gtprocessident'
+    // 'app.gtprocess.gtprocesstoolcriteria' -> '/app/gtprocess/gtprocesstoolcriteria'
+    // 'app.gtprocess.gtprocesscaliresults' -> '/app/gtprocess/gtprocesscaliresults'
+    // 'app.gtprocess.gtprocesspmresults' -> '/app/gtprocess/gtprocesspmresults'
 
     getNcPwadmin() {
         if (this.objectIsEmpty(this.domain.ncPwadmin)) {
@@ -833,12 +833,12 @@ export class GtProcessCommonController extends BaseComponentController {
                     this.gtInspectMessage = data.message;
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtprocess")) {
+                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtprocess")) {
                         let gtsn = lodash.cloneDeep(this.domain.gtSelectRow.gtsn);
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
-                        this.router.navigate(['/app/gtprocess/gtprocesslist'], { queryParams: { "reload": 'app.gtprocess.gtprocesslist' } });
+                        this.navigateWithReload('/app/gtprocess/gtprocesslist', {});
                     }
                 }
             });
@@ -962,7 +962,7 @@ export class GtProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.angularDataService.getGtPwadmin(params)).then(data => {
             // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 this.domain.gtData.gtPwadmin = data.gtPwadmin;
             }
@@ -1000,15 +1000,4 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         });
 }
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
 }

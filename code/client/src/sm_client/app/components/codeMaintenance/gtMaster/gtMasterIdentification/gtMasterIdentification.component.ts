@@ -43,6 +43,7 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-identification',
@@ -52,7 +53,21 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        PartNumberFindFormComponent,
+        ManufacturerFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        LocationFindFormComponent,
+        SkillLevelFindFormComponent,
+        LoginIdFindFormComponent,
+        DataSegmentFindFormComponent,
+        PoNumberFindFormComponent,
+        WarehouseFindFormComponent,
+        TipValidationTypeInfoComponent
     ]
 })
 export class GtMasterIdentificationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -164,18 +179,18 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             this.saveData();
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -189,7 +204,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         });
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
         } );
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -208,8 +223,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.dataModified();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.stateName, {});
         });
     }
 
@@ -2482,9 +2497,9 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster.toolNum) || (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
-                            if ((transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
-                                    (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
-                                    (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) {
+                            if ((transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
+                                    (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
+                                    (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) {
                                 this.goingToStateWithoutSaving = transitionInfo.goingToState;
                                 doLogout = false;
                                 this.showWarningMessGTMasterIdentification("SAVE_DATA_WARNING");

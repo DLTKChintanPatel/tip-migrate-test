@@ -2,6 +2,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -29,6 +30,7 @@ import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataserv
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -69,11 +71,19 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         FormsModule,
         TipDownloadFileComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        StandardTextFindFormComponent
+        TipQaUiComponent,
+        StandardTextFindFormComponent,
+        AssetNumberFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        TipLinkedNcCreationPromptComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
     ]
 })
 
@@ -158,7 +168,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
@@ -1416,7 +1426,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                         this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
                     //this.domain.lockedByOther = false;
-                    if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                    if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                         this.clearStatusList();
                     }
                 }

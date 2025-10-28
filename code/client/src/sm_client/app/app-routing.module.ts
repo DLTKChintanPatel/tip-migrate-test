@@ -2858,8 +2858,98 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'gtmaster',
+        loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMaster.component').then(m => m.GtMasterComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gtmastergridview',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gtmastergridview',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterGridview/gtMasterGridview.component').then(m => m.GtMasterGridViewComponent)
+          },
+          {
+            path: 'gtmasteridentification',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterIdentification/gtMasterIdentification.component').then(m => m.GtMasterIdentificationComponent)
+          },
+          {
+            path: 'gtmasterpropertyrecord',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component').then(m => m.GtMasterPropertyRecordComponent)
+          },
+          {
+            path: 'gtmasterteststation',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterTestStation/gtMasterTestStation.component').then(m => m.GtMasterTestStationComponent)
+          },
+          {
+            path: 'gtmastercalibration',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterCalibration/gtMasterCalibration.component').then(m => m.GtMasterCalibrationComponent)
+          },
+          {
+            path: 'gtmasterstandardtoolnumberrelation',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterStandardToolNumberRelation/gtMasterStandardToolNumberRelation.component').then(m => m.GtMasterStandardToolNumberRelationComponent)
+          },
+          {
+            path: 'gtmasterpreventivemaintenance',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.component').then(m => m.GtMasterPreventiveMaintenanceComponent)
+          },
+          {
+            path: 'gtmastertoolstatus',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolStatus/gtMasterToolStatus.component').then(m => m.GtMasterToolStatusComponent)
+          },
+          {
+            path: 'gtmastertoolusage',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolUsage/gtMasterToolUsage.component').then(m => m.GtMasterToolUsageComponent)
+          },
+          {
+            path: 'gtmasterviewtransaction',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterViewTransaction/gtMasterViewTransaction.component').then(m => m.GtMasterViewTransactionComponent)
+          },
+          {
+            path: 'gtmasterrevisionhistory',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterRevisionHistory/gtMasterRevisionHistory.component').then(m => m.GtMasterRevisionHistoryComponent)
+          },
+          {
+            path: 'gtmasterstockroomlocation',
+            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterStockRoomLocation/gtMasterStockRoomLocation.component').then(m => m.GtMasterStockRoomLocationComponent)
+          }
+        ]
+      },
+      {
         path: 'gtprocess',
-        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
+        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gtprocesslist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gtprocesslist',
+            loadComponent: () => import('./components/gtProcess/gtProcessList/gtProcessList.component').then(m => m.GtProcessListComponent)
+          },
+          {
+            path: 'gtprocessident',
+            loadComponent: () => import('./components/gtProcess/gtProcessIdent/gtProcessIdent.component').then(m => m.GtProcessIdent)
+          },
+          {
+            path: 'gtprocesstoolcriteria',
+            loadComponent: () => import('./components/gtProcess/gtProcessToolCriteria/gtProcessToolCriteria.component').then(m => m.GtProcessToolCriteria)
+          },
+          {
+            path: 'gtprocesspmresult',
+            loadComponent: () => import('./components/gtProcess/gtProcessPmResult/gtProcessPmResult.component').then(m => m.GtProcessPmResult)
+          },
+          {
+            path: 'gtprocesscaliresults',
+            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessCaliResults/gtProcessCaliResults.component').then(m => m.GtProcessCaliResultsComponent)
+          },
+          {
+            path: 'gtprocesspmresults',
+            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
+          }
+        ]
       },
       {
         path: 'logevents',
@@ -3129,7 +3219,38 @@ export const routes: Routes = [
       },
       {
         path: 'gtprocess',
-        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
+        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gtprocesslist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gtprocesslist',
+            loadComponent: () => import('./components/gtProcess/gtProcessList/gtProcessList.component').then(m => m.GtProcessListComponent)
+          },
+          {
+            path: 'gtprocessident',
+            loadComponent: () => import('./components/gtProcess/gtProcessIdent/gtProcessIdent.component').then(m => m.GtProcessIdent)
+          },
+          {
+            path: 'gtprocesstoolcriteria',
+            loadComponent: () => import('./components/gtProcess/gtProcessToolCriteria/gtProcessToolCriteria.component').then(m => m.GtProcessToolCriteria)
+          },
+          {
+            path: 'gtprocesspmresult',
+            loadComponent: () => import('./components/gtProcess/gtProcessPmResult/gtProcessPmResult.component').then(m => m.GtProcessPmResult)
+          },
+          {
+            path: 'gtprocesscaliresults',
+            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessCaliResults/gtProcessCaliResults.component').then(m => m.GtProcessCaliResultsComponent)
+          },
+          {
+            path: 'gtprocesspmresults',
+            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
+          }
+        ]
       },
       {
         path: 'ipinspect',
