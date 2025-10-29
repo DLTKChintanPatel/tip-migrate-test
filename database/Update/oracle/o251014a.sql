@@ -18,7 +18,7 @@ DECLARE
 
 BEGIN
 	filename := 'o251014a';
-	res := update_begin_step(filename, '10.19.6');
+	res := update_begin_step(filename, '10.20');
 
 	IF res = 1 THEN
 	BEGIN
