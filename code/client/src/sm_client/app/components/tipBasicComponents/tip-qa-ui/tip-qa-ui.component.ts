@@ -31,6 +31,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     tipSharedService: TipSharedService;
     private previousElementValue: any;
+    private previousReadOnlyState: any;
+    private previousAttachmentBarComponent: any;
     private changeTimeout: any;
     
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService, private cdr: ChangeDetectorRef) {
@@ -42,6 +44,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     ngOnInit(): void {
         if (this.element) {
             this.previousElementValue = this.getElementCurrentValue();
+            this.previousReadOnlyState = this.element.isReadOnly;
+            this.previousAttachmentBarComponent = this.element.attachmentBarComponent;
             this.cdr.markForCheck();
         }
     }
@@ -50,19 +54,27 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
         this.previousElementValue = this.getElementCurrentValue();
+        this.previousReadOnlyState = this.element.isReadOnly;
+        this.previousAttachmentBarComponent = this.element.attachmentBarComponent;
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['element']) {
             this.previousElementValue = this.getElementCurrentValue();
+            this.previousReadOnlyState = this.element?.isReadOnly;
+            this.previousAttachmentBarComponent = this.element?.attachmentBarComponent;
             this.cdr.markForCheck();
         }
     }
 
     ngDoCheck(): void {
         const currentValue = this.getElementCurrentValue();
-        if (currentValue !== this.previousElementValue) {
+        const currentReadOnly = this.element?.isReadOnly;
+        const currentAttachmentBarComponent = this.element?.attachmentBarComponent;
+        if (currentValue !== this.previousElementValue || currentReadOnly !== this.previousReadOnlyState || currentAttachmentBarComponent !== this.previousAttachmentBarComponent) {
             this.previousElementValue = currentValue;
+            this.previousReadOnlyState = currentReadOnly;
+            this.previousAttachmentBarComponent = currentAttachmentBarComponent;
             this.cdr.markForCheck();
         }
     }
@@ -122,7 +134,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return ["attachmentbarWithTextarea", "textarea", "attachmentbarWithTextareaAndButton"];
     }
 
-       htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+    htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
         // Performance optimizations for faster typing
