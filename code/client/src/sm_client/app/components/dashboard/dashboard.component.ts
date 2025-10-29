@@ -58,6 +58,7 @@ import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/g
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { createGaugeOptions, validateGaugeData } from "./config/gauge-chart-defaults.config";
 
 @Component({
     selector: "dashboard",
@@ -1133,70 +1134,25 @@ export class DashboardComponent
         if (!chartDetails) {
             return;
         }
+
+        // Get chart data
         let chartDataList = this.allChartsData["chart" + chartDetails.chartId];
-        let indicatorValue = 0,
-            startValue = 0,
-            endValue = 100;
-        if (chartDataList && chartDataList.length > 0) {
-            let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
-            indicatorValue = gaugeChartData.xAxisField;
-            startValue =
-                gaugeChartData.xAxisField < chartDetails.alarmLow
-                    ? gaugeChartData.xAxisField - 10
-                    : chartDetails.alarmLow - 10;
-            endValue =
-                gaugeChartData.xAxisField > chartDetails.alarmHigh
-                    ? gaugeChartData.xAxisField + 10
-                    : chartDetails.alarmHigh + 10;
-            startValue = startValue < 0 ? 0 : startValue;
+
+        // Validate gauge data and extract values
+        const validation = validateGaugeData(chartDetails, chartDataList);
+
+        if (!validation.isValid) {
+            $log.warn("Invalid gauge data:", validation.error);
+            return;
         }
-        let gaugeOptions = {
-            scale: {
-                startValue: startValue,
-                endValue: endValue,
-                tickInterval: 10,
-                label: {
-                    useRangeColors: true,
-                },
-            },
-            rangeContainer: {
-                palette: "pastel",
-                ranges: [
-                    {
-                        startValue: startValue,
-                        endValue: chartDetails.alarmLow,
-                        color: "rgb(187, 98, 106)",
-                    }, //red
-                    {
-                        startValue: chartDetails.alarmLow,
-                        endValue: chartDetails.alertLow,
-                        color: "rgb(218, 197, 153)",
-                    }, //yellow
-                    {
-                        startValue: chartDetails.alertLow,
-                        endValue: chartDetails.alertHigh,
-                        color: "rgb(112, 179, 161)",
-                    }, //green
-                    {
-                        startValue: chartDetails.alertHigh,
-                        endValue: chartDetails.alarmHigh,
-                        color: "rgb(218, 197, 153)",
-                    },
-                    {
-                        startValue: chartDetails.alarmHigh,
-                        endValue: endValue,
-                        color: "rgb(187, 98, 106)",
-                    },
-                ],
-            },
-            title: {
-                text: chartDetails.chartName || "CHART",
-            },
-            export: {
-                enabled: false,
-            },
-            value: indicatorValue,
-        };
+
+        // Create gauge options with modern styling using the configuration helper
+        const gaugeOptions = createGaugeOptions(
+            validation.indicatorValue,
+            validation.thresholds,
+            chartDetails.chartName
+        );
+
         return gaugeOptions;
     }
 

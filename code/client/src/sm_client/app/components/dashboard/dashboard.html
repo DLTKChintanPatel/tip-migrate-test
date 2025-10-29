@@ -234,19 +234,23 @@
                                         </dxo-size>
                                     </dx-chart>
                             </div>
-                            <div class="widget widget-chart white-bg padding-0 red-border-top" 
+                            <div class="widget widget-chart white-bg padding-0 red-border-top"
                                 *ngIf="item.chartType == 'circleGauge' && gaugeOptionsMap.get(item.chartId)">
                                 <dx-circular-gauge
                                     id="{{ 'dashboardChart-' + (item.chartId | number) }}"
                                     [scale]="gaugeOptionsMap.get(item.chartId).scale"
                                     [rangeContainer]="gaugeOptionsMap.get(item.chartId).rangeContainer"
+                                    [valueIndicator]="gaugeOptionsMap.get(item.chartId).valueIndicator"
+                                    [subvalueIndicator]="gaugeOptionsMap.get(item.chartId).subvalueIndicator"
+                                    [geometry]="gaugeOptionsMap.get(item.chartId).geometry"
+                                    [animation]="gaugeOptionsMap.get(item.chartId).animation"
                                     [title]="gaugeOptionsMap.get(item.chartId).title"
                                     [export]="gaugeOptionsMap.get(item.chartId).export"
                                     [value]="gaugeOptionsMap.get(item.chartId).value"
                                 >
                                     <dxo-size
                                         [height]="400">
-                                    </dxo-size> 
+                                    </dxo-size>
                                 </dx-circular-gauge>
                             </div>
                         </div>
