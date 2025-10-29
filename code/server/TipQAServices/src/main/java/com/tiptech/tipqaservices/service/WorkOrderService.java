@@ -152,6 +152,7 @@ import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -1706,8 +1707,9 @@ public class WorkOrderService {
                 reportName = "Traveler Report.pdf";
             }
 
-            if (reportList.size() == 0) {
-                throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
+            if (reportList == null || reportList.size() == 0) {
+                response.setMessage(PropertyUtil.getString("NO_ROUTING_EXISTS_FOR_WORK_ORDER"));
+                return response;
             }
             reportName = reportService.removeSpecialCharacters(reportName);
             reportService.exportToPdf(reportList, response, reportName);
