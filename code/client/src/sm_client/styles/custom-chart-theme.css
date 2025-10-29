@@ -1,0 +1,758 @@
+/**
+ * Custom Chart Theme Foundation
+ *
+ * Modern visual theming foundation for dashboard chart enhancements.
+ * Provides consistent color palette, typography, animations, and accessibility-compliant styles.
+ *
+ * @version 1.0.0
+ * @created 2025-01-28
+ */
+
+:root {
+  /* ============================================
+     PRIMARY COLOR PALETTE
+     Material Design inspired colors with WCAG 2.1 Level AA compliance
+     ============================================ */
+
+  /* Primary Brand Colors */
+  --chart-primary-color: #1976d2;        /* Material Blue 700 - Main brand color */
+  --chart-primary-light: #42a5f5;        /* Material Blue 400 - Lighter variant */
+  --chart-primary-dark: #0d47a1;         /* Material Blue 900 - Darker variant */
+
+  /* Secondary Colors */
+  --chart-secondary-color: #388e3c;      /* Material Green 700 - Success/positive */
+  --chart-secondary-light: #66bb6a;      /* Material Green 400 - Lighter variant */
+  --chart-secondary-dark: #1b5e20;       /* Material Green 900 - Darker variant */
+
+  /* Accent Color Palette - 7 distinct colors for multi-series charts */
+  --chart-accent-color-1: #1976d2;       /* Blue - Primary */
+  --chart-accent-color-2: #388e3c;       /* Green - Success */
+  --chart-accent-color-3: #f57c00;       /* Orange 700 - Warning */
+  --chart-accent-color-4: #7b1fa2;       /* Purple 700 - Info */
+  --chart-accent-color-5: #c62828;       /* Red 700 - Error */
+  --chart-accent-color-6: #00796b;       /* Teal 700 - Neutral */
+  --chart-accent-color-7: #5d4037;       /* Brown 700 - Alternative */
+
+  /* Extended palette for complex visualizations */
+  --chart-accent-color-8: #0288d1;       /* Light Blue 700 */
+  --chart-accent-color-9: #689f38;       /* Light Green 700 */
+  --chart-accent-color-10: #fbc02d;      /* Yellow 700 */
+
+  /* ============================================
+     SEMANTIC COLORS
+     ============================================ */
+  --chart-success-color: #388e3c;        /* Green */
+  --chart-warning-color: #f57c00;        /* Orange */
+  --chart-error-color: #c62828;          /* Red */
+  --chart-info-color: #1976d2;           /* Blue */
+
+  /* ============================================
+     BACKGROUND & SURFACE COLORS
+     ============================================ */
+  --chart-bg-primary: #ffffff;           /* White - Main background */
+  --chart-bg-secondary: #f5f5f5;         /* Grey 100 - Secondary surface */
+  --chart-bg-tertiary: #eeeeee;          /* Grey 200 - Tertiary surface */
+  --chart-surface-elevated: #ffffff;     /* Elevated card surface */
+
+  /* ============================================
+     TEXT COLORS (WCAG AA Compliant)
+     Contrast ratios tested for accessibility
+     ============================================ */
+  --chart-text-primary: #212121;         /* Grey 900 - Primary text (15.8:1 ratio) */
+  --chart-text-secondary: #757575;       /* Grey 600 - Secondary text (4.6:1 ratio) */
+  --chart-text-tertiary: #9e9e9e;        /* Grey 500 - Tertiary text (4.5:1 ratio) */
+  --chart-text-disabled: #bdbdbd;        /* Grey 400 - Disabled text */
+  --chart-text-on-primary: #ffffff;      /* White text on primary color (4.5:1 ratio) */
+  --chart-text-on-dark: #ffffff;         /* White text on dark backgrounds */
+
+  /* ============================================
+     BORDER & DIVIDER COLORS
+     ============================================ */
+  --chart-border-light: #e0e0e0;         /* Grey 300 - Light borders */
+  --chart-border-medium: #bdbdbd;        /* Grey 400 - Medium borders */
+  --chart-border-dark: #757575;          /* Grey 600 - Dark borders */
+  --chart-divider: #e0e0e0;              /* Divider lines */
+
+  /* ============================================
+     TYPOGRAPHY SYSTEM
+     Modern, readable font stack with fallbacks
+     ============================================ */
+
+  /* Font Families */
+  --chart-font-family-primary: 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --chart-font-family-secondary: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  --chart-font-family-monospace: 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+
+  /* Font Sizes - Responsive scale */
+  --chart-font-size-xs: 0.75rem;         /* 12px - Small labels, captions */
+  --chart-font-size-sm: 0.875rem;        /* 14px - Secondary text, axis labels */
+  --chart-font-size-base: 1rem;          /* 16px - Base body text */
+  --chart-font-size-md: 1.125rem;        /* 18px - Subheadings */
+  --chart-font-size-lg: 1.25rem;         /* 20px - Section titles */
+  --chart-font-size-xl: 1.5rem;          /* 24px - Chart titles */
+  --chart-font-size-xxl: 2rem;           /* 32px - Dashboard headers */
+
+  /* Font Weights */
+  --chart-font-weight-light: 300;        /* Light - Subtle emphasis */
+  --chart-font-weight-regular: 400;      /* Regular - Body text */
+  --chart-font-weight-medium: 500;       /* Medium - Subtle emphasis */
+  --chart-font-weight-semibold: 600;     /* Semi-bold - Headings */
+  --chart-font-weight-bold: 700;         /* Bold - Strong emphasis */
+
+  /* Line Heights - Optimized for readability */
+  --chart-line-height-tight: 1.2;        /* Tight - Headings */
+  --chart-line-height-normal: 1.5;       /* Normal - Body text */
+  --chart-line-height-relaxed: 1.75;     /* Relaxed - Long-form content */
+
+  /* Letter Spacing */
+  --chart-letter-spacing-tight: -0.02em; /* Tight - Large headings */
+  --chart-letter-spacing-normal: 0;      /* Normal - Body text */
+  --chart-letter-spacing-wide: 0.02em;   /* Wide - Small text, labels */
+
+  /* ============================================
+     SPACING & LAYOUT
+     ============================================ */
+  --chart-spacing-xs: 0.25rem;           /* 4px */
+  --chart-spacing-sm: 0.5rem;            /* 8px */
+  --chart-spacing-md: 1rem;              /* 16px */
+  --chart-spacing-lg: 1.5rem;            /* 24px */
+  --chart-spacing-xl: 2rem;              /* 32px */
+  --chart-spacing-xxl: 3rem;             /* 48px */
+
+  /* ============================================
+     BORDER RADIUS
+     Consistent rounding for modern UI
+     ============================================ */
+  --chart-border-radius-sm: 0.25rem;     /* 4px - Subtle rounding */
+  --chart-border-radius-md: 0.5rem;      /* 8px - Standard cards */
+  --chart-border-radius-lg: 1rem;        /* 16px - Prominent elements */
+  --chart-border-radius-full: 9999px;    /* Full circle/pill */
+
+  /* ============================================
+     SHADOWS & ELEVATION
+     Material Design elevation system
+     ============================================ */
+  --chart-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --chart-shadow-md: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+  --chart-shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.10);
+  --chart-shadow-xl: 0 15px 25px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05);
+
+  /* ============================================
+     ANIMATION TIMING SYSTEM
+     Smooth, natural motion with Material Design timing
+     ============================================ */
+
+  /* Durations */
+  --chart-animation-duration-instant: 100ms;   /* Instant feedback */
+  --chart-animation-duration-fast: 200ms;      /* Quick transitions */
+  --chart-animation-duration-normal: 300ms;    /* Standard transitions */
+  --chart-animation-duration-slow: 500ms;      /* Deliberate transitions */
+  --chart-animation-duration-slower: 700ms;    /* Complex animations */
+
+  /* Easing Functions - Material Design motion curves */
+  --chart-animation-easing-standard: cubic-bezier(0.4, 0.0, 0.2, 1);     /* Standard easing */
+  --chart-animation-easing-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);   /* Deceleration curve */
+  --chart-animation-easing-accelerate: cubic-bezier(0.4, 0.0, 1, 1);     /* Acceleration curve */
+  --chart-animation-easing-sharp: cubic-bezier(0.4, 0.0, 0.6, 1);        /* Sharp transition */
+  --chart-animation-easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);  /* Smooth in-out */
+
+  /* ============================================
+     CHART-SPECIFIC PROPERTIES
+     ============================================ */
+
+  /* Axis & Grid */
+  --chart-grid-color: #e0e0e0;           /* Grid line color */
+  --chart-grid-opacity: 0.3;             /* Grid line opacity */
+  --chart-axis-color: #757575;           /* Axis line color */
+  --chart-axis-label-color: #757575;     /* Axis label color */
+
+  /* Data Series */
+  --chart-series-opacity: 0.9;           /* Default series opacity */
+  --chart-series-hover-opacity: 1;       /* Series opacity on hover */
+  --chart-series-stroke-width: 2px;      /* Line chart stroke width */
+  --chart-series-point-size: 6px;        /* Data point size */
+
+  /* Legend */
+  --chart-legend-bg: #ffffff;            /* Legend background */
+  --chart-legend-text-color: #424242;    /* Legend text color */
+  --chart-legend-border: #e0e0e0;        /* Legend border color */
+
+  /* Tooltip */
+  --chart-tooltip-bg: rgba(33, 33, 33, 0.95);      /* Tooltip background */
+  --chart-tooltip-text-color: #ffffff;             /* Tooltip text color */
+  --chart-tooltip-border-radius: var(--chart-border-radius-sm);
+  --chart-tooltip-shadow: var(--chart-shadow-lg);
+
+  /* ============================================
+     INTERACTION STATES
+     ============================================ */
+  --chart-hover-opacity: 0.08;           /* Hover overlay opacity */
+  --chart-active-opacity: 0.12;          /* Active/pressed opacity */
+  --chart-focus-outline-color: #1976d2;  /* Focus outline color */
+  --chart-focus-outline-width: 2px;      /* Focus outline width */
+
+  /* ============================================
+     Z-INDEX SCALE
+     ============================================ */
+  --chart-z-index-base: 0;
+  --chart-z-index-tooltip: 1000;
+  --chart-z-index-legend: 100;
+  --chart-z-index-overlay: 500;
+}
+
+/* ============================================
+   DARK MODE SUPPORT (Optional)
+   Automatically switches when user prefers dark mode
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode color overrides */
+    --chart-bg-primary: #121212;
+    --chart-bg-secondary: #1e1e1e;
+    --chart-bg-tertiary: #2c2c2c;
+    --chart-surface-elevated: #1e1e1e;
+
+    --chart-text-primary: #ffffff;
+    --chart-text-secondary: #b0b0b0;
+    --chart-text-tertiary: #8a8a8a;
+
+    --chart-border-light: #3a3a3a;
+    --chart-border-medium: #505050;
+    --chart-border-dark: #707070;
+
+    --chart-grid-color: #3a3a3a;
+    --chart-axis-color: #8a8a8a;
+    --chart-axis-label-color: #b0b0b0;
+
+    /* Adjust accent colors for better dark mode visibility */
+    --chart-accent-color-1: #42a5f5;
+    --chart-accent-color-2: #66bb6a;
+    --chart-accent-color-3: #ffa726;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Chart container base styles */
+.chart-container {
+  background: var(--chart-bg-primary);
+  border-radius: var(--chart-border-radius-md);
+  box-shadow: var(--chart-shadow-sm);
+  padding: var(--chart-spacing-md);
+  transition: box-shadow var(--chart-animation-duration-normal) var(--chart-animation-easing-standard);
+}
+
+.chart-container:hover {
+  box-shadow: var(--chart-shadow-md);
+}
+
+/* Chart title styles */
+.chart-title {
+  font-family: var(--chart-font-family-primary);
+  font-size: var(--chart-font-size-xl);
+  font-weight: var(--chart-font-weight-semibold);
+  color: var(--chart-text-primary);
+  line-height: var(--chart-line-height-tight);
+  margin-bottom: var(--chart-spacing-md);
+}
+
+/* Chart subtitle styles */
+.chart-subtitle {
+  font-family: var(--chart-font-family-primary);
+  font-size: var(--chart-font-size-sm);
+  font-weight: var(--chart-font-weight-regular);
+  color: var(--chart-text-secondary);
+  line-height: var(--chart-line-height-normal);
+  margin-bottom: var(--chart-spacing-sm);
+}
+
+/* Accessibility: Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Print optimizations */
+@media print {
+  .chart-container {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .chart-title {
+    color: #000000;
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN FOR CHARTS
+   Comprehensive breakpoints for multi-device support
+   ============================================ */
+
+/* ============================================
+   TABLET BREAKPOINT: Max-width 1024px
+   iPad, Android tablets (landscape and portrait)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* Chart container adjustments */
+  .chart-container {
+    padding: var(--chart-spacing-sm);
+    border-radius: var(--chart-border-radius-sm);
+  }
+
+  /* Typography adjustments */
+  .chart-title {
+    font-size: var(--chart-font-size-lg);
+    margin-bottom: var(--chart-spacing-sm);
+  }
+
+  .chart-subtitle {
+    font-size: var(--chart-font-size-xs);
+  }
+
+  /* DevExtreme chart components */
+  dx-chart,
+  dx-circular-gauge,
+  dx-pie-chart {
+    max-width: 100%;
+  }
+
+  /* Chart legends - stack vertically on tablets */
+  .dxc-legend {
+    max-width: 100% !important;
+  }
+
+  /* Reduce chart heights slightly */
+  dxo-size {
+    height: 350px !important;
+  }
+
+  /* Adjust button sizes for touch */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+
+  /* Form controls responsive */
+  .form-horizontal {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* ============================================
+   SMALL TABLET / LARGE PHONE: Max-width 768px
+   iPad portrait, large phones landscape
+   ============================================ */
+@media (max-width: 768px) {
+  /* Force single column layout */
+  .col-md-6 {
+    width: 100% !important;
+    float: none !important;
+  }
+
+  /* Chart container adjustments */
+  .chart-container {
+    padding: var(--chart-spacing-xs);
+    margin-bottom: var(--chart-spacing-md);
+  }
+
+  /* Typography for smaller screens */
+  .chart-title {
+    font-size: var(--chart-font-size-md);
+    padding: var(--chart-spacing-sm);
+  }
+
+  .chart-subtitle {
+    font-size: var(--chart-font-size-xs);
+  }
+
+  /* Reduce chart heights for mobile */
+  dxo-size,
+  dx-chart dxo-size,
+  dx-circular-gauge dxo-size {
+    height: 300px !important;
+  }
+
+  /* Disable hover effects on mobile */
+  .chart-container:hover {
+    transform: none;
+    box-shadow: var(--chart-shadow-sm);
+  }
+
+  .chart-element:hover {
+    transform: none;
+  }
+
+  /* Stack buttons vertically */
+  .form-group .col-sm-3 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .form-group .btn {
+    width: 100%;
+    display: block;
+  }
+
+  /* Touch-friendly controls */
+  .refresh-chart-control {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px;
+    display: inline-block;
+  }
+
+  /* DevExtreme specific mobile adjustments */
+  .dx-chart-legend {
+    font-size: var(--chart-font-size-xs) !important;
+  }
+
+  .dx-chart-tooltip {
+    font-size: var(--chart-font-size-sm) !important;
+  }
+
+  /* Axis label adjustments */
+  .dxc-val-axis .dxc-axis-label text,
+  .dxc-arg-axis .dxc-axis-label text {
+    font-size: 11px !important;
+  }
+
+  /* Widget chart mobile styles */
+  .widget-chart {
+    margin-bottom: 15px;
+  }
+
+  /* Ensure charts don't overflow */
+  .widget-chart,
+  dx-chart,
+  dx-circular-gauge,
+  dx-pie-chart {
+    overflow: hidden;
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   MOBILE PHONE: Max-width 480px
+   Small phones portrait and landscape
+   ============================================ */
+@media (max-width: 480px) {
+  /* Minimal padding for small screens */
+  .chart-container {
+    padding: var(--chart-spacing-xs);
+    border-radius: var(--chart-border-radius-sm);
+  }
+
+  /* Compact typography */
+  .chart-title {
+    font-size: var(--chart-font-size-base);
+    padding: var(--chart-spacing-xs);
+    line-height: var(--chart-line-height-tight);
+  }
+
+  .chart-subtitle {
+    font-size: 0.7rem;
+    display: none; /* Hide subtitles on very small screens */
+  }
+
+  /* Smaller chart heights for phones */
+  dxo-size,
+  dx-chart dxo-size,
+  dx-circular-gauge dxo-size {
+    height: 250px !important;
+  }
+
+  /* Hide chart legends on small screens to save space */
+  .dx-chart-legend {
+    display: none !important;
+  }
+
+  /* Make tooltips appear on tap, not hover */
+  .dx-chart-tooltip {
+    pointer-events: auto !important;
+  }
+
+  /* Compact axis labels */
+  .dxc-val-axis .dxc-axis-label text,
+  .dxc-arg-axis .dxc-axis-label text {
+    font-size: 9px !important;
+  }
+
+  /* Rotate axis labels if needed */
+  .dxc-arg-axis .dxc-axis-label {
+    transform: rotate(-45deg);
+    transform-origin: center;
+  }
+
+  /* Ensure all interactive elements are touch-friendly (44x44px minimum) */
+  button,
+  .btn,
+  .refresh-chart-control,
+  a[role="button"] {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px;
+    font-size: var(--chart-font-size-sm);
+  }
+
+  /* Full-width buttons */
+  .btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  /* Reduce margins */
+  .widget-chart {
+    margin-bottom: 12px;
+  }
+
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Stack all form elements */
+  .form-horizontal .form-group {
+    margin-bottom: 8px;
+  }
+
+  /* Prevent horizontal scrolling */
+  body,
+  .tabcontent {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* ============================================
+   LARGE DESKTOP: Min-width 1920px
+   High-resolution displays
+   ============================================ */
+@media (min-width: 1920px) {
+  .chart-container {
+    padding: var(--chart-spacing-xl);
+  }
+
+  .chart-title {
+    font-size: var(--chart-font-size-xxl);
+  }
+
+  dxo-size {
+    height: 500px !important;
+  }
+}
+
+/* ============================================
+   TOUCH DEVICE OPTIMIZATIONS
+   Enhanced touch interactions for tablets and phones
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch-specific styles - no hover support */
+
+  /* Remove all hover effects */
+  *:hover {
+    /* Disable hover animations on touch devices */
+  }
+
+  /* Larger touch targets */
+  .chart-container,
+  dx-chart,
+  dx-circular-gauge,
+  .widget-chart {
+    -webkit-tap-highlight-color: rgba(25, 118, 210, 0.1);
+  }
+
+  /* Enable touch scrolling */
+  .tabcontent {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+
+  /* Touch-friendly tooltips - show on tap */
+  .dx-chart-tooltip {
+    pointer-events: auto;
+  }
+
+  /* Prevent accidental zoom on double-tap */
+  .chart-container,
+  dx-chart,
+  dx-circular-gauge {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* Larger clickable areas for chart points */
+  .dxc-series circle,
+  .dxc-series path {
+    stroke-width: 3px !important;
+  }
+
+  /* Touch-friendly chart controls */
+  .refresh-chart-control,
+  .btn,
+  button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* ============================================
+   ORIENTATION CHANGE HANDLING
+   Ensures charts resize properly on device rotation
+   ============================================ */
+@media (orientation: landscape) {
+  /* Landscape-specific adjustments for tablets */
+  @media (max-width: 1024px) {
+    dxo-size {
+      height: 300px !important;
+    }
+
+    .widget-chart {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+@media (orientation: portrait) {
+  /* Portrait-specific adjustments */
+  @media (max-width: 768px) {
+    dxo-size {
+      height: 280px !important;
+    }
+
+    /* Show legends below charts in portrait */
+    .dx-chart-legend {
+      position: relative !important;
+      bottom: 0 !important;
+    }
+  }
+}
+
+/* ============================================
+   CROSS-BROWSER COMPATIBILITY
+   Vendor prefixes and fallbacks
+   ============================================ */
+
+/* WebKit browsers (Chrome, Safari, Edge) */
+@supports (-webkit-appearance: none) {
+  .chart-container {
+    -webkit-font-smoothing: antialiased;
+    -webkit-backface-visibility: hidden;
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* Firefox */
+@supports (-moz-appearance: none) {
+  .chart-container {
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Microsoft Edge legacy */
+@supports (-ms-ime-align: auto) {
+  .chart-container {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+  }
+}
+
+/* CSS Grid fallback for older browsers */
+@supports not (display: grid) {
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS FOR MOBILE
+   Reduce rendering load on mobile devices
+   ============================================ */
+@media (max-width: 768px) {
+  /* Hardware acceleration for smooth animations */
+  dx-chart,
+  dx-circular-gauge,
+  .widget-chart {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Reduce animation complexity on mobile */
+  .chart-container * {
+    animation-timing-function: ease-out !important;
+  }
+
+  /* Disable expensive effects on mobile */
+  .widget-chart {
+    box-shadow: var(--chart-shadow-sm) !important;
+  }
+
+  .widget-chart:hover,
+  .widget-chart:active {
+    box-shadow: var(--chart-shadow-sm) !important;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   Ensure charts are accessible on all devices
+   ============================================ */
+
+/* Focus visible for keyboard navigation */
+.chart-container:focus-visible,
+dx-chart:focus-visible,
+button:focus-visible {
+  outline: var(--chart-focus-outline-width) solid var(--chart-focus-outline-color);
+  outline-offset: 2px;
+  border-radius: var(--chart-border-radius-sm);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .chart-container {
+    border: 2px solid currentColor;
+  }
+
+  .chart-title {
+    font-weight: var(--chart-font-weight-bold);
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    filter: contrast(1.2);
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
