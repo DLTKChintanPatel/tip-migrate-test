@@ -759,7 +759,7 @@ export class DashboardComponent
         const chartType = typeOfChart === "quality"
             ? SupplierChartType.QUALITY
             : SupplierChartType.DELIVERY;
-
+            
         // Get data source based on chart type
         const dataSource = typeOfChart === 'quality'
             ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]
@@ -1152,44 +1152,44 @@ export class DashboardComponent
 
         // Create the onPointClick handler
         const onPointClickHandler = (e) => {
-                e.target.select();
-                self.lastClickedChart = e.model.item;
-                if (!self.lastClickedChart) {
-                    return;
-                }
+            e.target.select();
+            self.lastClickedChart = e.model.item;
+            if (!self.lastClickedChart) {
+                return;
+            }
 
-                self.drilldownTable = {};
+            self.drilldownTable = {};
 
-                let dcdata =
-                    self.allChartsData["chart" + e.model.item.chartId][0];
-                this.dashboardService
-                    .getDrillDownData({
-                        gDashboardConfigWebPk: dcdata.key,
-                    })
-                    .subscribe((data) => {
-                        $log.info("getDrillDownData: ", data);
-                        self.drilldownTable.headerFieldNames = data.headers;
-                        self.drilldownTable.headerDisplayKeys =
-                            data.displayKeys;
-                        self.drilldownTable.tableRecords = data.data;
-                        if (data.queryData) {
-                            let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit =
-                                queryObj.executeBusinessUnit;
-                            self.drilldownTable.moduleName = queryObj.queryType;
-                        }
-                        self.sortDrillDownTable(0);
-                        this.miniChartOptions = this.getBarChartOptions(this.lastClickedChart);
-                        showModal(this.drillDownModal.nativeElement);
-                        let element = document.getElementById("myChart");
-                        let chart = Chart.getInstance(element) as Chart;
-                        let miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
-                        delete miniChartOptions.onPointClick;
-                        chart.option(miniChartOptions);
-                        chart.render({
-                            "force": true
-                        });
+            let dcdata =
+                self.allChartsData["chart" + e.model.item.chartId][0];
+            this.dashboardService
+                .getDrillDownData({
+                    gDashboardConfigWebPk: dcdata.key,
+                })
+                .subscribe((data) => {
+                    $log.info("getDrillDownData: ", data);
+                    self.drilldownTable.headerFieldNames = data.headers;
+                    self.drilldownTable.headerDisplayKeys =
+                        data.displayKeys;
+                    self.drilldownTable.tableRecords = data.data;
+                    if (data.queryData) {
+                        let queryObj = JSON.parse(data.queryData);
+                        self.drilldownTable.executeBusinessUnit =
+                            queryObj.executeBusinessUnit;
+                        self.drilldownTable.moduleName = queryObj.queryType;
+                    }
+                    self.sortDrillDownTable(0);
+                    this.miniChartOptions = this.getBarChartOptions(this.lastClickedChart);
+                    showModal(this.drillDownModal.nativeElement);
+                    let element = document.getElementById("myChart");
+                    let chart = Chart.getInstance(element) as Chart;
+                    let miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
+                    delete miniChartOptions.onPointClick;
+                    chart.option(miniChartOptions);
+                    chart.render({
+                        "force": true
                     });
+                });
         };
 
         // Create enhanced chart options using the configuration factory
@@ -2690,5 +2690,177 @@ export class DashboardComponent
         this.loadActionCountGrid(params).then(() => {
             this.loadApprovalGroupGridData();
         });
+    }
+
+    // ============================================================================
+    // ACCESSIBILITY ENHANCEMENTS - WCAG 2.1 Level AA Compliance
+    // ============================================================================
+
+    /**
+     * Handle keyboard navigation for tabs (Arrow keys, Home, End, Enter, Space)
+     * Implements WCAG 2.1 keyboard navigation pattern for tabs
+     * @param event - Keyboard event
+     * @param currentTabId - Current tab identifier
+     */
+    handleTabKeydown(event: KeyboardEvent, currentTabId: string): void {
+        const tabs = ['dashboardSummary', 'dashboardCharting', 'dashboardNewChart'];
+        const currentIndex = tabs.indexOf(currentTabId);
+        let targetIndex = currentIndex;
+
+        switch (event.key) {
+            case 'ArrowLeft':
+            case 'ArrowUp':
+                event.preventDefault();
+                targetIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
+                break;
+            case 'ArrowRight':
+            case 'ArrowDown':
+                event.preventDefault();
+                targetIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
+                break;
+            case 'Home':
+                event.preventDefault();
+                targetIndex = 0;
+                break;
+            case 'End':
+                event.preventDefault();
+                targetIndex = tabs.length - 1;
+                break;
+            case 'Enter':
+            case ' ':
+                event.preventDefault();
+                // Activate the tab
+                this.activateTab(event, currentTabId);
+                return;
+            default:
+                return;
+        }
+
+        // Focus the target tab
+        const targetTab = document.getElementById(tabs[targetIndex] + 'Link');
+        if (targetTab) {
+            targetTab.focus();
+        }
+    }
+
+    /**
+     * Activate a tab and update ARIA attributes for accessibility
+     * @param event - Event object
+     * @param tabId - Tab identifier to activate
+     */
+    private activateTab(event: any, tabId: string): void {
+        const tabs = ['dashboardSummary', 'dashboardCharting', 'dashboardNewChart'];
+
+        tabs.forEach(tab => {
+            const tabLink = document.getElementById(tab + 'Link');
+            const tabPanel = document.getElementById(tab);
+            const tabLi = document.getElementById(tab + 'Tab');
+
+            if (tab === tabId) {
+                tabLink?.setAttribute('aria-selected', 'true');
+                tabLink?.setAttribute('tabindex', '0');
+                tabLi?.classList.add('active');
+                if (tabPanel) {
+                    tabPanel.style.display = 'block';
+                }
+            } else {
+                tabLink?.setAttribute('aria-selected', 'false');
+                tabLink?.setAttribute('tabindex', '-1');
+                tabLi?.classList.remove('active');
+                if (tabPanel) {
+                    tabPanel.style.display = 'none';
+                }
+            }
+        });
+
+        // Call the appropriate tab opening method
+        if (tabId === 'dashboardCharting') {
+            this.openChartTab(event, tabId);
+        } else if (tabId === 'dashboardNewChart') {
+            this.openNewChartTab(event, tabId);
+        } else {
+            this.openTab(event, tabId);
+        }
+    }
+
+    /**
+     * Handle keyboard activation for custom buttons (Enter and Space keys)
+     * Implements WCAG 2.1 keyboard interaction pattern
+     * @param event - Keyboard event
+     * @param action - Action type ('refresh', 'remove', 'refreshNewChart')
+     * @param data - Associated data for the action
+     */
+    handleButtonKeydown(event: KeyboardEvent, action: string, data?: any): void {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+
+            switch (action) {
+                case 'refresh':
+                    this.getDataForDashboardChart(data);
+                    this.announceToScreenReader('Refreshing chart data');
+                    break;
+                case 'remove':
+                    this.openRemoveChartModal(data);
+                    break;
+                case 'refreshNewChart':
+                    this.refreshNewChartData(data);
+                    this.announceToScreenReader(`Refreshing chart ${data}`);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    /**
+     * Announce message to screen readers using aria-live region
+     * Provides feedback for dynamic content changes
+     * @param message - Message to announce to screen readers
+     */
+    private announceToScreenReader(message: string): void {
+        const announcer = document.getElementById('chartUpdateAnnouncer');
+        if (announcer) {
+            announcer.textContent = message;
+
+            // Clear after announcement to prevent repeated readings
+            setTimeout(() => {
+                announcer.textContent = '';
+            }, 1000);
+        }
+    }
+
+    /**
+     * Ensure keyboard navigation focus indicators are visible
+     * Adds a class to body to show enhanced focus styles
+     */
+    private enableKeyboardNavigationMode(): void {
+        document.body.classList.add('keyboard-navigation-active');
+
+        // Remove on first mouse interaction
+        const removeKeyboardMode = () => {
+            document.body.classList.remove('keyboard-navigation-active');
+        };
+
+        document.addEventListener('mousedown', removeKeyboardMode, { once: true });
+    }
+
+    /**
+     * Focus the first interactive element in a tab panel
+     * Improves keyboard navigation experience
+     * @param tabId - Tab panel identifier
+     */
+    private focusFirstInteractive(tabId: string): void {
+        const tabPanel = document.getElementById(tabId);
+        if (tabPanel) {
+            const firstInteractive = tabPanel.querySelector(
+                'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            ) as HTMLElement;
+
+            if (firstInteractive) {
+                setTimeout(() => {
+                    firstInteractive.focus();
+                }, 100);
+            }
+        }
     }
 }
