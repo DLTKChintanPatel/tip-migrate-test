@@ -59,7 +59,14 @@ import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/g
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
-import { createGaugeOptions, validateGaugeData } from "./config/gauge-chart-defaults.config";
+import {
+    SupplierChartType,
+    getQualityChartDefaults,
+    getDeliveryChartDefaults,
+    getChartBindingOptions,
+    handleChartPointClick,
+} from "./config/supplier-chart-defaults.config";
+import { createGaugeOptions } from "./config/gauge-chart-defaults.config";
 import { ChartConfigFactory } from "./utils/chart-config.factory";
 import { transformToChartData, transformToMultiSeriesData } from "./utils/chart-data.transformer";
 import { createTooltipFormatter, formatNumber } from "./utils/chart-formatter.util";
@@ -748,59 +755,32 @@ export class DashboardComponent
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
-        let chartTitle =
-            typeOfChart == "quality"
-                ? "Quality Performance"
-                : "Delivery Performance";
-        let supNumName = item.supplierName
-            ? item.supplier + " - " + item.supplierName
-            : item.supplier;
-        let caption = item.siteCode
-            ? item.siteCode + " - " + supNumName
-            : supNumName;
-        let fieldName =
-            typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
-        let barChartOptions = {
-            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
-            bindingOptions: {
-                dataSource:
-                    typeOfChart == "quality"
-                        ? "supplierPerformanceQualityChartDataSource.chart" +
-                        chartId
-                        : "supplierPerformanceDeliveryChartDataSource.chart" +
-                        chartId,
-            },
-            commonSeriesSettings: {
-                argumentField: "label",
-                type: "line",
-                hoverMode: "allArgumentPoints",
-                selectionMode: "allArgumentPoints",
-                label: {
-                    visible: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: 0,
-                    },
-                },
-            },
-            series: [{ valueField: fieldName, name: caption }],
-            title: chartTitle,
-            legend: {
-                verticalAlignment: "bottom",
-                horizontalAlignment: "center",
-            },
-            export: {
-                enabled: false,
-            },
-            valueAxis: {
-                showZero: true,
-            },
-            onPointClick: function (e) {
-                e.target.select();
-            },
+        // Determine chart type using enum
+        const chartType = typeOfChart === "quality"
+            ? SupplierChartType.QUALITY
+            : SupplierChartType.DELIVERY;
             
+        // Get data source based on chart type
+        const dataSource = typeOfChart === 'quality'
+            ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]
+            : this.supplierPerformanceDeliveryChartDataSource['chart' + chartId];
+
+        // Get enhanced chart defaults from supplier configuration
+        const baseChartOptions = typeOfChart === "quality"
+            ? getQualityChartDefaults(chartId, item, dataSource)
+            : getDeliveryChartDefaults(chartId, item, dataSource);
+
+        // Add binding options for Angular data binding
+        const bindingOptions = getChartBindingOptions(chartId, chartType);
+
+        // Merge base options with binding options and event handlers
+        const enhancedChartOptions = {
+            ...baseChartOptions,
+            bindingOptions: bindingOptions,
+            onPointClick: handleChartPointClick,
         };
-        return barChartOptions;
+
+        return enhancedChartOptions;
     }
 
     testNC() {
@@ -2322,6 +2302,7 @@ export class DashboardComponent
 
     /**
      * Chart 1: Performance Overview - Bar Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart1Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2348,11 +2329,30 @@ export class DashboardComponent
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 1);
 
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = false;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
+
         return enhanced;
     }
 
     /**
      * Chart 2: Trend Analysis - Line Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart2Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2378,11 +2378,30 @@ export class DashboardComponent
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 2);
 
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = false;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
+
         return enhanced;
     }
 
     /**
      * Chart 3: Status Distribution - Stacked Bar Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart3Options(data: any[]) {
         const chartData = transformToMultiSeriesData(data, 'status', 'category', 'count');
@@ -2397,6 +2416,24 @@ export class DashboardComponent
 
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 3);
+
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = true;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
 
         return enhanced;
     }
@@ -2421,6 +2458,7 @@ export class DashboardComponent
 
     /**
      * Chart 5: Workload Distribution - Pie Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart5Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2447,6 +2485,23 @@ export class DashboardComponent
 
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 5);
+
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: true
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
 
         return enhanced;
     }
