@@ -326,18 +326,20 @@
 
         <div id="dashboardNewChart" class="tabcontent white-bk" style="display: none;">
             <br>
-            <div class="form-horizontal" style="width: 800px;">
+            <div class="form-horizontal" style="max-width: 100%; width: 100%;">
                 <div class="form-group">
-                    <div class="col-sm-3">
+                    <div class="col-sm-3 col-xs-12">
                         <button id='dashboardNewChartRefreshBtn' class="btn btn-primary ng-binding"
-                            (click)="refreshNewChartTab();" [disabled]="newTabChartLoading">
+                            (click)="refreshNewChartTab();" [disabled]="newTabChartLoading"
+                            style="touch-action: manipulation;">
                             <i class="fa fa-refresh" [ngClass]="{'fa-spin': newTabChartLoading}"></i>
                             {{vari[0].REFRESH_QUERIES}}
                         </button>
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-sm-3 col-xs-12">
                         <button id='dashboardNewChartExportBtn' class="btn btn-primary ng-binding"
-                            (click)="exportNewChartTab();">
+                            (click)="exportNewChartTab();"
+                            style="touch-action: manipulation;">
                             <i class="fa fa-download"></i>
                             {{vari[0].EXPORT}}
                         </button>
@@ -361,8 +363,9 @@
             <div *ngIf="!newTabChartLoading && !newTabChartError">
                 <div class="row margin-betn-divs">
                     <!-- Chart 1: Performance Overview -->
-                    <div class="col-md-6" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(1)">
-                        <a (click)="refreshNewChartData(1);" class="refresh-chart-control">
+                    <div class="col-md-6 col-sm-12 col-xs-12" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(1)">
+                        <a (click)="refreshNewChartData(1);" class="refresh-chart-control"
+                           style="touch-action: manipulation; cursor: pointer;">
                             <icon class="fa fa-refresh"></icon>
                         </a>
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
@@ -380,6 +383,7 @@
                                 [export]="newTabChartOptionsMap.get(1).export"
                                 [tooltip]="newTabChartOptionsMap.get(1).tooltip"
                                 [title]="newTabChartOptionsMap.get(1).title"
+                                [adaptiveLayout]="{ width: 0, height: 0, keepLabels: false }"
                                 (onPointClick)="newTabChartOptionsMap.get(1).onPointClick($event)">
                                 <dxo-size [height]="400"></dxo-size>
                             </dx-chart>
@@ -387,8 +391,9 @@
                     </div>
 
                     <!-- Chart 2: Trend Analysis -->
-                    <div class="col-md-6" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(2)">
-                        <a (click)="refreshNewChartData(2);" class="refresh-chart-control">
+                    <div class="col-md-6 col-sm-12 col-xs-12" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(2)">
+                        <a (click)="refreshNewChartData(2);" class="refresh-chart-control"
+                           style="touch-action: manipulation; cursor: pointer;">
                             <icon class="fa fa-refresh"></icon>
                         </a>
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
@@ -406,6 +411,7 @@
                                 [export]="newTabChartOptionsMap.get(2).export"
                                 [tooltip]="newTabChartOptionsMap.get(2).tooltip"
                                 [title]="newTabChartOptionsMap.get(2).title"
+                                [adaptiveLayout]="{ width: 0, height: 0, keepLabels: false }"
                                 (onPointClick)="newTabChartOptionsMap.get(2).onPointClick($event)">
                                 <dxo-size [height]="400"></dxo-size>
                             </dx-chart>
@@ -415,8 +421,9 @@
 
                 <div class="row margin-betn-divs">
                     <!-- Chart 3: Status Distribution -->
-                    <div class="col-md-6" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(3)">
-                        <a (click)="refreshNewChartData(3);" class="refresh-chart-control">
+                    <div class="col-md-6 col-sm-12 col-xs-12" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(3)">
+                        <a (click)="refreshNewChartData(3);" class="refresh-chart-control"
+                           style="touch-action: manipulation; cursor: pointer;">
                             <icon class="fa fa-refresh"></icon>
                         </a>
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
@@ -434,6 +441,7 @@
                                 [export]="newTabChartOptionsMap.get(3).export"
                                 [tooltip]="newTabChartOptionsMap.get(3).tooltip"
                                 [title]="newTabChartOptionsMap.get(3).title"
+                                [adaptiveLayout]="{ width: 0, height: 0, keepLabels: false }"
                                 (onPointClick)="newTabChartOptionsMap.get(3).onPointClick($event)">
                                 <dxo-size [height]="400"></dxo-size>
                             </dx-chart>
@@ -441,8 +449,9 @@
                     </div>
 
                     <!-- Chart 4: Completion Rate Gauge -->
-                    <div class="col-md-6" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(4)">
-                        <a (click)="refreshNewChartData(4);" class="refresh-chart-control">
+                    <div class="col-md-6 col-sm-12 col-xs-12" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(4)">
+                        <a (click)="refreshNewChartData(4);" class="refresh-chart-control"
+                           style="touch-action: manipulation; cursor: pointer;">
                             <icon class="fa fa-refresh"></icon>
                         </a>
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
@@ -465,8 +474,9 @@
 
                 <div class="row margin-betn-divs">
                     <!-- Chart 5: Workload Distribution -->
-                    <div class="col-md-6" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(5)">
-                        <a (click)="refreshNewChartData(5);" class="refresh-chart-control">
+                    <div class="col-md-6 col-sm-12 col-xs-12" style="margin-top:20px;" *ngIf="newTabChartOptionsMap.get(5)">
+                        <a (click)="refreshNewChartData(5);" class="refresh-chart-control"
+                           style="touch-action: manipulation; cursor: pointer;">
                             <icon class="fa fa-refresh"></icon>
                         </a>
                         <div class="widget widget-chart white-bg padding-0 red-border-top">
@@ -484,6 +494,7 @@
                                 [export]="newTabChartOptionsMap.get(5).export"
                                 [tooltip]="newTabChartOptionsMap.get(5).tooltip"
                                 [title]="newTabChartOptionsMap.get(5).title"
+                                [adaptiveLayout]="{ width: 0, height: 0, keepLabels: false }"
                                 (onPointClick)="newTabChartOptionsMap.get(5).onPointClick($event)">
                                 <dxo-size [height]="400"></dxo-size>
                             </dx-chart>
