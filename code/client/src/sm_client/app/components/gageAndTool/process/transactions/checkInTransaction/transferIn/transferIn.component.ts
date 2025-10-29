@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
   ],
     
 })
-export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class CheckInTransactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
     @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(element: StockRoomFindFormComponent) {

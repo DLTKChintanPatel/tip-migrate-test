@@ -43,8 +43,8 @@ import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/commo
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MaintenanceDetailsComponent } from 'src/sm_client/app/components/gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-in-trnasaction',
@@ -53,11 +53,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         RouterModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        AssetNumberFindFormComponent
-    ],    
+        AssetNumberFindFormComponent,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent,
+        MaintenanceDetailsComponent
+    ],
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
