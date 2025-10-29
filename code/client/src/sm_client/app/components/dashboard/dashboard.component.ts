@@ -66,6 +66,10 @@ import {
     getChartBindingOptions,
     handleChartPointClick,
 } from "./config/supplier-chart-defaults.config";
+import { createGaugeOptions } from "./config/gauge-chart-defaults.config";
+import { ChartConfigFactory } from "./utils/chart-config.factory";
+import { transformToChartData, transformToMultiSeriesData } from "./utils/chart-data.transformer";
+import { createTooltipFormatter, formatNumber } from "./utils/chart-formatter.util";
 
 @Component({
     selector: "dashboard",
