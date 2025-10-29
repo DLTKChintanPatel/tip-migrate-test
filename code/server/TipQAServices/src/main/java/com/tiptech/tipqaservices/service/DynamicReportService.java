@@ -37,6 +37,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Service(value = "DynamicReportService")
 public class DynamicReportService {
 
@@ -136,7 +138,7 @@ public class DynamicReportService {
 
             for (Element cell : cells) {
                 int colspan = 1;
-                if (cell.hasAttr("colspan")) {
+                if (cell.hasAttr("colspan") && !isNullorEmpty(cell.attr("colspan"))) {
                     try {
                         colspan = Integer.parseInt(cell.attr("colspan"));
                     } catch (NumberFormatException e) {
