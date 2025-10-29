@@ -30,7 +30,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        GridComponent,
+        TipDateFieldModule,
+        GridComponent,
         FormsModule
     ]
 })
@@ -150,7 +151,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     cancelChanges() {
         this.domain.newRecord = false;
-        this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+        this.navigate([this.tipSharedService.stateInfoService.getCurrentState()], {});
     }
 
     removeNewRow() {
@@ -506,7 +507,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
-                                    this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                    this.navigate([this.goingToStateWithoutSaving], {});
                                 }
                             });
                         return false;

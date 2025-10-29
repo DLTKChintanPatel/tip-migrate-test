@@ -21,12 +21,12 @@ import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtM
 import { CategoryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'asset-repair-query',
@@ -34,11 +34,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
+    TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryComponent,
     LoginIdFindFormComponent,
     WorkOrderFindFormComponent,
@@ -96,19 +96,19 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.loginIdFindFormComponent.showFindForm();
     }
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
-        this.domain.userData.loginid = rowData[0].loginId;
+        this.domain.queryData.loginid = rowData[0].loginId;
     }
     openWorkOrderFindForm() {
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.domain.userData.workOrder = rowData.workOrder;
+        this.domain.queryData.workOrder = rowData.workOrder;
     }
     openCategoryCodeFindForm() {
         this.categoryFindFormComponent.showFindForm("CA");
     }
     categoryCodeFindFormGridClickOK(rowData) {
-        this.domain.userData.categoryCode = rowData[0].category;
+        this.domain.queryData.categoryCode = rowData[0].category;
     }
 
     openPoNumberFindForm() {
@@ -116,7 +116,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     }
 
     poNumberFindFormGridClickOK(rows: PoNumberFindFormEvent) {
-        this.domain.userData.purchaseOrder = rows[0].poNumber;
+        this.domain.queryData.purchaseOrder = rows[0].poNumber;
     }
 
     openToolNumberFindForm(fieldName: string) {
@@ -131,12 +131,12 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        this.domain.userData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
+        this.domain.queryData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
     }
 
     assetNumberChange() {
-        if(this.assetNumber !== this.domain.userData.toolNum) {
-            this.assetNumber = this.domain.userData.toolNum;
+        if(this.assetNumber !== this.domain.queryData.toolNum) {
+            this.assetNumber = this.domain.queryData.toolNum;
             this.assetNumberChanged = true;
         } else {
             this.assetNumberChanged = false;
@@ -145,9 +145,9 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
 
     validateAssetNumber() {
         this.assetNumberChange();
-        if (this.domain.userData.toolNum && this.assetNumberChanged) {
+        if (this.domain.queryData.toolNum && this.assetNumberChanged) {
             let params : GtMasterRequestDTO = {
-                "toolNum":      this.domain.userData.toolNum,
+                "toolNum":      this.domain.queryData.toolNum,
                 "businessUnit": this.userData.businessUnit,
                 "RStatus":      "A"
             };
@@ -182,31 +182,31 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
 
     queryData() {
         console.log( 'queryData' );
-        if (this.domain.userData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
+        if (this.domain.queryData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
-        let repairStartDate = dateToFrmtDate(this.domain.userData.repairStartDate);
-        let repairEndDate = dateToFrmtDate(this.domain.userData.repairEndDate);
+        let repairStartDate = dateToFrmtDate(this.domain.queryData.repairStartDate);
+        let repairEndDate = dateToFrmtDate(this.domain.queryData.repairEndDate);
         let params : AssetRepairRequestDTO = {
-            "toolNum":         this.domain.userData.toolNum,
-            "workOrder":       this.domain.userData.workOrder,
+            "toolNum":         this.domain.queryData.toolNum,
+            "workOrder":       this.domain.queryData.workOrder,
             "repairStartDate": repairStartDate,
-            "repairHrs":       this.domain.userData.repairHrs,
+            "repairHrs":       this.domain.queryData.repairHrs,
             "repairEndDate":   repairEndDate,
-            "repairCost":      this.domain.userData.repairCost,
-            "repairCode":      this.domain.userData.repairCode,
-            "loginid":         this.domain.userData.loginid,
-            "ncsn":            this.domain.userData.ncsn,
-            "repairedBy":      this.domain.userData.repairedBy,
+            "repairCost":      this.domain.queryData.repairCost,
+            "repairCode":      this.domain.queryData.repairCode,
+            "loginid":         this.domain.queryData.loginid,
+            "ncsn":            this.domain.queryData.ncsn,
+            "repairedBy":      this.domain.queryData.repairedBy,
             "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
                 ? this.userData.gtData.gtype : null,
-            "categoryCode":     this.domain.userData.categoryCode,
-            "purchaseOrder":    this.domain.userData.purchaseOrder,
-            "replaceByToolNum": this.domain.userData.replaceByToolNum,
-            "RStatus":          this.domain.userData.active == true ? "A" : "I",
+            "categoryCode":     this.domain.queryData.categoryCode,
+            "purchaseOrder":    this.domain.queryData.purchaseOrder,
+            "replaceByToolNum": this.domain.queryData.replaceByToolNum,
+            "RStatus":          this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "ncRequired":       this.domain.userData.ncRequired ==  true ? 'T' : this.domain.userData.ncRequired == false ? 'F' : null,
-            "replaceAction":    this.domain.userData.replaceAction == true ? 'T' : this.domain.userData.replaceAction == false ? 'F' : null            
+            "ncRequired":       this.domain.queryData.ncRequired ==  true ? 'T' : this.domain.queryData.ncRequired == false ? 'F' : null,
+            "replaceAction":    this.domain.queryData.replaceAction == true ? 'T' : this.domain.queryData.replaceAction == false ? 'F' : null            
         };
         this.assetRepairQueryService.getAssetRepairList( params )
             .subscribe( data => {

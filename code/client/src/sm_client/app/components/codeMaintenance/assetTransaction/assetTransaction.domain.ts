@@ -33,7 +33,6 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
         this.mapSource = new DataSource({});
         this.active = true;
         this.queryData = {};
-        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -76,7 +75,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.queryData.businessUnit !== userData.businessUnit)
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
 }

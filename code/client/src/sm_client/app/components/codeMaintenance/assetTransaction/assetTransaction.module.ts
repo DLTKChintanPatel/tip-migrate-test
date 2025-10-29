@@ -10,10 +10,8 @@ import { RouterModule } from "@angular/router";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
-import { AssetTransactionFormViewModule } from "./assetTransactionFormView/assetTransactionFormView.module";
-import { AssetTransactionGridviewModule } from "./assetTransactionGridview/assetTransactionGridview.module";
 import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransactionQuery.module';
 
 @NgModule({
@@ -24,8 +22,6 @@ import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransa
         FindFormModule,
         //child modules
         AssetTransactionQueryModule,
-        AssetTransactionGridviewModule,
-        AssetTransactionFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
