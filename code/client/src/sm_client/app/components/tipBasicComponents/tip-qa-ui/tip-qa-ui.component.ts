@@ -45,7 +45,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         if (this.element) {
             this.previousElementValue = this.getElementCurrentValue();
             this.previousReadOnlyState = this.element.isReadOnly;
-            this.previousAttachmentBarComponent = this.element.attachmentBarComponent;
+            this.previousAttachmentBarComponent = this.element.attachmentBarComponent?.coreComponent?.attachments?.length;
             this.cdr.markForCheck();
         }
     }
@@ -55,14 +55,14 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         this.element.attachmentBarComponent = this.attachmentBarComponent;
         this.previousElementValue = this.getElementCurrentValue();
         this.previousReadOnlyState = this.element.isReadOnly;
-        this.previousAttachmentBarComponent = this.element.attachmentBarComponent;
+        this.previousAttachmentBarComponent = this.element.attachmentBarComponent?.coreComponent?.attachments?.length;
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['element']) {
             this.previousElementValue = this.getElementCurrentValue();
             this.previousReadOnlyState = this.element?.isReadOnly;
-            this.previousAttachmentBarComponent = this.element?.attachmentBarComponent;
+            this.previousAttachmentBarComponent = this.element?.attachmentBarComponent?.coreComponent?.attachments?.length;
             this.cdr.markForCheck();
         }
     }
@@ -70,7 +70,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     ngDoCheck(): void {
         const currentValue = this.getElementCurrentValue();
         const currentReadOnly = this.element?.isReadOnly;
-        const currentAttachmentBarComponent = this.element?.attachmentBarComponent;
+        const currentAttachmentBarComponent = this.element?.attachmentBarComponent?.coreComponent?.attachments?.length;
         if (currentValue !== this.previousElementValue || currentReadOnly !== this.previousReadOnlyState || currentAttachmentBarComponent !== this.previousAttachmentBarComponent) {
             this.previousElementValue = currentValue;
             this.previousReadOnlyState = currentReadOnly;
