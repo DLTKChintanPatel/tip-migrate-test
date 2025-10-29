@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-    mods by: Development
+    mods by: Wasim Shaikh
        date: 10/14/2025
-   versions: 10.19.6
+   versions: 10.20
       issue: BUG-2499125
        desc: Add tsQualitativeAnalysis to AC_MENU_WEB for Menu Item Access support in Supplier Master module
 */
