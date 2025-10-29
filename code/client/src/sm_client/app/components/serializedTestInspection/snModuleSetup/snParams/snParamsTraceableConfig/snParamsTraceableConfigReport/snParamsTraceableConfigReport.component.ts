@@ -56,9 +56,12 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
     saveGridState() {
         let dataGrid = this.dataGrid.getGridInstance();
-        this.dataChanged();
-        dataGrid.refresh();
-        this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+        dataGrid.saveEditData().then(() => {
+            this.dataChanged();
+            dataGrid.refresh().then(() => {
+                this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+            });
+        });
     }
 
     getListGridConfigs() {
@@ -88,9 +91,9 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
             if (e.name === "columns") {
                 if (this.firstLoad) {
                     this.firstLoad = false;
-                    return;
                 }
-                if (e.previousValue != null) {
+                if ((e.previousValue == true && e.value == false) 
+                || (e.previousValue == false && e.value == true) ) {
                     this.saveGridState();
                 }
             }
