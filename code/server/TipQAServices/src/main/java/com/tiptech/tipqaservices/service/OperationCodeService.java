@@ -226,11 +226,11 @@ public class OperationCodeService {
                                                 steps.getRoutingSequenceId(),
                                                 request.getOperationRecord().getPlanNumber(),
                                                 request.getOperationRecord().getPlanRevision(),
-                                                steps.getMrpRouteRev(),
+                                                steps.getRoutingRevision(),
                                                 steps.getAlternate());
                                         if(routeCode != null &&
                                            "A".equals(routeCode.getRStatus()) &&
-                                           steps.getRouteRev() == routeCode.getRouteRev()) {
+                                           steps.getAuditTrailRevision() == routeCode.getAuditTrailRevision()) {
                                             if(concatenatedRouteCode == ""){
                                                 concatenatedRouteCode += steps.getRouteCode();
                                             } else {

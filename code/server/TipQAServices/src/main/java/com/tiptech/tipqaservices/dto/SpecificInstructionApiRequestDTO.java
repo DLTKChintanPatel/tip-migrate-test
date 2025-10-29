@@ -16,7 +16,7 @@ public class SpecificInstructionApiRequestDTO {
     private Long stepOrderSub;
     private String partRevision;
     private Long routeNumber;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String alternate;
     private long changeEventNum;
     private long planNumber;
@@ -106,12 +106,13 @@ public class SpecificInstructionApiRequestDTO {
         this.routeNumber = routeNumber;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

@@ -30,12 +30,13 @@ export interface GWorkOrders extends DomainBase {
     fracasIdentifier?: string;
     actualCost?: number;
     workSupervisor?: string;
-    mrpRouteRev?: string;
-    woRoutingTemplate?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
+    workOrderTemplateUsed?: string;  // TFS-2506375: Renamed from woRoutingTemplate
     woRoutingTemplateRev?: number;
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
-    routeRev?: number;
+    //routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev
     routingFromHost?: string;
     acctClassCode?: string;
     totalIncurredCost?: number;

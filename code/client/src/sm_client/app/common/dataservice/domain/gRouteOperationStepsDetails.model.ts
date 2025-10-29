@@ -23,7 +23,7 @@ export interface GRouteOperationStepsDetails extends BaseInterface {
     deptCode?: string;
     workCenter?: string;
     priorityOverrideType?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     alternate?: string;
     alternateGrp?: number;
     isWas?: string;

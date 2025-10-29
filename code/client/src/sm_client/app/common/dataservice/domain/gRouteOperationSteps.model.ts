@@ -4,7 +4,7 @@ export interface GRouteOperationSteps extends DomainBase {
     routeCode?: string;
     operationCode?: string;
     stepOrder?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;
     altOperation?: string;
     operationHours?: number;
     businessUnit?: string;
@@ -33,7 +33,7 @@ export interface GRouteOperationSteps extends DomainBase {
     opcodeRevision?: number;
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     alternate?: string;
     alternateGrp?: number;
     operator?: string;

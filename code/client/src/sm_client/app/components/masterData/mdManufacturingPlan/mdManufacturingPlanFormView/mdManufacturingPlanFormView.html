@@ -59,8 +59,8 @@
                         <label class="wrap-lablel" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
                         <span class="required">*</span>
                         <input id="partRevisionMfg" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partRevision"
-                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()" capitalize="true" maxlength="20"
-                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:2')" >
+                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="onPartRevisionChange()" capitalize="true" maxlength="20"
+                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:2')" ><!-- TFS-2506384: calls onPartRevisionChange() to auto-populate Routing Revision for DELTEK -->
                     </div>
                 </div>
                 <div class="row">
