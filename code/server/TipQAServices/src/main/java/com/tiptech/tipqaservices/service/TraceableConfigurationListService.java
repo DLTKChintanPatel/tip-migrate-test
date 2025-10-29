@@ -4381,7 +4381,7 @@ public class TraceableConfigurationListService {
     public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
             List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
-        List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
+        List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request, printableList);
         if(!ListUtils.isListNullOrEmpty(request.getTraceableIndenturedTreeView())) {
             List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
             String fileName = request.getUpperLevelRecord().getUlPartNumber();
@@ -4399,7 +4399,7 @@ public class TraceableConfigurationListService {
     }
 
 
-    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) throws IOException {
+    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request, List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         List<CSVField> headers = new ArrayList();
         //set csv based on snsetup
         headers = getSnSetupHeadersForTraceableConfigurationCSV(request.getBusinessUnit());
@@ -4418,6 +4418,26 @@ public class TraceableConfigurationListService {
                 headers.add(new CSVField(String.valueOf(customElement.getElementId()), customElement.getLabel()));
             }
         }
+
+        // Check if there are any nonconformance rows in the printableList - if not, remove NC drawing columns
+        boolean hasNonconformanceRows = false;
+        if (!ListUtils.isListNullOrEmpty(printableList)) {
+            for (Pair<TraceableIndenturedTreeView, String> printableItem : printableList) {
+                if (printableItem.getLeft() != null && !isNullorEmpty(printableItem.getLeft().getNcnumber())) {
+                    hasNonconformanceRows = true;
+                    break;
+                }
+            }
+        }
+
+        // Remove NC drawing columns if there are no nonconformance rows
+        if (!hasNonconformanceRows) {
+            headers.removeIf(header ->
+                "ncDrawNum".equals(header.getFieldName()) ||
+                "ncDrawRev".equals(header.getFieldName())
+            );
+        }
+
         return headers;
     }
 
@@ -4453,8 +4473,8 @@ public class TraceableConfigurationListService {
         entries.put( "ncnumber", "NCNUMBER");
         entries.put( "ncStatus", "NC_STATUS");
         entries.put( "dateNcClosed", "DATE_NC_CLOSED");
-        entries.put( "ncDrawNum", "NC_DRAW_NUM");
-        entries.put( "ncDrawRev", "NC_DRAW_REV");
+        entries.put( "ncDrawNum", "NC_DRAWING_NUMBER");
+        entries.put( "ncDrawRev", "NC_DRAWING_REVISION");
         entries.put( "externallyManaged", "EXTERNALLY_MANAGED");
         entries.put( "partCriticality", "PART_CRITICALITY_CODE");
         entries.put( "systemVersion", "SYSTEM_VERSION");
