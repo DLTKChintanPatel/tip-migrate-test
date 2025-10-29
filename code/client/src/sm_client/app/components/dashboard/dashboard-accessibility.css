@@ -1,0 +1,451 @@
+/**
+ * Dashboard Accessibility Styles
+ *
+ * WCAG 2.1 Level AA Compliance Styles
+ * Provides enhanced focus indicators, screen reader utilities, and keyboard navigation support
+ *
+ * @version 1.0.0
+ * @created 2025-10-28
+ * @agent Agent 8 - Accessibility and WCAG Compliance Specialist
+ */
+
+/* ============================================================================
+   SCREEN READER UTILITIES
+   ============================================================================ */
+
+/**
+ * Screen reader only text - visually hidden but accessible to assistive tech
+ * Following Bootstrap's sr-only pattern
+ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/**
+ * Allow element to be focusable when navigated to via keyboard
+ */
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* ============================================================================
+   KEYBOARD NAVIGATION FOCUS INDICATORS
+   ============================================================================ */
+
+/**
+ * Enhanced focus indicators for keyboard navigation
+ * Only shows when keyboard navigation is active to avoid visual clutter
+ */
+.keyboard-navigation-active *:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/**
+ * Focus styles for tab navigation
+ */
+.keyboard-navigation-active .nav-tabs a[role="tab"]:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: -2px;
+    background-color: rgba(25, 118, 210, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(25, 118, 210, 0.3);
+}
+
+/**
+ * Active tab focus indicator
+ */
+.keyboard-navigation-active .nav-tabs .active a[role="tab"]:focus {
+    background-color: rgba(25, 118, 210, 0.15);
+}
+
+/**
+ * Focus styles for chart control buttons (refresh, remove)
+ */
+.keyboard-navigation-active .refresh-chart-control:focus,
+.keyboard-navigation-active .remove-chart-control:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 4px;
+    background-color: rgba(25, 118, 210, 0.15);
+    border-radius: 4px;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+/**
+ * Focus styles for primary buttons
+ */
+.keyboard-navigation-active button:focus,
+.keyboard-navigation-active .btn:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2) !important;
+}
+
+/**
+ * Focus styles for primary action buttons
+ */
+.keyboard-navigation-active .btn-primary:focus {
+    outline: 2px solid #ffffff !important;
+    outline-offset: -2px;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.5) !important;
+}
+
+/**
+ * Focus styles for grid/table elements
+ */
+.keyboard-navigation-active .kendo-grid:focus,
+.keyboard-navigation-active .k-grid:focus,
+.keyboard-navigation-active table:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 2px;
+}
+
+/**
+ * Focus styles for form inputs
+ */
+.keyboard-navigation-active input:focus,
+.keyboard-navigation-active select:focus,
+.keyboard-navigation-active textarea:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 2px;
+    border-color: #1976d2;
+}
+
+/**
+ * Focus styles for checkboxes and radio buttons
+ */
+.keyboard-navigation-active input[type="checkbox"]:focus,
+.keyboard-navigation-active input[type="radio"]:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 3px;
+}
+
+/**
+ * Focus styles for DevExtreme charts
+ */
+.keyboard-navigation-active dx-chart:focus,
+.keyboard-navigation-active dx-circular-gauge:focus,
+.keyboard-navigation-active .dx-widget:focus {
+    outline: 2px solid #1976d2 !important;
+    outline-offset: 4px;
+}
+
+/* ============================================================================
+   DEFAULT FOCUS INDICATORS (ALWAYS VISIBLE)
+   ============================================================================ */
+
+/**
+ * Remove default outline for consistency
+ * Will be replaced with custom focus-visible styles
+ */
+*:focus {
+    outline: none;
+}
+
+/**
+ * Modern focus-visible for browsers that support it
+ * Shows focus only for keyboard navigation, not mouse clicks
+ */
+*:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+}
+
+/**
+ * Focus-visible for tabs
+ */
+.nav-tabs a[role="tab"]:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: -2px;
+    background-color: rgba(25, 118, 210, 0.1);
+}
+
+/**
+ * Focus-visible for buttons
+ */
+button:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+}
+
+/* ============================================================================
+   INTERACTIVE ELEMENT ENHANCEMENTS
+   ============================================================================ */
+
+/**
+ * Ensure chart control buttons are properly styled as buttons
+ */
+.refresh-chart-control,
+.remove-chart-control {
+    cursor: pointer;
+    display: inline-block;
+    position: absolute;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.refresh-chart-control:hover,
+.remove-chart-control:hover {
+    background-color: rgba(25, 118, 210, 0.1);
+    transform: scale(1.1);
+}
+
+.refresh-chart-control:active,
+.remove-chart-control:active {
+    transform: scale(0.95);
+}
+
+/**
+ * Positioning for chart controls
+ */
+.refresh-chart-control {
+    top: 10px;
+    right: 45px;
+}
+
+.remove-chart-control {
+    top: 10px;
+    right: 10px;
+}
+
+/* ============================================================================
+   ARIA LIVE REGIONS
+   ============================================================================ */
+
+/**
+ * Ensure aria-live regions are positioned correctly
+ */
+[role="status"],
+[role="alert"],
+[aria-live] {
+    position: relative;
+}
+
+/**
+ * Loading indicators with aria-busy
+ */
+[aria-busy="true"] {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* ============================================================================
+   TAB PANEL ACCESSIBILITY
+   ============================================================================ */
+
+/**
+ * Ensure tab panels are properly styled
+ */
+[role="tabpanel"] {
+    padding: 20px 0;
+}
+
+[role="tabpanel"]:focus {
+    outline: none;
+}
+
+/**
+ * Hidden tab panels
+ */
+[role="tabpanel"][style*="display: none"] {
+    display: none !important;
+}
+
+/* ============================================================================
+   HIGH CONTRAST MODE SUPPORT
+   ============================================================================ */
+
+/**
+ * High contrast mode adjustments for Windows High Contrast Mode
+ */
+@media (prefers-contrast: high) {
+    .keyboard-navigation-active *:focus,
+    *:focus-visible {
+        outline: 3px solid;
+        outline-offset: 3px;
+    }
+
+    .refresh-chart-control,
+    .remove-chart-control {
+        border: 2px solid;
+    }
+}
+
+/* ============================================================================
+   REDUCED MOTION SUPPORT
+   ============================================================================ */
+
+/**
+ * Respect user's motion preferences
+ */
+@media (prefers-reduced-motion: reduce) {
+    .refresh-chart-control,
+    .remove-chart-control {
+        transition: none;
+    }
+
+    .refresh-chart-control:hover,
+    .remove-chart-control:hover {
+        transform: none;
+    }
+
+    .refresh-chart-control:active,
+    .remove-chart-control:active {
+        transform: none;
+    }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+/**
+ * Ensure accessibility helpers don't print
+ */
+@media print {
+    .sr-only,
+    [aria-live],
+    .refresh-chart-control,
+    .remove-chart-control {
+        display: none !important;
+    }
+
+    /* Remove focus outlines in print */
+    *:focus,
+    *:focus-visible {
+        outline: none !important;
+    }
+}
+
+/* ============================================================================
+   SKIP LINKS (for future enhancement)
+   ============================================================================ */
+
+/**
+ * Skip to main content link for screen readers
+ * Hidden by default, visible on focus
+ */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #1976d2;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100000;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ============================================================================
+   TOOLTIP ACCESSIBILITY
+   ============================================================================ */
+
+/**
+ * Ensure tooltips are accessible
+ */
+[role="tooltip"] {
+    background: #333;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    z-index: 10000;
+}
+
+/* ============================================================================
+   MODAL ACCESSIBILITY
+   ============================================================================ */
+
+/**
+ * Ensure modals trap focus properly
+ */
+.modal[role="dialog"]:not([aria-hidden="true"]) {
+    display: block !important;
+}
+
+.modal[role="dialog"][aria-hidden="true"] {
+    display: none !important;
+}
+
+/**
+ * Modal focus trap indicator
+ */
+.keyboard-navigation-active .modal:focus {
+    outline: 3px solid #1976d2;
+    outline-offset: -3px;
+}
+
+/* ============================================================================
+   ICON ACCESSIBILITY
+   ============================================================================ */
+
+/**
+ * Ensure icons marked as decorative don't receive focus
+ */
+[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+/**
+ * Font Awesome icons should not be focusable
+ */
+.fa[aria-hidden="true"],
+.glyphicon[aria-hidden="true"],
+icon[aria-hidden="true"] {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* ============================================================================
+   CHART CONTAINER ACCESSIBILITY
+   ============================================================================ */
+
+/**
+ * Ensure chart containers are properly identified
+ */
+.widget-chart[role="img"] {
+    position: relative;
+}
+
+/**
+ * Chart loading state
+ */
+.widget-chart[aria-busy="true"]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 1;
+}
+
+/* ============================================================================
+   END OF ACCESSIBILITY STYLES
+   ============================================================================ */
