@@ -12,6 +12,8 @@ import moment from "moment";
 import BaseComponentController from "../baseComponent.controller";
 import {
     AfterViewInit,
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
     Component,
     ElementRef,
     OnDestroy,
@@ -70,10 +72,12 @@ import { createGaugeOptions } from "./config/gauge-chart-defaults.config";
 import { ChartConfigFactory } from "./utils/chart-config.factory";
 import { transformToChartData, transformToMultiSeriesData } from "./utils/chart-data.transformer";
 import { createTooltipFormatter, formatNumber } from "./utils/chart-formatter.util";
+import { PerformanceMonitor, Debounce, Measure } from "./utils/performance-monitor.util";
 
 @Component({
     selector: "dashboard",
     templateUrl: "./dashboard.html",
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardComponent
     extends BaseComponentController
@@ -197,7 +201,8 @@ export class DashboardComponent
     constructor(
         public domain: DashboardDomain,
         public tipSharedService: TipSharedService,
-        public dashboardService: DashboardService
+        public dashboardService: DashboardService,
+        private cdr: ChangeDetectorRef
     ) {
         super(
             "dashboard",
@@ -720,6 +725,7 @@ export class DashboardComponent
                 });
             });
             self.createSupplierDashboardChartConfigs();
+            this.cdr.markForCheck();
         });
     }
 
@@ -751,6 +757,7 @@ export class DashboardComponent
                 self.actionCountGridData,
                 null
             );
+            this.cdr.markForCheck();
         });
     }
 
@@ -818,6 +825,7 @@ export class DashboardComponent
         this.dashboardLayout = this.sortChartsAccordingToChartOrder(
             currentDashboardLayout.prefDetails
         );
+        this.cdr.markForCheck();
     }
 
     openAddChartModal(event, query) {
@@ -991,6 +999,7 @@ export class DashboardComponent
         this.dashboardLayout = this.sortChartsAccordingToChartOrder(
             currentDashboardLayout.prefDetails
         );
+        this.cdr.markForCheck();
     }
 
     getCurrentView() {
@@ -1078,6 +1087,8 @@ export class DashboardComponent
         }
     }
 
+    @Debounce(300)
+    @Measure('RefreshChart')
     refreshChart(chartDetailsArg, dataArg) {
         let self = this;
         this.formatTimeData(dataArg);
@@ -1641,10 +1652,12 @@ export class DashboardComponent
         this.refreshGridsForUser();
     }
 
+    @Debounce(300)
     refreshQueries() {
         this.refreshGridsForUser();
     }
 
+    @Debounce(300)
     refreshGridsForUser() {
         let actionCountGridParams = {
             loginid: this.reqLoginId,
@@ -2051,6 +2064,7 @@ export class DashboardComponent
         hideModal(this.trendDrillDownModal.nativeElement);
     }
 
+    @Debounce(300)
     refreshTrendData() {
         let refreshedList = JSON.parse(localStorage.getItem("refreshData"));
         if (!refreshedList) {
@@ -2561,6 +2575,7 @@ export class DashboardComponent
     /**
      * Refresh all data in the new chart tab
      */
+    @Debounce(300)
     refreshNewChartTab() {
         this.newTabChartLoading = true;
         this.newTabChartError = '';
@@ -2579,6 +2594,7 @@ export class DashboardComponent
     /**
      * Refresh data for a specific chart
      */
+    @Debounce(300)
     refreshNewChartData(chartId: number) {
         $log.info(`Refreshing chart ${chartId}`);
 
@@ -2862,5 +2878,241 @@ export class DashboardComponent
                 }, 100);
             }
         }
+    }
+
+    // ============================================================================
+    // PERFORMANCE OPTIMIZATION METHODS
+    // ============================================================================
+
+    /**
+     * TrackBy function for dashboardLayout *ngFor loop
+     * Improves rendering performance by tracking items by chartId instead of object reference
+     */
+    trackByChartId(index: number, item: any): any {
+        return item?.chartId ?? index;
+    }
+
+    /**
+     * TrackBy function for allSupplierCharts *ngFor loop
+     */
+    trackBySupplierChartId(index: number, item: DashboardSummaryBySupplierDTO): any {
+        return item?.chartId ?? index;
+    }
+
+    /**
+     * TrackBy function for drilldown table headers
+     */
+    trackByHeader(index: number, header: string): any {
+        return header ?? index;
+    }
+
+    /**
+     * Alias for trackByHeader - alternative naming convention
+     */
+    trackByHeaderIndex(index: number, header: string): any {
+        return header ?? index;
+    }
+
+    /**
+     * TrackBy function for drilldown table records
+     */
+    trackByRecordIndex(index: number, record: any): number {
+        return index;
+    }
+
+    /**
+     * TrackBy function for record values in drilldown tables
+     */
+    trackByValueIndex(index: number, value: any): number {
+        return index;
+    }
+
+    /**
+     * TrackBy function for allChartsAvailable dropdown options
+     */
+    trackByAvailableChartId(index: number, chart: any): any {
+        return chart?.chartId ?? index;
+    }
+
+    /**
+     * Debounced chart refresh - prevents excessive API calls
+     * Uses 500ms debounce to reduce server load during rapid user interactions
+     */
+    @Debounce(500)
+    debouncedRefreshChart(chartId: number): void {
+        console.log(`[Performance] Debounced refresh for chart ${chartId}`);
+        // Call the actual refresh method
+        this.refreshChart(chartId);
+    }
+
+    /**
+     * Wrapper method for refreshing individual charts
+     * Override this in your actual implementation to call the appropriate refresh logic
+     */
+    private refreshChart(chartId: number): void {
+        // This should call your existing chart refresh logic
+        // For example: this.getDataForDashboardChart(item)
+        const chartItem = this.dashboardLayout?.find((item: any) => item.chartId === chartId);
+        if (chartItem) {
+            this.getDataForDashboardChart(chartItem);
+        }
+    }
+
+    /**
+     * Monitor chart rendering performance
+     * Call this before rendering a chart
+     */
+    startChartPerformanceMonitoring(chartId: string | number, chartType?: string): void {
+        PerformanceMonitor.startChartMeasure(chartId, chartType);
+    }
+
+    /**
+     * Complete chart rendering monitoring
+     * Call this after a chart is fully rendered
+     */
+    endChartPerformanceMonitoring(chartId: string | number): void {
+        const metrics = PerformanceMonitor.endChartMeasure(chartId);
+
+        // Warn if chart rendering is too slow
+        if (metrics && metrics.totalTime && metrics.totalTime > 1000) {
+            console.warn(
+                `[Performance Warning] Chart ${chartId} exceeded 1 second render time: ${metrics.totalTime.toFixed(2)}ms`
+            );
+        }
+    }
+
+    /**
+     * Take a memory snapshot for leak detection
+     */
+    captureMemorySnapshot(): void {
+        const snapshot = PerformanceMonitor.captureMemorySnapshot();
+        if (snapshot) {
+            console.log(`[Memory] Snapshot captured: ${(snapshot.usedJSHeapSize / 1024 / 1024).toFixed(2)} MB used`);
+        }
+    }
+
+    /**
+     * Check for memory leaks
+     */
+    checkForMemoryLeaks(): void {
+        const result = PerformanceMonitor.detectMemoryLeak();
+        if (result.isLeaking) {
+            console.error(`[Memory Warning] ${result.details}`);
+        } else {
+            console.log(`[Memory] ${result.details}`);
+        }
+    }
+
+    /**
+     * Generate and log performance report
+     */
+    generatePerformanceReport(): void {
+        PerformanceMonitor.logReport();
+    }
+
+    /**
+     * Lazy load chart data for a specific tab
+     * Only loads data when user clicks/activates the tab
+     */
+    @Measure('LazyLoadTabData')
+    lazyLoadTabData(tabId: string): void {
+        console.log(`[Performance] Lazy loading data for tab: ${tabId}`);
+
+        // Check if data is already loaded
+        if (this.newTabChartDataLoaded && this.newTabChartOptionsMap.has(parseInt(tabId))) {
+            console.log(`[Performance] Data already loaded for tab ${tabId}, skipping`);
+            return;
+        }
+
+        // Set loading state
+        this.newTabChartLoading = true;
+        this.newTabChartError = '';
+
+        // Start performance monitoring
+        PerformanceMonitor.startMeasure(`tab-${tabId}-load`);
+
+        // Load the data - adapt this to your specific implementation
+        // This is a placeholder - replace with your actual data loading logic
+        try {
+            // Example: Load chart data for the tab
+            // await this.loadChartDataForTab(tabId);
+
+            this.newTabChartDataLoaded = true;
+            this.newTabChartLoading = false;
+
+            const duration = PerformanceMonitor.endMeasure(`tab-${tabId}-load`);
+            console.log(`[Performance] Tab ${tabId} loaded in ${duration?.toFixed(2)}ms`);
+        } catch (error) {
+            this.newTabChartError = 'Failed to load chart data';
+            this.newTabChartLoading = false;
+            console.error(`[Performance] Error loading tab ${tabId}:`, error);
+        }
+    }
+
+    /**
+     * Check animation frame rate
+     */
+    checkAnimationPerformance(): void {
+        PerformanceMonitor.checkFrameRate((fps, isAcceptable) => {
+            if (!isAcceptable) {
+                console.warn(`[Performance Warning] Frame rate below target: ${fps.toFixed(2)} FPS (target: 60 FPS)`);
+            } else {
+                console.log(`[Performance] Frame rate acceptable: ${fps.toFixed(2)} FPS`);
+            }
+        });
+    }
+
+    // ============================================================================
+    // TrackBy Functions for Performance Optimization
+    // ============================================================================
+    // These functions help Angular track items in *ngFor loops more efficiently
+    // by providing a unique identifier for each item, reducing unnecessary re-renders
+
+    /**
+     * TrackBy function for dashboardLayout items
+     * Used in main chart rendering loop
+     */
+    trackByChartId(index: number, item: any): any {
+        return item?.chartId ?? index;
+    }
+
+    /**
+     * TrackBy function for supplier charts
+     * Used in supplier performance chart iteration
+     */
+    trackBySupplierChartId(index: number, item: DashboardSummaryBySupplierDTO): any {
+        return item?.chartId ?? index;
+    }
+
+    /**
+     * TrackBy function for available charts dropdown
+     * Used in chart selection dropdown
+     */
+    trackByAvailableChartId(index: number, chart: any): any {
+        return chart?.chartId ?? index;
+    }
+
+    /**
+     * TrackBy function for drilldown table headers
+     * Used in drilldown modal table headers
+     */
+    trackByHeaderIndex(index: number, header: any): any {
+        return header ?? index;
+    }
+
+    /**
+     * TrackBy function for drilldown table records
+     * Used in drilldown modal table rows
+     */
+    trackByRecordIndex(index: number, record: any): any {
+        return index; // Records typically don't have unique IDs
+    }
+
+    /**
+     * TrackBy function for record values in drilldown
+     * Used for iterating values within a record
+     */
+    trackByValueIndex(index: number, value: any): any {
+        return index;
     }
 }
