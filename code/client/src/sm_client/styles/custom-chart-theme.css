@@ -292,3 +292,467 @@
     color: #000000;
   }
 }
+
+/* ============================================
+   RESPONSIVE DESIGN FOR CHARTS
+   Comprehensive breakpoints for multi-device support
+   ============================================ */
+
+/* ============================================
+   TABLET BREAKPOINT: Max-width 1024px
+   iPad, Android tablets (landscape and portrait)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* Chart container adjustments */
+  .chart-container {
+    padding: var(--chart-spacing-sm);
+    border-radius: var(--chart-border-radius-sm);
+  }
+
+  /* Typography adjustments */
+  .chart-title {
+    font-size: var(--chart-font-size-lg);
+    margin-bottom: var(--chart-spacing-sm);
+  }
+
+  .chart-subtitle {
+    font-size: var(--chart-font-size-xs);
+  }
+
+  /* DevExtreme chart components */
+  dx-chart,
+  dx-circular-gauge,
+  dx-pie-chart {
+    max-width: 100%;
+  }
+
+  /* Chart legends - stack vertically on tablets */
+  .dxc-legend {
+    max-width: 100% !important;
+  }
+
+  /* Reduce chart heights slightly */
+  dxo-size {
+    height: 350px !important;
+  }
+
+  /* Adjust button sizes for touch */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+
+  /* Form controls responsive */
+  .form-horizontal {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* ============================================
+   SMALL TABLET / LARGE PHONE: Max-width 768px
+   iPad portrait, large phones landscape
+   ============================================ */
+@media (max-width: 768px) {
+  /* Force single column layout */
+  .col-md-6 {
+    width: 100% !important;
+    float: none !important;
+  }
+
+  /* Chart container adjustments */
+  .chart-container {
+    padding: var(--chart-spacing-xs);
+    margin-bottom: var(--chart-spacing-md);
+  }
+
+  /* Typography for smaller screens */
+  .chart-title {
+    font-size: var(--chart-font-size-md);
+    padding: var(--chart-spacing-sm);
+  }
+
+  .chart-subtitle {
+    font-size: var(--chart-font-size-xs);
+  }
+
+  /* Reduce chart heights for mobile */
+  dxo-size,
+  dx-chart dxo-size,
+  dx-circular-gauge dxo-size {
+    height: 300px !important;
+  }
+
+  /* Disable hover effects on mobile */
+  .chart-container:hover {
+    transform: none;
+    box-shadow: var(--chart-shadow-sm);
+  }
+
+  .chart-element:hover {
+    transform: none;
+  }
+
+  /* Stack buttons vertically */
+  .form-group .col-sm-3 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .form-group .btn {
+    width: 100%;
+    display: block;
+  }
+
+  /* Touch-friendly controls */
+  .refresh-chart-control {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px;
+    display: inline-block;
+  }
+
+  /* DevExtreme specific mobile adjustments */
+  .dx-chart-legend {
+    font-size: var(--chart-font-size-xs) !important;
+  }
+
+  .dx-chart-tooltip {
+    font-size: var(--chart-font-size-sm) !important;
+  }
+
+  /* Axis label adjustments */
+  .dxc-val-axis .dxc-axis-label text,
+  .dxc-arg-axis .dxc-axis-label text {
+    font-size: 11px !important;
+  }
+
+  /* Widget chart mobile styles */
+  .widget-chart {
+    margin-bottom: 15px;
+  }
+
+  /* Ensure charts don't overflow */
+  .widget-chart,
+  dx-chart,
+  dx-circular-gauge,
+  dx-pie-chart {
+    overflow: hidden;
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   MOBILE PHONE: Max-width 480px
+   Small phones portrait and landscape
+   ============================================ */
+@media (max-width: 480px) {
+  /* Minimal padding for small screens */
+  .chart-container {
+    padding: var(--chart-spacing-xs);
+    border-radius: var(--chart-border-radius-sm);
+  }
+
+  /* Compact typography */
+  .chart-title {
+    font-size: var(--chart-font-size-base);
+    padding: var(--chart-spacing-xs);
+    line-height: var(--chart-line-height-tight);
+  }
+
+  .chart-subtitle {
+    font-size: 0.7rem;
+    display: none; /* Hide subtitles on very small screens */
+  }
+
+  /* Smaller chart heights for phones */
+  dxo-size,
+  dx-chart dxo-size,
+  dx-circular-gauge dxo-size {
+    height: 250px !important;
+  }
+
+  /* Hide chart legends on small screens to save space */
+  .dx-chart-legend {
+    display: none !important;
+  }
+
+  /* Make tooltips appear on tap, not hover */
+  .dx-chart-tooltip {
+    pointer-events: auto !important;
+  }
+
+  /* Compact axis labels */
+  .dxc-val-axis .dxc-axis-label text,
+  .dxc-arg-axis .dxc-axis-label text {
+    font-size: 9px !important;
+  }
+
+  /* Rotate axis labels if needed */
+  .dxc-arg-axis .dxc-axis-label {
+    transform: rotate(-45deg);
+    transform-origin: center;
+  }
+
+  /* Ensure all interactive elements are touch-friendly (44x44px minimum) */
+  button,
+  .btn,
+  .refresh-chart-control,
+  a[role="button"] {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px;
+    font-size: var(--chart-font-size-sm);
+  }
+
+  /* Full-width buttons */
+  .btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  /* Reduce margins */
+  .widget-chart {
+    margin-bottom: 12px;
+  }
+
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Stack all form elements */
+  .form-horizontal .form-group {
+    margin-bottom: 8px;
+  }
+
+  /* Prevent horizontal scrolling */
+  body,
+  .tabcontent {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* ============================================
+   LARGE DESKTOP: Min-width 1920px
+   High-resolution displays
+   ============================================ */
+@media (min-width: 1920px) {
+  .chart-container {
+    padding: var(--chart-spacing-xl);
+  }
+
+  .chart-title {
+    font-size: var(--chart-font-size-xxl);
+  }
+
+  dxo-size {
+    height: 500px !important;
+  }
+}
+
+/* ============================================
+   TOUCH DEVICE OPTIMIZATIONS
+   Enhanced touch interactions for tablets and phones
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch-specific styles - no hover support */
+
+  /* Remove all hover effects */
+  *:hover {
+    /* Disable hover animations on touch devices */
+  }
+
+  /* Larger touch targets */
+  .chart-container,
+  dx-chart,
+  dx-circular-gauge,
+  .widget-chart {
+    -webkit-tap-highlight-color: rgba(25, 118, 210, 0.1);
+  }
+
+  /* Enable touch scrolling */
+  .tabcontent {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+
+  /* Touch-friendly tooltips - show on tap */
+  .dx-chart-tooltip {
+    pointer-events: auto;
+  }
+
+  /* Prevent accidental zoom on double-tap */
+  .chart-container,
+  dx-chart,
+  dx-circular-gauge {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* Larger clickable areas for chart points */
+  .dxc-series circle,
+  .dxc-series path {
+    stroke-width: 3px !important;
+  }
+
+  /* Touch-friendly chart controls */
+  .refresh-chart-control,
+  .btn,
+  button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* ============================================
+   ORIENTATION CHANGE HANDLING
+   Ensures charts resize properly on device rotation
+   ============================================ */
+@media (orientation: landscape) {
+  /* Landscape-specific adjustments for tablets */
+  @media (max-width: 1024px) {
+    dxo-size {
+      height: 300px !important;
+    }
+
+    .widget-chart {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+@media (orientation: portrait) {
+  /* Portrait-specific adjustments */
+  @media (max-width: 768px) {
+    dxo-size {
+      height: 280px !important;
+    }
+
+    /* Show legends below charts in portrait */
+    .dx-chart-legend {
+      position: relative !important;
+      bottom: 0 !important;
+    }
+  }
+}
+
+/* ============================================
+   CROSS-BROWSER COMPATIBILITY
+   Vendor prefixes and fallbacks
+   ============================================ */
+
+/* WebKit browsers (Chrome, Safari, Edge) */
+@supports (-webkit-appearance: none) {
+  .chart-container {
+    -webkit-font-smoothing: antialiased;
+    -webkit-backface-visibility: hidden;
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* Firefox */
+@supports (-moz-appearance: none) {
+  .chart-container {
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Microsoft Edge legacy */
+@supports (-ms-ime-align: auto) {
+  .chart-container {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+  }
+}
+
+/* CSS Grid fallback for older browsers */
+@supports not (display: grid) {
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS FOR MOBILE
+   Reduce rendering load on mobile devices
+   ============================================ */
+@media (max-width: 768px) {
+  /* Hardware acceleration for smooth animations */
+  dx-chart,
+  dx-circular-gauge,
+  .widget-chart {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Reduce animation complexity on mobile */
+  .chart-container * {
+    animation-timing-function: ease-out !important;
+  }
+
+  /* Disable expensive effects on mobile */
+  .widget-chart {
+    box-shadow: var(--chart-shadow-sm) !important;
+  }
+
+  .widget-chart:hover,
+  .widget-chart:active {
+    box-shadow: var(--chart-shadow-sm) !important;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   Ensure charts are accessible on all devices
+   ============================================ */
+
+/* Focus visible for keyboard navigation */
+.chart-container:focus-visible,
+dx-chart:focus-visible,
+button:focus-visible {
+  outline: var(--chart-focus-outline-width) solid var(--chart-focus-outline-color);
+  outline-offset: 2px;
+  border-radius: var(--chart-border-radius-sm);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .chart-container {
+    border: 2px solid currentColor;
+  }
+
+  .chart-title {
+    font-weight: var(--chart-font-weight-bold);
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    filter: contrast(1.2);
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  dx-chart,
+  dx-circular-gauge {
+    animation: none !important;
+    transition: none !important;
+  }
+}

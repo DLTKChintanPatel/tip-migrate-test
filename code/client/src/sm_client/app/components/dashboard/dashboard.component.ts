@@ -2322,6 +2322,7 @@ export class DashboardComponent
 
     /**
      * Chart 1: Performance Overview - Bar Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart1Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2348,11 +2349,30 @@ export class DashboardComponent
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 1);
 
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = false;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
+
         return enhanced;
     }
 
     /**
      * Chart 2: Trend Analysis - Line Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart2Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2378,11 +2398,30 @@ export class DashboardComponent
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 2);
 
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = false;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
+
         return enhanced;
     }
 
     /**
      * Chart 3: Status Distribution - Stacked Bar Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart3Options(data: any[]) {
         const chartData = transformToMultiSeriesData(data, 'status', 'category', 'count');
@@ -2397,6 +2436,24 @@ export class DashboardComponent
 
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 3);
+
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: false
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+        enhanced.tooltip.shared = true;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
 
         return enhanced;
     }
@@ -2421,6 +2478,7 @@ export class DashboardComponent
 
     /**
      * Chart 5: Workload Distribution - Pie Chart
+     * Enhanced with responsive features and touch interactions
      */
     getNewTabChart5Options(data: any[]) {
         const chartData = transformToChartData(data, {
@@ -2447,6 +2505,23 @@ export class DashboardComponent
 
         const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
         enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 5);
+
+        // Add responsive features for cross-device compatibility
+        enhanced.adaptiveLayout = {
+            width: 0,
+            height: 0,
+            keepLabels: true
+        };
+
+        // Touch interaction optimization
+        enhanced.tooltip = enhanced.tooltip || {};
+        enhanced.tooltip.enabled = true;
+
+        // Legend responsive configuration
+        enhanced.legend = enhanced.legend || {};
+        enhanced.legend.orientation = 'horizontal';
+        enhanced.legend.horizontalAlignment = 'center';
+        enhanced.legend.verticalAlignment = 'bottom';
 
         return enhanced;
     }
