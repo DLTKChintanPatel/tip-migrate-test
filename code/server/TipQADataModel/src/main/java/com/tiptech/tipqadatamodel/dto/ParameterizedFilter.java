@@ -8,7 +8,7 @@ public class ParameterizedFilter extends BaseDTO {
     private final Map<String, Object> parameters;
 
     public ParameterizedFilter(String filterString, Map<String, Object> parameters) {
-        this.filterString = filterString;
+        this.filterString = filterString != null ? filterString : "";
         this.parameters = parameters != null ? parameters : new HashMap<>();
     }
 
