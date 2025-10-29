@@ -2636,4 +2636,176 @@ export class DashboardComponent
             this.loadApprovalGroupGridData();
         });
     }
+
+    // ============================================================================
+    // ACCESSIBILITY ENHANCEMENTS - WCAG 2.1 Level AA Compliance
+    // ============================================================================
+
+    /**
+     * Handle keyboard navigation for tabs (Arrow keys, Home, End, Enter, Space)
+     * Implements WCAG 2.1 keyboard navigation pattern for tabs
+     * @param event - Keyboard event
+     * @param currentTabId - Current tab identifier
+     */
+    handleTabKeydown(event: KeyboardEvent, currentTabId: string): void {
+        const tabs = ['dashboardSummary', 'dashboardCharting', 'dashboardNewChart'];
+        const currentIndex = tabs.indexOf(currentTabId);
+        let targetIndex = currentIndex;
+
+        switch (event.key) {
+            case 'ArrowLeft':
+            case 'ArrowUp':
+                event.preventDefault();
+                targetIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
+                break;
+            case 'ArrowRight':
+            case 'ArrowDown':
+                event.preventDefault();
+                targetIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
+                break;
+            case 'Home':
+                event.preventDefault();
+                targetIndex = 0;
+                break;
+            case 'End':
+                event.preventDefault();
+                targetIndex = tabs.length - 1;
+                break;
+            case 'Enter':
+            case ' ':
+                event.preventDefault();
+                // Activate the tab
+                this.activateTab(event, currentTabId);
+                return;
+            default:
+                return;
+        }
+
+        // Focus the target tab
+        const targetTab = document.getElementById(tabs[targetIndex] + 'Link');
+        if (targetTab) {
+            targetTab.focus();
+        }
+    }
+
+    /**
+     * Activate a tab and update ARIA attributes for accessibility
+     * @param event - Event object
+     * @param tabId - Tab identifier to activate
+     */
+    private activateTab(event: any, tabId: string): void {
+        const tabs = ['dashboardSummary', 'dashboardCharting', 'dashboardNewChart'];
+
+        tabs.forEach(tab => {
+            const tabLink = document.getElementById(tab + 'Link');
+            const tabPanel = document.getElementById(tab);
+            const tabLi = document.getElementById(tab + 'Tab');
+
+            if (tab === tabId) {
+                tabLink?.setAttribute('aria-selected', 'true');
+                tabLink?.setAttribute('tabindex', '0');
+                tabLi?.classList.add('active');
+                if (tabPanel) {
+                    tabPanel.style.display = 'block';
+                }
+            } else {
+                tabLink?.setAttribute('aria-selected', 'false');
+                tabLink?.setAttribute('tabindex', '-1');
+                tabLi?.classList.remove('active');
+                if (tabPanel) {
+                    tabPanel.style.display = 'none';
+                }
+            }
+        });
+
+        // Call the appropriate tab opening method
+        if (tabId === 'dashboardCharting') {
+            this.openChartTab(event, tabId);
+        } else if (tabId === 'dashboardNewChart') {
+            this.openNewChartTab(event, tabId);
+        } else {
+            this.openTab(event, tabId);
+        }
+    }
+
+    /**
+     * Handle keyboard activation for custom buttons (Enter and Space keys)
+     * Implements WCAG 2.1 keyboard interaction pattern
+     * @param event - Keyboard event
+     * @param action - Action type ('refresh', 'remove', 'refreshNewChart')
+     * @param data - Associated data for the action
+     */
+    handleButtonKeydown(event: KeyboardEvent, action: string, data?: any): void {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+
+            switch (action) {
+                case 'refresh':
+                    this.getDataForDashboardChart(data);
+                    this.announceToScreenReader('Refreshing chart data');
+                    break;
+                case 'remove':
+                    this.openRemoveChartModal(data);
+                    break;
+                case 'refreshNewChart':
+                    this.refreshNewChartData(data);
+                    this.announceToScreenReader(`Refreshing chart ${data}`);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    /**
+     * Announce message to screen readers using aria-live region
+     * Provides feedback for dynamic content changes
+     * @param message - Message to announce to screen readers
+     */
+    private announceToScreenReader(message: string): void {
+        const announcer = document.getElementById('chartUpdateAnnouncer');
+        if (announcer) {
+            announcer.textContent = message;
+
+            // Clear after announcement to prevent repeated readings
+            setTimeout(() => {
+                announcer.textContent = '';
+            }, 1000);
+        }
+    }
+
+    /**
+     * Ensure keyboard navigation focus indicators are visible
+     * Adds a class to body to show enhanced focus styles
+     */
+    private enableKeyboardNavigationMode(): void {
+        document.body.classList.add('keyboard-navigation-active');
+
+        // Remove on first mouse interaction
+        const removeKeyboardMode = () => {
+            document.body.classList.remove('keyboard-navigation-active');
+        };
+
+        document.addEventListener('mousedown', removeKeyboardMode, { once: true });
+    }
+
+    /**
+     * Focus the first interactive element in a tab panel
+     * Improves keyboard navigation experience
+     * @param tabId - Tab panel identifier
+     */
+    private focusFirstInteractive(tabId: string): void {
+        const tabPanel = document.getElementById(tabId);
+        if (tabPanel) {
+            const firstInteractive = tabPanel.querySelector(
+                'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            ) as HTMLElement;
+
+            if (firstInteractive) {
+                setTimeout(() => {
+                    firstInteractive.focus();
+                }, 100);
+            }
+        }
+    }
 }
