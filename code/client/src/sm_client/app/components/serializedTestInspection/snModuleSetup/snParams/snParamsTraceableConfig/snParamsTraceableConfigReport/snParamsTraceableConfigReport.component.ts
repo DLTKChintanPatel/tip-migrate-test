@@ -20,7 +20,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 	snTraceTemplateGridGenericName: string;
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	firstLoad: boolean;
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
         private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
@@ -32,7 +31,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
 	ngOnInit(): void {
 		super.onInit();
-        this.firstLoad = true;
 
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.setGridLayout();
@@ -89,9 +87,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
         gridConfig.onOptionChanged = (e) => {
             if (e.name === "columns") {
-                if (this.firstLoad) {
-                    this.firstLoad = false;
-                }
                 if ((e.previousValue == true && e.value == false) 
                 || (e.previousValue == false && e.value == true) ) {
                     this.saveGridState();
