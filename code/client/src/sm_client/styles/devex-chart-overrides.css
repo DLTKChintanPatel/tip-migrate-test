@@ -1,0 +1,396 @@
+/**
+ * DevExtreme Chart Style Overrides
+ *
+ * Modern visual enhancements for DevExtreme chart components.
+ * This file provides override classes that can be applied to chart elements
+ * without modifying the core devExTheme.css file.
+ *
+ * USAGE: Apply these classes to DevExtreme chart components to enhance their appearance.
+ *
+ * @version 1.0.0
+ * @created 2025-01-28
+ * @devextreme-version 24.1.3
+ */
+
+/* ============================================
+   DEVEXTREME CHART BASE OVERRIDES
+   Enhanced styling for dx-chart components
+   ============================================ */
+
+/* Modern chart container styling */
+.dx-chart {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  border-radius: var(--chart-border-radius-md, 8px);
+  background-color: var(--chart-bg-primary, #ffffff);
+}
+
+/* Chart title enhancements */
+.dx-chart-title {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  font-size: var(--chart-font-size-xl, 1.5rem) !important;
+  font-weight: var(--chart-font-weight-semibold, 600) !important;
+  color: var(--chart-text-primary, #212121) !important;
+  padding: var(--chart-spacing-md, 1rem);
+}
+
+/* Chart subtitle styling */
+.dx-chart-subtitle {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  font-size: var(--chart-font-size-sm, 0.875rem) !important;
+  font-weight: var(--chart-font-weight-regular, 400) !important;
+  color: var(--chart-text-secondary, #757575) !important;
+}
+
+/* ============================================
+   AXIS STYLING
+   ============================================ */
+
+/* Axis labels with improved readability */
+.dx-chart .dx-axis-label,
+.dx-chart .dx-tick-label {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  font-size: var(--chart-font-size-sm, 0.875rem) !important;
+  font-weight: var(--chart-font-weight-regular, 400) !important;
+  color: var(--chart-axis-label-color, #757575) !important;
+  fill: var(--chart-axis-label-color, #757575) !important;
+}
+
+/* Grid lines with subtle appearance */
+.dx-chart .dx-gridline {
+  stroke: var(--chart-grid-color, #e0e0e0) !important;
+  stroke-opacity: var(--chart-grid-opacity, 0.3) !important;
+  stroke-width: 1px;
+}
+
+/* Axis lines */
+.dx-chart .dx-axis-line {
+  stroke: var(--chart-axis-color, #757575) !important;
+  stroke-width: 1px;
+}
+
+/* ============================================
+   LEGEND STYLING
+   ============================================ */
+
+/* Modern legend container */
+.dx-chart-legend {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  background-color: var(--chart-legend-bg, #ffffff) !important;
+  border-radius: var(--chart-border-radius-sm, 4px);
+  padding: var(--chart-spacing-sm, 0.5rem);
+}
+
+/* Legend items */
+.dx-chart-legend .dx-legend-item {
+  font-size: var(--chart-font-size-sm, 0.875rem) !important;
+  color: var(--chart-legend-text-color, #424242) !important;
+  fill: var(--chart-legend-text-color, #424242) !important;
+  transition: opacity var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+.dx-chart-legend .dx-legend-item:hover {
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* Legend markers with modern styling */
+.dx-chart-legend .dx-legend-marker {
+  border-radius: 2px;
+}
+
+/* ============================================
+   SERIES & DATA POINT STYLING
+   ============================================ */
+
+/* Chart series with smooth transitions */
+.dx-chart .dx-chart-series {
+  transition: opacity var(--chart-animation-duration-normal, 300ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+/* Data points with enhanced visibility */
+.dx-chart .dx-chart-series-point {
+  stroke-width: 2px;
+  transition: transform var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1)),
+              opacity var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+.dx-chart .dx-chart-series-point:hover {
+  transform: scale(1.2);
+  opacity: 1 !important;
+  filter: brightness(1.1);
+}
+
+/* Line series styling */
+.dx-chart .dx-chart-series-line {
+  stroke-width: var(--chart-series-stroke-width, 2px);
+  transition: stroke-width var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+/* Bar series styling */
+.dx-chart .dx-chart-series-bar {
+  transition: opacity var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1)),
+              transform var(--chart-animation-duration-fast, 200ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+.dx-chart .dx-chart-series-bar:hover {
+  opacity: 0.85;
+  filter: brightness(1.05);
+}
+
+/* ============================================
+   TOOLTIP STYLING
+   ============================================ */
+
+/* Modern tooltip appearance */
+.dx-chart-tooltip {
+  font-family: var(--chart-font-family-primary, 'Roboto', 'Segoe UI', sans-serif) !important;
+  background-color: var(--chart-tooltip-bg, rgba(33, 33, 33, 0.95)) !important;
+  color: var(--chart-tooltip-text-color, #ffffff) !important;
+  border-radius: var(--chart-tooltip-border-radius, 4px) !important;
+  box-shadow: var(--chart-tooltip-shadow, 0 10px 20px rgba(0, 0, 0, 0.15)) !important;
+  padding: var(--chart-spacing-sm, 0.5rem) var(--chart-spacing-md, 1rem) !important;
+  font-size: var(--chart-font-size-sm, 0.875rem) !important;
+  border: none !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Tooltip arrow */
+.dx-chart-tooltip .dx-tooltip-arrow {
+  background-color: var(--chart-tooltip-bg, rgba(33, 33, 33, 0.95)) !important;
+}
+
+/* ============================================
+   CUSTOM OVERRIDE CLASSES
+   Apply these classes to chart containers for enhanced styling
+   ============================================ */
+
+/* Modern chart theme - primary */
+.chart-modern-primary .dx-chart-series {
+  stroke: var(--chart-primary-color, #1976d2) !important;
+  fill: var(--chart-primary-color, #1976d2) !important;
+}
+
+/* Modern chart theme - success */
+.chart-modern-success .dx-chart-series {
+  stroke: var(--chart-success-color, #388e3c) !important;
+  fill: var(--chart-success-color, #388e3c) !important;
+}
+
+/* Modern chart theme - warning */
+.chart-modern-warning .dx-chart-series {
+  stroke: var(--chart-warning-color, #f57c00) !important;
+  fill: var(--chart-warning-color, #f57c00) !important;
+}
+
+/* Modern chart theme - error */
+.chart-modern-error .dx-chart-series {
+  stroke: var(--chart-error-color, #c62828) !important;
+  fill: var(--chart-error-color, #c62828) !important;
+}
+
+/* Elevated chart container */
+.chart-elevated {
+  box-shadow: var(--chart-shadow-md, 0 3px 6px rgba(0, 0, 0, 0.15)) !important;
+  border-radius: var(--chart-border-radius-md, 8px);
+  padding: var(--chart-spacing-md, 1rem);
+  background: var(--chart-bg-primary, #ffffff);
+  transition: box-shadow var(--chart-animation-duration-normal, 300ms)
+              var(--chart-animation-easing-standard, cubic-bezier(0.4, 0.0, 0.2, 1));
+}
+
+.chart-elevated:hover {
+  box-shadow: var(--chart-shadow-lg, 0 10px 20px rgba(0, 0, 0, 0.15)) !important;
+}
+
+/* Compact chart layout */
+.chart-compact .dx-chart-title {
+  font-size: var(--chart-font-size-lg, 1.25rem) !important;
+  padding: var(--chart-spacing-sm, 0.5rem);
+}
+
+.chart-compact .dx-chart-legend {
+  padding: var(--chart-spacing-xs, 0.25rem);
+}
+
+/* ============================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================ */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .dx-chart .dx-gridline {
+    stroke: #000000 !important;
+    stroke-opacity: 1 !important;
+  }
+
+  .dx-chart .dx-axis-label,
+  .dx-chart .dx-tick-label {
+    color: #000000 !important;
+    fill: #000000 !important;
+    font-weight: 600 !important;
+  }
+
+  .dx-chart-series-point {
+    stroke-width: 3px !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.dx-chart:focus-visible,
+.dx-chart-legend .dx-legend-item:focus-visible,
+.dx-chart .dx-chart-series-point:focus-visible {
+  outline: var(--chart-focus-outline-width, 2px) solid var(--chart-focus-outline-color, #1976d2);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dx-chart,
+  .dx-chart *,
+  .dx-chart-series,
+  .dx-chart-series-point,
+  .dx-chart-legend .dx-legend-item {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS FOR DEVEXTREME CHARTS
+   ============================================ */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .dx-chart-title {
+    font-size: var(--chart-font-size-lg, 1.25rem) !important;
+    padding: var(--chart-spacing-sm, 0.5rem);
+  }
+
+  .dx-chart .dx-axis-label,
+  .dx-chart .dx-tick-label {
+    font-size: var(--chart-font-size-xs, 0.75rem) !important;
+  }
+
+  .dx-chart-legend .dx-legend-item {
+    font-size: var(--chart-font-size-xs, 0.75rem) !important;
+  }
+}
+
+/* Mobile and below */
+@media (max-width: 768px) {
+  .dx-chart-title {
+    font-size: var(--chart-font-size-md, 1.125rem) !important;
+    padding: var(--chart-spacing-xs, 0.25rem);
+  }
+
+  .dx-chart {
+    border-radius: var(--chart-border-radius-sm, 4px);
+  }
+
+  .dx-chart .dx-axis-label,
+  .dx-chart .dx-tick-label {
+    font-size: var(--chart-font-size-xs, 0.75rem) !important;
+  }
+
+  .dx-chart-legend {
+    font-size: var(--chart-font-size-xs, 0.75rem) !important;
+    padding: var(--chart-spacing-xs, 0.25rem);
+  }
+
+  /* Simplify hover effects on touch devices */
+  .dx-chart .dx-chart-series-point:hover {
+    transform: none;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .dx-chart-title {
+    font-size: var(--chart-font-size-base, 1rem) !important;
+  }
+
+  .dx-chart .dx-axis-label,
+  .dx-chart .dx-tick-label {
+    font-size: 0.65rem !important;
+  }
+
+  .dx-chart-tooltip {
+    font-size: 0.75rem !important;
+    padding: 0.375rem 0.75rem !important;
+  }
+}
+
+/* ============================================
+   PRINT OPTIMIZATIONS
+   ============================================ */
+@media print {
+  .dx-chart {
+    border: 1px solid #e0e0e0;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .dx-chart-title {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .dx-chart .dx-gridline {
+    stroke: #cccccc !important;
+    stroke-opacity: 0.5 !important;
+  }
+
+  .dx-chart-tooltip {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   DARK MODE SUPPORT FOR DEVEXTREME CHARTS
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .dx-chart {
+    background-color: #1e1e1e;
+  }
+
+  .dx-chart-title {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+  }
+
+  .dx-chart-subtitle {
+    color: #b0b0b0 !important;
+    fill: #b0b0b0 !important;
+  }
+
+  .dx-chart .dx-axis-label,
+  .dx-chart .dx-tick-label {
+    color: #b0b0b0 !important;
+    fill: #b0b0b0 !important;
+  }
+
+  .dx-chart .dx-gridline {
+    stroke: #3a3a3a !important;
+  }
+
+  .dx-chart .dx-axis-line {
+    stroke: #8a8a8a !important;
+  }
+
+  .dx-chart-legend {
+    background-color: #2c2c2c !important;
+  }
+
+  .dx-chart-legend .dx-legend-item {
+    color: #e0e0e0 !important;
+    fill: #e0e0e0 !important;
+  }
+}

@@ -3668,14 +3668,215 @@ a.remove-chart-control {
   border-image: none;
   color: inherit;
   margin-bottom: 0;
-  padding: 15px; }
+  padding: 15px;
+  /* Modern visual enhancements */
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+}
+
 .widget-chart .widget-content {
   color: inherit;
   padding: 15px 20px 20px 20px;
   border-top: 2px solid #efefef;
-  position: relative; }
+  position: relative;
+  /* Modern visual enhancements */
+  background-color: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
 .widget-chart .sparkline-chart {
-  padding: 5px; }
+  padding: 5px;
+  transition: opacity 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Enhanced widget-chart container with modern styling */
+.widget-chart {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.widget-chart:hover {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Smooth transitions for chart interactions */
+.widget-chart .chart-element {
+  transition: opacity 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.widget-chart .chart-element:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* Focus states for accessibility */
+.widget-chart:focus-within {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   Mobile-first approach with progressive enhancement
+   ============================================ */
+
+/* Tablet and below (<1024px) */
+@media (max-width: 1024px) {
+  .widget-chart .widget-title {
+    padding: 12px 15px;
+    font-size: 1rem;
+  }
+
+  .widget-chart .widget-content {
+    padding: 12px 15px 15px 15px;
+  }
+
+  .widget-chart {
+    border-radius: 6px;
+  }
+
+  /* Reduce hover effects on tablets */
+  .widget-chart:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Mobile landscape and below (<768px) */
+@media (max-width: 768px) {
+  .widget-chart .widget-title {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .widget-chart .widget-content {
+    padding: 10px 12px 12px 12px;
+  }
+
+  .widget-chart {
+    margin-bottom: 15px;
+    border-radius: 6px;
+  }
+
+  /* Disable hover effects on mobile */
+  .widget-chart:hover {
+    transform: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  }
+
+  .widget-chart .chart-element:hover {
+    transform: none;
+  }
+
+  /* Increase tap target sizes for mobile */
+  .widget-chart .interactive-element {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mobile portrait (<480px) */
+@media (max-width: 480px) {
+  .widget-chart .widget-title {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  .widget-chart .widget-content {
+    padding: 8px 10px 10px 10px;
+  }
+
+  .widget-chart {
+    margin-bottom: 12px;
+    border-radius: 4px;
+  }
+
+  .widget-chart .sparkline-chart {
+    padding: 3px;
+  }
+
+  /* Ensure text remains readable */
+  .widget-chart {
+    font-size: 0.875rem;
+  }
+
+  /* Stack chart elements vertically on small screens */
+  .widget-chart .chart-inline-elements {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* High resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .widget-chart {
+    /* Slightly increase contrast for retina displays */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Print styles for charts */
+@media print {
+  .widget-chart {
+    box-shadow: none;
+    border: 1px solid #e0e0e0;
+    page-break-inside: avoid;
+  }
+
+  .widget-chart:hover {
+    transform: none;
+  }
+
+  .widget-chart .widget-title {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+  }
+}
+
+/* Dark mode support (respects user preference) */
+@media (prefers-color-scheme: dark) {
+  .widget-chart {
+    background: #1e1e1e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .widget-chart .widget-title {
+    background: linear-gradient(to bottom, #2c2c2c 0%, #252525 100%);
+    border-bottom-color: #3a3a3a;
+    color: #ffffff;
+  }
+
+  .widget-chart .widget-content {
+    background-color: #1e1e1e;
+    border-top-color: #3a3a3a;
+    color: #e0e0e0;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .widget-chart,
+  .widget-chart *,
+  .widget-chart .widget-title,
+  .widget-chart .widget-content,
+  .widget-chart .sparkline-chart,
+  .widget-chart .chart-element {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 .margin-b-0 {
   margin-bottom: 0px !important; }
