@@ -27,12 +27,12 @@ import { GtRepairCdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'asset-repair-form-view',
@@ -40,10 +40,10 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
+    TipAttributeDirectivesModule,
     TipAttachmentBarComponent,
     LoginIdFindFormComponent,
     WorkOrderFindFormComponent,
@@ -490,7 +490,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name } });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
         }
     }
 

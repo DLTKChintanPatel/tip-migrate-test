@@ -17,6 +17,7 @@ import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/f
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { StockRoomLocFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { AssetInventoryQuery } from './assetInventoryQuery.component';
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     path: '',
   }
 ]),
+        AssetInventoryQuery
     ],
 })
 export class AssetinventoryqueryModule {}

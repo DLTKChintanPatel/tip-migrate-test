@@ -24,7 +24,6 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
     originalGridData: (GtRepair) [];
     newRecord: boolean;
     queryData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
-    userData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +42,8 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtRepair233';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.assetrepair", "ASSET_REPAIR");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/assetrepair", "ASSET_REPAIR");
+        this.gtSetup = {};
         this.clear();
 
     }
@@ -58,24 +58,6 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
-            replaceAction: null
-        };
-        this.userData = {
             active: true,
             toolNum: null,
             workOrder: null,
@@ -164,24 +146,6 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
-            replaceAction: null
-        };
-        this.userData = {
             active: true,
             toolNum: null,
             workOrder: null,

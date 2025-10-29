@@ -4598,6 +4598,76 @@ export const routes: Routes = [
       {
         path: 'codemaintenance/notificationtemplate',
         loadComponent: () => import('./components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component').then(m => m.GenericNotificationTemplate)
+      },
+
+      // Code Maintenance - Asset Inventory
+      {
+        path: 'assetinventory',
+        loadComponent: () => import('./components/codeMaintenance/assetInventory/assetInventory.component').then(m => m.AssetInventory),
+        children: [
+          {
+            path: '',
+            redirectTo: 'assetinventoryquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'assetinventoryquery',
+            loadComponent: () => import('./components/codeMaintenance/assetInventory/assetInventoryQuery/assetInventoryQuery.component').then(m => m.AssetInventoryQuery)
+          },
+          {
+            path: 'assetinventorylist',
+            loadComponent: () => import('./components/codeMaintenance/assetInventory/assetInventoryList/assetInventoryList.component').then(m => m.AssetInventoryList)
+          }
+        ]
+      },
+
+      // Code Maintenance - Asset Repair
+      {
+        path: 'assetrepair',
+        loadComponent: () => import('./components/codeMaintenance/assetRepair/assetRepair.component').then(m => m.AssetRepair),
+        children: [
+          {
+            path: '',
+            redirectTo: 'assetrepairquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'assetrepairquery',
+            loadComponent: () => import('./components/codeMaintenance/assetRepair/assetRepairQuery/assetRepairQuery.component').then(m => m.AssetRepairQuery)
+          },
+          {
+            path: 'assetrepairlist',
+            loadComponent: () => import('./components/codeMaintenance/assetRepair/assetRepairList/assetRepairList.component').then(m => m.AssetRepairList)
+          },
+          {
+            path: 'assetrepairformview',
+            loadComponent: () => import('./components/codeMaintenance/assetRepair/assetRepairFormView/assetRepairFormView.component').then(m => m.AssetRepairFormView)
+          }
+        ]
+      },
+      // Code Maintenance - Asset Transaction
+      {
+        path: 'assettransaction',
+        loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransaction.component').then(m => m.AssetTransactionComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'assettransactionquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'assettransactionquery',
+            loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionQuery/assetTransactionQuery.component').then(m => m.AssetTransactionQueryComponent)
+          },
+          {
+            path: 'assettransactiongridview',
+            loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionGridview/assetTransactionGridview.component').then(m => m.AssetTransactionGridviewComponent)
+          },
+          {
+            path: 'assettransactionformview',
+            loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionFormView/assetTransactionFormView.component').then(m => m.AssetTransactionFormViewComponent)
+          }
+        ]
       }
     ]
   },
