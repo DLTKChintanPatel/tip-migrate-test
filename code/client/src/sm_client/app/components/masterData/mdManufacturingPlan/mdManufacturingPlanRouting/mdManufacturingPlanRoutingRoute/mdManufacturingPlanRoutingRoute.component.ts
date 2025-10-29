@@ -193,7 +193,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         let params = {
             "planNumber":             this.domain.currentSelectedRecord.planNumber,
             "planRevision":           this.domain.currentSelectedRecord.planRevision,
-            "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+            "routingRevision":        this.domain.currentSelectedRecord.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "routeCode":              this.historyRecord,
             "businessUnit":           this.userData.businessUnit,
             "overwritePlanAlternate": false,

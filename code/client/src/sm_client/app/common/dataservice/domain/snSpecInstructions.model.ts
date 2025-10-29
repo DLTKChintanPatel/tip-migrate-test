@@ -19,7 +19,7 @@ export interface SnSpecInstructions extends DomainBase {
     stepOrderSub?: number;
     partRevision?: string;
     routeNumber?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     alternate?: string;
     changeEventNum?: number;
     planNumber?: number;

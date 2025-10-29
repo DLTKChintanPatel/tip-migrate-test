@@ -112,7 +112,7 @@ public class StgRoutingDAO extends BaseDAO{
         routing.setRouteCode(routeCode);
         routing.setRoutingSequenceId(routingSequenceId);
         routing.setRouteNumber(routeNumber);
-        routing.setRouteRev(1);  // new route
+        routing.setAuditTrailRevision(1);  // new route
         routing.setBusinessUnit(currentBu);
         routing.setRStatus("A");
         routing.setPlanNumber(0L);
@@ -205,7 +205,7 @@ public class StgRoutingDAO extends BaseDAO{
             routeOperationSteps.setRoutingSequenceId(routingSequenceId);
             routeOperationSteps.setPlanNumber(0L);
             routeOperationSteps.setPlanRevision(0L);
-            routeOperationSteps.setMrpRouteRev(mrpRouteRev);
+            routeOperationSteps.setRoutingRevision(mrpRouteRev);
             routeOperationSteps.setAlternate(alternate);
             RouteStepList.add(routeOperationSteps);
 

@@ -237,8 +237,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang["ROUTING_REVISION"]
+                "dataField": 'auditTrailRevision',
+                "caption":   lang["AUDIT_TRAIL_REVISION"]
             },
             {
                 "alignment": 'center',
@@ -247,8 +247,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "dataField": 'routingRevision',
+                "caption":   lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',

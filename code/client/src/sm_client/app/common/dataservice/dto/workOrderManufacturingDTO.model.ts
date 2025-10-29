@@ -5,6 +5,6 @@ export interface WorkOrderManufacturingDTO {
     alternate?: string;
     planApprovalStatus?: string;
     priorPlanOnHold?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     message?: string;
 }
