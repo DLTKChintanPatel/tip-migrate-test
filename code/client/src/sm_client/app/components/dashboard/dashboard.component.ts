@@ -58,6 +58,13 @@ import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/g
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import {
+    SupplierChartType,
+    getQualityChartDefaults,
+    getDeliveryChartDefaults,
+    getChartBindingOptions,
+    handleChartPointClick,
+} from "./config/supplier-chart-defaults.config";
 
 @Component({
     selector: "dashboard",
@@ -739,59 +746,32 @@ export class DashboardComponent
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
-        let chartTitle =
-            typeOfChart == "quality"
-                ? "Quality Performance"
-                : "Delivery Performance";
-        let supNumName = item.supplierName
-            ? item.supplier + " - " + item.supplierName
-            : item.supplier;
-        let caption = item.siteCode
-            ? item.siteCode + " - " + supNumName
-            : supNumName;
-        let fieldName =
-            typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
-        let barChartOptions = {
-            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
-            bindingOptions: {
-                dataSource:
-                    typeOfChart == "quality"
-                        ? "supplierPerformanceQualityChartDataSource.chart" +
-                        chartId
-                        : "supplierPerformanceDeliveryChartDataSource.chart" +
-                        chartId,
-            },
-            commonSeriesSettings: {
-                argumentField: "label",
-                type: "line",
-                hoverMode: "allArgumentPoints",
-                selectionMode: "allArgumentPoints",
-                label: {
-                    visible: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: 0,
-                    },
-                },
-            },
-            series: [{ valueField: fieldName, name: caption }],
-            title: chartTitle,
-            legend: {
-                verticalAlignment: "bottom",
-                horizontalAlignment: "center",
-            },
-            export: {
-                enabled: false,
-            },
-            valueAxis: {
-                showZero: true,
-            },
-            onPointClick: function (e) {
-                e.target.select();
-            },
-            
+        // Determine chart type using enum
+        const chartType = typeOfChart === "quality"
+            ? SupplierChartType.QUALITY
+            : SupplierChartType.DELIVERY;
+
+        // Get data source based on chart type
+        const dataSource = typeOfChart === 'quality'
+            ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]
+            : this.supplierPerformanceDeliveryChartDataSource['chart' + chartId];
+
+        // Get enhanced chart defaults from supplier configuration
+        const baseChartOptions = typeOfChart === "quality"
+            ? getQualityChartDefaults(chartId, item, dataSource)
+            : getDeliveryChartDefaults(chartId, item, dataSource);
+
+        // Add binding options for Angular data binding
+        const bindingOptions = getChartBindingOptions(chartId, chartType);
+
+        // Merge base options with binding options and event handlers
+        const enhancedChartOptions = {
+            ...baseChartOptions,
+            bindingOptions: bindingOptions,
+            onPointClick: handleChartPointClick,
         };
-        return barChartOptions;
+
+        return enhancedChartOptions;
     }
 
     testNC() {
