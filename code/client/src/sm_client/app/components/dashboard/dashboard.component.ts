@@ -60,6 +60,9 @@ import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { createGaugeOptions, validateGaugeData } from "./config/gauge-chart-defaults.config";
+import { ChartConfigFactory } from "./utils/chart-config.factory";
+import { transformToChartData, transformToMultiSeriesData } from "./utils/chart-data.transformer";
+import { createTooltipFormatter, formatNumber } from "./utils/chart-formatter.util";
 
 @Component({
     selector: "dashboard",
@@ -175,6 +178,10 @@ export class DashboardComponent
     gaugeOptionsMap: Map<any,any> = new Map<any, any>();
     qualityChartOptionsMap: Map<any,any> = new Map<any, any>();
     deliveryChartOptionsMap: Map<any,any> = new Map<any, any>();
+    newTabChartOptionsMap: Map<number, any> = new Map<number, any>();
+    newTabChartDataLoaded: boolean = false;
+    newTabChartLoading: boolean = false;
+    newTabChartError: string = '';
     @ViewChildren(DxChartComponent) chartComponentList!: QueryList<DxChartComponent>;
     @ViewChildren(DxCircularGaugeComponent) gaugeComponentList!: QueryList<DxCircularGaugeComponent>;
     lastClickedChart: any;
@@ -2258,6 +2265,370 @@ export class DashboardComponent
     openChartTab(evt, idName) {
         this.openTab(evt, idName);
         this.reRenderChart();
+    }
+
+    /**
+     * Open the new chart tab with lazy loading
+     */
+    openNewChartTab(evt: any, idName: string) {
+        this.openTab(evt, idName);
+        if (!this.newTabChartDataLoaded) {
+            this.initializeNewChartTab();
+        }
+    }
+
+    /**
+     * Initialize the new chart tab by loading data and setting up charts
+     */
+    initializeNewChartTab() {
+        this.newTabChartLoading = true;
+        this.newTabChartError = '';
+
+        this.loadNewChartTabData()
+            .then(() => {
+                this.newTabChartDataLoaded = true;
+                this.newTabChartLoading = false;
+            })
+            .catch((error) => {
+                $log.error('Error initializing new chart tab:', error);
+                this.newTabChartError = this.vari[0].ERROR_LOADING_DATA || 'Error loading chart data. Please try again.';
+                this.newTabChartLoading = false;
+            });
+    }
+
+    /**
+     * Load data for all charts in the new tab
+     */
+    async loadNewChartTabData(): Promise<void> {
+        try {
+            // Generate mock data for development
+            const mockData = this.generateMockChartData();
+
+            // Create chart configurations
+            this.newTabChartOptionsMap.set(1, this.getNewTabChart1Options(mockData.performanceData));
+            this.newTabChartOptionsMap.set(2, this.getNewTabChart2Options(mockData.trendData));
+            this.newTabChartOptionsMap.set(3, this.getNewTabChart3Options(mockData.statusData));
+            this.newTabChartOptionsMap.set(4, this.getNewTabChart4Options(mockData.gaugeData));
+            this.newTabChartOptionsMap.set(5, this.getNewTabChart5Options(mockData.workloadData));
+
+            // In production, replace with actual service calls:
+            // const data = await firstValueFrom(this.dashboardService.getNewChartData(this.userData.loginId));
+            // this.processNewChartTabData(data);
+        } catch (error) {
+            $log.error('Error loading new chart tab data:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Chart 1: Performance Overview - Bar Chart
+     */
+    getNewTabChart1Options(data: any[]) {
+        const chartData = transformToChartData(data, {
+            argumentField: 'category',
+            valueField: 'value',
+            seriesField: 'series'
+        });
+
+        const baseConfig = ChartConfigFactory.createBarChartConfig({
+            dataSource: chartData,
+            title: {
+                text: this.vari[0].PERFORMANCE_OVERVIEW || 'Performance Overview',
+                font: { size: 16, weight: 600 }
+            },
+            series: [{
+                argumentField: 'category',
+                valueField: 'value',
+                name: this.vari[0].PERFORMANCE || 'Performance',
+                type: 'bar'
+            }]
+        });
+
+        // Apply modern theme and add drill-down
+        const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
+        enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 1);
+
+        return enhanced;
+    }
+
+    /**
+     * Chart 2: Trend Analysis - Line Chart
+     */
+    getNewTabChart2Options(data: any[]) {
+        const chartData = transformToChartData(data, {
+            argumentField: 'date',
+            valueField: 'value',
+            seriesField: 'series'
+        });
+
+        const baseConfig = ChartConfigFactory.createLineChartConfig({
+            dataSource: chartData,
+            title: {
+                text: this.vari[0].TREND_ANALYSIS || 'Trend Analysis',
+                font: { size: 16, weight: 600 }
+            },
+            series: [{
+                argumentField: 'date',
+                valueField: 'value',
+                name: this.vari[0].TREND || 'Trend',
+                type: 'line'
+            }]
+        });
+
+        const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
+        enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 2);
+
+        return enhanced;
+    }
+
+    /**
+     * Chart 3: Status Distribution - Stacked Bar Chart
+     */
+    getNewTabChart3Options(data: any[]) {
+        const chartData = transformToMultiSeriesData(data, 'status', 'category', 'count');
+
+        const baseConfig = ChartConfigFactory.createStackedBarChartConfig({
+            dataSource: chartData,
+            title: {
+                text: this.vari[0].STATUS_DISTRIBUTION || 'Status Distribution',
+                font: { size: 16, weight: 600 }
+            }
+        });
+
+        const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
+        enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 3);
+
+        return enhanced;
+    }
+
+    /**
+     * Chart 4: Completion Rate - Gauge
+     */
+    getNewTabChart4Options(data: any) {
+        const gaugeConfig = createGaugeOptions({
+            value: data.value || 75,
+            title: this.vari[0].COMPLETION_RATE || 'Completion Rate',
+            startValue: 0,
+            endValue: 100,
+            alarmLow: 25,
+            alertLow: 50,
+            alertHigh: 75,
+            alarmHigh: 90
+        });
+
+        return gaugeConfig;
+    }
+
+    /**
+     * Chart 5: Workload Distribution - Pie Chart
+     */
+    getNewTabChart5Options(data: any[]) {
+        const chartData = transformToChartData(data, {
+            argumentField: 'category',
+            valueField: 'count'
+        });
+
+        const baseConfig = ChartConfigFactory.createPieChartConfig({
+            dataSource: chartData,
+            title: {
+                text: this.vari[0].WORKLOAD_DISTRIBUTION || 'Workload Distribution',
+                font: { size: 16, weight: 600 }
+            },
+            series: [{
+                argumentField: 'category',
+                valueField: 'count',
+                label: {
+                    visible: true,
+                    connector: { visible: true },
+                    customizeText: (arg) => `${arg.argumentText}: ${formatNumber(arg.value)}`
+                }
+            }]
+        });
+
+        const enhanced = ChartConfigFactory.applyModernTheme(baseConfig);
+        enhanced.onPointClick = (e) => this.handleNewChartDrillDown(e, 5);
+
+        return enhanced;
+    }
+
+    /**
+     * Handle drill-down functionality for new chart tab
+     */
+    handleNewChartDrillDown(e: any, chartId: number) {
+        $log.info(`Drill-down clicked for chart ${chartId}:`, e);
+
+        // Store clicked chart info
+        this.lastClickedChart = {
+            chartId: chartId,
+            point: e.target
+        };
+
+        // Get drill-down data based on the clicked point
+        const drilldownData = this.getNewChartDrilldownData(chartId, e.target);
+
+        if (drilldownData && drilldownData.length > 0) {
+            // Set up the drill-down table
+            this.drilldownTable.tableRecords = drilldownData;
+            this.drilldownTable.headerFieldNames = this.getNewChartDrilldownHeaders(chartId);
+            this.drilldownTable.executeBusinessUnit = e.target.argument || '';
+
+            // Show the drill-down modal
+            showModal('#DrillDownModal');
+        }
+    }
+
+    /**
+     * Get drill-down data for a specific chart
+     */
+    getNewChartDrilldownData(chartId: number, point: any): any[] {
+        // Mock drill-down data - replace with actual service call in production
+        const mockDrilldownData = [];
+
+        for (let i = 1; i <= 5; i++) {
+            const record = new Map();
+            record.set('id', `ITEM-${i}`);
+            record.set('description', `Description for ${point.argument} - Item ${i}`);
+            record.set('status', i % 2 === 0 ? 'Open' : 'Closed');
+            record.set('date', moment().subtract(i, 'days').format('YYYY-MM-DD'));
+            mockDrilldownData.push(record);
+        }
+
+        return mockDrilldownData;
+    }
+
+    /**
+     * Get drill-down table headers for a specific chart
+     */
+    getNewChartDrilldownHeaders(chartId: number): string[] {
+        return ['ID', 'DESCRIPTION', 'STATUS', 'DATE'];
+    }
+
+    /**
+     * Refresh all data in the new chart tab
+     */
+    refreshNewChartTab() {
+        this.newTabChartLoading = true;
+        this.newTabChartError = '';
+
+        this.loadNewChartTabData()
+            .then(() => {
+                this.newTabChartLoading = false;
+            })
+            .catch((error) => {
+                $log.error('Error refreshing new chart tab:', error);
+                this.newTabChartError = this.vari[0].ERROR_LOADING_DATA || 'Error refreshing chart data. Please try again.';
+                this.newTabChartLoading = false;
+            });
+    }
+
+    /**
+     * Refresh data for a specific chart
+     */
+    refreshNewChartData(chartId: number) {
+        $log.info(`Refreshing chart ${chartId}`);
+
+        // Generate fresh mock data
+        const mockData = this.generateMockChartData();
+
+        // Update the specific chart
+        switch (chartId) {
+            case 1:
+                this.newTabChartOptionsMap.set(1, this.getNewTabChart1Options(mockData.performanceData));
+                break;
+            case 2:
+                this.newTabChartOptionsMap.set(2, this.getNewTabChart2Options(mockData.trendData));
+                break;
+            case 3:
+                this.newTabChartOptionsMap.set(3, this.getNewTabChart3Options(mockData.statusData));
+                break;
+            case 4:
+                this.newTabChartOptionsMap.set(4, this.getNewTabChart4Options(mockData.gaugeData));
+                break;
+            case 5:
+                this.newTabChartOptionsMap.set(5, this.getNewTabChart5Options(mockData.workloadData));
+                break;
+        }
+    }
+
+    /**
+     * Export all charts in the new tab
+     */
+    exportNewChartTab() {
+        $log.info('Exporting new chart tab');
+
+        // Export each chart
+        this.newTabChartOptionsMap.forEach((options, chartId) => {
+            const chartElement = document.getElementById(`dashboardNewChart-${chartId}`);
+            if (chartElement) {
+                // DevExtreme charts have built-in export functionality
+                // This will trigger the chart's export menu
+                $log.info(`Chart ${chartId} can be exported using its built-in export button`);
+            }
+        });
+
+        // Show message to user
+        if (this.vari[0].EXPORT_CHART_MESSAGE) {
+            this.messageDialogBoxService.showDialog(
+                this.vari[0].EXPORT_CHART_MESSAGE,
+                '',
+                this.vari[0].OK
+            );
+        }
+    }
+
+    /**
+     * Generate mock data for development and testing
+     */
+    generateMockChartData() {
+        // Performance Overview Data
+        const performanceData = [
+            { category: 'NC', value: Math.floor(Math.random() * 100) + 20, series: 'Count' },
+            { category: 'CA', value: Math.floor(Math.random() * 100) + 20, series: 'Count' },
+            { category: 'CH', value: Math.floor(Math.random() * 100) + 20, series: 'Count' },
+            { category: 'AM', value: Math.floor(Math.random() * 100) + 20, series: 'Count' },
+            { category: 'DM', value: Math.floor(Math.random() * 100) + 20, series: 'Count' }
+        ];
+
+        // Trend Analysis Data
+        const trendData = [];
+        for (let i = 6; i >= 0; i--) {
+            trendData.push({
+                date: moment().subtract(i, 'months').format('MMM YYYY'),
+                value: Math.floor(Math.random() * 50) + 30,
+                series: 'Trend'
+            });
+        }
+
+        // Status Distribution Data
+        const statusData = [
+            { status: 'Open', category: 'NC', count: Math.floor(Math.random() * 30) + 10 },
+            { status: 'In Progress', category: 'NC', count: Math.floor(Math.random() * 30) + 10 },
+            { status: 'Closed', category: 'NC', count: Math.floor(Math.random() * 30) + 10 },
+            { status: 'Open', category: 'CA', count: Math.floor(Math.random() * 30) + 10 },
+            { status: 'In Progress', category: 'CA', count: Math.floor(Math.random() * 30) + 10 },
+            { status: 'Closed', category: 'CA', count: Math.floor(Math.random() * 30) + 10 }
+        ];
+
+        // Gauge Data
+        const gaugeData = {
+            value: Math.floor(Math.random() * 40) + 60 // 60-100 range
+        };
+
+        // Workload Distribution Data
+        const workloadData = [
+            { category: 'Quality', count: Math.floor(Math.random() * 50) + 20 },
+            { category: 'Audit', count: Math.floor(Math.random() * 50) + 20 },
+            { category: 'Document', count: Math.floor(Math.random() * 50) + 20 },
+            { category: 'Complaint', count: Math.floor(Math.random() * 50) + 20 }
+        ];
+
+        return {
+            performanceData,
+            trendData,
+            statusData,
+            gaugeData,
+            workloadData
+        };
     }
 
     loadActionCountAndApprovalGroupGridData(params) {
