@@ -17,6 +17,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200316a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -56,14 +58,17 @@ BEGIN
 			NULL;
 		END;
 		
-		Execute Immediate 'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_JOB_TRG
+		BEGIN
+			Execute Immediate 'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_JOB_TRG
 							BEFORE INSERT ON STG_PERSONNEL_BUM_JOB
 							FOR EACH ROW 
 							WHEN ((NEW.PERSONNEL_BUM_JOB_ID IS NULL) OR (NEW.PERSONNEL_BUM_JOB_ID < 1))
 								BEGIN 
 									:NEW.PERSONNEL_BUM_JOB_ID := STG_PERSONNEL_BUM_JOB_SEQ.NEXTVAL;
 								END;';
-		
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
 
 
 	  -- ----------------------------------------------------------------------

@@ -16,20 +16,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.ChPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.QChoice;
-import com.tiptech.tipqadatamodel.domain.QField;
-import com.tiptech.tipqadatamodel.domain.QJoin;
-import com.tiptech.tipqadatamodel.domain.QOpGroup;
-import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.QSavedQuery;
-import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
-import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
@@ -53,7 +40,7 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -64,6 +51,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -95,6 +83,7 @@ import static java.util.Objects.isNull;
 public class QueryService {
 
     final static Logger logger = LogManager.getLogger(QueryService.class);
+    private static final String HOST_LAST_IMPORT_DATE = "HOST_LAST_IMPORT_DATE";
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -280,9 +269,22 @@ public class QueryService {
         return temp;
     }
 
+
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        if ("T".equals(req.getqDefault())) {
+            if ("T".equals(req.getSavePublic())) {
+                queryDAO.clearPublicDefaultQueries(req.getSecurityGroups(), req.getQueryType(), userInfo.getLoginId());
+            }
+            List<String> loginIdList = new ArrayList<>();
+            loginIdList.add(userInfo.getLoginId());
+            if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
+                loginIdList.addAll(req.getLoginIds());
+            }
+            queryDAO.clearDefaultQuery(loginIdList, req.getQueryType(), userInfo.getLoginId());
+        }
         
         QSavedQuery sq = queryDAO.saveQuery(
                 userInfo.getLoginId(),
@@ -293,6 +295,7 @@ public class QueryService {
                 req.getConditions(),
                 req.getSavePublic(),
                 userInfo.getBusinessUnit(),
+                req.getSupervisedLoginId(),
                 req.getAdditionalProperties());
         
         if(sq != null) {
@@ -339,7 +342,7 @@ public class QueryService {
                 }
 
             } else if (req.getId() != 0) {
-                queryDAO.saveOrUpdateObjects(existingSecGroups);
+                queryDAO.deleteAllSecGrp(req.getId());
             }
             if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
                 // run VNumber and put into userInfo
@@ -347,16 +350,59 @@ public class QueryService {
                 List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions, userInfo.getBusinessUnit());
                 userInfo.setSuppliers(temp);
             }
+            if ("T".equals(req.getSupervisedLoginId())) {
+                if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
+                    Date currentDate = dateUtils.getCurrentUTCDate();
+                    updateAcIdRel(sq.getId(), req.getLoginIds(), currentDate, sq.getBusinessUnit());
+                }
+            } else {
+                queryDAO.deleteAllAcIdRel(sq.getId());
+            }
             response.setId(sq.getId());
         }
         return response;
+    }
+
+    private void updateAcIdRel(long id, List<String> acIdList, Date currentDate, String businessUnit) {
+        List<QSavedQueryAcIdRel> existingAcIds = queryDAO.getAllQSavedQueryAcIdRelList(id);
+        List<QSavedQueryAcIdRel> relToSave = new ArrayList<>();
+        List<QSavedQueryAcIdRel> relToDelete = existingAcIds.stream()
+                .filter(existing -> acIdList.stream().noneMatch(newRel -> newRel.equals(existing.getLoginid())))
+                .collect(Collectors.toList());
+
+        relToDelete.forEach(item -> {
+            item.setDateModified(currentDate);
+            item.setWhoModified(userInfo.getLoginId());
+        });
+
+        if(relToDelete.size() > 0){
+            queryDAO.deleteObjects(relToDelete);
+        }
+
+        acIdList.forEach(loginId -> {
+            QSavedQueryAcIdRel existing = existingAcIds.stream()
+                    .filter(oldAcId -> loginId.equals(oldAcId.getLoginid())).findFirst().orElse(null);
+
+            if (isNull(existing)) {
+                QSavedQueryAcIdRel newAcIdRel = new QSavedQueryAcIdRel();
+                newAcIdRel.setqSavedQueryId(id);
+                newAcIdRel.setLoginid(loginId);
+                newAcIdRel.setDateModified(currentDate);
+                newAcIdRel.setWhoModified(userInfo.getLoginId());
+                newAcIdRel.setBusinessUnit(businessUnit);
+                relToSave.add(newAcIdRel);
+            }
+        });
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 
     public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) throws Exception {
         QueryDeleteResponseDTO response = new QueryDeleteResponseDTO();
         QSavedQuery userQuery = queryDAO.getQueryById(req.getId());
         boolean result = false;
-        if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
+        if (userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
             queryDAO.deleteAllSecGrp(req.getId());
             queryDAO.deleteAllAcIdRel(req.getId());
@@ -823,7 +869,7 @@ public class QueryService {
         StringBuilder newCrit = new StringBuilder(200);
         newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
 
-        varCnt = buildCriteriaString(colName, op, value, template, newCrit, varCnt, dates, key, today, newSelect);
+        varCnt = buildCriteriaString(colName, op, value, template, newCrit, varCnt, dates, key, today, newSelect, dto);
 
         newCrit.append(" ");
         criteria.add(newCrit.toString());
@@ -901,6 +947,9 @@ public class QueryService {
 
         Map<String, Date> dates = result.getDates();
         for(String key : dates.keySet()) {
+            if (result.shouldSkipUtcConversion(key)) {
+                continue;
+            }
             String buTimeZoneId = businessUnitDAO.getBuTimeZone(userInfo.getBusinessUnit());
             Date utcDate = dateUtils.convertToTimeZone(dates.get(key), buTimeZoneId, "UTC");
             dates.put(key, utcDate);
@@ -1473,16 +1522,29 @@ public class QueryService {
 
         return response;
     }
-    
-    public String queryNOP(String relation) {
-        // Previously this function was succeding for AND relation and preventing success for OR relation
-        // This created discrepancy when querying on the same field with different relation.
-        // Querying on a table that does not have intended query field brought in all records with AND relation
-        // Querying on a table that does not have intended query field brought no records with OR relation
-        // Currently bringing in all the records and then post processing the result.
 
-        if ( "AND".equals(relation) || "OR".equals(relation)) {
+//    TODO: OLD CODE: will be removed after the ticket is resolved
+//    public String queryNOP(String relation) {
+//        // Previously this function was succeding for AND relation and preventing success for OR relation
+//        // This created discrepancy when querying on the same field with different relation.
+//        // Querying on a table that does not have intended query field brought in all records with AND relation
+//        // Querying on a table that does not have intended query field brought no records with OR relation
+//        // Currently bringing in all the records and then post processing the result.
+//
+//        if ( "AND".equals(relation) || "OR".equals(relation)) {
+//            return " (1 = 1) ";
+//        }
+//        return " NULL "; // this will blow up the query, but you shouldn't get here
+//    }
+
+    public String queryNOP(String relation) {
+        // FIX: Corrected AND/OR logic to properly handle neutral conditions
+        // For AND: (1 = 1) is neutral - doesn't restrict results
+        // For OR: (1 = 0) is neutral - doesn't expand results
+        if ("AND".equals(relation)) {
             return " (1 = 1) ";
+        } else if ("OR".equals(relation)) {
+            return " (1 = 0) ";
         }
         return " NULL "; // this will blow up the query, but you shouldn't get here
     }
@@ -1597,19 +1659,29 @@ public class QueryService {
     }
 
     public int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit) throws Exception {
-        return buildCriteriaString(colName, op, values, template, crit, 0, null, null, null, null);
+        return buildCriteriaString(colName, op, values, template, crit, 0, null, null, null, null, null);
     }
 
     private int buildCriteriaString(String colName, QOperation op, List values, String template, StringBuilder crit, int varCnt,
-                                      Map<String, Date> dates, String key, Date today, SelectDTO newSelect ) throws Exception {
+                                      Map<String, Date> dates, String key, Date today, SelectDTO newSelect, QueryOptionsDTO dto ) throws Exception {
         String opGroup = op.getqOpGroupName();
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
                 && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
-            template = template.replaceAll("col", "UPPER(col)");
+            boolean  allValuesEmpty = true;
             for (int index = 0; index < values.size(); index++) {
                 values.set(index, values.get(index).toString().toUpperCase());
+                if (!values.get(index).toString().isEmpty()) {
+                    allValuesEmpty = false;
+                }
             }
+            /// When using "Which Contains" operation with blank/empty string values,
+            /// ensure all results are returned by including NULL values in the query
+            if (template.equals("col like '%snip%'") &&  allValuesEmpty) {
+                template += " or col is null";
+            }
+            template = template.replaceAll("col", "UPPER(col)");
+            template = "(" + template + ")";
         }
 
         if ( newSelect == null ) {
@@ -1647,6 +1719,7 @@ public class QueryService {
                             case 1:
                                 temp = dateres.get(0);
                             default:
+                                checkAndAddSkipUtcConversionKeys(colName, dto, temp, temp2);
                                 break;
                         }
 
@@ -1685,5 +1758,303 @@ public class QueryService {
             sortedQfields.forEach(qField -> sortedQFieldList.add(qField));
         });
         return sortedQFieldList;
+    }
+
+    private void checkAndAddSkipUtcConversionKeys(String colName, QueryOptionsDTO dto, String temp, String temp2) {
+        if (isNull(dto)) {
+            return;
+        }
+
+        String[] colValues = colName.split("[.]");
+        if (colValues.length == 2 && HOST_LAST_IMPORT_DATE.equals(colValues[1])) {
+            if (!isNull(temp) && !temp.isEmpty()) {
+                String keyName = temp.startsWith(":") ? temp.substring(1) : temp;
+                dto.addSkipUtcConversionKey(keyName);
+            }
+
+            if (!isNull(temp2) && !temp2.isEmpty()) {
+                String keyName = temp2.startsWith(":") ? temp2.substring(1) : temp2;
+                dto.addSkipUtcConversionKey(keyName);
+            }
+        }
+    }
+
+    /**
+     * Builds optimized memo text query based on all supported query types
+     */
+    void buildOptimizedMemoTextQuery(String colName, StringBuilder sql, QuerySpecificDTO curr) throws Exception {
+        if (curr.getValues() == null || curr.getValues().isEmpty()) {
+            sql.append("1 = 1");
+            return;
+        }
+
+        String searchValue = curr.getValues().get(0).toString();
+        String opTemplate = curr.getOp().getTemplate();
+        boolean isOracle = !queryDAO.isMSSQLDatabase();
+
+        logger.debug("Template: " + opTemplate + ", SearchValue: " + searchValue);
+
+        // Determine query type based on operation template
+        // Check negated operations first to avoid conflicts
+        if (isDoesNotContainOperation(opTemplate)) {
+            // Does not contain - negated optimized infix search
+            if (isOracle) {
+                sql.append("(" + colName + " IS NULL OR INSTR(" + colName + ", ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") = 0)");
+            } else {
+                sql.append("(" + colName + " IS NULL OR CHARINDEX(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(", " + colName + ") = 0)");
+            }
+        } else if (isDoesNotStartWithOperation(opTemplate)) {
+            // Does not start with - negated optimized prefix search
+            if (isOracle) {
+                sql.append("(" + colName + " IS NULL OR DBMS_LOB.COMPARE(SUBSTR(")
+                        .append(colName)
+                        .append(", 1, LENGTH(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")), ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") != 0)");
+            } else {
+                sql.append("(" + colName + " IS NULL OR LEFT(" + colName + ", LEN(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")) != ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")");
+            }
+        } else if (isDoesNotEndWithOperation(opTemplate)) {
+            // Does not end with - negated optimized suffix search
+            if (isOracle) {
+                sql.append("(" + colName + " IS NULL OR DBMS_LOB.COMPARE(SUBSTR(")
+                        .append(colName)
+                        .append(", LENGTH(")
+                        .append(colName)
+                        .append(") - LENGTH(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") + 1), ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") != 0)");
+            } else {
+                sql.append("(" + colName + " IS NULL OR RIGHT(" + colName + ", LEN(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")) != ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")");
+            }
+        } else if (isEqualOperation(opTemplate)) {
+            // Equal
+            if (isOracle) {
+                // Oracle CLOB comparison using DBMS_LOB.COMPARE
+                sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(")
+                        .append(colName)
+                        .append(", ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") = 0)");
+            } else {
+                sql.append("(" + colName + " IS NOT NULL AND " + colName);
+                sql.append(" = ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")");
+            }
+
+        } else if (isStartsWithOperation(opTemplate)) {
+            // Starts with - optimized prefix search
+            if (isOracle) {
+                // Oracle CLOB starts with using DBMS_LOB.COMPARE
+                sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(SUBSTR(")
+                        .append(colName)
+                        .append(", 1, LENGTH(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")), ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") = 0)");
+            } else {
+                sql.append("(" + colName + " IS NOT NULL AND LEFT(" + colName + ", LEN(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")) = ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")");
+            }
+        } else if (isContainsOperation(opTemplate)) {
+            // Contains - optimized infix search
+            if (isOracle) {
+                sql.append("(" + colName + " IS NOT NULL AND INSTR(" + colName + ", ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") > 0)");
+            } else {
+                sql.append("(" + colName + " IS NOT NULL AND CHARINDEX(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(", " + colName + ") > 0)");
+            }
+        } else if (isEndsWithOperation(opTemplate)) {
+            // Ends with - optimized suffix search
+            if (isOracle) {
+                // Oracle CLOB ends with using DBMS_LOB.COMPARE and LENGTH
+                sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(SUBSTR(")
+                        .append(colName)
+                        .append(", LENGTH(")
+                        .append(colName)
+                        .append(") - LENGTH(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") + 1), ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(") = 0)");
+            } else {
+                sql.append("(" + colName + " IS NOT NULL AND RIGHT(" + colName + ", LEN(")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")) = ")
+                        .append(StringHelper.stringToSQLString(searchValue))
+                        .append(")");
+            }
+        } else if (isContainedInListOperation(opTemplate, curr)) {
+            // Contained in List - handle multiple values
+            sql.append("(" + colName + " IS NOT NULL AND (");
+            for (int i = 0; i < curr.getValues().size(); i++) {
+                if (i > 0) {
+                    sql.append(" OR ");
+                }
+                String listValue = curr.getValues().get(i).toString();
+                if (isOracle) {
+                    sql.append("INSTR(" + colName + ", ")
+                            .append(StringHelper.stringToSQLString(listValue))
+                            .append(") > 0");
+                } else {
+                    sql.append("CHARINDEX(")
+                            .append(StringHelper.stringToSQLString(listValue))
+                            .append(", " + colName + ") > 0");
+                }
+            }
+            sql.append("))");
+        } else if (isBlankOperation(opTemplate)) {
+            // Which is blank - check for null or empty
+            if (isOracle) {
+                sql.append("(" + colName + " IS NULL OR LENGTH(" + colName + ") = 0)");
+            } else {
+                sql.append("(" + colName + " IS NULL OR " + colName + " = '')");
+            }
+        } else if (isNotBlankOperation(opTemplate)) {
+            // Which is not blank - check for not null and not empty
+            if (isOracle) {
+                sql.append("(" + colName + " IS NOT NULL AND LENGTH(" + colName + ") > 0)");
+            } else {
+                sql.append("(" + colName + " IS NOT NULL AND " + colName + " != '')");
+            }
+        } else {
+            // Fallback to original LIKE for unknown operations
+            buildCriteriaString("" + colName + "", curr.getOp(), curr.getValues(), curr.getOp().getTemplate(), sql);
+        }
+    }
+
+    /**
+     * Helper methods to identify operation types based on template patterns
+     */
+    private boolean isEqualOperation(String template) {
+        return template != null && (
+                template.contains("col = 'snip'") ||
+                        template.contains("col = snip") ||
+                        template.matches(".*col\\s*=\\s*['\"]?snip['\"]?.*")
+        );
+    }
+
+    private boolean isStartsWithOperation(String template) {
+        return template != null && (
+                template.contains("col LIKE 'snip%'") ||
+                        template.contains("LIKE 'snip%'") ||
+                        template.contains("col like 'snip%'") ||
+                        template.contains("like 'snip%'")
+        );
+    }
+
+    private boolean isContainsOperation(String template) {
+        boolean result = template != null && (
+                template.contains("col LIKE '%snip%'") ||
+                        template.contains("LIKE '%snip%'") ||
+                        template.contains("col like '%snip%'") ||
+                        template.contains("like '%snip%'")
+        );
+        if (result) {
+            logger.debug("CONTAINS pattern matched for template: " + template);
+        }
+        return result;
+    }
+
+    private boolean isEndsWithOperation(String template) {
+        return template != null && (
+                template.contains("col LIKE '%snip'") ||
+                        template.contains("LIKE '%snip'") ||
+                        template.contains("col like '%snip'") ||
+                        template.contains("like '%snip'")
+        );
+    }
+
+    private boolean isDoesNotStartWithOperation(String template) {
+        return template != null && (
+                template.contains("col NOT LIKE 'snip%'") ||
+                        template.contains("NOT LIKE 'snip%'") ||
+                        template.contains("col not like 'snip%'") ||
+                        template.contains("not like 'snip%'")
+        );
+    }
+
+    private boolean isDoesNotContainOperation(String template) {
+        boolean result = template != null && (
+                template.contains("col NOT LIKE '%snip%'") ||
+                        template.contains("NOT LIKE '%snip%'") ||
+                        template.contains("col not like '%snip%'") ||
+                        template.contains("not like '%snip%'")
+        );
+        if (result) {
+            logger.debug("DOES NOT CONTAIN pattern matched for template: " + template);
+        }
+        return result;
+    }
+
+    private boolean isDoesNotEndWithOperation(String template) {
+        return template != null && (
+                template.contains("col NOT LIKE '%snip'") ||
+                        template.contains("NOT LIKE '%snip'") ||
+                        template.contains("col not like '%snip'") ||
+                        template.contains("not like '%snip'")
+        );
+    }
+
+    private boolean isContainedInListOperation(String template, QuerySpecificDTO curr) {
+        return template != null && (
+                template.contains("col IN (snip)") ||
+                        template.contains("IN (snip)") ||
+                        template.contains("col in (snip)") ||
+                        template.contains("in (snip)") ||
+                        curr.getValues().size() > 1
+        );
+    }
+
+    private boolean isBlankOperation(String template) {
+        return template != null && (
+                template.contains("(col IS NULL or col = '')") ||
+                        template.contains("(col is null or col = '')") ||
+                        template.contains("(col IS NULL OR col = '')") ||
+                        template.contains("(col is null OR col = '')") ||
+                        template.contains("col IS NULL") ||
+                        template.contains("col is null") ||
+                        template.contains("col = ''") ||
+                        template.contains("col = \"\"")
+        );
+    }
+
+    private boolean isNotBlankOperation(String template) {
+        return template != null && (
+                template.contains("(col IS NOT NULL OR col != '')") ||
+                        template.contains("(col is not null or col != '')") ||
+                        template.contains("(col IS NOT NULL AND col != '')") ||
+                        template.contains("(col is not null and col != '')") ||
+                        template.contains("col IS NOT NULL") ||
+                        template.contains("col is not null") ||
+                        template.contains("col != ''") ||
+                        template.contains("col <> ''") ||
+                        template.contains("col != \"\"") ||
+                        template.contains("col <> \"\"")
+        );
     }
 }

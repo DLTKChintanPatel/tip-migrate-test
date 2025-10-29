@@ -13,6 +13,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+    editionable_error EXCEPTION;
+    PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+    trigger_does_not_exist EXCEPTION;
+    PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o240918b';
@@ -93,6 +97,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+        BEGIN
+            EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP1_TRG';
+            EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+        END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP1_TRG 
                 BEFORE INSERT ON NC_GENERIC_POP1
@@ -101,7 +109,8 @@ BEGIN
                     :NEW.NC_GENERIC_POP1_PK := NC_GENERIC_POP1_SEQ.NEXTVAL;
                 END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+                WHEN object_exists THEN NULL;
 		END;
 
         -----------------NC_GENERIC_POP5--------------------
@@ -143,6 +152,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+        BEGIN
+            EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP5_TRG';
+            EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+        END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP5_TRG 
                 BEFORE INSERT ON NC_GENERIC_POP5
@@ -151,7 +164,8 @@ BEGIN
                     :NEW.NC_GENERIC_POP5_PK := NC_GENERIC_POP5_SEQ.NEXTVAL;
                 END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+                WHEN object_exists THEN NULL;
 		END;
 
          -----------------NC_GENERIC_POP6--------------------
@@ -197,6 +211,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+        BEGIN
+            EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP6_TRG';
+            EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+        END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP6_TRG 
             BEFORE INSERT ON NC_GENERIC_POP6
@@ -205,7 +223,8 @@ BEGIN
                 :NEW.NC_GENERIC_POP6_PK := NC_GENERIC_POP6_SEQ.NEXTVAL;
             END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+                WHEN object_exists THEN NULL;
 		END;
 
         -----------------CA_GENERIC_POP1--------------------
@@ -250,6 +269,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+        BEGIN
+            EXECUTE IMMEDIATE 'DROP TRIGGER CA_GENERIC_POP1_TRG';
+            EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+        END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_GENERIC_POP1_TRG 
             BEFORE INSERT ON CA_GENERIC_POP1
@@ -258,7 +281,8 @@ BEGIN
                 :NEW.CA_GENERIC_POP1_PK := CA_GENERIC_POP1_SEQ.NEXTVAL;
             END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+                WHEN object_exists THEN NULL;
 		END;
 
         -----------------CA_GENERIC_POP2--------------------
@@ -313,6 +337,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+        BEGIN
+            EXECUTE IMMEDIATE 'DROP TRIGGER CA_GENERIC_POP2_TRG';
+            EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+        END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER "CA_GENERIC_POP2_TRG" 
             BEFORE INSERT ON CA_GENERIC_POP2
@@ -321,7 +349,8 @@ BEGIN
                 :NEW.CA_GENERIC_POP2_PK := CA_GENERIC_POP2_SEQ.NEXTVAL;
             END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+                WHEN object_exists THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------

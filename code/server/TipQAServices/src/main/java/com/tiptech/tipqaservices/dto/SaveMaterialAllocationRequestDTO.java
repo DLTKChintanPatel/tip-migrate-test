@@ -10,7 +10,6 @@ import java.util.List;
 
 public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private List<ImMaterialAllocation> materialAllocationList;
-    private List<MaterialExpirSupOverride> materialExpirSupOverrides;
     private BigDecimal workingQty;
     private boolean continueClicked;
     private String partNumber;
@@ -24,14 +23,6 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
 
     public List<ImMaterialAllocation> getMaterialAllocationList() {
         return materialAllocationList;
-    }
-
-    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrides() {
-        return materialExpirSupOverrides;
-    }
-
-    public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
-        this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
 
     public void setContinueClicked(boolean continueClicked) {

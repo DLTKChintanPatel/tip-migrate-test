@@ -6,4 +6,5 @@ export interface TipPopupRequestDTO extends BaseRequestDTO {
     moduleName?: string;
     fromAuditTrail?: boolean;
     lineNumber?: number;
+    tabName?: string;
 }

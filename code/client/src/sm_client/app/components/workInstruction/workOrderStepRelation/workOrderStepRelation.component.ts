@@ -223,7 +223,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderDesc',
                 "allowEditing": true,
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "caption":   lang.STEP_ORDER_DESCRIPTION,
+                "editorOptions": {
+                    onValueChanged: function(args) {
+                        // Clone the row if we haven't already
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        }
+                        // Set the edited state immediately
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    }
+                }
             },
             {
                 "alignment": 'center', //can edit
@@ -736,7 +747,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
                     //needed for only sending over edited records moving record edited and new rec checks to this method
                     this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
-                    this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                    this.selectedStep.planApprovalStatus = "NEW";
                     if (this.serialNumbersGridData.length !== 0 && this.selectedStep.stepQty < this.domain.workInstructions.selectedWo.orderQty) {
                         this.isCopyStepOperation = false;
                         this.showSerialNumberCompletionModal();
@@ -847,6 +858,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 } else {
                     this.domain.recordEdited = true;
                     this.selectedStep.RStatus = 'I';
+                    this.selectedStep.planApprovalStatus = "NEW";
                     this.deletedStepRelationList.push(this.selectedStep);
                     this.updateSaveStepsList(this.selectedStep);
                     this.clearUpdatedOpStepsList(this.selectedStep);
@@ -1060,8 +1072,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
-                self.saveStepRelation(e.selectedRowsData[0]);
-               
+                self.saveStepRelation(e.selectedRowsData[0]);   
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
                 self.loadAssignedSerialNumbersForOperationStep();
@@ -1096,7 +1107,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onEditingStart', e);
             if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || this.isStepOnHold(e.key, false) || (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")  // to do
+            || this.isStepOnHold(e.key, false)   // commenting out this condition for TFS 2319894 (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")
             || (e.key.reqSfeWitness && e.key.reqSfeWitness !== "N") || (e.column.dataField === "stepQty" && e.key && e.key.operationStatus != 'W')) {
                 e.cancel = true;
             }
@@ -1104,7 +1115,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (e.data != self.selectedStep) {
+            if (e.data && e.data != self.selectedStep) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([self.newRec]);
             }

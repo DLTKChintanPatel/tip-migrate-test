@@ -5,8 +5,10 @@ import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -66,6 +68,17 @@ public class LoggedInUsersService {
             userDetails.setReadOnly(request.getReadOnly());
             boolean isLoginApi = request.getApi().toLowerCase().contains("login");
             loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi, client);
+
+            /** Update GAudit table also when a server side call is made */
+            GAudit gAudit = new GAudit();
+            gAudit.setLoginid(request.getLoginId());
+            gAudit.setOsuser(request.getLoginId());
+            gAudit.setBusinessUnit(request.getBusinessUnit());
+            gAudit.setSessionName(sessionId);
+            gAudit.setModulefrom(request.getWorkflow());
+            gAudit.setModuleid(request.getWorkflow());
+            gAudit.setReadOnly(request.getReadOnly());
+            loggedInUsersDAO.saveOrUpdateGAudit(gAudit, client);
         } catch (Throwable e) {
             throw e;
         }
@@ -84,11 +97,11 @@ public class LoggedInUsersService {
         return response;
     }
 
-    public LoggedInUsersResponseDTO getModuleLicenseUsageData() throws Throwable {
+    public LoggedInUsersResponseDTO getModuleLicenseUsageData(BaseRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
         Date date = utilDAO.getCurrentUTCDate();
         date = DateUtils.truncate(date);
-        String bu = "!!!"; // For select data from all business unit we are using '!!!'
+        String bu = request.getBusinessUnit(); // For select data from all business unit we are using '!!!'
         LoggedInUsersCountDTO tipQaCnt = new LoggedInUsersCountDTO();
         LoggedInUsersCountDTO tipSfeCnt = new LoggedInUsersCountDTO();
         LoggedInUsersCountDTO readOnlyCnt = new LoggedInUsersCountDTO();
@@ -147,5 +160,13 @@ public class LoggedInUsersService {
             userCnt.setMonthPeak(userCounts[0] != null ? Long.parseLong(((Number) userCounts[0]).toString()) : 0L);
             userCnt.setMonthAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
         }
+    }
+
+    public GAudit getGAuditRecordsByLoginId(String loginId) throws Throwable {
+         List<GAudit> gAuditList = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
+         if(gAuditList != null && !gAuditList.isEmpty()){
+             return gAuditList.get(0);
+         }
+         return null;
     }
 }

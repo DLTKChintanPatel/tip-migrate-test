@@ -65,6 +65,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     allSelectedRskListRows: RskListResultDTO[];
     currentRskRecordIndex: number;
     query: RskProcessQueryParams;
+    qfQuery: RskProcessQueryParams;
     isRskCreating: boolean;
     isRskUpdating: boolean;
     headerInfo: RskProcessHeaderInfo;
@@ -79,7 +80,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     processEnabled: boolean;
     userHasEditAccess: boolean;
     subscribedRecords: number[];
-    showDetail: boolean;
+    showTaskPlanningDetail: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     lockedByOther: boolean;
     supplierRestrictionObj: any;
@@ -89,7 +90,6 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     CHANAGE_MANAGEMENT_ENUMS: any;
     rskTaskPlanGridData: RskTaskPlan[];
     potentialAreasOfImpactList: RskPotAreaOfImpact[];
-    showDetailed: boolean;
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     allowNavigatingtoIdentification: boolean = false;
@@ -138,9 +138,8 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
-        this.showDetail = false;
+        this.showTaskPlanningDetail = false;
         this.processingGridDataEdited = false;
-        this.showDetailed = false;
     }
 
     getProcessEnabled (): boolean {

@@ -69,7 +69,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     approvalGroup: string;
     inspectApprovalGrp: string;
     alwProcOpenActionItem: string;
-    usingChildren: boolean;
     planRevision: any;
     userData: any;
     approvalGrpField: any;
@@ -154,8 +153,9 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.operationMethodList = [
             { "value": '', "name": this.vari[0].BLANK },
             { "value": 'I', "name": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION },
-            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION },
-            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING }
+            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING },
+            { "value": 'P', "name": this.vari[0].OPERATION_METHOD_PARENT_OPERATION },
+            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION }            
         ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
@@ -195,7 +195,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.approvalGroup = "";
         this.inspectApprovalGrp = "";
         this.alwProcOpenActionItem = "";
-        this.usingChildren = false;
+        this.domain.usingChildren = false;
     }
 
     performQuery() {
@@ -229,7 +229,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
             "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
             "approvalGroup":             this.approvalGroup,
-            "queryLbu":                  this.usingChildren,
+            "queryLbu":                  this.domain.usingChildren,
             "inspectApprovalGrp":        this.inspectApprovalGrp,
             "alwProcOpenActionItem":     this.alwProcOpenActionItem
         };

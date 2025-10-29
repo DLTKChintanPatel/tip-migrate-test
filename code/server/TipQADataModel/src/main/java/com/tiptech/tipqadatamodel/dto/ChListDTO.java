@@ -18,6 +18,7 @@ public class ChListDTO extends ChIdentification {
     private String partNumber;
     private String proprietary;
     private String countryCode;
+    private String compositeKey;
 
     public List<CustomDataDTO> getAdditionalFields() {
         return additionalFields;
@@ -75,4 +76,11 @@ public class ChListDTO extends ChIdentification {
         this.countryCode = countryCode;
     }
 
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
 }

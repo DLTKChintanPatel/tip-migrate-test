@@ -1,9 +1,8 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { DxChartComponent } from 'devextreme-angular';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -11,10 +10,10 @@ import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { calculateTimeDifferenceInSeconds } from 'src/sm_client/app/utils/dateUtils';
 
 let standaloneController:any = null;
 
@@ -205,53 +204,29 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.populatePointData();
     }
 
-    populateSubgroupData() {
+    populateSubgroupData(): void {
         // TWJ-9463 filter out subgroups by workcenter
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0; i < this.domain.originalData.length; i++) {
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                    if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn &&
-                        this.domain.originalData[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
-                        this.subgroupData.push(this.domain.originalData[i]);
-                    }
-                } else {
-                    this.subgroupData.push(this.domain.originalData[i]);
-                }
-            }
-        } else {
-            for (let i = 0; i < this.domain.originalData.length; i++) {
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                    if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
-                        this.subgroupData.push(this.domain.originalData[i]);
-                    }
-                } else {
-                    this.subgroupData.push(this.domain.originalData[i]);
-                }
+        const record = this.domain.currentSelectedRecord;
+        if (!record) return;
+        for (const data of this.domain.originalData) {
+            const critSnMatches = !record.critSn || data.critSn === record.critSn;
+            const workCenterMatches = !record.workCenter || data.workCenter === record.workCenter;
+            const dateValid = calculateTimeDifferenceInSeconds(new Date(data.sessionDate), new Date(record.sessionDate)) >= 0;
+            if (critSnMatches && workCenterMatches && dateValid) {
+                this.subgroupData.push(data);
             }
         }
     }
 
-    populatePointData() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0; i < this.domain.points.length; i++) {
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                    if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn &&
-                        this.domain.points[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
-                        this.pointData.push(this.domain.points[i]);
-                    }
-                } else {
-                    this.pointData.push(this.domain.points[i]);
-                }
-            }
-        } else {
-            for (let i = 0; i < this.domain.points.length; i++) {
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
-                    if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
-                        this.pointData.push(this.domain.points[i]);
-                    }
-                } else {
-                    this.pointData.push(this.domain.points[i]);
-                }
+    populatePointData(): void {
+        const record = this.domain.currentSelectedRecord;
+        if (!record) return;
+        for (const point of this.domain.points) {
+            const critSnMatches = !record.critSn || point.critSn === record.critSn;
+            const workCenterMatches = !record.workCenter || point.workCenter === record.workCenter;
+            const dateValid = calculateTimeDifferenceInSeconds(new Date(point.sessionDate), new Date(record.sessionDate)) >= 0;
+            if (critSnMatches && workCenterMatches && dateValid) {
+                this.pointData.push(point);
             }
         }
     }
@@ -277,10 +252,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         for (let i = 0; i < this.pointData.length; i++) {
             this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
-        let subgroupCount = this.setup.defaultSubgroups;
-        if (!subgroupCount) {
-            subgroupCount = 25;
-        }
         if (this.subgroupData.length > 0) {
             let lastSubgroup = this.subgroupData[this.subgroupData.length - 1];
             this.xbarBar = lastSubgroup.xbarBar;
@@ -295,8 +266,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            if (this.subgroupData.length > subgroupCount) {
-                this.subgroupRange = [ this.subgroupData.length - subgroupCount, this.subgroupData.length - 1 ];
+            if (this.subgroupData.length > this.domain.visibleDataPointLimit) {
+                this.subgroupRange = [ this.subgroupData.length - this.domain.visibleDataPointLimit, this.subgroupData.length - 1 ];
             } else {
                 this.subgroupRange = [ 0, this.subgroupData.length - 1 ];
             }
@@ -388,7 +359,17 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            this.runRange = [ 0, this.pointData.length - 1 ];
+            if (this.pointData.length > this.domain.visibleDataPointLimit) {
+                this.runRange = [ this.pointData.length - this.domain.visibleDataPointLimit, this.pointData.length - 1 ];
+            } else {
+                this.runRange = [ 0, this.pointData.length - 1 ];
+            }
+            
+            // Convert x to string for discrete bar alignment (removes bar gaps)
+            this.histogramBins = this.histogramBins.map(bin => ({
+                ...bin,
+                "x": parseFloat(bin.x.toFixed(3)).toString()
+            }));
         }
         this.configCharts();
     }
@@ -571,10 +552,19 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             }
         ];
         this.argumentAxisXbarData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.xbarData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisXbarData = {
-            "visualRange":   [ this.xbarGraphMin, this.xbarGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointXbarData = (point) => {
@@ -591,8 +581,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent.instance.render();
-            this.xbarChartExpandedComponent.instance.render();
+            this.xbarChartComponent?.instance.render();
+            this.xbarChartExpandedComponent?.instance.render();
           }, 10);
 
     }
@@ -656,10 +646,18 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.commonSeriesSettingsHistogramBins = {
             "argumentField": "x",
             "valueField":    "y",
-            "type":          'line',
+            "type":          'bar',
             "hoverMode":     "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color":         "#00ced1",
+            "barPadding":    0,
+            "point": {
+                "border": {
+                "color": "#0395ab",
+                "visible": true,
+                "width": 1
+                }
+            }
         };
         this.legendHistogramBins = {
             "verticalAlignment":   "bottom",
@@ -671,11 +669,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 "name":       'YAXIS',
                 "valueField": 'y',
                 "tagField":   'extraData',
-                "type":       'line'
+                "type":       'bar'
             }
         ];
         this.argumentAxisHistogramBins = {
-            "visualRange":   [ this.histogramXMin, this.histogramXMax ],
+            "type": "discrete",
             "constantLines": histogramConstantLines
         };
         this.valueAxisHistogramBins = {
@@ -688,8 +686,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent.instance.render();
-            this.histogramChartExpandedComponent.instance.render();
+            this.histogramChartComponent?.instance.render();
+            this.histogramChartExpandedComponent?.instance.render();
         }, 10);
         // this.customizePointHistogramBins = (point) => {
         //     var color = this.argument < this.specMax || this.argument > this.specMax ? '#bbb8b8' : '#00ced1';
@@ -909,10 +907,19 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             }
         ];
         this.argumentAxisRangeData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.rangeData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRangeData = {
-            "visualRange":   [ this.rangeGraphMin, this.rangeGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointRangeData = (point) => {
@@ -929,8 +936,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent.instance.render();
-            this.rangeChartExpandedComponent.instance.render();
+            this.rangeChartComponent?.instance.render();
+            this.rangeChartExpandedComponent?.instance.render();
         }, 10);
         // this.rangeChart = {
         //     "dataSource":           this.rangeData,
@@ -1061,11 +1068,21 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 "type":       'line'
             }
         ];
+
         this.argumentAxisRunData = {
-            "visualRange": this.runRange
+            "visualRange": [this.runRange[0], this.runRange[1]],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.runData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange":   [ this.runGraphMin, this.runGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],  
+            "valueMarginsEnabled": false, 
             "constantLines": runChartConstantLines
         };
         this.customizePointRunData = (point) => {
@@ -1081,8 +1098,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent.instance.render();
-            this.runChartExpandedComponent.instance.render();
+            this.runChartComponent?.instance.render();
+            this.runChartExpandedComponent?.instance.render();
         }, 10);
         // this.runChart = {
         //     "dataSource":           this.runData,

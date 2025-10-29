@@ -17,7 +17,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].SECURITY_GROUP}}">{{vari[0].SECURITY_GROUP}}</label>
-                <input id='acSecurityGroupQuery1' type="text" maxlength="10" class="form-control uppercase"  class="form-control uppercase" [(ngModel)]="domain.queryData.securityGroup"   capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:1')" />
+                <input id='acSecurityGroupQuery1' type="text" maxlength="10" class="form-control uppercase" [(ngModel)]="domain.queryData.securityGroup" (ngModelChange)="domain.queryData.securityGroup = $event?.toUpperCase()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '464eeea0957531a00e280485d3e2e2136a0cbaaedad2f5611bc31bed68eaed2b:1')" />
             </div>
         </div>
     </div>

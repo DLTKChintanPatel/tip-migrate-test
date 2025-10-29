@@ -17,6 +17,8 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { Observable } from 'rxjs';
 import { RiSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupResponseDTO.model';
 import { RiPwadminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPwadminResponseDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -83,7 +85,11 @@ export class RiSpecificCriteriaService {
         .pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {
+    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
+
+    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean, showEditableCritCode?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'riSpecificCriteriaGrid1',
@@ -96,7 +102,8 @@ export class RiSpecificCriteriaService {
 				"id":	'riSpecificCriteriaGrid2',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRITERIA_CODE']
+                "caption":   lang['SPECIFIC_CRITERIA_CODE'],
+                "allowEditing": showEditableCritCode || false
             },
             {
 				"id":	'riSpecificCriteriaGrid3',

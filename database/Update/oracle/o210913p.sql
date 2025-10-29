@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o210913p';
   res := update_begin_step(filename, '10.0.0.16');
@@ -67,8 +69,8 @@ BEGIN
 		'CREATE OR REPLACE TRIGGER CM_CUSTOM_DATA_TRG BEFORE INSERT ON CM_CUSTOM_DATA FOR EACH ROW 
 		WHEN ((NEW.CM_CUSTOM_DATA_PK IS NULL) OR (NEW.CM_CUSTOM_DATA_PK < 1)) BEGIN :NEW.CM_CUSTOM_DATA_PK := CM_CUSTOM_DATA_SEQ.NEXTVAL; END;';
 	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
+	  WHEN object_exists THEN NULL;
+    WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

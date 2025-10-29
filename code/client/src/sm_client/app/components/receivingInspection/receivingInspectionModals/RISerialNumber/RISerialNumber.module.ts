@@ -9,6 +9,7 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 @NgModule({
   imports: [
     CommonModule,
@@ -19,7 +20,8 @@ import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
     TipUiSortableModule,
     TipAttachmentBarModule,
     TipInfoDrilldownModule,
-    RITraceabilityModule
+    RITraceabilityModule,
+    TipAttributeDirectivesModule
 ],
   declarations: [RISerialNumber],
   

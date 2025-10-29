@@ -119,11 +119,8 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
-        //gridConfig.scrolling = {
-        //     "mode": "infinite"
-        // };
         gridConfig.height = 500;
         gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ]; // to do
         // gridConfig.focusedRowEnabled = true;

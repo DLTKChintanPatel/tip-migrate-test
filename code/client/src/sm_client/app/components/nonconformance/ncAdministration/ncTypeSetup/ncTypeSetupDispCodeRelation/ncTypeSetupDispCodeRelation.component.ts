@@ -14,8 +14,11 @@ import { NcTypDisCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTyp
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { DispositionCodeFindFormComponent, DispositionCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FindFormDispositionCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDispositionCodeRequestDTO.model';
+import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
+import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
 
 @Component({
     selector: 'nc-type-setup-disp-code-relation',
@@ -94,25 +97,27 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         }
     }
 
-    getDispCodeList() {
-        if (this.domain.disCodeList && this.domain.disCodeList.length == 0) {
-            let params = {
-                "disCode":      "",
-                "disLongDesc":  "",
-                "businessUnit": this.userData.businessUnit
-            };
-            firstValueFrom(this.relationService.findDispositionCodeList(params)).then(data =>{
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.disCodeList = data.dispositionCodeList ? data.dispositionCodeList : [];
-                }
-                return Promise.resolve();
-            });
-        } else {
-            return Promise.resolve();
-        }
+    getDispCodeList(): Promise<void> {
+        return new Promise((resolve) => {
+            if (listNullOrEmpty(this.domain.disCodeList)) {
+                let params: FindFormDispositionCodeRequestDTO = {
+                    "disCode":      "",
+                    "disLongDesc":  "",
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.relationService.findDispositionCodeList(params).subscribe(data =>{
+                    if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.disCodeList = data.dispositionCodeList ?? [];
+                    }
+                    resolve();
+                });
+            } else {
+                resolve();
+            }
+        });
     }
 
     loadGridData() {
@@ -122,7 +127,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
-                if (data.message) {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.ncTypeToDispCodeList != null) {
@@ -179,7 +184,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         this.dispositionCodeFindFormComponent.showFindForm(true);
     }
 
-    dispositionCodeFindFormMultipleGridClickOK(selectedRowData) {
+    dispositionCodeFindFormMultipleGridClickOK(selectedRowData: DispositionCodeFindFormEvent) {
         if (selectedRowData && selectedRowData.length > 0) {
             for (let i = 0;i < selectedRowData.length;i++) {
                 let row = {
@@ -241,12 +246,12 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
 
     saveRelationChanges() {
         if (!this.isSaveInvalid()) {
-            let params = {
+            let params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO = {
                 "ncTypeToDispCodeRelationList": this.gridData,
-                "businessUnit":                   this.domain.ncType.businessUnit,
+                "businessUnit":                 this.domain.ncType.businessUnit,
             };
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
-                if (data.message) {
+                if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadGridData();

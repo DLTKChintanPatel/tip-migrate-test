@@ -416,7 +416,7 @@ export class SupplierCategoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RRiDel',
+                "dataField": 'rriDel',
                 "caption":   lang['RECEIVING_DELIVERY_RATING_WEIGHT']
             },
             {
@@ -431,7 +431,7 @@ export class SupplierCategoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RRiQual',
+                "dataField": 'rriQual',
                 "caption":   lang['RI_QUALITY_RATING_WEIGHT']
             },
             {
@@ -441,7 +441,7 @@ export class SupplierCategoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RCa',
+                "dataField": 'rca',
                 "caption":   lang['FINAL_CA_RATING_WEIGHT']
             },
             {

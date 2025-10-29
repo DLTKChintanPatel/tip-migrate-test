@@ -27,6 +27,7 @@ import { supplierMasterState } from "./supplierMaster.state";
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
 import { SmRatingHistoryModule } from "./smRatingHistory/smRatingHistory.module";
 import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/SupplierMasterAuditTrail.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -55,6 +56,7 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmAssociatedSubtiersModule,
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
+        TipNavigationBarModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState

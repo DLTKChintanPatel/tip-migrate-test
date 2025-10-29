@@ -9,4 +9,5 @@ export interface RoutingDataRequestDTO extends BaseRequestDTO {
     planNumber?: number;
     planRevision?: number;
     launchExternalTypeList?: string[];
+    ignoreRouteRev?: boolean;
 }

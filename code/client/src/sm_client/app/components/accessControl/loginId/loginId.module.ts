@@ -17,6 +17,7 @@ import { LoginIdQueryModule } from "./loginIdQuery/loginIdQuery.module";
 import { LoginIdSupplierAccessModule } from "./loginIdSupplierAccess/loginIdSupplierAccess.module";
 import { SecurityGroupListModule } from "./securityGroupList/securityGroupList.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -35,6 +36,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         SecurityGroupListModule,
         ExportLicenseListModule,
         TipAttributeDirectivesModule,
+        TipNavigationBarModule,
         UIRouterModule.forChild({
             states: [
               loginIdState

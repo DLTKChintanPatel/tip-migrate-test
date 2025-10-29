@@ -18,6 +18,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import lodash from 'lodash';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
 	selector: 'ri-fai',
@@ -273,10 +274,33 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         });
     }
 
-    partNumberFindFormGridClickOK( selectedRows: PartNumberFindFormEvent ): void {
-        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].partNumber) {
-            this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
+    partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent): void {
+        this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
+        this.domain.currentRecord.partRevision = this.getPartRevision(selectedRows[0].partRevision);
+    }
+
+    getPartRevision(partRevision: string): string {
+        return this.domain.riSetup.ignorePartRev == "T" || !partRevision?.trim()
+            ? this.domain.riSetup.substPartRev
+            : partRevision;
+    }
+    
+    getPartDetail(): void {
+        if (!this.domain.currentRecord.partNumber) {
+            this.domain.currentRecord.partRevision = null;
+            return;
         }
+        if (this.domain.riSetup.ignorePartRev == "T") {
+            this.domain.currentRecord.partRevision = this.domain.riSetup.substPartRev;
+            return;
+        }
+        const params: ItemMasterRequestDTO = {
+            "partNumber":   this.domain.currentRecord.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riFaiService.getItemMaster(params).subscribe(data => {
+            this.domain.currentRecord.partRevision = this.getPartRevision(data.itemMaster?.partRevision);
+        });
     }
 
     openSupplierFindForm(): void {
@@ -292,7 +316,6 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             this.validateSupplierAndGetSiteCodes();
         }
     }
-
 
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()

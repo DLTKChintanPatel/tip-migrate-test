@@ -219,7 +219,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if ( this.chRecord ) {
             this.loadCHApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
-            this.updateWithChRecord(this.chRecord);
+            this.setHeaderInfo(this.chRecord);
             this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
@@ -275,9 +275,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
-        this.domain.allAttachmentBarComponents.push(this.commentsAttachmentComponent);
-        this.domain.allAttachmentBarComponents.push(this.commentsAttachmentFormModalComponent);
     }
 
     allowAccess(): void {
@@ -568,7 +565,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             } else {
                                 this.domain.setChData( chData );
                                 this.chRecord = chData.chRecord;
-                                this.updateWithChRecord(this.chRecord);
+                                this.setHeaderInfo(this.chRecord);
                                 // this.eraseRedBorders();
                                 // Based on CH status change the state
                                 this.changeState();
@@ -616,7 +613,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             } else {
                 hideModal('#findAssigneeModel');
                 this.chData.chRecord = data.chRecord;
-                this.updateWithChRecord( this.chData.chRecord );
+                this.setHeaderInfo( this.chData.chRecord );
                 super.navigateToPage( 'chapprovals', {}, true )
             }
         } );
@@ -703,7 +700,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
                                 showModal('#markAsApproval');
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -781,7 +778,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             if ( data.isValid == true ) {
                                 this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
                                 showModal('#markAsReject');
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true" && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                 window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
                                 window.localStorage.setItem('chType', this.chTypeObject.chType);
                                 window.localStorage.setItem('businessUnit', this.userData.businessUnit);

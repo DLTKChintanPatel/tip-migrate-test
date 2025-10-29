@@ -23,7 +23,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
+    systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO', 'I', 'IC', 'OE'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetStatusService: AssetStatusService, angularDataService: AngularDataService,
@@ -62,10 +62,10 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
 
     deleteSelectedRecord() {
         if(this.systemGeneratedAssetStatuses.includes(this.domain.currentSelectedRecord.gtStatusCode)){
-            let warningMessage = this.vari[0].SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE;
-            warningMessage = warningMessage.replace("%1%", this.vari[0].STATUS_CODE +" "+this.domain.currentSelectedRecord.gtStatusCode);
+            let warningMessage = this.getVariMessage('SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE');
+            warningMessage = warningMessage.replace("%1%", this.getVariMessage('STATUS_CODE') + " " + this.domain.currentSelectedRecord.gtStatusCode);
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-        }else{
+        } else {
             this.deleteOrReactivateSelectedRecord(false);
         }
     }

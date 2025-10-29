@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
@@ -26,6 +27,7 @@ public class FmeClosureReportDTO {
     private String revisedBy;
     private String fmeDocumentCompleted;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private List<MemoTextForReportDTO> closureCommentContent;
 
     public Date getDateRev() {
         return dateRev;
@@ -81,5 +83,13 @@ public class FmeClosureReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public List<MemoTextForReportDTO> getClosureCommentContent() {
+        return closureCommentContent;
+    }
+
+    public void setClosureCommentContent(List<MemoTextForReportDTO> closureCommentContent) {
+        this.closureCommentContent = closureCommentContent;
     }
 }

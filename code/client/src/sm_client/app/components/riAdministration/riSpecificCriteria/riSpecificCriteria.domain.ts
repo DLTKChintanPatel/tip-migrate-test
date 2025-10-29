@@ -223,8 +223,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
             businessUnit:               userData.businessUnit,
             machineCapable:             "F",
             machineDataRetrievalMethod: "S",
-            critDate:                   null,
-            partRevision:               this.riSetup?.ignorePartRev == 'T' ? this.riSetup.substPartRev : null
+            critDate:                   null
         };
     }
 
@@ -295,7 +294,7 @@ interface RiSpecificCriteriaQueryData {
     accountability?: string;
 }
 
-interface RiSpecificCriteriaCopyWizardData {
+export interface RiSpecificCriteriaCopyWizardData {
     critCode?: string;
     partNumber?: string;
     partRevision?: string;

@@ -11,4 +11,5 @@ export interface AuditInitiateRequestDTO {
     businessUnit?: string;
     partNumber?: string;
     isPreview?: boolean;
+    userAcceptedAllWarnings?: boolean;
 }

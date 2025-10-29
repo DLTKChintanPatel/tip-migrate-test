@@ -40,6 +40,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
+import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 
 @Component({
     selector: 'fme-task-plan',
@@ -69,17 +70,19 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     rowIndexForFindForm: number;
     fmeTaskPlanGridHelper: GridHelper;
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
+    editableColumns: string[] = [];
+    isSaving: boolean = false;
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
-    
+
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     reasonDateExtended: any;
     dateExtendedRecordIndex: number;
     isRowFocusedAfterWarning: boolean;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
-    } 
+    }
 
     detectionControlFindForm = new LazyLoadedChildHelper<DetectionControlFindFormComponent>();
     @ViewChild(DetectionControlFindFormComponent) set detectionControlFindFormInit(element: DetectionControlFindFormComponent) {
@@ -106,8 +109,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.taskPlanCommon.componentSetter(element);
     }
 
-    constructor(public fmeTaskPlanService: FmeTaskPlanService, 
-        public domain: FailureModeEffectsDomain, 
+    constructor(public fmeTaskPlanService: FmeTaskPlanService,
+        public domain: FailureModeEffectsDomain,
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -140,7 +143,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     ngAfterViewInit(): void {
         this.fmeTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanGridContainer, this.fmeTaskPlanGridGenericName, this.fmeTaskPlanGridComponent.getGridInstance());
-        this.fmeTaskPlanRecordsForCaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanRecordsForCaGridContainer, 
+        this.fmeTaskPlanRecordsForCaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanRecordsForCaGridContainer,
             this.fmeTaskPlanRecordsForCaGridGenericName, this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance());
         this.activate(false);
     }
@@ -157,6 +160,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
         this.enableFmeTaskPlanRecordsForCaOk = false;
+        this.isSaving = false;
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.fmeRecord.fmesn) {
             if(isLockingFmeRecord) {
@@ -191,6 +195,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     getFmeTaskPlanGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this );
+        this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
@@ -223,23 +228,32 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     e.editorOptions.maxLength = 255;
                 }
                 let findFormAndSelectDataFields = [
-                    "severity", "occurrence", "detection", "reEvalSeverity", "reEvalOccurrence", 
-                    "reEvalDetection"
+                    "severity", "occurrence", "detection"
                 ];
+                let reEvalFields = ["reEvalSeverity", "reEvalOccurrence", "reEvalDetection"];
                 let textBoxAndDateDataFields = [
-                    "item", "functions", "requirements", "effects", "causes", "action", 
+                    "item", "functions", "requirements", "effects", "causes", "action",
                     "dateActionDue", "dateExtended", "klass"
                 ];
-                if([...findFormAndSelectDataFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
+                if([...findFormAndSelectDataFields, ...reEvalFields, ...textBoxAndDateDataFields].indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
                         this.lockFmeRecord(this.fmeRecord.fmesn);
                         this.isModified = true;
-                        if(textBoxAndDateDataFields.indexOf(e.dataField) == -1) {
+                        e.row.data.isDateExtendedUpdated = e.dataField === "dateExtended" ? true : e.row.data.isDateExtendedUpdated;
+                        e.setValue(args.value);
+                        if(findFormAndSelectDataFields.indexOf(e.dataField) != -1) {
                             this.updateRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'rpn', e.row.data.rpn);
+                            e.component.cellValue(e.row.rowIndex, 'caRequired', e.row.data.caRequired);
                         }
-                        if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() && 
-                            e.row.data.dateActionDue && this.domain.getFmeType() && 
+                        if (reEvalFields.indexOf(e.dataField) != -1) {
+                            this.updateReEvalRpn(e.row.data);
+                            e.component.cellValue(e.row.rowIndex, 'reEvalRpn', e.row.data.reEvalRpn);
+                        }
+
+                        if (e.dataField == "dateActionDue" && !this.isScreenReadOnly() &&
+                            e.row.data.dateActionDue && this.domain.getFmeType() &&
                             this.domain.getFmeType().reqTaskActionDueDate == 'T' && !args.value) {
                             e.row.data.assignTo = null;
                             this.clearEscalation(e.row.data);
@@ -251,12 +265,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             e.editorOptions.onFocusIn = () => {
                 if (e.editorName === 'dxTextBox' && this.isModified) {
                     this.lockFmeRecord(this.fmeRecord.fmesn);
-                    this.saveButtonClick();
                 }
-                
             };
         };
         gridConfig.onEditingStart = ( e ) => {
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
             if ( e.data ) {
                 let fmeType = this.domain.getFmeType();
                 if (this.isTaskPlanningGridCellViewOnly(e.column.dataField, e.data, fmeType)) {
@@ -298,6 +314,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onCellClick = (e) => {
+            GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
@@ -335,12 +352,19 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.lockFmeRecord(this.fmeRecord.fmesn);
             }
         };
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+            }
+        };
+
         gridConfig.customizeColumns = (columns) => {
             // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
         };
 
         gridConfig.onFocusedCellChanged = (e) => {
-            if ( this.isModified && (e.column.dataField === 'assignTo' || e.column.dataField === 'preventionControl' 
+            if ( this.isModified && !this.isSaving && (e.column.dataField === 'assignTo' || e.column.dataField === 'preventionControl'
                 || e.column.dataField === 'failureMode' || e.column.dataField === 'detectionControl') ) {
                  this.saveButtonClick();
             }
@@ -350,7 +374,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter' || e.event.key == 'Tab') {
                 e.handled = true;
-                this.saveButtonClick();
+                if (!this.isSaving) {
+                    this.saveButtonClick();
+                }
             }
         };
 
@@ -418,15 +444,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.createCa();
     }
 
-    createLinkedCaCallback(caRecord: any) {
-        this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
-        this.saveTaskPlans().then(success => {
-            if (success) {
-                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
-            }
-        });
-    }
-
     createCa() {
         let propertyMap = {
             "caPn":          "fmePn",
@@ -444,7 +461,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let list = this.fmeTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord = lodash.cloneDeep(this.fmeRecord);
         copiedRecord.fmeTaskPlanGridData = this.fmeTaskPlanGridData;
-        copiedRecord.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance().getSelectedRowsData();
+        const selectedFmeTaskPlanForCa = this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance().getSelectedRowsData();
+        copiedRecord.fmeTaskPlanRecordsForCaList = selectedFmeTaskPlanForCa.length > 0
+                                                    ? selectedFmeTaskPlanForCa
+                                                    : this.fmeTaskPlanGridComponent.getGridInstance().getSelectedRowsData();
         Promise.all(list).then(lines => {
             let params: LinkedCaCreationParams = {
                 "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
@@ -988,14 +1008,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
                     isDateExtendedUpdated = true;
                     break;
-                }   
+                }
             }
         }
         if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T' && isDateExtendedUpdated) {
             this.dateExtendedRecordIndex = index;
             this.reasonDateExtended = '';
             this.taskPlanCommon.loadComponent().then((element) => {
-                element.showReasonDateExtendedCommentModal();   
+                element.showReasonDateExtendedCommentModal();
             });
             return false;
         }
@@ -1017,6 +1037,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if(!this.dateExtendedValidation()) {
             return Promise.resolve(false);
         }
+
+        if (this.isSaving) {
+            return Promise.resolve(false);
+        }
+
+        this.isSaving = true;
         let request: FmeTaskPlanSaveRequestDTO = {
             "fmesn":              this.fmeRecord.fmesn,
             "loginId":            this.userData.loginId,
@@ -1028,6 +1054,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
 
         return firstValueFrom(this.fmeTaskPlanService.saveFmeTaskPlans(request)).then(data => {
+            this.isSaving = false;
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -1039,6 +1066,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.unlockFme(this.fmeRecord.fmesn);
                 return true;
             }
+        }).catch(error => {
+            this.isSaving = false;
+            throw error;
         });
     }
 
@@ -1085,6 +1115,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     saveButtonClick() {
+        if (this.isSaving) {
+            return;
+        }
+
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.validateDateActionDue().then(success => {
@@ -1366,6 +1400,23 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.lockFmeRecord(this.fmeRecord.fmesn);
         options.setValue(event.value);
         this.isModified = true;
+    }
+
+    deleteDisable(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForSingle(this.fmeTaskPlanGridComponent, this.isScreenViewOnly || this.fmeRecord?.fmeStatus != 'WP', (row) => this.isTaskCompleted(row));
+    }
+
+    isTaskEditable(row: FmeTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly(), (row) => this.isTaskCompleted(row));
+    }
+
+    isAssignToEditable(row: FmeTaskPlanDTO): boolean {
+        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
+        return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
+    }
+
+    isTaskCompleted(row: FmeTaskPlanDTO): boolean {
+        return row?.taskComplete === 'T';
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

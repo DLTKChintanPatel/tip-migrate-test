@@ -19,6 +19,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../c
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
 	selector: 'ri-master-relation-query',
@@ -42,8 +43,9 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     sourceArray: string[];
     siteCodeArray: string[];
 
-    constructor(private riMasterRelationQueryService: RiMasterRelationQueryService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("riMasterRelationQuery", riMasterRelationDomain, tipSharedService, riMasterRelationQueryService);
+    constructor(private riMasterRelationQueryService: RiMasterRelationQueryService, riMasterRelationDomain: RiMasterRelationDomain,
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
+        super("riMasterRelationQuery", riMasterRelationDomain, tipSharedService, riMasterRelationService);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

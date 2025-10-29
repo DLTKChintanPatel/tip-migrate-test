@@ -41,6 +41,8 @@ import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspect
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
+import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
   imports: [
@@ -88,7 +90,9 @@ import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTr
     RIInventoryMasterModule,
     SourceCreateModule,
     InspectionLevelToLotQtyModule,
-    RiTraceableElementSelectModule
+    RiTraceableElementSelectModule,
+    TipAttributeDirectivesModule,
+    TipNavigationBarModule
   ],
   
   declarations: [ReceivingInspection]

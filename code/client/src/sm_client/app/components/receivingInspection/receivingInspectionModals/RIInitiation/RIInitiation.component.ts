@@ -5,8 +5,8 @@ import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -29,6 +29,8 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -54,6 +56,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     oldIiType: string;
     originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
+    itemMasterData: ItemMasterDTO;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
@@ -129,37 +132,123 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
      }
 
     clickOK() {
-        let promise =new Promise<any>((resolve)=>{
-            resolve([]);
-        });
+        let promises: Promise<void>[] = [this.validateTraceability()];
         this.reinspectionConfirmed = false;
         if (this.savedManufacturer != this.inspectionParams.manufacturer) {
-            promise = this.manufacturerChanged();
+            promises.push(this.manufacturerChanged());
         }
-        promise.then(() => {
-            this.validateInitialization(false);
+        Promise.all(promises).then(() => {
+            this.validateInspectionAndIdentificationParameters("InspectionParam");
         });
     }
 
-    validateInitialization(validateRiIdentification?: boolean): void {
-        this.performNextStep = null;
-        this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
+    // Supplier validation only
+    validateSupplierOnInitiateAttempt(): Promise<boolean> {
+        return new Promise((resolve, reject) => {
+            const validationStep = "Initiate";
+            const params: RICriteriaRequestDTO = {
+                "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+                "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+                "validateRiIdentification": false,
+                "validationStep":           validationStep
+            };
+            
+            this.riInitiationService.validateInitialization(params).subscribe({
+                next: (data) => {
+                    if (data.message) {
+                        // Handle supplier validation response directly
+                        this.handleSupplierValidationResponse(data.message, resolve);
+                    } else {
+                        resolve(true); // Validation passed successfully
+                    }
+                },
+                error: (error) => {
+                    $log.info('Supplier validation API error:', error);
+                    resolve(false); // API error - treat as validation failure
+                }
+            });
+        });
+    }
+
+    // Handle supplier validation response with user interaction
+    private handleSupplierValidationResponse(message: string, resolve: (value: boolean) => void): void {
+        let errors;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            // Hard error - show message and resolve false
+            const warningMessage = this.getVariMessage(message)
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                resolve(false);
+            });
+            return;
+        }
+
+        // Should only have one validation result for supplier step
+        const fieldKey = Object.keys(errors)[0]; // supplier status key like "U"
+        const validationType = errors[fieldKey][0]; // "L", "V", or "N"
+        const messageKey = errors[fieldKey][1]; // Message key like "SUPPLIER_STATUS_WARN"
+
+        if (validationType === 'V' || validationType === 'N') {
+            // Hard validation error - user cannot continue
+            const errorMessage = this.getVariMessage(messageKey);
+            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                resolve(false);
+            });
+        } else {
+            // Warning (type "L") - user can accept and continue
+            // server sends "The Supplier MRP Status is currently A/U/D."
+            // add DO_YOU_WISH_TO_CONTINUE
+            const warningMessage = this.getVariMessage(messageKey) + " " + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    // User accepted warning, continue.
+                    // but do not add to accepted list as this has to be validated again when saving Identification data.
+                    // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2387812#2369090
+                    resolve(true);
+                } else {
+                    // User declined - cannot continue
+                    resolve(false);
+                }
+            });
+        }
+    }
+    
+    // Helper method: Build modal validation parameters
+    private buildInspectionParamAndIdentificationValidationParams(validationStep: "InspectionParam" | "Identification"): RICriteriaRequestDTO {
+        const isValidatingIdentification = validationStep === "Identification";
         let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         serialList.forEach(item => {
-            item.dateTransact = dateToFrmtDate(item.dateTransact);
+            item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
             item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
         });
+
         let params: RICriteriaRequestDTO = {
             "serialList":               serialList,
-            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
-            "validateRiIdentification": validateRiIdentification
+            "validateRiIdentification": isValidatingIdentification,
+            "validationStep":           validationStep
         };
-        params = {
+
+        return {
             ...params,
-            ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
-                                : this.inspectionParams, validateRiIdentification)};
+            ...this.inspectParamsForValidation(
+                    isValidatingIdentification ? this.domain.modifiedRiIdentRec.riRecord : this.inspectionParams,
+                    isValidatingIdentification
+                )
+        };
+    }
+
+    // "Set Inspection Parameters" modal and "Inspection" tab data validation
+    validateInspectionAndIdentificationParameters(validationStep: "InspectionParam" | "Identification"): void {
+        this.performNextStep = null;
+        this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
+        const params = this.buildInspectionParamAndIdentificationValidationParams(validationStep);
+        const serialList = params.serialList;
+
         this.riInitiationService.validateInitialization(params).subscribe(data => {
             this.domain.isInitiationStarted = true;
             if (data.message) {
@@ -171,9 +260,28 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.saveInitializationData();
             } else {
                 this.valueChanged();
-                this.loadCriteriaBeforeInitiation();
+                this.handleSnSaveAndCriteriaLoad(serialList);
             }
         });
+    }
+
+    private handleSnSaveAndCriteriaLoad(serialList: RiTransact[]): void {
+        // Check if we have any transact data (serial numbers OR traceability) that needs to be saved before criteria loading
+        const hasTransactData = serialList && serialList.length > 0;
+        if (hasTransactData) {
+            // Save serials with full error handling, then proceed if successful
+            this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
+                // Only proceed if save was successful (or warnings accepted)
+                this.loadCriteriaBeforeInitiation();
+            }).catch(() => {
+                // If save failed or warnings rejected, stay in modal
+                console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
+                // Don't call loadCriteriaBeforeInitiation() - user stays in modal
+            });
+        } else {
+            // No serials to save, proceed directly
+            this.loadCriteriaBeforeInitiation();
+        }
     }
 
     saveInitializationData(): void {
@@ -186,6 +294,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             }
         });
         this.domain.integrationPromptShown = false;
+        
+        // Set the record to non-edited state BEFORE saving to prevent valueChanged from setting it back to true
+        this.domain.recordIsEdited = false;
+        
         this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
             if (res.yes) {
                 this.reinspectRecord();
@@ -194,10 +306,72 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.domain.initiationRecordsSavedLocally = false;
             this.okOrCancelClickedInInitiationModal = true;
             this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
+            
+            // Update record status to "S" (Started) from "W" (Waiting)
+            if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "W") {
+                this.domain.modifiedRiIdentRec.riRecord.inspStatus = "S";
+                
+                // Keep fields editable after successful save
+                this.domain.isScreenReadOnly = false;
+                
+                // For all types, there should be no pending changes
+                this.domain.recordIsEdited = false;
+            }
+            
             this.updateRiRecordLocally(res.transactList, hasSerialNumber);
             this.saveRiRecord().then(() => {
+                // This will trigger navigation to criteria tab through parent component
                 this.okfunction.emit();
             });
+        });
+    }
+
+    /**
+     * Saves transact data (serial numbers and traceability) with full error handling before criteria loading.
+     * This preserves the same validation and error handling semantics as saveInitializationData
+     * but only saves the transact/serial data without changing record status.
+     */
+    private saveSerialNumbersWithErrorHandling(serialList: RiTransact[]): Promise<void> {
+        return new Promise((resolve, reject) => {
+            // CRITICAL: Set this.transactList before calling saveRITransactList 
+            // because saveRITransactList() uses this.transactList internally
+            this.transactList = lodash.cloneDeep(serialList);
+            let hasSerialNumber = serialList?.filter(item => item.beginningSn).length > 0;
+            let hasTransactData = serialList && serialList.length > 0;
+            
+            if (hasTransactData) {
+                // Format dates for server (same as saveInitializationData)
+                this.transactList.forEach(item => {
+                    if (item.shelfLifeExpire != null) {
+                        item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+                
+                // Save transact data with validation - same params as saveInitializationData
+                this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
+                    // Handle reinspection case (same as saveInitializationData)
+                    if (res.yes) {
+                        this.reinspectRecord();
+                    }
+                    
+                    // Update the transact list with server response
+                    this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                    this.domain.initiationRecordsSavedLocally = false;
+
+                    resolve();
+                }).catch((error) => {
+                    // Save failed - user saw error dialog, reject to keep modal open
+                    console.log("❌ [Initiation] Transact data save failed:", {
+                        error: error,
+                        timestamp: new Date().toISOString()
+                    });
+                    reject(error);
+                });
+            } else {
+                // No transact data to save
+                console.log("ℹ️ [Initiation] No transact data to save, proceeding directly to criteria loading");
+                resolve();
+            }
         });
     }
 
@@ -252,7 +426,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailed(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
@@ -335,7 +509,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "vnumber":                   this.domain.currentSelectedRI.supplier,
             "siteCode":                  this.domain.currentSelectedRI.siteCode,
             "manufacturer":              this.domain.currentSelectedRI.manufacturer,
-            "includeMbu":                this.userData.businessUnitObj && this.userData.businessUnitObj.controlInspectionsAtMbu && this.userData.businessUnitObj.controlInspectionsAtMbu == 'T' ? true : false,
+            "includeMbu":                this.userData?.businessUnitObj?.controlInspectionsAtMbu == 'T',
             "filterWithFirstRcptKeyRel": true
         };
         let faiPromise = firstValueFrom(this.angularDataService.queryRiFai(params).pipe(map(response => response.body))).then( result => {
@@ -364,7 +538,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
             $log.info("refDate: ", refDate);
 
-            params.dateCompleted = dateToFrmtDate(refDate);
+            params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
                 hasReg = result.success;
             });
@@ -434,6 +608,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partNumber":   self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
+            this.itemMasterData = data1.itemMaster;
             if (data1.message) {
                 self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
@@ -483,7 +658,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     setInspectParams() {
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+        if (!objectIsEmpty(this.domain.currentSelectedRI)) {
             this.inspectionParams = {
                 "partRevision":  this.domain.currentSelectedRI.partRevision,
                 "manufacturer":  this.domain.currentSelectedRI.manufacturer,
@@ -548,11 +723,18 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     cancelChanges() {
+        // Call domain's cancel changes first (clears criteria, resets flags)
         this.domain.cancelChanges();
         this.okOrCancelClickedInInitiationModal = true;
+        
+        // Status reversion is now handled in the main component's cancelChanges method
+        
+        // Restore original transaction data
         if (this.domain.initiationRecordsSavedLocally) {
             this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
         }
+        
+        // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
             this.RIInitiationClickCancel.emit();
         }
@@ -565,7 +747,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "elementType":    "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible":      true,
-                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
+                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.ignorePartRev == "T" || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired":     false,
                 "drawRedBorder":  this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSource":     this.inspectionParams,
@@ -933,6 +1115,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     setOriginalTransactListIfEscapeButtonClicked(modalId) {
         $("#" + modalId).on("hide.bs.modal", () => {
+            
             if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
                 if(!this.domain.isInitiationStarted) {
                     this.domain.cancelChanges();
@@ -1001,30 +1184,145 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
-        let riInitiateModalValidatedFields: RICriteriaRequestDTO = {
-            "supplier":             riRecord.supplier,
-            "siteCode":             riRecord.siteCode,
-            "manufacturer":         riRecord.manufacturer,
-            "location":             riRecord.location,
-            "factoryCode":          riRecord.factoryCode,
-            "programCode":          riRecord.programCode,
-            "wdsProject":           riRecord.wdsProject,
-            "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "partRevision":         riRecord.partRevision,
-            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+        if(isValidatingIdentificationTab) {
+            // Field validation parameters for Identification Tab (include all validations)
+            return {
+                "supplier":             riRecord.supplier,
+                "siteCode":             riRecord.siteCode,
+                "manufacturer":         riRecord.manufacturer,
+                "location":             riRecord.location,
+                "factoryCode":          riRecord.factoryCode,
+                "programCode":          riRecord.programCode,
+                "wdsProject":           riRecord.wdsProject,
+                "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
+                "partRevision":         riRecord.partRevision,
+                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
+                "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
+                "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
+                "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup,
+            }
+        } else {
+            // Field validation parameters for Initialization Modal (only include minimal validations)
+            return {
+                "supplier":             riRecord.supplier,
+                "siteCode":             riRecord.siteCode,
+                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                // Removed all other field validations from the initialization modal
+            }
         }
+    }
 
-        let identificationTabValidatedFields: RICriteriaRequestDTO = {
-            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
-            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
-            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
-            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
-            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup,
+    
+    validateTraceability(): Promise<void> { 
+        return new Promise<void>((resolve, reject) => {
+            let missingParams = this.getMissingSiRequiredParams();
+            if (!isNullOrEmpty(missingParams)) {
+                if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve();
+                        } else {
+                            this.showRIInitiationModal();
+                            reject();
+                        }
+                    });
+                } else {
+                    resolve();
+                }
+            } else {
+                resolve();
+            }
+        })
+    }
+
+    getMissingSiRequiredParams(): string {
+        let missingParams = [this.shouldWarnSiForSerial(), this.shouldWarnSiForLotCode(), this.shouldWarnSiForDateCode(), this.shouldWarnSiForHeatCode()];
+        let missingParamsMsg = "";
+        missingParams.forEach(param => {
+            if (!isNullOrEmpty(param)) {
+                if (!isNullOrEmpty(missingParamsMsg)) {
+                    missingParamsMsg += ", ";
+                }
+                missingParamsMsg += param;
+            }
+        });
+        return missingParamsMsg;
+    }
+
+    shouldWarnSiForSerial(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.beginningSn))) {
+            missingParam = "Serial Numbers";
         }
+        return missingParam;
+    }
 
-        return isValidatingIdentificationTab ? 
-                {...riInitiateModalValidatedFields, ...identificationTabValidatedFields} 
-                : riInitiateModalValidatedFields;
+    shouldWarnSiForLotCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.lotCode))) {
+            missingParam = "Lot Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForDateCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 
+        || currentTransactList.some(row => !row.dateCode))) {
+            missingParam = "Date Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForHeatCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.heatCode) 
+        )) {
+            missingParam = "Heat Code";
+        } 
+        return missingParam;
+    }
+
+    isPartNumLotControlled(): boolean {
+        return this.itemMasterData?.traceByHeatCode == 'T' || this.itemMasterData?.traceByLotCode == 'T'
+        || this.itemMasterData?.traceByDateCode == 'T';
+    }
+
+    isPartNumTraceBySerial(): boolean {
+        return this.itemMasterData?.traceBySerialNumber == 'T';
+    }
+
+    disableAddSerialsBtn(): boolean {
+        return this.isSourceInspAndNotSerialize() && !this.isPartNumTraceBySerial();
+    }
+
+    disableTraceabilityBtn(): boolean {
+        return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
     }
 }
 

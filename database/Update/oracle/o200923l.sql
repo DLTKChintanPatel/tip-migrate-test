@@ -17,6 +17,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_list_indexed EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_list_indexed, -1408);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200923l';
   res := update_begin_step(filename, '10.0.0.15');
@@ -95,6 +97,8 @@ BEGIN
 			 WHEN ((NEW.APQ_PROCESS_REPORT_PK IS NULL) OR (NEW.APQ_PROCESS_REPORT_PK < 1)) BEGIN
 			  :NEW.APQ_PROCESS_REPORT_PK := APQ_PROCESS_REPORT_SEQ.NEXTVAL;
 			END;';
+	EXCEPTION
+	  WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

@@ -189,7 +189,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
         gridConfig.height = 500;
         gridConfig.editing = {

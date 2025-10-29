@@ -14,6 +14,7 @@ import java.util.List;
  */
 public class WorkOrderQueryResponseDTO extends BaseDTO{
     private List<WorkOrderQueryResult> workOrderQueryResult;
+    private Long totalCount = 0L;
 
     public List<WorkOrderQueryResult> getWorkOrderQueryResult() {
         return workOrderQueryResult;
@@ -21,6 +22,13 @@ public class WorkOrderQueryResponseDTO extends BaseDTO{
 
     public void setWorkOrderQueryResult(List<WorkOrderQueryResult> workOrderQueryResult) {
         this.workOrderQueryResult = workOrderQueryResult;
-    }  
-    
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

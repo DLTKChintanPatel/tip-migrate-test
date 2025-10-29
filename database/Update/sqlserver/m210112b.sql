@@ -86,6 +86,11 @@ Begin
 			ALTER TABLE IP_CRITERIA_HIST ADD CONSTRAINT IP_CRIT_HIST_CONFIG_REPORT_D DEFAULT 'F' FOR CONFIGURATION_REPORTABLE;
 		end;
 	end;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	execute update_end_step @p_update_filename = @filename;
 end
 go
 
@@ -95,8 +100,17 @@ select @filename = 'm210112br'
 DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
-if @res = 0
-begin
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
     set @ex = dbo.columnExists('IP_CRITERIA', 'VALIDATE_ALPHANUM_VAL');
 	if @ex > 0
 	begin
@@ -156,17 +170,7 @@ begin
 			UPDATE IP_CRITERIA_HIST SET CONFIGURATION_REPORTABLE = 'F' WHERE CONFIGURATION_REPORTABLE IS NULL;
 		end;
 	end;
-end
-go
-
-DECLARE @filename varchar(10)
-DECLARE @res int
-select @filename = 'm210112br'
-DECLARE @ex int
-
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
-if @res = 0
-begin
+	
 	set @ex = dbo.columnExists('IP_CRITERIA', 'VALIDATE_ALPHANUM_VAL');
 	if @ex > 0
 	begin
@@ -180,7 +184,7 @@ begin
 		begin
 			ALTER TABLE IP_CRITERIA ALTER COLUMN VALIDATE_ALPHANUM_VAL NVARCHAR(1) NOT NULL;
 		end;
-	end
+	end;
 
 	set @ex = dbo.columnExists('IP_CRITERIA_HIST', 'VALIDATE_ALPHANUM_VAL');
 	if @ex > 0
@@ -230,6 +234,6 @@ begin
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
+	execute update_end_step @p_update_filename = @filename;
+End;
 go

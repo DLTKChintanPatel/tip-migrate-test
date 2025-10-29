@@ -92,7 +92,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
-            this.subscribeForRecordLockNotification();
             this.initializeApqClosureFields();
         });
 
@@ -120,7 +119,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.subscribeForRecordLockNotification();
             this.initializeApqClosureFields();
         });
 
@@ -192,6 +190,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
         });
     }
 
@@ -434,7 +433,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 				this.saveCustomElementsData(apqData)
                     .then( () => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                        this.subscribeForRecordLockNotification();
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
                         this.initializeApqClosureFields() 
                     });

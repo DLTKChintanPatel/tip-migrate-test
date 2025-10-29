@@ -34,7 +34,10 @@ public class LoginIdDTO {
     private String showPartCost;
     private String printPartCost;
     private String RStatus;
-    
+    private String allowBuAccess;
+    private String compositeKey;
+
+    public LoginIdDTO() {}
     public LoginIdDTO(Object[] element) {
         this.acIdsPk = ((Number)element[0]).longValue();
         this.loginid = (String)element[1];
@@ -61,6 +64,9 @@ public class LoginIdDTO {
         this.showPartCost = (String)element[19];
         this.printPartCost = (String)element[20];
         this.RStatus = (String)element[21];
+        if (element.length > 22) {
+            this.compositeKey = (String)element[22];
+        }
     }
 
     public void setAcIdsPk(long acIdsPk) {
@@ -237,5 +243,21 @@ public class LoginIdDTO {
 
     public String getRStatus() {
         return RStatus;
+    }
+
+    public String getAllowBuAccess() {
+        return allowBuAccess;
+    }
+
+    public void setAllowBuAccess(String allowBuAccess) {
+        this.allowBuAccess = allowBuAccess;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }

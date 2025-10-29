@@ -78,6 +78,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Date;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -985,12 +986,61 @@ public class AttachmentsDAO extends BaseDAO {
             entry.setDmrsn((BigDecimal)row[9]);
             entry.setBusinessUnit((String)row[10]);
             entry.setDmStatus((String)row[11]);
+            if(!isNull(row[12])) {
+                entry.setDocumentIdentifier((String) row[12]);
+            }
+            if(!isNull(row[13])) {
+                entry.setParentDocument((String) row[13]);
+            }
+            if(!isNull(row[14])) {
+                entry.setDocumentRevision((String) row[14]);
+            }
+            if(!isNull(row[15])) {
+                entry.setWhoResp((String) row[15]);
+            }
+            if(!isNull(row[16])) {
+                entry.setDocAuthor((String) row[16]);
+            }
+            if(!isNull(row[17])) {
+                entry.setOwner((String) row[17]);
+            }
+            if(!isNull(row[18])) {
+                entry.setDeptNumber((String) row[18]);
+            }
+            if(!isNull(row[19])) {
+                entry.setDocSuperseded((String) row[19]);
+            }
+            if(!isNull(row[20])) {
+                entry.setDocReviewDate((Date) row[20]);
+            }
+            if(!isNull(row[21])) {
+                entry.setDateCreate((Date) row[21]);
+            }
+            if(!isNull(row[22])) {
+                entry.setContract((String) row[22]);
+            }
+            if(!isNull(row[23])) {
+                entry.setProject((String) row[23]);
+            }
+            if(!isNull(row[24])) {
+                entry.setPriorityRating((String) row[24]);
+            }
+            if(!isNull(row[25])) {
+                entry.setDateReleased((Date) row[25]);
+            }
+            if(!isNull(row[26])) {
+                entry.setDocumentStoredAs((String) row[26]);
+            }
+            if(!isNull(row[27])) {
+                entry.setProgramCode((String) row[27]);
+            }
             if(isNull(row[28])) {
                 entry.setReleasedFileName((String) row[3]);
             } else {
                 entry.setReleasedFileName((String) row[28]);
             }
             entry.setRevision(!isNull(row[29]) ? ((BigDecimal) row[29]).longValue() : 0L);
+
             response.add(entry);
         }
         return response;

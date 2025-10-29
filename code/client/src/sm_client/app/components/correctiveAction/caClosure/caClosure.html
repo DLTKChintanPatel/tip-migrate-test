@@ -12,16 +12,16 @@
 
         <div class="row">
             <div class="col-sm-4">
-                <button id='caClosureButton1' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caClosureButton1' class="btn btn-default" [disabled]="!allowFirst() || isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caClosureButton2' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caClosureButton2' class="btn btn-default" [disabled]="!allowPrevious() || isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caClosureButton3' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caClosureButton3' class="btn btn-default" [disabled]="!allowNext() || isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caClosureButton4' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly" attr.title="{{vari[0].CANCEL}}">

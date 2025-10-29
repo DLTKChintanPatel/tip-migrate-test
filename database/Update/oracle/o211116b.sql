@@ -16,6 +16,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o211116b';
   res := update_begin_step(filename, '10.0.0.16');
@@ -63,6 +65,8 @@ BEGIN
         WHEN ((NEW.Q_SAVED_QUERY_AC_ID_REL_PK IS NULL) OR (NEW.Q_SAVED_QUERY_AC_ID_REL_PK < 1)) BEGIN
           :NEW.Q_SAVED_QUERY_AC_ID_REL_PK := Q_SAVED_QUERY_AC_ID_REL_SEQ.NEXTVAL;
         END;';
+      EXCEPTION
+			  WHEN editionable_error THEN NULL;
     END;
 
     BEGIN

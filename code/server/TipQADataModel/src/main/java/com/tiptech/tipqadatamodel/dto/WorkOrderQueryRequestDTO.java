@@ -19,6 +19,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -130,6 +131,10 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String currentSNAssignment;
     private boolean printRelatedAttachments;
     private boolean printRelatedAttachmentsAndLinkedDm;
+
+    private Map<String, String> loadOptions;
+
+    private Boolean exportingData;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -845,5 +850,21 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
                 ", projAbbrev='" + projAbbrev + '\'' +
                 ", currentSNAssignment='" + currentSNAssignment + '\'' +
                 '}';
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
     }
 }

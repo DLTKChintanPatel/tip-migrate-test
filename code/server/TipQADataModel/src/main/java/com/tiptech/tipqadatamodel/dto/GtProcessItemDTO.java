@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -27,8 +29,8 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date startDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date completeDate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -58,6 +60,8 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private String pmType;
     private Date lastPmDate;
     private Date nextPmDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date pmDueDate;
     private String pmStatus;
     private String pmComplete;
@@ -68,6 +72,7 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private String procedureCodeToDisplay;
     private Long gtPmSn;
     private String inspStatus;
+    private String compositeKey;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -376,5 +381,13 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
 
     public void setProcedureCodeToDisplay(String procedureCodeToDisplay) {
         this.procedureCodeToDisplay = procedureCodeToDisplay;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
 }

@@ -74,6 +74,14 @@
               </comment>
           </column>
       </property>
+      <property name="isLoggedIn" type="string">
+          <column name="IS_LOGGED_IN" length="1">
+              <comment>An alphabetic value indicating if the user is still logged in or not.
+                  T: The user is currently Logged into the application.
+                  F/Null: User is not logged into the application.
+              </comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

@@ -54,6 +54,8 @@ export interface SupplierRatingDTO extends BaseDTO {
     overall3Month?: number;
     overall6Month?: number;
     overall12Month?: number;
+    riActivity?: string;
+    riQualityActivity?: string;
     poActivity?: string;
     ncActivity?: string;
 }

@@ -162,7 +162,8 @@ public class SupplierPerformanceBlendDAO {
                 sql.append(" null as COMM_REF, ");
                 break;
         }
-        sql.append(" VR.ACTIVITY ");
+        sql.append(" VR.ACTIVITY, ");
+        sql.append(" VRA.RI_QUALITY_ACTIVITY ");
         sql.append(String.format("FROM %s VR ", targetTable));
         sql.append(String.format(" left outer join SR_VENDOR_RATE_ACTIVITY VRA on (VRA.RATE_FK = %s) and (VRA.RATING_TYPE = %s) ", targetPkField, ratingType));
         sql.append(String.format(" left outer join SR_VENDOR_RATE_QM VRM on (VRM.RATE_FK = %s) and (VRM.RATING_TYPE = %s) ", targetPkField, ratingType));

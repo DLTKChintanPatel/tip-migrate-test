@@ -742,6 +742,24 @@ public class ShopFloorController {
         return response;
     }
 
+
+    @RequestMapping(value = "sf/workOrderListWithPagination", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO findWorkOrderListPagination(@RequestBody SFEFindWorkOrderRequestDTO req) {
+        SFEWorkOrderListResponseDTO response;
+        //this method is being called from find-form
+        try {
+            response = shopFloorService.findWorkOrderListWithPagination(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SFEWorkOrderListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
     @RequestMapping(value = "sf/getOperationNotes", method = RequestMethod.PUT)
     public SFEOperationNotesResponseDTO getOperationNotes(@RequestBody SFEOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
@@ -1069,7 +1087,7 @@ public class ShopFloorController {
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(@RequestBody OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO req) {
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO resp = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmGOperation828","SFEfrmManufacturingPlan822", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828"};
+        String[] menuAccessMapValues = {"SFEfrmGOperation828","SFEfrmManufacturingPlan822", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828", "MDfrmOperation953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);

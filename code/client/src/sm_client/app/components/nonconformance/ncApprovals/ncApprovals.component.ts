@@ -109,7 +109,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.ncRecordChangedEvent();
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
@@ -256,6 +256,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.setIsStatusViewOnly(true);
         }
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
+        }
+        if (this.domain.readOnlyForSupplierRestrictedUser) {
             this.setIsStatusViewOnly(true);
         }
     }
@@ -800,19 +803,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     markAsApprove(clickedYes: boolean = false, approvalGroup: string = ""): void {
         super.lockNc(this.ncRecord.ncsn);
         if (!clickedYes) {
-            if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
-                this.warningMessage = "This approval has already been marked.";
-                this.showNcApprovalsWarning();
-            } else {
-                this.apprModelClear();
-                let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
-                };
-                this.ncApprovalsService.validateApprovedGrp(params)
+            this.apprModelClear();
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
+            };
+            this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
@@ -822,8 +821,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                 //alert('Admin as approver');
                                 let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
-                            } else if (window.localStorage.getItem('ssoapproverlogin')  ==  "true") {
-                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -841,16 +839,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     super.unlockNc(this.ncRecord.ncsn);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
-                                } else {
-                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                                    this.showNcApprovalsWarning();
-                                }
                             } else {
                                 showModal('#changeApprovalModel');
                             }
                         }
                     });
-            }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -995,19 +988,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
         if (!clickedYes) {
-            if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
-                this.warningMessage = "This approval has already been marked.";
-                this.showNcApprovalsWarning();
-            } else {
-                this.apprModelClear();
-                let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
-                };
-                this.ncApprovalsService.validateApprovedGrp(params)
+            this.apprModelClear();
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
+            };
+            this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
@@ -1016,8 +1005,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             if (data.isValid == true) {
                                 let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
 								this.showMarkAsRejectMessage(markAsRejectMsg);
-                            } else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-                                if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
                                     window.localStorage.setItem('ncType', this.ncType.typeCode);
                                     window.localStorage.setItem('businessUnit', this.userData.businessUnit);
                                     window.localStorage.setItem('groupId', this.selectedRowData.presp);
@@ -1034,16 +1022,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                                     window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
                                     window.open("../saml/login", '_blank');
 									showModal('#newuserDetectMessage');
-                                } else {
-                                    this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                                    this.showNcApprovalsWarning();
-                                }
                             } else {
                                 showModal('#changeRejectModel');
                             }
                         }
                     });
-            }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -1302,6 +1285,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 			this.unlockRecord();
 		});
+	}
+
+	isApprovalActionDisabled(): boolean {
+		return !this.domain.userHasEditAccess || 
+			   this.isStatusViewOnly || 
+			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) || 
+			   !this.domain.relatedNcTypeAllowsEdit || 
+			   !!this.selectedRowData?.approvalStatus;
 	}
 
 	showMarkAsApprovedMessage(markAsApprovalMsg: string): void {

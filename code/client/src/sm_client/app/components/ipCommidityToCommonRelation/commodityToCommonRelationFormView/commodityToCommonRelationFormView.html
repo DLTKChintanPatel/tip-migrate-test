@@ -127,7 +127,7 @@
 
 <ng-template #displayOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-number-box [value]="selectedRelation.critCodeOrder" [maxLength]="9" (onValueChanged)="onCritCodeOrderChanged($event)" >
+        <dx-number-box [step]="0" [value]="selectedRelation.critCodeOrder" [maxLength]="9" (onValueChanged)="onCritCodeOrderChanged($event)" >
         </dx-number-box>
     </div>
 </ng-template>

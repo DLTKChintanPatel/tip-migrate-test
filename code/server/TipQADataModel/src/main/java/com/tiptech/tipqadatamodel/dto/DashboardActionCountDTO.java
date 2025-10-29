@@ -1,6 +1,8 @@
 // LINT_TAG 9168FA83B20FC28138341465B23D9953927ACB8B5611FDA5FC8374F9269BC852
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 /**
  *
  * @author Paul
@@ -335,5 +337,20 @@ public class DashboardActionCountDTO {
 
     public void setSfeActionItemCount(int sfeActionItemCount) {
         this.sfeActionItemCount = sfeActionItemCount;
+    }
+
+    @JsonIgnore
+    public boolean hasAnyNonZeroCount() {
+        return ncApprCount + ncAssignedCount + ncTaskCount +
+                caAssignedCount + caApprCount + caTaskCount +
+                chAssignedCount + chApprCount +
+                amCount +
+                dmAssignedCount + dmApprCount + dmTaskCount +
+                apqAssignedCount + apqApprCount + apqTaskCount +
+                rskAssignedCount + rskApprCount + rskTaskCount +
+                fmeAssignedCount + fmeApprCount + fmeTaskCount +
+                cmAssignedCount + cmApprCount + cmTaskCount +
+                manufacturingPlanCount + workOrderCount +
+                sfeActionItemCount > 0 ? true : false;
     }
 }

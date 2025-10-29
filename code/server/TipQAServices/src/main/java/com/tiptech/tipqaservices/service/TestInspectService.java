@@ -721,6 +721,7 @@ public class TestInspectService {
                 return response;
             }
             reqSnSetup.setRevisedBy(userInfo.getLoginId());
+            reqSnSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
             reqSnSetup.setSnsetupSn(snsetupSn + 1);
             snSetupDAO.saveSnSetup(session, reqSnSetup);
             response.setSnSetupRecord(reqSnSetup);

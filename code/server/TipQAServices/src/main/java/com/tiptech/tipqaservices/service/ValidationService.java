@@ -7,6 +7,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
@@ -24,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
@@ -80,10 +85,12 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -262,6 +269,9 @@ public class ValidationService {
     private GPartGroupDAO gPartGroupDAO;
 
     @Autowired
+    private GCommCodeDAO gCommCodeDAO;
+
+    @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
 
     @Autowired
@@ -391,6 +401,9 @@ public class ValidationService {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private UtilService utilService;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -595,6 +608,22 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateCommodityCode(String aCommodityCode, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aCommodityCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GCommCode aRecord = gCommCodeDAO.getCommodityCode(aCommodityCode, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aCommodityCode.equals(aRecord.getCommRefNum()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "commodity code", aCommodityCode);
+            }
+        }
+
+        return resultPair;
+    }
+
     public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         Session session = sessionFactory.getCurrentSession();
         return validateFactory(session, aFactory, aBusinessUnit, aValidationType, moduleName);
@@ -611,24 +640,13 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
 
             if(resultPair.isSuccessful) {
-                switch(moduleName) {
-                    case CA:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
-                        break;
-                    case IP:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
-                        break;
-                    case NC:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
-                        break;
-                    case RI:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
-                        break;
-                    case DM:
-                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
-                        break;
-                    default:
-                        break;
+                switch (moduleName) {
+                    case CA -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
+                    case IP -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
+                    case NC -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
+                    case RI -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToRi());
+                    case DM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToDm());
+                    case AM -> resultPair.isSuccessful = "T".equals(aRecord.getAppliesToAm());
                 }
             }
             if(!resultPair.isSuccessful) {
@@ -707,10 +725,10 @@ public class ValidationService {
             req.setIgnoreLikeOp(true);
             List<GProgramCode> programCodes;
             if(session == null) {
-                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             } else {
-                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req,userInfo.getLoginId(),
+                programCodes = programDAO.getProgramCodesBasedOnModule(session, businessUnits, req, utilService.getCurrentLoginId(),
                         aBusinessUnit);
             }
 
@@ -1204,6 +1222,25 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateSurveyBy(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            Boolean doesLoginIdExistInAcId = Boolean.FALSE;
+            if(value != null) {
+                doesLoginIdExistInAcId = businessUnitDAO.doesLoginIdExistInAcId(value, aBusinessUnit);
+            }
+            resultPair.isSuccessful = (value != null && Boolean.TRUE.equals(doesLoginIdExistInAcId));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Survey By", value);
+            }
+        }
+
+        return resultPair;
+    }
+
     public ResultAndMessage validateContract(String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         return validateContract(null, value, businessUnit, aBusinessUnits, aValidationType);
     }
@@ -1570,12 +1607,33 @@ public class ValidationService {
     }
 
     public ResultAndMessage validateBinLocationCode(String value, List<String> businessUnitList, ValidationType aValidationType) {
+        return validateBinLocationCode(value, null, businessUnitList, aValidationType);
+    }
+    
+    public ResultAndMessage validateBinLocationCode(String value, String locationCode, List<String> businessUnitList, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+            // Check if USE_LOC_TO_BIN_LOC_REL is enabled for the location code
+            if(!StringHelper.isNullorEmpty(locationCode)) {
+                GLocationCodes locationRecord = gLocationCodeDAO.getLocationCode(locationCode, businessUnitList);
+                if(locationRecord != null && "T".equals(locationRecord.getUseLocToBinLocRel())) {
+                    // Use relationship-based validation - check if bin location is related to location code
+                    List<GLocToBinLocRel> relationships = gLocationCodeDAO.getLocationCodeToBinRel(locationCode, businessUnitList.get(0));
+                    resultPair.isSuccessful = relationships.stream()
+                        .anyMatch(rel -> value.equals(rel.getBinLocationCode()));
+                } else {
+                    // Fall back to regular validation when USE_LOC_TO_BIN_LOC_REL is not enabled
+                    GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
+                    resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+                }
+            } else {
+                // No location code provided, use regular validation
+                GBinLocationCodes aRecord = gBinLocationCodesDAO.getBinLocationCode(value, businessUnitList);
+                resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getBinLocationCode()));
+            }
+            
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Bin Location Code", value);
             }
@@ -3719,7 +3777,7 @@ public class ValidationService {
             if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
@@ -3770,7 +3828,7 @@ public class ValidationService {
             if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
@@ -3817,7 +3875,7 @@ public class ValidationService {
         if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
             throw new Exception("AQL level must be specified for the given sampling method.");
         }
-        if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+        if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
             throw new Exception("Inspection level must be specified for the given sampling method.");
         }
         Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
@@ -3853,5 +3911,29 @@ public class ValidationService {
                     inputVal.compareTo(maximumValue) <= 0);
         }
         return isValidValue;
+    }
+
+    public boolean validateFieldBasedOnValueAndAdminDrawer(String fieldName, String fieldValue, String layoutString) {
+        if (layoutString != null) {
+            JsonObject uiLayoutObj = new JsonParser().parse(layoutString).getAsJsonObject();
+            if (uiLayoutObj != null && uiLayoutObj.has("adminDrawerView")) {
+                JsonArray adminDrawerView = uiLayoutObj.getAsJsonArray("adminDrawerView");
+                boolean isFieldInAdminDrawer = false;
+                for (JsonElement element : adminDrawerView) {
+                    JsonObject elementObj = element.getAsJsonObject();
+                    if (elementObj.has("id")) {
+                        String id = elementObj.get("id").getAsString();
+                        if (fieldName.equals(id)) {
+                            isFieldInAdminDrawer = true;
+                        }
+                    }
+                }
+                if (!isFieldInAdminDrawer && StringHelper.isNullorEmpty(fieldValue)) {
+                    return false;
+                }
+                return true;
+            }
+        }
+        return !StringHelper.isNullorEmpty(fieldValue);
     }
 }

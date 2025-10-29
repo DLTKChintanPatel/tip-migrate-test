@@ -15,6 +15,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { SmSurveyResultsComponent } from "./smSurveyResults.component";
 import { smSurveyResultsState } from "./smSurveyResults.state";
+import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { smSurveyResultsState } from "./smSurveyResults.state";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         SurveyApprovalFindFormModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
         states: [
             smSurveyResultsState

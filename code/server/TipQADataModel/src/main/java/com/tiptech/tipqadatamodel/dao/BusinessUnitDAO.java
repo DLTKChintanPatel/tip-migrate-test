@@ -109,6 +109,27 @@ public class BusinessUnitDAO extends BaseDAO {
         session.evict(rlist.get(0));
         return rlist.get(0);
     }
+
+    @Transactional
+    public Boolean doesLoginIdExistInAcId(String loginId, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT Count(*) " +
+                " FROM AC_IDS AC INNER JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)");
+
+        sql.append(
+                        " WHERE (AC.LOGINID = :loginid)"+
+                        " AND (AB.BUSINESS_UNIT = :businessUnit)"+
+                        " AND AC.R_STATUS = 'A'"+
+                        " AND AB.ALLOW_BU_ACCESS = 'T'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("loginid", loginId);
+        query.setParameter("businessUnit", businessUnit);
+
+       return ((Number) query.uniqueResult()).longValue() > 0 ? Boolean.TRUE : Boolean.FALSE;
+    }
     
     @Transactional
     public AcIds getLoginAlias(String alias) {

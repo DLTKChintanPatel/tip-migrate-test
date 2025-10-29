@@ -35,7 +35,7 @@ import {
 import {
     SaveItemMasterMassUpdateRequestDTO
 } from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
-import {dateToFrmtDate} from "../../../../utils/dateUtils";
+import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
@@ -50,10 +50,10 @@ import CustomStore from "devextreme/data/custom_store";
 import { isNullOrUndefined } from "../../../../utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
-import {frmtDateToDate} from "../../../../utils/dateUtils";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
 import { ItemMasterDTO } from "../../../../common/dataservice/dto/itemMasterDTO.model";
 import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { LoadResultObject } from "devextreme/common/data";
 
 @Component({
     selector: 'item-master-list',
@@ -135,7 +135,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     isExporting: boolean = false;
     customStore: CustomStore;
     isActive: boolean = true;
-    isPivotGridUpdated: boolean = false;
 
     constructor(itemMasterListService: ItemMasterListService,
                 itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService) {
@@ -157,7 +156,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
         this.isActive = this.domain.queryData.activeDeactive;
-        this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         this.subscribeToEventQueueService(this.domain, "RELOAD_ITEM_MASTER_LIST", () => {
@@ -245,7 +243,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
-			this.domain.isPivotGridUpdated = true;
 		}
 	}
 
@@ -264,11 +261,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     refreshData() {
         if ( this.domain.queryData ) {
-            if (this.dataGrid && this.dataGrid.getGridInstance()) {
+            if (this.dataGrid?.getGridInstance()) {
                 this.dataGrid.getGridInstance().clearSelection();
             }           
             this.loadGridData();
-            this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -295,14 +291,13 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
 				params.loadOptions = this.domain.gridStateInfo.loadOptions;
 			} 
-            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+            if (this.dataGrid?.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
                 let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
                 params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
             }
 		}
         
         this.itemMasterdata = {};
-        this.domain.isPivotGridUpdated = false;
 
         if (params) {
             this.setupCustomStoreForQuery(params);        
@@ -324,9 +319,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 		this.customStore = this.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
 	}
 
-	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery: boolean = false) {
+	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery = false): Promise<LoadResultObject> {
 		return firstValueFrom(this.itemMasterListService.getItemMasterList(params))
 				.then((data) => {
+                    this.domain.isPivotGridUpdated = isPivotGridQuery;
 					if (data.message && data.messageType != "INFO") {
 						this.warningMessage = this.getVariMessage(data.message);
 						this.showWarningMessage(this.warningMessage).then(() =>
@@ -336,7 +332,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							"data":       [],
 							"totalCount": 0
 						});
-					} else if (!isPivotGridQuery) {
+					} else if (!isPivotGridQuery && !params.exportingData) {
 						if (data.message) {
 							this.itemMasterdata = data;
 							this.warningMessage = this.getVariMessage(data.message);
@@ -345,10 +341,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							);
 						} else {
 							this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
-
-							const datagrid = this.dataGrid.getGridInstance();
-							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
-                            this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
 							this.domain.originalGridData = data.itemMasterList;
 							this.domain.currentGridResults =  this.domain.originalGridData;
 							for (let item of this.domain.originalGridData) {

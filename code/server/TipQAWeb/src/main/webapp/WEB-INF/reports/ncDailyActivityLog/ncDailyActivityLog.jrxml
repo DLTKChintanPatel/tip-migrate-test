@@ -6,6 +6,7 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="dateRange" class="java.lang.String"/>
@@ -192,7 +193,10 @@
 					<textFieldExpression><![CDATA[$V{AVG_OPEN_OVER_365}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="10" y="25" width="50" height="16" uuid="938c2df7-04ff-40a9-9834-c79fe743d257"/>
+					<reportElement x="10" y="25" width="50" height="20" uuid="938c2df7-04ff-40a9-9834-c79fe743d257">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="12" isBold="true"/>
 					</textElement>
@@ -204,7 +208,11 @@
 	<title>
 		<band height="75" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="178" y="0" width="200" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Transparent" x="178" y="-5" width="200" height="25" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
@@ -398,14 +406,18 @@
 	<pageFooter>
 		<band height="32">
 			<textField>
-				<reportElement x="442" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="442" y="13" width="57" height="18" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="499" y="13" width="56" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="499" y="13" width="56" height="18" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Left">
 					<font size="12"/>
 				</textElement>

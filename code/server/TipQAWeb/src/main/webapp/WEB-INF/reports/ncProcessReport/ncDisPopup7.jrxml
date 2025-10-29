@@ -2,6 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDisPopup7" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d7469b69-e2b5-44e3-9eb0-6c4347c0449c">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -69,29 +70,39 @@
 					<text><![CDATA[Code]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="75" y="8" width="48" height="17" uuid="61b459e4-6ab6-40c2-ac03-96d1e39dc31c"/>
+					<reportElement x="75" y="8" width="48" height="20" uuid="61b459e4-6ab6-40c2-ac03-96d1e39dc31c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textFieldExpression><![CDATA[$F{code}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="155" y="9" width="39" height="16" uuid="85b6b9af-8370-463f-bf8d-8b0040a7248f"/>
+					<reportElement x="155" y="9" width="39" height="20" uuid="85b6b9af-8370-463f-bf8d-8b0040a7248f">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement>
 						<font isBold="true"/>
 					</textElement>
 					<text><![CDATA[Hours]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="199" y="9" width="44" height="16" uuid="a116626e-4024-4b88-b104-0f93ac6525a4"/>
+					<reportElement x="199" y="9" width="44" height="20" uuid="a116626e-4024-4b88-b104-0f93ac6525a4">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textFieldExpression><![CDATA[$F{hours}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="271" y="9" width="28" height="16" uuid="6abfd8f9-3205-4b35-bb70-6e51dbd4f397"/>
+					<reportElement x="271" y="9" width="28" height="20" uuid="6abfd8f9-3205-4b35-bb70-6e51dbd4f397">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement>
 						<font isBold="true"/>
 					</textElement>
 					<text><![CDATA[Cost]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="305" y="9" width="59" height="16" uuid="68874489-4e98-477c-accc-7c829cc23a4e"/>
+					<reportElement x="305" y="9" width="59" height="20" uuid="68874489-4e98-477c-accc-7c829cc23a4e">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textFieldExpression><![CDATA[$F{cost}]]></textFieldExpression>
 				</textField>
 			</frame>

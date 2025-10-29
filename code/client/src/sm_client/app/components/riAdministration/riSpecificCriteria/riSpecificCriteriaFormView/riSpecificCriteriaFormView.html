@@ -293,8 +293,8 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="fixed-length">
-                                <input id='riSpecificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [(ngModel)]="domain.record.measurementType" value="A" 
-                                (ngModelChange)="measurementReqToggle()" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:24')">
+                                <input id='riSpecificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [(ngModel)]="domain.record.measurementType" value="A"
+                                (ngModelChange)="measurementTypeChanged()" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:24')">
                                 {{vari[0].ATTRIBUTE}}
                             </label>              
                         </div>
@@ -312,7 +312,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" >
                             <label class="fixed-length" >
-                                <input id='riSpecificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [(ngModel)]="domain.record.measurementType" value="V" (ngModelChange)="measurementReqToggle()"
+                                <input id='riSpecificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [(ngModel)]="domain.record.measurementType" value="V" (ngModelChange)="measurementTypeChanged()"
                                 (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:26')" name="measurementType">
                                 {{vari[0].VARIABLE}}
                             </label>                
@@ -394,7 +394,7 @@
                                 <div class="col-sm-6">
                                     <label>{{vari[0].UNIT_OF_MEASURE }}</label>
                                     <input id='riSpecificCriteriaFormView25' type="text" [disabled]="readOnly || toleranceControlDisable" [(ngModel)]="domain.record.units2" (ngModelChange)="dataChanged()"
-                                    maxlength="2" class="form-control" ngClass="{'required-field': drawRedBorder}" name="units2" autocomplete="off"
+                                    maxlength="4" class="form-control" ngClass="{'required-field': drawRedBorder}" name="units2" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:59')"/> 
                                 </div>
                             </div>
@@ -442,13 +442,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='riSpecificCriteriaFormView28' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="dataChanged()"
+                                <input id='riSpecificCriteriaFormView28' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label class="fixed-length">
-                                <input id='riSpecificCriteriaFormView29' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="dataChanged()"
+                                <input id='riSpecificCriteriaFormView29' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
                         </div>
@@ -456,7 +456,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='riSpecificCriteriaFormView30' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="dataChanged()"
+                                <input id='riSpecificCriteriaFormView30' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
                         </div>

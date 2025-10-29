@@ -11,6 +11,7 @@ public class CustomReportFieldDTO {
     private String svg;
     private String html;
     private List<String> attachments;
+    private List<MemoTextForReportDTO> memoContent;
 
     public CustomReportFieldDTO() {}
 
@@ -60,5 +61,13 @@ public class CustomReportFieldDTO {
 
     public void setHtml(String html) {
         this.html = html;
+    }
+
+    public List<MemoTextForReportDTO> getMemoContent() {
+        return memoContent;
+    }
+
+    public void setMemoContent(List<MemoTextForReportDTO> memoContent) {
+        this.memoContent = memoContent;
     }
 }

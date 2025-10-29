@@ -38,13 +38,13 @@
 	<detail>
 		<band height="74" splitType="Stretch">
 			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle">
-				<reportElement stretchType="ContainerBottom" x="30" y="20" width="520" height="50" isRemoveLineWhenBlank="true" uuid="3152be24-2097-4223-b4e7-bbd64368e9a7">
+				<reportElement positionType="Float" stretchType="ContainerBottom" x="30" y="20" width="520" height="50" isRemoveLineWhenBlank="true" uuid="3152be24-2097-4223-b4e7-bbd64368e9a7">
 					<printWhenExpression><![CDATA[$F{image} != null]]></printWhenExpression>
 				</reportElement>
 				<imageExpression><![CDATA[$F{image}]]></imageExpression>
 			</image>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="30" y="0" width="520" height="18" isRemoveLineWhenBlank="true" uuid="892c5253-222c-4bf8-838b-e2c1263d8339"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="30" y="0" width="520" height="18" isRemoveLineWhenBlank="true" uuid="892c5253-222c-4bf8-838b-e2c1263d8339"/>
 				<textElement markup="html">
 					<font size="11"/>
 				</textElement>

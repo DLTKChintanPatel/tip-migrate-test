@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -32,8 +32,8 @@ export class RouteCodeFindFormComponent implements OnInit {
     listGridInfo: FindFormGridInfo<any> = {};
     relationGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
-    @ViewChild(FindFormGridComponent) findFormListGridComponent : FindFormGridComponent;
-    @ViewChild(FindFormGridComponent) findFormRelationGridComponent: FindFormGridComponent;
+    @ViewChild('listGrid') findFormListGridComponent : FindFormGridComponent;
+    @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
     
     isBUOracleERPIntegrated?: boolean = false;
     partNumberMRUValues: string[];
@@ -279,13 +279,29 @@ export class RouteCodeFindFormComponent implements OnInit {
                 this.routeCodeRowData = this.listGridInfo.gridData[0];
                 this.loadRouteCodeStepOperations();
                 this.findFormComponent.navigateToListTab();
+                
+                // After navigating to list tab, ensure list grid is the active one in service
+                setTimeout(() => {
+                    this.ensureListGridIsActive();
+                }, 100);
             }
         });
     }
+    
+    // Helper method to ensure list grid is the active grid in the service
+    ensureListGridIsActive() {
+        if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
+            this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
+            this.findFormListGridComponent.findFormService.setSelectionKey(this.listGridInfo?.rowSelectionKey);
+        }
+    }
 
     routeCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows())
+        // Ensure we're getting the selection from the list grid (first grid), not the relation grid
         this.findFormComponent.hideFindForm();
+        if (this.findFormListGridComponent) {
+            this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows());
+        }
     }
 
     routeCodeGridClickCancel() {
@@ -399,9 +415,10 @@ export class RouteCodeFindFormComponent implements OnInit {
         return this.angularDataService.getInterFaceProfile(params);
     }
 
+    // Also ensure list grid is active when form is shown
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormListGridComponent.dataGrid, this.listGridInfo?.rowSelectionKey, this.findFormRelationGridComponent.dataGrid);
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
         this.multiSelect = multiSelect ? multiSelect : false;
     }

@@ -11,6 +11,8 @@
 DECLARE 
 	filename varchar(10);
 	res NUMBER;
+	editionable_error EXCEPTION;
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 	
 BEGIN
 	filename := 'o220824a';
@@ -37,6 +39,8 @@ BEGIN
 					AGENT_SERVER
 				FROM
 					G_AGENT_SERVERS';
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------

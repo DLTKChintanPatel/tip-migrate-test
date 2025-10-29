@@ -16,7 +16,7 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDiscrepancyButton5' class="btn btn-default" [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit 
-                    || readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
+                    || domain.readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
                     (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
@@ -25,12 +25,6 @@
                     (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-
-                <!-- TWJ-9435 - Commented this button it is not needed anymore in web since user can use cancle button in header to cancel changes. -->
-                <!-- <button id='ncDiscrepancyButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency || !domain.relatedNcTypeAllowsEdit || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
-                    (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
-                    <span class="glyphicon glyphicon-remove"></span>
-                </button> -->
             </div>
 
             <div class="col-sm-8">
@@ -728,9 +722,4 @@
 </ng-template>
 <tip-login-id-find-form #loginIdFindFormDisc [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
 </tip-login-id-find-form>
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="createChildNc($event)"
-></tip-nc-type-list-modal>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="domain.infoDrillDown.componentLoaded"></tip-info-drill-down>

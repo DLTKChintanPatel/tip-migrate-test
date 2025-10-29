@@ -24,6 +24,7 @@ import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtM
 import { GtAssetHistoryDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetHistoryDTO.model';
 import lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-asset-history',
@@ -244,6 +245,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if ((this.record.dateCreatedFrom != null && this.record.dateCreatedTo == null) || (this.record.dateCreatedFrom == null && this.record.dateCreatedTo != null)) {
             this.tipSharedService.messageDialogBoxService.show("Enter valid date range", MESSAGE_DIALOG_BOX.OK);
         } else {

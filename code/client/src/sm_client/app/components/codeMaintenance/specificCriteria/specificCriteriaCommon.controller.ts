@@ -420,7 +420,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             return false;
         } else {
             if(callbackFunc != null) {
-                callbackFunc();
+                callbackFunc.call(this);
             } else {
                 this.saveDataToDb();
             }

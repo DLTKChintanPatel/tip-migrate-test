@@ -23,6 +23,7 @@ import { RiSampleLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/data
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import { isNullOrEmpty, objectIsEmpty } from './../../../../utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
+import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
     selector: 'ri-master-relation-sampling',
@@ -60,8 +61,8 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     record: RiMasterQueryResultRecordDTO;
 
     constructor(riMasterRelationSamplingService: RiMasterRelationSamplingService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService) {
-        super("riMasterRelationSampling", riMasterRelationDomain, tipSharedService, riMasterRelationSamplingService);
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
+        super("riMasterRelationSampling", riMasterRelationDomain, tipSharedService, riMasterRelationService);
         this.riMasterRelationSamplingService = riMasterRelationSamplingService;
         this.domain = riMasterRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -133,29 +134,26 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     loadGridData() {
-        if (!this.domain.isNewRecord()) {
-            this.getAutoLevelList().then(success => {
-                if (success) {
-                    this.getRiSampleLevelList().then(success => {
-                        if (success) {
-                            this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                        }
-                    });
-                }
-            });
-        }
+        this.getAutoLevelList().then(success => {
+            if (success) {
+                this.getRiSampleLevelList().then(success => {
+                    if (success) {
+                        this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+                    }
+                });
+            }
+        });
     }
 
     getRiSampleLevelList(): Promise<boolean> {
-        if (this.domain.record && this.domain.record.riMasterPk) {
+        if (this.domain.record?.riMasterPk) {
             let params = {
                 "riMasterPk":   this.domain.record.riMasterPk,
                 "businessUnit": this.domain.record.businessUnit
             };
             return firstValueFrom(this.riMasterRelationSamplingService.getRiSampleLevelListForRiMaster(params)).then(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     this.loadData(lodash.get(data, 'riSmapleLevelList', []));
@@ -182,8 +180,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     getAutoLevelList(): Promise<boolean> {
         return firstValueFrom(this.riMasterRelationSamplingService.getAutoLevelsList()).then(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
                 this.gAutoLevelList =  data.gAutoLevelList;
@@ -197,6 +194,10 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         });
     }
 
+    isGridEditable(): boolean {
+        return !this.readOnly;
+    }
+
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMasterRelationSamplingGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.riMasterRelationSamplingService.getListGridColumns(this.vari[0]);
@@ -205,7 +206,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.readOnly,
+            "allowUpdating": this.isGridEditable.bind(this)
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -543,15 +544,14 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     getSamplingHistory() {
-        if (this.domain.record && this.domain.record.riMasterPk) {
+        if (this.domain.record?.riMasterPk) {
             let params: RiFirstRcptSkipLotSampleListRequestDTO = {
                 "riMasterPk":   this.domain.record.riMasterPk,
                 "businessUnit": this.domain.record.businessUnit
             };
             this.riMasterRelationSamplingService.getRiSampleLevelHistoryList(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.samplingHistoryList = data.riSampleLevelHistList;
                     showModal("#samplingAuditModal");
@@ -580,8 +580,8 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     recordChanged(record: RiMasterQueryResultRecordDTO) {
         this.record = record ? lodash.cloneDeep(record) : {};
         this.loadGridData();
+        super.recordChanged(record);
         this.readOnly = this.domain.isViewOnly() || this.domain.readOnly || (objectIsEmpty(record) && !this.domain.isNewRecord()) ||
             (!objectIsEmpty(record) && (record.businessUnit != this.userData.businessUnit));
-        super.recordChanged(record);
     }
 }

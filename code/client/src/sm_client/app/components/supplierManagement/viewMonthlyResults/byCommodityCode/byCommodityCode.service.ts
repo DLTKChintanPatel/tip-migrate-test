@@ -54,13 +54,19 @@ export class ByCommodityCodeService {
 				"id":	'byCommodityCodeGrid7',
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang.RI_ACTIVITY,
+                "caption":   lang.DELIVERY_ACTIVITY,
             },
             {
 				"id":	'byCommodityCodeGrid8',
                 "alignment": 'center',
                 "dataField": 'riDelivery',
                 "caption":   lang.RI_DELIVERY_RATING,
+            },
+            {
+				"id":	'byCommodityCodeGrid64',
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang.QUALITY_ACTIVITY,
             },
             {
 				"id":	'byCommodityCodeGrid9',

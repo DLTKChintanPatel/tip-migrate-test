@@ -167,7 +167,12 @@ class TreeListHelpers {
   private formatDates(row: any): void {
     this.dateColumns.forEach((column) => {
       if (column.dataField !== undefined) {
-        row[column.dataField] = new Date(row[column.dataField]);
+        const dateValue: any = row[column.dataField];
+        if (!isNullOrUndefined(dateValue) && !isNullOrEmptyString(dateValue)) {
+          row[column.dataField] = new Date(dateValue);
+        } else {
+          row[column.dataField] = null;
+        }
       }
     });
   }

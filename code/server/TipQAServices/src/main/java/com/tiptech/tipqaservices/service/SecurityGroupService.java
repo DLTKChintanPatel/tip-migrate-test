@@ -450,7 +450,7 @@ public class SecurityGroupService {
             SecGrpToApprDTO obj = new SecGrpToApprDTO();
             BeanUtils.copyProperties(secGrpToApprList.get(i), obj);
             GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(Collections.singletonList(secGrpToApprList.get(i).getOrigBusinessUnit()),
-                    secGrpToApprList.get(i).getApprovalGroup(), "");
+                    secGrpToApprList.get(i).getApprovalGroup(), "A");
             if(apprGroup == null) {
                 continue;
             }

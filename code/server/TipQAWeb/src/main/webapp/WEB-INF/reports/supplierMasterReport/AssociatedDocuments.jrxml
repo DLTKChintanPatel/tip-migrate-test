@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -17,8 +18,9 @@
 		<band height="30">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="185" y="7" width="160" height="18" backcolor="#A6A6A6" uuid="55c0bd1a-75e5-403e-af76-31f2334f3908">
+				<reportElement mode="Opaque" x="185" y="5" width="170" height="22" backcolor="#A6A6A6" uuid="55c0bd1a-75e5-403e-af76-31f2334f3908">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="14"/>
@@ -41,7 +43,9 @@
 				<reportElement x="384" y="18" width="81" height="1" uuid="ae0f9728-7676-46fc-8a45-8c531fcd5c92"/>
 			</line>
 			<staticText>
-				<reportElement x="381" y="5" width="84" height="14" uuid="d9665501-71d3-4409-804c-a29e047bb936"/>
+				<reportElement x="381" y="5" width="84" height="17" uuid="d9665501-71d3-4409-804c-a29e047bb936">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11" isBold="true"/>
 				</textElement>

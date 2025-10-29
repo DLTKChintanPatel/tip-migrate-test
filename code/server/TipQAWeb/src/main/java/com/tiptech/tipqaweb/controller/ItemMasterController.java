@@ -42,11 +42,15 @@ public class ItemMasterController {
     public @ResponseBody ItemMasterResponseDTO getItemMaster(@RequestBody ItemMasterRequestDTO req){
         ItemMasterResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "IPfrmIpCharacteristicManagement4", "MDtsGCustPartRel964", "GTfrmGtMaintBase231",
-        "MDfrmItemMaster953", "IPfrmIpCriteria121","CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHfrmChType506", "CAfrmCaProcess1", "SFEfrmIpFirstReceipt827",
-        "FMEfrmFmeProcess1098","IPfrmIpInspect4", "IPfrmIpRecord121","IPfrmIpSkipLot121", "SNfrmSnLogEvents5","MDfrmRouting953","SFEfrmManufacturingPlan822", "NCtsDisposition349", "NCfrmNcProcess65",
-         "RIfrmRIInspect2", "RIfrmRiRecord70", "RSKfrmRskProcess1114","RSKfrmRskType1124", "SFEfrmGSerialAssignments822", "SNfrmGSerialAssignments5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5","SNfrmSnBOM5",
-         "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5", "SNfrmSnSetup482", "SNfrmSnConfiguration5", "RIfrmRiMaster70"};
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "IPfrmIpCharacteristicManagement4",
+                "MDtsGCustPartRel964", "GTfrmGtMaintBase231", "MDfrmItemMaster953", "IPfrmIpCriteria121","CHfrmChProcess502",
+                "CHtsProduct503", "CHtsComplaint503", "CHfrmChType506", "CAfrmCaProcess1", "SFEfrmIpFirstReceipt827",
+                "FMEfrmFmeProcess1098","IPfrmIpInspect4", "IPfrmIpRecord121","IPfrmIpSkipLot121", "SNfrmSnLogEvents5",
+                "MDfrmRouting953","SFEfrmManufacturingPlan822", "NCtsDisposition349", "NCfrmNcProcess65", "RIfrmRIInspect2",
+                "RIfrmRiRecord70", "RSKfrmRskProcess1114","RSKfrmRskType1124", "SFEfrmGSerialAssignments822",
+                "SNfrmGSerialAssignments5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnBOM5",
+                "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5",
+                "SNfrmSnSetup482", "SNfrmSnConfiguration5", "RIfrmRiMaster70", "RIfrmRICriteria70", "RIfrmRiFirstArticle70"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {

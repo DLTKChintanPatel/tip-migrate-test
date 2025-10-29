@@ -31,10 +31,6 @@ export class FindFormGridComponent implements AfterViewInit {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.getGridInstance());
         this.setGridConfigSateStoring();
       }
-
-      if (this.dataGrid) {
-        this.findFormService.setGridInstance(this.dataGrid);
-      }
     }
     
     ngOnChanges(changes: SimpleChanges) {

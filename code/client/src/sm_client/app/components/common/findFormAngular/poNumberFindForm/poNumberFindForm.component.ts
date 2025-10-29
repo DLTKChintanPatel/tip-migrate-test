@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,13 +9,17 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import {FindFormPoListRequestDTO} from "../../../../common/dataservice/dto/findFormPoListRequestDTO.model";
 import {RiPoLineItemDTO} from "../../../../common/dataservice/domain/riPoLineItemDTO.model";
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+
+const KEY_NAME = 'compositeKey';
 
 @Component({
   selector: 'tip-po-number-find-form',
   templateUrl: './poNumberFindForm.html'
 })
 
-export class PoNumberFindFormComponent implements OnInit {
+export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
@@ -26,6 +30,8 @@ export class PoNumberFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    poCustomStore: CustomStore;
+    isExporting: boolean = false;
 
     poNumberMRUValues: string[] = [];
     releaseNumberMRUValues: string[] = [];
@@ -46,7 +52,7 @@ export class PoNumberFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
 	}
 
-    ngOnInit(): void {
+    ngAfterViewInit(): void {
         this.prepareGridInfo();
     }
 
@@ -68,10 +74,27 @@ export class PoNumberFindFormComponent implements OnInit {
 		let gridContainer = 'poNumberFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.poCustomStore
         }
+    }
+    
+    getGridConfig(gridContainer: string): TipGridConfig<RiPoLineItemDTO> {
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+            this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
+     
+        // Ensure keyExpr is set to use composite key
+        gridConfig.keyExpr = this.getKeyName();
+        
+        return gridConfig;
+    }
+
+    prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+        return {
+            "isListGrid": false,
+            "dataSource": this.poCustomStore, // Will be set by setupCustomStoreForQuery
+            "gridContainer": gridContainer,
+        } as TipGridConfigPreparationParams;
     }
 
     getGridColumns() {
@@ -127,7 +150,7 @@ export class PoNumberFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        this.gridInfo.gridData = [];
+        // Update MRU entries
         if (this.findFormData.poNumber) {
             this.angularDataService.addMRUEntry('poNumberMRU', this.findFormData.poNumber);
         }
@@ -155,7 +178,15 @@ export class PoNumberFindFormComponent implements OnInit {
         if ( this.userData.restrictSupplier && !this.doesMultipleSupplierExist() ) {
             this.findFormData.supplier = this.userData.restrictSupplier;
         }
-        let params : FindFormPoListRequestDTO = {
+        
+        const params = this.getPoNumberQueryParams();
+        this.gridInfo.gridData = this.setupCustomStoreForQuery(params);
+        
+        this.findFormComponent.navigateToListTab();
+    }
+    
+    getPoNumberQueryParams(): FindFormPoListRequestDTO {
+        const params: FindFormPoListRequestDTO = {
             "poNumber":            this.findFormData.poNumber,
             "releaseNumber":       this.findFormData.releaseNumber,
             "poLineNumber":        this.findFormData.poLineNumber,
@@ -165,23 +196,50 @@ export class PoNumberFindFormComponent implements OnInit {
             "commodityCode":       this.findFormData.commodityCode,
             "siteCode":            this.findFormData.siteCode,
             "businessUnit":        this.userData.businessUnit,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "exportingData":       this.isExporting,
+            "requireTotalCount":   true
         };
 
-        this.angularDataService.getPoNumberList(params).subscribe(data => {
+        return params;
+    }
+    
+    getKeyName(): string {
+        return KEY_NAME;
+    }
+    
+    setupCustomStoreForQuery(params: FindFormPoListRequestDTO): CustomStore {
+        // Use framework's standard method with server-generated composite key
+        const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.getKeyName(), params,
+            (queryParams) => this.performPoNumberQuery(queryParams));
+        this.poCustomStore = customStore;
+        return customStore;
+    }
+    
+    performPoNumberQuery(params: FindFormPoListRequestDTO) {
+        return firstValueFrom(this.angularDataService.getPoNumberListWithPagination(params)).then((data) => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.poLineItemList;
-                this.findFormComponent.navigateToListTab();
             }
-        });
+
+            return Promise.resolve({
+                "data":       data.poLineItemList || [],
+                "totalCount": data.totalCount || 0
+            });
+            
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
+            return Promise.resolve({
+                "data":       [],
+                "totalCount": 0
+            });
+        });  
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -213,12 +271,12 @@ export class PoNumberFindFormComponent implements OnInit {
             }
         }
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
 
     getSupplierInfo() {

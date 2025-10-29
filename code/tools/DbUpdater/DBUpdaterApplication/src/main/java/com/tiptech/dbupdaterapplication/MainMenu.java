@@ -342,7 +342,7 @@ public class MainMenu extends JFrame {
         return null;
     }
 
-    private String getSQLUpdateVersion() {
+    protected String getSQLUpdateVersion() {
         String sql = "SELECT DISTINCT su.VERSION FROM SQL_UPDATE su WHERE su.COMPLETED IS NOT NULL";
         try {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
@@ -415,6 +415,10 @@ public class MainMenu extends JFrame {
                 "Do you want to change your current directory to Default TipQA directory?",
                 "Warning!", JOptionPane.YES_NO_OPTION);
         return userInput == 0;
+    }
+
+    public void setUpdateDatabaseButtonTitle(String buttonName) {
+        updateDatabaseButton.setText(buttonName);
     }
 }
 

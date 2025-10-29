@@ -51,7 +51,7 @@ public class GDpmResultsDAO extends BaseDAO{
                     "       LEFT JOIN G_ITEM_MASTER\n" +
                     "           ON     (G_DPM_RESULTS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
                     "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        sql.append(" WHERE 1 = 1 ");
+        sql.append(" WHERE G_DPM_RESULTS.BUSINESS_UNIT IN (:businessUnitList)\n");
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 sql.append(" AND (G_DPM_RESULTS.PART_NUMBER like :partNumber) \n");
@@ -110,11 +110,7 @@ public class GDpmResultsDAO extends BaseDAO{
             }
         }
         
-//        if("T".equals(activateProjAccs)){
-//            sql.append(projectAccess.createProjectSQL("G_SERIAL_ASSIGN.PROJECT", loginId, businessUnit, true));
-//        }
-        
-        NativeQuery query = session.createNativeQuery( sql.toString() );
+        NativeQuery<ViewDpmResultsResponse> query = session.createNativeQuery(sql.toString(), ViewDpmResultsResponse.class);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(partNumber)){
             query.setParameter("partNumber", partNumber);
@@ -150,13 +146,8 @@ public class GDpmResultsDAO extends BaseDAO{
             query.setMaxResults(limit);
         }
         
-        List<Object[]> resultList = query.list();
-        List<ViewDpmResultsResponse> result =  new ArrayList<>();
-        for(Object[] element : resultList){
-            ViewDpmResultsResponse record = new ViewDpmResultsResponse(element);
-            result.add(record);
-        }
-        response.setViewDpmResultsList(result);
+        List<ViewDpmResultsResponse> resultList = query.list();
+        response.setViewDpmResultsList(resultList);
         return response;
      }
 }

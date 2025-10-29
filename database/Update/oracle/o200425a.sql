@@ -19,6 +19,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200425a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -141,9 +143,13 @@ BEGIN
 		  WHEN object_exists THEN
 			NULL;
 		END;
-								
-		execute immediate
-		'CREATE OR REPLACE TRIGGER AC_ITEM_MASTER_UI_CONFIG_TRG BEFORE INSERT ON AC_ITEM_MASTER_UI_CONFIG FOR EACH ROW WHEN ((NEW.AC_ITEM_MASTER_UI_CONFIG_PK IS NULL) OR (NEW.AC_ITEM_MASTER_UI_CONFIG_PK < 1)) BEGIN :NEW.AC_ITEM_MASTER_UI_CONFIG_PK := AC_ITEM_MASTER_UI_CONFIG_SEQ.NEXTVAL; END;';
+			
+		BEGIN
+			execute immediate
+			'CREATE OR REPLACE TRIGGER AC_ITEM_MASTER_UI_CONFIG_TRG BEFORE INSERT ON AC_ITEM_MASTER_UI_CONFIG FOR EACH ROW WHEN ((NEW.AC_ITEM_MASTER_UI_CONFIG_PK IS NULL) OR (NEW.AC_ITEM_MASTER_UI_CONFIG_PK < 1)) BEGIN :NEW.AC_ITEM_MASTER_UI_CONFIG_PK := AC_ITEM_MASTER_UI_CONFIG_SEQ.NEXTVAL; END;';
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

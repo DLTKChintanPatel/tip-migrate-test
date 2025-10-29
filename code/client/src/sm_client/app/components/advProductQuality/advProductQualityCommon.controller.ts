@@ -7,7 +7,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { AdvProductQualityDomain, ApqData, ApqDateTypeKeys, APQDomainEvents, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
@@ -465,30 +465,53 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb: ApqCustomData[]) {
+    assignCustomDataToElement(dataFromDb: ApqCustomData[], isFlowing?: boolean, isfromOtherModule?: boolean) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key of this.lookUpUIElementById.keys()) {
-                    const element = this.lookUpUIElementById.get(key);
+                for (let element of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == element.elementId) {
                         switch (element.elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                                // For flowable custom elements (from item master), use textValue; for saved data, use textValue
+                                let valueToSet = dataFromDb[i].textValue;
+                                this.customElementData[dataFromDb[i].elementId] = valueToSet;
+                                break;
                             case 'radiogroup':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
-                                    });
+                                    if(!isFlowing) { 
+                                        this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            element.memoTextOriginal = "";
+                                        });
+
+                                    } else {
+                                        this.getItemMasterMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            element.memoTextOriginal = "";
+                                        });
+                                    }
                                 } else {
-                                    this.customElementData[dataFromDb[i].elementId] = "";
+                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue || "";
+                                    if (element.memoTextOriginal !== undefined) {
+                                        element.memoTextOriginal = "";
+                                    }
                                 }
-                                if (dataFromDb[i].attachmentGrp) {
+                                if (dataFromDb[i].attachmentGrp && element.attachmentSettings) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "APQ", this.userData.businessUnit).then(data => {
+                                            element.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -497,15 +520,35 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
+                            case 'datetimepicker':
+                            case 'datetimewithstamp':
+                                let dateValue = dataFromDb[i].dateValue;
+                                if (dateValue) {
+                                    this.customElementData[dataFromDb[i].elementId] = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
+                                } else {
+                                    this.customElementData[dataFromDb[i].elementId] = null;
+                                }
                                 break;
                             case 'timeControlled':
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                if (dataFromDb[i].startTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev2'] = typeof dataFromDb[i].startTime === 'string' ? new Date(dataFromDb[i].startTime) : dataFromDb[i].startTime;
+                                }
+                                if (dataFromDb[i].endTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev3'] = typeof dataFromDb[i].endTime === 'string' ? new Date(dataFromDb[i].endTime) : dataFromDb[i].endTime;
+                                }
                                 break;
                             default:
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
+                        }
+                    } else if(typeof element.elementId == "number" && this.customElementData[element.elementId] && !dataFromDb.find(item => item.elementId === element.elementId)) {
+                        this.customElementData[element.elementId] = null;
+                        if(element.attachmentSettings) {
+                            element.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(element.elementType == "radiogroup") {
+                            this.customElementData[ element.elementId ] = this.lookUpUIElementById.get(element.elementId).defaultSelectedOption;
                         }
                     }
                 }
@@ -517,6 +560,20 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType": 'APQ',
+            "rStatus": 'A',
+            "mtsn": mtsn
+        };
+        return firstValueFrom(this.advProductQualityService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
+    }
+
+    getItemMasterMemoTextByMtsn(mtsn: number) {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'G',
             "rStatus": 'A',
             "mtsn": mtsn
         };
@@ -728,7 +785,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
+                            data.memoText = this.customElementData[+key];
                             if (data.memoText != element.memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }

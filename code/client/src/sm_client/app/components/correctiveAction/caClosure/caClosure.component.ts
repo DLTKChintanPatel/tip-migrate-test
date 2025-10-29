@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import $log from 'hlog';
@@ -15,11 +15,8 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { isNullOrEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
 import { listNullOrEmpty } from "../../../utils/listUtils";
@@ -60,7 +57,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	lookUp: {};
 	caRecordOrig: ExtendedCaRecord;
 	standardTextModalValue: string;
-	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	caLineItemOrig: CaLineItem;
 	caData: CaData;
@@ -93,6 +89,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.currentLetterScope.letterHighest = 'A';
 		this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -107,7 +104,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -312,10 +309,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						$log.warn("Error from server on uiLoad: ", result.message);
 					}
 				}
+				this.applyMenuItemAccess();
 				this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+				let readOnlyForSupplierRestrictedUser: boolean = false;
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
@@ -327,15 +326,26 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
+									readOnlyForSupplierRestrictedUser = true;
 									this.setScreenViewOnly();
 								}
 							});
 					}
-
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
 					}
 				}
+
+				if (this.isFromCaUIConfig != true) {
+					if (this.caRecord) {
+						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord.caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord)) {
+							this.domain.setProcessEnabled(true);
+						} else {
+							this.domain.setProcessEnabled(false);
+						}
+					}
+				}
+
 				this.showHideFieldsBasedOnCaType();
 				if (this.caRecord && this.caRecord.casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -372,7 +382,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 				this.drawAsterisks();
 				this.updateViews();
-				this.applyMenuItemAccess();
+				
 			});
 		});
 	}
@@ -469,7 +479,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             },
             {
                 "id":                      "dateEffectivenessDue",
-                "elementType":             "input",
+                "elementType":             "date",
                 "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -762,7 +772,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
 		if (this.caRecord && this.caLineItem) {
-			this.caRecord.dateEffectivenessDue = this.caRecord.dateEffectivenessDue ? dateToFrmtDate(this.caRecord.dateEffectivenessDue) : null;
 			this.resetMemoTextFlags();
 			setTimeout(() => {
 				this.loadMemoTextForLetter();
@@ -876,12 +885,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	setIsStatusViewOnly(disabled?: boolean) {
-		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
-		this.isCaViewOnly = disabled;
+		if (disabled || !this.domain.relatedCaTypeAllowsEdit) {
+			this.isCaViewOnly = disabled;
+		}
+		disabled = disabled || !this.isRelatedCATypeAllowsToProcess();
 		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
-		this.domain.setProcessEnabled(!disabled);
+		this.domain.setProcessEnabled(!disabled);	
 	}
 
 	applyMenuItemAccess() {
@@ -1191,8 +1202,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                     this.unlockCa(this.domain.getCaRecord().casn);
                 }
-                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
             }
         } );
@@ -1553,5 +1562,33 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         }
         return true;
     }
+
+	allowPrevious() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowNext() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+    allowFirst() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowLast() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
 
 }

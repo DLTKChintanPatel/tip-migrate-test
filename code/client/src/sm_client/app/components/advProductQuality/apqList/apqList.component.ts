@@ -40,6 +40,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;}
     queryArg: QueryBuilderConfig;
+    qfQuery: ApqProcessQueryParams;
     apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
@@ -98,6 +99,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.refreshData();
         });
 
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "BUSINESS_UNIT_CHANGED", () => {
+            this.handleBusinessUnitChanged();
+        });
+
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
         }
@@ -113,7 +118,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if (this.passedQuery) {
             this.loadApqList(this.passedQuery);
             this.passedQuery = null;
-        } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+        } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.isCurrentBusinessUnit()) {
+            this.qfQuery = this.domain.qfQuery;
             this.apqListGridData = this.domain.originalApqGridData;
             this.apqMapSource = new DataSource( {
                 "store":    this.apqListGridData,
@@ -135,6 +141,40 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    handleBusinessUnitChanged(): void {
+        // Clear local APQ list data when business unit changes
+        this.apqListGridData = [];
+        this.apqMapSource = null;
+        this.filter = null;
+        this.sortOptions = null;
+        this.firstLoad = true;
+        this.qfQuery = null;
+        
+        // Also clear the grid's data source if it exists
+        if (this.apqListGrid) {
+            const gridInstance = this.apqListGrid.getGridInstance();
+            if (gridInstance) {
+                gridInstance.option('dataSource', []);
+                gridInstance.clearSelection();
+                gridInstance.refresh();
+            }
+        }
+        
+        // The main component already clears domain data, so we just need to clear local data
+        // and let the component reinitialize with fresh data for the new business unit
+    }
+
+    private isCurrentBusinessUnit(): boolean {
+        // Check if any existing data belongs to the current business unit
+        if (!this.domain.originalApqGridData || this.domain.originalApqGridData.length === 0) {
+            return true; // No data to validate
+        }
+        
+        const currentBU = this.userData.businessUnit;
+        // Check if all records in the grid are from the current business unit
+        return this.domain.originalApqGridData.every(record => record.businessUnit === currentBU);
     }
 
     ngAfterViewInit(): void {
@@ -398,6 +438,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     }
 
     queryData(queryParams: QueryParamsType) {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.loadApqList(queryParams.params);
     }
     

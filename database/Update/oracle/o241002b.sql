@@ -17,6 +17,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
 	
 BEGIN
 	filename := 'o241002b';
@@ -82,6 +86,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_CUST_INTERFACE_POPUP_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_CUST_INTERFACE_POPUP_TRG 
         BEFORE INSERT ON NC_CUST_INTERFACE_POPUP
@@ -91,7 +99,8 @@ BEGIN
           :NEW.NC_CUST_INTERFACE_POPUP_PK := NC_CUST_INTERFACE_POPUP_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -144,6 +153,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER NC_CUST_INTERFACE_POPUP2_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_CUST_INTERFACE_POPUP2_TRG
         BEFORE INSERT ON NC_CUST_INTERFACE_POPUP2
@@ -153,7 +166,8 @@ BEGIN
           :NEW.NC_CUST_INTERFACE_POPUP2_PK := NC_CUST_INTERFACE_POPUP2_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -203,6 +217,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+      EXECUTE IMMEDIATE 'DROP TRIGGER CA_MARINE_LOCATION_POPUP_TRG';
+      EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_MARINE_LOCATION_POPUP_TRG 
         BEFORE INSERT ON CA_MARINE_LOCATION_POPUP
@@ -212,7 +230,8 @@ BEGIN
           :NEW.CA_MARINE_LOCATION_POPUP_PK := CA_MARINE_LOCATION_POPUP_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 
@@ -243,6 +262,10 @@ BEGIN
 				WHEN object_exists THEN NULL;
 		END;
 		
+    BEGIN
+    EXECUTE IMMEDIATE 'DROP TRIGGER NC_WORK_CENTER_RESP_POPUP_TRG';
+    EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+    END;
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_WORK_CENTER_RESP_POPUP_TRG 
         BEFORE INSERT ON NC_WORK_CENTER_RESP_POPUP
@@ -252,7 +275,8 @@ BEGIN
           :NEW.NC_WORK_CENTER_RESP_POPUP_PK := NC_WORK_CENTER_RESP_POPUP_SEQ.NEXTVAL;
         END;';
 			EXCEPTION
-				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+        WHEN object_exists THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------

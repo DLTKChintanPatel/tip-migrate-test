@@ -43,6 +43,7 @@ import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponent
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
@@ -117,6 +118,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     multipleTCBom: boolean;
     selectBOMPartRevContainer: string;
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
+
+    zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
+    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
+        this.zoomMemo.componentSetter(e);
+    }
     @ViewChild("failedCriteriaListGrid") failedCriteriaListGrid: GridComponent;
     onlyCreateSNUpper: boolean;
     defaultOperationCode: string;
@@ -159,6 +165,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.name = 'nonTraceableResultRI';
+        this.domain.updateRiSetup = this.updateRINonTraceResult.bind(this);
     }
 
     ngOnInit(): void {

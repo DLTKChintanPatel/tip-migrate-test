@@ -2840,7 +2840,9 @@ export enum MESSAGE_DIALOG_BOX {
   OKCANCEL = "OkCancel",
   WIPE = "Wipe",
   KEEP = "Keep",
-  WIPEKEEPCANCEL = "WipeKeepCancel"
+  WIPEKEEPCANCEL = "WipeKeepCancel",
+  OKCONTINUE = "OkContinue",
+  CONTINUE = "Continue"
 }
 
 export enum CODE_MAINTENANCE_TABS {
@@ -2962,6 +2964,9 @@ export enum MODULE_NAME {
   RSK = 'RSK',
   CM = 'CM',
   SN = 'SN',
+  OP = 'OP',
+  RO = 'RO',
+  MFG = 'MFG'
 }
 
 export enum LOCAL_STORAGE_KEYS {
@@ -3100,6 +3105,7 @@ export enum REQUIRED_LINE_NUM_FOR_TIP_POPUP {
   NC_DIS_POPUP_7 = 0,
   NC_FAILURE_LEVEL_POPUP = 0,
   NC_WORK_CENTER_POPUP = -1,
+  NC_DEVICE_HISTORY_POPUP = -1
 }
 
 export enum TIP_POPUP_IDS {
@@ -3139,7 +3145,10 @@ export enum TIP_POPUP_IDS {
   CA_MARINE_LOCATION_POPUP = 65,
   NC_WORK_CENTER_POPUP = 70,
   NC_DISP_POPUP_7 = 33,
-  AM_MARINE_LOCATION_POPUP = 1001
+  AM_MARINE_LOCATION_POPUP = 1001,
+  NC_DEVICE_HISTORY_POPUP = 45,
+  CA_ENVIRONMENTAL_POPUP = 56,
+  NC_GENERIC_POPUP_4 = 44
 }
 
 export enum TIP_POPUP_CODE_TYPES {

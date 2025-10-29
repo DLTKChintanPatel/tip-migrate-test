@@ -7,7 +7,6 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { InventoryItemNumberFindFormModule } from "../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { MaterialExpirationWarningMessagesModule } from "../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipTwoPaneFormModule } from "../../../common/tipTwoPaneForm/tipTwoPaneForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
@@ -27,7 +26,6 @@ import { materialAllocationState } from "./materialAllocation.state";
       WorkOrderFindFormModule,
       InventoryItemNumberFindFormModule,
       TipTwoPaneFormModule,
-      MaterialExpirationWarningMessagesModule,
       TipAttributeDirectivesModule,
       TipInfoDrilldownModule,
       TipDownloadFileModule,

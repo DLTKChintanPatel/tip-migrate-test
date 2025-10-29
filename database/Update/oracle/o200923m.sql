@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200923m';
   res := update_begin_step(filename, '10.0.0.15');
@@ -66,6 +68,8 @@ BEGIN
 			 WHEN ((NEW.APQ_TYPE_RPT_TYPE_REL_PK IS NULL) OR (NEW.APQ_TYPE_RPT_TYPE_REL_PK < 1)) BEGIN
 			  :NEW.APQ_TYPE_RPT_TYPE_REL_PK := APQ_TYPE_RPT_TYPE_REL_SEQ.NEXTVAL;
 			END;';
+	EXCEPTION
+	  WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

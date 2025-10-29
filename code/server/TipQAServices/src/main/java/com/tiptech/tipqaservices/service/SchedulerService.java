@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -50,6 +51,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -110,6 +112,9 @@ public class SchedulerService {
     @Autowired
     QueryService queryService;
 
+    @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
+
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
     //  Set a 10 min cycle time for now
@@ -145,18 +150,23 @@ public class SchedulerService {
             if (!recorded) {
                 LOGGER.error("Error in saving hourly user count.");
             }
+            gUserSettingsDAO.cleanUpStaleAuditRecords();
         }
     }
     public boolean allowRecordHourlyCountScheduler() {
         LOGGER.debug("allowRecordHourlyCountScheduler: Start");
         List<String> businessUnitList = licenseDao.getBusinessUnitListForHourlyCount();
-        LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
-        // BU list is sorted in descending order by latest ping time
-        List<String> listContainingLatestLoggedInUserBusinessUnit = Arrays.asList(businessUnitList.get(0));
-        LOGGER.debug("allowRecordHourlyCountScheduler: Latest logged in user BU List: "
-                             + listContainingLatestLoggedInUserBusinessUnit.toString());
+        if(!isListNullOrEmpty(businessUnitList)) {
+            LOGGER.debug("allowRecordHourlyCountScheduler: BU List: " + businessUnitList.toString());
+            // BU list is sorted in descending order by latest ping time
+            List<String> listContainingLatestLoggedInUserBusinessUnit = Arrays.asList(businessUnitList.get(0));
+            LOGGER.debug("allowRecordHourlyCountScheduler: Latest logged in user BU List: "
+                    + listContainingLatestLoggedInUserBusinessUnit.toString());
 //        using listContainingLatestLoggedInUserBusinessUnit so that the top server name is for a recently logged in user.
-        return utilService.canRunScheduler(listContainingLatestLoggedInUserBusinessUnit);
+            return utilService.canRunScheduler(listContainingLatestLoggedInUserBusinessUnit);
+        }
+
+        return false;
     }
 
     //    @PostConstruct

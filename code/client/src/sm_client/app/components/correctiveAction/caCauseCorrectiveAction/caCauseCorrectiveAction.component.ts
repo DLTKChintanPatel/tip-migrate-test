@@ -139,6 +139,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.currentLetterScope.letterHighest = 'A';
         this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -154,7 +155,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -1702,15 +1703,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					}, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
-                    this.domain.setSelectedListRow( this.caData.caResults );
                     this.domain.setHeaderInfo( this.caData.caResults );
-                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-                    if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
-						this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
-                    } else {
-						this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
-                    }
+                    this.setCurrentRecord( this.caData.caResults, true).then(response => {
+                        if(response) {
+                            if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
+                                this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            } else {
+                                this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
+                            }
+                        }
+                    });
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                 }
             }
@@ -1981,6 +1983,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				caLineList[i].actionDueDate = dateToFrmtDate(caLineList[i].actionDueDate);
 				caLineList[i].firstPassApprovalDate = dateToFrmtDate(caLineList[i].firstPassApprovalDate);
                 caLineList[i].dateContainmentDue = dateToFrmtDate(caLineList[i].dateContainmentDue);
+                if (caLineList[i].caLetter === this.caLineItem.caLetter) {
+                    caLineList[i].isCurrentlyBeingModified = 'T';
+                } else {
+                    caLineList[i].isCurrentlyBeingModified = 'F';
+                }
 			}
 			let params = {
 				"calineCaCoList": caLineList,
@@ -2024,7 +2031,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							}
                             this.caDataCopy = lodash.cloneDeep(this.caData);
 							// this.formatDate();
-							// this.domain.setCAList(this.caListGridData);
                             if(shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup(this, 'WCA', this.caType.frcDsplyCaPop);
                             }
@@ -2036,13 +2042,21 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			// }
 		});
     }
-
+  saveDataIfModified(): Promise<void> {
+      if (this.isEditingRecord()) {
+          $log.info('Record is being edited, saving before navigation...');
+          return this.saveData(null, true);
+      } else {
+          $log.info('Record is not being edited, skipping save during navigation');
+          return Promise.resolve();
+      }
+  }
 	clickPrevious (): void {
         $log.info( 'clickPrevious' );
         if ( this.currentLetterScope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber--;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2054,7 +2068,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701 || this.currentLetterScope.currentNumber >= this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber++;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2066,7 +2080,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber = 0;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.currentLetterScope.currentNumber ) );
             this.updateViews();
@@ -2078,7 +2092,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if ( this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
             return;
         }
-        this.saveData(null, true).then( () => {
+        this.saveDataIfModified().then( () => {
             this.currentLetterScope.currentNumber = this.getNumberFromLetter( this.currentLetterScope.letterHighest );
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.currentLetterScope.letterHighest );
             this.updateViews();
@@ -2316,8 +2330,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 } else {
                     hideModal('#findAssigneeModel');
                     this.caData.caResults = data.caRecord;
-                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                    this.domain.setSelectedListRow(this.caData.caResults);
                     this.domain.setHeaderInfo( this.caData.caResults);
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
                 }
@@ -2533,7 +2545,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	contWithoutSave(): void {
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
@@ -2815,4 +2827,34 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.saveData();
         }
     }
+
+    allowPrevious() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowNext() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+    allowFirst() {
+		if (this.currentLetterScope.currentNumber > 0) {
+			return true;
+		}
+		return false;
+	}
+
+    allowLast() {
+		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
+			return true;
+		}
+		return false;
+	}
+
+
 }

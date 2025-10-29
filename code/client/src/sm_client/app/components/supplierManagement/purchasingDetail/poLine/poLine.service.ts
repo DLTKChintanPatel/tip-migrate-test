@@ -49,6 +49,7 @@ export class PoLineService {
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
                 "caption":   lang.DESCRIPTION,
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',

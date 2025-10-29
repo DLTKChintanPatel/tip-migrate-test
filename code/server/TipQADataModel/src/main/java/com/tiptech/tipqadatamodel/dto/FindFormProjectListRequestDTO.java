@@ -9,8 +9,10 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class FindFormProjectListRequestDTO extends BaseRequestDTO {
+public class FindFormProjectListRequestDTO extends PaginationRequestDTO {
 
+    private String businessUnit;
+    private String rStatus;
     private String project;
     private String description;
     private String contract;
@@ -19,7 +21,17 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO {
     private String contractType;
     private String useProgramToProject;
     private String programCode;
+
+    public boolean isExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(boolean exportingData) {
+        this.exportingData = exportingData;
+    }
+
     private boolean fromContractFindForm;
+    private boolean exportingData;
 
     public String getContractType() {
         return contractType;
@@ -92,8 +104,24 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO {
     public void setFromContractFindForm(boolean fromContractFindForm) {
         this.fromContractFindForm = fromContractFindForm;
     }
+    
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
 
-    @Override
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

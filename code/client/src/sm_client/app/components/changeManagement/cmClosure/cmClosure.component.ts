@@ -18,6 +18,7 @@ import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -47,6 +48,9 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+
+    @ViewChild(TipZoomMemoFormComponent)
+    zoomMemoForm: TipZoomMemoFormComponent;
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmClosureService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
         super('cmClosure', domain, tipSharedService, notificationService, changeManagementService);
@@ -253,7 +257,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     "screenName":   this.name,
                     "typeCode":     this.domain.getCmType().type,
                     "typeRev":      this.domain.getCmType().typeRev,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.domain.getCmType().businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {

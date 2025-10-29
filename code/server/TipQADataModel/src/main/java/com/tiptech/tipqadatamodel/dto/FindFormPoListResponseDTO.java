@@ -14,6 +14,7 @@ import java.util.List;
  */
 public class FindFormPoListResponseDTO extends BaseDTO{
     private List<RiPoLineItemDTO> PoLineItemList;
+    private Long totalCount;
 
     public List<RiPoLineItemDTO> getPoLineItemList() {
         return PoLineItemList;
@@ -23,5 +24,11 @@ public class FindFormPoListResponseDTO extends BaseDTO{
         this.PoLineItemList = PoLineItemList;
     }
 
-    
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

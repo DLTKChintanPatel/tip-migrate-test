@@ -22,6 +22,7 @@ public class SrVendorRateActivity extends DomainBase {
     private long RMnt;
     private String businessUnit;
     private String riActivity;
+    private String riQualityActivity;
     private String poActivity;
     private String ncActivity;
     private long rateFk;
@@ -100,6 +101,14 @@ public class SrVendorRateActivity extends DomainBase {
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 
     public String getPoActivity() {

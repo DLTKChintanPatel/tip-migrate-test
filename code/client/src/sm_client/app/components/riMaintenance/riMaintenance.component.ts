@@ -350,6 +350,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
+            this.domain.recordNew = true;
             this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', params, { "reload": 'app.rimaintenance.rimaintenanceidentification' });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
@@ -381,12 +382,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
-    }
-
-    openSourceCreateForm() {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-        })
     }
 
     setEditorConfigDocRev(): void {

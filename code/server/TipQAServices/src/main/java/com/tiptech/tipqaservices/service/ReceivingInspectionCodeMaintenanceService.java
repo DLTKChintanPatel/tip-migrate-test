@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiPartGrpToCommonCritListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
@@ -146,8 +147,10 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.SystemUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -185,6 +188,9 @@ import java.util.zip.ZipOutputStream;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 
 /**
  *
@@ -707,7 +713,6 @@ public class ReceivingInspectionCodeMaintenanceService {
                     return request;
                 }
             }
-            this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
             if(riCriteriaPk != 0){
                 riCriteria.setRiCriteriaPk(riCriteriaPk);
             }
@@ -1125,16 +1130,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             resultPair.setIsSuccessful( false );
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure(fails, resultPair, validationType, "PART_TYPE", warningsAccepted);
-        }
-        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
-            RiSetup riSetup = riCriteriaDAO.getRiSetup( rec.getBusinessUnit() );
-            // PARTREV_REQUIRED
-            if ( !"T".equals( riSetup.getIgnorePartRev() ) ) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure(fails, resultPair, validationType, "PART_REVISION", warningsAccepted);
-            }
         }
 
         String tempMessage = "";
@@ -1557,13 +1552,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( request.isIsCreating() ) {
                 if( !request.isManufacturerDisabled() && !riMaster.getManufacturer().equals(riSetup.getDfltKeyRelVal())){
                     if(isNullorEmpty(riMaster.getManufacturer())){
-                        request.setMessage("INVALID_MANUFACTURER");
+                        request.setMessage("ENTER_VALID_MANUFACTURER");
                         return request;
                     }
                     else{
                         GManufacturer gManufacturer =  gManufacturerDAO.getManufacturer(riMaster.getManufacturer(), businessUnitList);
                         if(isNull(gManufacturer)){
-                            request.setMessage("INVALID_MANUFACTURER");
+                            request.setMessage("ENTER_VALID_MANUFACTURER");
                             return request;
                         }
                     }
@@ -1571,7 +1566,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 if( !request.isPartFamilyDisabled() && !riMaster.getPartFamily().equals(riSetup.getDfltKeyRelVal())){
                     List<String> pfList =  itemDAO.getPartFamilies(businessUnitList);
                     if(isNullorEmpty(riMaster.getPartFamily()) || isNull(pfList) || pfList.size() == 0 || !pfList.contains(riMaster.getPartFamily())){
-                        request.setMessage("INVALID_PART_FAMILY");
+                        request.setMessage("ENTER_VALID_PART_FAMILY");
                         return request;
                     }
                 }
@@ -1708,9 +1703,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (isNullorEmpty(riMaster.getPartFamily())) {
                 riMaster.setPartFamily(dfltKeyValue);
             }
-            if (isNullorEmpty(riMaster.getPartRevision())) {
-                riMaster.setPartRevision(dfltKeyValue);
-            }
         }
     }
 
@@ -1820,7 +1812,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             response = fillJasperReportForAllRi(session, request);
         } else {
             String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
+            String jasperFileName;
+            if (request.getPrintOnlyCriteria()) {
+                jasperFileName = "RIReport_2.jasper";
+            } else {
+                jasperFileName = "RIReport_1.jasper";
+            }
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + jasperFileName;
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
             String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
@@ -1895,42 +1893,57 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  {
-
-        List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
-        //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
-        scheduleData = fillRi(request);
-        BigDecimal risn=null;
-        String receiverNu=null;
-        Map parameters = new HashMap();
-        if(!scheduleData.isEmpty())
-        {
-         timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
-         risn = scheduleData.get(0).getRisn();
-         receiverNu = scheduleData.get(0).getReceiverNum();
-        parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
-        parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
-        parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
-        parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
-        parameters.put("qtyRejected", scheduleData.get(0).getQtyRejected());
-        parameters.put("qtyScrap", scheduleData.get(0).getQtyScrap());
-        parameters.put("qtyMrb", scheduleData.get(0).getQtyMrb());
-        parameters.put("inspBy", scheduleData.get(0).getInspBy());
-        parameters.put("qtyDestroyed", scheduleData.get(0).getQtyDestroyed());
-        parameters.put("qtyStocked", scheduleData.get(0).getQtyStocked());
-        parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
-        parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
-        parameters.put("country", scheduleData.get(0).getCountry());
-        parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
-        parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
-        parameters.put("received", scheduleData.get(0).getLotQty());
-        parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
-        parameters.put("finalQry", scheduleData.get(0).getFinalQry());
-        parameters.put("inspByFullName", accessControlDAO.getLoginIdFullName(scheduleData.get(0).getInspBy()));
-        parameters.put("purchasingUom", scheduleData.get(0).getPurchasingUom());
-        scheduleData.get(0).setWhoModified(scheduleData.get(0).getWhoModified() + "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getWhoModified()));
-        scheduleData.get(0).setWhoModified(scheduleData.get(0).getStartedBy()+ "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getStartedBy()));
+        List<ReceivingInspectionRecordReportDTO> scheduleData = fillRi(request);
+        BigDecimal risn = null;
+        String receiverNu = null;
+        Map<String, Object> parameters = new HashMap<>();
+        if(!scheduleData.isEmpty()) {
+            timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
+            risn = scheduleData.get(0).getRisn();
+            receiverNu = scheduleData.get(0).getReceiverNum();
+            parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
+            //print only criteria parameters
+            parameters.put("partNumber", scheduleData.get(0).getPartNumber());
+            parameters.put("partRevision", scheduleData.get(0).getPartRevision());
+            parameters.put("partGroup", scheduleData.get(0).getPartGroup());
+            parameters.put("poNumber", scheduleData.get(0).getPoNumber());
+            parameters.put("poLine", scheduleData.get(0).getLineNumber());
+            parameters.put("commodityCode", scheduleData.get(0).getCommRefNum());
+            parameters.put("supplier", scheduleData.get(0).getSupplier());
+            parameters.put("siteCode", scheduleData.get(0).getSiteCode());
+            parameters.put("manufacturer", scheduleData.get(0).getManufacturer());
+            parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
+            parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
+            parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
+            parameters.put("qtyRejected", scheduleData.get(0).getQtyRejected());
+            parameters.put("qtyScrap", scheduleData.get(0).getQtyScrap());
+            parameters.put("qtyMrb", scheduleData.get(0).getQtyMrb());
+            parameters.put("inspBy", scheduleData.get(0).getInspBy());
+            parameters.put("qtyDestroyed", scheduleData.get(0).getQtyDestroyed());
+            parameters.put("qtyStocked", scheduleData.get(0).getQtyStocked());
+            parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
+            parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
+            parameters.put("country", scheduleData.get(0).getCountry());
+            parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
+            parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
+            parameters.put("received", scheduleData.get(0).getLotQty());
+            parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
+            parameters.put("finalQry", scheduleData.get(0).getFinalQry());
+            parameters.put("inspByFullName", accessControlDAO.getLoginIdFullName(scheduleData.get(0).getInspBy()));
+            String uom = null;
+            if("DELTEK".equalsIgnoreCase(scheduleData.get(0).getHostMrpType())) {
+                uom = scheduleData.get(0).getInventoryUom();
+            } else {
+                uom = scheduleData.get(0).getPurchasingUom();
+            }
+            if(StringHelper.isNullorEmpty(uom)) {
+                uom = scheduleData.get(0).getUnitOfMeasure();
+            }
+            parameters.put("purchasingUom", uom);
+            scheduleData.get(0).setWhoModified(scheduleData.get(0).getWhoModified() + "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getWhoModified()));
+            scheduleData.get(0).setWhoModified(scheduleData.get(0).getStartedBy()+ "   " + accessControlDAO.getLoginIdFullName(scheduleData.get(0).getStartedBy()));
         }
         JRBeanCollectionDataSource scheduleDataSource = new JRBeanCollectionDataSource(scheduleData);
 
@@ -1943,8 +1956,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<ReceivingInspectionPurchasingDetailReportDTO> pusData1 = new ArrayList<>();
         List<RiReportFullPODetailsDTO> poDetailList = new ArrayList<>();
         RiReportFullPODetailsDTO poDetails = new RiReportFullPODetailsDTO();
-        poDetails.setHeaderNotes(getMemoHtmlForRI(riRecord.getPurchHeaderNoteMtsn(), riRecord.getBusinessUnit()));
-        poDetails.setLineNotes(getMemoHtmlForRI(riRecord.getPurchNotesMtsn(), riRecord.getBusinessUnit()));
+        if(!isNull(riRecord.getPurchHeaderNoteMtsn())) {
+            poDetails.setHeaderNotesContent(reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), riRecord.getPurchHeaderNoteMtsn().longValue()));
+        }
+        if(!isNull(riRecord.getPurchNotesMtsn())) {
+            poDetails.setLineNotesContent(reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), riRecord.getPurchNotesMtsn().longValue()));
+        }
         if (!isNull(riRecord.getPurchAttachmentGrp()) && !riRecord.getPurchAttachmentGrp().equals(BigDecimal.ZERO)) {
             poDetails.setAttList(fillAttachments(request, riRecord.getPurchAttachmentGrp()));
             if(request.isIncludePurchasingDetail() && riRecord.getPurchAttachmentGrp() != null) {
@@ -1954,13 +1971,14 @@ public class ReceivingInspectionCodeMaintenanceService {
                 attachmentList.add(atReq);
             }
         }
-        pusData= fillPuReport(request,risn,receiverNu);
-        for (ReceivingInspectionPurchasingDetailReportDTO obj : pusData) {
 
-            obj.setClauseNotes(getMemoHtmlForRI( obj.getClauseMtsn(), riRecord.getBusinessUnit()));
+        pusData = fillPuReport(request,risn,receiverNu);
+        for (ReceivingInspectionPurchasingDetailReportDTO obj : pusData) {
+            if(!isNull(obj.getClauseMtsn())) {
+                obj.setClauseNotesContent(reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), obj.getClauseMtsn().longValue()));
+            }
 
             BigDecimal attachmentGr = pusData.get(0).getAttachmentGrp();
-
             obj.setAttlist(fillAttachments(request, attachmentGr));
             pusData1.add(obj);
             if(request.isIncludePurchasingDetail() && attachmentGr != null) {
@@ -1979,13 +1997,18 @@ public class ReceivingInspectionCodeMaintenanceService {
         boolean retrieveRICriteria = true; // TODO: set value from request
         List<RICriteriaRecordDTO> measureList = null;
         List<RiReportCriteriaDTO> criteriaList = null;
+        RiSetup riSetup = riCriteriaDAO.getRiSetup(request.getBusinessUnit());
         if(retrieveRICriteria) {
             RICriteriaRequestDTO critReq = new RICriteriaRequestDTO();
-
+            boolean isPreview = false;
+            if ("W".equals(riRecord.getInspStatus()) && request.getPrintOnlyCriteria()) {
+                BeanUtils.copyProperties(riRecord, critReq);
+                isPreview = true;
+            }
             critReq.setRisn(risn.longValue());
             critReq.setBusinessUnit(riRecord.getBusinessUnit());
             critReq.setInitialize(false);
-            critReq.setPreview(false);
+            critReq.setPreview(isPreview);
 
             RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq, false);
             if(critResponse != null) {
@@ -1994,9 +2017,8 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             if(measureList != null) {
                 criteriaList = new ArrayList<>();
-                Map<Long, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
+                Map<Pair<Long, String>, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
                 Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
-                RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
                 for(RICriteriaRecordDTO measure: measureList) {
 
                     if(!isNullorEmpty(measure.getOperationStatus())) {
@@ -2015,19 +2037,26 @@ public class ReceivingInspectionCodeMaintenanceService {
                     measure.setRevisionDate(dateUtils.convertToBuTimeZone(measure.getRevisionDate(), buTimeZoneId));
 
                     Long riResultPk = (Long) measure.getRiResultPk();
-                    if(riResultPkMap.containsKey(riResultPk)) {
-                        riResultPkMap.get(riResultPk).addMeasure(measure);
+                    Pair<Long, String> resultPkCriteriaKey = new ImmutablePair<>(riResultPk, measure.getCritCode());
+                    if(riResultPkMap.containsKey(resultPkCriteriaKey)) {
+                        riResultPkMap.get(resultPkCriteriaKey).addMeasure(measure);
                     } else {
                         RiReportCriteriaDTO criteria = new RiReportCriteriaDTO();
+                        if (measure.getInstMtsn() == null) {
+                            measure.setInstMtsn(0L);
+                        }
                         copyProperties(measure, criteria);
                         criteria.addMeasure(measure);
-                        if(criteria.getResultMtsn() == null) {
-                            criteria.setResultMtsn(0L);
-                        }
-                        String resultComment = getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit());
-                        String instructionComment = getMemoHtmlForRiInstruction(criteria.getInstMtsn(), measure.getOriginatingBusinessUnit(), criteria.getCritCode(), criteria.getCritRev(), measure.getCritSn(), measure.getCritType(), riSetup.getReqCritApproval());
-                        criteria.setResultCommentsDTO(utilService.getMemoTextForReportDTO(resultComment));
-                        criteria.setInstructionCommentsDTO(utilService.getMemoTextForReportDTO(instructionComment));
+                        criteria.setResultCommentsDTO(reportService.getPrintableMemoTextDtoFromMtsn("RI", measure.getBusinessUnit(), criteria.getResultMtsn()));
+                        criteria.setInstructionCommentsDTO(this.getMemoHtmlForRiInstruction(
+                                criteria.getInstMtsn(),
+                                measure.getOriginatingBusinessUnit(),
+                                criteria.getCritCode(),
+                                criteria.getCritRev(),
+                                measure.getCritSn(),
+                                measure.getCritType(),
+                                riSetup.getReqCritApproval()
+                        ));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(measure.getBusinessUnit(), BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "RI"));
                             if(request.isIncludeInspectionCriteria()) {
@@ -2057,7 +2086,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             }
                         }
                         criteriaList.add(criteria);
-                        riResultPkMap.put(riResultPk, criteria);
+                        riResultPkMap.put(resultPkCriteriaKey, criteria);
                     }
                 }
             }
@@ -2065,7 +2094,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         // Set Tool Number List
         List<RiReportToolNumberDTO> toolNumberList = null;
-        if (request.isIncludeToolNumbersList() && (request.getRisnList()).isEmpty() == false) {
+        if (request.isIncludeToolNumbersList() && !(request.getRisnList()).isEmpty()) {
             toolNumberList = receivingDAO.getToolNumberList((request.getRisnList()).get(0), buList);
         }
         List<List<RiReportToolNumberDTO> > toolData = new ArrayList<>();
@@ -2078,7 +2107,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                 || StringHelper.simpleStringToBoolean(riRecord.getIsSerialized());
         // Inspector Remarks: For traceable reports
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
-        inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
+        if(!isNull(riRecord.getLotResultMtsn())) {
+            inspectorRemarks.setMemoTextContent(reportService.getPrintableMemoTextDtoFromMtsn("RI", riRecord.getBusinessUnit(), riRecord.getLotResultMtsn().longValue()));
+        }
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
             inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "RI"));
             if(riRecord.getAttachmentGrp() != null) {
@@ -2094,9 +2125,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         JRBeanCollectionDataSource inspectorRemarksDataSource = new JRBeanCollectionDataSource(inspectorRemarksList);
 
         // Traceable Result: For traceable reports
-        List<ReceivingInspectionTraceableElementsReportDTO> tranData = new ArrayList<>();
-        tranData= fillTransReport(request, risn, receiverNu);
-        if(tranData.size()==0)
+        List<ReceivingInspectionTraceableElementsReportDTO> tranData = fillTransReport(request, risn, receiverNu);
+        if(tranData.isEmpty())
         {
             tranData.add(new ReceivingInspectionTraceableElementsReportDTO());
         }
@@ -2108,16 +2138,22 @@ public class ReceivingInspectionCodeMaintenanceService {
         receivingLotResultData.add(rSetObj);
         JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData);
 
-        List<SrReceiver> srReceiverData = new ArrayList<>();
-        srReceiverData= fillSrReceiver(request, receiverNu);
+        List<SrReceiver> srReceiverData = fillSrReceiver(request, receiverNu);
         srReceiverData = timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
 
-        byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
+        byte[] companyLogoByteArray = userInfo.getReportHeaderImage();
         if(companyLogoByteArray != null){
             InputStream companyLogoStream = new ByteArrayInputStream(companyLogoByteArray);
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
+        }
+
+        if("T".equalsIgnoreCase(riSetup.getAddPageHeader()) && !isNull(riSetup.getPageHeaderMtsn())) {
+            parameters.put("reportSetupHeaderText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn()));
+        }
+        if("T".equalsIgnoreCase(riSetup.getAddPageFooter()) && !isNull(riSetup.getPageFooterMtsn())) {
+            parameters.put("reportSetupFooterText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn()));
         }
 
         parameters.put("reportHeader", "Receiving Inspection");
@@ -2129,7 +2165,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("measureData", measurementDataSource);
         parameters.put("inspectorRemarksData", inspectorRemarksDataSource);
         parameters.put("toolNumberListDataSource", toolNumberListDataSource);
-
         parameters.put("isTraceable", (Boolean) isTraceable);
         parameters.put("showCriteria", (Boolean) request.isIncludeInspectionCriteria());
         parameters.put("showMeasurement", (Boolean) request.isIncludeDetailedMeasurement() && request.getMeasurements().equals("printWithCriteria"));
@@ -2142,8 +2177,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("includeToolNumbersList", (Boolean) request.isIncludeToolNumbersList());
         parameters.put("toolNumberList", new JRBeanCollectionDataSource(toolNumberList));
 
-
-
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
@@ -2153,27 +2186,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
 
         return response;
-
     }
 
-    private String getMemoHtmlForRI(BigDecimal mtsn, String businessUnit) {
-        if(mtsn == null) {
-            return null;
-        }
-        return getMemoHtmlForRI(mtsn.longValue(), businessUnit);
-    }
-    private String getMemoHtmlForRI(long mtsn, String businessUnit) {
-        if(mtsn == 0) {
-            return null;
-        }
-        String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", mtsn), businessUnit, false).getMemoHtml();
-        if(htmlText != null) {
-            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
-        }
-        return htmlText;
-    }
-
-    private String getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {
+    private List<MemoTextForReportDTO> getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {
         if(mtsn == 0) {
             return null;
         }
@@ -2187,16 +2202,13 @@ public class ReceivingInspectionCodeMaintenanceService {
         req.setReqCritApproval(reqCriteriaApproval);
         req.setMemoRequestDTO(memoReq);
         String htmlText = receivingInspectionService.getMemoText(req).getMemoHtml();
-        if(htmlText != null) {
-            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        if(StringHelper.isNullorEmpty(htmlText)) {
+            return null;
         }
-        return htmlText;
+        htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(htmlText));
     }
 
-
-     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
-         return getAttachmentListForReport(grp, businessUnit, "RI");
-     }
      public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
@@ -2399,9 +2411,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
                 riCriteria.setPartNumber(qifPartInfo.getPartNumber());
             }
-            if ( !isNullorEmpty(qifPartInfo.getPartRevision())  && "F".equals(riSetup.getIgnorePartRev())) {
-                riCriteria.setPartRevision(qifPartInfo.getPartRevision());
-            }
+            riCriteria.setPartRevision(partRevision);
 
             riCriteria.setBusinessUnit(request.getBusinessUnit());
 
@@ -2554,20 +2564,17 @@ public class ReceivingInspectionCodeMaintenanceService {
         return riRecords;
     }
 
-    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit, boolean isCreating, List<RiSampLevel> sampleRelations){
+    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit){
         RiSampleLevelSaveUpdateRequestDTO response = new RiSampleLevelSaveUpdateRequestDTO();
-
         response.setBusinessUnit(businessUnit);
-        response.setIsCreatingRiMaster(isCreating);
-        response.setRiMaster(getRiMasterDefultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
-                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit,
-                riRecord.getPartRevision()));
-        response.setRiSampleLevelList(sampleRelations);
+        response.setIsCreatingRiMaster(true);
+        response.setRiMaster(getRiMasterDefaultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
+                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit));
         return response;
     }
 
-    public RiMaster getRiMasterDefultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
-                                                    String manufacturer, String partFamily, String businessUnit, String partRevision){
+    public RiMaster getRiMasterDefaultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
+                                                    String manufacturer, String partFamily, String businessUnit){
         RiMaster riMaster = new RiMaster();
         if("S".equals(riSetup.getAutoSampKeyRel())){
             riMaster.setPartNumber(partNumber);
@@ -2596,7 +2603,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riMaster.setSiteCode(userInfo.getDefaultSiteCode());
         }
 
-        riMaster.setPartRevision(partRevision);
+        riMaster.setPartRevision(riSetup.getSubstPartRev());
         riMaster.setUseAsFirstRcpt("F");
         riMaster.setUseAsSkipLot("T");
         riMaster.setForceFOnNextR("F");

@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o220922a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -66,8 +68,8 @@ BEGIN
 			execute immediate 
       'CREATE OR REPLACE TRIGGER G_APPR_GRP_SUPP_REL_TRG BEFORE INSERT ON G_APPR_GRP_SUPP_REL FOR EACH ROW WHEN ((NEW.G_APPR_GRP_SUPP_REL_PK IS NULL) OR (NEW.G_APPR_GRP_SUPP_REL_PK < 1)) BEGIN :NEW.G_APPR_GRP_SUPP_REL_PK := G_APPR_GRP_SUPP_REL_SEQ.NEXTVAL; END;';
 		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
+		  WHEN object_exists THEN NULL;
+		  WHEN editionable_error THEN NULL;
 		END;
 
 
@@ -110,8 +112,8 @@ BEGIN
 			execute immediate 
       'CREATE OR REPLACE TRIGGER G_APPR_GRP_SUPP_REL_AUDIT_TRG BEFORE INSERT ON G_APPR_GRP_SUPP_REL_AUDIT FOR EACH ROW WHEN ((NEW.G_APPR_GRP_SUPP_REL_AUDIT_PK IS NULL) OR (NEW.G_APPR_GRP_SUPP_REL_AUDIT_PK < 1)) BEGIN :NEW.G_APPR_GRP_SUPP_REL_AUDIT_PK := G_APPR_GRP_SUPP_REL_AUDIT_SEQ.NEXTVAL; END;';
 		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
+		  WHEN object_exists THEN NULL;
+		  WHEN editionable_error THEN NULL;
 		END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

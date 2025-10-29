@@ -22,6 +22,7 @@ import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/d
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
 import lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
@@ -178,6 +179,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateTakenFrom", "dateTakenTo");
         let dateTakenDiff = this.monthDiff(this.record.dateTakenFrom, this.record.dateTakenTo);
         let dateDueDiff = 1;
         let shipperDocDiff = 1;

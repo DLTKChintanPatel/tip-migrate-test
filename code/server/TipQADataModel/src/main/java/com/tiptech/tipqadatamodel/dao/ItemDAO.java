@@ -78,6 +78,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.dao.PaginationUtilDAO.isComparisonOperator;
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -93,99 +94,99 @@ public class ItemDAO extends BaseDAO {
     PaginationUtilDAO paginationUtilDAO;
 
     private static enum ItemMasterListColumns {
-        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
-        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
-        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT")),
-        partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD")),
-        mslLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL")),
-        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION")),
-        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE")),
-        appliesToFracas(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "APPLIES_TO_FRACAS")),
-        unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE")),
-        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM")),
+        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER", "dataType", "string")),
+        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC", "dataType", "string")),
+        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD", "dataType", "string")),
+        mslLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL", "dataType", "string")),
+        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION", "dataType", "string")),
+        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE", "dataType", "string")),
+        appliesToFracas(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "APPLIES_TO_FRACAS", "dataType", "string")),
+        unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE", "dataType", "string")),
+        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM", "dataType", "string")),
 
-        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_CODE")),
-        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE")),
+        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_CODE", "dataType", "string")),
+        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE", "dataType", "string")),
 
-        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP")),
+        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP", "dataType", "string")),
 
-        factoryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE")),
+        factoryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE", "dataType", "string")),
 
-        routeCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN")),
+        routeCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN", "dataType", "string")),
 
-        routeNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_NUMBER")),
+        routeNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_NUMBER", "dataType", "number")),
         // F4 & L4
-        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "PART_BUYER")),
+        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "PART_BUYER", "dataType", "string")),
 
-        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER")),
-        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROD_GROUP")),
+        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER", "dataType", "string")),
+        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROD_GROUP", "dataType", "string")),
 
-        productSubgroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRODUCT_SUBGROUP")),
-        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SHELF_LIFE" )),
+        productSubgroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRODUCT_SUBGROUP", "dataType", "string")),
+        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SHELF_LIFE", "dataType", "number" )),
 
-        patternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER")),
+        patternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER", "dataType", "string")),
 
-        classKDefectLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_K_DEFECT_LIMIT")),
-        excessiveReworkLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_REWORK_LIMIT")),
-       // auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
-       excessiveDeliddingLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_DELIDDING_LIMIT")),
-        tariffCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE")),
-        whoModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DATE_MODIFIED")),
-        modelNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MODEL_NUMBER")),
+        classKDefectLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_K_DEFECT_LIMIT", "dataType", "number")),
+        excessiveReworkLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_REWORK_LIMIT", "dataType", "number")),
+       // auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")); //F2 &
+       excessiveDeliddingLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_DELIDDING_LIMIT", "dataType", "number")),
+        tariffCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE", "dataType", "string")),
+        whoModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "WHO_MODIFIED", "dataType", "string")),
+        dateModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DATE_MODIFIED", "dataType", "string")),
+        modelNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MODEL_NUMBER", "dataType", "string")),
 
      //   endUsePartModelNumberLoginId(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
-        designAuthority(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DESIGN_AUTHORITY")),
-        traceBySerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SERIAL_NUMBER")),
-        traceByLotCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_LOT_CODE")),
-        traceByDateCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_DATE_CODE")),
-        traceByReceiverNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_RECEIVER_NUMBER")),
-        traceByHeatCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_HEAT_CODE")),
-        traceByTraceCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_TRACE_CODE")),
+        designAuthority(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DESIGN_AUTHORITY", "dataType", "string")),
+        traceBySerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SERIAL_NUMBER", "dataType", "string")),
+        traceByLotCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_LOT_CODE", "dataType", "string")),
+        traceByDateCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_DATE_CODE", "dataType", "string")),
+        traceByReceiverNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_RECEIVER_NUMBER", "dataType", "string")),
+        traceByHeatCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_HEAT_CODE", "dataType", "string")),
+        traceByTraceCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_TRACE_CODE", "dataType", "string")),
 
-        traceByWorkOrder(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_WORK_ORDER")),
-        traceByUid(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_UID")),
-        traceByInventoryItemNumber(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "TRACE_BY_INVENTORY_ITEM_NUMBER")),
+        traceByWorkOrder(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_WORK_ORDER", "dataType", "string")),
+        traceByUid(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_UID", "dataType", "string")),
+        traceByInventoryItemNumber(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "TRACE_BY_INVENTORY_ITEM_NUMBER", "dataType", "string")),
 
-        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_MAKE")),
-        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY")),
-        itemCfeGfe(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_CFE_GFE")),
-        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED")),
-        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED")),
-        autoGenSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AUTO_GEN_SERIAL_NUMBER")),
-        startingSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "STARTING_SERIAL_NUMBER")),
-        lastSerialNumberUsed(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LAST_SERIAL_NUMBER_USED")),
-        serialNumberUniqueness(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SERIAL_NUMBER_UNIQUENESS")),
-        proprietary(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROPRIETARY")),
-        countryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COUNTRY_CODE")),
-        drawingNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DRAWING_NUMBER")),
-        lineReplaceableUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LINE_REPLACEABLE_UNIT")),
-        configurationRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CONFIGURATION_REQUIRED")),
-        prvntWoCloseOpenIp(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_IP")),
-        prvntWoCloseOpenNc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_NC")),
-        prvntWoCloseMissingConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_MISSING_CONFIG")),
-        prvntWoCloseIncompConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_INCOMP_CONFIG")),
-        prvntWoCloseDeviceConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_DEVICE_CONFIG")),
-        prvntWoCloseRoutedQty(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_ROUTED_QTY")),
-        traceByShelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SHELF_LIFE")),
-        lifeCycleDuration(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LIFE_CYCLE_DURATION")),
-        timeControlledItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TIME_CONTROLLED_ITEM")),
-        softwareRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_REQUIRED")),
-        hazmatControlled(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "HAZMAT_CONTROLLED")),
-        msdsNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSDS_NUMBER")),
-        nationalStockNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "NATIONAL_STOCK_NUMBER")),
-        softwareType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_TYPE")),
-        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE")),
-        cotsItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COTS_ITEM")),
-        promptCustSnInfo(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROMPT_CUST_SN_INFO")),
-        allowQtyGreaterThanOne(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ALLOW_QTY_GREATER_THAN_ONE")),
-        manageByAssetNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MANAGE_BY_ASSET_NUMBER")),
-        externallyManaged(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXTERNALLY_MANAGED")),
-        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE")),
-        receivingOpportunityCount(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RECEIVING_OPPORTUNITY_COUNT")),
-        suppressMatAllocToHost(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "SUPPRESS_MAT_ALLOC_TO_HOST")),
-        partType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_TYPE")),
-        revision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "REVISION"));
+        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_MAKE", "dataType", "string")),
+        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY", "dataType", "string")),
+        itemCfeGfe(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_CFE_GFE", "dataType", "string")),
+        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED", "dataType", "string")),
+        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED", "dataType", "string")),
+        autoGenSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AUTO_GEN_SERIAL_NUMBER", "dataType", "string")),
+        startingSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "STARTING_SERIAL_NUMBER", "dataType", "string")),
+        lastSerialNumberUsed(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LAST_SERIAL_NUMBER_USED", "dataType", "string")),
+        serialNumberUniqueness(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SERIAL_NUMBER_UNIQUENESS", "dataType", "string")),
+        proprietary(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROPRIETARY", "dataType", "string")),
+        countryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COUNTRY_CODE", "dataType", "string")),
+        drawingNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DRAWING_NUMBER", "dataType", "string")),
+        lineReplaceableUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LINE_REPLACEABLE_UNIT", "dataType", "string")),
+        configurationRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CONFIGURATION_REQUIRED", "dataType", "string")),
+        prvntWoCloseOpenIp(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_IP", "dataType", "string")),
+        prvntWoCloseOpenNc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_NC", "dataType", "string")),
+        prvntWoCloseMissingConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_MISSING_CONFIG", "dataType", "string")),
+        prvntWoCloseIncompConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_INCOMP_CONFIG", "dataType", "string")),
+        prvntWoCloseDeviceConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_DEVICE_CONFIG", "dataType", "string")),
+        prvntWoCloseRoutedQty(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_ROUTED_QTY", "dataType", "string")),
+        traceByShelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SHELF_LIFE", "dataType", "string")),
+        lifeCycleDuration(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LIFE_CYCLE_DURATION", "dataType", "number")),
+        timeControlledItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TIME_CONTROLLED_ITEM", "dataType", "string")),
+        softwareRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_REQUIRED", "dataType", "string")),
+        hazmatControlled(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "HAZMAT_CONTROLLED", "dataType", "string")),
+        msdsNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSDS_NUMBER", "dataType", "string")),
+        nationalStockNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "NATIONAL_STOCK_NUMBER", "dataType", "string")),
+        softwareType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_TYPE", "dataType", "string")),
+        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE", "dataType", "string")),
+        cotsItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COTS_ITEM", "dataType", "string")),
+        promptCustSnInfo(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROMPT_CUST_SN_INFO", "dataType", "string")),
+        allowQtyGreaterThanOne(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ALLOW_QTY_GREATER_THAN_ONE", "dataType", "string")),
+        manageByAssetNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MANAGE_BY_ASSET_NUMBER", "dataType", "string")),
+        externallyManaged(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXTERNALLY_MANAGED", "dataType", "string")),
+        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE", "dataType", "string")),
+        receivingOpportunityCount(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RECEIVING_OPPORTUNITY_COUNT", "dataType", "number")),
+        suppressMatAllocToHost(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "SUPPRESS_MAT_ALLOC_TO_HOST", "dataType", "string")),
+        partType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_TYPE", "dataType", "string")),
+        revision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "REVISION", "dataType", "number"));
 
         private  Map<String, String> itemMasterListColumnIndicator;
 
@@ -204,6 +205,14 @@ public class ItemDAO extends BaseDAO {
                 }
             }
             return null;
+        }
+
+        public static Map<String, Map<String, String>> toMap() {
+            return Arrays.stream(values())
+                    .collect(Collectors.toMap(
+                            Enum::name,
+                            ItemMasterListColumns::getItemMasterListColumnIndicator
+                    ));
         }
     }
 
@@ -1768,8 +1777,8 @@ public class ItemDAO extends BaseDAO {
         sql.append("With  ");
         CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
         sql.append(businessUnitsCTE.getQueryString() + ",");
-        CteQueryResponseDTO LoginCountryCodesCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
-        sql.append(LoginCountryCodesCTE.getQueryString() + ",");
+        CteQueryResponseDTO CountryCodesByLoginIdCTE = paginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        sql.append(CountryCodesByLoginIdCTE.getQueryString() + ",");
         CteQueryResponseDTO securityGroupInfoCTE = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
         sql.append(securityGroupInfoCTE.getQueryString() + ",");
         CteQueryResponseDTO exportControlActiveCTE = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
@@ -1901,7 +1910,7 @@ public class ItemDAO extends BaseDAO {
             sql.append(" )\n");
         }
        sql.append( "AND " + exportLicenseDAO.filterExportUnrestrictedQueryString( lockString,  "PN",  exportControlActiveCTE.getCteName(),
-                securityGroupInfoCTE.getCteName(),  LoginCountryCodesCTE.getCteName(), exportLicensesCTE.getCteName(), true) + ",");
+                securityGroupInfoCTE.getCteName(),  CountryCodesByLoginIdCTE.getCteName(), exportLicensesCTE.getCteName(), true) + ",");
 
 
         //-- PaginatedResults: This CTE selects all columns from FinalResults
@@ -4718,7 +4727,7 @@ public class ItemDAO extends BaseDAO {
             loadOptions = new HashMap<>();
         }
 
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+        if(isMSSQLDatabase()){
             lockString = "WITH (NOLOCK)";
             currentDate = "GETDATE()";
         }else{
@@ -4731,87 +4740,32 @@ public class ItemDAO extends BaseDAO {
         }
 
         if(loadOptions.containsKey("filter")){
-            try{
-                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = parseFilterOptionsToSqlString(rootNode);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> result = ItemMasterListColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
         }
 
         Map<Long, List<GetItemMasterQueryResponseObject>> resultMap = new HashMap<>();
-        sql.append("WITH LoginCountryCodes AS (\n" +
-                "    SELECT COUNTRY_CODE \n" +
-                "    FROM AC_ID_COUNTRY_CODE_REL "+lockString+"\n" +
-                "    WHERE LOGINID = :loginId -- Replace with parameter :loginId ORA\n" +
-                "),");
+        
+        // Create standard CTEs using PaginationUtilDAO
+        CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
+        CteQueryResponseDTO businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        
+        sql.append("WITH ");
+        sql.append(countryCodesByLoginIdCte.getQueryString()).append(",");
+        sql.append(businessUnitsCte.getQueryString()).append(",");
 
-        sql.append("BusinessUnits AS (\n" +
-                "    SELECT DISTINCT BUSINESS_UNIT \n" +
-                "    FROM G_BUSINESS_UNIT "+lockString+"\n" +
-                "    WHERE BUSINESS_UNIT IN (:businessUnitList) -- Replace with parameter :sessionBusinessUnits \n" +
-                "),");
+        // Create ItemMaster CTE using PaginationUtilDAO  
+        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "AM_AUDIT_TO_PN", "PART_NUMBER", true, businessUnitsCte.getCteName());
+        sql.append(itemMasterInfoCte.getQueryString()).append(",");
 
-        sql.append("ItemMasterInfo AS (\n" +
-                "    SELECT \n" +
-                "        PART_NUMBER,\n" +
-                "        COUNTRY_CODE,\n" +
-                "        PROPRIETARY,\n" +
-                "        CASE \n" +
-                "            WHEN COUNTRY_CODE IS NULL OR COUNTRY_CODE = '' THEN 0\n" +
-                "            ELSE 1\n" +
-                "        END AS HAS_COUNTRY_CODE\n" +
-                "    FROM G_ITEM_MASTER "+lockString+"\n" +
-                "    WHERE PART_NUMBER IN (SELECT PART_NUMBER FROM AM_AUDIT_TO_PN "+lockString+" WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+"))\n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
-                "),");
-
-        sql.append("ExportLicenses AS (\n" +
-                "    SELECT DISTINCT\n" +
-                "        EL.EXPORT_LICENSE,\n" +
-                "        ELD.PART_NUMBER,\n" +
-                "        ELD.COUNTRY_CODE,\n" +
-                "        EL.EXPORT_DATE_VALID,\n" +
-                "        ELD.PERMISSION,\n" +
-                "        ELD.RECORD_TYPE,\n" +
-                "        ELD.LOGINID,\n" +
-                "        CASE \n" +
-                "            WHEN ELD.PART_NUMBER IS NULL OR ELD.PART_NUMBER = '' THEN 1 -- Global license\n" +
-                "            ELSE 0 -- Specific license\n" +
-                "        END AS IS_GLOBAL_LICENSE\n" +
-                "    FROM AC_EXPORT_LICENSE EL "+lockString+"\n" +
-                "    LEFT JOIN AC_EXPORT_LICENSE_DETAIL ELD "+lockString+" ON (ELD.BUSINESS_UNIT = EL.BUSINESS_UNIT AND ELD.ELSN = EL.ELSN)\n" +
-                "    WHERE EL.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
-                "    AND EL.R_STATUS = 'A'\n" +
-                "    AND EL.IS_LICENSE_DELETED = 'F'\n" +
-                "    AND EL.EXPORT_DATE_VALID >= "+currentDate+"\n" +
-                "),");
-
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append("ExportControlActive AS (\n" +
-                    "    SELECT TOP 1 CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
-                    "    FROM G_SETUP "+lockString+"\n" +
-                    "    ORDER BY GSETUP_SN DESC\n" +
-                    "\n" +
-                    "),");
-        }else{
-            sql.append("ExportControlActive AS (\n" +
-                    "    SELECT CASE WHEN ACTIVATE_EXPORT_CONTROL='T' THEN 1 ELSE 0 END ACTIVATE_EXPORT_CONTROL\n" +
-                    "    FROM G_SETUP "+lockString+"\n" +
-                    "    WHERE ROWNUM = 1\n"+
-                    "    ORDER BY GSETUP_SN DESC\n" +
-                    "\n" +
-                    "),");
-
-        }
-
-        sql.append("SecurityGroupInfo AS (\n" +
-                "    SELECT \n" +
-                "        CASE WHEN ALLOW_PROPRIETARY_ATTACHMENTS = 'T' THEN 1 ELSE 0 END AS ALLOW_PROPRIETARY_ATTACHMENTS\n" +
-                "    FROM AC_SECURITY_GROUP "+lockString+"\n" +
-                "    WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "+lockString+" WHERE LOGINID = :loginId) -- Replace with parameter :userSecurityGroups\n" +
-                "    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits "+lockString+")\n" +
-                "),");
+        CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        CteQueryResponseDTO exportControlActiveCte = PaginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        CteQueryResponseDTO securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        
+        sql.append(exportLicenseCte.getQueryString()).append(",");
+        sql.append(exportControlActiveCte.getQueryString()).append(",");
+        sql.append(securityGroupCte.getQueryString()).append(",");
 
         sql.append("FinalResults AS (");
         sql.append("SELECT DISTINCT \n");
@@ -4822,7 +4776,7 @@ public class ItemDAO extends BaseDAO {
         logger.debug(cnt2 + " GItemMasterExtFields.");
         sql.append(" \n");
 
-        sql.append("FROM G_ITEM_MASTER "+lockString+"");
+        sql.append("FROM G_ITEM_MASTER "+lockString+" \n");
         sql.append("LEFT JOIN G_ITEM_MASTER_EXT "+lockString+" ON (G_ITEM_MASTER_EXT.G_ITEM_MASTER_PK = G_ITEM_MASTER.G_ITEM_MASTER_PK) \n");
         sql.append("LEFT JOIN ItemMasterInfo IMI "+lockString+" ON (G_ITEM_MASTER.PART_NUMBER = IMI.PART_NUMBER) \n");
 
@@ -4833,9 +4787,14 @@ public class ItemDAO extends BaseDAO {
             sql.append("LEFT JOIN G_UI_ELEMENTS ON G_UI_ELEMENTS.ELEMENT_ID = G_ITEM_MASTER_REL_SEGMENT.ELEMENT_ID \n");
             sql.append("AND G_UI_ELEMENTS.BUSINESS_UNIT = G_ITEM_MASTER_REL_SEGMENT.ORIG_BUSINESS_UNIT \n");
         }
-        sql.append("CROSS APPLY ExportControlActive ECA "+lockString+"");
+        // Apply export control filtering - use proper database-specific syntax
+        if (isMSSQLDatabase()) {
+            sql.append("CROSS APPLY ExportControlActive ECA "+lockString+" \n");
+        } else {
+            sql.append("CROSS JOIN ExportControlActive ECA "+lockString+" \n");
+        }
 
-        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
+        sql.append("WHERE (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)) \n");
         sql.append("  AND (G_ITEM_MASTER.R_STATUS = :RStatus) ");
         if(!isNullorEmpty(request.getPartNumber())){
             if(request.getPartNumber().contains("%")){
@@ -5500,7 +5459,7 @@ public class ItemDAO extends BaseDAO {
                 "                        CASE\n" +
                 "\t                        \n" +
                 "                            -- Login ID / Country Match\n" +
-                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+") THEN\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM CountryCodesByLoginId "+lockString+") THEN\n" +
                 "\t\t                                CASE\n" +
                 "\t\t\t                                \n" +
                 "\t\t\t                             --Item Master is Proprietary    \n" +
@@ -5510,7 +5469,7 @@ public class ItemDAO extends BaseDAO {
                 "\t\t\t\t                                    WHEN EXISTS (\n" +
                 "\t\t\t\t                                        SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM CountryCodesByLoginId "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
@@ -5525,7 +5484,7 @@ public class ItemDAO extends BaseDAO {
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM CountryCodesByLoginId "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )\n" +
@@ -5542,7 +5501,7 @@ public class ItemDAO extends BaseDAO {
                 "                                    -- Security Group Proprietary On\n" +
                 "                                    WHEN EXISTS (  SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +
-                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes "+lockString+"))\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM CountryCodesByLoginId "+lockString+"))\n" +
                 "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
                 "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
                 "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
@@ -5564,7 +5523,7 @@ public class ItemDAO extends BaseDAO {
                 "                    ELSE 1 -- Show Part\n" +
                 "                END\n" +
                 "        END\n" +
-                "    ) = 1 -- Only show rows where the par\n"+
+                "    ) = 1 -- Only show rows where the part is not restricted\n"+
                 "),");
 
         sql.append("CountCTE AS (\n" +
@@ -5575,7 +5534,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("PaginatedResults AS (\n" +
                 "    SELECT *\n" +
                 "    FROM FinalResults "+lockString+"\n" +
-                ")");
+                ") \n");
 
         sql.append("SELECT \n" +
                 "    PR.*,  -- Select all columns from PaginatedResults\n" +
@@ -5585,40 +5544,28 @@ public class ItemDAO extends BaseDAO {
                 "CROSS JOIN \n" +
                 "    CountCTE CC "+lockString+"\n");
 
+        // Handle sorting using PaginationUtilDAO pattern
         if(isListNullOrEmpty(sortOptions)) {
-            sql.append(" ORDER BY PR.G_ITEM_MASTER_PK DESC \n ");
+            sql.append("ORDER BY PR.G_ITEM_MASTER_PK DESC \n");
         } else {
             for (int i = 0; i< sortOptions.size(); i++) {
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
                 Map<String, String> columnInfo = ItemMasterListColumns.getMappedColumn(sortSelector);
-                sql.append(i == 0 ? "ORDER BY " : ", ");
-                if(columnInfo.containsKey("columnName1") && !columnInfo.containsKey("columnName2"))
-                {
-                    sql.append("PR."+columnInfo.get("columnName1")+" "+sortOrder);
-                }else if ((columnInfo.containsKey("columnName1") && columnInfo.containsKey("columnName2")) ||
-                        (columnInfo.containsKey("aliasName1") && columnInfo.containsKey("aliasName2"))){
-                    if(columnInfo.containsKey("dbName") && columnInfo.get("dbName").startsWith("AC_IDS"))
-                    {
-                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("aliasName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("aliasName2")+", '')) "+sortOrder);
-                    }else{
-                        sql.append("CONCAT(COALESCE(PR."+columnInfo.get("columnName1")+", ''), ' ',COALESCE(PR."+columnInfo.get("columnName2")+", '')) "+sortOrder);
-                    }
-                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                sql.append("\n");
             }
-            sql.append("\n");
         }
 
-        if(request.getExportingData() != null && !request.getExportingData())
-        {
+        // Handle pagination using PaginationUtilDAO pattern
+        if(request.getExportingData() != null && !request.getExportingData()) {
             if (request.getLoadOptions() != null && request.getLoadOptions().size() > 0 && !isNull(request.getLoadOptions().get("skip"))) {
                 skipRows = Long.parseLong(request.getLoadOptions().get("skip"));
             }
-            sql.append(" OFFSET :skipRows ROWS ");
             if (request.getLoadOptions() != null && request.getLoadOptions().size() > 0 && !isNull(request.getLoadOptions().get("take"))) {
                 takeRows = Long.parseLong(request.getLoadOptions().get("take"));
-                sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
             }
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
         }
 
 
@@ -5947,6 +5894,11 @@ public class ItemDAO extends BaseDAO {
 //        query.setParameter("rStatus", request.getrStatus());
 
         query.setParameter("loginId", loginId);
+        query.setParameterList("buList", businessUnitList); // For BusinessUnitsCTE
+        
+        if (!isNullorEmpty(request.getBusinessUnit())) {
+            query.setParameter("businessUnit", request.getBusinessUnit());
+        }
 
         if(request.getExportingData() != null && !request.getExportingData())
         {
@@ -5970,7 +5922,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() &&  isComparisonOperator(filterOptions.get(1).asText())) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() && isComparisonOperator(filterOptions.get(1).asText())) {
             String dbColumnInfo = "";
             StringBuilder baseResultInfo = new StringBuilder();
             String column = filterOptions.get(0).asText();
@@ -6002,9 +5954,13 @@ public class ItemDAO extends BaseDAO {
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {
-                if("contains".equals(operator)){
+                if ("contains".equals(operator) || "notcontains".equals(operator)) {
                     value = "'%" + filterOptions.get(2).asText() + "%'";
-                }else{
+                } else if ("startswith".equals(operator)) {
+                    value = "'" + filterOptions.get(2).asText() + "%'";
+                } else if ("endswith".equals(operator)) {
+                    value = "'%" + filterOptions.get(2).asText() + "'";
+                } else {
                     value = "'" + filterOptions.get(2).asText() + "'";
                 }
                 if (!isMSSQLDatabase()) {
@@ -6013,9 +5969,11 @@ public class ItemDAO extends BaseDAO {
                 }
             }
 
-            if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
-            }else{
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
+            } else {
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }
 
@@ -6036,10 +5994,6 @@ public class ItemDAO extends BaseDAO {
         }
 
         return filterString.toString();
-    }
-
-    private static boolean isComparisonOperator(String operator) {
-        return operator.equals("=") || operator.equals("<") || operator.equals(">") || operator.equals("<=") || operator.equals(">=") || operator.equals("<>") || operator.equals("contains");
     }
 
     private static boolean isLogicalOperator(String operator) {

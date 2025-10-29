@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import java.util.List;
 
 public class RICriteriaListResponseDTO extends BaseDTO{
@@ -12,6 +13,7 @@ public class RICriteriaListResponseDTO extends BaseDTO{
     private List<String> criterionFailedCritList;
     private List<String> failedCritList;
     private List<String> passedCritList;
+    private RiRecord riRecord;
 
     public RICriteriaListResponseDTO() {
     }
@@ -54,6 +56,14 @@ public class RICriteriaListResponseDTO extends BaseDTO{
 
     public void setPassedCritList(List<String> passedCritList) {
         this.passedCritList = passedCritList;
+    }
+    
+    public RiRecord getRiRecord() {
+        return riRecord;
+    }
+
+    public void setRiRecord(RiRecord riRecord) {
+        this.riRecord = riRecord;
     }
 
     @Override

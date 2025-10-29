@@ -34,6 +34,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     autoload: boolean;
     addCol:  {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
+    qfQuery: QueryBuilderQueryType;
     fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
     clickTimer: any;
     lastRowCLickedId: number;
@@ -69,7 +70,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {};
-        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_TASK_PLANNING_DETAIL" };
         this.queryArg = {
             "queryType":    'FME',
             "accessName":   '',
@@ -82,6 +83,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             this.loadFmeList(this.passedQuery);
             this.passedQuery = null;
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.qfQuery = this.domain.qfQuery;
             this.fmeListGridData = lodash.cloneDeep(this.domain.originalFmeGridData);
             this.fmeMapSource = new DataSource( {
                 "store":    this.fmeListGridData.slice(),
@@ -249,6 +251,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     }
 
     queryData(queryParams: QueryParamsType) {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.loadFmeList(queryParams.params)
     }
 

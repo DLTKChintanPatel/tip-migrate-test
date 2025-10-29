@@ -117,6 +117,10 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 }
             });
             this.domain.firstLoad = false;
+        } else {
+            if(lodash.isArray(this.domain.securityGroupGridData)) {
+                this.securityGroupGridData.push(...this.domain.securityGroupGridData);
+            }
         }
         this.securityGroupListGridConfig = this.listGetGridConfig();
     }

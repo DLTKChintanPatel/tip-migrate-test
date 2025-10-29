@@ -16,10 +16,11 @@
             <tip-grid
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig"
-                [results]="tmPersonnelMasterListGridData" 
+                [results]="tmPersonnelMasterListGridCustomStore" 
                 [stateGenericName]="gridListGenericName"
                 [gridHelper]="gridListHelper"
-                [lang]="vari[0]">
+                [lang]="vari[0]"
+                [currentGridState]="domain.gridStateInfo">
             </tip-grid>
         </div>
     </div>

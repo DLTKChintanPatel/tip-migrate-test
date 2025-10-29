@@ -27,7 +27,7 @@ import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadm
 import { GPlanAppr } from "src/sm_client/app/common/dataservice/domain/gPlanAppr.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderApprovalValidationRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MODULE_NAME } from "../enums-angular";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
@@ -370,6 +370,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
             let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+                return;
+            }
+            this.lockGenericRecord();
             let params: UpdateReadyForApprovalStatusRequestDTO = {
                 "specInstSn":            this.specInstSn,
                 "planItem":              this.planItem,
@@ -383,6 +387,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.dateCompleted = null;
             this.whoCompleted = null;
             this.gaApprovalsService.readyForApproval(params).subscribe(data => {
+                this.unlockGenericRecord();
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -392,10 +397,45 @@ export class GenericApprovalComponent extends BaseComponentController implements
         }
     }
 
+    lockGenericRecord () {
+        if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.SN) {
+            this.lockRecord(this.specInstSn, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
+            this.lockRecord(this.parentObject.goperationPk, this.parentVm.domain);
+        } else if (this.parentVm?.mfgRoutingDomain?.recordLockModuleCode == MODULE_NAME.RO) {
+            this.lockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
+        }
+    }
+
+    hasPlanRevisionOrApprovalStatusChanged (): boolean {
+        if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
+            let status: boolean = this.parentVm.hasPlanRevisionOrApprovalStatusChanged();
+            if (status) {
+                this.viewOnly = true;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    unlockGenericRecord () {
+        if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.SN) {
+            this.unlockRecord(this.specInstSn, this.parentVm.domain);
+        } else if (this.parentVm?.domain?.recordLockModuleCode == MODULE_NAME.OP) {
+            this.unlockRecord(this.parentObject.goperationPk, this.parentVm.domain);
+        } else if (this.parentVm?.mfgRoutingDomain?.recordLockModuleCode == MODULE_NAME.RO) {
+            this.unlockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
+        }
+    }
+
     cancelApproval(): void {
         let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_APPROVAL');
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+                    return;
+                }
+                this.lockGenericRecord();
                 let params: CancelPlanApprovalRequestDTO = {
                     "planItem":                  this.planItem,
                     "itemValue":                 this.itemValue,
@@ -424,6 +464,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             });
                         }
                     }
+                    this.unlockGenericRecord();
                 });
             }
         });
@@ -455,8 +496,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     addRequirement (): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            return;
+        }
         this.addApprovalGrp = true;
-
+        this.lockGenericRecord();
         this.reassigneeFindForm.loadComponent().then(element => {
             element.showPersonApprovalFindForm();
         })
@@ -489,6 +533,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             } else {
                 this.loadGAApprovalsGrid();
             }
+            this.unlockGenericRecord();
         });
     }
 
@@ -567,7 +612,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
          this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
+    showWarningMessageAndUnlock(message: string): void {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+			this.unlockGenericRecord();
+		});
+   }
+
     validateApproval(status: string): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            return;
+        }
+        this.lockGenericRecord();
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -577,7 +632,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsService.validateApprovedGrp(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.showWarningMessage(data.message);
+                    this.showWarningMessageAndUnlock(data.message);
                 } else {
                     if (data.isValid == true) {
                         this.markApprovalAs(status);
@@ -587,7 +642,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             showModal("#changeApprovalModel");
                         } else {
                             let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.showWarningMessageAndUnlock(message);
                         }
                     }
                 }
@@ -633,11 +688,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            return;
+        }
+        this.lockGenericRecord();
         message = message.replace("%1%", this.selectedRowData.approvedBy);
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.continueMarkApprovalAs(status);
+                } else {
+                    this.unlockGenericRecord();
                 }
             });
 
@@ -674,6 +735,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                     this.loadGAApprovalsGrid();
                 }
+                this.unlockGenericRecord();
             });
     }
 
@@ -692,6 +754,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
+                            this.unlockGenericRecord();
                             this.changeAppr();
                         } else {
                             let message = this.getVariMessage(data.message);
@@ -705,6 +768,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 });
                         }
                     } else {
+                        this.unlockGenericRecord();
                         this.changeAppr();
                     }
                 });
@@ -721,7 +785,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if (data.message) {
-                        this.showWarningMessage(data.message);
+                        this.showWarningMessageAndUnlock(data.message);
                         this.apprModelClear();
                     } else {
                         if (data.isValid == true) {
@@ -761,6 +825,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     addMemoText (): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            return;
+        }
+        this.lockGenericRecord();
         showModal( '#approvalCommentsModel');
         this.previousMemoAttachement = this.parentObject.attachGrpAppr;
     }
@@ -792,6 +860,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 "snSpecInstructionsResponse": data.snSpecInstructions
                             };
                             this.notifyParentToUpdateData(refreshData);
+                            this.unlockGenericRecord();
                             this.updateDmWhereUsedList();
                         }, 0);
                     }
@@ -803,7 +872,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
         TipAttachmentBarComponent.cancelAttachmentBars([ this.updatecommentsAttachComponent ]).then(() => {
             this.memoTextModal = this.memoText;
             this.setAttachmentBars();
+            this.unlockGenericRecord();
         });
+    }
+    approvalGroupFindFormGridClickCancel(): void {
+        this.unlockGenericRecord();
     }
 
     saveCommentAttachments ( attachmentGrp: number ): void {

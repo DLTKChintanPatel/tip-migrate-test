@@ -55,6 +55,7 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -1286,9 +1287,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (("M" == this.inspectionData.ipTypeObj.reqPassFail)) {
             let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
             let failedCritCodes = this.requirePassFailValidation(specificCriteriaList);
-            if (failedCritCodes.length > 0) {
+            if (failedCritCodes.size > 0) {
                 isValid = false;
-                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
+                const failedCodesString = Array.from(failedCritCodes).join(', ');
+                let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCodesString);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1305,18 +1307,19 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     performMilStd1916Validation() {
         let isValid = true;
         let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
-        let failedcriteriaCodes: string[] = [];
+        const failedcriteriaCodes = new Set<string>();
 
         for (var i = 0; i < specificCriteriaList.length; i++) {
             if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V"
             && specificCriteriaList[i].critIs100PctRequired == "T"
             && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
-                failedcriteriaCodes.push(specificCriteriaList[i].critCode);
+                failedcriteriaCodes.add(specificCriteriaList[i].critCode);
             }
         }
-        if (failedcriteriaCodes.length > 0) {
+        if (failedcriteriaCodes.size > 0) {
             isValid = false;
-            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            const failedCodesString = Array.from(failedcriteriaCodes).join(', ');
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedCodesString);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
@@ -1503,13 +1506,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //Check for Req Pass Fail Validation
         if ( !fromCreateNc && "P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
-            if (failedCritCodes.length > 0) {
-                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
+            if (failedCritCodes.size > 0) {
+                const failedCodesString = Array.from(failedCritCodes).join(', ');
+                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCodesString) + "\n\n" + this.warningMessage;
                 ok = false;
             }
         }
 
-        if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
+        if(!fromCreateNc && this.inspectionData.ipRec.isSerialized == 'T' && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
             let isValid = true;
             for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
                 if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
@@ -1746,9 +1750,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             if (!spcCritSnMap.has(result.spcCritSn)) {
                                 promises.push(this.initializeSpcSession(result));
-                                spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                spcCritSnMap.set(result.spcCritSn, {
+                                    "critType": result.critType,
+                                    "measures": [result.measure]
+                                });
                             } else {
-                                spcCritSnMap.get(result.spcCritSn).push(result.measure);
+                                spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
                             }
                         }
                     }
@@ -1759,8 +1766,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             sessionMap.set(session.spcCritSn, session.sessionSn);
                         }
                         let promises1 = [];
-                        spcCritSnMap.forEach((measures, spcCritSn) => {
-                            promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
+                        spcCritSnMap.forEach((data, spcCritSn) => {
+                            promises1.push(this.actuallySubmitSpcData(
+                                spcCritSn,
+                                sessionMap.get(spcCritSn),
+                                data.measures,
+                                data.critType
+                            ));
                         });
                         Promise.all(promises1).then(() => {
                             resolve(true);
@@ -1804,12 +1816,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         });
     }
 
-    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[]) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
         return new Promise((resolve, reject) => {
-            let params = {
+            let params: SpcNumResultsRegisterRequestDTO = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
+                "critType":     critType,
                 "businessUnit": this.inspectionData.ipRec.businessUnit,
             };
             this.ipInspectResultService.registerSpcNumResults(params).subscribe(data => {
@@ -2555,21 +2568,61 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     createNCFromIP () {
         if (this.domain.inspectDetails &&
-            this.domain.inspectDetails.ipTypeObj &&
-            this.domain.inspectDetails.ipTypeObj.warnIpCantComplete === 'T') {
+            this.domain.inspectDetails.ipTypeObj) {
+            
+            const warnParam = this.domain.inspectDetails.ipTypeObj.warnIpCantComplete;
+            
+            // N = No validation/warning required
+            if (warnParam === 'N') {
+                this.continueNcCreate();
+                return;
+            }
+            
             // Do not remove flag from this.completionValidations call
             if (!this.completionValidations(true)) {
-                this.messageDialogBoxService.show(this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        return;
+                const validationFailures = this.formatValidationFailuresAsList(this.warningMessage);
+                
+                // M = Mandatory validation with Yes/No prompt
+                if (warnParam === 'M') {
+                    const confirmMessage = validationFailures + "\n\n" + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+                    
+                    this.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                        if (result === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.continueNcCreate();
+                        }
+                        // Selecting 'No' cancels NC creation (no action needed)
                     });
-                });
+                }
+                // P = Prevent validation with OK prompt (existing functionality)
+                else if (warnParam === 'P') {
+                    const warningMessage = this.vari[0].IP_NONCONFORMANCE_CAN_NOT_BE_GENERATED + "\n\n" + validationFailures;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return; // Selecting 'Ok' cancels NC creation
+                    });
+                }
             } else {
                 this.continueNcCreate();
             }
         } else {
             this.continueNcCreate();
         }
+    }
+
+    formatValidationFailuresAsList(warningMessage: string): string {
+        if (!warningMessage || warningMessage.trim() === '') {
+            return '';
+        }
+        
+        // Split the warning message by double newlines to get individual failures
+        const failures = warningMessage.split('\n\n').filter(msg => msg.trim() !== '');
+        
+        // Format as a bulleted list
+        let formattedList = 'Validation Failures:\n';
+        failures.forEach((failure, index) => {
+            formattedList += `• ${failure.trim()}\n`;
+        });
+        
+        return formattedList;
     }
 
     continueNcCreate() {
@@ -4024,13 +4077,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let spcCritSn =  this.getCritSnForSpc();
 
         let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":    this.inspectionData.ipRec.partNumber,
-            "machine":       'FROMIP',
-            "businessUnit":  this.inspectionData.ipRec.businessUnit,
-            "workCenter":    this.inspectionData.ipRec.workCenter,
-            "operationCode": this.inspectionData.ipRec.operationCode,
-            "critSn":        spcCritSn,
-            "workOrder":    this.inspectionData.ipRec.workOrder
+            "partNumber":            this.inspectionData.ipRec.partNumber,
+            "machine":               'FROMIP',
+            "businessUnit":          this.inspectionData.ipRec.businessUnit,
+            "workCenter":            this.inspectionData.ipRec.workCenter,
+            "operationCode":         this.inspectionData.ipRec.operationCode,
+            "critSn":                spcCritSn,
+            "workOrder":             this.inspectionData.ipRec.workOrder,
+            "showSessionUptoDate":   this.inspectionData.ipRec.dateCompleted
         };
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);
@@ -4254,11 +4308,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     requirePassFailValidation(rows: InspectionCriteriaDTO[]) {
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
-        let failedcriteriaCodes: string[] = [];
+        let failedcriteriaCodes = new Set<string>();
 
         for (var i = 0; i < rows.length; i++) {
             if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
-                failedcriteriaCodes.push(rows[i].critCode);
+                failedcriteriaCodes.add(rows[i].critCode);
             }
         }
         return failedcriteriaCodes;

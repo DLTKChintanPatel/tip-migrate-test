@@ -12,12 +12,11 @@ import org.apache.commons.lang3.StringUtils;
  * @author Paul
  */
 public class RICriteriaRequestDTO extends RequestDTO {
-
     private String businessUnit;
     private Long risn;
     private boolean initialize;
     private boolean preview;
-
+    private Boolean autoChangeStatusToStarted;
     private String partRevision;
     private String manufacturer;
     private String factoryCode;
@@ -28,7 +27,6 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String reinspect;
     private String faiIncomplete;
     private List<RiTransact> serialList;
-
     private String receiverNum;
     private String partNumber;
     private String partGroup;
@@ -40,21 +38,19 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String customerNumber;
     private String warehouse;
     private String inspOrigin;
-
     private List<String> userAcceptedWarnings;
     List<RiSubTierAssociation> riSubTierAssociations;
-
     private boolean checkForAutomation;
     private Long selectedSourceInspection;
-
     private String programCode;
     private boolean validateRiIdentification;
     private String wdsProject;
     private String contract;
     private String partCriticalityCode;
+    private boolean overwriteRiData;
+    private String validationStep;
 
-    public RICriteriaRequestDTO() {
-    }
+    public RICriteriaRequestDTO() {}
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -345,5 +341,29 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public boolean isOverwriteRiData() {
+        return overwriteRiData;
+    }
+
+    public void setOverwriteRiData(boolean overwriteRiData) {
+        this.overwriteRiData = overwriteRiData;
+    }
+    
+    public Boolean getAutoChangeStatusToStarted() {
+        return autoChangeStatusToStarted;
+    }
+
+    public void setAutoChangeStatusToStarted(Boolean autoChangeStatusToStarted) {
+        this.autoChangeStatusToStarted = autoChangeStatusToStarted;
+    }
+
+    public String getValidationStep() {
+        return validationStep;
+    }
+
+    public void setValidationStep(String validationStep) {
+        this.validationStep = validationStep;
     }
 }

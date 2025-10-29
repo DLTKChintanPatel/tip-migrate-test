@@ -15,6 +15,11 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   index_set_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(index_set_exist, -1408);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+  trigger_does_not_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+
 BEGIN
   filename := 'o220113a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -85,11 +90,16 @@ BEGIN
 		END;
 		
 		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER GT_INVENTORY_TRANS_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
 			execute immediate 
-      'CREATE OR REPLACE TRIGGER GT_INVENTORY_TRANS_TRG BEFORE INSERT ON GT_INVENTORY_TRANS FOR EACH ROW WHEN ((NEW.GT_INVENTORY_TRANS_PK IS NULL) OR (NEW.GT_INVENTORY_TRANS_PK < 1)) BEGIN :NEW.GT_INVENTORY_TRANS_PK := GT_INVENTORY_TRANS_SEQ.NEXTVAL; END;';
+      			'CREATE OR REPLACE TRIGGER GT_INVENTORY_TRANS_TRG BEFORE INSERT ON GT_INVENTORY_TRANS FOR EACH ROW WHEN ((NEW.GT_INVENTORY_TRANS_PK IS NULL) OR (NEW.GT_INVENTORY_TRANS_PK < 1)) BEGIN :NEW.GT_INVENTORY_TRANS_PK := GT_INVENTORY_TRANS_SEQ.NEXTVAL; END;';
 		EXCEPTION
-		  WHEN object_exists THEN
-			NULL;
+		  WHEN object_exists THEN NULL;
+		  WHEN editionable_error THEN NULL;
 		END;
 
 	  -- ----------------------------------------------------------------------

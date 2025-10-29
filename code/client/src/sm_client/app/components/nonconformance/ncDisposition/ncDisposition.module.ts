@@ -15,7 +15,6 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { NcDispositionComponent } from "./ncDisposition.component";
 import { NcDispositionState } from "./ncDisposition.state";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
 
 @NgModule({
     imports: [
@@ -33,7 +32,6 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
-        NcTypeListModalModule,
         UIRouterModule.forChild({
           states: [
             NcDispositionState

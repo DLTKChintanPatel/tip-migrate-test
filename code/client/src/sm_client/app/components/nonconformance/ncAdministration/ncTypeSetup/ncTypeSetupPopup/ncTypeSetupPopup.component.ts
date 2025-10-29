@@ -12,7 +12,7 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
-import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupAdditionalParamsType, TipPopupComponent, TipPopupParamsType } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -26,6 +26,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     domain: NcTypeSetupDomain;
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
+    popupListforIDN: GDllForms[];
     popupListforWD: GDllForms[];
     popupListforWPD: GDllForms[];
     popupListforCLS: GDllForms[];
@@ -55,6 +56,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     ngOnInit(): void {
         super.onInit();
         this.manageScreenAccess();
+        this.popupListforIDN = [];
         this.popupListforWPD = [];
         this.popupListforWD = [];
         this.popupListforCA = [];
@@ -114,6 +116,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     populatePopupLists(data: GDllFormsResponseDTO) {
+        this.popupListforIDN = data.gDllFormsList.filter((rec) => this.filterPopupListforIDN(rec));
         this.popupListforWPD = data.gDllFormsList.filter((rec) => rec.appliesToWpd === 'T' || rec.dllFormSn == 0);
         this.popupListforCA = data.gDllFormsList.filter((rec) => rec.appliesToWca === 'T' || rec.dllFormSn == 0);
         this.popupListforWD = data.gDllFormsList.filter((rec) => rec.appliesToDis === 'T' || rec.dllFormSn == 0 || rec.appliesToWd === 'T' || rec.appliesToPur == 'T');
@@ -122,6 +125,11 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     popupModified() {
+        if (this.domain.ncType && this.domain.ncType.typeIdnPopup == 0) {
+            this.domain.ncType.frcCmpltIdnPop = "F";
+            this.domain.ncType.frcDsplyIdnPop = "F";
+            this.domain.ncType.printIdnPop = "F";
+        }
         if (this.domain.ncType && this.domain.ncType.typePrePopup == 0) {
             this.domain.ncType.frcCmpltPrePop = "F";
             this.domain.ncType.frcCmpltNewPop = "F";
@@ -223,7 +231,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                     this.populateDropdownDataForNcDisPopup7(additionalParams);
                 }
 
-                let params: any = {
+                let params: TipPopupParamsType = {
                     popupId:            typePopup,
                     screenIsViewOnly:   true,
                     isPreview:          true,
@@ -240,7 +248,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}).sort((a, b) => a.codeDesc.localeCompare(b.codeDesc)),
         };
     }
 
@@ -362,5 +370,17 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;
         return gridConfig;
+    }
+
+    filterPopupListforIDN(rec: GDllForms): boolean {
+        return rec.dllFormSn == 0 || (rec.appliesToIdn === 'T' && rec.dllFormSn == 45);
+    }
+
+    isAutoDispalyIdnPopDisabled(): boolean {
+        return this.isSetupIdnPopDisabled() || this.domain.ncType.typeIdnPopup == 45;
+    }
+
+    isSetupIdnPopDisabled(): boolean {
+        return this.screenIsViewOnly || this.domain.ncType.typeIdnPopup == 0;
     }
 }

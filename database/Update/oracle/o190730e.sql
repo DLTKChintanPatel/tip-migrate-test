@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190730e';
   res := update_begin_step(filename, '7.10.10');
@@ -44,9 +46,11 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE G_LOGGED_IN_USERS_SEQ START WITH 1 INCREMENT BY 1'; 
 
+	  BEGIN
 	  Execute Immediate
 	  'CREATE OR REPLACE TRIGGER G_LOGGED_IN_USERS_SEQ_TR BEFORE INSERT ON G_LOGGED_IN_USERS FOR EACH ROW WHEN ((NEW.G_LOGGED_IN_USERS_PK IS NULL) OR (NEW.G_LOGGED_IN_USERS_PK = 0)) BEGIN :NEW.G_LOGGED_IN_USERS_PK := G_LOGGED_IN_USERS_SEQ.NEXTVAL; END;';
-	  
+	  EXCEPTION WHEN editionable_error THEN NULL;
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

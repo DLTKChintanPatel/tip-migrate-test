@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqaservices.util.CustomDataAttachmentCollector;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CheckboxAndSectionHeaderTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataCalculationTypeDTO;
@@ -67,17 +68,14 @@ import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
-import net.sf.jasperreports.engine.DefaultJasperReportsContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRPrintElement;
 import net.sf.jasperreports.engine.JRPrintPage;
 import net.sf.jasperreports.engine.JRPrintText;
-import net.sf.jasperreports.engine.JRPropertiesUtil;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReportsContext;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.engine.export.JRXlsExporter;
@@ -127,6 +125,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
@@ -195,24 +194,6 @@ public class ReportService {
         return success;
     }
 
-    public boolean exportToPdfCustomFont(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrint, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
-        return success;
-    }
-
     /**
      * Convert multiple report to pdf stream
      */
@@ -231,24 +212,6 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        return success;
-    }
-
-    public boolean exportToPdfCustomFont(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName, String customFontName) throws JRException{
-        boolean success = false;
-
-        JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-        JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-        String jrPropertyName = "net.sf.jasperreports.default.font.name";
-        String jrDefaultFontName = jrPropertiesUtil.getProperty(jrPropertyName);
-        jrPropertiesUtil.setProperty(jrPropertyName, customFontName);
-        try{
-            success = this.exportToPdf(jasperPrintList, response, outPutFileName);
-        } catch (Exception ex){
-            logger.error(ex.getMessage(), ex);
-        } finally {
-            jrPropertiesUtil.setProperty(jrPropertyName, jrDefaultFontName);
-        }
         return success;
     }
 
@@ -562,13 +525,14 @@ public class ReportService {
         return response;
     }
 
-   public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+    public static void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
         File[] filesInTopFolder = topLevelDir.listFiles();
         if(filesInTopFolder.length == 0) {
             zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
             return;
         }
-        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        // Optimized buffer size to reduce CPU spikes - increased from 1KB to 64KB
+        byte[] fileBuff = new byte[64 * 1024];
         for(int i=0; i<filesInTopFolder.length; i++) {
             if(filesInTopFolder[i].isDirectory()) {
                 convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);
@@ -589,6 +553,7 @@ public class ReportService {
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
         return generateZipReport(reportToWriteList, reportName, businessUnit, true);
     }
+
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit, boolean createSubFolder) throws  Throwable  {
         if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList()) && isNull(reportToWriteList.get(0).getAttachmentResponseList())) {
             return reportToWriteList.get(0).getReportResponse();
@@ -677,6 +642,7 @@ public class ReportService {
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
          return getAttachmentListForReport(grp, businessUnit, "RI");
     }
+
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
@@ -845,7 +811,7 @@ public class ReportService {
                 break;
             case "customDataCalculation":
             case "number":
-                if (!isNull(cres) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
+                if (!isNull(cres) && !isNull(cres.getNumberValue()) && !StringHelper.isNullorEmpty(cres.getNumberValue().toString())) {
                     dval = cres.getNumberValue().toString();
                     svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                             "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
@@ -871,6 +837,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
+
     @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
@@ -886,7 +853,10 @@ public class ReportService {
                     }
                     buildCustomResults(busUnit, rec, dto, module);
                     if (!StringHelper.isNullorEmpty(dto.getHtml())) {
-                        if("textarea".equals(rec.getElementType())){
+                        if("textarea".equals(rec.getElementType()) || "attachmentbarWithTextarea".equals(rec.getElementType())) {
+                            String text = StringHelper.filterMemoTextForPdf(StringHelper.filterHtmlAddBodyHtml(dto.getHtml()));
+                            dto.setMemoContent(utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text)));
+                            // next line is for backward compatibility
                             dto.setHtml(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getHtml())));
                         }
                         customData.add(dto);
@@ -926,7 +896,9 @@ public class ReportService {
 
     public List<Long> getCustomId(LayoutObjectDTO lay, String excludeView) {
         Set<Long> set = new HashSet<>();
-
+        if (lay == null || lay.getViews() == null || lay.getViews().isEmpty()) {
+            return new ArrayList<>();
+        }
         for (LayoutViewDTO view : lay.getViews()) {
             if (StringUtils.isNotEmpty(excludeView) && excludeView.equals(view.getName()) ) {
                 continue;
@@ -967,12 +939,14 @@ public class ReportService {
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "textarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
                 dataSegmentFieldsList.add(dataSegmentForReport);
                 break;
             case "attachmentbarWithTextarea":
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO(moduleName, "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
-                if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                dataSegmentForReport.setFieldValue(this.getPrintableTextFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn())); // to be removed once all data segments are using MemoTextContent
+                dataSegmentForReport.setMemoTextContent(this.getPrintableMemoTextDtoFromMtsn(moduleName, customElementData.getBusinessUnit(), customElementData.getTextMtsn()));
+                if (customElementData.getAttachmentGrp() > 0) {
                     dataSegmentForReport.setAttachmentNames(getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", moduleName));
                     dataSegmentForReport.setAttachmentType(true);
                     attachmentList.add(customElementData.getAttachmentGrp());
@@ -1188,11 +1162,20 @@ public class ReportService {
     }
 
     public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
+                                                                                                   CustomElementGetResponseDTO customElementResponse,
+                                                                                                   long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
+        return prepareTextImageAndCustomDataOfSpecificInstForReport(memoTextForReportDTOList, customElementResponse,
+                                                                    operationPkForOperationTimeLapse, reportFrom, modulePk, 0L);
+    }
+
+    public List<SpecificInstructionEditorDTO> prepareTextImageAndCustomDataOfSpecificInstForReport(List<MemoTextForReportDTO> memoTextForReportDTOList,
                                                                                                CustomElementGetResponseDTO customElementResponse,
-                                                                                               long operationPkForOperationTimeLapse, String reportFrom, Long modulePk) {
+                                                                                               long operationPkForOperationTimeLapse, String reportFrom, Long modulePk, Long stepSn) {
         List<SpecificInstructionEditorDTO> specificInstructionEditorDTOList = new ArrayList<>();
         for (MemoTextForReportDTO memoTextForReportDTO : memoTextForReportDTOList) {
             SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
+            // Convert single memo to list for rich text subreport
+            specInstructEditorDTO.setMemoTextContent(java.util.Arrays.asList(memoTextForReportDTO));
             if (!StringHelper.isNullorEmpty(memoTextForReportDTO.getText())) {
                 specInstructEditorDTO.setText(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoTextForReportDTO.getText()));
             } else if (memoTextForReportDTO.getHtmlTable() != null) {
@@ -1205,7 +1188,7 @@ public class ReportService {
                         .findFirst().orElse(null);
                 if (element != null) {
                     specInstructEditorDTO = getPreparedSpecInstDTOForReport(element, operationPkForOperationTimeLapse,
-                            reportFrom, modulePk);
+                            reportFrom, modulePk, stepSn);
                 }
             }
             if (!StringHelper.isNullorEmpty(specInstructEditorDTO.getText()) || !StringHelper.isNullorEmpty(specInstructEditorDTO.getHtmlTable()) || specInstructEditorDTO.getImage() != null || specInstructEditorDTO.getDataSegmentTypesDTO() != null) {
@@ -1216,11 +1199,12 @@ public class ReportService {
     }
 
     public SpecificInstructionEditorDTO getPreparedSpecInstDTOForReport(CustomElementDTO element, long operationPkForOperationTimeLapse,
-                                                                        String reportFrom, Long modulePk) {
+                                                                        String reportFrom, Long modulePk, Long stepSn) {
         SpecificInstructionEditorDTO specInstructEditorDTO = new SpecificInstructionEditorDTO();
         List<DataSegmentTypeReportDTO> dataSegmentTypeReportDTOList = new ArrayList<>();
+        SnCustomData customData = getCustomData(stepSn, element.getElementId(), element.getBusinessUnit(), element.getScreenName());
         dataSegmentTypeReportDTOList.add(getFormattedCustomDataForReport(element, operationPkForOperationTimeLapse,
-                reportFrom, null, null, null, null, modulePk));
+                reportFrom, customData, null, null, null, modulePk));
         specInstructEditorDTO.setDataSegmentTypesDTO(dataSegmentTypeReportDTOList);
         return specInstructEditorDTO;
     }
@@ -1259,6 +1243,7 @@ public class ReportService {
                             fileNames.add(attachmentResponse.getFilename());
                         }
                         textBoxAndAttachmentTypeDTO.setFileNames(fileNames);
+                        collectCustomDataAttachmentGroup(attachmentRequest);
                     }
                 } catch (SQLException ex) {
                     logger.error(ex.getMessage(), ex);
@@ -1267,6 +1252,9 @@ public class ReportService {
         }
 
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
+            // Handle custom memo text data to support rich text subreport
+            List<MemoTextForReportDTO> memoTextContent = this.getPrintableMemoTextDtoFromMtsn("SN", customData.getBusinessUnit(), customData.getTextMtsn());
+            textBoxAndAttachmentTypeDTO.setMemoTextContent(memoTextContent);
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
             textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
         }
@@ -1716,11 +1704,20 @@ public class ReportService {
     }
 
     public void writeToOutputStream(String filePath, byte[] data) throws IOException {
-        OutputStream outputStream = new FileOutputStream(filePath);
-        if (!isNull(data)) {
-            outputStream.write(data);
+        OutputStream outputStream = null;
+        try {
+            outputStream = new FileOutputStream(filePath);
+            if (!isNull(data)) {
+                outputStream.write(data);
+            }
+            outputStream.close();
+        } catch (FileNotFoundException fnfe) {
+            fnfe.printStackTrace(); //File does not exist
+            if (outputStream != null) {
+                outputStream.close();
+            }
+            outputStream = null;
         }
-        outputStream.close();
     }
 
     public void setJasperReportPageNumber(List<JasperPrint> jasperPrintList, String pageNumberMarker, String pageCountMarker) {
@@ -1750,13 +1747,140 @@ public class ReportService {
         }
     }
 
-    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
-        if(mtsn == 0) {
-            return null;
+    /**
+     * Retrieves memo text as plain HTML string with images removed for PDF reports.
+     * Filters content for PDF compatibility and strips image tags.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return filtered HTML string without images, or empty string if mtsn is null/0
+     */
+    public String getPrintableTextFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        if(isNull(mtsn) || mtsn == 0) {
+            return "";
         }
         MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
         MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
         String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
         return utilService.removeImageTagFromHtml(text);
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     * This is a wrapper method that always fetches latest record.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return list of rich content DTOs, or empty list if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        return this.getPrintableMemoTextDtoFromMtsn(moduleType, businessUnit, mtsn, "F");
+    }
+
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @param useHistory "T" to use historical memo text, "F" for current text
+     * @return list of rich content DTOs, or empty list if mtsn is null/0
+     */
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn, String useHistory) {
+        if(isNull(mtsn) || mtsn.equals(0L)) {
+            return new ArrayList<>();
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn, businessUnit, useHistory);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        return this.getPrintableMemoTextDtoFromText(memoResponse.getText());
+    }
+
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromText(String memoText) {
+        memoText = this.formatMemoTextForReport(memoText);
+        String text = StringHelper.filterMemoTextForPdf(memoText);
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
+    public String formatMemoTextForReport(String text) {
+        if (!isNull(text) && text.startsWith("{\\rtf1")) {
+            text = MemoService.convertRTFToHTMLText(text);
+            /*
+                ScroogeXHTML converter replace \tab tag with 8 consecutive &nbsp (normal space) while converting RTF Text to HTML format.
+                For better formatting in report we are replacing that 8 consecutive &nbsp(space) with only 4 consecutive &nbsp(space).
+            */
+            text = text.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
+        }
+        return text;
+    }
+
+
+    private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
+        if (stepSn == null || stepSn <= 0) {
+            return null;
+        }
+
+        List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
+                stepSn,
+                0L,
+                List.of(elementId),
+                businessUnit,
+                screenName,
+                null
+        );
+
+        return (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
+    }
+
+    /**
+     * Loads properties from a file and converts them to a String key-value map.
+     * Used primarily for loading language/localization properties for report generation.
+     */
+    public Map<String, String> getProcessReportProperties(String filePath) throws IOException {
+        logger.info("Loading language properties from: {}", filePath);
+
+        File file = new File(filePath);
+        if (!file.exists()) {
+            throw new FileNotFoundException("Properties file not found: " + filePath);
+        }
+        if (!file.canRead()) {
+            throw new IOException("Cannot read properties file: " + filePath);
+        }
+        
+        Properties properties = new Properties();
+        try (FileInputStream fileInput = new FileInputStream(file)) {
+            properties.load(fileInput);
+        }
+
+        Map<String, String> propertyMap = new HashMap<>();
+        for (String key : properties.stringPropertyNames()) {
+            propertyMap.put(key, properties.getProperty(key));
+        }
+
+        return propertyMap;
+    }
+
+    // Custom data attachment collection is now handled by CustomDataAttachmentCollector utility class
+    public void startCollectingCustomDataAttachments() {
+        CustomDataAttachmentCollector.initializeCollection();
+    }
+
+    public void setCurrentStepForCustomDataCollection(Long stepOrder) {
+        CustomDataAttachmentCollector.setCurrentStep(stepOrder);
+    }
+
+    public List<AttachmentRequestDTO> getCollectedCustomDataAttachmentsForStep(Long stepOrder) {
+        return CustomDataAttachmentCollector.getAttachmentsForStep(stepOrder);
+    }
+
+    public void clearCollectedCustomDataAttachments() {
+        CustomDataAttachmentCollector.clearAll();
+    }
+
+    private void collectCustomDataAttachmentGroup(AttachmentRequestDTO attachmentRequest) {
+        CustomDataAttachmentCollector.collectAttachment(attachmentRequest);
     }
 }

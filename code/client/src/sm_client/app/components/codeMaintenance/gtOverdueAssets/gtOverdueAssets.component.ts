@@ -17,6 +17,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/fin
 import { GtOverdueAssetsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtOverdueAssetsReportRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'gt-overdue-assets',
@@ -98,6 +99,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
     }
 
     triggerReport() {
+        fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let days = 0;
         if (this.record.dateCreatedFrom != null && this.record.dateCreatedTo != null) {
             days = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);

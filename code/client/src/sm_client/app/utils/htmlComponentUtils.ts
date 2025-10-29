@@ -192,16 +192,23 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
     for (let i=0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
-        while (tempDiv.childNodes.length != 0) {
+        const childCount = tempDiv.childNodes.length;
+        for (let childIndex = 0; childIndex < childCount; childIndex++) {
             const htmlnode = tempDiv.childNodes[0];
             tinyMceEditorElem.dom.add(tinyMceEditorElem.getBody(), htmlnode);
         }
 
         if (j < customElementSpanIds.length) {
-            let element = customElements.filter(element => element.id == customElementSpanIds[j]);
+            let element = customElements.filter(element => {
+                if (element.elementType === 'recordAsset') {
+                    return element.elementId == customElementSpanIds[j];
+                } else {
+                    return element.id == customElementSpanIds[j];
+                }
+            });
 
             if (!objectIsEmpty(element)) {
-                let spanId: string = "" + element[0].id + "";
+                let spanId: string = "" + (element[0].elementType === 'recordAsset' ? element[0].elementId : element[0].id) + "";
 
                 let dsSpanElement = renderer.createElement('span');
                 renderer.setAttribute(dsSpanElement, "id", spanId);
@@ -220,10 +227,12 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
                 cusArray.push(element[0]);
                 renderer.setAttribute(instWithDsElement, 'custom-element-list', JSON.stringify(cusArray));
                 renderer.setAttribute(instWithDsElement, 'lang', JSON.stringify(parentScope.vari[0]));
-                dsSpanElementInstance.appendChild(instWithDsElement);
-                renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
-                    parentScope.deleteElement(event?.detail);
-                });
+                setTimeout(() => {
+                    dsSpanElementInstance.appendChild(instWithDsElement);
+                    renderer.listen(instWithDsElement, 'deleteSegmentClicked', (event: any) => {
+                        parentScope.deleteElement(event?.detail);
+                    });
+                }, 0);
             }
 
             j++;
@@ -251,28 +260,35 @@ export function getFirstTinyMCEEditorHtmlElement() {
     return editor;
 }
 
-export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
+export function shouldRemoveSpanElementIfRedundant(id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
     let needToRemoveSpan: boolean = false;
+
+    // Only remove spans that are duplicates within the same save operation
+    // Both modules Manufacturing Plan > Specific Instruction and Work Instructions already prevent duplicates at add-time via isDuplicateDataSegment()
     if(alreadyMarkedRedundantIds.includes(id)) {
         needToRemoveSpan = true;
     } else {
-        let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
-        if(lodash.isEmpty(correspondingElInCustomArray)) {
-            needToRemoveSpan = true;
-        }
+        //Commenting this code as customDataCaptureView contains all the data segments before they are saved 
+        //this code is removing the legitimate segments even when they are not duplicates
+        //Application handles duplicates on data segment find form's click ok event
+        //  let correspondingElInCustomArray = customDataCaptureView.filter(element => element.id == id);
+        // if(!lodash.isEmpty(correspondingElInCustomArray)) {
+        //     needToRemoveSpan = true;
+        // }
     }
-    if(needToRemoveSpan) {
-        let targetString = "id="+ id + "";
+    return needToRemoveSpan;
+}
+
+export function removeSpanElementIfRedundant(htmlContent: string, id) {
+        let targetString = 'id="'+ id + '"';
         let index = htmlContent.indexOf(targetString);
         let firstPartBeforeCustomElement = htmlContent.substring(0, index);
         let secondPartAfterCustomElement = htmlContent.substring(index);
         let startIndexOfCustomElement = firstPartBeforeCustomElement.lastIndexOf("<span");
-        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>");
+        const spanEndTagLength: number = 7;
+        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>") + spanEndTagLength;
         let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement);
-        htmlContent = htmlContent.replace(customElementHtml, "");
-        return true;
-    }
-    return false;
+        return htmlContent.replace(customElementHtml, "");
 }
 
 export function cleanTinyMCEEditor(tinymceEditor: any) {

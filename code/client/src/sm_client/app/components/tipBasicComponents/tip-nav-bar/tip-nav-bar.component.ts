@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -15,8 +15,8 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	@Input() allowPrevious: boolean;
 	@Input() allowNext: boolean;
-
-	@Output() onNavigation = new EventEmitter<any>();
+	
+	@Output() onNavigation = new EventEmitter<TipNavigationEvent>();
 
 
 	constructor() { }
@@ -117,7 +117,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 		let record = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)[currentIndex];
 		this.currentGridState.selectedHeaderRowIndex = currentIndex; 
-		let rowKey = record[this.currentGridState.rowKeyProperty as keyof typeof record];
+		let rowKey = this.extractRowKey(record);
 		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record}];
 		this.currentGridState.selectedHeaderRow = {rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record};
 		let data = {
@@ -165,16 +165,28 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let rowIndex = selectedRowIndex % 100;
 		let pageIndex = Math.floor(selectedRowIndex / 100);
 		let record = this.currentGridState.pageData.get(pageIndex)[rowIndex] as Object;
-		let rowKey = record[this.currentGridState.rowKeyProperty as keyof typeof record];
+		let rowKey = this.extractRowKey(record);
 		this.currentGridState.selectedHeaderRow = { rowKey: rowKey, pageIndex: pageIndex, rowIndex: rowIndex, rowData: record };
 		this.currentGridState.selectedHeaderRowIndex = rowIndex;
 		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
 	
-		let data = {
+		const data: TipNavigationEvent = {
 			"index": rowIndex,
 			"record": record,
 			"currentGridState": this.currentGridState
 		}
 		this.onNavigation.emit(data);
 	}
-} 
+
+	
+	private extractRowKey(record: any): any {
+		return record[this.currentGridState.rowKeyProperty as keyof typeof record];
+	}
+
+}
+
+export type TipNavigationEvent = {
+	index?: number,
+	record?: any,
+	currentGridState?: TipPaginatedGridStateInfo
+}

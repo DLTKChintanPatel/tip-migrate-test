@@ -102,14 +102,13 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
                 "appliesToNc":  'T',
                 "businessUnit": this.userData.businessUnit,
             };
-            firstValueFrom(this.relationService.getDefectCodesList(params)).then(data =>{
+            return firstValueFrom(this.relationService.getDefectCodesList(params)).then(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.defectCodeList = data.gDefectCodes ? data.gDefectCodes : [];
                 }
-                return Promise.resolve();
             });
         } else {
             return Promise.resolve();

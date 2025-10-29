@@ -13,9 +13,11 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  *
@@ -31,6 +33,7 @@ public class QueryOptionsDTO implements Serializable {
     private List<SelectDTO> selects;
     private List<QuerySpecificDTO> specialRequests;
     private Map<String, Boolean> offlineNonDbFilter;
+    private Set<String> skipUtcConversionKeys;
 
     public Map<String, Boolean> getOfflineNonDbFilter() {
         return offlineNonDbFilter;
@@ -50,6 +53,7 @@ public class QueryOptionsDTO implements Serializable {
         this.selects = new LinkedList<>();
         this.specialRequests = new ArrayList<>();
         this.offlineNonDbFilter = new HashMap<>();
+        this.skipUtcConversionKeys = new HashSet<>();
     }
 
     public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String, List> variables, Map<String, Date> dates) {
@@ -173,6 +177,25 @@ public class QueryOptionsDTO implements Serializable {
 
     public void setSpecialRequests(List<QuerySpecificDTO> specialRequests) {
         this.specialRequests = specialRequests;
+    }
+
+    public Set<String> getSkipUtcConversionKeys() {
+        return skipUtcConversionKeys;
+    }
+
+    public void setSkipUtcConversionKeys(Set<String> skipUtcConversionKeys) {
+        this.skipUtcConversionKeys = skipUtcConversionKeys;
+    }
+
+    public void addSkipUtcConversionKey(String key) {
+        if (this.skipUtcConversionKeys == null) {
+            this.skipUtcConversionKeys = new HashSet<>();
+        }
+        this.skipUtcConversionKeys.add(key);
+    }
+
+    public boolean shouldSkipUtcConversion(String key) {
+        return this.skipUtcConversionKeys != null && this.skipUtcConversionKeys.contains(key);
     }
     
     public void addJoin(String searchkey, String join) {

@@ -24,5 +24,11 @@
             attr.title="{{vari[0].KEEP}}">
             <div class="fixed-length" style="width: 40px;">{{vari[0].KEEP}}</div>
         </button>
+        <button id='messageDialogBoxButton7' type="button" *ngIf="showOkToContinue" class="btn btn-primary" 
+            (keyup.enter)="ok('CONTINUE')" 
+            (click)="ok('CONTINUE')"
+            attr.title="{{vari[0].OK_TO_CONTINUE}}">
+            <div class="fixed-length" style="width: 100px;">{{vari[0].OK_TO_CONTINUE}}</div>
+        </button>
     </div>
 </div>

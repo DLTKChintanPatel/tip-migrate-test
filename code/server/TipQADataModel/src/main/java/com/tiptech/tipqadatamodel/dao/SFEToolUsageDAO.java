@@ -110,8 +110,8 @@ public class SFEToolUsageDAO extends BaseDAO{
         List<SFEToolUsageDTO> response = new ArrayList();
 
         sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER, GTU.BUSINESS_UNIT \n");
-        sql.append("FROM GT_MASTER_USAGE GTU").append(getNolockString()).append("\n");
-        sql.append("LEFT OUTER JOIN GT_MASTER GT").append(getNolockString()).append("\n");
+        sql.append("FROM GT_MASTER_USAGE GTU").append(getNolockString());
+        sql.append("LEFT OUTER JOIN GT_MASTER GT").append(getNolockString());
         sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
         sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
         sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
@@ -189,7 +189,7 @@ public class SFEToolUsageDAO extends BaseDAO{
                 "   AND GTU.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" +
                 "   AND GTU.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" +
                 "   AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN (SELECT MAX(STEP_SN)\n" +
-                "                                               FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString()+"\n" +
+                "                                               FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 "+getNolockString() +
                 "                                               WHERE G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = :workOrder\n" +
                 "                                               AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit\n" +
                 "                                               GROUP BY GROUP_ID)\n" +

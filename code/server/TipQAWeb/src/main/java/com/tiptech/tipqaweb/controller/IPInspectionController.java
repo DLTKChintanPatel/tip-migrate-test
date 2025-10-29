@@ -64,9 +64,7 @@ import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
-import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
-import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpBlankCritRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCheckSkipLotRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
@@ -137,9 +135,6 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-
-//import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
@@ -265,32 +260,6 @@ public class IPInspectionController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
-    }
-
-    @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
-    public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
-        InspectionResponseDTO inspectionResponseDTO = null;
-        //this end-point is not being called from front-end
-        try {
-            if (req != null && req.validate()) {
-                inspectionResponseDTO = inspectionService.getInspectionDTO(req);
-            }
-        } catch (Throwable th) {
-            System.out.println(req.toString());
-            logger.error("Exception Occured : " + th.getMessage(), th);
-            inspectionResponseDTO = new InspectionResponseDTO();
-            inspectionResponseDTO.setMessage(th.getMessage());
-            inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            /**
-             * if (th.getMessage() != null &&
-             * th.getMessage().startsWith("USETHISMESSAGE:")) { String message =
-             * th.getMessage().replaceAll("USETHISMESSAGE:", "");
-             * inspectionResponseDTO.setMessage(message); } else {
-             * inspectionResponseDTO.setMessage("Service failed due to
-             * unexpected exception."); }
-             */
-        }
-        return inspectionResponseDTO;
     }
 
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)

@@ -7,6 +7,8 @@ import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dat
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { Observable } from 'rxjs';
+import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -33,7 +35,7 @@ export class RiMasterRelationService {
       .pipe(map(response => response.body));
   }
 
-  getPartNumberInfo(params: ItemMasterRequestDTO) {
+  getPartNumberInfo(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
     return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
   }
 

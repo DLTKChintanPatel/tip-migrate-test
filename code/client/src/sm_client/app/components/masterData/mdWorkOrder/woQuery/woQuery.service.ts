@@ -22,6 +22,11 @@ export class WOQueryService {
             map(response => response.body)
         );
     }
+    getWOQueryResultWithPagination(params: WorkOrderQueryRequestDTO) {
+        return this.angularDataService.getWOQueryResultWithPagination(params).pipe(
+            map(response => response.body)
+        );
+    }
     
 
 }

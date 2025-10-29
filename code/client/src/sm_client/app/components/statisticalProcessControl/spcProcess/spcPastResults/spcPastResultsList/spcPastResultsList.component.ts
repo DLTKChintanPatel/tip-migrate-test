@@ -120,11 +120,14 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                         this.domain.currentSelectedRecord = self.spcPastResultsRowData;
                         this.domain.sessionAvailable = true;
                     }
-                    let key = {
-                        'sessionSn':    e.component.getSelectedRowsData()[0].sessionSn,
-                        'businessUnit': e.component.getSelectedRowsData()[0].businessUnit
-                    };
-                    dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+                    let selectedRowData = e.component.getSelectedRowsData()[0];
+                    if (selectedRowData) {
+                        let key = {
+                            'sessionSn':    selectedRowData.sessionSn,
+                            'businessUnit': selectedRowData.businessUnit
+                        };
+                        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+                    }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }

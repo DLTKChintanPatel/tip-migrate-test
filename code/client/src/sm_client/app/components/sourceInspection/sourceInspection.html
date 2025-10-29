@@ -104,9 +104,9 @@
                                             <br/>
                                         </div>
                                     </div>
-                                    <!-- <input id='sourceInspection1' type="text"  ng-value="userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" *ngIf="internalUser">
-                                        <input id='sourceInspection2' type="text" [(ngModel)]="supplier" class="form-control" [disabled]="disableSupplierField" (ngModelChange)="updateSiteCode()"  name="none" autocomplete="off"/>
+                                        <input id='sourceInspection2' type="text" [(ngModel)]="supplier" class="form-control" 
+                                            [disabled]="disableSupplierField" (ngModelChange)="updateSiteCode()" capitalize="true"/>
                                         <span (click)="openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                                         <br/>
                                     </div>
@@ -132,7 +132,6 @@
                                         <select id='sourceInspectionDropdown3' class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField" (ngModelChange)="getDefaultContacts()">
                                             <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
                                         </select>
-                                        <!-- <input id='sourceInspection3' type="text"  ng-value="userData.restrictSupplierSite" class="form-control" disabled> -->
                                         <br/>
                                     </div>
                                     <div *ngIf="invalidSiteCode" class="alert alert-danger">
@@ -144,7 +143,8 @@
                                         <label>{{vari[0].PO_NUMBER}}</label><span class="required" *ngIf="appliesToSiPoNumber && !siPoLock && poValidate == 'V' && ((releaseNum || releaseNum == 0) && !siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input id='sourceInspection4' type="text" [(ngModel)]="poNumber" (blur)="poNumberBlur()" class="form-control uppercase" name="none" autocomplete="off">
+                                        <input id='sourceInspection4' type="text" [(ngModel)]="poNumber" (blur)="poNumberBlur()" 
+                                            class="form-control" capitalize="true">
                                         <span (click)="insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                                         <div *ngIf="invalidPO" class="alert alert-danger">
                                             <strong>{{vari[0].ENTER_VALID_PO}}</strong>
@@ -166,7 +166,8 @@
                                         <label>{{vari[0].PO_LINE_NUMBER}}</label><span *ngIf="reqPoLineSI && appliesToSiNumber && !siPoLineLock" class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input id='sourceInspection6' type="text" [(ngModel)]="poLineNumber" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock" name="none" autocomplete="off">
+                                        <input id='sourceInspection6' type="text" [(ngModel)]="poLineNumber" (blur)="populateFields()" 
+                                            class="form-control" [disabled]="siPoLineLock" validate-number>
                                         <div *ngIf="invalidPOLine" class="alert alert-danger">
                                             <strong>{{vari[0].ENTER_VALID_POLINE}}</strong>
                                         </div>
@@ -187,7 +188,8 @@
                                         <label>{{vari[0].PART_REVISION}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input id='sourceInspection8' type="text" [(ngModel)]="siPoPartRevision" class="form-control uppercase" [disabled]="!editPartRev" name="none" autocomplete="off">
+                                        <input id='sourceInspection8' type="text" [(ngModel)]="siPoPartRevision"
+                                            class="form-control" capitalize="true">
                                         <br/>
                                     </div>
                                 </div>
@@ -230,7 +232,11 @@
                                         <label>{{vari[0].MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input id='sourceInspection10' type="text" class="form-control" [(ngModel)]="siPomfgPartNumber" [disabled]="disManDropDown" name="none" autocomplete="off"><span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        <input id='sourceInspection10' type="text" class="form-control" [(ngModel)]="siPomfgPartNumber" 
+                                            [disabled]="disManDropDown" capitalize="true">
+                                        <span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                            <i class="fa fa-ellipsis-v"></i>
+                                        </span>
                                         <div *ngIf="manufactureReq" class="alert alert-danger">
                                             <strong>{{vari[0].MANUFACTURER_REQ}}.</strong>
                                         </div>
