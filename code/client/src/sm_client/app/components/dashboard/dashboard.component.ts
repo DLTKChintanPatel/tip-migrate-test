@@ -48,6 +48,7 @@ import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "../../common/datas
 import { DashboardCountRequestDTO } from "../../common/dataservice/dto/dashboardCountRequestDTO.model";
 import { DashboardUserTrendDeleteRequestDTO } from "../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
 import { ReorderDashboardTrendRequestDTO } from "../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
+import { createEnhancedChartOptions, mergeChartOptions } from "./config/bar-chart-defaults.config";
 import { SupervisedLoginIdRequestDTO } from "../../common/dataservice/dto/supervisedLoginIdRequestDTO.model";
 import { DashboardSummaryBySupplierDTO } from "../../common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
 import { DashboardActionCountDTO } from "../../common/dataservice/dto/dashboardActionCountDTO.model";
@@ -58,6 +59,7 @@ import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/g
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { createGaugeOptions, validateGaugeData } from "./config/gauge-chart-defaults.config";
 
 @Component({
     selector: "dashboard",
@@ -1133,70 +1135,25 @@ export class DashboardComponent
         if (!chartDetails) {
             return;
         }
+
+        // Get chart data
         let chartDataList = this.allChartsData["chart" + chartDetails.chartId];
-        let indicatorValue = 0,
-            startValue = 0,
-            endValue = 100;
-        if (chartDataList && chartDataList.length > 0) {
-            let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
-            indicatorValue = gaugeChartData.xAxisField;
-            startValue =
-                gaugeChartData.xAxisField < chartDetails.alarmLow
-                    ? gaugeChartData.xAxisField - 10
-                    : chartDetails.alarmLow - 10;
-            endValue =
-                gaugeChartData.xAxisField > chartDetails.alarmHigh
-                    ? gaugeChartData.xAxisField + 10
-                    : chartDetails.alarmHigh + 10;
-            startValue = startValue < 0 ? 0 : startValue;
+
+        // Validate gauge data and extract values
+        const validation = validateGaugeData(chartDetails, chartDataList);
+
+        if (!validation.isValid) {
+            $log.warn("Invalid gauge data:", validation.error);
+            return;
         }
-        let gaugeOptions = {
-            scale: {
-                startValue: startValue,
-                endValue: endValue,
-                tickInterval: 10,
-                label: {
-                    useRangeColors: true,
-                },
-            },
-            rangeContainer: {
-                palette: "pastel",
-                ranges: [
-                    {
-                        startValue: startValue,
-                        endValue: chartDetails.alarmLow,
-                        color: "rgb(187, 98, 106)",
-                    }, //red
-                    {
-                        startValue: chartDetails.alarmLow,
-                        endValue: chartDetails.alertLow,
-                        color: "rgb(218, 197, 153)",
-                    }, //yellow
-                    {
-                        startValue: chartDetails.alertLow,
-                        endValue: chartDetails.alertHigh,
-                        color: "rgb(112, 179, 161)",
-                    }, //green
-                    {
-                        startValue: chartDetails.alertHigh,
-                        endValue: chartDetails.alarmHigh,
-                        color: "rgb(218, 197, 153)",
-                    },
-                    {
-                        startValue: chartDetails.alarmHigh,
-                        endValue: endValue,
-                        color: "rgb(187, 98, 106)",
-                    },
-                ],
-            },
-            title: {
-                text: chartDetails.chartName || "CHART",
-            },
-            export: {
-                enabled: false,
-            },
-            value: indicatorValue,
-        };
+
+        // Create gauge options with modern styling using the configuration helper
+        const gaugeOptions = createGaugeOptions(
+            validation.indicatorValue,
+            validation.thresholds,
+            chartDetails.chartName
+        );
+
         return gaugeOptions;
     }
 
@@ -1205,102 +1162,59 @@ export class DashboardComponent
             return;
         }
         let self = this;
-        let barChartOptions: any = {
-            dataSource: this.allChartsData["chart" + chartDetails.chartId],
-            commonSeriesSettings: {
-                argumentField: "Time",
-                valueField: "xAxisField",
-                type: chartDetails.chartType || "bar",
-                hoverMode: "allArgumentPoints",
-                selectionMode: "allArgumentPoints",
-                color: "#00ced1",
-            },
-            valueAxis: {
-                title: {
-                    text:
-                        this.vari[0][chartDetails.yAxisLabel] ||
-                        chartDetails.yAxisLabel ||
-                        "",
-                },
-            },
-            argumentAxis: {
-                title: {
-                    text:
-                        this.vari[0][chartDetails.xAxisLabel] ||
-                        chartDetails.xAxisLabel ||
-                        "",
-                },
-                label: {
-                    displayMode: "rotate",
-                    rotationAngle: 45,
-                },
-            },
-            title: chartDetails.chartName || "CHART",
-            legend: {
-                verticalAlignment: "bottom",
-                horizontalAlignment: "center",
-                visible: false,
-            },
-            export: {
-                enabled: false,
-            },
-            onPointClick: (e) => {
-                e.target.select();
-                self.lastClickedChart = e.model.item;
-                if (!self.lastClickedChart) {
-                    return;
-                }
 
-                self.drilldownTable = {};
+        // Create the onPointClick handler
+        const onPointClickHandler = (e) => {
+            e.target.select();
+            self.lastClickedChart = e.model.item;
+            if (!self.lastClickedChart) {
+                return;
+            }
 
-                let dcdata =
-                    self.allChartsData["chart" + e.model.item.chartId][0];
-                this.dashboardService
-                    .getDrillDownData({
-                        gDashboardConfigWebPk: dcdata.key,
-                    })
-                    .subscribe((data) => {
-                        $log.info("getDrillDownData: ", data);
-                        self.drilldownTable.headerFieldNames = data.headers;
-                        self.drilldownTable.headerDisplayKeys =
-                            data.displayKeys;
-                        self.drilldownTable.tableRecords = data.data;
-                        if (data.queryData) {
-                            let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit =
-                                queryObj.executeBusinessUnit;
-                            self.drilldownTable.moduleName = queryObj.queryType;
-                        }
-                        self.sortDrillDownTable(0);
-                        this.miniChartOptions = this.getBarChartOptions(this.lastClickedChart);
-                        showModal(this.drillDownModal.nativeElement);
-                        let element = document.getElementById("myChart");
-                        let chart = Chart.getInstance(element) as Chart;
-                        let miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
-                        delete miniChartOptions.onPointClick;
-                        chart.option(miniChartOptions);
-                        chart.render({
-                            "force": true
-                        });
+            self.drilldownTable = {};
+
+            let dcdata =
+                self.allChartsData["chart" + e.model.item.chartId][0];
+            this.dashboardService
+                .getDrillDownData({
+                    gDashboardConfigWebPk: dcdata.key,
+                })
+                .subscribe((data) => {
+                    $log.info("getDrillDownData: ", data);
+                    self.drilldownTable.headerFieldNames = data.headers;
+                    self.drilldownTable.headerDisplayKeys =
+                        data.displayKeys;
+                    self.drilldownTable.tableRecords = data.data;
+                    if (data.queryData) {
+                        let queryObj = JSON.parse(data.queryData);
+                        self.drilldownTable.executeBusinessUnit =
+                            queryObj.executeBusinessUnit;
+                        self.drilldownTable.moduleName = queryObj.queryType;
+                    }
+                    self.sortDrillDownTable(0);
+                    this.miniChartOptions = this.getBarChartOptions(this.lastClickedChart);
+                    showModal(this.drillDownModal.nativeElement);
+                    let element = document.getElementById("myChart");
+                    let chart = Chart.getInstance(element) as Chart;
+                    let miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
+                    delete miniChartOptions.onPointClick;
+                    chart.option(miniChartOptions);
+                    chart.render({
+                        "force": true
                     });
-            },
-            tooltip: {
-                enabled: true,
-            },
+                });
         };
 
-        if (chartDetails.chartType === 'line') {
-            barChartOptions["series"] = {
-                "argumentField": "Time",
-                "valueField":    "xAxisField"
-            };
-        } else {
-            barChartOptions["seriesTemplate"] = {
-                "nameField": "Time"
-            };
-        }
+        // Create enhanced chart options using the configuration factory
+        const enhancedOptions = createEnhancedChartOptions(
+            chartDetails,
+            this.allChartsData["chart" + chartDetails.chartId],
+            this.vari,
+            onPointClickHandler
+        );
 
-        return barChartOptions;
+        // Return the enhanced options
+        return enhancedOptions;
     }
 
     drilldownToModule(uniqueSn, tempData) {
