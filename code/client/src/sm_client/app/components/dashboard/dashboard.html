@@ -213,14 +213,16 @@
                                 *ngIf="domain.allowDashboardConfig || !userData.isSupplier">
                                 <icon class="fa fa-times"></icon>
                             </a>
-                            <div class="widget widget-chart white-bg padding-0 red-border-top" 
-                                *ngIf="item.chartType != 'circleGauge' && barChartOptionsMap.get(item.chartId)">                                    
+                            <div class="widget widget-chart white-bg padding-0 red-border-top"
+                                *ngIf="item.chartType != 'circleGauge' && barChartOptionsMap.get(item.chartId)">
                                 <!-- [ngClass]="pointer-on-bars" -->
                                     <dx-chart
                                         id="{{ 'dashboardChart-' + (item.chartId | number) }}"
-                                        [dataSource]="barChartOptionsMap.get(item.chartId).dataSource" 
-                                        [commonSeriesSettings]="barChartOptionsMap.get(item.chartId).commonSeriesSettings" 
-                                        [legend]="barChartOptionsMap.get(item.chartId).legend" 
+                                        [dataSource]="barChartOptionsMap.get(item.chartId).dataSource"
+                                        [palette]="barChartOptionsMap.get(item.chartId).palette"
+                                        [animation]="barChartOptionsMap.get(item.chartId).animation"
+                                        [commonSeriesSettings]="barChartOptionsMap.get(item.chartId).commonSeriesSettings"
+                                        [legend]="barChartOptionsMap.get(item.chartId).legend"
                                         [series]="barChartOptionsMap.get(item.chartId).series"
                                         [seriesTemplate]="barChartOptionsMap.get(item.chartId).seriesTemplate"
                                         [argumentAxis]="barChartOptionsMap.get(item.chartId).argumentAxis"
@@ -263,9 +265,11 @@
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
                                     <dx-chart
                                         id="bar"
-                                        [dataSource]="qualityChartOptionsMap.get(item.chartId).dataSource" 
-                                        [commonSeriesSettings]="qualityChartOptionsMap.get(item.chartId).commonSeriesSettings" 
-                                        [legend]="qualityChartOptionsMap.get(item.chartId).legend" 
+                                        [dataSource]="qualityChartOptionsMap.get(item.chartId).dataSource"
+                                        [palette]="qualityChartOptionsMap.get(item.chartId).palette"
+                                        [animation]="qualityChartOptionsMap.get(item.chartId).animation"
+                                        [commonSeriesSettings]="qualityChartOptionsMap.get(item.chartId).commonSeriesSettings"
+                                        [legend]="qualityChartOptionsMap.get(item.chartId).legend"
                                         [series]="qualityChartOptionsMap.get(item.chartId).series"
                                         [seriesTemplate]="qualityChartOptionsMap.get(item.chartId).seriesTemplate"
                                         [argumentAxis]="qualityChartOptionsMap.get(item.chartId).argumentAxis"
@@ -274,7 +278,7 @@
                                         [tooltip]="qualityChartOptionsMap.get(item.chartId).tooltip"
                                         [title]="qualityChartOptionsMap.get(item.chartId).title"
                                         (onPointClick)="qualityChartOptionsMap.get(item.chartId).onPointClick($event)">
-                                        <dxo-size 
+                                        <dxo-size
                                             [height]="400">
                                         </dxo-size>
                                     </dx-chart>
@@ -284,9 +288,11 @@
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
                                     <dx-chart
                                         id="bar"
-                                        [dataSource]="deliveryChartOptionsMap.get(item.chartId).dataSource" 
-                                        [commonSeriesSettings]="deliveryChartOptionsMap.get(item.chartId).commonSeriesSettings" 
-                                        [legend]="deliveryChartOptionsMap.get(item.chartId).legend" 
+                                        [dataSource]="deliveryChartOptionsMap.get(item.chartId).dataSource"
+                                        [palette]="deliveryChartOptionsMap.get(item.chartId).palette"
+                                        [animation]="deliveryChartOptionsMap.get(item.chartId).animation"
+                                        [commonSeriesSettings]="deliveryChartOptionsMap.get(item.chartId).commonSeriesSettings"
+                                        [legend]="deliveryChartOptionsMap.get(item.chartId).legend"
                                         [series]="deliveryChartOptionsMap.get(item.chartId).series"
                                         [seriesTemplate]="deliveryChartOptionsMap.get(item.chartId).seriesTemplate"
                                         [argumentAxis]="deliveryChartOptionsMap.get(item.chartId).argumentAxis"
