@@ -48,7 +48,7 @@
                             <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
-                                    <input id='issuedToUpdate5' type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
+                                    <input id='issuedToUpdate5' type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.userData.toolNum" name="none" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')">
                                     <span 
                                     (click)="openAssetNumberFindForm()" [hidden]="viewOnly"
@@ -74,7 +74,7 @@
                                     <label class="wrap-lablel">{{vari[0].LOCATION_CODE}}</label>
                                     <span [hidden]="!(domain.gtSetup.issuedToValidate == 'V')" class="required">*</span>
                                     <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
-                                           [(ngModel)]="domain.queryData.locationCode" [disabled]="viewOnly"
+                                           [(ngModel)]="domain.userData.locationCode" [disabled]="viewOnly"
                                             name="locationCodeIssuedToUpdateId" autocomplete="off"
                                             (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:2')" >
                                     <span (click)="openLocationFindForm()" [hidden]="viewOnly"
@@ -84,7 +84,7 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
                                     <input id='issuedToUpdate6' type="text" class="form-control" capitalize="true"
-                                           [(ngModel)]="domain.queryData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           [(ngModel)]="domain.userData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
                                     <span (click)="openFactoryFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -93,7 +93,7 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].WORK_CENTER}}</label>
                                     <input id="workCenterIssuedToUpdateId" type="text" list="workCenterMRUList" class="form-control" capitalize="true"
-                                           [(ngModel)]="domain.queryData.workCenter" [disabled]="viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
+                                           [(ngModel)]="domain.userData.workCenter" [disabled]="viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
                                     <datalist id="workCenterMRUList">
                                         <option *ngFor="workCenterMRUData in workCenterMRUValues" value="{{workCenterMRUData}}"></option>
@@ -106,7 +106,7 @@
                                     <label class="wrap-lablel">{{vari[0].WORK_ORDER}}</label>
                                     <span [hidden]="!(domain.gtSetup.woValidate == 'V')" class="required">*</span>
                                     <input id="workOrderIssuedToUpdateId" list="workOrderMRUList" type="text" class="form-control" capitalize="true"
-                                           [(ngModel)]="domain.queryData.workOrder" [disabled]="viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
+                                           [(ngModel)]="domain.userData.workOrder" [disabled]="viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:5')" >
                                            <datalist id="workOrderMRUList">
                                             <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
@@ -119,7 +119,7 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
                                     <input id='issuedToUpdate7' type="text" class="form-control" capitalize="true"
-                                           [(ngModel)]="domain.queryData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           [(ngModel)]="domain.userData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
                                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
                                     <span (click)="openProgramCodeFindForm()" [hidden]="viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -132,7 +132,7 @@
                         <div class="col-md-4">
                             <label class="wrap-lablel">{{vari[0].CUSTODIAN}}</label>
                             <input id='issuedToUpdate8' type="text" class="form-control" capitalize="true"
-                                   [(ngModel)]="domain.queryData.custodian" readonly name="none" autocomplete="off"
+                                   [(ngModel)]="domain.userData.custodian" readonly name="none" autocomplete="off"
                                    (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                         <div class="col-sm-12">
                             <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
                             <dx-html-editor id='issuedToUpdateHTMLEditor1' #commentsHtmlEditor
-                            [(value)]="domain.queryData.commentsOutText"
+                            [(value)]="domain.userData.commentsOutText"
                             [readOnly]="viewOnly"
                             (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')"
                             ></dx-html-editor>

@@ -2411,6 +2411,111 @@ export const routes: Routes = [
         path: 'failuremodeeffects',
         loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent)
       },
+      // Gage R&R Analysis
+      {
+        path: 'gagerr',
+        loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRR.component').then(m => m.GageRR),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gagerrquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gagerrquery',
+            loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRRQuery/gageRRQuery.component').then(m => m.GageRRQuery)
+          },
+          {
+            path: 'gagerrlist',
+            loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRRList/gageRRList.component').then(m => m.GageRRList)
+          },
+          {
+            path: 'gagerranalysis',
+            loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRRAnalysis/gageRRAnalysis.component').then(m => m.GageRRAnalysis),
+            children: [
+              {
+                path: '',
+                redirectTo: 'gagerrappraiser',
+                pathMatch: 'full'
+              },
+              {
+                path: 'gagerrappraiser',
+                loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRRAnalysis/gageRRAppraiser/gageRRAppraiser.component').then(m => m.GageRRAppraiser)
+              },
+              {
+                path: 'gagerrsummary',
+                loadComponent: () => import('./components/gageAndTool/process/gageRR/gageRRAnalysis/gageRRSummary/gageRRSummary.component').then(m => m.GageRRSummary)
+              }
+            ]
+          }
+        ]
+      },
+      // Issued To Update
+      {
+        path: 'issuedtoupdate',
+        loadComponent: () => import('./components/gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.component').then(m => m.IssuedToUpdate)
+      },
+      // Record Tool Usage
+      {
+        path: 'recordtoolusage',
+        loadComponent: () => import('./components/gageAndTool/process/transactions/recordToolUsage/recordToolUsage.component').then(m => m.RecordToolUsage)
+      },
+      // Check Out Transaction
+      {
+        path: 'gtcheckouttransaction',
+        loadComponent: () => import('./components/gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.component').then(m => m.CheckOutTransactionComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'outbyemployee',
+            pathMatch: 'full'
+          },
+          {
+            path: 'outbyemployee',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkOutTransaction/outByEmployee/outByEmployee.component').then(m => m.OutByEmployeeComponent)
+          },
+          {
+            path: 'outtocustomer',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkOutTransaction/outToCustomer/outToCustomer.component').then(m => m.OutToCustomerComponent)
+          },
+          {
+            path: 'outtosupplier',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkOutTransaction/outToSupplier/outToSupplier.component').then(m => m.OutToSupplierComponent)
+          },
+          {
+            path: 'outtotransfer',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkOutTransaction/outToTransfer/outToTransfer.component').then(m => m.OutToTransferComponent)
+          }
+        ]
+      },
+      // Check In Transaction
+      {
+        path: 'gtcheckintransaction',
+        loadComponent: () => import('./components/gageAndTool/process/transactions/checkInTransaction/checkInTransaction.component').then(m => m.CheckInTransactionComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'transferinbyemployee',
+            pathMatch: 'full'
+          },
+          {
+            path: 'transferinbyemployee',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkInTransaction/byEmployee/byEmployee.component').then(m => m.CheckInTransactionByEmployeeComponent)
+          },
+          {
+            path: 'transferinfromsupplier',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkInTransaction/fromSupplier/fromSupplier.component').then(m => m.CheckInTransactionFromSupplierComponent)
+          },
+          {
+            path: 'transferinfromcustomer',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkInTransaction/fromCustomer/fromCustomer.component').then(m => m.CheckInTransactionFromCustomerComponent)
+          },
+          {
+            path: 'transactionintransferin',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/checkInTransaction/transferIn/transferIn.component').then(m => m.CheckInTransactionTransferInComponent)
+          }
+        ]
+      },
       {
         path: 'gagetool',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)

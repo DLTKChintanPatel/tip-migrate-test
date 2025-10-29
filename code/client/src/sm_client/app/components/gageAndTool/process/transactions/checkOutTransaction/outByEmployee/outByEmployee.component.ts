@@ -37,28 +37,30 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    DxHtmlEditorModule,
-    GridComponent,
-    TipDateFieldComponent,
-    FactoryFindFormComponent,
-    LocationFindFormComponent,
-    ProjectFindFormComponent,
-    ContractFindFormComponent,
-    WorkOrderFindFormComponent,
-    ProgramFindFormComponent,
-    WorkCenterFindFormComponent,
-    TipDownloadFileComponent
-  ],
+        TipTreeListComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        WorkOrderFindFormComponent,
+        ProgramFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipDownloadFileComponent
+    ],
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

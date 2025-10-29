@@ -25,22 +25,25 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'out-to-customer',
     templateUrl: './outToCustomer.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        DxHtmlEditorModule,    TipDateFieldComponent,
-    CustomerFindFormComponent,
-    ContractFindFormComponent,
-    ProgramFindFormComponent,
-  ],
-    
+        TipTreeListComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        TipInfoDrilldownComponent,
+        CustomerFindFormComponent,
+        ContractFindFormComponent,
+        ProgramFindFormComponent
+    ],
 })
 
 export class OutToCustomerComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
