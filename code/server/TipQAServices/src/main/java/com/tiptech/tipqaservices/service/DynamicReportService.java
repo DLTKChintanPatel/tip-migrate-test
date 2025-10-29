@@ -62,11 +62,17 @@ public class DynamicReportService {
             //Get all rows
             Elements rows = table.select("tr");
             ArrayList<String> columnName = new ArrayList<>();
-            int numberOfColumn = rows.get(0).select("th, td").size();
+
+            // Calculate the actual number of columns by considering colspan attributes
+            int numberOfColumn = calculateActualColumnCount(rows);
+
             Elements colGroup = table.select("colGroup");
             Elements columns = null;
             if (colGroup != null && !colGroup.isEmpty()) {
-                 columns = table.select("col");
+                columns = table.select("col");
+                // If col tags exist, use the maximum of col count and calculated column count
+                // to ensure we handle both the defined widths and actual colspan usage
+                numberOfColumn = Math.max(columns.size(), numberOfColumn);
             }
 
             // Adding dummy column names. These will be only used for dynamic column creation. These will not be printed in the report.
@@ -115,6 +121,35 @@ public class DynamicReportService {
             logger.error(e.getMessage(), e);
             return null;
         }
+    }
+
+    /**
+     * Calculate the actual number of columns in the table by considering colspan attributes.
+     * Returns the maximum effective column count across all rows.
+     */
+    private int calculateActualColumnCount(Elements rows) {
+        int maxColumns = 0;
+
+        for (Element row : rows) {
+            Elements cells = row.select("th, td");
+            int rowColumnCount = 0;
+
+            for (Element cell : cells) {
+                int colspan = 1;
+                if (cell.hasAttr("colspan")) {
+                    try {
+                        colspan = Integer.parseInt(cell.attr("colspan"));
+                    } catch (NumberFormatException e) {
+                        colspan = 1;
+                    }
+                }
+                rowColumnCount += colspan;
+            }
+
+            maxColumns = Math.max(maxColumns, rowColumnCount);
+        }
+
+        return maxColumns;
     }
 
     public Pair<List<Double>, Style> getColumnWidthsAndStyle(Elements columns, int numberOfColumns) {
