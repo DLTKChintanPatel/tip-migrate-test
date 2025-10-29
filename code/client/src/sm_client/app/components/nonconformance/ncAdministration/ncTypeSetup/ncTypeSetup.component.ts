@@ -45,6 +45,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.useHistory = false;
@@ -217,10 +218,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                             if ( rowIndex > -1 ) {
                                 this.domain.ncTypeGridResults[rowIndex] = data.ncType;
                             }
-                        } else {
-                            this.domain.ncTypeListGridData.push( data.ncType );
-                            this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
                         }
+                        //Commenting code for issue- 2361649 When adding a new NC Type in a CBU, the record displays as duplicated on the grid.
+                        // else {
+                        //     this.domain.ncTypeListGridData.push( data.ncType );
+                        //     this.domain.currentRecordIndex = this.domain.ncTypeListGridData.length - 1;
+                        // }
                         this.updateNcTypeGridData(params.newNcType);
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
@@ -303,16 +306,13 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
-                    let rowIndex = this.domain.ncTypeListGridData.indexOf( this.domain.ncType );
-                    if ( rowIndex > -1 ) {
-                        this.domain.ncTypeListGridData.splice( rowIndex, 1 );
-                    }
-                    this.domain.ncType = null;
+                    this.domain.ncTypeGridDataSource.removeFromGrid({"typeCode": this.domain.ncType.typeCode, "businessUnit": this.domain.ncType.businessUnit});
                     this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
                 }
             }
         });
     }
+
 
     prevRecord() {
         if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {

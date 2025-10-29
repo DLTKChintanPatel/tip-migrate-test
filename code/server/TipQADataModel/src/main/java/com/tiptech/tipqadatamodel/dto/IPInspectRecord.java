@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -108,17 +109,19 @@ public class IPInspectRecord {
     private String additionalChanges;
     private Long origLotQty;
     private String processCode;
-
     private List<CustomDataDTO> additionalFields;
     private List<String> attachFileNames;
     private String lotResultText;
-
     private String comments;
     private Long auditCommentsMtsn;
     private String projectDesc;
+    private String compositeKey;
+    private Long totalCount;
 
-    public IPInspectRecord () {
-    }
+    @JsonIgnore
+    private List<MemoTextForReportDTO> lotResultContent;
+
+    public IPInspectRecord () {}
 
     public Long getOrigLotQty() {
         return origLotQty;
@@ -767,4 +770,29 @@ public class IPInspectRecord {
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
     }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
+
+    public List<MemoTextForReportDTO> getLotResultContent() {
+        return lotResultContent;
+    }
+
+    public void setLotResultContent(List<MemoTextForReportDTO> lotResultContent) {
+        this.lotResultContent = lotResultContent;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
+
 }

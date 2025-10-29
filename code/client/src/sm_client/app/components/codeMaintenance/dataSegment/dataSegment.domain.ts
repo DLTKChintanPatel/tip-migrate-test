@@ -3,16 +3,17 @@
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import CustomStore from 'devextreme/data/custom_store';
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'
         | 'CREATE_SEGMENT'
-        | 'DELETE_SEGMENT'
+        | 'DELETE_OR_REACTIVATE_SEGMENT'
         | 'LANGUAGE_READY'
         | 'SAVE_DATA'
         | 'SEGMENT_RECORD_CHANGED'
@@ -80,7 +81,7 @@ export interface SfeSpcDataEntryUpdateRequestDTOExtendedType extends Omit<SfeSpc
 @Injectable({
   providedIn: 'root',
 })
-export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
+export class DataSegmentDomain extends PaginatedGridDomain<CustomElementDTOExtendedType, DataSegmentDomainEventTypes> implements DomainInterface {
     accessType                  : string;
     active                      : boolean;
     businessUnit                : string;
@@ -91,11 +92,11 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     customDataCalcGridData      : any[];
     dataSegmentGridData         : CustomElementDTOExtendedType[];
     dataGrid                    : GridComponent;
+    dsListGridCustomStore       : CustomStore;
     deleteDisable               : boolean;
     disableNavigation           : boolean;
     disableReactivate           : boolean;
     elementType                 : string;
-    firstLoad                   : boolean;
     gridSettings                : any;
     label                       : string;
     mapSource                   : any;
@@ -103,12 +104,14 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     menuAccessKey               : string;
     newRecord                   : boolean;
     originalGridData            : CustomElementDTOExtendedType[]; //TempEmptyModel[];
+    queryParams                 : any[];
     recordAssetGroupsGridData   : any[];
     recordEdited                : boolean;
     retrievalMethods            : any;
     saveDataDisable             : boolean;
     usingChildren               : boolean;
     viewOnly                    : boolean;
+    private readonly ROW_KEY = 'guiElementsPk';
 
     constructor () {
         super();
@@ -131,6 +134,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
         this.mapSource = [];
         this.memoMap = new Map();
         this.originalGridData = [];
+        this.queryParams = [];
         this.retrievalMethods = [
             { "method": "Entry" },
             { "method": "Formula" },
@@ -139,6 +143,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
             { "method": "Text" }
         ];
         this.clearFlags();
+        this.initGridStateInfo();
     }
     clearFlags() {
         this.recordEdited = false;
@@ -217,5 +222,9 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
 
     isRecordEdited() {
         return this.recordEdited;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.ROW_KEY);
     }
 }

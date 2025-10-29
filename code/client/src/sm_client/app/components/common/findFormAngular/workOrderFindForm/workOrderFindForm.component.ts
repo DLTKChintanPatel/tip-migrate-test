@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,13 +14,16 @@ import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.
 import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-work-order-find-form',
   templateUrl: './workOrderFindForm.html'
 })
 
-export class WorkOrderFindFormComponent implements OnInit {
+export class WorkOrderFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Input() associatedWorkOrders?: string[]; // for filtering out the work orders that already exists in the parent component
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
@@ -54,6 +57,11 @@ export class WorkOrderFindFormComponent implements OnInit {
     lastRowCLickedId?: any;
     toggleBtn?: string;
     allOpenStatusSelected?: boolean;
+    woFindFormCustomStore: CustomStore;
+    isExporting: boolean = false;
+    private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
+    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -69,19 +77,32 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.getWorkOrderTypeList();
 	}
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'workOrderFindFormGridContainer';
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickWorkOrderOkFunction.bind(this)),
-            "gridData":         []
+            "gridConfig":       this.getGridConfig(gridContainer),
+            "gridData":         this.woFindFormCustomStore
         }
     }
+
+     getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
+            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
+                this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
+                          
+            return gridConfig;
+    }
+    prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+            return {
+                "isListGrid": false,
+                "dataSource": this.woFindFormCustomStore,
+                "gridContainer": gridContainer,
+            } as TipGridConfigPreparationParams;
+        }
 
     getGridColumns() {
         // Add grid columns here
@@ -142,11 +163,12 @@ export class WorkOrderFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'schCompleteDate',
+                dataType:  'date',
                 caption:   this.lang.DATE_COMPLETE_SCHED
             },
             {
                 alignment: 'center',
-                dataField: 'templateRouteCodeUsed',
+                dataField: 'templateRouterCodeUsed',
                 caption:   this.lang.ROUTE_TEMPLATE
             },
             {
@@ -250,6 +272,15 @@ export class WorkOrderFindFormComponent implements OnInit {
         if ( this.findFormData.partNumber ) {
             this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
+
+        const params = this.getFindWorkOrderQueryParams();
+        this.gridInfo.gridData = this.getCustomStoreForPartNumberQuery(params);
+        this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        this.findFormComponent.preserveSelection = false;
+        this.findFormComponent.navigateToListTab();
+      
+    }
+    getFindWorkOrderQueryParams() {
         let params : SfeFindWorkOrderListRequestDTO = {
             workOrder:                 this.findFormData.workOrder,
             partNumber:                this.findFormData.partNumber,
@@ -272,7 +303,7 @@ export class WorkOrderFindFormComponent implements OnInit {
             woPriority:                this.findFormData.woPriority,
             woOffset:                  this.findFormData.woOffset,
             workSupervisor:            this.findFormData.workSupervisor,
-            templateRouteCodeUsed:     this.findFormData.templateRouteCodeUsed,
+            templateRouteCodeUsed:     this.findFormData.templateRouterCodeUsed,
             templateRouteRevUsed:      this.findFormData.templateRouteRevUsed,
             routeType:                 this.findFormData.routeType,
             traceMethod:               this.traceMethod,
@@ -291,45 +322,68 @@ export class WorkOrderFindFormComponent implements OnInit {
             parametersNeedToBeChecked: this.findFormData.parametersNeedToBeChecked ? this.findFormData.parametersNeedToBeChecked : [],
             fromScreen:                this.fromScreen,
             routeNumber:               this.findFormData.routeNumber,
-            supplierSiteCodeMap:       this.userData.supplierSiteCodeMap
+            supplierSiteCodeMap:       this.userData.supplierSiteCodeMap,
+            exportingData:             this.isExporting
         };
-        this.angularDataService.findWorkOrderList( params ).subscribe( data => {
+
+        return params;
+    }
+
+    getCustomStoreForPartNumberQuery (params: SfeFindWorkOrderListRequestDTO): CustomStore {
+            const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.FIND_FORM_GRID_ROW_KEY, params, (params) => this.performWorkOrderQuery(params));
+            return customStore;
+    }
+
+
+    performWorkOrderQuery(params: SfeFindWorkOrderListRequestDTO) {
+        // The filter handling is already done by the GridHelper.replaceFilterSelectors method
+        // which is called from the extractValidLoadOptionsAsPlainObject method in grid.component.ts
+        // This automatically handles date filters correctly
+        
+        return firstValueFrom(this.angularDataService.getWorkOrderListWithPagination( params )).then(( data => {
             if ( data?.message ) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 if (data.messageType == "INFO") {
-                    this.gridInfo.gridData = data.list;
-                    this.findFormComponent.navigateToListTab();
-                    if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
-                        this.isOKDisabled = true;
-                    } else {
-                        this.isOKDisabled = false;
-                    }
+                   // this.gridInfo.gridData = data.list;
+                    return Promise.resolve({
+                        "data":       data.list,
+                        "totalCount": data.totalCount
+                    });
+                    
                 }
             } else {
-                this.gridInfo.gridData = data.list;
-                if(this.associatedWorkOrders && this.associatedWorkOrders.length>0){
-                    /**
-                     * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
-                     * from the query data list,
-                     * if associatedWorkOrders is passed from the parent
-                     */
-                    let tempList = this.gridInfo.gridData.filter(data=>
-                        this.associatedWorkOrders.every(wo=>data.workOrder!=wo));
-                    this.gridInfo.gridData = tempList;
-                }
-                this.findFormComponent.navigateToListTab();
-                if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
-                    this.isOKDisabled = true;
-                } else {
-                    this.isOKDisabled = false;
-                }
+               // this.gridInfo.gridData = data.list;
+                // if(data.list && data.list.length > 0 && this.associatedWorkOrders && this.associatedWorkOrders.length > 0){
+                //     /**
+                //      * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
+                //      * from the query data list,
+                //      * if associatedWorkOrders is passed from the parent
+                //      */
+                //     let tempList = data.list.filter(item =>
+                //         this.associatedWorkOrders.every(wo => item.workOrder != wo));
+                //     data.list = tempList;
+                // }
+                
+                return Promise.resolve({
+                    "data":       data.list,
+                    "totalCount": data.totalCount
+                });
             }
-        } );
+        } )).catch(err => {
+            this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+        });
+
     }
+    
 
     clickWorkOrderOkFunction() {
         let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
+        this.findFormComponent.hideFindForm();
         if (this.context === 'child') {
             this.onChildOkClicked.emit(selectedRecord);
         } else if (this.context === 'parent') {
@@ -341,18 +395,17 @@ export class WorkOrderFindFormComponent implements OnInit {
                 this.onOkClicked.emit(selectedRecord);
             }
         }
-        
-        this.findFormComponent.hideFindForm();
     }
 
     workOrderGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
+
     }
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
+       // this.gridInfo.gridData = [];
     }
 
     checkBoxToggled(event: any): void {
@@ -361,7 +414,7 @@ export class WorkOrderFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any, findFormParams?: any) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.setup(forcedPartNumber, traceMethod);
         this.context = context;
@@ -409,11 +462,11 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.findFormData.contract = data[0].contract;
         this.findFormData.project = data[0].project;
         this.findFormData.priority = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     projectFindFormClickCancel(data) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openContractFindForm() {
@@ -425,11 +478,11 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.findFormData.contract = data[0].contract;
         this.findFormData.project = data[0].project;
         this.findFormData.priority = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     contractFindFormGridClickCancel(data) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     selectAllOpenStatus() {
@@ -478,9 +531,12 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.clearFields();
     }
 
+   
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
+    
+    
 }
 
 // Used for getWorkOrderTypeList()
@@ -514,7 +570,7 @@ type FindFormDataType = {
     woPriority?: number;
     woOffset?: number;
     workSupervisor?: string;
-    templateRouteCodeUsed?: string;
+    templateRouterCodeUsed?: string;
     templateRouteRevUsed?: number;
     routeType?: string;
     traceMethod?: string;

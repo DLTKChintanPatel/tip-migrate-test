@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -25,8 +26,8 @@ import java.util.List;
  */
 public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private long gtsn;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date startDate;
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
@@ -58,24 +59,20 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     private String calStatus;
     private long ncsn;
     private String toolNum;
-    
     private Long frequency;
     private String frequencyType;
     private String toolStatus;
     private String locationCode;
-    
     private GtMaster gtMasterRec;
     private List<GtStatus> statusList;
-
     private boolean critResultDescValidFailed;
     private List<String> critResultDescFailedCriteriaList;
-
     private String inspectorRemarksText;
 
-    public GtProcCalibResultsResponseDTO() {
-    }
-    
-    
+    @JsonIgnore
+    private List<MemoTextForReportDTO> inspectorRemarksContent;
+
+    public GtProcCalibResultsResponseDTO() {}
 
     public GtProcCalibResultsResponseDTO(Object element[]) {
         this.frequency = element[0] != null ? ((Number)element[0]).longValue() : null;
@@ -369,6 +366,14 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
 
     public void setInspectorRemarksText(String inspectorRemarksText) {
         this.inspectorRemarksText = inspectorRemarksText;
+    }
+
+    public List<MemoTextForReportDTO> getInspectorRemarksContent() {
+        return inspectorRemarksContent;
+    }
+
+    public void setInspectorRemarksContent(List<MemoTextForReportDTO> inspectorRemarksContent) {
+        this.inspectorRemarksContent = inspectorRemarksContent;
     }
 
     @Override

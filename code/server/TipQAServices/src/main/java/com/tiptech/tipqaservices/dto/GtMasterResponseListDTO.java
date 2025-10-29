@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class GtMasterResponseListDTO extends BaseDTO{
     private List<GtMasterResponseDTO> gtMasterResponseList;
+    private long totalCount;
     
     public GtMasterResponseListDTO() {
     }
@@ -32,6 +33,12 @@ public class GtMasterResponseListDTO extends BaseDTO{
     public void setGtMasterResponseList(List<GtMasterResponseDTO> gtMasterResponseList) {
         this.gtMasterResponseList = gtMasterResponseList;
     }
-    
-    
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

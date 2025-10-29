@@ -23,7 +23,7 @@ import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaReco
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
-                                              |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
+                                              |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED" | "RI_MAINTENANCE_RECORD_SAVED";
 
             
            
@@ -53,6 +53,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     suffixFocusId:string;
     uiLayout:any;
     isDateDetailTabEdited:boolean;
+    customElementData:any;
     initiationCriteria:boolean;
     previewCriteria:boolean;
     firstRICriteriaLoad:boolean;
@@ -122,6 +123,8 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     currentTraceableCodesGridResults:RiTransact[];
     riMaintenanceTraceableCodesListData:RiTransact[];
     currentTraceableCodesIndex : number;
+
+    isRecordSaving: boolean = false;
     constructor() {
         super();
         this.isScreenReadOnly = true;
@@ -129,6 +132,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
         this.riPwAdmin = {};
         this.allowViewEditInspections = false;
         this.gridSettings = {};
+        this.customElementData = {};
 
         // Query Check boxes
         this.queryCheckBoxData = {};

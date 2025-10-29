@@ -80,9 +80,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
-    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element);
-    }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
@@ -177,7 +174,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.ncRecordChangedEvent();
         });
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
@@ -271,9 +268,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
+        this.activate();
         setTimeout(() => {
             this.dataLoading = false;
         }, 250);
@@ -639,9 +634,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     enableDisableFields(): void {
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly());
+        this.lookUpUIElementById.get("physicalQty").isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser);
         if (this.ncRecord) {
-            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm) {
+            if (this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm && !this.domain.readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.ncRecord)) {
                 this.domain.setProcessEnabled(true);
             } else {
                 this.domain.setProcessEnabled(false);
@@ -1238,8 +1233,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 } else if (this.userData.restrictSupplier) {
                     if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess || !this.screenPerm || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true
-                                || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC || !this.domain.relatedNcTypeAllowsEdit)) {
+                        if (!this.domain.userHasEditAccess || !this.screenPerm ||
+                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1534,6 +1530,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     insertNcSerialCls(moveData: NcSerialClosure[]): void {
+        // Temporarily update physical quantity with new items before validation
+        for (let i = 0; i < moveData.length; i++) {
+            this.ncLineItem.physicalQty += moveData[i].quantity;
+        }
+        
+        // Use existing validation method and show error message if validation fails
+        if (this.isPhysicalQtyGreaterThanNcQty()) {
+            let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            
+            // Revert the physical quantity changes since validation failed
+            for (let i = 0; i < moveData.length; i++) {
+                this.ncLineItem.physicalQty -= moveData[i].quantity;
+            }
+            return;
+        }
+
         let ncSerialClsList = [];
         for (var i = 0; i < moveData.length; i++) {
             let element: NcSerialCls = {
@@ -2163,6 +2176,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.populateDropDownDataForNcCustInterface(additionalParams);
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_4) {
+                additionalParams.modalWidth = "1600px";
             }
             this.openNcPopup(popupVal, !this.isPopupEditable(), this.ncRecord, this.ncType?.frcCmpltClsPop == 'T' , this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

@@ -29,7 +29,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
                     <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" 
                     [disabled]="domain.screenIsViewOnly || specificInstructionRecord.businessUnit != userData.businessUnit"
-                    (ngModelChange)="domain.dataModified()" [(ngModel)]="specificInstructionRecord.specInstOrder" class="form-control" name="specInstOrder"
+                    (ngModelChange)="dataModified()" [(ngModel)]="specificInstructionRecord.specInstOrder" class="form-control" name="specInstOrder"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:3')" >
                 </div>
             </div>

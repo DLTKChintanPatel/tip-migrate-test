@@ -38,7 +38,11 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.getExpiredSkillSearchListGridConfig()
+        
+    }
+
+    ngAfterViewInit(): void {
+        this.getExpiredSkillSearchListGridConfig();
     }
 
     initialize(skillLevel, description, businessUnit) {
@@ -171,8 +175,8 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
     }
 
     expiredSkillSearchFormGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     expiredSkillSearchGridClickCancel() {
@@ -190,7 +194,7 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
     }
 
     openExpiredSkillSearchForm(skillLevel?: string, description?: string, businessUnit?: string, selectionModeMultiple?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.initialize(skillLevel, description, businessUnit);
         this.updateHeader(0);
         if ( selectionModeMultiple ) {

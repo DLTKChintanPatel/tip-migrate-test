@@ -114,6 +114,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     rowIndexForTaskCodeFindForm: any;
     taskPlanGridDataCopy: ApqTaskPlanDTO[];  
     isGridRowForceSelected: boolean;
+    islastSelectedTypeOpen: boolean;
+    editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
     zoomDataSource: any = {
@@ -211,7 +213,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         this.taskDescriptionComment = {
             "id":            "taTask",
-            "isReadOnly":    this.isScreenViewOnly,
+            "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this.zoomDataSource,
             "bindValue":     "taskDescText",
             "ngChangeEvent": this.updateTaskDescriptionText.bind(this)
@@ -219,7 +221,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         this.taskResultsComment = {
             "id":            "taFollow",
-            "isReadOnly":    this.isScreenViewOnly,
+            "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this.zoomResultDataSource,
             "bindValue":     "taskResultsText",
             "ngChangeEvent": this.updateTaskResultsText.bind(this)
@@ -296,6 +298,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
             let currentRow = e.component.getRowIndexByKey( e.key );
             $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
             if ( this.selectedApqTaskPlanRowIndex !== currentRow ) {
@@ -328,6 +334,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+                e,
+                (row) => this.isTaskCompleted(row),
+                this.islastSelectedTypeOpen,
+            );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
@@ -367,9 +378,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             $(e.rowElement).addClass( 'myRow' ).data( 'keyValue', e.key );
         };
 
-        gridConfig.onCellClick = (e) => {
-            if (e.data) {
-                $log.info( 'onCellClick', e );
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
                 if (this.domain.apqData.apqType.editTaskPlanDateComplete == 'T') {
                     e.component.columnOption("dateCompleted", "allowEditing", true);
                     e.component.columnOption("completedBy", "allowEditing", true);
@@ -377,6 +387,21 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     e.component.columnOption("dateCompleted", "allowEditing", false);
                     e.component.columnOption("completedBy", "allowEditing", false);
                 }
+                this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+                let currentSelectedRows: ApqTaskPlanDTO[] = GridHelper.getSelectedRowsData<ApqTaskPlanDTO>(this.apqTaskPlanGrid);
+                GridHelper.disableCheckboxes(
+                    e,
+                    currentSelectedRows,
+                    (row) => this.isTaskCompleted(row)
+                );
+            }
+        }
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data) {
+                $log.info( 'onCellClick', e );
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes( [e.rowIndex] );
                 }
@@ -757,7 +782,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        editorConfig.readOnly = this.isScreenViewOnly;
+        editorConfig.readOnly = this.isSelectedTaskViewOnly();
         
         setHtmlConfigToComponent(this.taskDescriptionComponent, editorConfig);
     }
@@ -788,7 +813,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        editorConfig.readOnly = this.isScreenViewOnly;
+        editorConfig.readOnly = this.isSelectedTaskViewOnly();
         
         setHtmlConfigToComponent(this.taskResultComponent, editorConfig);
     }
@@ -808,7 +833,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     // Attachment Bars Section
     initAttachmentBars() {
         this.taskDescriptionAttachSettings = {
-            "isViewOnly":          (this.isScreenViewOnly) ? true : false,
+            "isViewOnly":          this.isSelectedTaskViewOnly(),
             "moduleType":          "APQ",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -820,7 +845,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
 
         this.taskResultsAttachSettings = {
-            "isViewOnly":          (this.isScreenViewOnly) ? true : false,
+            "isViewOnly":          this.isSelectedTaskViewOnly(),
             "moduleType":          "APQ",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1641,6 +1666,37 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.isModified = true;
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApqRecord(this.apqRecord.apqsn);
+        }
+    }
+
+    deleteDisable(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForMultiple(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+    }
+  
+    isTaskViewOnly(row: ApqTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskViewOnly(row, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+    }
+  
+    isSelectedTaskViewOnly(): boolean {
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        this.syncTaskCommentsAndAttachmentsEditability(isViewOnly);
+        return isViewOnly;
+    }
+  
+    isTaskEditable(row: ApqTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, !this.isScreenReadOnly() && row && row.isHeader !== 'T', (row) => this.isTaskCompleted(row));
+    }
+  
+    isTaskCompleted(row: ApqTaskPlanDTO): boolean {
+        return row?.taskComplete === 'T';
+    }
+
+    syncTaskCommentsAndAttachmentsEditability(isReadOnly: boolean) {
+        if(this.zoomDataSource && this.zoomResultDataSource && this.taskDescriptionAttachSettings && this.taskResultsAttachSettings) {
+            this.zoomDataSource.readOnly = isReadOnly;
+            this.zoomResultDataSource.readOnly = isReadOnly;
+            this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
+            this.taskResultsAttachSettings.isViewOnly= isReadOnly;
         }
     }
 }

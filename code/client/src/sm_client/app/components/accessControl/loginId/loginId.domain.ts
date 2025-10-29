@@ -13,17 +13,27 @@ import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/d
 import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
 import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
-type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
+const KEY_NAME = 'compositeKey';
+
+export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                      "REFRESH_SECURITY_GROUP_DATA" |
                      "LOGIN_ID_RECORD_CHANGED" |
                       "CANCEL_EDIT_MODE" |
+                      "RECORD_CHANGED_OR_SAVED_OR_CANCELED" |
+                      "RELOAD_LOGIN_ID_LIST" |
                       "MODIFY_PASSWORD" ;
 
+type HeaderDataType = {
+    loginid?: string,
+    personelId?: string,
+}
 @Injectable({
     providedIn: 'root'
 })
-export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implements DomainInterface {
+export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent> implements DomainInterface {
     
 
     acPwAdmin: AcPwadmin;
@@ -76,11 +86,24 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     newProjectAccessList: ProjectAccessLoginIdDTO[];
     currentSelectedProgramCodeAccessRecord: ProgramCodeAccessLoginIdDTO;
     userData: any;
-
+    dataGrid: GridComponent;
+    dataChanged: boolean;
+    headerData: HeaderDataType;
+    recordCreationInProcess: boolean;
+    
     constructor() {
         super();
         this.userData = {};
         this.clear();
+        this.headerData = {};
+        this.recordCreationInProcess = false;
+    }
+    initGridStateInfo() {
+        this.resetGridStateInfo(KEY_NAME);
+    }
+
+    getKeyName(): string {
+        return KEY_NAME;
     }
 
     onBusinessUnitUpdated(userData: any): void {
@@ -96,11 +119,12 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
     }
     
     clear () {
-        // AP.set( this, {} );
         this.acPwAdmin = null;
         this.savedQuery = null;
         this.gridRefreshClicked = false;
         this.clearNonSetupAttributes();
+        this.initGridStateInfo();
+        this.dataChanged = false
     }
 
     clearNonSetupAttributes() {
@@ -152,6 +176,13 @@ export class LoginIdDomain extends EventQueueService<loginIdEvent, any> implemen
         } else {
             return null;
         }
+    }
+    getCurrentSelectedRecord(): LoginIdDTO {
+         return this.currentSelectedLoginIdRecord;
+     }
+    setCurrentSelectedRecord(currentSelectedRecord: LoginIdDTO) {
+        this.currentSelectedLoginIdRecord = currentSelectedRecord;
+        this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
     }
 
 }

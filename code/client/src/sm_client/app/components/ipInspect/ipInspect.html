@@ -8,8 +8,7 @@
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vari[0].INSPECTION_SEQUENCE_NUMBER}}: &nbsp; {{domain.ipSelectRow?.ipsn}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">
-                {{vari[0].STATUS}}: &nbsp; {{ domain.inspectDetails?.ipRec?.inspStatus ?  domain.ipStatus.get(domain.inspectDetails.ipRec.inspStatus)
-                 : domain.ipStatus.get(domain.ipSelectRow?.inspStatus)}}
+                {{vari[0].STATUS}}: &nbsp; {{getStatus()}}
             </div>
 
             <div class="pull-right">
@@ -26,18 +25,15 @@
                 </button>
                 <button id='ipInspectButton3' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" *ngIf="!(domain.lockedSn == 0 && !domain.lockedByOther)"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='ipInspectButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" *ngIf="!(domain.lockedSn != 0 || domain.lockedByOther)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button id='ipInspectButton5' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="firstIP()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button id='ipInspectButton6' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP() || !noSaveCancel()" (click)="prevIP()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button id='ipInspectButton7' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="nextIP()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button id='ipInspectButton8' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP() || !noSaveCancel()" (click)="lastIP()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
+                
+                <tip-nav-bar 
+                    *ngIf = "!hidden()"
+                    [lang]= "vari[0]"
+                    [currentGridState] = "domain.gridStateInfo"
+                    [allowPrevious] = "allowPrevIP() && noSaveCancel()"
+                    [allowNext] = "allowNextIP() && noSaveCancel"
+                    (onNavigation) = "navigationClicked($event)"
+                ></tip-nav-bar>
                 <button id='ipInspectButton9' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditIP() || !noSaveCancel()" 
                     (click)="domain.isShopFloorIP ? ipCreateSfeClockOnCheck() : createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
@@ -627,34 +623,34 @@
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
-                            <div class="row" style="margin-bottom:10px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='ipInspect7' type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
                                          value="selectedCurIp"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION, 'PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:16')" />
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
+                                    <label>{{vari[0].PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:10px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='ipInspect8' type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
-                                        (ngModelChange)="printAll()" value="listOfAllIp"
-                                        (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
-                                    <label>{{vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                    <input id='ipInspect10' type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp" name="reportOption"
+                                        (focus)="helpModalListener(vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
+                                    <label>{{vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:10px">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <input id='ipInspect9' type="radio" [(ngModel)]="processReport.reportOption" value="allIpInCq" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:18')" />
                                     <label>{{vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
-                            <div class="row" style="margin-bottom:10px">
+                            <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='ipInspect10' type="radio" [(ngModel)]="processReport.reportOption" value="selectedIp" name="reportOption"
-                                        (focus)="helpModalListener(vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS, 'PRINT_SELECTED_IN_PROCESS_INSPECTIONS', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:19')" />
-                                    <label>{{vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
+                                    <input id='ipInspect8' type="radio" [(ngModel)]="processReport.reportOption" name="reportOption"
+                                        (ngModelChange)="printAll()" value="listOfAllIp"
+                                        (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY, 'PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:17')" />
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                         </fieldset>

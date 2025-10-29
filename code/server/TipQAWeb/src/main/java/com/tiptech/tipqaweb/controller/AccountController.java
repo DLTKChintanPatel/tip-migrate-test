@@ -95,6 +95,28 @@ public class AccountController {
         return response;
     }
 
+    @RequestMapping(value = "/getloginiListdqueryresult", method = RequestMethod.PUT)
+    public LoginIdQueryResponseDTO getLoginIdListQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
+        LoginIdQueryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        try {
+            String[] menuAccessMapValues = {"ACfrmLoginIdSetup318", "IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmSfeProcess822"};
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdListQueryResult(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdQueryResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/getLoginIdSupplierAccess", method = RequestMethod.PUT)
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(@RequestBody BaseLoginIdRequestDTO request) {
         LoginIdSupplierAccessResponseDTO response = null;

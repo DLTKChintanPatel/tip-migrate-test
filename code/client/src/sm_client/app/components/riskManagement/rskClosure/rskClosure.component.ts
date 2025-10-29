@@ -84,7 +84,6 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
-            this.subscribeForRecordLockNotification();
             this.initializeRskClosureFields();
         });
 
@@ -149,6 +148,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
         });
     }
 
@@ -364,7 +364,6 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                 if(data && data.rskData) {
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
-                this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {

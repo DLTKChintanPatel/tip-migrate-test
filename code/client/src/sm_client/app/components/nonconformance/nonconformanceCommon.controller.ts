@@ -18,7 +18,7 @@ import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -37,10 +37,7 @@ import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { NcSQMListDTO } from "../../common/dataservice/dto/ncSQMListDTO.model";
-import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { DataSegmentFindFormEvent, DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { NcTypeSetupDomain } from "./ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import { NcTypeTaskPlanTemplate } from "../../common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
@@ -53,7 +50,6 @@ import { NcTaskPlanDTO } from "../../common/dataservice/dto/ncTaskPlanDTO.model"
 import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
 import { NclineD } from "../../common/dataservice/domain/nclineD.model";
@@ -75,7 +71,6 @@ import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import { NcTypeRecResponseDTO } from "../../common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -267,23 +262,25 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getPwAdmin(): Promise<boolean> {
-        if (this.objectIsEmpty(this.domain.getPwAdmin())) {
-            let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-
-            return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
-                .then(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setPwAdmin(data.ncPwAdmin);
-                        this.getCAPwAdmin();
-                    }
-                    return true;
-                });
+        if (!objectIsEmpty(this.domain.getPwAdmin())) {
+            return Promise.resolve(true);
         }
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
+            .then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.setPwAdmin(data.ncPwAdmin);
+                    this.getCAPwAdmin();
+                }
+                return true;
+            });
+        
     }
 
     getCAPwAdmin(): void {
@@ -1197,8 +1194,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                            case 'receiverInterface':
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -1237,6 +1236,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                                             value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                         }
                                     }
+                                } else if(value.attachmentSettings) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -1254,6 +1255,14 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }
@@ -1451,41 +1460,6 @@ export class NonconformanceCommonController extends BaseComponentController {
                         }
                     }
                 }
-            }
-        }
-    }
-
-    ncTypeSelectOkClick(selectedRows: NcTypeRecResponseDTO[]): void {
-        let pass = true;
-
-        if (!listNullOrEmpty(selectedRows)) {
-            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
-                this.unlockNc(this.domain.getNcData().ncsn);
-            }
-            let ncType: NcTypeExtDTO = selectedRows[0];
-            this.domain.setSelectedListRow(null);
-            this.domain.clearSelectedData();
-
-            this.domain.isNcCreating = true;
-            this.domain.isNcCreateInit = true;
-            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
-                $('#ncDisposition').hide();
-            }
-
-            // WR-II-35481-0174.04, WR-II-35481-0174.05
-            if (this.domain.isShopFloorNc) {
-                if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
-                    pass = false;
-                    this.domain.isNcCreating = false;
-                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }
-            if (pass) {
-                this.domain.setNcType(ncType);
-                this.domain.ncTypeObject = ncType;
-                this.clearSelectedLetterAndLine();
-                this.navigateToIdentification(null, true);
             }
         }
     }
@@ -2368,9 +2342,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             "modLinkSn":            this.ncRecord.ncsn,
             "originatingWorkOrder": this.ncRecord.workOrder,
             "ncEndItemSn":          this.ncRecord.ncEndItemSn,
-            "ncLotQty":             this.ncLineItem.lineQty,
-            "ncQtyInsp":            this.ncLineItem.lineQty,
-            "ncQtyNc":              this.ncLineItem.lineQty,
+            // Bug 2332697: When serial number (dispPnSn) is provided from parent NC disposition,
+            // set quantity to 1 since we're tracking a single serialized item.
+            // This matches the serial allocation count and prevents quantity mismatch.
+            "ncLotQty":             !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
+            "ncQtyInsp":            !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
+            "ncQtyNc":              !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
         };
         this.ncData.ncRecord = newNcRecord;
         this.ncData.serialMaster = [];
@@ -2378,9 +2355,27 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.ncData.ncPn = this.ncLineItem.dispPn;
             this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
         }
-        if (this.ncLineItem.dispPnSn) {
+        // Bug 2332697: Only copy serial number if it has a valid non-empty value
+        if (!isNullOrEmptyString(this.ncLineItem.dispPnSn)) {
             this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
             this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+
+            // Add serial number to serialMaster array for automatic allocation (Bug 2332697)
+            // This prevents the traceability prompt from appearing on child NC by pre-populating
+            // the serial number in the traceability system
+            let serialMasterElement = {
+                "businessUnit":              this.userData.businessUnit,
+                "transactSn":                0,
+                "serialNumber":              this.ncLineItem.dispPnSn,
+                "dateCode":                  null,
+                "heatCode":                  null,
+                "lotCode":                   null,
+                "quantity":                  1,
+                "modLinkTransactSn":         null,
+                "modLinkFrom":               null,
+                "isSerialNumberTraceable":   true
+            };
+            this.ncData.serialMaster.push(serialMasterElement);
         }
         this.loadPartNumberDetailsForChildNc(this.ncData.ncRecord).then(() => {
             this.domain.setNcData(this.ncData);
@@ -2418,31 +2413,55 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.doFocus();
     }
 
-    getChildNc(): void {
-        if (!this.ncLineItem.childNc && this.ncLineItem.childDocNcsn) {
-            let params: NonconformanceGetRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.ncLineItem.businessUnit,
-                "ncsn":         this.ncLineItem.childDocNcsn
-            };
-            this.nonconformanceService.getNcRecord(params).subscribe(data => {
-                if (data.message) {
-                    let message = this.getVariMessage(data.message);
-                    
-            this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                    this.warningClickOk();
-                } 
-            });
-                } else {
-                    this.ncLineItem.childNc = data.ncRecord;
-                    this.updateUiElementDataSource();
-                }
-            });
+    getChildNc(): Promise<void> {
+        if (this.ncLineItem.childNc || !this.ncLineItem.childDocNcsn) {
+            return Promise.resolve();
         }
+        let params: NonconformanceGetRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncLineItem.childDocNcsn
+        };
+        return firstValueFrom(this.nonconformanceService.getNcRecord(params)).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    this.warningClickOk();
+                });
+            } else {
+                this.ncLineItem.childNc = data.ncRecord;
+                this.updateUiElementDataSource();
+            }
+        });
     }
 
     updateUiElementDataSource(): void {
         uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
+        this.domain.readOnlyForSupplierRestrictedUser = false;
+        return new Promise((resolve, reject) => {
+            if (this.domain.ncData.ncRecord && this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.domain.ncData.ncRecord.ncSupplier, this.domain.ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.domain.ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                    if (!isValid) {
+                        this.domain.readOnlyForSupplierRestrictedUser = true;
+                    }
+                    resolve();
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+
+    ncRecordChangedEvent(): void {
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+    }
+
+    isPopupRequiredIdn(): boolean{
+        return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
     }
 }

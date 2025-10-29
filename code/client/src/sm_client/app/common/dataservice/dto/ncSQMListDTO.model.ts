@@ -87,4 +87,5 @@ export class NcSQMListDTO {
     lockedBy?: string;
     appliesToMassProcess?: string;
     appliesToMassReverse?: string;
+    compositeKey?: string;
 }

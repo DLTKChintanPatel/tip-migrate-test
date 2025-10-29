@@ -558,16 +558,17 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
 				this.caData.caResults = data.caRecord;
-				this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
-				this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-				if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
-					this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
-				} else {
-					this.domain.canLoadFollowUpCommentData = true;
-					this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', params);
-				}
+				this.setCurrentRecord( this.caData.caResults, true).then(response => {
+					if(response) {
+						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
+							this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+						} else {
+							this.domain.canLoadFollowUpCommentData = true;
+							this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', params);
+						}
+					}
+				});
 			}
 		});
 	}
@@ -696,8 +697,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
 							this.ApprUserName = this.userData.loginId;
 							this.showMarkAsApprovedMessage(markAsApprovalMsg);
-						} else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-							if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
 								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -714,10 +714,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								super.unlockCa(this.caRecord.casn);
 								window.open("../saml/login", '_blank');
 								showModal('#newuserDetectMessage');
-							} else {
-								this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-								this.showCaApprovalsWarning(this.warningMessage);
-							}
 						} else {
 							this.changeApprovalType = "APR";
 							showModal('#changeApprovalModel');
@@ -750,8 +746,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							let markAsRejectMsg = this.vari[0].MARK_LINE_AS_REJECT;
 							markAsRejectMsg = markAsRejectMsg.replace("%1%", this.selectedRowData.presp);
 							this.showMarkAsRejectMessage(markAsRejectMsg);
-						} else if (window.localStorage.getItem('ssoapproverlogin') == "true") {
-							if (this.userData.setupObj && this.userData.setupObj.suppressSsoApproval != 'T') {
+						} else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
 								window.localStorage.setItem('moduleSn', this.caRecord.casn.toString());
 								window.localStorage.setItem('caType', this.caType.type);
 								window.localStorage.setItem('businessUnit', this.userData.businessUnit);
@@ -767,10 +762,6 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 								window.open("../saml/login", '_blank');
 								showModal('#newuserDetectMessage');
-							} else {
-								this.warningMessage = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
-								this.showCaApprovalsWarning(this.warningMessage);
-							}
 						} else {
 							this.changeApprovalType = "REJ";
 							showModal('#changeApprovalModel');
@@ -783,7 +774,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     changeAppr(): void {
         if ( !this.ApprUserName && !this.ApprPassword ) {
 			hideModal('#changeApprovalModel');
-            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
 			this.showCaApprovalsWarning(this.warningMessage);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
@@ -814,8 +805,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
                             }
                         } else {
+                            hideModal('#changeApprovalModel');
+                            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
+							this.showCaApprovalsWarning(this.warningMessage);
                             this.apprModelClear();
-                            showModal('#changeApprovalModel');
                         }
                     }
                 } );
@@ -1150,9 +1143,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	getHistory() {
-		if (this.domain.selectedListRow) {
+		if (this.domain.caData?.caResults) {
 			let params = {
-				"casn": this.domain.selectedListRow.casn,
+				"casn": this.domain.caData.caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caApprovalsService.getCorrectHistList(params).subscribe(data => {

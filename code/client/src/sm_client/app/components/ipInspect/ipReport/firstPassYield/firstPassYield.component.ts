@@ -6,6 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -80,6 +81,7 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   }
 
   runReport() {
+    fillUpFromToDatesIfNull(this.params, "fromDate", "toDate");
     if ( this.params && this.params.fromDate && this.params.toDate ) {
         if (!this.isValid(this.params)) {
             this.tipSharedService.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);

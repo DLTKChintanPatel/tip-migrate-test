@@ -20,4 +20,5 @@ export interface RiSkipLotRequestDTO extends RequestDTO {
     skipUsingSourceInspection?: boolean;
     skipUsingCertifiedSupPart?: boolean;
     sourceInspectionUsed?: string;
+    userAcceptedWarnings?: string[];
 }

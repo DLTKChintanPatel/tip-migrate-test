@@ -2,9 +2,12 @@ package com.tiptech.cleandbtool.repositories;
 
 import com.tiptech.cleandbtool.controllers.LogDetailForPartNumberCleanup;
 import com.tiptech.cleandbtool.dto.ConnectionSettings;
+import com.tiptech.cleandbtool.dto.SqlValidationResult;
+import com.tiptech.cleandbtool.dto.ValidationResult;
 import com.tiptech.cleandbtool.entities.Settings;
 import com.tiptech.cleandbtool.utils.SwingWorker;
 import com.tiptech.cleandbtool.utils.Utils;
+import com.tiptech.cleandbtool.utils.SqlSecurityUtil;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -72,6 +75,14 @@ public class DatabaseConnectionRepository {
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
         String password = connectionSettings.getPassword();
+        
+        // Validate connection URL for security
+        ValidationResult urlValidation = SqlSecurityUtil.validateConnectionUrl(connectionUrl, dataBaseType);
+        if (!urlValidation.isValid()) {
+            throw new Exception("Invalid connection URL: " + urlValidation.getErrorMessage());
+        }
+        // Use the sanitized URL from validation
+        connectionUrl = urlValidation.getSanitizedUrl();
 
         if(!Objects.isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() && "mssql".equalsIgnoreCase(dataBaseType)) {
             connectionUrl += ";databaseName=" + connectionSettings.getDatabaseName();

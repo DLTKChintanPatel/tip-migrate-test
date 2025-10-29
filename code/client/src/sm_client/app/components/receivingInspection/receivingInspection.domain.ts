@@ -1,7 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import lodash from 'lodash';
-import { EventQueueService } from '../../appEvent/event.queue.service';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -21,7 +20,6 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
 import { LinkedNcDTO } from '../../common/dataservice/dto/linkedNcDTO.model';
@@ -33,13 +31,15 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
+import { UserData } from '../../common/user/user';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
 | "RECEIVING_INSPECTION_RECORD_CHANGED" 
 | "SAVE_RECEIVING_INSPECTION_CHANGES" 
 | "CANCEL_RECEIVING_INSPECTION_CHANGES" 
-| "ADD_SI_RECORD" 
 | "RELOAD_PREVIEW_CRITERIA_TAB" 
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
@@ -55,7 +55,8 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECORD_REFRESHED"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
-| "COMPLETE_RI_INITIATION";
+| "COMPLETE_RI_INITIATION"
+| "REFRESH_UI_FIELD_STATES";
 export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecordDTO {
     isSerialized?: string;
     isLotControlled?: string;
@@ -68,15 +69,18 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     beginningSn?: string;
     configCreated?: string;
 }
+
 @Injectable({
-    providedIn: 'root',
-  })
-export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspectionDomainEventTypes, any> implements DomainInterface{
+    providedIn: 'root'
+})
+export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
+     private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
     riSetup: RiSetup;
-    riPwAdmin:any;
+    riPwAdmin: RiPwadmin; // SI
+    riPwadmin: RiPwadmin; // RI
     allowViewEditInspections: boolean;
     lockedSn:number;
     uiLayout: any;
@@ -85,10 +89,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;
-    receivingInspectionListData: ReceivingInspectionRecordDTO[];
-    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
-    currentRIIndex:number;
-    firstRILoad: boolean;
     currentSelectedRI: RiRecord;
     RIIdentDeliveryDateDetailListData:any[];
     isIdentificationTabEdited: boolean;
@@ -96,25 +96,23 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     drawRedBorderRiIdent: any;
     customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    
     displayLabelID: any;
-    savedDataConfirmMsgs: any;
+    savedDataConfirmMsgs: string[][];
     suffixFocusId: string;
     readOnlyRiRecord:boolean;
     startMs:any;
-    riPwadmin:any;
     recordLockStatusMessage: string;
     lockedByOther:boolean;
     focusId: string;
-    query: any;
     skipMaster: any;
     initiationRecordsSavedLocally: boolean;
     skipLotParamsCashed: any;
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
-    userData: any;
-    allSelectedListRows: any[];
+    userData: UserData;
     tipEmailReportComponent: TipEmailReportComponent;
+    riListForDownload: ReceivingInspectionRecordDTO[];
+    updateRiSetup: () => void;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];
@@ -170,7 +168,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     selectedCriteria: RICriteriaRecordDTO;
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
-    initiationCriteria: boolean;
     previewCriteria: boolean; 
     performNextStepParams: any[];
     editClosedComment: string;
@@ -182,36 +179,33 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
-    gridSettings: any;
+    isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
+    previewCriteriaLoaded: boolean;
 
     constructor() {
         super();
         this.isScreenReadOnly = true;
         this.riSetup = {};
-        this.riPwAdmin = {};
         this.riFirstArticle = {};
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
         this.saveRiSubTiersFromInitiation = false;
-        // Query Check boxes
-        this.queryCheckBoxData = {};
-        this.clearQueryCheckBoxData();
         this.validationMap = new Map();
 
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any): void {
+    onBusinessUnitUpdated(userData: UserData): void {
         this.setUserData(userData)
     }
 
-    setUserData(userData: any): void {
+    setUserData(userData: UserData): void {
         this.userData = userData;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
@@ -222,11 +216,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.riFirstArticle = {};
 
         // List Tab
-        this.receivingInspectionListData = [];
-        this.currentReceivingInspectionGridResults = [];
-        this.currentRIIndex = -1;
-        this.firstRILoad = true;
         this.currentSelectedRI = {};
+        this.lastQuery = {};
+        this.qfQuery = null;
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+        this.initGridStateInfo();
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
@@ -279,6 +274,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
 
         // Initiation Modal
         this.initiationData = {};
+        this.initGridStateInfo();
 
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
@@ -287,6 +283,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.isPendingInitialization = false;
     }
 
     clearQueryCheckBoxData() {
@@ -297,6 +294,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.queryCheckBoxData.startedSourceInspection = false;
         this.queryCheckBoxData.completedSourceInspection = false;
         this.queryCheckBoxData.skippable = undefined;
+        this.queryCheckBoxData.showTrace = false;
     }
 
     clearIdentificationTab() {
@@ -323,9 +321,18 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        this.isInitiationCanceled = this.isInitiationStarted;
+        
+        // Handle both active initialization and pending initialization
+        this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
+            timestamp: new Date().toISOString(),
+            method: "cancelChanges",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
+        this.isPendingInitialization = false;
     }
 
     checkEditStatusForAllTab() {
@@ -336,7 +343,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.riSetup = riSetup;
     }
 
-    setRiPwAdmin(riPwAdmin) {
+    setRiPwAdmin(riPwAdmin: RiPwadmin) {
         this.riPwAdmin = riPwAdmin;
         this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
     }
@@ -346,9 +353,26 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     setFlagChange(value) {
-        this.recordIsEdited = value;
+        // During initiation, allow edit mode for all records
+        if (this.isInitiationStarted || this.isPendingInitialization) {
+            this.recordIsEdited = value;
+            this.isScreenReadOnly = false;
+        }
+        else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
+           
+            this.isScreenReadOnly = false;
+            //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
+            this.recordIsEdited = value;
+            // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
+                
+            // } else {
+            //     this.recordIsEdited = value;
+            // }
+        } else {
+            // Normal behavior for all other records
+            this.recordIsEdited = value;
+        }
     }
-
     
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
@@ -439,17 +463,24 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     }
 
     clearRiInitiateFlags(): void {
+        console.log("🔴 [Domain] RESETTING isInitiationStarted = false in clearRiInitiateFlags()", {
+            timestamp: new Date().toISOString(),
+            method: "clearRiInitiateFlags",
+            previousValue: this.isInitiationStarted,
+            stackTrace: new Error().stack
+        });
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
+        this.isPendingInitialization = false;
     }
 
-    getGridSetting() {
-        return this.gridSettings;
+    initGridStateInfo(): void {
+		this.resetGridStateInfo(this.getKeyName());
     }
 
-    setGridSetting(gridSetting) {
-        this.gridSettings = gridSetting;
+    getKeyName(): string {
+         return this.KEY_NAME;
     }
 }
 

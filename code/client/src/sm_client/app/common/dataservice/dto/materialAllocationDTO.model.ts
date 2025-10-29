@@ -22,6 +22,7 @@ export interface MaterialAllocationDTO {
     partDesc?: string;
     shelfLifeWarningDays?: number;
     preReleaseNumber?: string;
+    status?: string;
     roomTemperatureExpirationDate?: string;
     preReleaseState?: string;
     showSelfLifeExpirationWarning?: boolean;

@@ -11,9 +11,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
-import { delay, map } from 'rxjs/operators';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
+import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -33,6 +33,7 @@ import { EditorComponent } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from '@angular/platform-browser';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -145,8 +146,8 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef,
-    private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer) {
-        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
+    private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService) {
+        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         let self = this;
         this.specificInstructionDetailsService = specificInstructionDetailsService;
@@ -154,6 +155,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
+        this.domain.screenIsViewOnly = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
@@ -173,8 +175,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;
         this.isAuditTrailScreen = false;
@@ -209,6 +211,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.domain, "SPECIFIC_INSTRUCTION_RECORD_CHANGED", () => {
+            if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
+            }
+            this.domain.screenIsViewOnly = false;
             self.initializeVariables();
         });
         
@@ -234,10 +240,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.performPostNavigationOperationOnMfgPlan(self);
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.domain.screenIsViewOnly = true;
+            self.checkForEditable();
+        });
+
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
-            this.getSpecificInstructionForPlan("Details",this);
+            this.getSpecificInstructionForPlan("Details", this);
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -247,10 +259,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-    onInitMce(event: any) {
-        console.log('Editor initialized:', event);
-      }
   
     ngOnInit(): void {
         super.onInit();
@@ -283,7 +291,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
+        } else if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) && this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
+            // Only initialize if there's a valid selected record with specInstSn
+            this.getAndInitializeRecord();
         } else {
+            // Initialize empty specific instruction form when no record is selected
             this.initializeVariables();
         }
     }
@@ -296,8 +308,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-    performPostNavigationOperationOnMfgPlan(self: any) {
-        self.domain.reloadOpSteps = true;
+    performPostNavigationOperationOnMfgPlan(self: SpecificInstructionDetailsComponent) {
+        self.domain.clearDomain();
+        cleanTinyMCEEditor(self.tinyMceEditor);
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -386,7 +399,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.currentSelectedSpecificInstructionRecord = lodash.cloneDeep(this.originalSpecificInstruction);
                 this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.domain.dataModified());
+                this.loadSpecificInstrucion(lodash.cloneDeep(this.specificInstructionRecord)).then(() => this.dataModified());
                 this.specificInstructionRecord.planApprovalStatus = "NEW";
                 this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
                 this.specificInstructionRecord.workOrder = this.domain.snSetupObj.substWorkOrder;
@@ -449,8 +462,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.isSpecificInstructionCommentUpdated = true;
             this.specificInstructionRecord.attachmentGrpViewable = 0;
             this.initAttachmentBars();
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-            this.tinyMceEditor.editor.nodeChanged();
+            setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
             cleanTinyMCEEditor(this.tinyMceEditor);
                
         }
@@ -465,6 +480,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.isNew = false;
         if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
+        }
+        if(this.specificInstructionRecord?.specInstSn) {
+            this.unlockRecord(this.specificInstructionRecord.specInstSn, this.domain)
         }
     }
 
@@ -512,7 +530,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         await this.checkIfTinyMceLoaded();
         this.checkForEditable();
-        this.loadSpecificInstrucion();
+        this.loadSpecificInstrucion().then(() =>{
+            if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
+                setTimeout(() => {
+                    this.tinyMceEditor.editor?.getBody()?.setAttribute('contenteditable', 'false');
+                    this.tinyMceEditor.editor?.nodeChanged();
+                }, 300)
+            } else {
+                setTimeout(() => {
+                    this.tinyMceEditor.editor?.getBody()?.setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor.editor?.nodeChanged();
+                }, 300)
+            }
+        });
     }
 
     getDefaultEmptySpecificInstructionRecord() {
@@ -522,11 +552,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
+        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+            this.showLoadPanel();
+        }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
+                    if(this.isInMfgPlanSpecificInstruction()) {
+                         this.hideLoadPanel();
+                    }
                     resolve(true);
-                } else {
+                } else {                
                     setTimeout(check, 100); // Adjust the interval as needed
                 }
             };
@@ -536,7 +572,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
 
     checkForEditable () {
-        this.domain.screenIsViewOnly = false;
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
@@ -549,7 +584,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
                 || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
                 || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-                || !this.canEditSpecInst();
+                || !this.canEditSpecInst()
+                || this.domain.screenIsViewOnly;
             this.domain.deleteDisable = this.domain.screenIsViewOnly;
             this.domain.recreateDisable = this.domain.accessType != 'E' || this.domain.screenIsViewOnly;
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
@@ -565,17 +601,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
-            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
+            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A'
+            || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
             this.domain.screenIsViewOnly = this.domain.screenIsViewOnly || condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
         this.specificInstructionAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || this.specificInstructionRecord.businessUnit != this.userData.businessUnit;
         if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-            this.tinyMceEditor.editor.nodeChanged();
+            setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'false');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
         } else {
-            this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-            this.tinyMceEditor.editor.nodeChanged();
+           setTimeout(() => {
+                this.tinyMceEditor.editor.getBody()?.setAttribute('contenteditable', 'true');
+                this.tinyMceEditor.editor.nodeChanged();
+            }, 300)
         }
         this.domain.isDataModified = false;
        
@@ -880,13 +921,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     saveVisibleAttachment ( attachmentGrp ) {
-        this.domain.dataModified();
+        this.dataModified();
         this.specificInstructionRecord.attachmentGrpViewable = attachmentGrp;
         this.updateRecordChangedField();
     }
 
     saveSpecificInstructionVisibleAttachment ( attachmentGrp ) {
-        this.domain.dataModified();
+        this.dataModified();
         this.specificInstructionRecord.attachmentGrp = attachmentGrp;
         this.updateRecordChangedField();
     }
@@ -919,13 +960,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.specificInstructionRecord.specificInstruction = '';
                 this.domain.cancelDataModified(this);
             }
-            if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-                this.tinyMceEditor.editor.nodeChanged();
-            } else {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-                this.tinyMceEditor.editor.nodeChanged();
-            }
             this.domain.isDataModified = false;
             return promise;
         }
@@ -933,7 +967,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
     updateSpecificInstructionText () {
         if (!this.domain.screenIsViewOnly) {
-            this.domain.dataModified();
+            this.dataModified();
             this.isSpecificInstructionCommentUpdated = true;
         }
     }
@@ -954,6 +988,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } else {
                     if (this.isSpecificInstructionCommentUpdated) {
                         this.updateRecordChangedField();
+                    } else {
+                        console.log('DATASEGMENT_DEBUG: isSpecificInstructionCommentUpdated is FALSE - NOT updating comment field');
                     }
                     params = {
                         "isSpecificInstructionDetailUpdated":  true,
@@ -977,6 +1013,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         console.log( "NO DATA CHANGES" );
+                        if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                            this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                        }
                     } else if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal("#specificInstructionDetailsWarningModal");
@@ -986,7 +1025,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
-                        this.domain.isNew = false;
                         this.domain.saveDataDisable = true;
                         this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;
@@ -1006,6 +1044,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.isSpecificInstructionCommentUpdated = false;
                         this.domain.cancelDataModified(this);
+                        if (this.domain.isNew) {
+                            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                        } else {
+                            this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                        }
+                        this.domain.isNew = false;
                         this.updateDmWhereUsedList();
                     }
                 } );
@@ -1017,7 +1061,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     updateRecordsToElementsRelation() {
-        var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
+        var elements = this.tinyMceEditor.editor.getBody()?.getElementsByClassName("customElement");
         let elementIds:any[] = [];
         let elementList:any[] = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1067,13 +1111,34 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
+
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
+
+                // Check if this span is in TinyMCE offscreen selection (should always be removed)
+                let isOffscreenSelection = elements[i].parentElement?.classList.contains('mce-offscreen-selection');
+                let shouldRemove = false;
+                if (isOffscreenSelection) {
+                    // Always remove TinyMCE offscreen selection duplicates
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - TinyMCE offscreen selection`);
+                    shouldRemove = true;
+                } else if (redundantElementIds.includes(id)) {
+                    // Remove legitimate duplicates (but this should be rare due to isDuplicateDataSegment prevention)
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - legitimate duplicate`);
+                    shouldRemove = true;
+                } else {
+                    // Keep the first visible span and mark ID as seen
+                    console.log(`DATASEGMENT_DEBUG: KEEPING span id=${id} - primary visible span`);
                     redundantElementIds.push(id);
+                }
+
+                if(shouldRemove) {
+                    // Remove the specific span element, not just any span with this ID
+                    let spanHtml = elements[i].outerHTML;
+                    saveHtml = saveHtml.replace(spanHtml, "");
                     continue;
                 }
                 // remove all divs that is outside of the element span
@@ -1081,6 +1146,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(id);
                 saveHtml  = wrapped.html();
             }
         }
@@ -1111,14 +1177,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // Select all elements with the data-mce-bogus attribute
         const bogusElements = tempDiv.querySelectorAll('[data-mce-bogus]');
       
-        // Loop through the elements and remove them along with their parent <p> tag
-        bogusElements.forEach((element) => {
-          const parentParagraph = element.closest('p');
-          if (parentParagraph) {
-            parentParagraph.remove();
-          } else {
-            element.remove();
-          }
+        bogusElements.forEach((bogusEl) => {
+            const parentP = bogusEl.parentElement;
+            // Remove the bogus element itself
+            bogusEl.remove();
+
+            // Optional: If the parent paragraph is now empty (or only contained bogus elements), remove it too.
+            if (parentP && parentP.tagName === 'P' && parentP.innerHTML.trim() === '') {
+                // Check if the paragraph originally ONLY contained bogus elements or became empty.
+                // A simple check is if its innerHTML is now empty or just whitespace.
+                if (!parentP.hasChildNodes() || parentP.textContent.trim() === '') {
+                    parentP.remove();
+                }
+            }
         });
       
         // Return the modified content as a string
@@ -1232,6 +1303,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.operationUpdateFormComponent.showOperationUpdateFormWarningModal();
            // openOperationUpdateForm(this, formParams);
         }
+    }
+
+    showLoadPanel() : void {
+        this.tipSharedService.angularDataService.updateRequests(null);
+    }
+
+    hideLoadPanel() : void {
+        this.angularDataService.updateResponses(null);
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
@@ -1416,7 +1495,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     
 
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+             this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionDetailsWarningModal");
@@ -1424,6 +1504,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     warningModalClickOk () {
@@ -1549,7 +1630,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if (showAssetTypeDataSegmentModal) {
                     this.setAssetSegmentPromptInputLabel();
                     showModal("#assetTypeDataSegmentModal");
-                    this.domain.dataModified();
+                    this.dataModified();
                     return;
                 }
             }
@@ -1562,7 +1643,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
         }
-        this.domain.dataModified();
+        this.dataModified();
     }
 
     prepareElementToDisplay( elementToView ) {
@@ -2137,10 +2218,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
+                    this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
+                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+                    this.hideLoadPanel();
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
+                if(this.specificInstructionRecord?.specInstSn) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.specificInstructionRecord.specInstSn, this.domain);
+                    }
+                    this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;
@@ -2351,7 +2444,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
                         this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
                     });
-                    this.domain.dataModified();
+                    this.dataModified();
                 }
             });
     }
@@ -2397,6 +2490,51 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
         return false;
+    }
+
+    dataModified(): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.domain.screenIsViewOnly = true;
+            this.checkForEditable();
+            return;
+        }
+        this.domain.isDataModified = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = false;
+        // WR-2019-MFG-PLAN-0031.07
+        if (this.domain.currentSelectedSpecificInstructionRecord.planNumber && this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == null
+                || this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
+            this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
+        }
+        if(this.specificInstructionRecord.specInstSn > 0) {
+            this.lockRecord(this.specificInstructionRecord.specInstSn, this.domain);
+        }
+    }
+
+    getAndInitializeRecord() {
+        let params = {
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
+
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                }
+            }
+            this.initializeVariables();
+            if (this.specificInstructionRecord?.specInstSn > 0) {
+                this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            }
+        });
     }
 
 }   

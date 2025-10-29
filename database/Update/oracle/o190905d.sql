@@ -14,6 +14,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190905d';
   res := update_begin_step(filename, '7.10.11');
@@ -73,10 +75,14 @@ BEGIN
 	  
 	  Execute Immediate 
 	  'CREATE SEQUENCE STG_PERSONNEL_BUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+	 
+	  BEGIN
+		Execute Immediate 
+		'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_SEQ_TR BEFORE INSERT ON STG_PERSONNEL_BUM FOR EACH ROW WHEN ((NEW.PERSONNEL_BUM_ID IS NULL) OR (NEW.PERSONNEL_BUM_ID = 0)) BEGIN :NEW.PERSONNEL_BUM_ID := STG_PERSONNEL_BUM_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+        WHEN editionable_error THEN NULL;
+      END;
 
-	  Execute Immediate 
-	  'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_SEQ_TR BEFORE INSERT ON STG_PERSONNEL_BUM FOR EACH ROW WHEN ((NEW.PERSONNEL_BUM_ID IS NULL) OR (NEW.PERSONNEL_BUM_ID = 0)) BEGIN :NEW.PERSONNEL_BUM_ID := STG_PERSONNEL_BUM_SEQ.NEXTVAL; END;';
-	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -24,7 +24,7 @@ import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMe
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -176,6 +176,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     clickNo: Function;
     clickYes: Function;
     pfCodeToStatus: Map<string, string>;
+    standartTextAppliesTo: string;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -340,7 +341,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.offlineStatus(this.params);
                 this.loadCriteria(this.params);
             } else {
-                this.loadUILayoutResult(this.params.auditTypeCode, this.params.typeRev);
+                let amTypeRev = this.params.auditTypeRev ?? this.params.typeRev;
+                this.loadUILayoutResult(this.params.auditTypeCode, amTypeRev);
             }
         }
         if (this.isFromAmUIConfig) {
@@ -475,7 +477,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "enabled": true
         };
         this.gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         this.gridConfig.editing = {
             "mode": 'cell',
@@ -668,8 +670,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "helpdoc_key":            "INSTRUCTIONS"
             }, {
                 "id":                      "resultText",
-                "elementType":             "attachmentbarWithTextarea",
+                "elementType":             "attachmentbarWithTextareaAndButton",
                 "displayLabelID":          "RESULT",
+                "displayButtonID":         "STANDARD_TEXT",
+                "ngClickEvent":            this.insertMemoText.bind(this),
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSource":              this.uiDataSource,
@@ -972,13 +976,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     loadUILayoutResult(auditType: string, revision: number) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
+        let amTypeBusinessUnit = this.domain.getAmType() ? this.domain.getAmType().businessUnit : null;
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'auditResult',
                 "typeCode":     auditType,
                 "typeRev":      revision,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": amTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
@@ -2209,7 +2214,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let element: CriteriaDetailsResponseDTOModified[] = [];
         for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
             if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
-                if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber == "") {
                     element.push(this.auditCriteriaGridData[i]);
                 }
             }
@@ -2408,7 +2413,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     processPromiseList.push(promise);
                 }
             }
-            Promise.all(processPromiseList).then(()=>{
+            return Promise.all(processPromiseList).then(()=>{
                 return Promise.resolve([]);
             });
         } else {
@@ -2915,18 +2920,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     //Audit Objective/ memo Text
-    insertMemoText() {
+    insertMemoText(event?: Event, element?: TipQaUiElement) {
         if (this.isFromAmUIConfig) {
             return;
         }
         let copyToAttachmentDTO = {
-            "moduleType":    this.auditorsRemarksAttachSettings.moduleType,
+            "moduleType":    element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.moduleType : this.resultAttachSettings.moduleType,
             "rStatus":       "A",
-            "businessUnit":  this.auditorsRemarksAttachSettings.businessUnit,
-            "attachmentGrp": this.auditorsRemarksAttachSettings.attachmentGrp
+            "businessUnit":  element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.businessUnit : this.resultAttachSettings.businessUnit,
+            "attachmentGrp": element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.attachmentGrp : this.resultAttachSettings.attachmentGrp
         };
+        this.standartTextAppliesTo = element.id == 'auditorsRemarks' ? 'appliesToAmResult' : 'appliesToAmCriteria';
+        this.openStandardTextFindForm(copyToAttachmentDTO);
+    }
+
+    openStandardTextFindForm(copyToAttachmentDTO: any) {
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO, "appliesToAmResult")
+            component.showFindForm(false, copyToAttachmentDTO, this.standartTextAppliesTo)
         });
     }
 
@@ -2934,14 +2944,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let memo = selectedRows.memoText;
         let attachmentGrp = selectedRows.attachmentGrp;
         let attachmentGrpUpdated = selectedRows.attachmentGrpUpdated;
-        if ( this.uiDataSource.auditorsRemarks ) {
-            this.uiDataSource.auditorsRemarks = this.uiDataSource.auditorsRemarks + "\n" + memo;
+        if (this.standartTextAppliesTo == 'appliesToAmResult') {
+            this.uiDataSource.auditorsRemarks = !isNullOrEmptyString(this.uiDataSource.auditorsRemarks) ? this.uiDataSource.auditorsRemarks + "\n" + memo : memo;
+            if (attachmentGrpUpdated) {
+                this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
+            }
         } else {
-            this.uiDataSource.auditorsRemarks = memo;
+            this.uiDataSource.resultText = !isNullOrEmptyString(this.uiDataSource.resultText) ? this.uiDataSource.resultText + "\n" + memo : memo;
+            if (attachmentGrpUpdated) {
+                this.saveResultAttachments(attachmentGrp);
+            }
         }
-        if (attachmentGrpUpdated) {
-            this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
-        }
+
         this.recChanged();
     }
 
@@ -3291,8 +3305,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.lookUpUIElementById.get("resultText").isReadOnly = false;
         this.resultAttachSettings.isViewOnly = false;
         this.setGridConfigForCriteriaGrid();
-        this.loadCustomElements();
-       
     }
 
     openPopup(popUpType: string): void{

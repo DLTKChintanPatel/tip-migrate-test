@@ -19,6 +19,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200324c';
   res := update_begin_step(filename, '10.0.0.11');
@@ -64,9 +66,13 @@ BEGIN
 			NULL;
 		END;
 		
+		BEGIN
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_GT_TST_STATION_TRG BEFORE INSERT ON STG_GT_TST_STATION FOR EACH ROW 
    WHEN ((NEW.STG_GT_TST_STATION_PK IS NULL) OR (NEW.STG_GT_TST_STATION_PK < 1)) BEGIN :NEW.STG_GT_TST_STATION_PK := STG_GT_TST_STATION_SEQ.NEXTVAL; END;';		
+		EXCEPTION
+			WHEN editionable_error THEN NULL;
+		END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

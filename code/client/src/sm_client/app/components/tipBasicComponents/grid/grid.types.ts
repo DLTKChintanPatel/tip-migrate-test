@@ -6,10 +6,12 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, 
+    FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
-import { LoadOptions } from "devextreme/data";
+import { QueryBuilderQueryType } from "../query-builder/query-builder.types";
+import { LoadResultObject } from "devextreme/common/data/custom-store";
 
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
@@ -189,7 +191,7 @@ export type TipGridConfigPreparationParams = {
 	"gridContainer"?: string, 
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
-	"performTaskAfterQueryFunc": () => void,
+	"performTaskAfterQueryFunc"?: () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
 	"isMultiSelect"?: boolean,
 }
@@ -209,7 +211,6 @@ export type TipPaginatedGridStateInfo = {
 	"selectedHeaderRowIndex"?: number,
 	"selectedHeaderRowPageIndex"?: number,   
 	"rowKeyProperty"?: string,
-	
 	"isGridRowDeletionPerformed"?: boolean,
 	"deletedRowMetaData"?: TipPaginatedGridRowMetaData
 }
@@ -220,3 +221,5 @@ export type TipPaginatedGridRowMetaData = {
     "pageIndex"? : number,
     "rowData"? : any
 }
+
+export type TipPaginationQueryFunction = (params: QueryBuilderQueryType) => Promise<LoadResultObject>;

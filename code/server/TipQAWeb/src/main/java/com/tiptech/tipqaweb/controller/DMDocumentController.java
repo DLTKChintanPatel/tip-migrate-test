@@ -453,7 +453,7 @@ public class DMDocumentController {
     public DMTypeRespListResponseDTO getDmTypeDocumentList(@RequestBody DmTypeListRequestDTO req) throws Exception {
         DMTypeRespListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"DMfrmDmType651"};
+        String[] menuAccessMapValues = {"DMfrmDmType651", "DMfrmDmProcess646"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
@@ -1149,7 +1149,7 @@ public class DMDocumentController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    response = dmDocumentService.queryDmDocList(req);
+                    response = dmDocumentService.queryDmDocListPagination(req);
                 } else {
                     response = new DmDocumentListResultDTO();
                     response.setMessage("Missing/Null parameters");

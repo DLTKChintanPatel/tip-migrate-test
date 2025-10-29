@@ -13,6 +13,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riFirstRcptHist.model';
+import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
     selector: 'ri-master-relation-first-receipt', 
@@ -32,8 +33,8 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
     firstReceiptHistoryList: RiFirstRcptHist[];
 
     constructor(private riMasterRelationFirstReceiptService: RiMasterRelationFirstReceiptService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService) {
-        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationFirstReceiptService)
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
+        super("riMasterRelationFirstReceipt", riMasterRelationDomain, tipSharedService, riMasterRelationService)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

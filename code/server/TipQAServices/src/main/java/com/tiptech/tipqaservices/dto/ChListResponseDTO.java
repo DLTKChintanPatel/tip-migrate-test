@@ -16,6 +16,7 @@ public class ChListResponseDTO extends ChBaseDTO {
     
     private List<ChListDTO> chList;
     private ChPwadmin chPwadmin;
+    private long totalCount;
 
     public List<ChListDTO> getChList() {
         return chList;
@@ -33,4 +34,11 @@ public class ChListResponseDTO extends ChBaseDTO {
         this.chPwadmin = chPwadmin;
     }
 
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

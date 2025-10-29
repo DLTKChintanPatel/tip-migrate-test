@@ -11,6 +11,7 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String businessUnit;
     private String loginSessionID;
     private String remoteHost;
+    private Boolean signOutFromOtherDevice;
 
     private boolean samlUser;
     
@@ -69,6 +70,14 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
 
     public void setSamlUser(boolean samlUser) {
         this.samlUser = samlUser;
+    }
+
+    public Boolean getSignOutFromOtherDevice() {
+        return signOutFromOtherDevice;
+    }
+
+    public void setSignOutFromOtherDevice(Boolean signOutFromOtherDevice) {
+        this.signOutFromOtherDevice = signOutFromOtherDevice;
     }
 
     @Override

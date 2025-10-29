@@ -12,12 +12,13 @@ import { riMasterRelationState } from "./riMasterRelation.state";
 import { FormsModule } from "@angular/forms";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { RiMasterRelationFormViewModule } from "./riMasterRelationSkipLot/riMasterRelationSkipLot.module";
+import { RiMasterRelationSkipLotModule } from "./riMasterRelationSkipLot/riMasterRelationSkipLot.module";
 import { RiMasterRelationSamplingModule } from "./riMasterRelationSampling/riMasterRelationSampling.module";
 import { RiMasterRelationFirstReceiptModule } from "./riMasterRelationFirstReceipt/riMasterRelationFirstReceipt.module";
 import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartFamilyFindFormModule } from "../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [
@@ -31,7 +32,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     }),
     RiMasterRelationQueryModule,
     RiMasterRelationListModule,
-    RiMasterRelationFormViewModule,
+    RiMasterRelationSkipLotModule,
     RiMasterRelationSamplingModule,
     RiMasterRelationFirstReceiptModule,
     GenericCodeMaintenanceModule,
@@ -42,6 +43,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     PartFamilyFindFormModule,
     SupplierFindFormModule,
     TipInfoDrilldownModule,
+		TipAttributeDirectivesModule,
   ],
   declarations: [ RiMasterRelation ],
   

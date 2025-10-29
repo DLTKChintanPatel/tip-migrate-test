@@ -24,6 +24,7 @@ import { RIDeleteCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
 import lodash from "lodash";
+import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable()
 export  class ReceivingInspectionCriteriaService {
@@ -570,7 +571,8 @@ export  class ReceivingInspectionCriteriaService {
             "cellTemplate": (cellElement, options) => {
                 const container = $(cellElement);
                 if (options.data && options.data.measurementType == 'V' ) {
-                    container[0].innerText = options.data.standardDeviation;
+                    container[0].innerText = isNullOrUndefined(options.data.standardDeviation) ? 
+                                                options.data.standardDeviation : options.data.standardDeviation.toFixed(6);
                 } else {
                     container[0].innerText = '';
                 }
@@ -641,7 +643,8 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'kCriterion',
             "caption":      lang['K_CRITERION'],
             "cssClass":     'readonly',
-            "allowEditing": false
+            "allowEditing": false,
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -649,7 +652,8 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'fCriterion',
             "caption":      lang['F_CRITERION'],
             "cssClass":     'readonly',
-            "allowEditing": false
+            "allowEditing": false,
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -657,7 +661,8 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'kQualityIndex',
             "caption":      lang['K_QUALITY_INDEX'],
             "cssClass":     'readonly',
-            "allowEditing": false
+            "allowEditing": false,
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":    'center',
@@ -665,7 +670,8 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'fValue',
             "caption":      lang['F_VALUE'],
             "cssClass":     'readonly',
-            "allowEditing": false
+            "allowEditing": false,
+            "format":       formatNumberValue('fixedPoint', 6)
         },
         {
             "alignment":          'center',
@@ -733,7 +739,23 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'mean',
             "caption":      lang['MEAN'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass":     'readonly',
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options.data && options.data.measurementType == 'V' ) {
+                    container[0].innerText = isNullOrUndefined(options.data.mean) ? 
+                                                options.data.mean : options.data.mean.toFixed(6);
+                } else {
+                    container[0].innerText = '';
+                }
+            },
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'percentQty',
+            "cssClass":     'readonly',
+            "allowEditing": false,
+            "caption":      lang['QUANTITY_OR_PERCENTAGE']
         }
         ];
         return columns;

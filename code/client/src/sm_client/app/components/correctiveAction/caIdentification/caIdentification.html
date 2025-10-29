@@ -296,7 +296,7 @@
 
 <ng-template #linkedDocumentEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.value" [maxLength]="8"
+        <dx-text-box [value]="options.value" [maxLength]="8" [disabled]="isLinkedDocRowEditDisabled(options.data)"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLinkedDocumentNumberChanged($event, options)" >
         </dx-text-box>
         <i *ngIf="!options.data.modLinkSn || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right" style="padding: 0  0.5px 0 0.5px; margin-right: 5px;"

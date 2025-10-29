@@ -13,7 +13,7 @@
                 <div *ngIf="!isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vari[0].WORK_ORDER}} :</label>
-                        <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
+                        <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
                     </div>
                 </div>
 
@@ -312,7 +312,7 @@
             <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_ALL }}</button>
             <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ vari[0].COMPLETE_PARTIAL }}</button>
             <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ vari[0].SHOP_DATA }}</button>
-            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.currentOperationInfo?.operation?.launchExternalType !== 'N' || domain.isMultipleOperationStepSelected" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
+            <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableAssetUsageButton()" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
             <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
             <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.serialNumbersDisabled || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.isMultipleOperationStepSelected" (click)="openSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->

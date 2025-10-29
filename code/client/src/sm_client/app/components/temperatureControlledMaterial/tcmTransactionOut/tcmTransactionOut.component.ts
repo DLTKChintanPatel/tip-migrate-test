@@ -9,18 +9,15 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TCMInventoryStatus } from 'src/sm_client/app/common/dataservice/domain/tcmInventoryStatus.model';
-import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TcmInventoryBaseReqDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormListEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { MaterialExpirationWarningMessagesComponent } from '../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
 import { IMInventoryTransactionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/iMInventoryTransactionRecordDTO.model';
@@ -33,13 +30,10 @@ import { TCMAllocationStatusListRequestDTO } from 'src/sm_client/app/common/data
 import { TcmInventoryStatusByStatusTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model';
 import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
-import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
-import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
 import { Subscription } from 'rxjs';
-import { TransactionInAndOutWarningComponent, TransactionInAndOutWarningEvent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
+import { TransactionInAndOutWarningComponent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { InventoryRecordForTransactionOutResponse } from '../tcmTransactionIn/tcmTransactionIn.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
@@ -64,8 +58,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     transactionGridData: IMInventoryTransactionExtendedDTO[];
     tcmTransactionOutGridContainer: string;
     tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>;
-    tempInventoryGridData: IMInventoryTransactionExtendedDTO[];
-    materialExpirSupOverrides: MaterialExpirSupOverride[];
     tcmFilteredWorkOrderBomGridContainer: string;
     tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>;
     currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO;
@@ -76,7 +68,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     availableMaterialList: AvailableMaterialRecordDTO[];
     availableMaterialAvailableQty: number;
     currentRecord: any;
-    resultsAttachSettings: TipAttachmentSettings;
     allocationStatusList: string[];
     inventoryStatusListData: TCMInventoryStatus[];
     inventoryStatusList: string[]; 
@@ -89,15 +80,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     openContainerTransaction: boolean;
     selectedInventoryStatus: TCMInventoryStatus;
     recordEdited: boolean;
-    materialExpirSupOverrideFlag: boolean;
-    errorMessageShow: boolean;
-    supervisorLoginId: string;
-    supervisorPassword: string;
-    overrideComments: string;
-    supervisorAuthenticateSuccess: boolean;
-    drawRedBorder: boolean;
-    authenticateWarningMessage: string;
-    allAttachmentBarComponent: TipAttachmentBarComponent[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     locationCodeEdited: boolean;
@@ -120,12 +102,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     @ViewChild(GridComponent) availableMaterialGridComponent: GridComponent;
     @ViewChild(GridComponent) tcmTransactionOutGridComponent: GridComponent;
     @ViewChild(GridComponent) tcmFilteredWorkOrderBomGridComponent: GridComponent;
-    @ViewChild('resultsAttachment') resultsAttachmentComponent: TipAttachmentBarComponent;
 
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     transactionInAndOutWarningModal= new LazyLoadedChildHelper<TransactionInAndOutWarningComponent>();
@@ -158,8 +135,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.transactionGridData = [];
         this.tcmTransactionOutGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.tcmTransactionOutGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_OUT_GRID_GENERIC_NAME;
-        this.tempInventoryGridData = [];
-        this.materialExpirSupOverrides = [];
         this.tcmFilteredWorkOrderBomGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
         this.currentSelectedTcmBomRecord = {};
         this.tcmFilteredWorkOrderBomList = [];
@@ -186,22 +161,11 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     }
 
     ngAfterViewInit(): void {
-        this.initAttachmentBars();
         this.tcmTransactionOutGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcmTransactionOutGridContainer, this.tcmTransactionOutGridGenericName, 
             this.tcmTransactionOutGridComponent.getGridInstance());
         this.tcmTransactionOutGridConfig = this.getListGridConfig();
         this.tcmFilteredWorkOrderBomGridConfig = this.getTcmFilteredWorkOrderBomGridConfig();
         this.availableMaterialGridConfig = this.getAvailableMaterialGridConfig();
-        $(document).ready(() => {
-            $("#supervisorOverride").keyup((event) => {
-                let currentlyFocusedId = document.activeElement.id;
-                if (event.keyCode == 13) {
-                    this.carriageReturnPressed(() => this.validateSupervisor(), currentlyFocusedId);
-                } else if (event.keyCode == 9) {
-                    this.tabPressed(() => this.validateSupervisor(), currentlyFocusedId);
-                }
-            });
-        });
     }
 
     getTcmSetup() {
@@ -409,23 +373,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         return gridConfig;
     }
 
-    initAttachmentBars() {
-        this.resultsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-        };
-
-        this.setupAttachBars(this.resultsAttachSettings);
-        this.allAttachmentBarComponent = [this.resultsAttachmentComponent];
-    }
-
     getUserAccessTypeValue(key: string) {
         return this.userData.menuAccessMap[key] ? this.userData.menuAccessMap[key].accessType : "N";
     }
@@ -625,7 +572,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         "allocationStatus":          this.currentRecord.allocationStatus,
                         "locationCode":              this.currentRecord.locationCode,
                         "businessUnit":              this.userData.businessUnit,
-                        "materialExpirSupOverrides": this.materialExpirSupOverrides,
                         "loginId":                   this.userData.loginId,
                         "transactionType":           this.currentRecord.transactionType,
                     };
@@ -633,16 +579,10 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                         if (data.message) {
                             this.showWarningMessage(data.message, null);
                         } else {
-                            this.updateDmWhereUsedList();
                             if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
                                 this.printSheetList(data.transactionSnList);
                             }
                             this.resetScreen();
-                            if (this.userData.samlUser === true) {
-                                console.log("Reset localstorage");
-                                window.localStorage.removeItem('inventoryOverrideTransactionOutItemNumbers');
-                                window.localStorage.removeItem('whoApproved');
-                            }
                         }
                     });
                 }
@@ -652,11 +592,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
 
     cancelTransactions() {
         this.resetScreen();
-        if (this.userData.samlUser === true) {
-            console.log("Reset localstorage");
-            window.localStorage.removeItem('inventoryOverrideTransactionOutItemNumbers');
-            window.localStorage.removeItem('whoApproved');
-        }
     }
 
     keydown(event, fieldName: string) {
@@ -768,16 +703,15 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.validInventoryListAppend = [];
         return this.tcmTransactionOutService.getInventoryRecordForTransactionOut(params).subscribe(data => {
                 if (data.message) {
-                    this.showWarningMessage(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.setFocusToMainField();
                     });
                     return;
                 }
                 this.validInventoryListAppend = lodash.cloneDeep(data.validInventoryList);
                 if (lodash.size(data.invalidInventoryList)) {
-                    let invalidInventoryList = this.prepareRecordsForWarningModal(data.invalidInventoryList);
                     this.transactionInAndOutWarningModal.loadComponent().then(component => {
-                        component.openTransactionInAndOutWarningModal(invalidInventoryList);
+                        component.openTransactionInAndOutWarningModal(data.invalidInventoryList);
                     });
                 } else {
                     this.appendGridData(this.validInventoryListAppend);
@@ -947,112 +881,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         }
     }
 
-    openMaterialExpirSupervisorOverrideModal() {
-        this.errorMessageShow = false;
-        this.supervisorLoginId = this.userData.supervisor;
-        this.supervisorPassword = "";
-        this.overrideComments = "";
-        this.supervisorAuthenticateSuccess = false;
-        this.resultsAttachSettings.attachmentGrp = 0;
-        this.drawRedBorder = false;
-        this.materialExpirSupOverrideFlag = true;
-        if (this.userData.samlUser != true) {
-            showModal("#supervisorOverride");
-            $("#loginIdInput").trigger("focus");
-            if (!isNullOrEmptyString(this.supervisorLoginId)) {
-                $("#loginIdInput").select();
-            }
-        } else if (this.userData.samlUser === true) {
-            // SAML USER
-            console.log("Open SSO Login");
-            window.localStorage.setItem('modLinkFrom', 'TCM_TRANSACTION');
-            window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
-            window.localStorage.setItem('overriddenFor', this.userData.loginId);
-            window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-            window.localStorage.setItem('validateSuperviseOverride', 'false');
-            window.localStorage.setItem('moduleName', 'TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE');
-            let inventoryItemNumberList = this.tempInventoryGridData.map(record => record.inventoryItemNumber);
-            window.localStorage.setItem('inventoryItemNumbersTransactionOut', JSON.stringify(inventoryItemNumberList));
-            window.open("../saml/login", '_blank');
-            showModal('#newuserDetectMessage');
-        }
-    }
-
-    validateSupervisor() {
-        if (this.supervisorLoginId && this.supervisorPassword) {
-            let params: SupervisorAuthenticateRequestDTO = {
-                "loginId":  this.supervisorLoginId,
-                "password": this.supervisorPassword
-            };
-            this.tipSharedService.angularDataService.supervisorAuthenticate(params).subscribe(data => {
-                if (data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
-                    this.errorMessageShow = true;
-                } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data.message) {
-                    this.authenticateWarningMessage = data.message;
-                    this.errorMessageShow = true;
-                } else {
-                    this.errorMessageShow = false;
-                    this.supervisorAuthenticateSuccess = true;
-                    this.resultsAttachSettings.isViewOnly = false;
-                }
-            });
-        } else {
-            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
-            this.errorMessageShow = true;
-            $("#loginIdInput").trigger("focus");
-        }
-    }
-
-    performOverride() {
-        TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarComponent).then(() => {
-            if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
-                this.tempInventoryGridData.forEach(record => {
-                    let params: MaterialExpirSupOverride = {
-                        "modLinkFrom":           "TCM_INVENTORY",
-                        "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                        "whoApproved":           this.supervisorLoginId,
-                        "overriddenFor":         this.userData.loginId,
-                        "businessUnit":          this.userData.businessUnit,
-                        "comments":              this.overrideComments,
-                        "inventoryItemNumber":   record.inventoryItemNumber
-                    };
-                    let flag = true;
-                    for (let i in this.materialExpirSupOverrides) {
-                        let item = this.materialExpirSupOverrides[i];
-                        if (item.inventoryItemNumber === params.inventoryItemNumber) {
-                            this.materialExpirSupOverrides[i] = params;
-                            flag = false;
-                        }
-                    }
-                    if (flag) {
-                        this.materialExpirSupOverrides.push(params);
-                    }
-                });
-                this.appendGridData(this.validInventoryListAppend);
-                this.appendGridData(this.tempInventoryGridData);
-                this.tempInventoryGridData = [];
-                this.drawRedBorder = false;
-                this.materialExpirSupOverrideFlag = false;
-                hideModal("#supervisorOverride");
-            } else {
-                this.drawRedBorder = true;
-                let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
-                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-    }
-
-    cancelOverride () {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachmentBarComponent);
-    }
-
     loadPn() {
         if (this.currentRecord.inventoryItemNumber) {
             this.getPnListByInventoryNumber(this.currentRecord.inventoryItemNumber);
@@ -1079,17 +907,6 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         });
     }
 
-    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent()
-            .then(component => {
-                component.showInfoDrilldown(caption, {
-                    drilldownType,
-                    drilldownValue: drilldownValue,
-                    businessUnit: this.userData.businessUnit
-                });
-            });
-    }
-
     locationCodeChanged(): void {
         this.locationCodeEdited = true;
         this.valueChanged('locationCode');
@@ -1104,121 +921,10 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.fetchTransactionList(params);
     }
 
-    prepareRecordsForWarningModal(invalidInventoryListFromServer: InventoryRecordForTransactionOutResponse[]) {
-        let invalidInventoryList = [];
-        invalidInventoryListFromServer.forEach((data) => {
-            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
-            data.partNumber = data.inventoryRecord.partNumber;
-            data.continue = false;
-            if (data.message === "THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES_WARN") {
-                data.message = this.getVariMessage(data.message);
-                data.message = data.message.replace("%1%", '(' + data.remainingRoomMinutes + ')');
-                data.message = data.message.replace("%2%", '(' + data.roomLifeWarningMinutes + ')');
-                invalidInventoryList.push(data);
-            } else if (data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED" ||
-            data.message == "THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION") {
-                data.message = this.getVariMessage(data.message);
-                data.isMaterialExpired = true;
-                if (this.userData.samlUser) {
-                    this.tempInventoryGridData = [];
-                    this.tempInventoryGridData.push(data.inventoryRecord);
-                    if (!this.isAlreadyAuthenticatedForSAMLUser()) {
-                        invalidInventoryList.push(data);
-                    }
-                } else {
-                    invalidInventoryList.push(data);
-                }
-            } else {
-                data.message = this.getVariMessage(data.message).split('%1%').join(data.errorValue);
-                invalidInventoryList.push(data);
-            }
-        });
-        return invalidInventoryList;
-    }
-
-    isAlreadyAuthenticatedForSAMLUser() {
-        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers'));
-        let override = false;
-        let overrideComments = null;
-        let inventoruItemNumberFromOverride;
-
-        if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0 && this.tempInventoryGridData &&
-            this.tempInventoryGridData.length > 0) {
-            for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
-                if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData[0].inventoryItemNumber) {
-                    override = true;
-                    console.log("override:  " + override);
-                    overrideComments = storedOverrideInventoryNumber[i].overrideComments;
-                    inventoruItemNumberFromOverride = storedOverrideInventoryNumber[i].inventoryItemNumber;
-                    this.resultsAttachSettings.attachmentGrp = storedOverrideInventoryNumber[i].attachmentGrp;
-                    break;
-                }
-            }
+    transactionInAndOutWarningModalClickOk(allowedRecordList: InventoryRecordForTransactionOutResponse[]): void {
+        if (allowedRecordList?.length) {
+            this.validInventoryListAppend = this.validInventoryListAppend.concat(allowedRecordList);
         }
-
-        if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData &&
-            this.tempInventoryGridData.length > 0 && this.tempInventoryGridData[0].inventoryItemNumber == inventoruItemNumberFromOverride &&
-            overrideComments) {
-            TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarComponent).then(() => {
-                let params = {
-                    "modLinkFrom":           "TCM_INVENTORY",
-                    "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
-                    "whoApproved":           window.localStorage.getItem("whoApproved") ? window.localStorage.getItem("whoApproved") : this.userData.supervisor,
-                    "overriddenFor":         this.userData.loginId,
-                    "businessUnit":          this.userData.businessUnit,
-                    "comments":              overrideComments,
-                    "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
-                };
-                let flag = true;
-                for (let i in this.materialExpirSupOverrides) {
-                    let item = this.materialExpirSupOverrides[i];
-                    if (item.inventoryItemNumber === params.inventoryItemNumber) {
-                        this.materialExpirSupOverrides[i] = params;
-                        flag = false;
-                    }
-                }
-                if (flag) {
-                    this.materialExpirSupOverrides.push(params);
-                }
-                this.appendGridData(this.tempInventoryGridData);
-                this.tempInventoryGridData = [];
-                this.drawRedBorder = false;
-                this.materialExpirSupOverrideFlag = false;
-            });
-            return true;
-        } else {
-            this.clearLocalStorage();
-            return false;
-        }
-    }
-
-    clearLocalStorage () {
-        window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
-        window.localStorage.removeItem('overriddenFor');
-        window.localStorage.removeItem('whoApproved');
-    }
-
-    transactionInAndOutWarningModalClickOk(transactionInAndOutWarningEvent: TransactionInAndOutWarningEvent): void {
-        hideModal('#transactionInAndOutWarningId');
-        if(!lodash.isEmpty(transactionInAndOutWarningEvent)) {
-            if (lodash.size(transactionInAndOutWarningEvent.allowedRecordList)) {
-                this.validInventoryListAppend = this.validInventoryListAppend.concat(transactionInAndOutWarningEvent.allowedRecordList);
-            }
-            if (lodash.size(transactionInAndOutWarningEvent.recordsToOverride)) {
-                this.tempInventoryGridData = transactionInAndOutWarningEvent.recordsToOverride;
-                this.openMaterialExpirSupervisorOverrideModal();
-            } else {
-                this.appendGridData(this.validInventoryListAppend);
-            }
-        }
-    }
-
-    saveResultAttachments(attachmentGrp: number): void {
-        this.resultsAttachSettings.attachmentGrp = attachmentGrp;
-    }
-
-    updateDmWhereUsedList(): void {
-        this.resultsAttachmentComponent.settings.prevAttachGrp = 0;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachmentComponent]);
+        this.appendGridData(this.validInventoryListAppend);
     }
 }

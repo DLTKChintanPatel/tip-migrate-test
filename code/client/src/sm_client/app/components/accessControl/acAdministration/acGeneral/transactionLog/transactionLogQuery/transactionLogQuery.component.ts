@@ -11,6 +11,7 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GTransactLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTransactLogRequestDTO.model';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 
 @Component({
 	selector: 'transaction-log-query',
@@ -51,25 +52,28 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        let params : GTransactLogRequestDTO = {
-            loginId: this.domain.queryData.loginId,
-            businessUnit: this.userData.businessUnit,
-            fromDate: this.domain.queryData.fromDate,
-            toDate: this.domain.queryData.toDate,
-            //fromDate: this.dateTimeConvertion(this.domain.queryData.fromDate),
-            //toDate: this.dateTimeConvertion(this.domain.queryData.toDate),
-            userType: this.domain.queryData.userType
-        };
-        this.transactionLogQueryService.getGTransactLog(params).subscribe(data => {
-            if(data.message) {
-                // ADD A WARNING MESSAGE
-            } else {
-                this.domain.originalGridData = data.gtransactLogList;
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = {};
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-            }
-        });
+        fillUpFromToDatesIfNull(this.domain.queryData, "fromDate", "toDate");
+        if (this.validateDates(this.domain.queryData.fromDate, this.domain.queryData.toDate, '#transactionLogQuery1')) {
+            let params : GTransactLogRequestDTO = {
+                loginId: this.domain.queryData.loginId,
+                businessUnit: this.userData.businessUnit,
+                fromDate: this.domain.queryData.fromDate,
+                toDate: this.domain.queryData.toDate,
+                //fromDate: this.dateTimeConvertion(this.domain.queryData.fromDate),
+                //toDate: this.dateTimeConvertion(this.domain.queryData.toDate),
+                userType: this.domain.queryData.userType
+            };
+            this.transactionLogQueryService.getGTransactLog(params).subscribe(data => {
+                if(data.message) {
+                    // ADD A WARNING MESSAGE
+                } else {
+                    this.domain.originalGridData = data.gtransactLogList;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+        }
     }
 
     dateTimeConvertion(dateObj) {
@@ -92,6 +96,16 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
 
     loginIdFindFormGridClickOK(data) {
         this.domain.queryData.loginId = data[0].loginId;
+    }
+
+    validateDates(dateFrom, dateTo, focusId) {
+        if (this.validateDateRange(dateFrom, dateTo) < 0) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $(focusId).trigger('focus');
+            });
+            return false;
+        }
+        return true;
     }
 
 }

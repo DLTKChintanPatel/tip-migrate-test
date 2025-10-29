@@ -22,6 +22,7 @@ import { GtStdUsedResponeDTO } from "src/sm_client/app/common/dataservice/dto/gt
 import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED" | "RECORD_REFRESHED";
 
@@ -79,20 +80,22 @@ export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProp
     isToolLimitationCommentUpdated?: boolean;
     isToolLimitationAttachmentUpdated?: boolean;
     warehouse?: string;
+    revisedByName?: string;
+    statusRevisedByName?: string;
+
 }
 
 @Injectable({
     providedIn: 'root'
 })
-export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, any> implements DomainInterface {
+export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMasterDomainEventType> implements DomainInterface {
+    private readonly KEY_NAME = 'toolNum';
     userData: any;
     mapSource: DataSource;
     active: boolean;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
-    originalGridData: ExtendedGtMaster[];
-    currentGridResults: ExtendedGtMaster[];
     currentSelectedRecord: ExtendedGtMaster;
     activeRecords: boolean;
     isGtMasterRecReadOnly: boolean;
@@ -141,11 +144,15 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
     wasRecordLockedbyOther?: boolean = false;
-    gridSettings: any;
+    initiateQuery: boolean = false;
 
     constructor() {
         super();   
         this.initialize(); 
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
     
     onBusinessUnitUpdated(userData: any) {
@@ -163,13 +170,12 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     clear() {}
 
     initialize() {
+        this.initGridStateInfo();
         this.mapSource = null;
         this.active = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
         this.currentSelectedRecord = {};
         this.activeRecords = true;
         this.isGtMasterRecReadOnly = false;
@@ -182,6 +188,10 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         };
         this.allAttachmentBarSettings = [];
         this.initLookUpElement();
+    }
+
+    initGridStateInfo() {
+        this.resetGridStateInfo(this.getKeyName());
     }
 
     createRecord() {
@@ -232,11 +242,4 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         return this.gtType;
     }
 
-    getGridSettings() {
-        return this.gridSettings;
-    }
-
-    setGridSettings(gridSettings) {
-        this.gridSettings = gridSettings;
-    }
 }

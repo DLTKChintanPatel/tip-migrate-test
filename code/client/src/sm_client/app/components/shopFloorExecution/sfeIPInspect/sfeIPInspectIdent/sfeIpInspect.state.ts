@@ -5,4 +5,10 @@ export const sfeIpInspectIdentState: Ng2StateDeclaration = {
   name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectident',
   url:  '/sfeipinspectident',
   component: IpInspectIdent,
+  params: {
+      "ipsn": null,
+      "stateToReturn": null,
+      "sessionSn": null,
+      "isInitiating": null
+  }
 };

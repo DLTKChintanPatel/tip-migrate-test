@@ -58,6 +58,8 @@ export interface SupplierRating {
     overall6Month?: number;
     overall12Month?: number;
    
+    riActivity?: string;
+    riQualityActivity?: string;
     poActivity?: string;
     ncActivity?: string;
     legacyActivity?: string;

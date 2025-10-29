@@ -14,7 +14,7 @@ import { ReceivingInspection } from '../../receivingInspection.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -149,10 +149,10 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    data.riRecord.dateInsp = dateToFrmtDate(data.riRecord.dateInsp);
+                    data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
                     this.domain.riIdentRec = data;
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout();

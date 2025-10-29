@@ -77,8 +77,8 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.showIpTypeHistory = false;
 
         this.ipTypeParamsGridData = [];
-        this.selectedListRow = null;
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentGridResults = [];
         this.criteriaStatusList = [];
@@ -100,8 +100,8 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
 
     clear () {
         this.ipTypeParamsGridData = [];
-        this.selectedListRow = null;
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentIpTypeParamsRecordIndex = 0;
         this.currentGridResults = [];
         this.allAttachmentBarSettings = [];

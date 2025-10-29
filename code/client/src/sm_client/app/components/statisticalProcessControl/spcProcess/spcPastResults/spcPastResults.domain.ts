@@ -27,6 +27,9 @@ export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupE
     sessionAvailable: boolean;
     query: any;
     userData: any;
+    readonly chartYAxisPadding: number = 0.02;
+    readonly visibleDataPointLimit: number = 60;
+    
     constructor () {
         super();
         this.clear();

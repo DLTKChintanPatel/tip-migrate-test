@@ -125,49 +125,59 @@ public class ApprovalGroupService {
     @Autowired
     private CodeMaintenanceUtilService codeMaintenanceUtilService;
 
+    @Autowired
+    private DashboardService dashboardService;
+
     public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
-        if ( req.getLoginid().equals( req.getResponsibleForAppr() ) ) {
-            /** Handles the scenario where the approver is same as the person
-             * logged in */
-            if ( !req.isUserChanged() || req.isSamlUser()) {
-                response.setIsValid( true );
-            } else {
-                response = validateLoginIdAndPassword( req, response );
-            }
-            return response;
+    if (req.getLoginid().equals(req.getResponsibleForAppr())) {
+        /** Handles the scenario where the approver is same as the person logged in */
+        if (!req.isUserChanged() || req.isSamlUser()) {
+            response.setIsValid(true);
         } else {
-            //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
-            if ( req.getResponsibleForAppr().toUpperCase().equals( req.getResponsibleForAppr() ) ) {
-                if ( this.validateLoginIdOrApprGrp( req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response, req.getModuleSn() ) && req.isUserChanged() ) {
-                    if(!req.isSamlUser()) {
+            response = validateLoginIdAndPassword(req, response);
+        }
+        return response;
+    } else {
+        //Validate if Login id is same as responsible for approval. If not then validate if login id is valid member of approval group
+        if (req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())) {
+            // FIXED: Separate approval validation from password validation
+            boolean hasApprovalPermission = this.validateLoginIdOrApprGrp(req.getLoginid(),
+                    req.getBusinessUnit(),
+                    req.getResponsibleForAppr(),
+                    req.getModuleName(), response, req.getModuleSn());
+            if (hasApprovalPermission) {
+                if (req.isUserChanged()) {
+                    // User changed - need password validation
+                    if (!req.isSamlUser()) {
                         response = validateLoginIdAndPassword(req, response);
+                    } else {
+                        response.setIsValid(true);
                     }
-                    else {
-                        response.setIsValid( true );
-                    }
+                } else {
+                    // User didn't change - approval permission is sufficient
+                    response.setIsValid(true);
+                }
+            }
+            // If hasApprovalPermission is false, response.setIsValid(false) was already set in validateLoginIdOrApprGrp
+        } else {
+            //NC program to ncr
+            if (EnumTypes.MODULE_NAME.NC == req.getModuleName() && req.getModuleSn() != 0 &&
+                    this.ncNcrApprovalCheck(req.getLoginid(), req.getBusinessUnit(), req.getModuleSn())) {
+                response.setIsValid(Boolean.TRUE);
+                if (!req.isSamlUser()) {
+                    response = validateLoginIdAndPassword(req, response);
+                } else {
+                    response.setIsValid(true);
                 }
             } else {
-                //NC program to ncr
-                if(EnumTypes.MODULE_NAME.NC == req.getModuleName() && req.getModuleSn() != 0 && this.ncNcrApprovalCheck(req.getLoginid(), req.getBusinessUnit(), req.getModuleSn())){
-                    response.setIsValid(Boolean.TRUE);
-                    if(!req.isSamlUser()) {
-                        response = validateLoginIdAndPassword(req, response);
-                    }else {
-                        response.setIsValid( true );
-                    }
-
-                } else {
-                    response.setIsValid( Boolean.FALSE );
-                }
-
+                response.setIsValid(Boolean.FALSE);
             }
         }
-
-        return response;
     }
-
+    return response;
+}
     private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword ( ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response ) throws Throwable {
         //Validate login id and password when approving as another user
         AcIds acIds = businessUnitDAO.getAcIds( req.getLoginid() );
@@ -213,29 +223,41 @@ public class ApprovalGroupService {
         }
         return allowedApprovalGroupsSet;
     }
-
-    public boolean validateLoginIdOrApprGrp ( String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response, long moduleSn ) {
+    public boolean validateLoginIdOrApprGrp(String loginId, String businessUnit, String responsibleForAppr,
+                                            EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response,
+                                            long moduleSn) {
         boolean isValid = false;
-        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup( loginId, businessUnit );
-        if ( allowedApprovalGroupsSet.contains( responsibleForAppr ) ) {
-            /** Handles the case where the logged in user has authority to
-             * approve based on security group and approval group relations */
-            response.setIsValid( true );
+
+        // STEP 1: Check direct Login ID to Approval Group relationship (NEW!)
+        if (!isValid && (EnumTypes.MODULE_NAME.SFE == moduleName || moduleName == null)) {
+            if (gApprGroupsToLoginRelDAO.isLoginIdValidForApprovalGroup(loginId, responsibleForAppr, businessUnit, String.valueOf(EnumTypes.MODULE_NAME.SFE))) {
+                response.setIsValid(true);
+                isValid = true;
+                return isValid; // Early return on success
+            }
+        }
+
+        // STEP 2: Check via Security Groups (existing logic)
+        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup(loginId, businessUnit);
+        if (allowedApprovalGroupsSet.contains(responsibleForAppr)) {
+            response.setIsValid(true);
             isValid = true;
         } else {
-            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(null, moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList( businessUnit ), responsibleForAppr );
-            if ( allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains( loginId ) ) {
-                /** Handles the case where the logged in user has authority to
-                 * approve based on approval group to login relation */
-                response.setIsValid( true );
+            // STEP 3: Check via Notification/Direct Assignment (existing fallback)
+            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(null, moduleName,
+                    EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(businessUnit),
+                    responsibleForAppr);
+            if (allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(loginId)) {
+                response.setIsValid(true);
                 isValid = true;
             } else {
-                response.setIsValid( false );
+                response.setIsValid(false);
             }
-            //NC program to ncr
-            if(!isValid && EnumTypes.MODULE_NAME.NC == moduleName && moduleSn != 0){
+
+            // STEP 4: NC program to ncr check (existing logic)
+            if (!isValid && EnumTypes.MODULE_NAME.NC == moduleName && moduleSn != 0) {
                 isValid = ncNcrApprovalCheck(loginId, businessUnit, moduleSn);
-                response.setIsValid( isValid );
+                response.setIsValid(isValid);
             }
         }
 
@@ -576,6 +598,9 @@ public class ApprovalGroupService {
         } else {
             boolean res = gApprovalGroupsDAO.saveGAppGroups(group, req.isIsCreating());
             response.setSuccess(res);
+        }
+        if (response.isSuccess() && "I".equals(req.getRStatus())) {
+            dashboardService.decreaseCallBoardCountBasedOnApprovalGrp(req.getApprovalGroup(), req.getBusinessUnit());
         }
         return response;
     }

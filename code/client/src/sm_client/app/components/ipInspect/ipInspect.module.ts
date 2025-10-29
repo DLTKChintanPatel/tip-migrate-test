@@ -48,6 +48,7 @@ import { PartCriticalityFindFormModule } from "../common/findFormAngular/partCri
 import { ProductGroupFindFormModule } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
 import { ProductSubGroupFindFormModule } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -101,6 +102,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         AlternatePartFindFormModule,
         TipInfoDrilldownModule,
         IpTypeFindFormModule,
+        TipNavigationBarModule
     ],
     declarations: [IpInspectComponent],
 })

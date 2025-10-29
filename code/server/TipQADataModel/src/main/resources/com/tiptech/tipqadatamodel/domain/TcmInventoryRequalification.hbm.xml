@@ -49,6 +49,79 @@ and open the template in the editor.
     <property name="tcmInventoryPk" type="long">
         <column name="TCM_INVENTORY_PK" precision="10" scale="0" not-null="true"/>
     </property>
+    <!-- Enhanced Requalification Modal Fields (Bug TFS-2331817) -->
+    <property name="newMechanicalLifeMinutes" type="java.lang.Long">
+      <column name="NEW_MECHANICAL_LIFE_MINUTES" precision="10" scale="0"/>
+    </property>
+    <property name="newHandlingLifeMinutes" type="java.lang.Long">
+      <column name="NEW_HANDLING_LIFE_MINUTES" precision="10" scale="0"/>
+    </property>
+    <property name="newAccumulatedTime" type="java.lang.Long">
+      <column name="NEW_ACCUMULATED_TIME" precision="10" scale="0"/>
+    </property>
+    <property name="newStagingLifeMinutes" type="java.lang.Long">
+      <column name="NEW_STAGING_LIFE_MINUTES" precision="10" scale="0"/>
+    </property>
+    <property name="newLifeLimitExpDate" type="timestamp">
+      <column name="NEW_LIFE_LIMIT_EXP_DATE" length="8"/>
+    </property>
+    <property name="requalificationMode" type="string">
+      <column name="REQUALIFICATION_MODE" length="20"/>
+    </property>
+    <property name="newRemainingMechanicalLifeMinutes" type="java.lang.Long">
+      <column name="NEW_REMAINING_MECHANICAL_LIFE_MINUTES" precision="18" scale="0"/>
+    </property>
+    <property name="newRemainingHandlingLifeMinutes" type="java.lang.Long">
+      <column name="NEW_REMAINING_HANDLING_LIFE_MINUTES" precision="18" scale="0"/>
+    </property>
+    <property name="newShelfLifeWipExpirationDate" type="timestamp">
+      <column name="NEW_SHELF_LIFE_WIP_EXP_DATE" length="8"/>
+    </property>
+    <property name="newStorageLifeExpirationDate" type="timestamp">
+      <column name="NEW_STORAGE_LIFE_EXP_DATE" length="8"/>
+    </property>
+    <property name="inventoryStatusUpdate" type="string">
+      <column name="INVENTORY_STATUS_UPDATE" length="50"/>
+    </property>
+    <property name="preReleaseNumberUpdate" type="string">
+      <column name="PRE_RELEASE_NUMBER_UPDATE" length="50"/>
+    </property>
+    <property name="clearPreReleaseNumber" type="string">
+      <column name="CLEAR_PRE_RELEASE_NUMBER" length="1"/>
+    </property>
+    <property name="newRemainingContainerQty" type="java.math.BigDecimal">
+      <column name="NEW_REMAINING_CONTAINER_QTY" precision="18" scale="4"/>
+    </property>
+    <property name="containerQtyUpdateType" type="string">
+      <column name="CONTAINER_QTY_UPDATE_TYPE" length="10"/>
+    </property>
+    <property name="containerQtyUpdateValue" type="java.math.BigDecimal">
+      <column name="CONTAINER_QTY_UPDATE_VALUE" precision="18" scale="4"/>
+    </property>
+    <property name="mechanicalLifeUpdateType" type="string">
+      <column name="MECHANICAL_LIFE_UPDATE_TYPE" length="10"/>
+    </property>
+    <property name="mechanicalLifeUpdateValue" type="java.lang.Long">
+      <column name="MECHANICAL_LIFE_UPDATE_VALUE" precision="10" scale="0"/>
+    </property>
+    <property name="handlingLifeUpdateType" type="string">
+      <column name="HANDLING_LIFE_UPDATE_TYPE" length="10"/>
+    </property>
+    <property name="handlingLifeUpdateValue" type="java.lang.Long">
+      <column name="HANDLING_LIFE_UPDATE_VALUE" precision="10" scale="0"/>
+    </property>
+    <property name="reasonForAdjustment" type="text">
+      <column name="REASON_FOR_ADJUSTMENT"/>
+    </property>
+    <property name="dateOfInvManRecShi" type="timestamp">
+      <column name="DATE_OF_INV_MAN_REC_SHI" length="8"/>
+    </property>
+    <property name="shelfLifeCalcDateType" type="string">
+      <column name="SHELF_LIFE_CALC_DATE_TYPE" length="20"/>
+    </property>
+    <property name="launchedFromHeader" type="string">
+      <column name="LAUNCHED_FROM_HEADER" length="1"/>
+    </property>
   </class>
 
   <database-object>

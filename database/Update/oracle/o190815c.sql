@@ -13,6 +13,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190815c';
   res := update_begin_step(filename, '7.10.11');
@@ -27,27 +29,42 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER TCM_CRIT_ATTACH_TRG BEFORE INSERT ON TCM_CRIT_ATTACH FOR EACH ROW WHEN ((NEW.TCM_CRIT_ATTACH_PK IS NULL) OR (NEW.TCM_CRIT_ATTACH_PK < 1)) BEGIN :NEW.TCM_CRIT_ATTACH_PK := TCM_CRIT_ATTACH_SEQ.NEXTVAL; END;';
-	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER TCM_GRP_TO_ATTACH_TRG BEFORE INSERT ON TCM_GRP_TO_ATTACH FOR EACH ROW WHEN ((NEW.TCM_GRP_TO_ATTACH_PK IS NULL) OR (NEW.TCM_GRP_TO_ATTACH_PK < 1)) BEGIN :NEW.TCM_GRP_TO_ATTACH_PK := TCM_GRP_TO_ATTACH_SEQ.NEXTVAL; END;';
-	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER TCM_MEMO_HIST_TRG BEFORE INSERT ON TCM_MEMO_HIST FOR EACH ROW WHEN ((NEW.TCM_MEMO_HIST_PK IS NULL) OR (NEW.TCM_MEMO_HIST_PK < 1)) BEGIN :NEW.TCM_MEMO_HIST_PK := TCM_MEMO_HIST_SEQ.NEXTVAL; END;';
-	  
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER TCM_MEMO_TEXT_TRG BEFORE INSERT ON TCM_MEMO_TEXT FOR EACH ROW WHEN ((NEW.TCM_MEMO_TEXT_PK IS NULL) OR (NEW.TCM_MEMO_TEXT_PK < 1)) BEGIN :NEW.TCM_MEMO_TEXT_PK := TCM_MEMO_TEXT_SEQ.NEXTVAL; END;';
-	  
+    BEGIN
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER TCM_CRIT_ATTACH_TRG BEFORE INSERT ON TCM_CRIT_ATTACH FOR EACH ROW WHEN ((NEW.TCM_CRIT_ATTACH_PK IS NULL) OR (NEW.TCM_CRIT_ATTACH_PK < 1)) BEGIN :NEW.TCM_CRIT_ATTACH_PK := TCM_CRIT_ATTACH_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+      WHEN editionable_error THEN NULL;
+    END;
+
+    BEGIN
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER TCM_GRP_TO_ATTACH_TRG BEFORE INSERT ON TCM_GRP_TO_ATTACH FOR EACH ROW WHEN ((NEW.TCM_GRP_TO_ATTACH_PK IS NULL) OR (NEW.TCM_GRP_TO_ATTACH_PK < 1)) BEGIN :NEW.TCM_GRP_TO_ATTACH_PK := TCM_GRP_TO_ATTACH_SEQ.NEXTVAL; END;';
+    EXCEPTION
+      WHEN editionable_error THEN NULL;
+    END;
+
+    BEGIN
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER TCM_MEMO_HIST_TRG BEFORE INSERT ON TCM_MEMO_HIST FOR EACH ROW WHEN ((NEW.TCM_MEMO_HIST_PK IS NULL) OR (NEW.TCM_MEMO_HIST_PK < 1)) BEGIN :NEW.TCM_MEMO_HIST_PK := TCM_MEMO_HIST_SEQ.NEXTVAL; END;';
+    EXCEPTION
+      WHEN editionable_error THEN NULL;
+    END;
+
+    BEGIN
+      Execute Immediate
+      'CREATE OR REPLACE TRIGGER TCM_MEMO_TEXT_TRG BEFORE INSERT ON TCM_MEMO_TEXT FOR EACH ROW WHEN ((NEW.TCM_MEMO_TEXT_PK IS NULL) OR (NEW.TCM_MEMO_TEXT_PK < 1)) BEGIN :NEW.TCM_MEMO_TEXT_PK := TCM_MEMO_TEXT_SEQ.NEXTVAL; END;';
+    EXCEPTION
+      WHEN editionable_error THEN NULL;
+    END;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
 	  commit;
-	  
+
     end;
   End If;	 
 END;
 /
-
 Exit;

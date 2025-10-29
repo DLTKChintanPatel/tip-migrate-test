@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 public class CmListResultDTO extends CmRecord {
 
     private String assignedToName;
@@ -139,6 +141,11 @@ public class CmListResultDTO extends CmRecord {
             this.setDateExtended((Date) item[index++]);
             this.setTaskPlanNextEscDate((Date) item[index++]);
             this.setTaskPlanLastEscLoginid((String) item[index++]);
+            if (!isNull(item[index])) {
+                this.setTaskSequence(((BigDecimal) item[index]).longValue());
+            }
+            index++;
+
         }
 
         if (!selects.isEmpty()) {

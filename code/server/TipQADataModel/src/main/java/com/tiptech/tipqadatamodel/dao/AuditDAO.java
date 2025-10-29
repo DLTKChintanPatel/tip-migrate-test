@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -107,50 +108,52 @@ public class AuditDAO extends BaseDAO{
     @Autowired
     PaginationUtilDAO paginationUtilDAO;
 
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Data types verified from AmRecord.java domain entity
     private static enum AuditListCoulmns {
-        supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
-        siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE")),
-        auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE")),
-        amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN")),
-        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE")),
-        dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED")),
-        dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED")),
-        auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS")),
-        supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
-        project(Map.of("dbName", "AM_RECORD", "columnName1", "PROJECT")),
-        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
-        location(Map.of("dbName", "AM_RECORD", "columnName1", "LOCATION")),
-        factoryCode(Map.of("dbName", "AM_RECORD", "columnName1", "FACTORY_CODE")),
-        passFail(Map.of("dbName", "AM_RECORD", "columnName1", "PASS_FAIL")),
-        inspBy(Map.of("dbName", "AM_RECORD", "columnName1", "INSP_BY")),
-        inspByName(Map.of("dbName", "AC_IDS4", "columnName1", "FIRSTNAME","aliasName1" ,"F4", "columnName2", "LASTNAME", "aliasName2","L4")), // F4 & L4
-        assignedTo(Map.of("dbName", "AM_RECORD", "columnName1" , "ASSIGNED_TO")),
-        assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1", "F1", "columnName2", "LASTNAME", "aliasName2", "L1")), // F1 & L1
-        auditTypeRev(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE_REV")),
-        toBeAudited(Map.of("dbName", "AM_RECORD", "columnName1", "TO_BE_AUDITED")),
-        toBeAuditedName(Map.of("dbName", "AC_IDS3", "columnName1", "FIRSTNAME" , "aliasName1", "F3", "columnName2", "LASTNAME", "aliasName2", "L3")), // F3 & L3
-        customerNumber(Map.of("dbName", "AM_RECORD", "columnName1", "CUSTOMER_NUMBER")),
-        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
-        auditPerformedBy(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_PERFORMED_BY")),
-        auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
-        summary(Map.of("dbName", "AM_RECORD", "columnName1", "SUMMARY")),
-        scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS")),
-        auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED")),
-        whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED")),
-        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED")),
-        businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
-        revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION")),
-        programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE")),
-        pcntPassed(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_PASSED")),
-        totalPassed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_PASSED")),
-        totalFailed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_FAILED")),
-        pcntMaxWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_MAX_WEIGHTED")),
-        totalScore(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_SCORE")),
-        totalPossible(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POSSIBLE")),
-        totalWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_WEIGHTED")),
-        totalPosWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POS_WEIGHTED")),
-        whoModified(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_MODIFIED"));
+        supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER", "dataType", "string")),
+        siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE", "dataType", "string")),
+        auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE", "dataType", "string")),
+        amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN", "dataType", "number")),
+        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE", "dataType", "date", "skipDateConversion", "true")),
+        dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED", "dataType", "date")),
+        dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED", "dataType", "date")),
+        auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS", "dataType", "string")),
+        supplierName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME", "dataType", "string")),
+        project(Map.of("dbName", "AM_RECORD", "columnName1", "PROJECT", "dataType", "string")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
+        location(Map.of("dbName", "AM_RECORD", "columnName1", "LOCATION", "dataType", "string")),
+        factoryCode(Map.of("dbName", "AM_RECORD", "columnName1", "FACTORY_CODE", "dataType", "string")),
+        passFail(Map.of("dbName", "AM_RECORD", "columnName1", "PASS_FAIL", "dataType", "string")),
+        inspBy(Map.of("dbName", "AM_RECORD", "columnName1", "INSP_BY", "dataType", "string")),
+        inspByName(Map.of("dbName", "AC_IDS4", "columnName1", "FIRSTNAME","aliasName1" ,"F4", "columnName2", "LASTNAME", "aliasName2","L4", "dataType", "string")), // F4 & L4
+        assignedTo(Map.of("dbName", "AM_RECORD", "columnName1" , "ASSIGNED_TO", "dataType", "string")),
+        assignedToName(Map.of("dbName", "AC_IDS1", "columnName1", "FIRSTNAME", "aliasName1", "F1", "columnName2", "LASTNAME", "aliasName2", "L1", "dataType", "string")), // F1 & L1
+        auditTypeRev(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE_REV", "dataType", "number")),
+        toBeAudited(Map.of("dbName", "AM_RECORD", "columnName1", "TO_BE_AUDITED", "dataType", "string")),
+        toBeAuditedName(Map.of("dbName", "AC_IDS3", "columnName1", "FIRSTNAME" , "aliasName1", "F3", "columnName2", "LASTNAME", "aliasName2", "L3", "dataType", "string")), // F3 & L3
+        customerNumber(Map.of("dbName", "AM_RECORD", "columnName1", "CUSTOMER_NUMBER", "dataType", "string")),
+        customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME", "dataType", "string")),
+        auditPerformedBy(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_PERFORMED_BY", "dataType", "string")),
+        auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2", "dataType", "string")), //F2 &
+        summary(Map.of("dbName", "AM_RECORD", "columnName1", "SUMMARY", "dataType", "string")),
+        scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS", "dataType", "string")),
+        auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED", "dataType", "string")),
+        whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED", "dataType", "string")),
+        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED", "dataType", "date", "skipDateConversion", "true")),
+        businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION", "dataType", "number")),
+        programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE", "dataType", "string")),
+        pcntPassed(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_PASSED", "dataType", "number")),
+        totalPassed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_PASSED", "dataType", "number")),
+        totalFailed(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_FAILED", "dataType", "number")),
+        pcntMaxWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "PCNT_MAX_WEIGHTED", "dataType", "number")),
+        totalScore(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_SCORE", "dataType", "number")),
+        totalPossible(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POSSIBLE", "dataType", "number")),
+        totalWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_WEIGHTED", "dataType", "number")),
+        totalPosWeighted(Map.of("dbName", "AM_RECORD", "columnName1", "TOTAL_POS_WEIGHTED", "dataType", "number")),
+        whoModified(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_MODIFIED", "dataType", "string")),
+        dateModified(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_MODIFIED", "dataType", "date"));
 
         private  Map<String, String> auditlistColumnIndicator;
 
@@ -169,6 +172,14 @@ public class AuditDAO extends BaseDAO{
                 }
             }
             return null;
+        }
+
+        public static Map<String, Map<String, String>> toMap() {
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            for (AuditListCoulmns column : AuditListCoulmns.values()) {
+                columnMapping.put(column.name(), column.getAuditlistColumnIndicator());
+            }
+            return columnMapping;
         }
 
     }
@@ -1135,7 +1146,9 @@ public class AuditDAO extends BaseDAO{
         return queryResponse;
     }
 
-    public Map<Long, List<AuditListResultDTO>> getAuditListPagination(List<String> suppliers, String businessUnit, List<String> auditTypes,
+    // BACKUP: Original implementation before refactoring with PaginationUtilDAO 
+    /*
+    public Map<Long, List<AuditListResultDTO>> getAuditListPagination_BACKUP(List<String> suppliers, String businessUnit, List<String> auditTypes,
                                                  QueryOptionsDTO qOptions, String rStatus, String customer,
                                                  Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData) {
 
@@ -1715,6 +1728,490 @@ public class AuditDAO extends BaseDAO{
 
         return resultMap;
     }
+    */
+
+    // REFACTORED: New implementation using PaginationUtilDAO methods
+    //TODO: Assess what needs to be changed to accommodate PaginationUtilDAO's refactored code (For TFS 2377988)
+    public Map<Long, List<AuditListResultDTO>> getAuditListPagination(List<String> suppliers, String businessUnit, List<String> auditTypes,
+                                                 QueryOptionsDTO qOptions, String rStatus, String customer,
+                                                 Map<String, Set<String>> supplierSiteCodeMap, List<String> businessUnitList, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData) {
+
+        Map<Long, List<AuditListResultDTO>> resultMap = new HashMap<>();
+        List<AuditListResultDTO> response = new ArrayList<>();
+        List<SelectDTO> selects = qOptions.getSelects();
+        Long totalCount = 0L;
+        String filterString = "";
+        String lockString = "";
+        String currentDate = "";
+        
+        // Initialize custom fields and database-specific settings
+        if (selects != null && selects.size() > 0) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+            currentDate = "GETDATE()";
+        } else {
+            currentDate = "SYSDATE";
+        }
+
+        // Get sort options using PaginationUtilDAO
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+
+        // Get filter string using PaginationUtilDAO with column mapping
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            Map<String, Map<String, String>> columnMapping = AuditListCoulmns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+
+        // Extract pagination parameters from loadOptions
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+
+        // Generate CTEs using PaginationUtilDAO utility methods
+        CteQueryResponseDTO countryCodesCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("LoginCountryCodes", lockString);
+        CteQueryResponseDTO businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "AM_AUDIT_TO_PN", "PART_NUMBER", true, businessUnitsCte.getCteName());
+        CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
+        CteQueryResponseDTO exportControlActiveCte = PaginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        CteQueryResponseDTO securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        CteQueryResponseDTO manageBySiteCodeCte = PaginationUtilDAO.getManageBySiteCodeCTE("ManageBySiteCode", lockString, businessUnitsCte.getCteName());
+        CteQueryResponseDTO restrictSupplierCte = PaginationUtilDAO.getRestrictSupplierCTE("RestrictSupplier", lockString, businessUnitsCte.getCteName());
+        CteQueryResponseDTO supplierSiteCodesCte = PaginationUtilDAO.getSupplierSiteCodesCTE("SupplierSiteCodes", lockString, businessUnitsCte.getCteName());
+
+        // Build the main query with CTEs
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("WITH ").append(countryCodesCte.getQueryString()).append(",\n");
+        sql.append(businessUnitsCte.getQueryString()).append(",\n");
+        sql.append(itemMasterCte.getQueryString()).append(",\n");
+        sql.append(exportLicenseCte.getQueryString()).append(",\n");
+        sql.append(exportControlActiveCte.getQueryString()).append(",\n");
+        sql.append(securityGroupCte.getQueryString()).append(",\n");
+        sql.append(manageBySiteCodeCte.getQueryString()).append(",\n");
+        sql.append(restrictSupplierCte.getQueryString()).append(",\n");
+        sql.append(supplierSiteCodesCte.getQueryString()).append(",\n");
+
+        // Add ProprietaryPartCheck CTE (audit-specific)
+        sql.append("ProprietaryPartCheck AS (\n" +
+                "    SELECT DISTINCT AMSN\n" +
+                "    FROM AM_AUDIT_TO_PN AATP ").append(lockString).append("\n" +
+                "    INNER JOIN ItemMasterInfo IMI ").append(lockString).append(" ON AATP.PART_NUMBER = IMI.PART_NUMBER\n" +
+                "    WHERE IMI.PROPRIETARY = 'T'\n" +
+                "),\n");
+
+        // Add FinalResults CTE with audit-specific logic
+        sql.append("FinalResults AS (\n" +
+                "-- Main query to retrieve audit records\n" +
+                "SELECT DISTINCT \n" +
+                "    AM_RECORD.AMSN, \n" +
+                "    AM_RECORD.AUDIT_TYPE, \n" +
+                "    AM_RECORD.SCHEDULED_DATE,\n" +
+                "    AM_RECORD.DATE_STARTED, \n" +
+                "    AM_RECORD.DATE_COMPLETED, \n" +
+                "    AM_RECORD.AUDIT_STATUS,\n" +
+                "    AM_RECORD.SUPPLIER, \n" +
+                "    AM_RECORD.PROJECT, \n" +
+                "    AM_RECORD.LOCATION,\n" +
+                "    AM_RECORD.FACTORY_CODE, \n" +
+                "    AM_RECORD.PASS_FAIL, \n" +
+                "    AM_RECORD.INSP_BY,\n" +
+                "    AM_RECORD.ASSIGNED_TO, \n" +
+                "    AM_RECORD.TO_BE_AUDITED, \n" +
+                "    AM_RECORD.BUSINESS_UNIT,\n" +
+                "    AM_RECORD.REVISION, \n" +
+                "    AM_RECORD.AUDIT_PERFORMED_BY, \n" +
+                "    AM_RECORD.PROGRAM_CODE,\n" +
+                "    AM_RECORD.CUSTOMER_NUMBER, \n" +
+                "    AM_RECORD.SITE_CODE, \n" +
+                "    AM_RECORD.SUMMARY,\n" +
+                "    AM_RECORD.SCHEDULE_COMMENTS, \n" +
+                "    AM_RECORD.AUDIT_APPROVED, \n" +
+                "    AM_RECORD.WHO_APPROVED,\n" +
+                "    AM_RECORD.DATE_APPROVED, \n" +
+                "    AM_RECORD.AUDIT_TYPE_REV,\n" +
+                "    G_VENDOR.V_NAME,\n" +
+                "    G_CUSTOMER.CUSTOMER_NAME,\n" +
+                "    G_PROJECT.CONTRACT,\n" +
+                "    G_PROJECT.PRIORITY_RATING,\n" +
+                "    AC_IDS1.FIRSTNAME AS F1, \n" +
+                "    AC_IDS1.LASTNAME AS L1,\n" +
+                "    AC_IDS2.FIRSTNAME AS F2, \n" +
+                "    AC_IDS2.LASTNAME AS L2,\n" +
+                "    AC_IDS3.FIRSTNAME AS F3, \n" +
+                "    AC_IDS3.LASTNAME AS L3,\n" +
+                "    AC_IDS4.FIRSTNAME AS F4, \n" +
+                "    AC_IDS4.LASTNAME AS L4,\n" +
+                "    AM_RECORD.DATE_MODIFIED, \n" +
+                "    AM_RECORD.WHO_MODIFIED,\n" +
+                "    AM_RECORD.PCNT_PASSED, \n" +
+                "    AM_RECORD.TOTAL_PASSED,\n" +
+                "    AM_RECORD.TOTAL_FAILED, \n" +
+                "    AM_RECORD.PCNT_MAX_WEIGHTED,\n" +
+                "    AM_RECORD.TOTAL_SCORE, \n" +
+                "    AM_RECORD.TOTAL_POSSIBLE,\n" +
+                "    AM_RECORD.TOTAL_WEIGHTED, \n" +
+                "    AM_RECORD.TOTAL_POS_WEIGHTED,\n" +
+                "    G_PROJECT.PROJECT_DESC, \n" +
+                "    AM_RECORD.R_STATUS");
+
+        // Handle custom field selections
+        for (SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        // Add FROM clause with joins
+        sql.append("FROM \n" +
+                "    AM_RECORD ").append(lockString).append("\n" +
+                "LEFT JOIN G_VENDOR ").append(lockString).append(" ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
+                "    AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
+                "LEFT JOIN G_CUSTOMER ").append(lockString).append(" ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
+                "    AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
+                "LEFT JOIN G_PROJECT ").append(lockString).append(" ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n" +
+                "    AND (G_PROJECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM BusinessUnits))\n" +
+                "LEFT JOIN AC_IDS AC_IDS1 ").append(lockString).append(" ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS2 ").append(lockString).append(" ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS3 ").append(lockString).append(" ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n" +
+                "LEFT JOIN AC_IDS AC_IDS4 ").append(lockString).append(" ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n" +
+                "LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN1 ").append(lockString).append(" ON (AM_RECORD.AMSN = AM_AUDIT_TO_PN1.AMSN)\n" +
+                "    AND (AM_AUDIT_TO_PN1.BUSINESS_UNIT = AM_RECORD.BUSINESS_UNIT)\n" +
+                "LEFT JOIN ItemMasterInfo IMI ").append(lockString).append(" ON (AM_AUDIT_TO_PN1.PART_NUMBER = IMI.PART_NUMBER)");
+        
+        // Add custom joins from query options
+        for (String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        // Add ExportControlActive join - use appropriate syntax for database
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append("\nCROSS APPLY ExportControlActive ECA ").append(lockString).append("\n");
+        } else {
+            sql.append("\nCROSS JOIN ExportControlActive ECA\n");
+        }
+        
+        // Add WHERE clause with security logic
+        sql.append("WHERE (\n" +
+                "    -- Case 1: If manageBySiteCode is false and restrictSupplier is NULL, allow access\n" +
+                "    NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM ManageBySiteCode ").append(lockString).append("\n" +
+                "        WHERE manageBySiteCode = 'T'\n" +
+                "    )\n" +
+                "    OR NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM RestrictSupplier ").append(lockString).append("\n" +
+                "        WHERE (restrictSupplier IS NOT NULL AND restrictSupplier <> '')\n" +
+                "    )\n" +
+                "\n" +
+                "    -- Case 2: If manageBySiteCode is true and supplier/sitecode is null, restrict access\n" +
+                "    OR NOT EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM ManageBySiteCode ").append(lockString).append("\n" +
+                "        WHERE manageBySiteCode = 'T'\n" +
+                "        AND (AM_RECORD.SUPPLIER IS NULL OR AM_RECORD.SUPPLIER = '' OR AM_RECORD.SITE_CODE IS NULL OR AM_RECORD.SITE_CODE = '')\n" +
+                "    )\n" +
+                "\n" +
+                "    -- Case 3: If manageBySiteCode is true, check user supplier/sitecode list\n" +
+                "    OR EXISTS (\n" +
+                "        SELECT 1\n" +
+                "        FROM SupplierSiteCodes ").append(lockString).append("\n" +
+                "        WHERE SUPPLIER_NUMBER = AM_RECORD.SUPPLIER\n" +
+                "        AND SITE_CODE = AM_RECORD.SITE_CODE\n" +
+                "    )\n" +
+                ")\n" +
+                "    AND AM_RECORD.AUDIT_STATUS IN ('W', 'S', 'C')\n" +
+                "    AND AM_RECORD.BUSINESS_UNIT = :businessUnit\n" +
+                "    AND AM_RECORD.R_STATUS = :rStatus\n");
+        
+        // Add conditional WHERE clauses
+        if ((suppliers != null) && !suppliers.isEmpty()) {
+            sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
+        sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
+        
+        if (isSupplierRestricted) {
+            sql.append(" AND ( \n");
+            sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("AM_RECORD", "ASSIGNED_TO", siteCodeActivated, loginid, businessUnit));
+            sql.append(" )\n");
+        }
+        
+        // Add criteria from query options
+        for (String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        // Add filter conditions
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        
+        // Add export control and proprietary logic (keeping existing complex logic)
+        sql.append("    -- Apply export control and proprietary logic\n" +
+                "AND (\n" +
+                "    -- If export control is inactive or null, check proprietary status\n" +
+                "    CASE \n" +
+                "        WHEN NOT EXISTS (SELECT 1 FROM ExportControlActive) THEN \n" +
+                "            CASE \n" +
+                "                -- Check proprietary status\n" +
+                "                WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                    -- Check if user is allowed to view proprietary attachments\n" +
+                "                    CASE \n" +
+                "                        WHEN EXISTS (\n" +
+                "                            SELECT 1 \n" +
+                "                            FROM SecurityGroupInfo ").append(lockString).append(" \n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
+                "                        ) THEN 0 -- Not restricted if allowed\n" +
+                "                        ELSE 1 -- Restricted if not allowed\n" +
+                "                    END\n" +
+                "                ELSE 0 -- Not restricted if not proprietary\n" +
+                "            END\n" +
+                "        ELSE 0 -- If export control is active, no restriction applied in this part\n" +
+                "    END = 0 -- Only allow if part is not restricted\n" +
+                ")\n" +
+                "    AND (\n" +
+                "        CASE\n" +
+                "            -- Check if export control is active\n" +
+                "            WHEN ECA.ACTIVATE_EXPORT_CONTROL = 1 THEN\n" +
+                "                CASE\n" +
+                "                    -- Item Master has Country Code\n" +
+                "                    WHEN IMI.HAS_COUNTRY_CODE = 1 THEN\n" +
+                "                        CASE\n" +
+                "\t                        \n" +
+                "                            -- Login ID / Country Match\n" +
+                "\t                               WHEN IMI.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes ").append(lockString).append(") THEN\n" +
+                "\t\t                                CASE\n" +
+                "\t\t\t                                \n" +
+                "\t\t\t                             --Item Master is Proprietary    \n" +
+                "\t\t                                 WHEN IMI.PROPRIETARY ='T' THEN\n" +
+                "                        \t\t\t\t\tCASE\n" +
+                "\t\t                                    -- Export License Relation exists\n" +
+                "\t\t\t\t                                    WHEN EXISTS (\n" +
+                "\t\t\t\t                                        SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL ").append(lockString).append("\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes ").append(lockString).append("))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                                    ELSE 0 -- Do Not Show Part\n" +
+                "\t\t\t\t                                \tEND\n" +
+                "\t\t\t\t                             ELSE 1 -- Show Part\n" +
+                "\t\t\t\t                             END\n" +
+                "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
+                "\t\t                             ELSE \n" +
+                "\t\t                             \tCASE \n" +
+                "\t\t                             \t\t WHEN EXISTS (\n" +
+                "\t\t\t\t                                         SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL ").append(lockString).append("\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes ").append(lockString).append("))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )\n" +
+                "\t\t\t\t                                    ) THEN 1 -- Show Part\n" +
+                "\t\t\t\t                              ELSE 0 -- Do Not Show Part\n" +
+                "\t\t                             \tEND\t\n" +
+                "\t\t                          END\n" +
+                "                    -- Item Master does not have Country Code\n" +
+                "                    ELSE\n" +
+                "                        CASE\n" +
+                "                            -- Item Master Proprietary / Restricted = On\n" +
+                "                            WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                                CASE\n" +
+                "                                    -- Security Group Proprietary On\n" +
+                "                                    WHEN EXISTS (  SELECT 1 \n" +
+                "\t\t\t\t                                        FROM ExportLicenses EL ").append(lockString).append("\n" +
+                "\t\t\t\t                                        WHERE ((EL.LOGINID = 'admin' OR EL.COUNTRY_CODE IN (SELECT COUNTRY_CODE FROM LoginCountryCodes ").append(lockString).append("))\n" +
+                "\t\t\t\t                                        AND ((EL.RECORD_TYPE = 'C' AND EL.COUNTRY_CODE = IMI.COUNTRY_CODE) OR (EL.RECORD_TYPE NOT IN ('L','C') AND EL.PART_NUMBER = IMI.PART_NUMBER))\n" +
+                "\t\t\t\t                                        AND EL.PERMISSION = 'T'\n" +
+                "\t\t\t\t                                        )) THEN 1 -- Show Part\n" +
+                "                                    ELSE 0 -- Do Not Show Part\n" +
+                "                                END\n" +
+                "                            ELSE 1 -- Show Part\n" +
+                "                        END\n" +
+                "                END\n" +
+                "            -- Export control is not active\n" +
+                "            ELSE\n" +
+                "                CASE\n" +
+                "                    -- Item Master Proprietary / Restricted = On\n" +
+                "                    WHEN IMI.PROPRIETARY = 'T' THEN\n" +
+                "                        CASE\n" +
+                "                            -- Security Group Proprietary On\n" +
+                "                            WHEN EXISTS (SELECT 1 FROM SecurityGroupInfo ").append(lockString).append(" WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1) THEN 1 -- Show Part\n" +
+                "                            ELSE 0 -- Do Not Show Part\n" +
+                "                        END\n" +
+                "                    ELSE 1 -- Show Part\n" +
+                "                END\n" +
+                "        END\n" +
+                "    ) = 1 -- Only show rows where the part is not restricted\n" +
+                "\n");
+
+        sql.append(")\n"); // Close FinalResults CTE
+
+        // Use PaginationUtilDAO to generate the final paginated query
+        final String queryAlias = "PR";
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString("FinalResults", queryAlias));
+
+        // Apply sorting using PaginationUtilDAO
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY ").append(queryAlias).append(".AMSN DESC");
+        } else {
+            for (int i = 0; i < sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = AuditListCoulmns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, queryAlias, i == 0));
+                sql.append("\n");
+            }
+        }
+
+        // Apply pagination using PaginationUtilDAO
+        if (exportingData == null || !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+
+        // Execute the query
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        // Set parameters
+        if ((suppliers != null) && !suppliers.isEmpty()) {
+            query.setParameterList("supplier", suppliers);
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("buList", businessUnitList);
+        query.setParameter("loginId", loginid);
+        if (auditTypes.isEmpty()) {
+            auditTypes.add("");
+        }
+        query.setParameterList("auditTypes", auditTypes);
+
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        } else {
+            query.setParameter("rStatus", "A");
+        }
+
+        // Set list parameters from query options
+        Map<String, List> vars = qOptions.getLists();
+        for (String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        
+        // Set date parameters from query options
+        Map<String, Date> dates = qOptions.getDates();
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+
+        // Set pagination parameters (skipRows and takeRows) when not exporting data
+        if (exportingData == null || !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+
+        // Execute query and process results
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            AuditListResultDTO audit = new AuditListResultDTO();
+            audit.setAmsn(((Number) item[0]).longValue());
+            audit.setAuditType((String) item[1]);
+            audit.setScheduledDate((Date) item[2]);
+            audit.setDateStarted((Date) item[3]);
+            audit.setDateCompleted((Date) item[4]);
+            audit.setAuditStatus((String) item[5]);
+            audit.setSupplier((String) item[6]);
+            audit.setProject((String) item[7]);
+            audit.setLocation((String) item[8]);
+            audit.setFactoryCode((String) item[9]);
+            audit.setPassFail((String) item[10]);
+            audit.setInspBy((String) item[11]);
+            audit.setAssignedTo((String) item[12]);
+            audit.setToBeAudited((String) item[13]);
+            audit.setBusinessUnit((String) item[14]);
+            audit.setRevision(((Number) item[15]).longValue());
+            audit.setAuditPerformedBy((String) item[16]);
+            audit.setProgramCode((String) item[17]);
+            audit.setCustomerNumber((String) item[18]);
+            audit.setSiteCode((String) item[19]);
+            audit.setSummary((String) item[20]);
+            audit.setScheduleComments((String) item[21]);
+            audit.setAuditApproved((String) item[22]);
+            audit.setWhoApproved((String) item[23]);
+            audit.setDateApproved((Date) item[24]);
+            audit.setAuditTypeRev(((Number) item[25]).longValue());
+            audit.setSupplierName((String) item[26]);
+            audit.setCustomerName((String) item[27]);
+            audit.setContract((String) item[28]);
+            audit.setPriorityRating((String) item[29]);
+
+            audit.setAssignedToName(StringHelper.getConcatenatedString((String) item[30], (String) item[31]));
+            audit.setAuditperformedByName(StringHelper.getConcatenatedString((String) item[32], (String) item[33]));
+            audit.setToBeAuditedName(StringHelper.getConcatenatedString((String) item[34], (String) item[35]));
+            audit.setInspByName(StringHelper.getConcatenatedString((String) item[36], (String) item[37]));
+
+            audit.setDateModified((Date) item[38]);
+            audit.setWhoModified((String) item[39]);
+            audit.setPcntPassed((BigDecimal) item[40]);
+            audit.setTotalPassed(item[41] == null ? null : ((Number) item[41]).longValue());
+            audit.setTotalFailed(item[42] == null ? null : ((Number) item[42]).longValue());
+            audit.setPcntMaxWeighted((BigDecimal) item[43]);
+            audit.setTotalScore((BigDecimal) item[44]);
+            audit.setTotalPossible((BigDecimal) item[45]);
+            audit.setTotalWeighted((BigDecimal) item[46]);
+            audit.setTotalPosWeighted((BigDecimal) item[47]);
+            audit.setProjectDesc((String) item[48]);
+            audit.setRStatus((String) item[49]);
+            
+            int i = 49;
+            // Handle additional custom fields
+            List<CustomDataDTO> addFields = new ArrayList<>();
+            if (!selects.isEmpty()) {
+                for (SelectDTO s : selects) {
+                    i++;
+                    CustomDataDTO data = new CustomDataDTO();
+                    data.setName(s.getSelectAs());
+                    data.setDisplayName(s.getDisplayKey());
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i], businessUnitList.get(0)));
+                    addFields.add(data);
+                }
+            }
+            audit.setAdditionalFields(addFields);
+
+            totalCount = ((Number) item[++i]).longValue();
+            response.add(audit);
+        }
+
+        resultMap.put(totalCount, response);
+        return resultMap;
+    }
 
 
     public String parseFilterOptionsToSqlString (JsonNode filterOptions){
@@ -1755,9 +2252,13 @@ public class AuditDAO extends BaseDAO{
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             }  else {
-                    if("contains".equals(operator)){
+                    if ("contains".equals(operator) || "notcontains".equals(operator)) {
                         value = "'%" + filterOptions.get(2).asText() + "%'";
-                    }else{
+                    } else if ("startswith".equals(operator)) {
+                        value = "'" + filterOptions.get(2).asText() + "%'";
+                    } else if ("endswith".equals(operator)) {
+                        value = "'%" + filterOptions.get(2).asText() + "'";
+                    } else {
                         value = "'" + filterOptions.get(2).asText() + "'";
                     }
                     if(!isMSSQLDatabase()) {
@@ -1766,10 +2267,11 @@ public class AuditDAO extends BaseDAO{
                     }
             }
 
-
-            if ("contains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo + " " + "LIKE" + " " + value);
-            }else{
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
+            } else {
                 baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
             }
 

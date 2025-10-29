@@ -20,7 +20,7 @@ import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/
 import { prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -67,6 +67,9 @@ import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationC
 import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
+import { IpReportRequestDTO } from '../../common/dataservice/dto/ipReportRequestDTO.model';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { map } from 'rxjs/operators';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -1850,36 +1853,36 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(+key)) {
                     let data: NcCustomElementDataDTO = {};
-                    data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = +key;
+                    data.guiElementsFk = this.lookUpUIElementById.get(+key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(+key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.customElementData[+key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.customElementData[+key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            data.memoText = this.customElementData[+key];
+                            if (data.memoText != this.lookUpUIElementById.get(+key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(+key).attachmentSettings && this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number( this.customElementData[+key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[key], true )) : null;
+                            data.dateValue = this.customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[+key], true )) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
@@ -1915,24 +1918,32 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // deal with real result list here
-                let index = this.domain.ipInspectListGridData.indexOf(this.domain.ipSelectRow);
+                this.domain.setDeletionPerformed(true, this.domain.ipSelectRow.ipsn);
+                let index = this.domain.ipInspectListGridData.findIndex( item => {
+                    return item.ipsn == this.domain.ipSelectRow.ipsn;
+                });
                 if (index >= 0) {
                     this.domain.ipInspectListGridData.splice(index, 1);
                 }
-                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
+                let visibleIndex = this.domain.currentIpGridResults.findIndex( item => {
+                    return item.ipsn == this.domain.ipSelectRow.ipsn;
+                });
                 if (visibleIndex >= 0) {
                     this.domain.currentIpGridResults.splice(visibleIndex, 1);
                 }
+                this.domain.dispatchEvent("RECORD_REFRESHED");
                 if (this.domain.currentIpGridResults.length) {
                     this.domain.currentIpRecordIndex--;
-                    this.doRecordChange();
+                    this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
                 } else {
                     this.domain.currentIpRecordIndex = 0;
+                    this.domain.ipSelectRow = null;
+                    this.domain.inspectDetails = {};
+                    this.domain.inspectDetails.ipRec = {};
                     this.navigateToListTab();
                 }
             }
         });
-        // }
     }
 
     setRecord(record) {
@@ -1968,128 +1979,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return true;
         }
     }
-    // TODO: confirm if we need offline mechanism
-    // clickOfflineIpRecords() {
-    //     let dataGrid = getGridInstance( this.gridContainer );
-    //     if (dataGrid) {
-    //         var ipsnList = [];
-    //         var ipRecordPkList = [];
-    //         var selectedRecords = dataGrid.getSelectedRowKeys();
-    //         if (selectedRecords && selectedRecords.length > 0) {
-    //             selectedRecords.forEach(record => {
-    //                 ipsnList.push(record.ipsn);
-    //                 ipRecordPkList.push(record.ipRecordPk);
-    //             });
-    //             let params = {
-    //                 "businessUnit":   this.userData.businessUnit,
-    //                 "ipsnList":       ipsnList,
-    //                 "ipRecordPkList": ipRecordPkList
-    //             };
 
-    //             this.angularDataService.getIpOfflineInspectionDetailList(params).then( data =>{
-    //                 if ( data.data.message ) {
-    //                     this.warningMessage = data.data.message;
-    //                     angular.element( '#warningMess' ).modal( 'show' );
-    //                 } else {
-    //                     if ( data.data ) {
-    //                         this.storedbNames(ipsnList);
-    //                         this.storeInspectDetailsIndexeddb(data.data.ipInspectionDetailList, data.data.ncTypeList, this.userData);
-    //                         this.uiRouter.stateService.go("app.ipinspect.offlineipinspect");
-    //                     }
-    //                 }
-    //             } );
-    //         }
-    //     }
-    // }
-
-    // storedbNames(ipsnList) {
-    //     var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-    //     window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
-    //     window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-
-    //     var open = indexedDB.open("offlineIpInspect", 1);
-    //     let self = this;
-
-    //     open.onupgradeneeded = function () {
-    //         var db = event.target.result;
-    //         var store = db.createObjectStore("offlineIpInspect", { "keypath": "ipInspect" });
-    //     };
-
-    //     open.onsuccess = function (e) {
-    //         var db = e.target.result;
-    //         var tx = db.transaction("offlineIpInspect", "readwrite");
-    //         var store = tx.objectStore("offlineIpInspect");
-    //         for (let i = 0; i < ipsnList.length; i++) {
-    //             if (i == ipsnList.length - 1) {
-    //                 var lastName = store.add(ipsnList[i], ipsnList[i]);
-    //             } else {
-    //                 var addName = store.add(ipsnList[i], ipsnList[i]);
-    //             }
-    //         }
-    //         $log.info('storedbNames - ipsnList: ', ipsnList);
-    //         //downloadlink
-    //         lastName.onsuccess = function () {
-    //             var pathname = window.location.pathname; // Returns path only
-    //             var url = window.location.href;
-    //             var test = '';
-    //             var fields = url.split("/");
-    //             if (fields[3].toLowerCase() === "tipqaweb" ) {
-    //                 test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/offlineIpInspectFallback.html";
-    //             } else {
-    //                 test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/components/ipInspect/offlineIpInspect/offlineIpInspectFallback.html";
-    //             }
-    //             var hiddenElement = document.createElement('a');
-
-    //             hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
-    //             hiddenElement.target = '_blank';
-    //             hiddenElement.download = 'offlineipinspect.URL';
-    //             hiddenElement.click();
-    //         };
-    //     };
-    // }
-
-    // storeInspectDetailsIndexeddb(inspectDetailList, ncTypeList, userData) {
-    //     var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-    //     window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
-    //     window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-
-    //     if (!window.indexedDB) {
-    //         window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
-    //     }
-    //     inspectDetailList.forEach(inspectDetail => {
-    //         var open = indexedDB.open(inspectDetail.ipRec.ipsn, 1);
-
-    //         open.onupgradeneeded = function () {
-    //             var db = event.target.result;
-    //             var store = db.createObjectStore(inspectDetail.ipRec.ipsn, { "keypath": "dataType" });
-    //         };
-
-    //         open.onsuccess = function (e) {
-    //             var db = e.target.result;
-    //             var tx = db.transaction(inspectDetail.ipRec.ipsn, "readwrite");
-    //             var store = tx.objectStore(inspectDetail.ipRec.ipsn);
-
-    //             var addInspectDetails = store.add(inspectDetail, "inspectDetails");
-
-    //             var addUser = store.add(userData.loginId, "user");
-    //         };
-    //     });
-
-    //     var open = indexedDB.open("ncTypeList", 1);
-
-    //     open.onupgradeneeded = function () {
-    //         var db = event.target.result;
-    //         var store = db.createObjectStore("ncTypeList", { "keypath": "dataType" });
-    //     };
-
-    //     open.onsuccess = function (e) {
-    //         var db = e.target.result;
-    //         var tx = db.transaction("ncTypeList", "readwrite");
-    //         var store = tx.objectStore("ncTypeList");
-
-    //         var addNcTypeList = store.add(ncTypeList, "ncTypeList");
-    //     };
-    // }
 
     reportLayoutSet() {
         if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
@@ -2125,7 +2015,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getDefaultRepoprtLayoutOption(): string {
-        let typeCode = this.getIPType(this.domain.ipSelectRow.typeCode);
+        let typeCode = this.getIPType(this.domain?.ipSelectRow?.typeCode);
         return typeCode?.defaultReportLayout === "A" ? "abbreviatedSummeryReport" : "standardInspectionReport";
     }
 
@@ -2150,46 +2040,42 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         showModal(this.processReportModal.nativeElement);
     }
 
-    downloadReport(type) {
-        if (type == 'Report') {
-            let ipsnList = [];
-            if (this.processReport.reportOption === "selectedCurIp") {
-                if (!this.domain.ipSelectRow) {
-                    return;
-                }
-                ipsnList.push(this.domain.ipSelectRow.ipsn);
-            } else if ( this.processReport.reportOption === "selectedIp") {
-                ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
-                    return ipRecord.ipsn;
-                });
-            } else {
-                ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
-                    return ipRecord.ipsn;
-                });
-            }
-            let params = {
-                'businessUnit':          this.userData.businessUnit,
-                'reportOption':          this.processReport.reportOption,
-                'reportLayout':          this.processReport.reportLayout,
-                'includeCriteria':       this.processReport.includeInspectionCriteria,
-                'includeMeasurement':    this.processReport.includeDetailedManagementResult,
-                'measurementInCriteria': this.processReport.printWithCriteria,
-                'printAttachment':       this.processReport.printRelatedAttachments,
-                'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
-                'includeToolNumberList': this.processReport.includeToolNumberList,
-                'showSqlQuery':          this.processReport.showSqlQueryOnReport,
-                'ipsnList':              ipsnList
-            };
-
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params});
+    async downloadReport(type): Promise<void> {
+        if (type == 'Report' && this.isReportRequestValid()) {
+            const params = await this.prepParamsForReport();
+            const listContainer = (params.reportOption != "listOfAllIp") ? "ipsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
         }
     }
 
-    emailReport() {
-        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: this.prepParamsForReport()});
+    isReportRequestValid(): boolean {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurIp";
+        const isPrintSelectedRecords = reportOption == "selectedIp";
+        const isPrintAllRecords =
+            reportOption == "allIpInCq" ||
+            reportOption == "listOfAllIp";
+        const noCurrentRecord = !this.domain?.ipSelectRow?.ipsn;
+        const noSelectedRows = !this.domain?.gridStateInfo?.allSelectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
-    prepParamsForReport() {
+    async emailReport() {
+        const emailParams = await this.prepParamsForReport();
+        const listContainer = (emailParams.reportOption != "listOfAllIp") ? "ipsnList" : null;
+        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
+    }
+
+    async prepParamsForReport(): Promise<IpReportRequestDTO> {
         let ipsnList = [];
         if (this.processReport.reportOption === "selectedCurIp") {
             if (!this.domain.ipSelectRow) {
@@ -2197,15 +2083,15 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
             ipsnList.push(this.domain.ipSelectRow.ipsn);
         } else if ( this.processReport.reportOption === "selectedIp") {
-            ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
-                return ipRecord.ipsn;
-            });
+            let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
+            ipsnList = selectedRows.map(item => item.rowData.ipsn);
         } else {
-            ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
-                return ipRecord.ipsn;
-            });
+            if (this.domain.lastQuery) {
+                await this.loadListForIpReportDownload(this.domain.lastQuery, undefined, true);
+                ipsnList = this.domain.ipListForDownload.map(item => item.ipsn);
+            }
         }
-        let params = {
+        let params: IpReportRequestDTO = {
             'businessUnit':          this.userData.businessUnit,
             'reportOption':          this.processReport.reportOption,
             'reportLayout':          this.processReport.reportLayout,
@@ -2219,6 +2105,46 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             'ipsnList':              ipsnList
         };
         return params;
+    }
+
+    async loadListForIpReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        if (params) {       
+            if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                params.exportingData = true;
+            } else {
+                params.exportingData = false;
+            }
+            params.requireTotalCount = true;
+            
+            return firstValueFrom(this.angularDataService.queryIPInspectList(params).pipe(
+                map(res => res.body)
+            )).then((response)=>{
+                if(response){
+                    if (response.message && response.messageType != "INFO") {
+                        this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    } else {
+                        if (response.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        if (downloadReport) {
+                            this.domain.ipListForDownload = response.records;
+                        }
+                        return Promise.resolve({
+                            "data": response.records,
+                            "totalCount": response.totalCount
+                        });
+                    }
+                }
+            });         
+        }
     }
 
     handleNcValidationErrors(message) {
@@ -2651,5 +2577,32 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     traceBySerialCancel(): void {
         this.traceBySerialGridData = this.domain.ipDto.serialList ? [...this.domain.ipDto.serialList] : [];
         this.numberOfSn = this.traceBySerialGridData.length;
+    }
+
+    hidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.ipinspect.ipinspectlist';
+     }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data);
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentIpRecordIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('ipinspectlist')) {
+                this.domain.dispatchEvent("IP_RECORD_CHANGED");
+            }
+        }
+    }
+
+    getStatus() {
+        let state = this.stateInfoService.getCurrentState();
+        if(!state.includes("ipinspectlist")) {
+          return this.domain.inspectDetails?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails.ipRec.inspStatus)
+                 : this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus)
+        } 
+        return this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus);
     }
 }

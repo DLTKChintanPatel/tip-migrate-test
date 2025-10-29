@@ -292,7 +292,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     labelHeader: string;
     isNcWorkFlowResolved: boolean;
     isFromPartialBatchComplete: boolean;
-
+    hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
@@ -4450,6 +4450,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lowerLevelTransactionTypeList = [];
+                this.lowerLevelTransactionType = null;
                 this.suppressHostDeAllocation = "F";
                 this.reasonCodeList = [];
                 if (result.allocationStatusRecords) {
@@ -4462,7 +4463,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     prepareLowerLevelTransactionTypeList(allocationStatusRecords: TCMAllocationStatusDTO[]): void {
         let lowerLevelTransactionTypeList = [];
         allocationStatusRecords.forEach(element => {
-            if (this.isInactiveInventoryItemNumber && element.transactionType != 'N') {
+            if (this.isAllowedNegativeAllocationOnly() && element.transactionType != 'N') {
                 return;
             }
             lowerLevelTransactionTypeList.push(element);
@@ -4474,6 +4475,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         });
         lowerLevelTransactionTypeList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
         this.lowerLevelTransactionTypeList = lowerLevelTransactionTypeList;
+    }
+
+    isAllowedNegativeAllocationOnly(): boolean {
+        return this.isInactiveInventoryItemNumber || this.hasNonOutMaterial;
     }
 
     transactionTypeDropDownChange(): void {
@@ -5611,7 +5616,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     this.getUserPreference().then(() => {
                         if (this.domain.ClockOffCompletingSFEOP) {
-                            this.getClockState().then(() => {
+                            this.getClockState(null, null, true).then(() => {
                                 if (this.domain.parentScope.clockOnActive && data.isStepComplete == true) {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
@@ -5745,7 +5750,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     });
     }
 
-    getClockState(alternateId?: string, specificStepData?: any): Promise<void> {
+    getClockState(alternateId?: string, specificStepData?: any, useSelectedOpStep?: boolean): Promise<void> {
         if (alternateId) {
             let params: SFEClockRequestDTO = {
                 "loginId":      alternateId,
@@ -5767,6 +5772,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 params.operationCode = specificStepData.operationCode;
                 params.stepOrder = specificStepData.stepOrder ? specificStepData.stepOrder : 0;
                 params.stepOrderSub = specificStepData.stepOrderSub ? specificStepData.stepOrderSub : 0;
+            } else if (useSelectedOpStep && !objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord)) {
+                params.loginId = this.userData.loginId;
+                params.businessUnit = this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
+                params.workOrder = this.domain.currentOperationInfo.woOperationStepRecord.workOrder;
+                params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                params.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                params.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
             }
             this.domain.clockStatePromise = this.actuallyGetSfeClockState(params);
         }
@@ -5991,9 +6003,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
         this.doFocus("#barCodeInput");
 
-        if (this.domain.fromSfeInstruction && !this.domain.opChngEventBroadcastedFromOpSelChange) {
-            this.domain.dispatchEvent('OPERATION_CHANGED');
-            this.domain.opChngEventBroadcastedFromOpSelChange = true;
+        if (this.domain.fromSfeInstruction) {
+            this.dispatchOperationChangedEventIfNeeded();
         }
         this.angularDataService.setCurrentOperationInfo(this.domain.currentOperationInfo);
 
@@ -6189,6 +6200,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
                     this.domain.currentOperationInfo.isActionItemsReadOnly = this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
                     || selectedRow.isStepReversedFromComplete == "T";
+                    this.dispatchOperationChangedEventIfNeeded();
                     return true;
                 } else {
                     this.domain.currentOperationInfo.hasBeenOverridden = false;
@@ -6248,10 +6260,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             });
                         }
                     }
+                    this.dispatchOperationChangedEventIfNeeded();
                     return false;
                 }
             }
         });
+    }
+
+    private dispatchOperationChangedEventIfNeeded(): void {
+        if (!this.domain.opChngEventBroadcastedFromOpSelChange) {
+            this.domain.dispatchEvent('OPERATION_CHANGED');
+            this.domain.opChngEventBroadcastedFromOpSelChange = true;
+        }
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow: ShopFloorWorkOrderStep): void {
@@ -6458,7 +6478,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let reqToolUsage = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.reqToolUsage : groupManagementInfo.reqToolUsage;
         let minToolsRequired = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.minToolsRequired : groupManagementInfo.minToolsRequired;
         if (reqToolUsage == 'T' && minToolsRequired) {
-            return this.loadShopRecordToolsData(false, groupManagementInfo).then(data => {
+            return this.loadAssetUsageData(false, groupManagementInfo).then(data => {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
                     this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
                     if (!objectIsEmpty(groupManagementInfo)) {
@@ -7509,134 +7529,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             let tempCondition: QueryConditionType = {};
             let crit: QueryConditionType[] = [ tempCondition ];
-            let op = "2";
-            let curType = this.domain.getQueryType();
-            switch (this.domain.QEChoice) {
-                case "SN":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 178;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "PN":
-                    params.queryType = "SFE_WO";
-                    // params.showRouteOperations = true;
-                    tempCondition.columnValue = 166;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "LO":
-                    params.queryType = "SFE_TI";
-                    tempCondition.columnValue = 195;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_TI") {
-                        this.domain.setQueryType("SFE_TI");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "NO":
-                    params.queryType = "SFE_TI";
-                    tempCondition.columnValue = 198;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_TI") {
-                        this.domain.setQueryType("SFE_TI");
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "WO":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 165;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    this.domain.setQueryType("SFE_WO");
-                    this.saveSessionVars();
-                    break;
-                case 'PLN':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 832;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    } break;
-
-                case 'PLR':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 833;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    }
-                    break;
-                case 'LC':
-                    params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = 892;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if ('SFE_WO' !== curType) {
-                        this.domain.setQueryType('SFE_WO');
-                        this.saveSessionVars();
-                    }
-                    break;
-                case "NO_COND":
-                    params.queryType = "SFE_WO";
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
-                    break;
-
-                case "NWC":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 1396;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    this.domain.setQueryType("SFE_WO");
-                    this.saveSessionVars();
-                    break;
-
-                case "LWC":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 1397;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    this.domain.setQueryType("SFE_WO");
-                    this.saveSessionVars();
-                    break;
-
-                case "PJ":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 1398;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    this.domain.setQueryType("SFE_WO");
-                    this.saveSessionVars();
-                    break;
-
-                case "PLC":
-                    params.queryType = "SFE_WO";
-                    tempCondition.columnValue = 1399;
-                    tempCondition.operationValue = op;
-                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    this.domain.setQueryType("SFE_WO");
-                    this.saveSessionVars();
-                    break;
-                default:
-                    return;
-            }
+            this.setConditionForListQuery(params, tempCondition);
             let q = {
                 "conditions": crit
             };
@@ -7647,15 +7540,144 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.navigateToListTab();
                 }
             });
-        } else {
-            if (this.domain.current.lastQuery) {
-                // sfeList.refreshData
-                this.domain.listQuery.refreshFunction().then(() => {
-                    if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
-                        this.navigateToListTab();
-                    }
-                });
-            }
+        } else if (this.domain.current.lastQuery) {
+            // sfeList.refreshData
+            this.domain.listQuery.refreshFunction().then(() => {
+                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                    this.navigateToListTab();
+                }
+            });
+        }
+    }
+
+    setConditionForListQuery(params: QueryRequestDTO, tempCondition: QueryConditionType): void {
+        let op = "2";
+        let curType = this.domain.getQueryType();
+        switch (this.domain.QEChoice) {
+            case "SN":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 178;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if (curType !== "SFE_WO") {
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                }
+                break;
+            case "PN":
+                params.queryType = "SFE_WO";
+                // params.showRouteOperations = true;
+                tempCondition.columnValue = 166;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if (curType !== "SFE_WO") {
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                }
+                break;
+            case "LO":
+                params.queryType = "SFE_TI";
+                tempCondition.columnValue = 195;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if (curType !== "SFE_TI") {
+                    this.domain.setQueryType("SFE_TI");
+                    this.saveSessionVars();
+                }
+                break;
+            case "NO":
+                params.queryType = "SFE_TI";
+                tempCondition.columnValue = 198;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if (curType !== "SFE_TI") {
+                    this.domain.setQueryType("SFE_TI");
+                    this.saveSessionVars();
+                }
+                break;
+            case "WO":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 165;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                this.domain.setQueryType("SFE_WO");
+                this.saveSessionVars();
+                break;
+            case 'PLN':
+                params.queryType = 'SFE_WO';
+                tempCondition.columnValue = 832;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if ('SFE_WO' !== curType) {
+                    this.domain.setQueryType('SFE_WO');
+                    this.saveSessionVars();
+                } break;
+
+            case 'PLR':
+                params.queryType = 'SFE_WO';
+                tempCondition.columnValue = 833;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if ('SFE_WO' !== curType) {
+                    this.domain.setQueryType('SFE_WO');
+                    this.saveSessionVars();
+                }
+                break;
+            case 'LC':
+                params.queryType = 'SFE_WO';
+                tempCondition.columnValue = 892;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                if ('SFE_WO' !== curType) {
+                    this.domain.setQueryType('SFE_WO');
+                    this.saveSessionVars();
+                }
+                break;
+            case "NO_COND":
+                params.queryType = "SFE_WO";
+                if (curType !== "SFE_WO") {
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                }
+                break;
+
+            case "NWC":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 1396;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                this.domain.setQueryType("SFE_WO");
+                this.saveSessionVars();
+                break;
+
+            case "LWC":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 1397;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                this.domain.setQueryType("SFE_WO");
+                this.saveSessionVars();
+                break;
+
+            case "PJ":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 1398;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                this.domain.setQueryType("SFE_WO");
+                this.saveSessionVars();
+                break;
+
+            case "PLC":
+                params.queryType = "SFE_WO";
+                tempCondition.columnValue = 1399;
+                tempCondition.operationValue = op;
+                tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                this.domain.setQueryType("SFE_WO");
+                this.saveSessionVars();
+                break;
+            default:
+                return;
         }
     }
 

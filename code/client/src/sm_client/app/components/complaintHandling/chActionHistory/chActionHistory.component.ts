@@ -13,21 +13,19 @@ import { ChAging } from 'src/sm_client/app/common/dataservice/domain/chAging.mod
 import { ComplaintHandlingCommonController } from '../complaintHandlingCommon.controller';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import { isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings, TipAttachmentBarSaveAttachmentGrpEvent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 
 @Component({
@@ -127,27 +125,25 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
     loadData (): void {
         this.screenIsViewOnly = true;
-        if(this.domain && this.domain.selectedListRow && this.domain.selectedListRow.chsn) {
-            this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
+        if (this.domain.chData?.chRecord?.chsn) {
+            this.checkRecordLockStatus(this.domain.chData.chRecord.chsn);
             this.getActionHistoryAttachmentSetting();
-            if ( !isNullOrUndefined(this.domain.selectedListRow) ) {
-                let params: ChBaseDTO = {
-                    "chsn":         this.domain.selectedListRow.chsn,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.chActionHistoryService.getActionHistoryList( params ).subscribe( data =>{
-                    if ( data.message ) {
-                        this.warningMessage = data.message;
-                        showModal('#warningMessChAction');
+            let params: ChBaseDTO = {
+                "chsn":         this.domain.chData.chRecord.chsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.chActionHistoryService.getActionHistoryList( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    showModal('#warningMessChAction');
+                } else {
+                    if ( lodash.size(data.chActionHistoryList) > 0 ) {
+                        this.chActionHistoryData = data.chActionHistoryList;
                     } else {
-                        if ( lodash.size(data.chActionHistoryList) > 0 ) {
-                            this.chActionHistoryData = data.chActionHistoryList;
-                        } else {
-                            this.chActionHistoryData = [];
-                        }
+                        this.chActionHistoryData = [];
                     }
-                } );
-            }
+                }
+            } );
         } else {
             this.chActionHistoryData = [];
         }
@@ -227,8 +223,10 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && !isNullOrUndefined(this.domain.selectedListRow) && !isNullOrUndefined(this.domain.selectedListRow.chsn) ) {
-                    super.unlockCh( this.domain.selectedListRow.chsn );
+                if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) 
+                    || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) 
+                    && this.domain.chData?.chRecord?.chsn ) {
+                    super.unlockCh( this.domain.chData.chRecord.chsn );
                 }
                 break;
             case "unloadHandler":
@@ -236,8 +234,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 break;
             case "tip:logout":
                 super.cleanup();
-                if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {
-                    super.unlockCh(this.domain.selectedListRow.ncsn, true);
+                if ( this.domain.chData?.chRecord?.chsn > 0 ) {
+                    super.unlockCh(this.domain.chData.chRecord.chsn, true);
                 }
                 doLogout = false;
                 break;

@@ -121,3 +121,31 @@ export function compareDateWithoutTime(dateObj1, dateObj2) {
 export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date): number{
     return (endTime.getTime()-startTime.getTime())/1000;
 }
+
+
+/**
+ * Takes a date object or string and returns a formatted date string with the current time.
+ * This function preserves the date portion of the input date but replaces the time portion
+ * with the current time.
+ * 
+ * @param dateObj - The date object or string to format. Can be any value accepted by moment().
+ * @returns A formatted date string in the format "MM/DD/YYYY hh:mm:ss a" with the current time,
+ *          or null if the input is falsy.
+ */
+export function formatDateWithCurrentTime(dateObj): string {
+    if (dateObj) {
+        let inputDate = moment(getNewDate(dateObj)); // Parses your input date
+        let now = moment(); // Current date and time
+
+        // Set the time of the input date to current time
+        inputDate.set({
+            hour: now.hour(),
+            minute: now.minute(),
+            second: now.second(),
+            //millisecond: now.millisecond()
+        });
+
+        return dateToFrmtDateDetailed(inputDate);
+    }
+    return null;
+}

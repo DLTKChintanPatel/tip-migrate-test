@@ -663,9 +663,9 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(factoryDesc)) {
             if (factoryDesc.contains("%") || factoryDesc.contains(" ")) {
-                sql.append(" AND FACTORY_DESC LIKE :factoryDesc \n");
+                sql.append(" AND UPPER(FACTORY_DESC) LIKE UPPER(:factoryDesc) \n");
             } else {
-                sql.append(" AND FACTORY_DESC = :factoryDesc \n");
+                sql.append(" AND UPPER(FACTORY_DESC) = UPPER(:factoryDesc) \n");
             }
         }
         sql.append(" AND (BUSINESS_UNIT IN (:businessUnit)) \n");

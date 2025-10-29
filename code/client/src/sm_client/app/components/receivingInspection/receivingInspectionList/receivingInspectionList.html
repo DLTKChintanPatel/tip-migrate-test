@@ -40,8 +40,8 @@
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
                 [lang]="vari[0]" 
-                [quickFindQuery]="qfQuery"
-                (query)="handleQuery($event)"
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryRI($event)"
                 (clearQuery)="clearQuery()">
             </tip-query-builder>
         </div>
@@ -53,8 +53,9 @@
                 [gridContainer]="receivingInspectionGridContainer" 
                 [gridConfig]="receivingInspectionGridConfig" 
                 [gridHelper]="receivingInspectionGridHelper"
-                [results]="domain.receivingInspectionListData" 
+                [results]="riListGridCustomStore" 
                 [stateGenericName]="receivingInspectionGenericName"
+                [currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>

@@ -43,12 +43,12 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.19.0</buildNumber>
+        <buildNumber>10.20</buildNumber>
         <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>8.0.1.Final</hibernate-validator-version>
         <jackson-version>2.15.2</jackson-version>
-        <costpointViewVersion>1.9</costpointViewVersion>
+        <costpointViewVersion>2.1</costpointViewVersion>
         <oracleViewVersion>1.4</oracleViewVersion>
     </properties>
     <dependencyManagement>
@@ -87,6 +87,13 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
             <version>${org.springframework-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.jayway.jsonpath</groupId>
+            <artifactId>json-path</artifactId>
+            <version>2.8.0</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>jakarta.platform</groupId>
@@ -134,11 +141,6 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.16.0</version>
-        </dependency> 
-        <dependency>
-            <groupId>commons-beanutils</groupId>
-            <artifactId>commons-beanutils</artifactId>
-            <version>1.9.4</version>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>

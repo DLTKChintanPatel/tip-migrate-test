@@ -136,9 +136,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
     }
 
     deleteRecord() {
-        // this.domain.dispatchEvent('DELETE_RECORD');
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateRecord(this.domain.currentSelectedRecord, "I");

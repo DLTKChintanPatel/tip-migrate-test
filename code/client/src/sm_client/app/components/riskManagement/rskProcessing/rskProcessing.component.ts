@@ -88,7 +88,6 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
-            this.subscribeForRecordLockNotification();
             this.initializeRskProcessingFields();
         });
 
@@ -160,6 +159,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
         });
     }
 
@@ -421,7 +421,6 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     this.updateDmWhereUsedList();
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
-                this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.saveCustomElementsData(this.domain.getRskRecord())
                     .then(() => {

@@ -45,9 +45,9 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.getGtMasterHist();
         });
-        
+
         this.routingListGridData = [];
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             this.getGtMasterHist();
         }
     }

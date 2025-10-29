@@ -4,7 +4,6 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
-import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -18,11 +17,6 @@ export class RiMasterRelationFirstReceiptService {
 
     getRiFirstReceiptHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
         return this.angularDataService.getRiFirstReceiptHistoryList(params)
-          .pipe(map(response => response.body));
-    }
-
-    saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
-        return this.angularDataService.saveUpdateDeleteRiMasterRecord(params)
           .pipe(map(response => response.body));
     }
 

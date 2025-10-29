@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o201002a';
   res := update_begin_step(filename, '10.0.0.15');
@@ -71,7 +73,9 @@ BEGIN
 			FOR EACH ROW
 			 WHEN ((NEW.APQ_APPR_PK IS NULL) OR (NEW.APQ_APPR_PK < 1)) BEGIN
 			  :NEW.APQ_APPR_PK := APQ_APPR_SEQ.NEXTVAL;
-			END;';
+			END;';		   
+    EXCEPTION
+      WHEN editionable_error THEN NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------

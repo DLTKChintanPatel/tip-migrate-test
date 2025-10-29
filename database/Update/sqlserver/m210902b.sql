@@ -35,9 +35,11 @@ Begin
 	FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit, @BusinessUnitRev, @BusinessUnitPk
 	WHILE @@FETCH_STATUS = 0
 	BEGIN
-		INSERT INTO G_BUSINESS_UNIT_EXT (G_BUSINESS_UNIT_PK, BUSINESS_UNIT, BUSINESS_UNIT_REV, TIME_ZONE_ID)
-			VALUES(@BusinessUnitPK, @BusinessUnit, @BusinessUnitRev, '$(timeZoneId)');
-		
+		IF NOT EXISTS (SELECT 1 FROM G_BUSINESS_UNIT_EXT WHERE G_BUSINESS_UNIT_PK = @BusinessUnitPk)
+		BEGIN
+			INSERT INTO G_BUSINESS_UNIT_EXT (G_BUSINESS_UNIT_PK, BUSINESS_UNIT, BUSINESS_UNIT_REV, TIME_ZONE_ID)
+				VALUES(@BusinessUnitPK, @BusinessUnit, @BusinessUnitRev, '$(timeZoneId)');
+		END
 		FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit, @BusinessUnitRev, @BusinessUnitPk
 	END;
 	CLOSE @BusinessUnitCursor ;

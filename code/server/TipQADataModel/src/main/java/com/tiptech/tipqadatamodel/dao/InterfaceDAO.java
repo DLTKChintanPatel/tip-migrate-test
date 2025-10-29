@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -62,6 +63,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
+
 //import jakarta.persistence.criteria.CriteriaBuilder;
 //import jakarta.persistence.criteria.CriteriaQuery;
 //import jakarta.persistence.criteria.Predicate;
@@ -74,7 +76,8 @@ import java.util.Objects;
 @Repository(value = "InterfaceDAO")
 @Transactional
 public class InterfaceDAO extends BaseDAO {
-    
+
+    final static int BATCH_SIZE_PURGE = 5000;
     final static Logger logger = LogManager.getLogger(InterfaceDAO.class);
 
     @Autowired
@@ -1047,23 +1050,107 @@ public class InterfaceDAO extends BaseDAO {
 
     public int executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
                                    boolean childTableExist, Date purgeDate) {
-        NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("businessUnit", agentInfo.getBusinessUnit());
+        return executePurgeRecordQueryBatched(session, sql, agentInfo, isParentTableQuery, childTableExist, purgeDate, BATCH_SIZE_PURGE);
+    }
 
-        if(!Objects.isNull(purgeDate)) {
-            query.setParameter("lastImportDate", purgeDate);
-        }
-        
-        if(isParentTableQuery) {
-            if(childTableExist)  {
-                List<String> activeOrErrorRStausList = new ArrayList<>();
-                activeOrErrorRStausList.add("A");
-                activeOrErrorRStausList.add("E");
-                activeOrErrorRStausList.add("P");
-                query.setParameterList("errorOrActiveRstatusList", activeOrErrorRStausList);
+    public int executePurgeRecordQueryBatched (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
+                                   boolean childTableExist, Date purgeDate, int batchSize) {
+        int totalDeleted = 0;
+        int currentBatch = 0;
+        boolean isMSSQL =  ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+
+        do {
+            // Create batched query based on database type
+            String batchedSql = createBatchedDeleteQuery(sql, batchSize, isMSSQL);
+
+            NativeQuery query = session.createNativeQuery(batchedSql);
+            query.setParameter("businessUnit", agentInfo.getBusinessUnit());
+            query.setParameter("batchSize", batchSize);
+
+            if(!Objects.isNull(purgeDate)) {
+                query.setParameter("lastImportDate", purgeDate);
+            }
+
+            if(isParentTableQuery) {
+                if(childTableExist)  {
+                    List<String> activeOrErrorRStausList = new ArrayList<>();
+                    activeOrErrorRStausList.add("A");
+                    activeOrErrorRStausList.add("E");
+                    activeOrErrorRStausList.add("P");
+                    query.setParameterList("errorOrActiveRstatusList", activeOrErrorRStausList);
+                }
+            }
+
+            try {
+                // Add query timeout to prevent long waits
+                query.setTimeout(30); // 30 seconds timeout
+                currentBatch = query.executeUpdate();
+                totalDeleted += currentBatch;
+
+                // Commit batch to release locks
+                session.flush();
+
+            } catch (Exception e) {
+                // Log the error but don't fail completely - may be temporary lock
+                logger.warn("Batch delete failed, possibly due to concurrent operations: " + e.getMessage());
+                break;
+            }
+
+            // Small delay between batches to allow other processes to acquire locks
+            if (currentBatch > 0) {
+                try {
+                    Thread.sleep(100); // 100ms delay
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+
+        } while (currentBatch > 0);
+
+        return totalDeleted;
+    }
+
+    private String createBatchedDeleteQuery(String originalSql, int batchSize, boolean isMSSQL) {
+        if (isMSSQL) {
+            // SQL Server approach using TOP
+            return originalSql.replaceFirst("DELETE FROM", "DELETE TOP(:batchSize) FROM");
+        } else {
+            // Oracle approach - use simple ROWNUM in WHERE clause
+            // Since the original query is complex, we'll add ROWNUM limit to the main WHERE clause
+            String modifiedSql = originalSql;
+
+            // Find the main WHERE clause (first occurrence)
+            int whereIndex = modifiedSql.toUpperCase().indexOf(" WHERE ");
+            if (whereIndex > 0) {
+                // Add ROWNUM condition after the existing WHERE clause
+                StringBuilder batchedSql = new StringBuilder();
+                batchedSql.append(modifiedSql.substring(0, whereIndex + 7)); // Include " WHERE "
+                batchedSql.append("ROWNUM <= :batchSize AND (");
+                batchedSql.append(modifiedSql.substring(whereIndex + 7)); // Rest of the conditions
+                batchedSql.append(")");
+                return batchedSql.toString();
+            } else {
+                // No WHERE clause, add one with ROWNUM
+                return modifiedSql + " WHERE ROWNUM <= :batchSize";
             }
         }
-        return query.executeUpdate();
+    }
+
+    private String extractTableNameFromDelete(String sql) {
+        // Extract table name from "DELETE FROM table_name WHERE..."
+        String upperSql = sql.toUpperCase().trim();
+        int fromIndex = upperSql.indexOf("DELETE FROM ") + "DELETE FROM ".length();
+        int whereIndex = upperSql.indexOf(" WHERE ", fromIndex);
+
+        if (whereIndex > fromIndex) {
+            return sql.substring(fromIndex, whereIndex).trim();
+        } else {
+            // Handle case where there might not be a WHERE clause
+            String remaining = sql.substring(fromIndex).trim();
+            int spaceIndex = remaining.indexOf(" ");
+            return spaceIndex > 0 ? remaining.substring(0, spaceIndex) : remaining;
+        }
     }
 
     public String getSendCompleteInspectionEnabled(String businessUnit) throws IOException, SQLException {
@@ -1651,5 +1738,29 @@ public class InterfaceDAO extends BaseDAO {
         query.setParameter("businessUnit", agentMaintenanceGridDataQueryDTO.getBusinessUnit());
 
         return query.list();
+    }
+
+    public Boolean deleteAgentGridMaintenanceData(List<? extends Object> objects){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objects) {
+                session.remove(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }

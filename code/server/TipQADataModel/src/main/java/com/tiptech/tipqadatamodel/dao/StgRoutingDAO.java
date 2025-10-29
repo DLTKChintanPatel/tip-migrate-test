@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -82,19 +83,9 @@ public class StgRoutingDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
-        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
-        } else {
-            // todo: test (passing field value where conditions type is NULL) it working or not.
-            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", mrpRouteRev));
-        }
+        conditions.add(buildNullSafeEQCondition("mrpRouteRev", mrpRouteRev));
+        conditions.add(buildNullSafeEQCondition("alternate", alternate));
 
-        if (!StringHelper.isNullorEmpty(alternate)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
-        } else {
-            // todo: test (passing field value where conditions type is NULL) it working or not.
-            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", alternate));
-        }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"routeRev"));
 
         List<GRouteCode> routingList =  queryList(GRouteCode.class, conditions, orders, session);

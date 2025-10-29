@@ -26,6 +26,7 @@ public class FindFormLoginIdDTO {
     private String personnelTitle;
     private String departmentName;
     private String receiveRiEmail;
+    private Long totalCount;
 
     public String getLoginId() {
         return loginId;
@@ -147,11 +148,17 @@ public class FindFormLoginIdDTO {
         this.receiveRiEmail = receiveRiEmail;
     }
 
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
+
     @Override
     public String toString() {
         return "FindFormLoginIdDTO{" + "loginId=" + loginId + ", firstName=" + firstName + ", lastName=" + lastName + ", deptNum=" + deptNum + ", inspStamp=" + inspStamp + ", phone=" + phone + ", phoneExtension=" + phoneExtension + ", email=" + email + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", businessUnit=" + businessUnit + ", workShift=" + workShift + ", personnelTitle=" + personnelTitle + ", departmentName=" + departmentName + '}';
     }
-    
-    
     
 }

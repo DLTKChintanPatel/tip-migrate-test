@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vari[0].CERTIFICATION_NUMBER}}</label>
-                                <input (ngModelChange)="valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier"
+                                <input (ngModelChange)="valueChanged()" maxlength="60" class="form-control" type="text" id="certificateNumFromSupplier"
                                     [(ngModel)]="domain.currentSelectedRecord.certificateNum" [disabled]="fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].CERTIFICATION_NUMBER, 'Certification_Number', 'b6b9ce60dfb477ce52f3c2fc0f56a1795aaeb6fbd57dca9a515e04b79d338ca8:0')"/>
                             </div>

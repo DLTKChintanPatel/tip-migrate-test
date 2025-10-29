@@ -3,7 +3,7 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { dateToFrmtDate } from "./dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
@@ -205,11 +205,40 @@ export function isTraceableElement(element: string): boolean {
 
 export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
     elementList.forEach(element => {
-        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
-            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        if (!excludeDateConversionElementId?.includes(element.id)) {
+            if (element.elementType === "tippopupdatetime") {
+                params[element.bindValue] = dateToFrmtDateDetailedWithoutAmPm(params[element.bindValue]);
+            } else if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+                params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+            }
         }
     });
     return params;
+}
+
+export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns: (lang: Map<string, string>) => any[]): any[] {
+    if (!gridData || !Array.isArray(gridData) || !getGridColumns) {
+        return gridData;
+    }
+
+    // Get grid columns to identify date and datetime fields
+    const columns = getGridColumns(new Map()); // Pass empty language map since we only need column metadata
+    const dateColumns = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime');
+
+    if (dateColumns.length === 0) {
+        return gridData;
+    }
+
+    // Convert date fields in each row
+    return gridData.map(row => {
+        const convertedRow = { ...row };
+        dateColumns.forEach(dateColumn => {
+            if (convertedRow[dateColumn.dataField]) {
+                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailedWithoutAmPm(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
+            }
+        });
+        return convertedRow;
+    });
 }
 
 export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {

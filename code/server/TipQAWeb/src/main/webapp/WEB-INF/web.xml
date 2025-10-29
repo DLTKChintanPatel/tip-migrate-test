@@ -65,6 +65,8 @@
         <filter-name>springSecurityFilterChain</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+    <!-- RequestFilter disabled - encryption/decryption not in use -->
+    <!--
     <filter>
         <filter-name>RequestFilter</filter-name>
         <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
@@ -73,6 +75,7 @@
         <filter-name>RequestFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+    -->
     <listener>
         <listener-class>
             org.springframework.security.web.session.HttpSessionEventPublisher

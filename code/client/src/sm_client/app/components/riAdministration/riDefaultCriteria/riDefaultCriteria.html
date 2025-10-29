@@ -229,7 +229,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
-                                <input id='riDefaultCriteria10' type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="A" name="measurementType"
+                                <input id='riDefaultCriteria10' type="radio"  (ngModelChange)="measurementTypeChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="A" name="measurementType"
                                 (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:19')" >
                                 {{ vari[0].ATTRIBUTE }}
                             </label>              
@@ -247,7 +247,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" >
                             <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
-                                <input id='riDefaultCriteria12' type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="V" name="measurementType"
+                                <input id='riDefaultCriteria12' type="radio"  (ngModelChange)="measurementTypeChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="V" name="measurementType"
                                 (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:21')" >
                                 {{ vari[0].VARIABLE }}
                             </label>                
@@ -273,14 +273,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input id='riDefaultCriteria14' type="radio"  (ngModelChange)="dataChanged()"  [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="1" name="preloadQtyType"
+                                <input id='riDefaultCriteria14' type="radio"  (change)="preloadQtyTypeChanged()"  [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="1" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:24')">
                                 {{ vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label attr.title="{{vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                <input id='riDefaultCriteria15' type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="M" name="preloadQtyType"
+                                <input id='riDefaultCriteria15' type="radio"  (change)="preloadQtyTypeChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="M" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:25')" >
                                 {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
@@ -289,7 +289,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input id='riDefaultCriteria16' type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="S" name="preloadQtyType"
+                                <input id='riDefaultCriteria16' type="radio"  (change)="preloadQtyTypeChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="S" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:26')" >
                                 {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 

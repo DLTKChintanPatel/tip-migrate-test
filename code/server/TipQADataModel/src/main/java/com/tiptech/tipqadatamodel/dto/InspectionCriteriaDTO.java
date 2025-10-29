@@ -1,6 +1,7 @@
 // LINT_TAG 1880560F9E851EC38091E39E1E20257BEC98284EED9280E8150207F8B0A521EF
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
@@ -10,11 +11,11 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 import static java.util.Objects.isNull;
 
 public class InspectionCriteriaDTO implements TipQADataModelIF {
-
     private Long critSN;
     private String critCode;
     private String critType;
@@ -121,6 +122,13 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private BigDecimal maxMeasure;
     private BigDecimal avgMeasure;
     private BigDecimal stddev;
+
+    @JsonIgnore
+    private List<MemoTextForReportDTO> blankInstructionsContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> instructionsContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> resultContent;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -566,7 +574,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     }
 
     public Long getPercentQty() {
-        return percentQty == null ? 0 : percentQty;
+        return percentQty;
     }
 
     public void setPercentQty(Long percentQty) {
@@ -923,6 +931,30 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setMean(BigDecimal mean) {
         this.mean = mean;
+    }
+
+    public List<MemoTextForReportDTO> getBlankInstructionsContent() {
+        return blankInstructionsContent;
+    }
+
+    public void setBlankInstructionsContent(List<MemoTextForReportDTO> blankInstructionsContent) {
+        this.blankInstructionsContent = blankInstructionsContent;
+    }
+
+    public List<MemoTextForReportDTO> getInstructionsContent() {
+        return instructionsContent;
+    }
+
+    public void setInstructionsContent(List<MemoTextForReportDTO> instructionsContent) {
+        this.instructionsContent = instructionsContent;
+    }
+
+    public List<MemoTextForReportDTO> getResultContent() {
+        return resultContent;
+    }
+
+    public void setResultContent(List<MemoTextForReportDTO> resultContent) {
+        this.resultContent = resultContent;
     }
 
     @Override

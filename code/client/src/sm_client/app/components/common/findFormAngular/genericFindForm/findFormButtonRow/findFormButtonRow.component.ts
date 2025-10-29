@@ -8,6 +8,7 @@ export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;
     @Input() isOkDisable: boolean;
+    @Input() isTipTreeList: boolean = false;
 
     @Output() onCancelClicked = new EventEmitter();
     @Output() onClearClicked= new EventEmitter();
@@ -19,7 +20,7 @@ export class FindFormButtonRowComponent {
     }
 
     okClicked() {
-    	this.onOkClicked.emit();
+      this.onOkClicked.emit();
     }
 
     queryClicked() {

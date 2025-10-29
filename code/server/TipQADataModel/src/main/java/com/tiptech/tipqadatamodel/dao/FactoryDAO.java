@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -72,19 +71,6 @@ public class FactoryDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GFactoryCode> getFactoryCodesBasedOnModule(List<String> businessUnits, String module) {
-        List<QueryCondition> conditions = new ArrayList<>();
-
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-
-        if(!StringHelper.isNullorEmpty(module)){
-            conditions.add(new QueryCondition(ConditionType.EQ, StringHelper.formatAppliesTo(module), "T"));
-        }
-        return queryList(GFactoryCode.class, conditions);
-    }
-    
-    @Transactional
     public List<GFactoryCode> getFactoryCodesPerModule(List<String> businessUnits, FindFormFactoryCodeRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -102,9 +88,9 @@ public class FactoryDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getDescription())) {
             if (req.getDescription().contains("%") || req.getDescription().contains("_")){
-                predicates.add(builder.like(root.get("factoryDesc"), req.getDescription()));
+                predicates.add(builder.like(builder.lower(root.get("factoryDesc")), req.getDescription().toLowerCase()));
             } else {
-                predicates.add(builder.equal(root.get("factoryDesc"), req.getDescription()));
+                predicates.add(builder.equal(builder.lower(root.get("factoryDesc")), req.getDescription().toLowerCase()));
             }
         }
 

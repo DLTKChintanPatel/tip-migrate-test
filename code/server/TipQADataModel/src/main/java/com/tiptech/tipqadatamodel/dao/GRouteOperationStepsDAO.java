@@ -15,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -33,12 +35,7 @@ public class GRouteOperationStepsDAO extends BaseDAO{
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            if(isNew){
-                session.save(gRouteOperationCode);
-            }
-            else{
-                session.update(gRouteOperationCode);
-            }
+            saveOrUpdateGRouteOperationStepsCommon(session, gRouteOperationCode, isNew);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
@@ -53,6 +50,40 @@ public class GRouteOperationStepsDAO extends BaseDAO{
         return isSuccess;
     }
     
+    public Boolean saveOrUpdateGRouteOperationStepsInCurrentTransaction(GRouteOperationSteps gRouteOperationCode, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        Boolean isSuccess = false;
+        try {
+            saveOrUpdateGRouteOperationStepsCommon(session, gRouteOperationCode, isNew);
+            isSuccess = true;
+        } catch (Exception e) {
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public Boolean saveOrUpdateGRouteOperationStepsList(List<GRouteOperationSteps> gRouteOperationStepsList, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        Boolean isSuccess = false;
+        try {
+            for (GRouteOperationSteps gRouteOperationCode : gRouteOperationStepsList) {
+                saveOrUpdateGRouteOperationStepsCommon(session, gRouteOperationCode, isNew);
+            }
+            isSuccess = true;
+        } catch (Exception e) {
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public void saveOrUpdateGRouteOperationStepsCommon(Session session, GRouteOperationSteps gRouteOperationCode, boolean isNew) {
+        if (isNew) {
+            session.save(gRouteOperationCode);
+        } else{
+            session.update(gRouteOperationCode);
+        }
+    }
+
     public Boolean deleteGRouteOperationSteps(long pk) {
         Session session = sessionFactory.getCurrentSession();
         

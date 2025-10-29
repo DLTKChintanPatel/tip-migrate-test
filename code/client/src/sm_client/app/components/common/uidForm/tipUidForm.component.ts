@@ -251,7 +251,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     downloadLabel () {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'generateUidLabel', fields: this.prepParamsForLabel()});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ri/generateUidLabel', fields: this.prepParamsForLabel()});
     }
 
     // constructDownloadForm () {
@@ -607,7 +607,11 @@ export class TipUidFormComponent implements OnInit {
     clickUidOkFunction() {
        // angular.element('#uidForm').modal('hide');
         hideModal('#uidForm');
-        parentScope.uidFormGridClickOK();
+        try{
+            parentScope.uidFormGridClickOK();
+        }catch{
+            $log.info('parentScope not found');  
+        }
     }
 
     openCustomerFindForm () {
@@ -645,7 +649,7 @@ export class TipUidFormComponent implements OnInit {
 
     // showFindForm(pageScope?: any, rows?: any, allowConfirm?: boolean, fromModule?: string, riSupplier?: any, riSiteCode?: any, isScreenViewOnly?: boolean, multiSelect?: boolean) {
     //   //  this.clearFields();
-    //     this.findFormComponent.showFindForm();
+    //     this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     //     this.multiSelect = multiSelect ? multiSelect : false;
     //     parentScope = pageScope;
     //     this.fromModule = fromModule ? fromModule :null;

@@ -9,16 +9,17 @@ import { showModal } from './../../../../utils/htmlComponentUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
-import { RiMasterRelationFormViewService } from './riMasterRelationSkipLot.service';
+import { RiMasterRelationSkipLotService } from './riMasterRelationSkipLot.service';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSkipLotHist.model';
+import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({
     selector: 'ri-master-relation-skip-lot',
     templateUrl: './riMasterRelationSkipLot.html'
 })
-export class RiMasterRelationFormView extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMasterRelationSkipLot extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     uiRouter: UIRouter;
@@ -33,9 +34,9 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
     skipLotHistoryList: RiSkipLotHist[];
     
 
-    constructor(private riMasterRelationFormViewService: RiMasterRelationFormViewService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService) {
-        super("riMasterRelationFormView", riMasterRelationDomain, tipSharedService, riMasterRelationFormViewService)
+    constructor(private riMasterRelationSkipLotService: RiMasterRelationSkipLotService, riMasterRelationDomain: RiMasterRelationDomain, 
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
+        super("riMasterRelationSkipLot", riMasterRelationDomain, tipSharedService, riMasterRelationService)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -66,7 +67,7 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
             "manufacturer": this.domain.currentSelectedRecord.manufacturer,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.riMasterRelationFormViewService.getRiSkipLotHistoryList(params).subscribe(data =>{
+        this.riMasterRelationSkipLotService.getRiSkipLotHistoryList(params).subscribe(data =>{
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -80,7 +81,7 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
 
     skipLotHistoryListGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditRiMasterRelationSkipLotGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationFormViewService.getSkipLotAuditGridColumns(this.vari[0]);
+        gridConfig.columns = this.riMasterRelationSkipLotService.getSkipLotAuditGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;

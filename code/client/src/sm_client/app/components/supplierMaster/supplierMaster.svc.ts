@@ -16,6 +16,7 @@ import { SrCategoryRequestDTO } from "../../common/dataservice/dto/srCategoryReq
 import { SrCustomDataGetRequestDTO } from "../../common/dataservice/dto/srCustomDataGetRequestDTO.model";
 import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCustomDataSaveRequestDTO.model";
 import { SupplierSiteCodeRequestDTO } from "../../common/dataservice/dto/supplierSiteCodeRequestDTO.model";
+import { SupplierListResponseDTO } from "../../common/dataservice/dto/supplierListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -60,8 +61,7 @@ export class SupplierMasterService {
         return this.angularDataService.getMemoText(params).pipe(map(result => result.body));
     }
 
-    
-    getSupplierListData(query: QueryRequestDTO) {
+    getSupplierListData(query: QueryRequestDTO): Observable<SupplierListResponseDTO> {
         return this.angularDataService.getSupplierListData(query).pipe(map(result => result.body));
     }
 

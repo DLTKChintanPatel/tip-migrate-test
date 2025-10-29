@@ -77,7 +77,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
     }
 
     shouldClear(userData: any): boolean {
-        return false;
+       return  (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear() {
@@ -220,7 +220,7 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "frcCmpltClsPop":             "F",
             "forceDefectQty":             "F",
             "frcCmpltNewPop":             "F",
-            "typeIdnPopup":               '0',
+            "typeIdnPopup":                0,
             "frcCmpltIdnPop":             "F",
             "frcDsplyIdnPop":             "F",
             "frcDsplyPrePop":             "F",

@@ -8,7 +8,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
@@ -30,7 +30,6 @@ import { RiResultSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -45,6 +44,7 @@ import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservic
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -245,10 +245,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                data.riRecord.dateInsp = dateToFrmtDate(data.riRecord.dateInsp); //data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
@@ -563,7 +563,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
-        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+        // Check if this is FAI scenario with items accepted but incomplete setup
+        const isFaiWithAcceptedItems = this.riFirstArticle && 
+                                       this.domain.modifiedRiIdentRec.riRecord.qtyAccepted > 0 &&
+                                       this.riFirstArticle.faiComplete === 'F';
+        
+        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0 && !isFaiWithAcceptedItems) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
@@ -769,9 +774,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 if (!spcCritSnMap.has(result.spcCritSn)) {
                                     promises.push(this.initializeSpcSession(result));
-                                    spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                    spcCritSnMap.set(result.spcCritSn, {
+                                        "critType": result.critType,
+                                        "measures": [result.measure]
+                                    });
                                 } else {
-                                    spcCritSnMap.get(result.spcCritSn).push(result.measure);
+                                    spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
                                 }
                             }
                         }
@@ -782,8 +790,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                 sessionMap.set(session.spcCritSn, session.sessionSn);
                             }
                             let promises1 = [];
-                            spcCritSnMap.forEach((measures, spcCritSn) => {
-                                promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
+                            spcCritSnMap.forEach((data, spcCritSn) => {
+                                promises1.push(this.actuallySubmitSpcData(
+                                    spcCritSn,
+                                    sessionMap.get(spcCritSn),
+                                    data.measures,
+                                    data.critType
+                                ));
                             });
                             Promise.all(promises1).then(() => {
                                 resolve(true);
@@ -837,12 +850,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    actuallySubmitSpcData(critSn, sessionSn, measures) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
         return new Promise((resolve, reject) => {
-            let params = {
+            let params: SpcNumResultsRegisterRequestDTO = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
+                "critType":     critType,
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
             };
             this.receivingInspectionService.registerSpcNumResults(params).subscribe(data => {
@@ -1132,9 +1146,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.editClosedComment = self.domain.editClosedComment;
             self.domain.editClosedComment = "";
         }
-        params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateInsp));
-        params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.dateCreated));
-        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
+        params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
+        params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+        params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         if (self.domain.modifiedRiIdentRec.riRecord.resultText != self.domain.riIdentRec.riRecord.resultText) {
             params.inspectorMemoText = self.domain.modifiedRiIdentRec.riRecord.resultText;
             params.inspectorMemoChanged = true;
@@ -1976,7 +1990,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec) ?? {};
                 if (!this.domain.modifiedRiIdentRec.riRecord) {
@@ -1989,8 +2003,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     formatDate(riRecord) {
-        riRecord.dateInsp = dateToFrmtDate(riRecord.dateInsp);
-        riRecord.dateCreated = dateToFrmtDate(riRecord.dateCreated);
+        riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(riRecord.dateInsp);
+        riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(riRecord.dateCreated);
     }
 
     openZoomMemo( ) {
@@ -2102,16 +2116,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 item.action = 'O';
             }
         });
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity);
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity));
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(currentTotalOpenQuantity);
     }
 
     resetNonTraceableQuantities(): void {
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
         this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedNew -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedChanged -= this.changedNonTraceableOpenQuantity;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedNew = Math.max(0, this.quantities.qtyAcceptedNew - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedChanged = Math.max(0, this.quantities.qtyAcceptedChanged - this.changedNonTraceableOpenQuantity);
         this.changedNonTraceableOpenQuantity = 0;
     }
 

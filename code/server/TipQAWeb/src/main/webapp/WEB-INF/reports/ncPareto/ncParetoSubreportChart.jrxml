@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="groupByName" class="java.lang.String"/>
 	<parameter name="columnHeader1" class="java.lang.String"/>
 	<parameter name="columnHeader2" class="java.lang.String"/>

@@ -10,6 +10,24 @@ export class TmSetupCommonController extends BaseComponentController {
     constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmSetupDomain, tipSharedService);
         this.domain = tmSetupDomain;
+        
+        // Subscribe to record change/cancel/save events to ensure all tabs update properly
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
+            this.onRecordChangedOrSavedOrCanceled();
+        });
+    }
+    
+    // Method called when record is changed, saved, or canceled
+    onRecordChangedOrSavedOrCanceled() {
+        // Update displayed data from the domain's current selected record
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.revisionDate) {
+            this.domain.currentSelectedRecord.revisionDateString = dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
+        }
+        
+        // Force Angular to detect changes and update view
+        if (this['changeDetectorRef'] && typeof this['changeDetectorRef'].detectChanges === 'function') {
+            this['changeDetectorRef'].detectChanges();
+        }
     }
 
     detailedRevisionDate() {

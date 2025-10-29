@@ -31,6 +31,7 @@ public class SmCurrentRatingHistory implements SupplierHistoryResponseInt {
     private BigDecimal overall12Month;
     /* Activities */
     private String riActivity;
+    private String riQualityActivity;
     private String poActivity;
     private String ncActivity;
     /* GVendor */
@@ -207,6 +208,14 @@ public class SmCurrentRatingHistory implements SupplierHistoryResponseInt {
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 
     public String getPoActivity() {

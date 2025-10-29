@@ -1,7 +1,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, StateTransitionInfo } from "../../baseComponent.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterDomain } from "./gtMaster.domain";
 import { GtMasterService } from "./gtMaster.service";
@@ -39,6 +39,8 @@ import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCust
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { map } from 'rxjs';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -119,7 +121,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     populateGtMasterDescList() {
         this.domain.gtDescriptionList = [];
-        this.domain.originalGridData.map((data) => {
+        this.domain.getListGridCurrentPageResults().map((data) => {
             this.addToGtMasterDescription(data.toolNumDesc);
         });
         this.sortGtMasterDescription();
@@ -203,17 +205,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                                 this.addToGtMasterDescription(this.domain.gtMaster.toolNumDesc);
                                 this.sortGtMasterDescription();
-                                if (this.domain.newRecord == true) {
-                                    this.domain.originalGridData.push(this.domain.gtMaster);
-                                    this.domain.currentGridResults.push(this.domain.gtMaster);
-                                    this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
-                                } else {
-                                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                                    if (index != -1) {
-                                        this.domain.originalGridData[index] = this.domain.gtMaster;
-                                    }
-                                    this.domain.currentGridResults[this.domain.currentRecordIndex] = this.domain.gtMaster;
-                                }
                                 //Reset the flags
                                 this.domain.saveCancel();
                                 this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
@@ -573,6 +564,20 @@ export class GtMasterCommonController extends BaseComponentController  {
         } );
     }
 
+    getMemoTextByMtsnForItemMaster( mtsn: number ) {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'G',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.gtMasterService.getMemoText( params )).then( data => {
+            if ( data.text ) {
+                return data.text;
+            }
+        } );
+    }
+
     updateCustomElementValidations() {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
@@ -784,30 +789,48 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: GtCustomData[] ) {
+    assignCustomDataToElement ( dataFromDb: GtCustomData[], isFlowOver: boolean = false, isfromOtherModule?: boolean) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key of this.lookUpUIElementById.keys() ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
-                        switch ( this.lookUpUIElementById.get(key).elementType ) {
+                for ( let value of this.lookUpUIElementById.values() ) {
+                    if ( dataFromDb[i].elementId == value.elementId ) {
+                        switch ( value.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                             case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
+                                   if(isFlowOver) {
+                                    this.getMemoTextByMtsnForItemMaster( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data;
+                                        value.memoTextOriginal = "";
+                                    });
+                                   } else {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data;
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        value.memoTextOriginal = "";
                                     });
+                                   }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                if (dataFromDb[i].attachmentGrp && value.attachmentSettings) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "GT", this.userData.businessUnit).then(data => {
+                                            value.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(value.attachmentSettings) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -824,6 +847,14 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }
@@ -1328,5 +1359,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                 }
             });
 
+    }
+
+    getGtMasterListData(params: QueryRequestDTO) {
+        return this.angularDataService.queryGtMaster(params).pipe(
+            map(res => res.body)
+        );
     }
 }

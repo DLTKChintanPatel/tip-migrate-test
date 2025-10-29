@@ -22,8 +22,8 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private long gtCalRecordPk;
      private long gtsn;
      private String toolNum;
-     @JsonSerialize(using = JsonDateSerializer.class)
-     @JsonDeserialize(using = JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date startDate;
      @JsonSerialize(using = UTCDateSerializer.class)
      @JsonDeserialize(using = UTCDateDeserializer.class)

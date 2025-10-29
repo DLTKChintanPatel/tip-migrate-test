@@ -8,7 +8,7 @@
                 <button id='ncTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
                 <button id='ncTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openNcTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
                 <button id='ncTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
-                <button id='ncTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="addDeleteDisable" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+                <button id='ncTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
             </div>
         </div>
         <div class="tipitem margin-betn-divs" style="margin-top: 40px;">
@@ -82,7 +82,7 @@
 
 <ng-template #taskSequenceEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-number-box 
+        <dx-number-box [step]="0"
             [value]="options.value" min="-9999999999" max="9999999999"
             (onValueChanged)="taskSequenceChanged($event, options)">
         </dx-number-box>

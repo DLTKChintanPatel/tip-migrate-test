@@ -16,17 +16,13 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit 
-                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit
-                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <!-- TWJ-9435 - Commented this button it is not needed anymore in web since user can use cancle button in header to cancel changes. -->
-                <!-- <button id='ncDispositionButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency || cancelDisable()"  (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
-                    <span class="glyphicon glyphicon-remove"></span>
-                </button> -->
             </div>
 
             <div class="col-sm-9">
@@ -177,7 +173,7 @@
             <div class="col-sm-12">
                 <label for="">{{vari[0].DISPOSITION}}</label>
                 <select id="dispositionCode" class="form-control input-sm"
-                    [disabled]="disableDisposition" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
+                    [disabled]="isDispositionDropdownDisabled(dispositionCode)" [(ngModel)]="dispositionCode" (ngModelChange)="updateDispositionCodeFromSelect()">
                     <option *ngFor="let option of dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
                 </select>
                 <button id='ncDispositionButton15' class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" (click)="addLetterButtonClick()" [disabled]="ncRecord?.ncStatus !== 'WD' || !domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit">{{vari[0].ADD_LETTER}}</button>
@@ -1026,10 +1022,3 @@
             class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
     </div>
 </ng-template>
-
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="createChildNc($event)"
-></tip-nc-type-list-modal>

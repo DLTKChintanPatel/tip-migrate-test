@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,7 +17,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,31 +33,6 @@ public class FactoryService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-    
-    public FactoryCodeListResponseDTO getFactoryCodesBasedOnModule(FactoryCodeListRequestDTO req) {
-        FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
-        String module = null;
-        if(req.getAppliesToAm().equals("T")){
-            module = "AM";
-        }
-        
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesBasedOnModule(businessUnits, module);
-        List<String> factoryCodeListOfStrings = getListOfFactoryCodesInString(factoryCodes);
-        factoryCodeListOfStrings.add("");
-        response.setFactoryCodesStringList(factoryCodeListOfStrings);
-        return response;
-    }
-    
-    private List<String> getListOfFactoryCodesInString(List<GFactoryCode> factoryCodes) {
-        List<String> factoryCodesString = new ArrayList<>();
-        if(factoryCodes != null && !factoryCodes.isEmpty()){
-            for(GFactoryCode factoryCode: factoryCodes){
-                factoryCodesString.add(factoryCode.getFactoryCode());
-            }
-        }
-        return factoryCodesString;
-    }
     
     public FactoryCodeListResponseDTO getFactoryCodesPerModule(FindFormFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();

@@ -13,6 +13,10 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	trigger_does_not_exist EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 	
 BEGIN
 	filename := 'o240905a';
@@ -78,6 +82,14 @@ BEGIN
 			EXCEPTION
 				WHEN object_exists THEN NULL;
 		END;
+
+		BEGIN
+		  EXECUTE IMMEDIATE
+			'DROP TRIGGER NC_DIS_POPUP_TRG';
+		  EXCEPTION 
+			WHEN trigger_does_not_exist THEN
+				NULL;
+		END;
 		
 		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_DIS_POPUP_TRG 
@@ -89,6 +101,7 @@ BEGIN
 				END;';
 			EXCEPTION
 				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
 		END;
 
 		-- ----------------------------------------------------------------------

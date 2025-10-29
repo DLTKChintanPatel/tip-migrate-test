@@ -2,20 +2,15 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
-import com.tiptech.tipqadatamodel.dto.NcCauseCodePortableParametersDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
-import com.tiptech.tipqadatamodel.enums.PartNumberFindFromColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
@@ -30,16 +25,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import java.util.function.BinaryOperator;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
@@ -49,8 +43,6 @@ import static java.util.Objects.isNull;
 public class NonconformanceListDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
-    private static final String COMMA_DELIMITER = ",";
-    private static final String NEW_LINE_SEPARATOR = "\n";
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
 
@@ -537,9 +529,10 @@ public class NonconformanceListDAO extends BaseDAO {
 
     public Map<Long, List<NcSQMListDTO>> getListNcForPagination(Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes,
                                                                 QueryOptionsDTO qOptions, List<String> buListWithParent, boolean isSupplierRestricted, boolean siteCodeActivated, String loginId,
-                                                                Boolean hasRestrictedSupplier, Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData) {
+                                                                Boolean hasRestrictedSupplier, Boolean includeFailChain, Map<String, String> loadOptions, Boolean exportingData, Boolean showLine) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
+        String compositeKeyExpression = getCompositeKeyExpression(showLine);
 
         Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
         List<NcSQMListDTO> ncSqmListDto = new ArrayList<>();
@@ -577,6 +570,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
 
             filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
 
@@ -605,7 +599,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             // Get Base NC list result
             CteQueryResponseDTO initialNcListCte = getBaseSelectionNcListCTE("InitialNcListCte", lockString, qOptions, supplierSiteCodeMap, customer,
-                    businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString);
+                    businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString, compositeKeyExpression);
             CteQueryResponseDTO ncListResultsCte = initialNcListCte;
 
             CteQueryResponseDTO ncRecordsCorrespondingFailChainsCte = null;
@@ -613,10 +607,16 @@ public class NonconformanceListDAO extends BaseDAO {
             if (includeFailChain != null && includeFailChain) {
                 QueryOptionsDTO includeFailChainQueryOption = getQueryOptionForFailChain(lockString, initialNcListCte.getCteName());
                 ncRecordsCorrespondingFailChainsCte = getBaseSelectionNcListCTE("NcRecordsCorrespondingFailChainsCte", lockString, includeFailChainQueryOption, supplierSiteCodeMap,
-                        customer, businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString);
+                        customer, businessUnit, isSupplierRestricted, siteCodeActivated, loginId, filterString, compositeKeyExpression);
                 ncListIncludingFailChainCte = getNcListIncludingFailChainCTE(lockString, initialNcListCte.getCteName(), ncRecordsCorrespondingFailChainsCte.getCteName());
                 ncListResultsCte = ncListIncludingFailChainCte;
             }
+            
+//            // Apply deduplication filter (following CA pattern)
+//            String duplicateFilteredCteName = "NcListAfterFilteringDuplicates";
+//            String duplicateFilterSql = getNcAdditionalFilterApplier().apply(ncListResultsCte.getCteName(), duplicateFilteredCteName);
+//            CteQueryResponseDTO duplicateFilterCte = new CteQueryResponseDTO(duplicateFilterSql, duplicateFilteredCteName);
+            
             CteQueryResponseDTO exportUnrestrictedNcListCte = getNcListAfterFilteringExportUnrestrictedCTE(lockString, ncListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                     securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
@@ -643,6 +643,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(ncRecordsCorrespondingFailChainsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
                 sql.append(ncListIncludingFailChainCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             }
+            //sql.append(duplicateFilterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(exportUnrestrictedNcListCte.getQueryString() + NEW_LINE_SEPARATOR);
 
             if (applyCauseCodeFiltering) {
@@ -651,7 +652,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(ncRecordsWithCauseCodeAccessCte.getQueryString() + NEW_LINE_SEPARATOR);
             }
             final String queryAlias = "PR";
-            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, finalNcListCte.getCteName(), queryAlias));
+            sql.append(paginationUtilDAO.getPaginatedResultsQueryString(finalNcListCte.getCteName(), queryAlias));
 
             if (isListNullOrEmpty(sortOptions)) {
                 sql.append("ORDER BY " + queryAlias + ".NCSN" + " DESC");
@@ -690,6 +691,7 @@ public class NonconformanceListDAO extends BaseDAO {
             query.setParameterList("buList", businessUnitList);
             query.setParameterList("buListWithParent", buListWithParent);
             query.setParameter("loginId", loginId);
+        //    query.setParameter("showLine", showLine != null && showLine ? "T" : "F");
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -816,7 +818,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setAppliesToMassReverse((String) item[87]);
                 ncRecord.setLockedBy((String) item[88]);
                 ncRecord.setAssetNumber((String) item[89]);
-                int i = 90;
+                // GROUP_NAME at item[90] is handled in setAssignedToName() above
+                if(showLine != null && showLine){
+                    ncRecord.setCompositeKey((String) (item[91]));
+                }else{
+                    ncRecord.setCompositeKey(item[91].toString());
+                }
+
+                int i = 91;
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
@@ -1090,17 +1099,20 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("NC_TYPE_HIST.APPLIES_TO_MASS_REVERSE, \n");
         sql.append("G_LOCK_FILE.LOCK_BY, \n");
         sql.append("NONCONFORM.NC_TOOL_NUM, \n");
-        sql.append("G_APPR_GROUP.GROUP_NAME \n"); // 91
+        sql.append("G_APPR_GROUP.GROUP_NAME, \n"); // 91
+       // sql.append(getCompositeKeyExpression()).append(" AS compositeKey \n"); // 92
     }
 
     public CteQueryResponseDTO getBaseSelectionNcListCTE(String cteName, String lockString, QueryOptionsDTO qOptions,
                                      Map<String, Set<String>> supplierSiteCodeMap, String customer, String businessUnit,
-                                     boolean isSupplierRestricted, boolean siteCodeActivated, String loginid, String filterString) {
+                                     boolean isSupplierRestricted, boolean siteCodeActivated, String loginid, String filterString, String compositeKeyExpression) {
 
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" " + cteName + " AS (\n");
+
         getSelectQueryForNcList(sql);
+        sql.append(compositeKeyExpression).append(" AS compositeKey \n");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -1115,6 +1127,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append(join);
             sql.append("\n");
         }
+
         sql.append("LEFT JOIN G_WORK_CENTER " + lockString + " ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT IN (:buList)) \n");
         sql.append("LEFT JOIN AC_IDS AC_IDS1 " + lockString + " ON (NONCONFORM.NC_WHO_RESP ");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -1315,5 +1328,17 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append(") \n");
 
         return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+
+    private String getCompositeKeyExpression(Boolean showLine) {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("NONCONFORM.NONCONFORM_PK");   // Main NC record PK
+
+        if (showLine != null && showLine) {
+            pkList.add("NCLINE.NCLINE_PK");
+        }
+
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 }

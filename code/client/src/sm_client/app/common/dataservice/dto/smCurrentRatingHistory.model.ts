@@ -18,6 +18,8 @@ export interface SmCurrentRatingHistory {
     overall3Month?: number;
     overall6Month?: number;
     overall12Month?: number;
+    riActivity?: string;
+    riQualityActivity?: string;
     poActivity?: string;
     ncActivity?: string;
     vnumberGoal?: number;

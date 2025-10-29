@@ -34,6 +34,8 @@ public class SnSetupExt {
     @Basic(fetch = FetchType.EAGER)
     private Clob traceReportConfig;
     private String intervalWarningTemplate;
+    private String evalWoCompFailAsExcept;
+
     // non db fields
     private String traceReportConfigString;
     // one-to-one
@@ -54,6 +56,7 @@ public class SnSetupExt {
         this.enableLowerTraceConfEmail = "F";
         this.notifyTemplate = "";
         this.includeWoTravelerInGenealogy = "F";
+        this.evalWoCompFailAsExcept = "F";
     }
 
     public Clob getTraceReportConfig() {
@@ -216,5 +219,13 @@ public class SnSetupExt {
 
     public void setIntervalWarningTemplate(String intervalWarningTemplate) {
         this.intervalWarningTemplate = intervalWarningTemplate;
+    }
+
+    public String getEvalWoCompFailAsExcept() {
+        return evalWoCompFailAsExcept;
+    }
+
+    public void setEvalWoCompFailAsExcept(String evalWoCompFailAsExcept) {
+        this.evalWoCompFailAsExcept = evalWoCompFailAsExcept;
     }
 }

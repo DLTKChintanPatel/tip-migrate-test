@@ -3108,6 +3108,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         serialNum.setCustom1(Objects.toString(queryResult[19], null));
         serialNum.setCustom2(Objects.toString(queryResult[20], null));
         serialNum.setCustom3(Objects.toString(queryResult[21], null));
+        serialNum.setTransType(Objects.toString(queryResult[6], null));
     }
 
     private void processSubAgentSerialNum(StgReceiver stgReceiver, AgentInfoDTO agentInfo, SessionFactory sessionFactoryDel,
@@ -3410,13 +3411,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return  response;
     }
 
-    private Long convertBigDecimalToLong(Object object) {
-        if(object == null) {
+    private Long convertBigDecimalToLong(Object val) {
+        if(val == null) {
             return  null;
         }
-        BigDecimal value = (BigDecimal) object;
-        return value.longValue();
+        if (val instanceof BigDecimal) {
+            return ((BigDecimal) val).longValue();
+        } else if (val instanceof Integer) {
+            return ((Integer) val).longValue();
+        } else if (val instanceof Long) {
+            return (Long) val;
+        } else {
+            throw new IllegalArgumentException("Unsupported type: " + (val != null ? val.getClass() : "null"));
+        }
     }
+
 
     private void populateSnTranStampFromView(StgSerialAssign stgSerialAssign, Object[] queryResult) {
         int fieldNo = 0;

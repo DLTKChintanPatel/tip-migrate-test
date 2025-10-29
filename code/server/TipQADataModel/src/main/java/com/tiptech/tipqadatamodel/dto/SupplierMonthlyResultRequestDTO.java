@@ -26,6 +26,7 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements C
     private String ratingMonth;
     private String ratingYear;
     private String riActivity;
+    private String riQualityActivity;
     private String parentSupplierId;
     private String surveyApprovalClass;
     private String orderBy;
@@ -116,6 +117,14 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements C
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
     }
 
     public String getParentSupplierId() {

@@ -16,6 +16,7 @@ import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocatio
 
 export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() locationCode: string; //Input filter by location code
     @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -70,7 +71,7 @@ export class BinLocationFindFormComponent implements OnInit {
         let params : BinLocationDTO = {
             binLocationCode:     this.findFormData.binLocationCode,
             binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
-            locationCode:        ""
+            locationCode:        this.locationCode || "" // Use locationCode for filtering
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{
             if ( data?.message ) {
@@ -84,8 +85,8 @@ export class BinLocationFindFormComponent implements OnInit {
     }
 
     binLocationClickOk() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     binLocationClickCancel() {
@@ -99,7 +100,7 @@ export class BinLocationFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

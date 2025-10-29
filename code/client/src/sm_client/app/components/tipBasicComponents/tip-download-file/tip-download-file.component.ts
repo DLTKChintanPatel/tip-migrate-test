@@ -9,7 +9,8 @@ type FileDataTypeEssentials = { filename?: string }
 export type DownloadAttachmentHttpParams = {
   name: string,
   method: SUPPORTED_METHOD,
-  fields: any
+  fields: any,
+  listContainer?: string
 }
 
 @Component({
@@ -338,25 +339,41 @@ export class TipDownloadFileComponent implements OnInit {
    * @param afterSavingFileToDirectory Will be invoked once the files are downloaded
    * @returns 
    */
-  public downloadFileFromServer<T extends FileDataTypeEssentials>(
+  public async downloadFileFromServer<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams,
     overrideFilename?: string,
     preserveOnLogout: boolean = false,
     forEdit?: boolean,
     fileInfo?: T,
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
+    
+    if (downloadParams.listContainer) {
+      const recordCount = this.getRecordCountFromListContainer(downloadParams.fields, downloadParams.listContainer);
+      if (recordCount > 20) {
+        const response = await this.messageDialogBoxService.show(this.vari[0].REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        if (response != this.enums.MESSAGE_DIALOG_BOX.YES) {
+          return;
+        }
+      }
+    }
+    
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
-      return this.downloadFileAsLegacy(downloadParams, overrideFilename)
-        .then(successful => {
-          if (successful && afterSavingFileToDirectory) {
-            afterSavingFileToDirectory(false);
-          }
-          return successful;
-        });
+      const successful = await this.downloadFileAsLegacy(downloadParams, overrideFilename);
+      if (successful && afterSavingFileToDirectory) {
+        afterSavingFileToDirectory(false);
+      }
+      return successful;
     } else {
       return this.downloadFileToDirectory(downloadParams, overrideFilename, preserveOnLogout, forEdit, fileInfo, afterSavingFileToDirectory);
     }
   }
+
+  private getRecordCountFromListContainer(fields: any, listContainer: string): number {
+    if (!fields || !listContainer) return 0;
+    const recordList = fields[listContainer];
+    return Array.isArray(recordList) ? recordList.length : 0;
+  }
+
   /**
    * Previously like downloadFileAsDataFromServer (method, name, fields)
    * @param downloadParams will now contain method, name and fields

@@ -13,8 +13,12 @@ DECLARE
 	res NUMBER;
 	object_exists EXCEPTION;
 	column_exists EXCEPTION;
+	trigger_does_not_exist EXCEPTION;
+	editionable_error EXCEPTION;
 	PRAGMA EXCEPTION_INIT(object_exists, -955);
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 	
 BEGIN
 	filename := 'o231214b';
@@ -70,6 +74,13 @@ BEGIN
 		END;
 		
 		BEGIN
+		  EXECUTE IMMEDIATE
+			'DROP TRIGGER CH_5WHY_POPUP_TRG';
+		EXCEPTION 
+			WHEN trigger_does_not_exist THEN NULL;
+		END;
+		
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CH_5WHY_POPUP_TRG 
 				BEFORE INSERT ON CH_5WHY_POPUP 
 				FOR EACH ROW 
@@ -77,8 +88,9 @@ BEGIN
 				BEGIN 
 					:NEW.CH_5WHY_POPUP_PK := CH_5WHY_POPUP_SEQ.NEXTVAL; 
 				END;';
-			EXCEPTION
-				WHEN object_exists THEN NULL;
+		EXCEPTION
+			WHEN object_exists THEN NULL;
+			WHEN editionable_error THEN NULL;
 		END;
 	  	  
 
@@ -124,6 +136,13 @@ BEGIN
 		END;
 		
 		BEGIN
+		  EXECUTE IMMEDIATE
+			'DROP TRIGGER CH_5WHY_POPUP_AUDIT_TRG';
+		EXCEPTION 
+			WHEN trigger_does_not_exist THEN NULL;
+		END;
+		
+		BEGIN
 			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CH_5WHY_POPUP_AUDIT_TRG 
 				BEFORE INSERT ON CH_5WHY_POPUP_AUDIT 
 				FOR EACH ROW 
@@ -131,8 +150,9 @@ BEGIN
 				BEGIN 
 					:NEW.CH_5WHY_POPUP_AUDIT_PK := CH_5WHY_POPUP_AUDIT_SEQ.NEXTVAL; 
 				END;';
-			EXCEPTION
-				WHEN object_exists THEN NULL;
+		EXCEPTION
+			WHEN object_exists THEN NULL;
+			WHEN editionable_error THEN NULL;
 		END;
 	  	  
 		

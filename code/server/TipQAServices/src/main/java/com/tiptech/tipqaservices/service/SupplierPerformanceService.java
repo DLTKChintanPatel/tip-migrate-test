@@ -264,7 +264,7 @@ public class SupplierPerformanceService {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
 
         /* If businessUnit is standalone or Local Business Unit, it returns back the same businessUnit
-           If businessUnit is MBU, it returns all the childrens of the MBU and not the MBU */
+           If businessUnit is MBU, it returns all the children of the MBU and not the MBU */
         List<String> childBusinessUnitList = businessUnitDao.getChildBusinessUnits(request.getBusinessUnit());
 
         /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU */
@@ -703,13 +703,10 @@ public class SupplierPerformanceService {
 
             if (!isNull(riDeliveryRating)) {
                 srVendorRateActivity.setRiActivity(riDeliveryRating.getActivity().getValue());
+            }
 
-                /* RI Delivery Activity takes precedence over Quality */
-                if (!isNull(riQualityRating)) {
-                    if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) { //NOPMD
-                        srVendorRateActivity.setRiActivity(riQualityRating.getActivity().getValue());
-                    }
-                }
+            if(!isNull(riQualityRating)) {
+                srVendorRateActivity.setRiQualityActivity(riQualityRating.getActivity().getValue());
             }
 
             if (!isNull(poDeliveryRating)) {

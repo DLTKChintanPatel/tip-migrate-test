@@ -15,6 +15,8 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o200306c';
   res := update_begin_step(filename, '10.0.0.11');
@@ -63,10 +65,14 @@ BEGIN
 		NULL;
 	END;
 
-	  Execute Immediate
+	BEGIN
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SFE_BATCH_RECORDS_TRG BEFORE INSERT ON SFE_BATCH_RECORDS FOR EACH ROW 
 		WHEN ((NEW.SFE_BATCH_RECORDS_PK IS NULL) OR (NEW.SFE_BATCH_RECORDS_PK < 1)) BEGIN :NEW.SFE_BATCH_RECORDS_PK := SFE_BATCH_RECORDS_SEQ.NEXTVAL; END;';
-
+	EXCEPTION
+		WHEN editionable_error THEN NULL;
+    END;
+	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

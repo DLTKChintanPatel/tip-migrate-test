@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMasterQueryResultRecordDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.codehaus.plexus.util.StringUtils;
@@ -71,16 +72,6 @@ public class RiMasterDAO extends BaseDAO {
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
-        
-//        criteria.select(root).where(
-//                builder.equal(root.get("businessUnit"), req.getBusinessUnit()),
-//                builder.equal(root.get("partNumber"), req.getPartNumber()),
-//                builder.equal(root.get("partRevision"), req.getPartRevision()),
-//                builder.equal(root.get("supplier"), req.getSupplier()),
-//                builder.equal(root.get("siteCode"), req.getSiteCode()),
-//                builder.equal(root.get("manufacturer"), req.getManufacturer()),
-//                builder.equal(root.get("partFamily"), req.getPartFamily())
-//        );
         List<RiMaster> list = session.createQuery(criteria).getResultList();
         
         if(list.isEmpty()) {
@@ -151,6 +142,8 @@ public class RiMasterDAO extends BaseDAO {
             }
             if("T".equals(riMaster.getUseAsSkipLot())) {
                 riMaster.setSkipRev(Long.valueOf(1L));
+                riMaster.setSkipDateMod(now);
+                riMaster.setSkipWhoMod(login);
                 skipHist = true;
             }
             // new record
@@ -215,9 +208,8 @@ public class RiMasterDAO extends BaseDAO {
             RiSkipLotHist hist = new RiSkipLotHist();
             PropertyHelper.copyProperties(riMaster, hist);
             hist.setRevision(riMaster.getSkipRev());
-            hist.setDateModified(riMaster.getSkipDateMod());
-            hist.setWhoModified(riMaster.getSkipWhoMod());
-            
+            hist.setDateModified(riMaster.getSkipDateMod() != null ? riMaster.getSkipDateMod() : now);
+            hist.setWhoModified(riMaster.getSkipWhoMod() != null ? riMaster.getSkipWhoMod() : login);
             session.save(hist);
         }
         return riMaster;
@@ -607,8 +599,76 @@ public class RiMasterDAO extends BaseDAO {
             RiMasterQueryResultRecordDTO record = new RiMasterQueryResultRecordDTO(element, isSamplingFieldFilled);
             recordList.add(record);
         }
-        
+
+        for(RiMasterQueryResultRecordDTO record: recordList){
+            try {
+                // Get the max revision from RI_SKIP_LOT_HIST for this record
+                Long skipLotHistRevision = getMaxSkipLotHistRevision(
+                        record.getPartNumber(),
+                        record.getPartRevision(),
+                        record.getSupplier(),
+                        record.getManufacturer(),
+                        businessUnit,
+                        record.getSiteCode()
+                );
+                record.setSkipRev(skipLotHistRevision);
+            } catch (Exception e) {
+                record.setSkipRev(0L);
+            }
+        }
         return recordList;
+    }
+
+    @Transactional
+    public Long getMaxSkipLotHistRevision(String partNumber, String partRevision,
+                                          String supplier, String manufacturer,
+                                          String businessUnit, String siteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<RiSkipLotHist> root = criteriaQuery.from(RiSkipLotHist.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+
+        // Handle null part revision
+        if (partRevision != null && !partRevision.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("partRevision")),
+                    builder.equal(root.get("partRevision"), "")
+            ));
+        }
+
+        predicates.add(builder.equal(root.get("supplier"), supplier));
+
+        // Handle null manufacturer
+        if (manufacturer != null && !manufacturer.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("manufacturer")),
+                    builder.equal(root.get("manufacturer"), "")
+            ));
+        }
+
+        // Handle null site code
+        if (siteCode != null && !siteCode.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("siteCode"), siteCode));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("siteCode")),
+                    builder.equal(root.get("siteCode"), "")
+            ));
+        }
+
+        criteriaQuery.select(builder.max(root.get("revision")))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        Long maxRevision = session.createQuery(criteriaQuery).uniqueResult();
+        return maxRevision != null ? maxRevision : 0L;
     }
     
     @Transactional
@@ -708,13 +768,11 @@ public class RiMasterDAO extends BaseDAO {
         }
         sql.append(" (SUPPLIER is null)  or  (SUPPLIER = '')) AND ");
 
-        if(!isNullorEmpty(partRevision)){
-            sql.append(" ((PART_REVISION = :partRevision) or ");
+        if (!isNullorEmpty(partRevision)) {
+            sql.append(" PART_REVISION = :partRevision AND ");
+        } else {
+            sql.append(" (PART_REVISION IS NULL  OR  PART_REVISION = '') AND ");
         }
-        else{
-            sql.append(" ( ");
-        }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
         
         if(!isNullorEmpty(partFamily)){
             sql.append(" ((PART_FAMILY = :partFamily) or ");
@@ -956,5 +1014,26 @@ public class RiMasterDAO extends BaseDAO {
         }
         return riSkipLotHist;
     }
-    
+
+    @Transactional
+    public List<RiSampLevel> getRiSampLevelList(Session session, RIMasterRequestDTO req) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSampLevel> criteriaQuery = builder.createQuery(RiSampLevel.class);
+        Root<RiSampLevel> sampLevelRoot = criteriaQuery.from(RiSampLevel.class);
+        Root<RiMaster> masterRoot = criteriaQuery.from(RiMaster.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.PART_NUMBER.getValue()), req.getPartNumber()));
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.SUPPLIER.getValue()), req.getSupplier()));
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.SITE_CODE.getValue()), req.getSiteCode()));
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.MANUFACTURER.getValue()), req.getManufacturer()));
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.PART_FAMILY.getValue()), req.getPartFamily()));
+        predicates.add(builder.equal(masterRoot.get(EnumTypes.FIELD_NAME.BUSINESS_UNIT.getValue()), req.getBusinessUnit()));
+        predicates.add(builder.equal(masterRoot.get("riMasterPk"), sampLevelRoot.get("riSampLevelId").get("riMasterPk")));
+
+        criteriaQuery.multiselect(sampLevelRoot, masterRoot.get(EnumTypes.FIELD_NAME.PART_REVISION.getValue()))
+                .where(builder.and(predicates.toArray(Predicate[]::new)));
+
+        return session.createQuery(criteriaQuery).getResultList();
+    }
 }

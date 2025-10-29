@@ -40,6 +40,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.URL;
 import java.sql.SQLException;
@@ -231,15 +232,26 @@ public class UtilService {
                         if((tag.contains("width") || tag.contains("height"))) {
                             int imageWidth = 0;
                             int imageHeight = 0;
-                            int widthIdx = tag.indexOf("width");
-                            int heightIdx = tag.indexOf("height");
-                            if(widthIdx != -1) {
-                                String widthTxt = tag.substring(widthIdx + 7);
-                                imageWidth = Math.round(Float.parseFloat(widthTxt.substring(0, widthTxt.indexOf("px"))));
+                            
+                            // Use regex to extract width and height values more robustly
+                            try {
+                                java.util.regex.Pattern widthPattern = java.util.regex.Pattern.compile("width\\s*=\\s*[\"']?([0-9]+)(?:px)?[\"']?", java.util.regex.Pattern.CASE_INSENSITIVE);
+                                java.util.regex.Matcher widthMatcher = widthPattern.matcher(tag);
+                                if (widthMatcher.find()) {
+                                    imageWidth = Integer.parseInt(widthMatcher.group(1));
+                                }
+                            } catch (Exception e) {
+                                logger.warn("Failed to parse width from tag: " + tag, e);
                             }
-                            if(heightIdx != -1) {
-                                String heightTxt = tag.substring(heightIdx + 8);
-                                imageHeight = Math.round(Float.parseFloat(heightTxt.substring(0, heightTxt.indexOf("px"))));
+                            
+                            try {
+                                java.util.regex.Pattern heightPattern = java.util.regex.Pattern.compile("height\\s*=\\s*[\"']?([0-9]+)(?:px)?[\"']?", java.util.regex.Pattern.CASE_INSENSITIVE);
+                                java.util.regex.Matcher heightMatcher = heightPattern.matcher(tag);
+                                if (heightMatcher.find()) {
+                                    imageHeight = Integer.parseInt(heightMatcher.group(1));
+                                }
+                            } catch (Exception e) {
+                                logger.warn("Failed to parse height from tag: " + tag, e);
                             }
 
                             //Resize buffered image to match spc inst html img
@@ -259,6 +271,8 @@ public class UtilService {
                 } catch (Exception ex) {
                     System.out.println("Error generating image from HTML : " + ex.getMessage());
                     logger.error("Error generating image from HTML : ", ex);
+                    // Skip image processing and continue with report generation
+                    startIndex = matcher.end();
                 }
             } else if (customElementId != null) {
                 memoTextForReportDTOList.add(new MemoTextForReportDTO(customElementId));
@@ -296,8 +310,10 @@ public class UtilService {
                 MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
                 rptDto.setHtmlTable(tableText);
                 Pair<JasperReport, Collection> dynamicReport = dynamicReportService.createSubReportForHTMLTable(tableText);
-                rptDto.setDynamicReport(dynamicReport.getLeft());
-                rptDto.setDynamicReportData(dynamicReport.getRight());
+                if(dynamicReport != null) {
+                    rptDto.setDynamicReport(dynamicReport.getLeft());
+                    rptDto.setDynamicReportData(dynamicReport.getRight());
+                }
                 memoTextForReportDTOList.add(rptDto);
                 n = closingTag+7;
             } else {
@@ -308,12 +324,21 @@ public class UtilService {
         return memoTextForReportDTOList;
     }
 
+    /**
+     * Extracts and converts an image from HTML image element source to BufferedImage.
+     * Supports both HTTP URLs (with timeout configurations) and base64 data URLs.
+     */
     public BufferedImage getImageFromHtml(String htmlImageSource) throws IOException {
         BufferedImage image = null;
         String imageSrc = getImageSrcFromImageElement(htmlImageSource);
         if(imageSrc.startsWith("http")) {
             String url = imageSrc.replace(" ", "%20");
-            InputStream imageStream = new URL(url).openStream();
+            HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setRequestProperty("User-Agent", "TIP-QA-System/" + VersionInfoService.getApplicationVersion());
+            connection.setRequestProperty("Accept", "image/*");
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(10000);
+            InputStream imageStream = connection.getInputStream();
             image = ImageIO.read(imageStream);
         } else if(imageSrc.startsWith("data:image")) {
             String imageData = imageSrc.split(",")[1];

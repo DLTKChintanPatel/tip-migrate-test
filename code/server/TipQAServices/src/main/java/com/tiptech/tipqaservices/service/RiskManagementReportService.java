@@ -223,7 +223,7 @@ public class RiskManagementReportService extends BaseDAO {
 
         if (!rsksnList.isEmpty()) {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-            rskDataList = riskManagementDAO.getRskList(null, null, null,
+            rskDataList = riskManagementDAO.getRskList(null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, rsksnList);
         }
 
@@ -288,7 +288,6 @@ public class RiskManagementReportService extends BaseDAO {
         ArrayList<RskTaskPlanDataSourceDTO> rskTaskPlanData = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         List<RskAppr> approvalRows = new ArrayList<>();
-        List<String> approvalComments = new ArrayList<>();
         ArrayList<RskClosureReportDTO> rskClosureData = new ArrayList<>();
         ArrayList<RskAging> rskHistoryData = new ArrayList<>();
 
@@ -309,8 +308,7 @@ public class RiskManagementReportService extends BaseDAO {
         JRBeanCollectionDataSource rskTaskPlanDataSource = !rskTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(rskTaskPlanData) : null;
 
         //RSK Approval
-        fillApprovalData(approvalRows, rskRecord, "T".equals(rskProcessReport.getShowBlankApproval()),
-                approvalComments, approvalAttachments, attachmentList);
+        fillApprovalData(approvalRows, rskRecord, "T".equals(rskProcessReport.getShowBlankApproval()), approvalAttachments, attachmentList);
         JRBeanCollectionDataSource rskApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
         //RSK Closure Data
@@ -328,7 +326,7 @@ public class RiskManagementReportService extends BaseDAO {
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
 
-        parameters.put("introText", getTextForRskReport(rskProcessReport.getIntroMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getIntroMtsn())));
+        parameters.put("introText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.RSK.name(), rskProcessReport.getBusinessUnit(), rskProcessReport.getIntroMtsn()));
         parameters.put("attentionText", rskProcessReport.getAttention());
         parameters.put("headerText",
                 reportService.getBlankLines(rskProcessReport.getDfltLinesHeader()) +
@@ -337,7 +335,7 @@ public class RiskManagementReportService extends BaseDAO {
 
         String footerText = getTextForRskReport(rskProcessReport.getPageFooterMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getPageFooterMtsn()));
         parameters.put("footerText", removeFirstBrTagFromText(footerText) + reportService.getBlankLines(rskProcessReport.getDfltLinesFooter()));
-        parameters.put("closingText", getTextForRskReport(rskProcessReport.getCloseMtsn(), rskProcessReport.getBusinessUnit(), !isNull(rskProcessReport.getCloseMtsn())));
+        parameters.put("closingText", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.RSK.name(), rskProcessReport.getBusinessUnit(), rskProcessReport.getCloseMtsn()));
 
         parameters.put("author", "T".equals(rskProcessReport.getShowAuthor()) ? rskProcessReport.getAuthor() : null);
         parameters.put("authTitle", "T".equals(rskProcessReport.getShowAuthTitle()) ? rskProcessReport.getAuthTitle() : null);
@@ -355,7 +353,7 @@ public class RiskManagementReportService extends BaseDAO {
         parameters.put("rskProcessingDataSource", rskProcessingDataSource);
 
         parameters.put("rskApprovalsDataSource", rskApprovalDataSource);
-        parameters.put("rskApprovalComments", approvalComments.size() > 0 ? approvalComments.get(0) : null);
+        parameters.put("rskApprovalCommentsContent", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.RSK.name(), rskRecord.getBusinessUnit(), rskRecord.getApprovalMtsn()));
         parameters.put("rskApprovalAttachments", approvalAttachments);
 
         parameters.put("rskClosureDataSource", rskClosureDataSource);
@@ -416,8 +414,7 @@ public class RiskManagementReportService extends BaseDAO {
         }
     }
 
-    private void fillApprovalData(List<RskAppr> approvalRows, RskRecord rskRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws Exception {
+    private void fillApprovalData(List<RskAppr> approvalRows, RskRecord rskRecord, boolean showBlankApproval, List<String> attachmentNames, List<Long> attachments) throws Exception {
         List<RskAppr> rskApprList = riskManagementDAO.getRskApprovals(rskRecord.getRsksn(), rskRecord.getBusinessUnit());
         for (RskAppr item : rskApprList) {
             RskAppr cloneRskAppr = new RskAppr();
@@ -427,11 +424,6 @@ public class RiskManagementReportService extends BaseDAO {
         }
         if(showBlankApproval && approvalRows.isEmpty()) {
             approvalRows.add(new RskAppr());
-        }
-
-        String approvalComment = getTextForRskReport(rskRecord.getApprovalMtsn(), rskRecord.getBusinessUnit(), true);
-        if(!isNullorEmpty(approvalComment)){
-            approvalCommentDataSource.add(approvalComment);
         }
 
         //attachments
@@ -446,11 +438,12 @@ public class RiskManagementReportService extends BaseDAO {
         RskProcessingReportDTO rskProcess = new RskProcessingReportDTO();
         copyProperties(rskRecord, rskProcess);
 
+        rskProcess.setProcessingTextContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.RSK.name(), rskRecord.getBusinessUnit(), rskRecord.getProcessingMtsn()));
+
         List <DataSegmentForReportDTO> dataSegmentList = getCustomDataForRskScreen(rskTypePk, rskRecord.getTypeRev(),
                 EnumTypes.RSK_SCREEN_NAME.RSK_PROCESSING.getValue(), rskRecord.getRsksn(), rskRecord.getBusinessUnit(), attachmentList);
         rskProcess.setDataSegmentList(dataSegmentList);
         rskProcessingData.add(rskProcess);
-
     }
 
     private void fillRskClosureDataFromUI(List<RskClosureReportDTO> closureData, RskRecord rskRecord, boolean printIfNoData, boolean printClosureText,
@@ -460,8 +453,7 @@ public class RiskManagementReportService extends BaseDAO {
         closure.setRevision(rskRecord.getRevision());
         closure.setRevisedBy(rskRecord.getWhoModified() + "  "+getLoginIdFullName(rskRecord.getWhoModified()));
         closure.setRskDocumentCompleted(rskRecord.getRskDocumentCompleted());
-        closure.setClosCom(getTextForRskReport(rskRecord.getClosureMtsn(), rskRecord.getBusinessUnit(), printClosureText));
-        closure.setClosCom(StringHelper.filterMemoTextForPdf(closure.getClosCom()));
+        closure.setClosCom(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.RSK.name(), rskRecord.getBusinessUnit(), rskRecord.getClosureMtsn()));
         //attachments
         if(!isNull(rskRecord.getClosureAttachmentGrp()) && (rskRecord.getClosureAttachmentGrp() > 0)){
 

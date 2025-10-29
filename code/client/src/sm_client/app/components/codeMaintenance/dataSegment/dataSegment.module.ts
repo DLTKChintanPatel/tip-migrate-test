@@ -7,6 +7,7 @@ import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.m
 import { DataSegment } from './dataSegment.component';
 import { dataSegmentState } from './dataSegment.state';
 import { FormsModule } from "@angular/forms";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -17,7 +18,8 @@ import { FormsModule } from "@angular/forms";
         }),
         DataSegmentQueryModule,
         DataSegmentListModule,
-        DataSegmentDetailModule
+        DataSegmentDetailModule,
+        TipNavigationBarModule,
     ],
     declarations: [DataSegment],
     

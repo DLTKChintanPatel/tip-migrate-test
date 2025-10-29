@@ -36,4 +36,10 @@ export class MaintainenceService {
             map(response => response.body)
         )
     }
+
+    deleteAgentMaintenanceGridData(params: SaveAgentGridMaintenanceDataRequestDTO) {
+        return this.angularDataService.deleteAgentMaintenanceGridData(params).pipe(
+            map(response => response.body)
+        )
+    }
 }

@@ -15,6 +15,8 @@ set serveroutput on;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  editionable_error EXCEPTION;
+  PRAGMA EXCEPTION_INIT(editionable_error, -38824);
 BEGIN
   filename := 'o190613g';
   res := update_begin_step(filename, '7.10.9');
@@ -61,8 +63,13 @@ BEGIN
 	  Execute Immediate 
 	  'CREATE SEQUENCE G_PROJECT_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1'; 
 
+      BEGIN
 	  Execute Immediate 
 	  'create or replace TRIGGER G_PROJECT_TRG BEFORE INSERT ON G_PROJECT FOR EACH ROW WHEN ((NEW.G_PROJECT_PK IS NULL) OR (NEW.G_PROJECT_PK = 0)) BEGIN :NEW.G_PROJECT_PK := G_PROJECT_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+      WHEN editionable_error THEN
+        NULL;
+	  END;
 	  
 	  Execute Immediate 
 	  'Create Table G_PROJECT_TASK (
@@ -85,9 +92,14 @@ BEGIN
 	  
 	  Execute Immediate 
 	  'CREATE SEQUENCE G_PROJECT_TASK_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1'; 
-
+      
+	  BEGIN
 	  Execute Immediate 
 	  'create or replace TRIGGER G_PROJECT_TASK_TRG BEFORE INSERT ON G_PROJECT_TASK FOR EACH ROW WHEN ((NEW.G_PROJECT_TASK_PK IS NULL) OR (NEW.G_PROJECT_TASK_PK = 0)) BEGIN :NEW.G_PROJECT_TASK_PK := G_PROJECT_TASK_SEQ.NEXTVAL; END;';
+	  EXCEPTION
+      WHEN editionable_error THEN
+        NULL;
+      END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

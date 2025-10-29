@@ -82,6 +82,7 @@ public class RICriteriaRecordDTO {
     private BigDecimal negativeTolerance;
     private BigDecimal bilateralTolerance;
     private BigDecimal positiveTolerance;
+    private Long percentQty;
 
     //fields for validation 
     private boolean hasBeenOverridden;
@@ -794,5 +795,13 @@ public class RICriteriaRecordDTO {
 
     public void setMean(BigDecimal mean) {
         this.mean = mean;
+    }
+
+    public Long getPercentQty() {
+        return percentQty;
+    }
+
+    public void setPercentQty(Long percentQty) {
+        this.percentQty = percentQty;
     }
 }

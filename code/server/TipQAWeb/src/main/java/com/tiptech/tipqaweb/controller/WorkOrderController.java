@@ -87,6 +87,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.ByteArrayInputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -268,6 +271,30 @@ public class WorkOrderController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request.validate()) {
                     response = workOrderService.getWOQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            response = new WorkOrderQueryResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            String message = StringUtils.isNotEmpty(th.getMessage()) ? th.getMessage() : th.getClass().getName();
+            response.setMessage(message);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getWOQueryResultWithPagination", method = RequestMethod.PUT)
+    public WorkOrderQueryResponseDTO getWOQueryResultWithPagination(@RequestBody WorkOrderQueryRequestDTO request) {
+        WorkOrderQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeWorkInstructions822", "SNfrmSnConfiguration5",
+                "SNfrmSnSetup482", "SFEfrmWorkOrderPriority822", "SFEfrmGWorkOrders822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = workOrderService.getWOQueryResultWithPagination(request);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -532,40 +559,53 @@ public class WorkOrderController {
     }
     
     @RequestMapping(value = "/workOrderTravelerReport", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req) {
-        ResponseEntity<byte[]> response = null;
+    public void downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req, HttpServletResponse response) {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SFEfrmSfeWOTravelerRpt858", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
+        
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
+                
+                // Stream response to prevent CPU spikes from large byte arrays
                 byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+                
+                // Set headers for streaming download
+                response.setContentType("application/octet-stream");
+                response.setContentLength(contents.length);
+                response.setHeader("Content-Disposition", "inline; filename=\"" + filename + "\"");
+                response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+                response.setHeader("Cache-Control", "must-revalidate, post-check=0, pre-check=0");
+                
+                // Stream the content with optimized buffer to reduce CPU spikes
+                try (OutputStream outputStream = response.getOutputStream();
+                     ByteArrayInputStream inputStream = new ByteArrayInputStream(contents)) {
+                    
+                    byte[] buffer = new byte[64 * 1024]; // 64KB buffer for efficient streaming
+                    int bytesRead;
+                    while ((bytesRead = inputStream.read(buffer)) != -1) {
+                        outputStream.write(buffer, 0, bytesRead);
+                        outputStream.flush(); // Ensure data is sent immediately
+                    }
+                }
+                
+            } else {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setHeader("Warning", "Unauthorized Access");
+                response.setHeader("Access-Control-Expose-Headers", "Warning");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
-            HttpHeaders headers = new HttpHeaders();
-            headers.add("Warning", message);
-            headers.add("Access-Control-Expose-Headers", "Warning");
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-
+            try {
+                String message = org.apache.commons.lang3.StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                response.setHeader("Warning", message);
+                response.setHeader("Access-Control-Expose-Headers", "Warning");
+            } catch (Exception ex) {
+                logger.error("Error setting error response", ex);
+            }
         }
-        return response;
     }
 
     @RequestMapping(value = "/workInstructionChangeEventReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)

@@ -67,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
@@ -98,6 +100,9 @@ import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -159,6 +164,9 @@ public class SourceInspectionService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private DateUtils dateUtils;
@@ -357,6 +365,17 @@ public class SourceInspectionService {
             return response;
         }
 
+        if ("T".equals(siConfig.getAppliesToSiPoNumber())) {
+            ValidationType validationType = ValidationType.fromString(siConfig.getPoNumberValidate());
+            String usePoLine = ("F".equals(siConfig.getReqPoLineNumSi())) ? "F" : "T";
+            resultPair = validationService.validatePO(request.getPoNumber(), request.getLineNumber(), request.getReleaseNum(), request.getBusinessUnit(), usePoLine, validationType, false);
+            if(resultPair != null && !resultPair.isSuccessful) {
+                response.setMessage("PO_SET_VALID_REQUIRED");
+                response.setIsSuccess(false);
+                return response;
+            }
+        }
+
         Set<String> warnSet = new HashSet<>();
         if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify())) {
             warnSet.add(siConfig.getSrStatusNotify());
@@ -379,14 +398,18 @@ public class SourceInspectionService {
             errSet.add(siConfig.getSrStatusPrevent3());
         }
 
-        if(warnSet.size() > 0 || errSet.size() > 0) {
+        if(!StringHelper.isNullorEmpty(supplierStatus) && (!warnSet.isEmpty() || !errSet.isEmpty())) {
             if (errSet.contains(supplierStatus)) {
                 StringBuilder sb = new StringBuilder(121);
-                if (siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0) {
+                sb.append(PropertyUtil.getString("SUPPLIER_STATUS_IS_CURRENTLY_X").replace("%1%", supplierStatus))
+                        .append(" ")
+                        .append(PropertyUtil.getString("INSPECTION_IS_NOT_ALLOWED"));
+                if(siConfig.getDfltContact1() != null && !siConfig.getDfltContact1().isEmpty()) {
+                    sb.append(("\n"));
                     sb.append(siConfig.getDfltContact1());
                 }
-                if (siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0) {
-                    sb.append((sb.length() > 0 ? " " : ""));
+                if(siConfig.getDfltContact2() != null && !siConfig.getDfltContact2().isEmpty()) {
+                    sb.append(("\n"));
                     sb.append(siConfig.getDfltContact2());
                 }
                 response.setMessage(sb.toString());
@@ -445,9 +468,6 @@ public class SourceInspectionService {
             siRecord.setOrigLotQty(BigDecimal.ZERO);
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
-            }
-            if ("T".equals(siConfig.getIgnorePartRev())) {
-                siRecord.setPartRevision(siConfig.getSubstPartRev());
             }
 
             boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
@@ -1396,11 +1416,10 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setCopiedOffline("F");
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentUTCDate());
-
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
-                    riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
+                    riSetup.getIgnorePartRev(), riSetup.getSubstPartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
             siCriteriaDTOList = filterSpecificCriteria(ipCriteriaList, siInitiateResponseDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit());
 
@@ -1770,6 +1789,7 @@ public class SourceInspectionService {
         return criteriaList;
     }
 
+    @Transactional
     public SaveSourceInspectionRowResponseDTO saveInspectionRow(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
         SaveSourceInspectionRowResponseDTO response = new SaveSourceInspectionRowResponseDTO();
         if (isNull(saveInspectionRowRequestDTO)) {
@@ -1886,7 +1906,8 @@ public class SourceInspectionService {
                     req.setDeptNumber(acIdsBum.getDeptNum());
                 }
 
-                toolUsageService.updateToolUsageRI(req);
+                Session session = sessionFactory.getCurrentSession();
+                toolUsageService.updateToolUsageRI(req, session);
             }
         }
 

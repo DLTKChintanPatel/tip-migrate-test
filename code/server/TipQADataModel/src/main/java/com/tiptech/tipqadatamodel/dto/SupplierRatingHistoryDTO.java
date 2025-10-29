@@ -13,6 +13,7 @@ public class SupplierRatingHistoryDTO extends BaseDTO {
     private long RYr;
     private long RMnt;
     private String riActivity;
+    private String riQualityActivity;
     private String poActivity;
     private String ncActivity;
     private BigDecimal riDelivery;
@@ -171,4 +172,12 @@ public class SupplierRatingHistoryDTO extends BaseDTO {
     }
 
     
+    public String getRiQualityActivity() {
+        return riQualityActivity;
+    }
+
+    public void setRiQualityActivity(String riQualityActivity) {
+        this.riQualityActivity = riQualityActivity;
+    }
+
 }

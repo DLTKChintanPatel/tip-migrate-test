@@ -1,7 +1,6 @@
 // LINT_TAG 7890AD2DE81C3C0F553397CB96FE349979AF9331E6C5275BD860A21694DCCF9
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -11,6 +10,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.persistence.TemporalType;
 import jakarta.persistence.criteria.CriteriaDelete;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -21,8 +22,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
-import org.hibernate.query.Query;
-import org.hibernate.stat.SessionStatistics;
 import org.hibernate.stat.Statistics;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,9 +42,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -54,6 +53,8 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 public class BaseDAO {
+    static final String COMMA_DELIMITER = ",";
+    static final String NEW_LINE_SEPARATOR = "\n";
     
     @Autowired
     SessionFactory sessionFactory;
@@ -819,11 +820,11 @@ public class BaseDAO {
     }
 
     public String getNolockString() {
-        return isMSSQLDatabase() ? " WITH (NOLOCK) " : " ";
+        return isMSSQLDatabase() ? " WITH (NOLOCK)\n" : "\n";
     }
 
-    public String getNoLockWithNewLine() {
-        return getNolockString() + "\n";
+    public String getCurrentDateSQLFunction() {
+        return isMSSQLDatabase() ? " GETDATE() " : " SYSDATE ";
     }
 
     public boolean isMSSQLDatabase() {
@@ -942,7 +943,18 @@ public class BaseDAO {
         return new QueryCondition(conditionType, column, value);
     }
 
-    public StringBuilder getNestedConcatString(List strList) {
+    public StringBuilder getNestedConcatString(List<String> parts, String delimiter) {
+        List<String> concatParts = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i++) {
+            concatParts.add(parts.get(i));
+            if (i < parts.size() - 1) {
+                concatParts.add(delimiter);
+            }
+        }
+        return getNestedConcatString(concatParts);
+    }
+
+    public StringBuilder getNestedConcatString(List<String> strList) {
         StringBuilder concantString = new StringBuilder();
 
         for (int idx = 0; idx < strList.size() - 1; idx++) {
@@ -1055,5 +1067,156 @@ public class BaseDAO {
         matcher.appendTail(result);
 
         return result.toString();
+    }
+
+    public static QueryCondition buildNullSafeEQCondition(String fieldName, String value) {
+        if (!StringHelper.isNullorEmpty(value)) {
+            return new QueryCondition(ConditionType.EQ, fieldName, value);
+        } else {
+            if (value == null || ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                return new QueryCondition(ConditionType.NULL, fieldName, null);
+            } else {
+                // Non-Oracle and empty string (""), treat as EQ
+                return new QueryCondition(ConditionType.EQ, fieldName, value);
+            }
+        }
+    }
+
+    /**
+     * Base class for building and executing native SQL queries with parameter management.
+     * Provides common functionality for SQL construction, parameter binding, and query execution.
+     */
+    public abstract class SqlQueryBuilder<T> {
+        private StringBuilder SQL;
+        private Map<String, Object> parameters;
+
+        SqlQueryBuilder() {
+            this.clear();
+        }
+
+        public void clear() {
+            SQL = new StringBuilder();
+            parameters = new HashMap<>();
+        }
+
+        public SqlQueryBuilder<T> append(String subSql) {
+            this.SQL.append(subSql);
+            return this;
+        }
+
+        public SqlQueryBuilder<T> addParameter(String name, Object value) {
+            parameters.put(name, value);
+            return this;
+        }
+
+        public void setQueryParameter(NativeQuery<Object[]> query) {
+            String sql = this.SQL.toString();
+            parameters.forEach((queryParameter, parameterValue) -> {
+                if (sql.contains(":" + queryParameter)) {
+                    if(parameterValue instanceof Date) {
+                        query.setParameter(queryParameter, (Date) parameterValue, TemporalType.DATE);
+                    } else {
+                        query.setParameter(queryParameter, parameterValue);
+                    }
+                }
+            });
+        }
+
+        // getters and setters
+        public StringBuilder getSQL() {
+            return SQL;
+        }
+
+        public void setSQL(StringBuilder SQL) {
+            this.SQL = SQL;
+        }
+
+        public Map<String, Object> getParameters() {
+            return parameters;
+        }
+
+        public void setParameters(Map<String, Object> parameters) {
+            this.parameters = parameters;
+        }
+
+    }
+
+    /**
+     * Handles SELECT query execution with result fetching and object mapping.
+     * Supports both raw Object[] results and typed object mapping via NativeResultMapper.
+     */
+    public class SelectQuery<T> extends SqlQueryBuilder<T> {
+        private List<T> typedResultList;
+        private List<Object[]> rawResultList;
+
+        SelectQuery() {
+            super();
+            this.clear();
+        }
+
+        @Override
+        public void clear() {
+            super.clear();
+            typedResultList = new ArrayList<>();
+            rawResultList = new ArrayList<>();
+        }
+
+        // Functional interface for mapping native query result rows to objects
+        @FunctionalInterface
+        public interface NativeResultMapper<T> {
+            T mapRow(Object[] row);
+        }
+
+        public void fetchRawResultList() {
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery<Object[]> query = session.createNativeQuery(this.getSQL().toString(), Object[].class);
+            this.setQueryParameter(query);
+            this.rawResultList = query.list();
+        }
+
+        public void fetchTypedResultList(NativeResultMapper<T> mapper) {
+            this.fetchRawResultList();
+            for (Object[] row : rawResultList) {
+                T mappedObject = mapper.mapRow(row);
+                this.typedResultList.add(mappedObject);
+            }
+        }
+
+        public List<T> getTypedResultList() {
+            return typedResultList;
+        }
+
+        public void setTypedResultList(List<T> typedResultList) {
+            this.typedResultList = typedResultList;
+        }
+
+        public List<Object[]> getRawResultList() {
+            return rawResultList;
+        }
+
+        public void setRawResultList(List<Object[]> rawResultList) {
+            this.rawResultList = rawResultList;
+        }
+    }
+
+    /**
+     * Handles INSERT, UPDATE, and DELETE query execution.
+     * Executes mutation operations and tracks the number of affected rows.
+     */
+    public class UpdateInsertDeleteQuery extends SqlQueryBuilder<Void> {
+        private int affectedRows; // number of rows inserted/updated/deleted
+
+        UpdateInsertDeleteQuery() {
+            super();
+        }
+
+        public void executeStatement() {
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery<Object[]> query = session.createNativeQuery(this.getSQL().toString(), Object[].class); // used Object[] for consistency with setQueryParameter and SELECT queries
+            this.setQueryParameter(query);
+            this.affectedRows = query.executeUpdate(); // this does not use Object[] mapping defined above
+        }
+
+        public int getAffectedRows() { return affectedRows; }
     }
 }

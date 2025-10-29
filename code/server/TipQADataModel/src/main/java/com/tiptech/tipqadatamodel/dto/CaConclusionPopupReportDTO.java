@@ -2,6 +2,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 
+import java.util.List;
+
 public class CaConclusionPopupReportDTO implements PopupReportData {
     private String whoModified;
     private String dateModified;
@@ -10,7 +12,7 @@ public class CaConclusionPopupReportDTO implements PopupReportData {
     private String verified;
     private String caEffectivityRequired;
     private String adverseEffectOnDevice;
-    private String commentsText;
+    private List<MemoTextForReportDTO> commentsContent;
 
     public CaConclusionPopupReportDTO() {}
 
@@ -70,11 +72,11 @@ public class CaConclusionPopupReportDTO implements PopupReportData {
         this.adverseEffectOnDevice = adverseEffectOnDevice;
     }
 
-    public String getCommentsText() {
-        return commentsText;
+    public List<MemoTextForReportDTO> getCommentsContent() {
+        return commentsContent;
     }
 
-    public void setCommentsText(String commentsText) {
-        this.commentsText = commentsText;
+    public void setCommentsContent(List<MemoTextForReportDTO> commentsContent) {
+        this.commentsContent = commentsContent;
     }
 }

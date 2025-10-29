@@ -25,7 +25,7 @@ export class TipGridDataSource<T> {
         public getCurrentSelectedRecord: () => T,
         public getCurrentSelectedIndex: () => number,
         public setResultantList: (records: T[]) => void,
-        public setCurrentSelectedRecord: (record: T | null) => void,
+        public setCurrentSelectedRecord: (record: T | {}) => void,
         public setCurrentSelectedIndex: (index: number) => void,
         ) {
         this.refreshMapSource();
@@ -76,7 +76,7 @@ export class TipGridDataSource<T> {
     storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
         const state = dataGrid.state();
         delete state.selectedRowKeys;
-        setter(dataGrid.state())
+        setter(state)
     }
 
     getNewSelectedIndexIfNothingSelected() {
@@ -134,7 +134,7 @@ export class TipGridDataSource<T> {
 
     clearGridSelection(dataGrid: dxDataGrid) {
         this.setCurrentSelectedIndex(-1);
-        this.setCurrentSelectedRecord(null);
+        this.setCurrentSelectedRecord({});
         if (dataGrid) {
             dataGrid.deselectAll();
         }
@@ -174,5 +174,45 @@ export class TipGridDataSource<T> {
 
 	setFirstLoad(val: boolean): void {
 		this.firstLoad = val;
+	}
+
+	removeFromGrid(matchingProperties: { [key: string]: any }): void {
+	
+		const originalList = this.getOriginalList();
+		const resultantList = this.getResultantList();
+		
+		let currentSelectedIndex = this.getCurrentSelectedIndex();
+
+		// Find and remove from original list
+		const originalIndex = originalList.findIndex(row => {
+			return Object.keys(matchingProperties).every(key => row[key] === matchingProperties[key]);
+		});
+		if (originalIndex !== -1) {
+			originalList.splice(originalIndex, 1);
+		}
+
+		// Find and remove from resultant list
+		const resultantIndex = resultantList.findIndex(item => {
+			return Object.keys(matchingProperties).every(key => item[key] === matchingProperties[key]);
+		});
+
+		if (resultantIndex !== -1) {
+			resultantList.splice(resultantIndex, 1);
+			this.setResultantList(resultantList);
+
+			if (resultantList.length > 0) {
+				if (resultantList.length === currentSelectedIndex) {
+					currentSelectedIndex--;
+				}
+				this.setCurrentSelectedIndex(currentSelectedIndex);
+				this.setCurrentSelectedRecord(lodash.cloneDeep(resultantList[currentSelectedIndex]));
+			} else {
+				this.setCurrentSelectedIndex(-1);
+				this.setCurrentSelectedRecord({});
+			}
+
+			// Refresh the map source to reflect changes
+			this.refreshMapSource();
+		}
 	}
 }

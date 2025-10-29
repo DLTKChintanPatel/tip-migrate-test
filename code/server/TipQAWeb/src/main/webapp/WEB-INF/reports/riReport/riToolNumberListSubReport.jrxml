@@ -53,10 +53,12 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="256" splitType="Stretch">
+		<band height="65" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement x="0" y="0" width="550" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="550" height="65" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="tableDataSource" uuid="91aa6342-2ae4-496f-b340-994eee8718fc">
@@ -133,7 +135,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="57" uuid="7d436e8a-656a-4417-b645-40a7c9309289">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="55" height="30" uuid="dd669be5-e177-4a71-a570-b499da6993d4"/>
@@ -169,7 +170,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="60" uuid="06a7aabc-be82-4ac4-833e-cd48487e8bf9">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="58" height="30" uuid="746474df-71c5-4efc-93ce-ed91496a1418"/>
@@ -205,7 +205,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="50" uuid="588fcea8-5d96-48b1-aac9-c74928f50342">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="48" height="30" uuid="e9061fa8-5f27-4869-b145-c19e36d4a020"/>
@@ -241,7 +240,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="60" uuid="e6c02cdd-7774-48bf-9e42-f67325065ad1">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="58" height="30" uuid="fb7a4422-a30a-47b1-a38f-d2ee9204d158"/>
@@ -277,7 +275,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="60" uuid="b83910a3-36f4-44f3-9157-5bae46fd8a1e">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="58" height="30" uuid="2c18d404-5c93-4e81-be63-b7bcfc75b7d1"/>
@@ -313,7 +310,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="75" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="72" height="30" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>
@@ -349,7 +345,6 @@
 						</jr:detailCell>
 					</jr:column>
 					<jr:column width="77" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
-						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
 								<reportElement x="2" y="0" width="75" height="30" isPrintWhenDetailOverflows="true" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>

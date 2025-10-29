@@ -16,6 +16,7 @@
 	<field name="category" class="java.lang.String"/>
 	<field name="scheduleStatus" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="processingTextContent" class="java.util.List"/>
 	<columnHeader>
 		<band height="16">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -31,7 +32,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="80" splitType="Immediate">
+		<band height="78" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="141" y="2" width="148" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
@@ -136,10 +137,31 @@
 				<textFieldExpression><![CDATA[$F{scheduleStatus}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="19">
+		<band height="39">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="21" y="0" width="109" height="15" uuid="4c357fa9-28b8-44c1-9cde-2622c8da7c6f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comments]]></text>
+			</staticText>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="21" y="16" width="534" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{processingTextContent} != null && !$F{processingTextContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{processingTextContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="16">
 			<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="554" height="19" isRemoveLineWhenBlank="true" uuid="cb1d1765-a0a5-4038-85fc-4b6278dd2852">
+				<reportElement x="21" y="-3" width="533" height="19" isRemoveLineWhenBlank="true" uuid="cb1d1765-a0a5-4038-85fc-4b6278dd2852">
 					<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>

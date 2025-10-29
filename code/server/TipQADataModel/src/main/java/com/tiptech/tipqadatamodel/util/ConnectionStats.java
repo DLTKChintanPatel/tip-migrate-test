@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import jakarta.annotation.PostConstruct;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.tomcat.dbcp.dbcp2.BasicDataSource;
 import javax.naming.InitialContext;
@@ -26,6 +27,11 @@ public class ConnectionStats {
 
         ORACLE, MSSQL
     };
+
+    @PostConstruct
+    public void initializeOnStartup() {
+        getConnectionStats();
+    }
  
     private void initializeDBConfiguration() {
         Connection conn = null;

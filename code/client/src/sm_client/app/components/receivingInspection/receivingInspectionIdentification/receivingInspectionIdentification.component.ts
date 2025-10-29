@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { StateParams } from "@uirouter/core";
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
@@ -38,7 +38,6 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -148,9 +147,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.domain.updateRiSetup = this.updateRiSetup.bind(this);
     }
 
     ngOnInit(): void {
+        super.onInit();
+        
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
@@ -165,8 +167,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
 
-        this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+        // Initial field readonly calculation
+       // this.updateFieldReadOnlyStatus();
         
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
@@ -184,7 +186,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         });
         
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
+            this.setIsFieldReadOnly();
             this.initializeUILayout();
+        });
+
+        // Event subscription for immediate UI updates after initiation
+        this.subscribeToEventQueueService(this.domain, 'REFRESH_UI_FIELD_STATES', () => {
+            this.setIsFieldReadOnly();
         });
 
         this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
@@ -234,13 +242,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'EDIT_RECEIVING_INSPECTION_IDENTIFICATION', () => {
               this.setIdentificationToEditMode()
         });
-
-        this.subscribeToEventQueueService(this.domain, 'ADD_SI_RECORD', (arg) => {
-            $log.info('SI record added');
-            this.domain.currentSelectedRI = arg.payload ?? {};
-            this.initializeRiIdentificationFields();
-        });
-    
     }
 
     ngOnDestroy(): void {
@@ -273,6 +274,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         GridHelper.updateGridColumns(this.deliveryDateDetailGrid, 
             this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]));
     }
+    
 
     initializeRiIdentificationFields() {
         this.setIsFieldReadOnly();
@@ -301,8 +303,15 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     setIsFieldReadOnly() {
-        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || (this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || (this.getInspStatus() == 'W' && !this.domain.isInitiationStarted) || this.domain.readOnlyRiRecord ||
-                                (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F'));
+        // Normal behavior for all records
+        const inspStatus = this.getInspStatus(); // Get status once to avoid type issues
+        
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || 
+                               this.domain.isScreenReadOnly || 
+                               objectIsEmpty(this.domain.currentSelectedRI) || 
+                               (inspStatus == 'W' && !this.domain.isInitiationStarted && !this.domain.isPendingInitialization) || 
+                               this.domain.readOnlyRiRecord ||
+                               (inspStatus == 'C' && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     formatDate(riRecord) {
@@ -395,7 +404,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             self.domain.lookUpUIElementById.get("contract").isLocked = self.domain.riSetup.lockContractFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.get("partCriticalityCode").isLocked = self.domain.riSetup.lockPartCritCodeFld == 'T' ? true : false;
             self.domain.lookUpUIElementById.get("partGroup").isLocked = self.domain.riSetup.lockPartGroupFld == 'T' ? true : false;
-
             self.domain.lookUpUIElementById.get("supplier").validationType = self.domain.riSetup.supplierValidate;
             self.domain.lookUpUIElementById.get("poNumber").validationType = self.domain.riSetup.poNumberValidate;
             self.domain.lookUpUIElementById.get("commRefNum").validationType = self.domain.riSetup.commCodeValidate;
@@ -1002,7 +1010,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             {
                 "id":                      "releaseNum",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "RELEASE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
@@ -1040,7 +1048,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             },
             {
                 "id":                      "lineNumber",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockPoLineFld == 'T',
@@ -2528,9 +2536,19 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.riTraceabilityModal.unloadComponent();
     }
 
+    /**
+     * Determines if user can add or remove traceability data.
+     * FIXED: Previous implementation had catch-22 logic requiring existing transaction data
+     * to add transaction data, and incorrectly checked 'isSerialized' instead of traceability.
+     * Simplified to match canAddOrRemoveSerial() - allows adding first traceability entry
+     * when "Traceable Source Inspection" checkbox is checked.
+     */
     canAddOrRemoveTraceability() {
-        //nontraceable button should always be avaliable
-        return (!this.domain.isScreenReadOnly && !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') && this.domain.currentSelectedRI.inspStatus != "C" ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
+      return (!this.domain.isScreenReadOnly &&
+              !this.domain.lockedByOther &&
+              this.domain.modifiedRiIdentRec.riRecord &&
+              this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" &&
+              this.domain.currentSelectedRI.inspStatus != "C");
     }
 
     canAddOrRemoveSerial() {
@@ -2623,5 +2641,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         })
     }
+
 }
 

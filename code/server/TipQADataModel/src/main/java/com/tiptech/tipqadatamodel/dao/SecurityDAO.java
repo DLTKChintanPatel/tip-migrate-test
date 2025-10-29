@@ -1283,9 +1283,9 @@ public class SecurityDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("RStatus"), ((request.getRStatus() != null && request.getRStatus().length() == 1) ?request.getRStatus() : "A")));
         if (!StringHelper.isNullorEmpty(request.getSecurityGroup())) {
             if (request.getSecurityGroup().contains("%") || request.getSecurityGroup().contains("_")) {
-                predicates.add(builder.like(root.get("securityGroup"), request.getSecurityGroup()));
+                predicates.add(builder.like(builder.lower(root.get("securityGroup")), request.getSecurityGroup().toLowerCase()));
             } else {
-                predicates.add(builder.equal(root.get("securityGroup"), request.getSecurityGroup()));
+                predicates.add(builder.equal(builder.lower(root.get("securityGroup")), request.getSecurityGroup().toLowerCase()));
             }
         }
         if (!StringHelper.isNullorEmpty(request.getSecurityDesc())) {

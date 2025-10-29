@@ -14,6 +14,7 @@ import java.util.List;
 public class FindCustomElementsResponseDTO extends BaseDTO{
     
     private List<CustomElementDTO> customElements;
+    private Long totalCount;
 
     public List<CustomElementDTO> getCustomElements() {
         return customElements;
@@ -22,5 +23,12 @@ public class FindCustomElementsResponseDTO extends BaseDTO{
     public void setCustomElements(List<CustomElementDTO> customElements) {
         this.customElements = customElements;
     }
-    
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

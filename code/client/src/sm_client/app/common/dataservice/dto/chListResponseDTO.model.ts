@@ -4,4 +4,5 @@ import { ChPwadmin } from '../domain/chPwadmin.model';
 export interface ChListResponseDTO extends ChBaseDTO {
     chList?: ChListDTO[];
     chPwadmin?: ChPwadmin;
+    totalCount?: number;
 }

@@ -3,7 +3,7 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7">
-                <button id='smStatusUpdateButton1' class="btn btn-default" [disabled]="isSmStatusUpdateViewOnly" (click)="clickAdd()">
+                <button id='smStatusUpdateButton1' class="btn btn-default" [disabled]="addButtonDisable()" (click)="clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
             </div>

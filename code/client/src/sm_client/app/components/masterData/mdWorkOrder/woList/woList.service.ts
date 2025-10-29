@@ -3,6 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { convertPartialDisplayValueToDbValues,createMultiValueFilterExpression } from "src/sm_client/app/utils/filterExpressionEvaluatorUtil";
 
 
 @Injectable({
@@ -39,20 +40,12 @@ export class WOListService {
                 "dataField":          'workOrderStatus',
                 "caption":            lang.WO_STATUS,
                 //This function will be reformed to a util in migration time
-                "calculateCellValue": function (data) {
-                    switch (data.workOrderStatus) {
-                        case "REL":
-                            return lang.RELEASED;
-                        case "WIP":
-                            return lang.STARTED;
-                        case "CMP":
-                            return lang.COMPLETE;
-                        case "CLS":
-                            return lang.CANCELLED;
-                        default:
-                            return "";
-                    }
+                "calculateCellValue": function (data){
+                    return WOListService.calcCellValue(data,lang);
                 },
+                "calculateFilterExpression": function (filterValue, selectedFilterOperation,target){
+                    return WOListService.calculateFilterExp(filterValue, selectedFilterOperation,this.dataField,lang)
+                }
             },
             {
                 "alignment": 'center',
@@ -315,4 +308,146 @@ export class WOListService {
             map(response => response.body)
         );
     }
+    private static calcCellValue(data, lang) {
+        switch (data.workOrderStatus) {
+            case "REL":
+                return lang.RELEASED;
+            case "WIP":
+                return lang.STARTED;
+            case "CMP":
+                return lang.COMPLETE;
+            case "CLS":
+                return lang.CANCELLED;
+            default:
+                return "";
+        }
+    }
+    private static convertDisplayValueToDbValue(displayValue: string, lang: any): string {
+        switch (displayValue.toLowerCase()) {
+            case lang.RELEASED.toLowerCase():
+                return "REL";
+            case lang.STARTED.toLowerCase():
+                return "WIP";
+            case lang.COMPLETE.toLowerCase():
+                return "CMP";
+            case lang.CANCELLED.toLowerCase():
+                return "CLS";
+            default:
+                return displayValue.toLowerCase();
+        }
+    }
+    private static calculateFilterExp(filterValue, selectedFilterOperation, dataField, lang) {
+                    const statusMappings = [
+                        { display: lang.RELEASED, db: "REL" },
+                        { display: lang.STARTED, db: "WIP" },
+                        { display: lang.COMPLETE, db: "CMP" },
+                        { display: lang.CANCELLED, db: "CLS" }
+                    ];
+                    const operation = selectedFilterOperation || "=";
+                    if (['>', '>=', '<', '<='].includes(operation)) {
+                        const dbValue =WOListService.convertDisplayValueToDbValue(filterValue, lang);
+                        return [dataField, operation, dbValue];
+                    }
+                    if (['<>', '!=', 'notequal'].includes(operation)) {
+                        const dbValue = WOListService.convertDisplayValueToDbValue(filterValue, lang);
+                        // If it's a display value that got converted, use the DB value
+                        if (dbValue !== filterValue) {
+                            return [dataField, '<>', dbValue];
+                        }
+                        // If no conversion happened, it might be a partial match, handle all possible DB values
+                        // const allDbValues = ['REL', 'WIP', 'CMP', 'CLS'];
+                        const exactMatch = WOListService.convertDisplayValueToDbValue(filterValue, lang);
+                        if (exactMatch !== filterValue) {
+                            // Exact display value match found
+                            return [dataField, '<>', exactMatch];
+                        } else {
+                            // No exact match, treat as partial and exclude all matching DB values
+                            const matchingDbValues = convertPartialDisplayValueToDbValues(filterValue, 'contains', lang,statusMappings);
+                            if (matchingDbValues.length > 0) {
+                                return createMultiValueFilterExpression(dataField, 'notcontains', matchingDbValues);
+                            } else {
+                                // No matches at all, return true (show all records)
+                                return [dataField, '<>', ""];
+                            }
+                        }
+                    }
+
+                    // Handle text-based operations that might need partial matching
+                    if (['contains', 'notcontains', 'startswith', 'endswith'].includes(operation)) {
+                        const matchingDbValues = convertPartialDisplayValueToDbValues(filterValue, operation, lang, statusMappings);
+                        return createMultiValueFilterExpression(dataField, operation, matchingDbValues);
+                    }
+
+                    // Handle equality operations
+                    if (['=', '==', 'equal'].includes(operation)) {
+                        const dbValue = WOListService.convertDisplayValueToDbValue(filterValue, lang);
+                        return [dataField, operation, dbValue];
+                    }
+
+                    // Default case
+                    const dbValue = WOListService.convertDisplayValueToDbValue(filterValue, lang);
+                    return [dataField, operation, dbValue];
+                }
+
+//     private static convertPartialDisplayValueToDbValues(filterValue: string, operation: string, lang: any, statusMappings:any): string[] {
+
+//         const matchingValues: string[] = [];
+//         const lowerFilterValue = filterValue.toLowerCase();
+
+//         statusMappings.forEach(mapping => {
+//             const lowerDisplayValue = mapping.display.toLowerCase();
+//             let matches = false;
+
+//             switch (operation) {
+//                 case 'contains':
+//                 case 'notcontains':
+//                     matches = lowerDisplayValue.includes(lowerFilterValue);
+//                     break;
+//                 case 'startswith':
+//                     matches = lowerDisplayValue.startsWith(lowerFilterValue);
+//                     break;
+//                 case 'endswith':
+//                     matches = lowerDisplayValue.endsWith(lowerFilterValue);
+//                     break;
+//                 default:
+//                     matches = mapping.display === filterValue;
+//             }
+
+//             if (matches) {
+//                 matchingValues.push(mapping.db);
+//             }
+//         });
+
+//         return matchingValues;
+//     }
+
+//   private static createMultiValueFilterExpression(dataField: string, operation: string, dbValues: string[]): any {
+//       if (dbValues.length === 0) {
+//           return [dataField, "=", "___NO_MATCH___"];
+//       }
+
+//       if (dbValues.length === 1) {
+//           const finalOperation = operation === 'notcontains' ? '<>' : '=';
+//           return [dataField, finalOperation, dbValues[0]];
+//       }
+
+//       // Multiple matches - build OR/AND expressions manually
+//       if (operation === 'notcontains') {
+//           // For notcontains, none of the values should match (AND logic)
+//           // Build: field <> value1 AND field <> value2 AND field <> value3
+//           let result: any = [dataField, '<>', dbValues[0]];
+//           for (let i = 1; i < dbValues.length; i++) {
+//               result = [result, 'and', [dataField, '<>', dbValues[i]]];
+//           }
+//           return result;
+//       } else {
+//           // For contains/startswith/endswith, any of the values can match (OR logic)
+//           // Build: field = value1 OR field = value2 OR field = value3
+//           let result: any = [dataField, '=', dbValues[0]];
+//           for (let i = 1; i < dbValues.length; i++) {
+//               result = [result, 'or', [dataField, '=', dbValues[i]]];
+//           }
+//           return result;
+//       }
+//   }
 }

@@ -6,7 +6,7 @@ export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSE
     | "DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL" | "LANGUAGE_READY" | "UPDATE_LANG" | "BUSINESS_UNIT_CHANGED"
     | "CHANGE_BUSINESS_UNIT_TO" | "UPDATE_STEP_NC_STATUS" | "GET_TC_LOWER_LEVEL_LIST" | "GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED" 
     | CleanUpEvents | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "REFRESH_CURRENT_DATA" | "UPDATED_INSPECTION_FOR_OPERATION"
-    | "TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER" | "CHANGE_WORKFLOW_FROM_FAVORITE";
+    | "TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER" | "CHANGE_WORKFLOW_FROM_FAVORITE" | "LOGOUT";
 
 @Injectable({
     providedIn: "root"
@@ -14,10 +14,12 @@ export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSE
 export class AppDomain extends EventQueueService<AppDomainEvents, any> implements DomainInterface{
     userData: any;
     currentScreenName: string;
+    topicSubscribers: any[];
    
     constructor () {
         super();
         this.userData = {};
+        this.topicSubscribers = [];
     }
 
     onBusinessUnitUpdated(userData: any) {

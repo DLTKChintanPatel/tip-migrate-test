@@ -20,14 +20,14 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED" | "SET_SCREEN_VIEW_ONLY";
 
 
 @Injectable({
     providedIn: "root"
 })
-export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface{
+export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEvents> implements DomainInterface{
     dmResults: DmDocument[];
     dmType: DmType;
     currentDmRecordIndex: number;
@@ -95,6 +95,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     isFetchingDmRecord: boolean = false;
+    private readonly ROW_KEY = 'dmDocumentPk';
     constructor() {
         super();
         this.clear();
@@ -207,45 +208,36 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
         this.loginIdGridData = [];
         this.defaultContacts = [];
 
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
-        };
-
-        this.copyDmData = null;
+        this.setDmData({});
+        this.initGridStateInfo();
     }
 
     clearDmData(): void {
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
+        this.dmData = this.getDefaultDmData();
+    }
+
+    getDefaultDmData(): ExtendedDmData {
+        return {
+            dmRecord:     {},
+            approvals:    [],
+            childDocs:    [],
+            customers:    [],
+            suppliers:    [],
+            items:        [],
+            releasedList: [],
+            history:      [],
+            keyword:      [],
+            dmType:       {}
         };
     }
 
     setDmData(data: ExtendedDmData): void {
-        this.dmData = data;
-        if (!this.dmData.dmType) {
-            this.dmData.dmType = {}; 
-        }
-        this.copyDmData = lodash.cloneDeep(data);
+        // Merge defaults with incoming data, replacing null/undefined with defaults
+        this.dmData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
+            return srcValue ?? objValue;
+        });
+
+        this.copyDmData = lodash.cloneDeep(this.dmData);
     }
 
     //for when only certain screens are updated and not all data is returned
@@ -267,6 +259,10 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     getPwadmin(): DmPwadmin {
         return this.pwAdmin;
+    }
+
+    getDmType (){
+        return this.dmData.dmType;
     }
 
     setCurrentGridResults(results: DmDocument[]): void {
@@ -331,6 +327,10 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
 
     getScreenViewOnly(): boolean {
         return this.screenViewOnly;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.ROW_KEY);
     }
 
 }

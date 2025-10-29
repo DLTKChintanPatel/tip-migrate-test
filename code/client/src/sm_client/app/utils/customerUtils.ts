@@ -4,12 +4,19 @@ import { isNullOrEmpty } from "./objectUtils";
 import { AngularDataService } from "../common/dataservice/angularDataService.service";
 import { CustomerResponseDTO } from "../common/dataservice/dto/customerResponseDTO.model";
 
-export function populateCustomerName(record: any, angularDataService: AngularDataService): void {
+export function populateCustomerName(record: any, angularDataService: AngularDataService): Promise<void> {
     if(record && angularDataService) {
-        getCustomerName(record.customerNumber, record.businessUnit, angularDataService).then((customerName: string) => {
+        const promise = getCustomerName(record.customerNumber, record.businessUnit, angularDataService).then((customerName: string) => {
             record.customerName = customerName;
-        }) 
+        }).catch((error) => {
+            console.warn('Customer lookup failed:', error);
+        }).finally(() => {
+            delete record._customerNamePromise;
+        });
+        record._customerNamePromise = promise;
+        return promise;
     }
+    return Promise.resolve();
 }
 
 export function getCustomerName(customerNumber: string, businessUnit: string, angularDataService: AngularDataService): Promise<string> {

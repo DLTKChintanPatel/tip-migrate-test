@@ -232,9 +232,13 @@ public class ToolDAO extends BaseDAO {
     }
 
     public void saveGtMaster(Session session, GtMaster gtMaster) throws Exception {
+        // Save GTMaster first to ensure it's persisted with correct values
+        session.saveOrUpdate(gtMaster);
+        session.flush(); // Ensure GTMaster is fully persisted
+
+        // Now create history record with the final persisted values
         GtMasterHist gtMasterHist = new GtMasterHist();
         BeanUtils.copyProperties(gtMasterHist, gtMaster);
-        session.saveOrUpdate(gtMaster);
         session.save(gtMasterHist);
     }
     
@@ -458,6 +462,16 @@ public class ToolDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gType));
         List<GtLocation> stockRoomLoctions = queryList(GtLocation.class, conditions);
         return stockRoomLoctions;     
+    }
+
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk) throws Exception {
+        return gtMasterUsageForDataSegment(snAssetCustomDataPk, sessionFactory.getCurrentSession());
+    }
+    public GtMasterUsage gtMasterUsageForDataSegment(Long snAssetCustomDataPk, Session session) throws Exception {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snAssetCustomDataPk", snAssetCustomDataPk));
+        List<GtMasterUsage> gtMasterUsageList = queryList(GtMasterUsage.class, conditions, session);
+        return gtMasterUsageList.isEmpty()? null : gtMasterUsageList.get(0);
     }
 
 }

@@ -15,7 +15,7 @@ import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/d
 import { showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -496,7 +496,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, isFlowing?: boolean, isfromOtherModule?: boolean) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
@@ -505,20 +505,38 @@ export class ChangemanagementCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if(!isFlowing) {
+                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    } else {
+                                        this.getItemMasterMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "CM", this.userData.businessUnit).then(data => {
+                                            value.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(value.attachmentSettings) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -536,6 +554,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
                                 break;
                             default:
                                 break;
+                        } 
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }
@@ -547,6 +573,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'CM',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.changeManagementService.getMemoText( params )).then( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+    getItemMasterMemoTextByMtsn( mtsn: number ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'G',
             "rStatus":      'A',
             "mtsn":         mtsn
         };

@@ -172,15 +172,14 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
         gridConfig.onCellClick = (e) => {
             if (e.rowType == 'data') {
-                let index: number = this.tmClassSchedulingListData.indexOf(e.data);
-                if (!this.domain.recordEdited && index != this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)) {
+                if (!this.domain.recordEdited && e.data.tmClassSchedulePk != this.selectedRelationKey.tmClassSchedulePk) {
                 } else if (e.data) {
                     this.selectedRelationKey = e.data;
                     e.component.selectRows(e.data, false);
                 }
                 if (this.gridcanedit == true) {
                     if (this.isPersonnelEditable()) {
-                        e.component.columnOption("personnelId", "allowEditing", this.newRelation);
+                        e.component.columnOption("personnelId", "allowEditing", this.newRelation && !e.data.tmClassSchedulePk);
                     }
                     e.component.columnOption("scheduled", "allowEditing", true);
                     e.component.columnOption("confirmed", "allowEditing", true);
@@ -257,7 +256,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 this.memoText = key.memoText;
                 this.setMemoAndAttachment();
             } else {
-                e.component.selectRowsByIndexes([this.tmClassSchedulingListData.indexOf(this.selectedRelationKey)]);
+                e.component.selectRows([this.selectedRelationKey], false);
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -322,12 +321,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
                 }
-                if (objectIsEmpty(this.newlyCreatedTmClassSchedulingListData)) {
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
-                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
-                } else {
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
-                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
+                this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.tmClassSchedulingListData);
+                // Set memo text for the currently selected row
+                let selectedRowIndex = this.tmClassSchedulingListData.findIndex(row => row === this.selectedRelationKey);
+                if (selectedRowIndex >= 0) {
+                    this.domain.currentSelectedRecord.tmSchedulingDTO[selectedRowIndex].memoText = this.memoText;
                 }
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
@@ -477,10 +475,12 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         }
     }
 
-    openPersonnelIdFindFormModal(index: number): void {
-        if (this.newRelation &&  (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf(this.selectedRelationKey))) {
+    openPersonnelIdFindFormModal(rowData: TmSchedulingDTO): void {
+        if (this.newRelation &&  !rowData.tmClassSchedulePk) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
-            this.gridDataKey = dataGrid.getKeyByRowIndex(index); 
+            const data = dataGrid.option('dataSource') as any[];
+            const row = data.find(item => item.tmClassSchedulePk === rowData.tmClassSchedulePk);
+            this.gridDataKey = dataGrid.keyOf(row); 
             let params = { "moduleName" : "TM","allowOnlyDepartment": this.domain.tmPwadmin.personnelAccess === 1, "deptNumber": this.userData.deptResp };
             this.personnelIdFindForm.loadComponent().then(element => {
                 element.showFindForm(null, null, params);

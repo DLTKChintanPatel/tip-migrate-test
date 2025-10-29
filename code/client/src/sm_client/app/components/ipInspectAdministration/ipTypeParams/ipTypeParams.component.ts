@@ -298,20 +298,8 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.ipTypeParamsGridData.push( data.ipTypeRecord );
                         this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting) {
-                        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                            let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                            if ( rowIndex > -1 ) {
-                                this.domain.currentGridResults.splice( rowIndex, 1 );
-                            }
-                        }
-                        if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
-                            let rowIndex = this.domain.ipTypeParamsGridData.indexOf(this.domain.selectedListRow);
-                            if (rowIndex > -1) {
-                                this.domain.ipTypeParamsGridData.splice(rowIndex, 1);
-                            }
-                        }
-                        this.domain.selectedListRow = {};
-                        this.domain.originalRecord = {};
+                        this.domain.ipTypeParamsGridDataSource.removeFromGrid({"typeCode": this.domain.getSelectedListRow().typeCode, "businessUnit": this.domain.getSelectedListRow().businessUnit});
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.getSelectedListRow())
                         this.resetFlags();
                         this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
                         return;
@@ -442,7 +430,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.useProjectToProgram = "F";
         this.domain.selectedListRow.useSerialFromSn = "T";
         this.domain.selectedListRow.usingNcTrace = "T";
-        this.domain.selectedListRow.warnIpCantComplete = "T";
+        this.domain.selectedListRow.warnIpCantComplete = "N";
         this.domain.selectedListRow.wdsBarCode = "F";
         this.domain.selectedListRow.workSupervisorValidate = "O";
         this.domain.selectedListRow.prevFailCritFaiComplete = "F";

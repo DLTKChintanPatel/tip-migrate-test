@@ -3901,6 +3901,29 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/gt/queryGtProcessList", method = RequestMethod.PUT)
+    public GtProcessResponseListDTO queryGtProcessList(@RequestBody QueryRequestDTO req) {
+        GtProcessResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
+        try {
+            if(!isNullorEmpty(req.getRadioChoice()) && StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = commonCodeMaintService.queryGtProcessList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occurred : " + e.getMessage(), e);
+            response = new GtProcessResponseListDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/gt/getGtMasterHist", method = RequestMethod.PUT)
     public GtMasterHistResponseListDTO getGtMasterHist(@RequestBody GtMasterHistRequestDTO req) {
         GtMasterHistResponseListDTO response = null;
@@ -6161,6 +6184,54 @@ public class CommonCodeMaintController {
             }
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = commonCodeMaintService.saveTipPopupData(request);
+            } else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveTipPopupGridData", method = RequestMethod.PUT)
+    public TipPopupRequestResponseDTO saveTipPopupGridData(@RequestBody TipPopupRequestResponseDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CA".equals(request.getModuleType())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.saveTipPopupGridData(request);
+            } else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/deleteTipPopupGridData", method = RequestMethod.PUT)
+    public BaseDTO deleteTipPopupGridData(@RequestBody TipPopupRequestResponseDTO request) {
+        BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {};
+        try{
+            if ("CA".equals(request.getModuleType())) {
+                menuAccessMapValues = tipPopupMapUtilService.getTipPopupMenuAccessKeyList().get(request.getPopupId());
+            } else {
+                throw new IllegalStateException("Module not supported");
+            }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintService.deleteTipPopupGridData(request);
             } else{
                 throw new IllegalStateException("Unauthorized Access");
             }

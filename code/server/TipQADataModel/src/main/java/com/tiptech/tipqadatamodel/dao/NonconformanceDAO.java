@@ -93,7 +93,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -2298,7 +2297,7 @@ public class NonconformanceDAO extends BaseDAO {
         sql.append(" and gwoos.STEP_ORDER_SUB = :STEP_ORDER_SUB ");
         sql.append(" and gwoos.STEP_SN in ( \n");
         sql.append(" SELECT MAX(STEP_SN) \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
         sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
@@ -4142,10 +4141,10 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         
         sb.append(" SELECT DISTINCT " + getJoinNcWithCase(joinNc) + " as groupRow, COUNT( DISTINCT nc.NCSN ) as groupCount, de." + groupDesc + " as description \n"
-                + " FROM NONCONFORM nc" + getNoLockWithNewLine()
-                + " LEFT JOIN NCLINE_D lnd" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
-                + " LEFT JOIN NCLINE ln" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
-                + " LEFT JOIN " + groupTable + " de" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
+                + " FROM NONCONFORM nc" + getNolockString()
+                + " LEFT JOIN NCLINE_D lnd" + getNolockString() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
+                + " LEFT JOIN NCLINE ln" + getNolockString() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
+                + " LEFT JOIN " + groupTable + " de" + getNolockString() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");
@@ -4210,10 +4209,10 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
 
         sb.append(" SELECT DISTINCT nc.NCNUMBER, nc.NC_STATUS, nc.NC_DATE_CREAT, nc.NC_SUMMARY, nc.NCSN \n"
-                + " FROM NONCONFORM nc" + getNoLockWithNewLine()
-                + " LEFT JOIN NCLINE_D lnd" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
-                + " LEFT JOIN NCLINE ln" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
-                + " LEFT JOIN " + groupTable + " de" + getNoLockWithNewLine() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
+                + " FROM NONCONFORM nc" + getNolockString()
+                + " LEFT JOIN NCLINE_D lnd" + getNolockString() + " ON nc.BUSINESS_UNIT = lnd.BUSINESS_UNIT and nc.NCSN = lnd.NCSN \n"
+                + " LEFT JOIN NCLINE ln" + getNolockString() + " ON nc.BUSINESS_UNIT = ln.BUSINESS_UNIT and nc.NCSN = ln.NCSN \n"
+                + " LEFT JOIN " + groupTable + " de" + getNolockString() + " ON nc.BUSINESS_UNIT = de.BUSINESS_UNIT and " + joinNc + " = de." + joinGroup + " \n"
                 + " WHERE nc.BUSINESS_UNIT in :businessUnitList \n" 
                 + " and nc.NC_TYPE in :ncType \n"
                 + " and nc.NC_STATUS in :ncStatus \n");

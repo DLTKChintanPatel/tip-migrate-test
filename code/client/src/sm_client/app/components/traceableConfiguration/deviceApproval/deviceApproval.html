@@ -76,7 +76,7 @@
     </div> -->
     <div class="row">
         <div class='col-sm-12'>
-            <button id='deviceApprovalButton2' class="btn btn-primary" (click)="onclickExceptions()" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
+            <button id='deviceApprovalButton2' class="btn btn-primary" (click)="onclickExceptions(true)" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
             <button id='deviceApprovalButton3' class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled">{{approveDeviceHistoryButtonLabel}}</button>
             <button id='deviceApprovalButton4' class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
             <button id='deviceApprovalButton5' class="btn btn-primary pull-right" (click)="onclickClear()">{{ vari[0].CLEAR }}</button>

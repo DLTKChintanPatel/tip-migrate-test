@@ -60,6 +60,8 @@ import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentPopup;
+import com.tiptech.tipqadatamodel.domain.CaEnvironmentWitness;
 import com.tiptech.tipqadatamodel.domain.CaAssociatedParts;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaConclusionPopup;
@@ -118,6 +120,7 @@ import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -173,6 +176,7 @@ import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -244,6 +248,7 @@ import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -785,64 +790,37 @@ public class CorrectiveActionService extends BaseDAO {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
-                    userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
-        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+
+        Map<Long, List<CAListResultDTO>> resultMap = correctiveActionDAO.queryCaListPagination(
+                userInfo.getSuppliers(),
+                userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(),
+                businessUnitList,
+                caTypesToView,
+                qOptions,
+                maxplus,
+                request.getSupplierSiteCodeMap(),
+                userInfo.getLoginId(),
+                utilService.isSupplierRestricted(),
+                userInfo.isActivateSupplierBySiteCode(),
+                request.getLoadOptions(),
+                request.getExportingData(),
+                !isNullorEmpty(userInfo.getRestrictSupplier()),
+                request.getShowLine()
+        );
+
+        List<CAListResultDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<CAListResultDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
-        List<CAListResultDTO> caRecords = new ArrayList<>();
 
-        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
-        
-        for (CAListResultDTO caRecord : tempCaRecords) {
-            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
-        }
-        
-        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-
-        //Moving nonrestricted user out of for loop
-        if(isNullorEmpty(userInfo.getRestrictSupplier())) {
-            caRecords.addAll(caRecordsWithCauseCode);
-        } else {
-            //Filter those which doesn't have cause code
-            for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
-                if ("VD".equals(caRecord.getCaStatus())) {
-                    continue;
-                }
-                boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
-                //TWJ-4571 Now grabbing max type record not rev specific
-                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-                if (utilService.isSupplierRestricted()) {
-                    caRecords.add(caRecord);
-                } else {
-                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
-                                .collect(Collectors.toList());
-                    boolean hasCauseCode = false;
-                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) 
-                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                        caRecords.add(caRecord);
-                    } else {
-                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
-                                    hasCauseCode = true;
-                                }
-                            }
-                        }
-                        if (hasCauseCode && hasSite) {
-                            caRecords.add(caRecord);
-                        }
-                    }
-                }
-
-            }
+        response.setCAResponseDTO(resultList);
+        if(request.getRequireTotalCount() != null && request.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
 
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
@@ -858,7 +836,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         //Mark flag in read only CAs.
-        for (CAListResultDTO caRecord : caRecords) {
+        for (CAListResultDTO caRecord : resultList) {
             if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
                 caRecord.setIsCaViewOnly(Boolean.TRUE);
             } else {
@@ -866,20 +844,10 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
 
-        //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
-        if(request.getShowLine() == null || !request.getShowLine()) {
-            //Remove the Duplicates
-            HashSet<Object> seen = new HashSet<>();
-            caRecords.removeIf(e -> !seen.add(e.getCasn()));  
-        }
-
-        while (max > 0 && caRecords.size() > max) {
-            caRecords.remove(max);
-        }
-        response.setCAResponseDTO(caRecords);
-
         response.setCaPwadmin(caPwAdmin);
+
+
 
         return response;
     }
@@ -1673,6 +1641,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
         List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
         if (!isNull(calineDListFromDb)) {
             calineDListFromDb.forEach((calineDFromDb) -> {
                 boolean found = false;
@@ -1683,8 +1652,12 @@ public class CorrectiveActionService extends BaseDAO {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
                         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
+                        CalineCaCo calineCaCo = correctiveActionDAO.getCalineCaCoByLetterA(calineDFromDb.getCasn(), calineDFromDb.getBusinessUnit(), calineDFromDb.getCaLetter());
                         if(!isNull(calineCls)){
                             correctiveActionDAO.deleteClsLetter(calineCls);
+                        }
+                        if(!isNull(calineCaCo)){
+                            correctiveActionDAO.deleteCaCoLetter(calineCaCo);
                         }
                         
                     } catch (Exception ex) {
@@ -1925,13 +1898,29 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 calineCaCoRespList.add(calineCaCoUpdate);
-            }
-            if (!canSave) {
                 continue;
             }
+            String shouldUpdateRevisionInfo = "F";
 
-            calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
-            calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            if (isNew) {
+                shouldUpdateRevisionInfo = "T";
+            } else if (calineCaCo.getIsCurrentlyBeingModified() != null) {
+                shouldUpdateRevisionInfo = calineCaCo.getIsCurrentlyBeingModified();
+            } else {
+                if(canSave){
+                    shouldUpdateRevisionInfo = "T";
+                }
+                else{
+                    shouldUpdateRevisionInfo = "F";
+                }
+            }
+            if ("T".equals(shouldUpdateRevisionInfo)) {
+                calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
+                calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            } else if (!isNew) {
+                calineCaCoUpdate.setRevisedDate(fetchedCalineCaCo.getRevisedDate());
+                calineCaCoUpdate.setRevisedBy(fetchedCalineCaCo.getRevisedBy());
+            }
             if (isNew) {
                 calineCaCoUpdate.setRevision(1);
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);
@@ -4928,6 +4917,7 @@ public class CorrectiveActionService extends BaseDAO {
         return new BaseDTO();
     }
 
+
     public CaTypesResponseDTO getCaTypesToGenerateCa(CaTypesRequestDTO req) {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -4979,5 +4969,183 @@ public class CorrectiveActionService extends BaseDAO {
             caTypes = caTypes.stream().filter(caType -> caTypeSet.contains(caType.getType())).toList();
         }
         return caTypes;
+    }
+
+    public TipPopupRequestResponseDTO getCaEnvironmentalPopupData(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+
+        // Get main popup data
+        List<CaEnvironmentPopup> caEnvironmentPopupList = codeMaintenanceUtilDAO.getTipPopupData(CaEnvironmentPopup.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        
+        // Get witness data  
+        List<CaEnvironmentWitness> caEnvironmentWitnessList = codeMaintenanceUtilDAO.getTipPopupData(CaEnvironmentWitness.class,
+                tipPopupMapUtilService.getCommonCaPopupDataFetchMap(request),
+                "casn", request.getModuleSn());
+        
+        // Create empty record ONLY if not from report and no data exists
+        if (ListUtils.isListNullOrEmpty(caEnvironmentPopupList) && !request.isFromReport()) {
+            CaEnvironmentPopup caEnvironmentPopup = new CaEnvironmentPopup();
+            caEnvironmentPopup.setCasn(request.getModuleSn());
+            caEnvironmentPopup.setCaLetter(request.getLetter());
+            caEnvironmentPopup.setBusinessUnit(request.getBusinessUnit());
+            caEnvironmentPopupList.add(caEnvironmentPopup);
+        }
+        // Populate job code descriptions
+        populateJobCodeDescriptions(caEnvironmentPopupList, caEnvironmentWitnessList, request.getBusinessUnit());
+        response.setCaEnvironmentPopupList(caEnvironmentPopupList);
+        response.setCaEnvironmentWitnessList(caEnvironmentWitnessList);
+        return response;
+    }
+
+    public BaseDTO saveCaEnvironmentalPopupData(TipPopupRequestResponseDTO request) {
+        // Save main popup data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentPopupList())) {
+            for (CaEnvironmentPopup caEnvironmentPopup : request.getCaEnvironmentPopupList()) {
+                if (!isNullorEmpty(caEnvironmentPopup.getPersonnelId())) {
+                    ResultAndMessage personnelValidation = validationService.validatePersonnelId(caEnvironmentPopup.getPersonnelId(), ValidationType.NullAllow);
+                    if (!personnelValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:PERSONNEL_ID");
+                        return errorResponse;
+                    }
+                }
+                if (!isNullorEmpty(caEnvironmentPopup.getJobCode())) {
+                    ResultAndMessage jobCodeValidation = validationService.validateJobCode(caEnvironmentPopup.getJobCode(), caEnvironmentPopup.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!jobCodeValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:JOB_CODE");
+                        return errorResponse;
+                    }
+                }
+                if (!isNullorEmpty(caEnvironmentPopup.getReportedToJobCode())) {
+                    ResultAndMessage reportedToJobCodeValidation = validationService.validateJobCode(caEnvironmentPopup.getReportedToJobCode(), caEnvironmentPopup.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!reportedToJobCodeValidation.isSuccessful) {
+                        BaseDTO errorResponse = new BaseDTO();
+                        errorResponse.setMessage("ENTER_VALID_VARIABLE:REPORTED_TO_JOB_CODE");
+                        return errorResponse;
+                    }
+                }
+                caEnvironmentPopup.setDateModified(dateUtils.getCurrentUTCDate());
+                caEnvironmentPopup.setWhoModified(userInfo.getLoginId());
+            }
+            codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaEnvironmentPopupList());
+        }
+        // Save witness data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            for (CaEnvironmentWitness caEnvironmentWitness : request.getCaEnvironmentWitnessList()) {
+                caEnvironmentWitness.setDateModified(dateUtils.getCurrentUTCDate());
+                caEnvironmentWitness.setWhoModified(userInfo.getLoginId());
+            }
+            codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getCaEnvironmentWitnessList());
+        }
+        
+        return new BaseDTO();
+    }
+
+    public TipPopupRequestResponseDTO saveCaEnvironmentalWitnessGridData(TipPopupRequestResponseDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            List<CaEnvironmentWitness> savedRecords = new ArrayList<>();
+            for (CaEnvironmentWitness witness : request.getCaEnvironmentWitnessList()) {
+                ResultAndMessage personnelValidation = validationService.validatePersonnelId(witness.getPersonnelId(), ValidationType.Validation);
+                if (!personnelValidation.isSuccessful) {
+                    response.setMessage("ENTER_VALID_VARIABLE:PERSONNEL_ID");
+                    return response;
+                }
+                if (!isNullorEmpty(witness.getJobCode())) {
+                    ResultAndMessage jobCodeValidation = validationService.validateJobCode(witness.getJobCode(), witness.getBusinessUnit(), ValidationType.NullAllow);
+                    if (!jobCodeValidation.isSuccessful) {
+                        response.setMessage("ENTER_VALID_VARIABLE:JOB_CODE");
+                        return response;
+                    }
+                }
+                witness.setDateModified(dateUtils.getCurrentUTCDate());
+                witness.setWhoModified(userInfo.getLoginId());
+                codeMaintenanceUtilDAO.saveOrUpdate(witness);
+                savedRecords.add(witness);
+            }
+            // Populate job code descriptions for saved records
+            if (!savedRecords.isEmpty()) {
+                populateJobCodeDescriptions(null, savedRecords, savedRecords.get(0).getBusinessUnit());
+            }
+            response.setCaEnvironmentWitnessList(savedRecords);
+        }
+        return response;
+    }
+
+    public BaseDTO deleteCaEnvironmentalWitnessData(TipPopupRequestResponseDTO request) {
+        // Delete witness data
+        if (!ListUtils.isListNullOrEmpty(request.getCaEnvironmentWitnessList())) {
+            codeMaintenanceUtilDAO.deleteObjects(request.getCaEnvironmentWitnessList());
+        }
+        return new BaseDTO();
+    }
+    
+    private void populateJobCodeDescriptions(List<CaEnvironmentPopup> caEnvironmentPopupList, 
+                                           List<CaEnvironmentWitness> caEnvironmentWitnessList, 
+                                           String businessUnit) {
+        
+        // Collect all unique job codes
+        Set<String> jobCodes = new HashSet<>();
+        // Collect job codes from main popup data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentPopupList)) {
+            for (CaEnvironmentPopup popup : caEnvironmentPopupList) {
+                if (!isNullorEmpty(popup.getJobCode())) {
+                    jobCodes.add(popup.getJobCode());
+                }
+                if (!isNullorEmpty(popup.getReportedToJobCode())) {
+                    jobCodes.add(popup.getReportedToJobCode());
+                }
+            }
+        }
+        // Collect job codes from witness data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentWitnessList)) {
+            for (CaEnvironmentWitness witness : caEnvironmentWitnessList) {
+                if (!isNullorEmpty(witness.getJobCode())) {
+                    jobCodes.add(witness.getJobCode());
+                }
+            }
+        }
+        // If no job codes found, return early
+        if (jobCodes.isEmpty()) {
+            return;
+        }
+        // Fetch job code descriptions
+        Map<String, String> jobCodeToDescriptionMap = new HashMap<>();
+        for (String jobCode : jobCodes) {
+            try {
+                TmJobCode tmJobCode = codeMaintenanceUtilDAO.querySingleCode(TmJobCode.class, 
+                                                                            "jobCode", 
+                                                                            jobCode, 
+                                                                            businessUnit);
+                if (tmJobCode != null && !isNullorEmpty(tmJobCode.getJobCodeDesc())) {
+                    jobCodeToDescriptionMap.put(jobCode, tmJobCode.getJobCodeDesc());
+                }
+            } catch (Exception e) {
+                // Log error but continue processing other job codes
+                logger.error("Error fetching job code description for: " + jobCode, e);
+            }
+        }
+        // Populate descriptions in main popup data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentPopupList)) {
+            for (CaEnvironmentPopup popup : caEnvironmentPopupList) {
+                if (!isNullorEmpty(popup.getJobCode()) && jobCodeToDescriptionMap.containsKey(popup.getJobCode())) {
+                    popup.setJobCodeDesc(jobCodeToDescriptionMap.get(popup.getJobCode()));
+                }
+                if (!isNullorEmpty(popup.getReportedToJobCode()) && jobCodeToDescriptionMap.containsKey(popup.getReportedToJobCode())) {
+                    popup.setReportedToJobCodeDesc(jobCodeToDescriptionMap.get(popup.getReportedToJobCode()));
+                }
+            }
+        }
+        // Populate descriptions in witness data
+        if (!ListUtils.isListNullOrEmpty(caEnvironmentWitnessList)) {
+            for (CaEnvironmentWitness witness : caEnvironmentWitnessList) {
+                if (!isNullorEmpty(witness.getJobCode()) && jobCodeToDescriptionMap.containsKey(witness.getJobCode())) {
+                    witness.setJobCodeDesc(jobCodeToDescriptionMap.get(witness.getJobCode()));
+                }
+            }
+        }
     }
 }

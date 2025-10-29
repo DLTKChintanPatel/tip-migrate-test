@@ -1,5 +1,6 @@
 import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
-import { TipGridConfig } from "../grid/grid.types";
+import { TipGridConfig, TipGridColumn } from "../grid/grid.types";
+import { RowUpdatingEvent } from "devextreme/ui/data_grid";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
@@ -8,6 +9,31 @@ import { EditorStyle } from "devextreme/ui/html_editor_types";
 export type TipQaUiEvent = (event?: Event, element?: TipQaUiElement) => void;
 export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, fromCalenderTool?: boolean) => void;
 export type TipQaUiElementId = number | string;
+
+export type TipPopupGrid = {
+    resultsPropertyName: string;
+    getGridColumns: (lang: Map<string, string>) => TipGridColumn[];
+    height?: number;
+    editable?: boolean;
+    showCrudButtons?: boolean;
+    enableNavigation?: boolean;
+    selectedIndex?: number;
+    originalGridData?: any[];
+    currentGridData?: any[];
+    gridDataEdited?: boolean;
+    newGridRecord?: boolean;
+    saveDataDisable?: boolean;
+    selectedRecord?: any;
+    gridBackup?: any[];
+    editedRecordIndex?: number;
+    templates?: { templateName: string; template: string }[];
+    createNewRecord?: (context?: any) => any;
+    personnelIdFieldMapping?: { [gridField: string]: string };
+    jobCodeFieldMapping?: { [gridField: string]: string };
+    pkFieldName?: string;
+    fieldTransformations?: {[fieldName: string]: (value: any) => any};
+    fieldCssClasses?: {[fieldName: string]: string};
+};
 
 export type TipQaUiElement = {
     cssClassParent?: string,
@@ -138,6 +164,7 @@ export type TipQaUiElement = {
     genericName?: string;
     labelOrig?: string;
     gridConfig?: TipGridConfig<any>;
+    gridPopup?: TipPopupGrid;
     spcDataEntryListContainer?: string;
     spcDataEntryGenericName?: string;
     height?: string;

@@ -63,7 +63,7 @@ public class StaleAuditRecordsCleanUpUtility {
             Date currentDateMinusLogoutTime = getCurrentDateMinusXMinutes(defaultInactiveUserTime);
             Date currentDateMinus12Hours = getCurrentDateMinusXHours(12);
             if(allowScheduleForCleanUpStaleAudit(currentDateMinusLogoutTime)) {
-                gUserSettings.cleanUpStaleAuditRecords(currentDateMinusLogoutTime);
+                gUserSettings.markStaleAuditRecords(currentDateMinusLogoutTime);
             }
             if(allowScheduleForCleanUpStaleLoggedInUsersRecords(currentDateMinusLogoutTime)) {
                 gUserSettings.cleanUpStaleLoggedInUsersRecords(currentDateMinusLogoutTime);

@@ -161,8 +161,16 @@ export class RiParameters extends RiParametersCommonController implements OnInit
             languageUpdatePromise = this.domain.localizationService.saveChanges();
         }
         if (this.domain.recordIsEdited) {
-            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+            languageUpdatePromise.then(moveForward => moveForward && this.validateChanges() && this.saveChanges());
         }
+    }
+
+    validateChanges(): boolean {
+        if (this.domain.currentSelectedRevision.ignorePartRev == "T" && !this.domain.currentSelectedRevision.substPartRev) {
+            this.showMessageBox("SUBST_PART_REV_REQUIRED", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     saveChanges(suppressEvent = false) {

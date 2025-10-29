@@ -36,6 +36,7 @@ public class RecordToolUsageRequestDTO {
     private Boolean requiresRevUpdate;
     private ASSET_TRANSACTION_TYPE transactionType;
     private String requestingEmployee;
+    private long snAssetCustomDataPk;
 
     public RecordToolUsageRequestDTO() {
         this.requiresRevUpdate = true;
@@ -289,6 +290,14 @@ public class RecordToolUsageRequestDTO {
 
     public void setRequestingEmployee(String requestingEmployee) {
         this.requestingEmployee = requestingEmployee;
+    }
+
+    public long getSnAssetCustomDataPk() {
+        return snAssetCustomDataPk;
+    }
+
+    public void setSnAssetCustomDataPk(long snAssetCustomDataPk) {
+        this.snAssetCustomDataPk = snAssetCustomDataPk;
     }
 
     @Override

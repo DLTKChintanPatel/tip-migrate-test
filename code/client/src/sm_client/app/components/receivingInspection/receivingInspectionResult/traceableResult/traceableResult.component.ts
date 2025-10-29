@@ -18,7 +18,6 @@ import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransa
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
-import DevExpress from 'devextreme';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import lodash from 'lodash';
@@ -47,13 +46,11 @@ import { TipUidFormComponent } from '../../../common/uidForm/tipUidForm.componen
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
 
 @Component({
     selector: 'traceable-result',
@@ -168,6 +165,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
+    zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
         this.zoomMemo.componentSetter(e);
     }
@@ -194,6 +192,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
         this.name = "traceableResultRI";
+        this.domain.updateRiSetup = this.updateRITraceResult.bind(this);
     }
     
     ngOnInit(): void {
@@ -1606,6 +1605,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     saveUidRow(row: any) {
         this.updateUidRows([ row ]);
     }
+    
+    uidFormGridClickOK() {
+      try {
+          this.traceableResultDataGrid.getGridInstance().refresh();
+          this.valueChanged();
+      } catch (error) {
+          $log.error('Error in uidFormGridClickOK:', error);
+      }
+  }
 
     updateUidRows(rows: any[]) {
         let serialMap = new Map();
