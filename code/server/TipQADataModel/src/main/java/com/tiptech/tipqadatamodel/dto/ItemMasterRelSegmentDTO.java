@@ -41,6 +41,10 @@ public class ItemMasterRelSegmentDTO extends GItemMasterRelSegment {
     private String segmentStyleHours;
     private String segmentStyleUse;
 
+    public ItemMasterRelSegmentDTO() {
+        super();
+    }
+
     public ItemMasterRelSegmentDTO(Object[] data) {
         super();
         int i = 0;

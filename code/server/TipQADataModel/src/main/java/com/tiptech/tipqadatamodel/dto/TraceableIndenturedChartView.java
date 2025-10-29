@@ -30,6 +30,8 @@ public class TraceableIndenturedChartView {
     private String ncnumber;
     private String ncStatus;
     private String ncWhoResp;
+    private String ncDrawNum;
+    private String ncDrawRev;
     @JsonProperty("isTraceableItem")
     private boolean isTraceableItem;
     private List<TraceableIndenturedChartView> children;
@@ -112,6 +114,22 @@ public class TraceableIndenturedChartView {
 
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
+    }
+
+    public String getNcDrawNum() {
+        return ncDrawNum;
+    }
+
+    public void setNcDrawNum(String ncDrawNum) {
+        this.ncDrawNum = ncDrawNum;
+    }
+
+    public String getNcDrawRev() {
+        return ncDrawRev;
+    }
+
+    public void setNcDrawRev(String ncDrawRev) {
+        this.ncDrawRev = ncDrawRev;
     }
 
     public long getNcsn() {
