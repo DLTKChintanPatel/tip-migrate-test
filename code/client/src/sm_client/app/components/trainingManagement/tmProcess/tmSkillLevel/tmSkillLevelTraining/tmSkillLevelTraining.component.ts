@@ -34,6 +34,7 @@ import { GInspSkillClass } from "src/sm_client/app/common/dataservice/domain/gIn
 import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import dxDataGrid from "devextreme/ui/data_grid";
+import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 interface TypeCodeDropDownItem {
     id: string;
@@ -930,5 +931,30 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         editorConfig.readOnly = this.isTmSkillLevelViewOnly();
         
         setHtmlConfigToComponent(this.trainingCommentComponent, editorConfig);
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo?.goingToState);
+
+                const destState = transitionInfo?.goingToState || "";
+                const isWithinSkillLevel = destState.includes("tmskillleveldetail") || destState.includes("tmskillleveltraining");
+
+                // Block navigating outside skill-level module if we're creating a new record OR have unsaved changes
+                if ((this.domain.newRecord || !this.domain.saveDataDisable) && !isWithinSkillLevel) {
+                    const warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }
