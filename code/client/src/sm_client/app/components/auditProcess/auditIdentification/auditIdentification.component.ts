@@ -1847,7 +1847,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             });
 
             this.lookUpUIElementById.get("siteCode").isRequired = false;
-            if (!this.lookUpUIElementById.get("siteCode").isReadOnly) {
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById.get("supplier").isRequired) {
                 this.lookUpUIElementById.get("siteCode").isRequired = true;
             }
             
