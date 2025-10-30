@@ -22,6 +22,7 @@
             <button id='loginIdProgramCodeAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteProgramCodeAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='loginIdProgramCodeAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
             <button id='loginIdProgramCodeAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
+            <span style="margin-left: 10px; font-weight: 700; color: #000; font-size: 14px;">{{vari[0].LIMITED_TO_DOCUMENT_MANAGEMENT_MODES_ONLY}}</span>
         </div>
     </div>
     <div class="row">

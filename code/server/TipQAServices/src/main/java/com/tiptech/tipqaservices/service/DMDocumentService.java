@@ -1916,15 +1916,20 @@ public class DMDocumentService {
                             dmDocument.getBusinessUnit());
                     for(DmChildDocsResponseDTO child : childDocs) {
                         if(child.getOwnedByParent().equals("T")){
-                            DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
+                            List<DmAppr> childApprList = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
                                     child.getChildDocRev(), businessUnits);
-                            if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
-                                childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                                childAppr.setApprovalStatus(req.getApprovalStatus());
-                                if(req.getApprovalStatus()!= null){
-                                    childAppr.setDatetimeAppr(currentDateTime);
+                            if(childApprList != null && !childApprList.isEmpty()) {
+                                // Find records with empty/null approval status and update them
+                                for(DmAppr childAppr : childApprList) {
+                                    if(isNullorEmpty(childAppr.getApprovalStatus())) {
+                                        childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                        childAppr.setApprovalStatus(req.getApprovalStatus());
+                                        if(req.getApprovalStatus()!= null){
+                                            childAppr.setDatetimeAppr(currentDateTime);
+                                        }
+                                        dmApprDAO.saveOrUpdate(childAppr);
+                                    }
                                 }
-                                dmApprDAO.saveOrUpdate(childAppr);
                             }
                         }
                     }
@@ -2132,9 +2137,9 @@ public class DMDocumentService {
                     boolean sendEmailAllowed = false;
                     Long numberOfAvailableRows = -1L * (long) approvalList.size();
                     for(DmAppr tempGrp : approvalList){
-                        DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
+                        List<DmAppr> existApprList = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
-                        if(isNull(existAppr)){
+                        if(existApprList == null || existApprList.isEmpty()){
                             if(!numberOfAvailableRows.equals(0L)) {
                                 tempGrp.setAsmntOrder(numberOfAvailableRows);
                                 numberOfAvailableRows = numberOfAvailableRows + 1L;
@@ -2147,7 +2152,7 @@ public class DMDocumentService {
                            }
                            sendEmailAllowed = true;
                         }
-                          
+
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(dmDocument.getDmsn(), Arrays.asList(dmDocument.getBusinessUnit()));
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group

@@ -495,6 +495,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.multiSelectProgramFindForm = false;
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
+                // BUG 2065707 FIX: Select the row that the ellipsis was clicked for
+                // This ensures that when the user updates the asset number via the find form,
+                // the save operation will save the correct row's data
+                this.stnCurrentSelectedRecord = this.standardToolNumListGridData[index];
+                this.currentRecordIndex = index;
+                datagrid.selectRows([this.stnCurrentSelectedRecord], false);
+
                 let gtData = {
                     "gtype":     this.userData.gtData.gtype,
                     "stockRoom": this.userData.gtData.stockRoom,
