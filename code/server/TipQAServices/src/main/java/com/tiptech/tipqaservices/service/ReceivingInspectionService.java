@@ -2838,14 +2838,22 @@ public class ReceivingInspectionService {
         if (req.isPreview()) {
             riRecord.setReceiverNum(req.getReceiverNum());
             riRecord.setPartNumber(req.getPartNumber());
-            riRecord.setCommRefNum(req.getCommRefNum());
-            riRecord.setPartGroup(req.getPartGroup());
+            // Fix: Only set these fields if provided in request to preserve existing values
+            // This prevents clearing fields when user initiates inspection with preview
+            if (!StringUtils.isEmpty(req.getCommRefNum())) {
+                riRecord.setCommRefNum(req.getCommRefNum());
+            }
+            if (!StringUtils.isEmpty(req.getPartGroup())) {
+                riRecord.setPartGroup(req.getPartGroup());
+            }
             riRecord.setPoNumber(req.getPoNumber());
             try {
                 riRecord.setLineNumber(Long.valueOf(req.getLineNumber()));
             } catch (Exception ignored) {
             }
-            riRecord.setPartFamily(req.getPartFamily());
+            if (!StringUtils.isEmpty(req.getPartFamily())) {
+                riRecord.setPartFamily(req.getPartFamily());
+            }
             try {
                 riRecord.setLotQty(new BigDecimal(req.getLotQty()));
             } catch (Exception ignored) {
