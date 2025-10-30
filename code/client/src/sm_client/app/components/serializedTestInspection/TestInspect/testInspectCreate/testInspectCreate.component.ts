@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component, ElementRef, ChangeDetectorRef, NgZone } from "@angular/core";
 import lodash from "lodash";
 import moment from "moment";
 import $log from "hlog";
@@ -13,6 +13,8 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
@@ -24,6 +26,7 @@ import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-downlo
 import { TestInspectDomain } from "../testInspect.domain";
 import { TestInspectCommonController } from "../testInspectCommon.controller";
 import { TestInspectCreateService } from "./testInspectCreate.svc";
+import { TcDetailService } from "../../../traceableConfiguration/tcDetail/tcDetail.service";
 import { OpenNcSnListRequestDTO } from "src/sm_client/app/common/dataservice/dto/openNcSnListRequestDTO.model";
 import { WorkOrderSnOperationsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model";
 import { WorkOrderSnOperationsDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsDTO.model";
@@ -37,6 +40,7 @@ import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/va
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
@@ -54,6 +58,7 @@ import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snR
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
+import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -62,6 +67,9 @@ import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/datas
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+
+// Global jQuery declaration
+declare const $: any;
 
 @Component({
     selector: 'test-inspect-create',
@@ -151,6 +159,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     lastWorkOrder: any;
     lastPartNumber: any;
     validationWarningMessage: any;
+    configPromptMessage: string;
     supplierNumberField: boolean;
     validRtn: TestInspectValidationResponseDTO;
     isToolsValidationFail: any;
@@ -235,12 +244,33 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
     @ViewChild('resultsHtmlEditor') resultsHtmlEditor: DxHtmlEditorComponent;
     @ViewChild('remarksHtmlEditor') remarksHtmlEditor: DxHtmlEditorComponent;
+    @ViewChild('sfeSnCreateConfigModal', { static: false }) sfeSnCreateConfigModal: ElementRef;
     operationFindFormParams: any = {};
     lookUpParams: any = {};
     inspectionQuantity: number;
     serialWorkOrderSelectionLock: boolean;
+
+    // Configuration Creation Modal Properties
+    tccTopView: TipQaUiElement[];
+    tccMiddleView: TipQaUiElement[];
+    tccBottomView: TipQaUiElement[];
+    tccData: any;
+    lookUpUIElementById: Map<string | number, any>;
+    createConfigRowsData: string[];
+    snPwadmin: any; // Serial Number Pw Admin data - REQUIRED for TC Detail navigation
+    enableDefaultOperationCodeForNewTC: boolean;
+    defaultOperationCode: string;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    defaultOperationWarningMessage: string;
+    skipOperationCodeValidation: boolean;
+    skipBomUpperLevelValidation: boolean;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    serialNumberValidationFailed: boolean;
+    failedSerialList: string[];
+    onlyCreateSNUpper: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
-        public notificationService: NotificationService) {
+        public notificationService: NotificationService, public tcDetailService: TcDetailService, private cdr: ChangeDetectorRef, private ngZone: NgZone) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
         this.domain.setUserData(this.userData);
     }
@@ -283,6 +313,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
         
         this.loadSnSetup();
+        this.getPwadmin(); // Load SN PwAdmin data for TC Detail navigation
         this.addNewDefCode = false;
         this.copyNewDefCode = false;
         this.serialWorkOrderSelectionLock = false;
@@ -316,12 +347,44 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         });
     }
 
+    // Get SN PwAdmin Data - REQUIRED for TC Detail navigation (matches IP Inspect and Receiving Inspection)
+    getPwadmin(): void {
+        const params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        };
+        this.testInspectCreateService.getSnPwAdmin(params).subscribe(data => {
+            if (data.message) {
+                const warningMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.snPwadmin = data.snPwadmin;
+            }
+        });
+    }
+
     refDesignatorExit(): void {
         // Functionality is not implemented. Added for support of HTML.
     }
 
     modalResponseYes(): void {
-        // Do Nothing.
+        // Configuration validation responses
+        if (this.operationCodeField) {
+            this.skipOperationCodeValidation = true;
+            this.operationCodeField = false;
+        }
+        if (this.serialNumberValidationFailed) {
+            if (this.failedSerialList && this.failedSerialList.length > 0) {
+                this.tccData.serialListToSkipValidation.push(this.failedSerialList[0]);
+            }
+            this.serialNumberValidationFailed = false;
+            this.createConfig(true);
+        }
+        if (this.NO_TRACEABLE_BOM_FOR_PN) {
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
+        }
     }
 
     clickCancelBOMRevision(): void {
@@ -635,7 +698,22 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     warningResponse(gridInstance?: any): void {
-        // Found no use case so far.
+        // Configuration validation cancellation responses
+        if (this.operationCodeField) {
+            this.tccData.operationCode = "";
+            this.skipOperationCodeValidation = false;
+            this.operationCodeField = false;
+        }
+        if (this.serialNumberValidationFailed) {
+            if (this.tccData) {
+                this.tccData.skipSerialPartValidation = false;
+            }
+            this.serialNumberValidationFailed = false;
+        }
+        if (this.NO_TRACEABLE_BOM_FOR_PN) {
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = false;
+        }
     }
 
     componentPartRevModalSubmit(): void {
@@ -1053,8 +1131,70 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                } else if (data.gSerialSelectedListWithConfig) {
+                    // CRITICAL FIX: Backend now returns full objects with configCreated flag
+                    // This allows detecting existing configs and navigating directly to TC Detail
+                    this.dataObject.selectedSerials = data.gSerialSelectedListWithConfig.map((serial: any) => ({
+                        serialNumber: serial.serialNum,
+                        serialNum: serial.serialNum,
+                        configCreated: serial.configCreated,
+                        partNumber: serial.partNumber,
+                        workOrder: serial.workOrder,
+                        businessUnit: serial.businessUnit
+                    }));
+
+                    this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                    if(data.gSerialSelectedListWithConfig.length > 0) {
+                        this.turnSerialNumberModeOn();
+                    }
+                    let reinspect = false;
+                    if (!data.gSerialUnassigned) {
+                        data.gSerialUnassigned = [];
+                    }
+                    if (!this.dataObject.selectedSerials) {
+                        this.dataObject.selectedSerials = [];
+                    }
+                    let isSelectedSerialUnassign = false;
+                    for (const serial of this.dataObject.selectedSerials) {
+                        if (!data.gSerialUnassigned.includes(serial.serialNum)) {
+                            reinspect = true;
+                        }
+                        if (data.gSerialUnassigned.includes(serial.serialNum)) {
+                            isSelectedSerialUnassign = true;
+                        }
+                    }
+                    this.shouldSkipUndefined = !(reinspect && isSelectedSerialUnassign);
+                    reinspect = reinspect && isSelectedSerialUnassign ? null : reinspect;
+                    if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
+                        this.dataObject.isRetest = true;
+                        this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T";
+                    } else {
+                        this.dataObject.isRetest = false;
+                    }
                 } else if (data.gSerialSelectedList) {
+                    // Fallback: Handle old format (List<String>) for backwards compatibility
+                    // Preserve configCreated flags from existing selectedSerials
+                    const previousConfigFlags = new Map<string, string>();
+                    if (this.dataObject.selectedSerials) {
+                        for (let serial of this.dataObject.selectedSerials) {
+                            if (serial.serialNumber && serial.configCreated) {
+                                previousConfigFlags.set(serial.serialNumber, serial.configCreated);
+                            }
+                        }
+                    }
+
+                    // Update with new serial list from backend
                     this.dataObject.selectedSerials = data.gSerialSelectedList;
+
+                    // Restore configCreated flags
+                    if (previousConfigFlags.size > 0) {
+                        for (let serial of this.dataObject.selectedSerials) {
+                            if (serial.serialNumber && previousConfigFlags.has(serial.serialNumber)) {
+                                serial.configCreated = previousConfigFlags.get(serial.serialNumber);
+                            }
+                        }
+                    }
+
                     this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                     if(data.gSerialSelectedList.length > 0) {
                         this.turnSerialNumberModeOn();
@@ -1400,20 +1540,358 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.resultRemarks = input.value || '';
     }
 
-    launchTcDetail(): void {
-        if (this.isMultiple) {
-            this.multiDefectDataGrid.getGridInstance().saveEditData();
-        }
-        let params = {
-            "fromState": 'app.testinspect.testinspectcreate',
-            "serials":   this.dataObject.selectedSerials
-        };
-        $log.info('navigateToTCList');
-        this.uiRouter.stateService.go('app.traceableconfiguration.tclist', { "data": params });
+    navToTCDetail(): void {
+        this.clickConfiguration();
     }
 
-    navToTCDetail(): void {
-        this.launchTcDetail();
+    clickConfiguration(): void {
+        // Check if we have serial numbers to work with
+        if (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length === 0) {
+            // No serials selected - show warning
+            this.showWarningMessage('Please select or assign serial numbers before accessing traceable configuration.');
+            return;
+        }
+
+        let selectedSerials = this.dataObject.selectedSerials;
+
+        if (selectedSerials.length > 1) {
+            this.createTc();
+        } else if (selectedSerials.length == 1) {
+            if (selectedSerials[0].configCreated === 'T') {
+                this.navigateToTcDetail(selectedSerials[0]);
+            } else {
+                this.createTc();
+            }
+        }
+    }
+
+    navigateToTcDetail(selectedSerial: any): void {
+        const params = {
+            serialNum: selectedSerial.serialNumber || selectedSerial,
+            partNumber: this.dataObject.partNumber,
+            workOrder: this.dataObject.workOrder,
+            snSetup: this.domain.snSetup,
+            snPwadmin: this.snPwadmin,
+            accessType: 'E',
+            stateToReturn: 'app.testinspect.testinspectcreate'
+        };
+
+        this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
+    }
+
+    createTc(): void {
+        // EXACT same pattern as Receiving Inspection - traceableResult.component.ts:1147-1158
+        this.tccData = {};
+        this.tccTopView = this.testInspectCreateService.getTccTop(this);
+        this.tccMiddleView = this.testInspectCreateService.getTccMiddle(this);
+        this.tccBottomView = this.testInspectCreateService.getTccBottom(this);
+        let combinedArrayOfAllSection = [this.tccTopView, this.tccMiddleView, this.tccBottomView];
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+
+        // Initialize config
+        this.initCreateConfig();
+
+        // Assign data sources
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+
+        // Show modal - EXACTLY like Receiving Inspection does it (no NgZone, no Bootstrap manipulation)
+        showModal(this.sfeSnCreateConfigModal.nativeElement);
+    }
+
+    initCreateConfig(): void {
+        // Store selected serials for config creation
+        this.createConfigRowsData = this.dataObject.selectedSerials || [];
+        this.startCreateConfig();
+    }
+
+    startCreateConfig(): void {
+        this.tccData.workOrder = this.dataObject.workOrder || (this.domain.snSetup ? this.domain.snSetup.substWorkOrder : 'N/A');
+        this.tccData.partNumber = this.dataObject.partNumber;
+        this.tccData.partRevision = this.dataObject.inspPartRevision || (this.domain.snSetup ? this.domain.snSetup.substPartRev : 'N/A');
+        this.tccData.serialNumberList = [];
+
+        // Populate serial list from selected serials
+        if (this.createConfigRowsData && this.createConfigRowsData.length > 0) {
+            for (let serial of this.createConfigRowsData) {
+                if (serial) {
+                    // CRITICAL FIX: Extract string serial number from object (Phase 8 compatibility)
+                    // Backend expects List<String>, not List<Object>
+                    const serialObj = serial as any;
+                    const serialNumber = serialObj.serialNum || serialObj.serialNumber || serial;
+                    this.tccData.serialNumberList.push(serialNumber);
+                }
+            }
+            this.tccData.quantity = this.createConfigRowsData.length;
+        }
+
+        // Set lot/date/heat/trace codes - For Test/Inspection, set to empty strings
+        this.tccData.lotCode = '';
+        this.tccData.dateCode = '';
+        this.tccData.heatCode = '';
+        this.tccData.traceCode = '';
+
+        this.tccData.serialListToSkipValidation = [];
+        this.lookUpUIElementById.get("tccOperationCode").isRequired = this.domain.snSetup && this.domain.snSetup.operationValidate == 'V' ? true : false;
+
+        // Set operation code from dataObject if available
+        this.tccData.operationCode = this.dataObject.operationCode || '';
+
+        if (this.domain.snSetup && this.domain.snSetup.activateTraceItemConfig == 'T') {
+            // TODO: enable this in future sprint as per req WR-III-35482-0107.15
+        } else {
+            this.lookUpUIElementById.get("tccLotCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccDateCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccHeatCode").isReadOnly = false;
+            this.lookUpUIElementById.get("tccTraceCode").isReadOnly = false;
+        }
+
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'T';
+        this.tccData.ulComments = '';
+
+        this.defaultOperationWarningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC || 'Use default operation code for TC?';
+
+        // Assign data sources AFTER data is populated
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+
+        // Get user preferences for default operation code
+        this.getUserPreference().then(() => {
+            if (this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited) {
+                this.tipSharedService.messageDialogBoxService.show(this.defaultOperationWarningMessage, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    if (res == MESSAGE_DIALOG_BOX.YES) {
+                        this.useDefaultOpCode(true);
+                    } else {
+                        this.useDefaultOpCode(false);
+                    }
+                });
+            } else if (this.enableDefaultOperationCodeForNewTC) {
+                this.useDefaultOpCode(true);
+            } else if (!this.enableDefaultOperationCodeForNewTC) {
+                this.useDefaultOpCode(false);
+            }
+        });
+    }
+
+    getUserPreference(): Promise<void> {
+        let params: UserSettingsRequestDTO = {
+            "loginId": this.userData.loginId,
+        };
+        return firstValueFrom(this.testInspectCreateService.getUserPref(params)).then(result => {
+            if (result.ldata) {
+                let userPrefdata = JSON.parse(result.ldata);
+                this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+            } else {
+                this.enableDefaultOperationCodeForNewTC = false;
+                this.defaultOperationCode = '';
+                this.promptWhenSNAssignTCCreateIsInited = false;
+            }
+        }).catch(() => {
+            // If getUserPref fails, use defaults
+            this.enableDefaultOperationCodeForNewTC = false;
+            this.defaultOperationCode = '';
+            this.promptWhenSNAssignTCCreateIsInited = false;
+        });
+    }
+
+    useDefaultOpCode(confirmUse: boolean): void {
+        if (!confirmUse) {
+            this.tccData.operationCode = this.domain.snSetup?.defaultOpcodeConfig || '';
+        } else {
+            this.tccData.operationCode = this.defaultOperationCode;
+        }
+        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+    }
+
+
+    // Add stub methods that TcDetailService might try to call
+    openOperationFind(): void {
+        // Stub method for TcDetailService
+    }
+
+    assignViewDataSourcesTc(tccTopView, tccMiddleView, tccBottomView): void {
+        this.assignUILayoutDataSources(tccTopView);
+        this.assignUILayoutDataSources(tccMiddleView);
+        this.assignUILayoutDataSources(tccBottomView);
+    }
+
+    showWarningMessage(message: string): void {
+        // Use existing warning message infrastructure
+        this.warningMessage = message;
+        showModal('#warningMess');
+    }
+
+    createTCConfig(): void {
+        // Match Receiving Inspection pattern exactly - call createConfig with backend integration
+        this.createConfig();
+    }
+
+    createConfig(useTraceableBomConfirmed?: boolean): void {
+        $log.info("createConfig");
+        // Ask user to use traceable config BOM
+        if (!useTraceableBomConfirmed) {
+            // Check if prompt is configured (using snSetup as fallback if snPwadmin not available)
+            const promptUserForBom = (this.domain.snSetup as any)?.promptUserForBom || 'F';
+            if (this.tccData.useTraceBom === 'F' && promptUserForBom === 'T') {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].DO_YOU_WANT_TO_USE_BOM, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    if (res == MESSAGE_DIALOG_BOX.YES) {
+                        this.useTraceableBOM(true);
+                    } else {
+                        this.useTraceableBOM(false);
+                    }
+                });
+                return;
+            }
+        }
+
+        let params: TcCreateRequestDTO = lodash.cloneDeep(this.tccData);
+        params.partRevision = this.dataObject.inspPartRevision || (this.domain.snSetup ? this.domain.snSetup.substPartRev : 'N/A');
+        params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
+        params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
+        params.loginId = this.userData.loginId;
+        params.businessUnit = this.userData.businessUnit;
+
+        this.testInspectCreateService.createTc(params).subscribe((data: any) => {
+            this.failedSerialList = [];
+            if (data.message) {
+                if (data.message == "INVALID_OPERATION_CODE") {
+                    if (this.domain.snSetup.operationValidate === 'V' || this.domain.snSetup.operationValidate === 'N') {
+                        let warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        this.tccData.operationCode = "";
+                        this.operationCodeField = true;
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                            this.warningResponse();
+                        });
+                    }
+                    if (this.domain.snSetup.operationValidate === 'L') {
+                        let warningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        this.operationCodeField = true;
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.modalResponseYes();
+                            } else {
+                                this.warningResponse();
+                            }
+                        });
+                    }
+                } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
+                    let warningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.NO_TRACEABLE_BOM_FOR_PN = true;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.modalResponseYes();
+                        } else {
+                            this.warningResponse();
+                        }
+                    });
+                } else if (data.message == "INVALID_SERIAL_NUM") {
+                    this.failedSerialList = data.invalidSerialList;
+                    let serial = null;
+                    if (this.failedSerialList.length > 0) {
+                        serial = this.failedSerialList[0]; // Always display error for first failed serial in list
+                    }
+                    if (this.domain.snSetup.cnfgUSnValidate === 'V') {
+                        let warningMessage = this.vari[0].PREVENT_INVALID_SERIAL_NUM;
+                        this.serialNumberValidationFailed = true;
+                        warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
+                        warningMessage = warningMessage.replace("%2%", serial);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
+                            this.warningResponse();
+                        });
+                    }
+                    if (this.domain.snSetup.cnfgUSnValidate === 'L') {
+                        let warningMessage = this.vari[0].WARN_INVALID_SERIAL_NUM;
+                        this.serialNumberValidationFailed = true;
+                        warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
+                        warningMessage = warningMessage.replace("%2%", serial);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                this.modalResponseYes();
+                            } else {
+                                this.warningResponse();
+                            }
+                        });
+                    }
+                } else {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                }
+            } else {
+                // Success - configuration created!
+                // Close the modal
+                hideModal(this.sfeSnCreateConfigModal.nativeElement);
+
+                // Update selectedSerials with configCreated status
+                // Backend returns assignedSerialNumberList (not receiverSerialNumberList) for Test/Inspection
+                const serialListFromBackend = data.assignedSerialNumberList || data.receiverSerialNumberList || [];
+
+                if (this.dataObject.selectedSerials && serialListFromBackend && serialListFromBackend.length > 0) {
+                    // selectedSerials might be array of strings ["SD122"] or array of objects [{serialNumber: "SD122"}]
+                    // Convert to objects if needed
+                    const updatedSerials: any[] = [];
+                    for (let i = 0; i < this.dataObject.selectedSerials.length; i++) {
+                        let selectedSerial = this.dataObject.selectedSerials[i];
+
+                        // Get serial number (might be string or object)
+                        let serialNumber: string;
+                        if (typeof selectedSerial === 'string') {
+                            serialNumber = selectedSerial;
+                        } else {
+                            serialNumber = selectedSerial.serialNumber || selectedSerial.serialNum;
+                        }
+
+                        // Find matching serial in backend response
+                        let matchingBackendSerial = serialListFromBackend.find((s: any) =>
+                            (s.serialNumber === serialNumber || s.serialNum === serialNumber)
+                        );
+
+                        if (matchingBackendSerial) {
+                            // Create object with configCreated flag from backend response
+                            updatedSerials.push({
+                                serialNumber: serialNumber,
+                                serialNum: serialNumber,
+                                configCreated: matchingBackendSerial.configCreated,
+                                partNumber: matchingBackendSerial.partNumber,
+                                workOrder: matchingBackendSerial.workOrder,
+                                businessUnit: matchingBackendSerial.businessUnit
+                            });
+                        } else {
+                            // Keep original if not found in response
+                            updatedSerials.push(selectedSerial);
+                        }
+                    }
+
+                    // Replace selectedSerials with updated objects
+                    this.dataObject.selectedSerials = updatedSerials;
+                }
+
+                // Navigate to TC Detail after successful config creation
+                if (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 0) {
+                    const firstSerial = this.dataObject.selectedSerials[0];
+                    this.navigateToTcDetail(firstSerial);
+                }
+            }
+        }, (error: any) => {
+            let errorMessage = 'Failed to create traceable configuration. ';
+            if (error.error && error.error.message) {
+                errorMessage += error.error.message;
+            } else if (error.message) {
+                errorMessage += error.message;
+            } else if (error.statusText) {
+                errorMessage += `${error.status} ${error.statusText}`;
+            }
+            this.showWarningMessage(errorMessage);
+        });
+    }
+
+    useTraceableBOM(confirmUse: boolean): void {
+        if (!confirmUse) {
+            this.tccData.useTraceBom = "F";
+        } else {
+            this.tccData.useTraceBom = "T";
+        }
+        this.createConfig(true);
     }
 
     hideSerialBtn(): boolean {
