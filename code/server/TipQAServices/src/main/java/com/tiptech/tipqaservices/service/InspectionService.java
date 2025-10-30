@@ -2213,6 +2213,9 @@ public class InspectionService {
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
                     inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
+                    if (isNull(inspectionCriteriaWithMeasurementDTO.getMeasure())) {
+                        inspectionCriteriaWithMeasurementDTO.setMean(BigDecimal.ZERO);
+                    }
 
                     // Find serialDTO by serialNum (Serialized IP)
                     SerialDTO serialDTO = serialList.stream()
@@ -3172,6 +3175,8 @@ public class InspectionService {
                         ipResult.setCritIs100PctRequired("F");
                     }
                 }
+                List<IpNumResult> ipNumResuls = inspectionDAO.getIpNumResultByCrit( ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType() );
+                ipResult.setMean(calculateMeanForIPCriteria(ipNumResuls, inspectionSaveCritDTO.getNumResultSn(), inspectionSaveCritDTO.getMeasure()));
                 inspectionDAO.saveIpResult( ipResult );
                 insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                 insertRecordOnDmWhere(ipRecord, ipResult.getCritCode(), ipResult.getResultAttachmentGrp(), "Result Remarks");
@@ -3392,6 +3397,24 @@ public class InspectionService {
         logger.debug( "saveInspectionRow End." );
         return response;
     }
+
+    private BigDecimal calculateMeanForIPCriteria(List<IpNumResult> ipNumResultList, Long  critNumResultSn, BigDecimal measure) {
+        BigDecimal sumMeasures = BigDecimal.ZERO;
+        int numMeasurements = 0;
+        for ( IpNumResult inr : ipNumResultList) {
+            if ("V".equals(inr.getMeasurementType()) && inr.getMeasure() != null && inr.getNumResultSn() != critNumResultSn) {
+                numMeasurements++;
+                sumMeasures = sumMeasures.add(inr.getMeasure());
+            }
+        }
+        if (!isNull(measure)) {
+            numMeasurements++;
+            sumMeasures = sumMeasures.add(measure);
+        }
+        numMeasurements = Math.max(numMeasurements, 1);
+        return sumMeasures.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP);
+    }
+
 
     private AcceptedMrbAndWriteWoDTO determineAcceptedMRBQuantity(boolean isSerializedInspection, IpType ipType,
                                               SaveInspectionRowRequestDTO req, BigDecimal acceptedMrbQty, boolean writeWoUpdates) {

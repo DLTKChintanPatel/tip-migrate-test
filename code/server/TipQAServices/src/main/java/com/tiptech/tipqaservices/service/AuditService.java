@@ -591,7 +591,10 @@ public class AuditService {
                 if(amType != null && amType.getTypeRev() != amRecord.getAuditTypeRev()){
                     amRecord.setAuditTypeRev(amType.getTypeRev());
                 }
-                String  validationResp = this.isValidated(amRecord, amType, businessUnits, req.isUserAcceptedAllWarnings());
+                String  validationResp = "";
+                if (!req.isIsCreatingScheduleAudit()) {
+                    validationResp = this.isValidated(amRecord, amType, businessUnits, req.isUserAcceptedAllWarnings());
+                }
 
                 if(validationResp.isEmpty()){
                     if(amRecordPk != 0){
@@ -704,6 +707,25 @@ public class AuditService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), amRecord.getFactoryCode()));
         }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSupplierValidate());
+        resultPair = validationService.validateSupplier(amRecord.getSupplier(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("SUPPLIER", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("supplier")? "O" : amType.getSiteCodeValidate());
+        resultPair = validationService.validateSupplierSite(amRecord.getSiteCode(), businessUnit, validation, amRecord.getSupplier());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("SITE_CODE", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("project")? "O" : amType.getProjectValidate());
+        resultPair = validationService.validateProject(amRecord.getProject(), businessUnit, validation, "F", amRecord.getProgramCode());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("PROJECT", validation.getText(), amRecord.getProgramCode()));
+        }
+
 
         String tempMessage = "";
         if (fails.size() > 0) {

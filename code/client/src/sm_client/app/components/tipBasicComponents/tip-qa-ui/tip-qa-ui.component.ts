@@ -10,6 +10,12 @@ import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
+interface TipQaUiState {
+    elementValue: any;
+    readOnlyState: any;
+    attachmentLen: any;
+}
+
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html',
@@ -30,10 +36,14 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
-    private previousElementValue: any;
     private changeTimeout: any;
+    private previousState: TipQaUiState = {
+        elementValue: null,
+        readOnlyState: null,
+        attachmentLen: null
+    };
     
-    constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService, private cdr: ChangeDetectorRef) {
+    constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
         this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
@@ -41,7 +51,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     ngOnInit(): void {
         if (this.element) {
-            this.previousElementValue = this.getElementCurrentValue();
+            this.updatePreviousState();
             this.cdr.markForCheck();
         }
     }
@@ -49,20 +59,20 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
-        this.previousElementValue = this.getElementCurrentValue();
+        this.updatePreviousState();
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['element']) {
-            this.previousElementValue = this.getElementCurrentValue();
+            this.updatePreviousState();
             this.cdr.markForCheck();
         }
     }
 
     ngDoCheck(): void {
-        const currentValue = this.getElementCurrentValue();
-        if (currentValue !== this.previousElementValue) {
-            this.previousElementValue = currentValue;
+        const currentState = this.getCurrentState();
+        if (this.hasStateChanged(currentState)) {
+            this.previousState = currentState;
             this.cdr.markForCheck();
         }
     }
@@ -122,7 +132,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return ["attachmentbarWithTextarea", "textarea", "attachmentbarWithTextareaAndButton"];
     }
 
-       htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
+    htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
         // Performance optimizations for faster typing
@@ -160,5 +170,23 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     checkifFieldIsNullOrUndefined(field: Object) {
         return isNullOrUndefined(field);
+    }
+
+    private getCurrentState(): TipQaUiState {
+        return {
+            elementValue: this.getElementCurrentValue(),
+            readOnlyState: this.element?.isReadOnly,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
+        };
+    }
+
+    private updatePreviousState(): void {
+        this.previousState = this.getCurrentState();
+    }
+
+    private hasStateChanged(currentState: TipQaUiState): boolean {
+        return currentState.elementValue !== this.previousState.elementValue ||
+               currentState.readOnlyState !== this.previousState.readOnlyState ||
+               currentState.attachmentLen !== this.previousState.attachmentLen;
     }
 }
