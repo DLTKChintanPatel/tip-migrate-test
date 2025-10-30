@@ -28,7 +28,7 @@
         <property name="departmentCode" type="string">
             <column name="DEPARTMENT_CODE" length="10"/>
         </property>
-        <property name="departmentId" type="java.lang.Long">
+        <property name="departmentId" type="long">
             <column name="DEPARTMENT_ID" precision="10" scale="0"/>
         </property>
         <property name="standardOperationId" type="long">

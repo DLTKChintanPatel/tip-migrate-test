@@ -333,16 +333,9 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             }
             if (!this.objectIsEmpty(e.selectedRowsData[0]) && !this.relationDataEdited) {
                 let clauseInfo = this.purchasingDetailService.clauseList.find(element => element.clauseCode === e.selectedRowsData[0].clauseCode);
-                if (clauseInfo) {
-                    this.getClauseNote(clauseInfo);
-                    this.clauseNotesAttachSettings.attachmentGrp = clauseInfo.attachmentGrp;
-                    this.clauseNotesAttachSettings.businessUnit = clauseInfo.businessUnit;
-                } else {
-                    // For new/unsaved rows or rows not in clauseList, clear the notes
-                    this.selectedClauseNote.descriptionText = "";
-                    this.clauseNotesAttachSettings.attachmentGrp = 0;
-                    this.clauseNotesAttachSettings.businessUnit = "";
-                }
+                this.getClauseNote(clauseInfo);
+                this.clauseNotesAttachSettings.attachmentGrp = clauseInfo.attachmentGrp;
+                this.clauseNotesAttachSettings.businessUnit = clauseInfo.businessUnit;
             }
             $log.info('onSelectionChanged', e);
         };
@@ -514,6 +507,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
 
     newClause() {
         $log.info('newClause');
+        setTimeout(() => {
         let newRelation: any = {
             "releaseNumber":      this.purchasingDetailService.currentPOLine.releaseNumber,
             "poLine":             this.purchasingDetailService.currentPOLine.poLine,
@@ -522,23 +516,17 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         this.purchasingDetailService.currentPOLine.clauses.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.purchasingDetailService.currentPOLine.clauses.length - 1;
-
-        // Set button states - enable Save and Cancel for the new empty row
+        let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
+        }, 0);
+        
+        this.openClauseCodeFindForm(this.selectedRelationIndex);
         this.purchasingDetailService.activeNew = false;
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = true;
         this.purchasingDetailService.activeCancel = true;
         this.relationNewRecord = true;
-        this.relationDataEdited = true;
-
-        // Select the new row in the grid after a brief delay to ensure grid is updated
-        setTimeout(() => {
-            let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
-            dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
-        }, 0);
-
-        // Don't auto-open find form - user must click 3-dots on the new row
-        // this.openClauseCodeFindForm(this.selectedRelationIndex);
+        this.relationDataEdited = true; 
     }
 
     selectClause(val, e) {
@@ -582,30 +570,10 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let self = this;
         var dataGrid = this.dataGrid.getGridInstance();
 
-        // For new records, just create
-        if (this.relationNewRecord) {
-            this.createNewClause();
-            return;
-        }
+        // If updating an existing record, delete the old one first
+        if (!this.relationNewRecord && this.selectedRelation.riPoLineItemClausePk &&
+            this.selectedRelationOriginalData && this.selectedRelationOriginalData.clauseCode !== this.selectedRelation.clauseCode) {
 
-        // For existing records being updated to a different clause code
-        if (this.selectedRelation.riPoLineItemClausePk &&
-            this.selectedRelationOriginalData &&
-            this.selectedRelationOriginalData.clauseCode !== this.selectedRelation.clauseCode) {
-
-            // First, validate the new clause won't create a duplicate (check client-side)
-            let duplicateExists = this.purchasingDetailService.currentPOLine.clauses.some(clause =>
-                clause.clauseCode === this.selectedRelation.clauseCode &&
-                clause.riPoLineItemClausePk !== this.selectedRelation.riPoLineItemClausePk
-            );
-
-            if (duplicateExists) {
-                // Show duplicate error WITHOUT deleting anything
-                this.messageDialogBoxService.show(this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-
-            // If no client-side duplicate, proceed with delete+create
             let deleteParams = this.purchasingDetailService.getParamBase();
             deleteParams.riPoLineItemClausePk = this.selectedRelationOriginalData.riPoLineItemClausePk;
 
@@ -696,29 +664,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     openClauseCodeFindForm(index: number) {
-        // If there's unsaved data on a different row, don't allow switching
-        if (this.relationDataEdited && this.purchasingDetailService.currentPOLine.clauses[index] != this.selectedRelation) {
-            $log.info('openClauseCodeFindForm blocked: Cannot open find form for different row while editing');
-            return;
-        }
-
-        // Auto-select the clicked row before opening find form
-        let clickedRow = this.purchasingDetailService.currentPOLine.clauses[index];
-        if (clickedRow) {
-            this.selectedRelation = clickedRow;
-            this.selectedRelationIndex = index;
-            this.selectedRelationOriginalData = lodash.cloneDeep(clickedRow);
-
-            // Update grid selection to match
-            let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
-            dataGrid.selectRowsByIndexes([index]);
-
-            // When opening find form for an existing row (not from newClause()),
-            // explicitly set relationNewRecord to false so saveClause knows this is an update
-            if (clickedRow.riPoLineItemClausePk && clickedRow.riPoLineItemClausePk > 0) {
-                this.relationNewRecord = false;
-            }
-
+        if (!this.relationDataEdited || this.purchasingDetailService.currentPOLine.clauses[index] == this.selectedRelation) {
             this.clauseIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
               })

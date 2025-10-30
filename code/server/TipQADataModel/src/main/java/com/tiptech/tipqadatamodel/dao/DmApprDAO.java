@@ -54,14 +54,14 @@ public class DmApprDAO extends BaseDAO{
         return queryList( DmAppr.class, conditions, orders );
     }
     
-    public List<DmAppr> getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {
+    public DmAppr getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "dmsn", dmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
         conditions.add(new QueryCondition(ConditionType.EQ, "docRev", docRev));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        return queryList( DmAppr.class, conditions);
+        return querySingle( DmAppr.class, conditions);
     }
     
      public Boolean deleteDmAppr(long dmsn,String presp,String businessUnit) {

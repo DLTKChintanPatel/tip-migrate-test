@@ -4334,4 +4334,33 @@ export class IpInspectCommonController extends BaseComponentController {
     getPartRevForIp(): string {
         return lodash.get(this.newRec, "partRevision", null);
     } 
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
+
+        // Check if flagChange is set (indicates unsaved changes)
+        if (this.domain.getFlagChange()) {
+            $log.info("IP has unsaved changes - flagChange is true");
+            return true;
+        }
+
+        // Check if inspection details have been modified
+        if (this.domain.inspectDetails && this.domain.origDetails) {
+            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails, this.domain.origDetails);
+            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("IP form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking IP records on confirmed exit");
+        if (this.domain.inspectDetails?.ipRec?.ipsn && this.domain.lockedSn !== 0) {
+            this.unlockIP(true);
+        }
+    }
 }

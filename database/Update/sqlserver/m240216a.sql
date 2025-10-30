@@ -12,14 +12,7 @@ DECLARE @filename varchar(10);
 DECLARE @res int;
 DECLARE @ex int;
 
-SELECT @filename = 'm240216a';
-
--- Fix: Update incorrect 'o240216a' to 'm240216a' if it exists
-IF EXISTS (SELECT 1 FROM SQL_UPDATE WHERE UPDATE_FILENAME = 'o240216a')
-BEGIN
-	UPDATE SQL_UPDATE SET UPDATE_FILENAME = 'm240216a' WHERE UPDATE_FILENAME = 'o240216a';
-END;
-
+SELECT @filename = 'o240216a';
 EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
 IF @res = 1
 BEGIN

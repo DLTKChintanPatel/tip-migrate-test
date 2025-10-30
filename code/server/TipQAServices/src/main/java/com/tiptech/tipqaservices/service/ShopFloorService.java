@@ -221,7 +221,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.zip.ZipOutputStream;
 
-import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
@@ -3660,93 +3659,7 @@ public class ShopFloorService {
             str = "G_WORK_ORDERS.ORDER_QTY = " + request.getOrderQty().toString();
             criteria.add(str);
         }
-
-        str = likeOrEqual("G_WORK_ORDERS.ROUTE_RELEASED", request.getRouteReleased());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.PLANNER", request.getPlanner());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.SUBJOB_NUM", request.getSubjobNum());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.CUSTOMER_ID", request.getCustomerId());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        if (request.getWoPriority() != null) {
-            str = "G_WORK_ORDERS.WO_PRIORITY = " + request.getWoPriority().toString();
-            criteria.add(str);
-        }
-
-        if (request.getWoOffset() != null) {
-            str = "G_WORK_ORDERS.WO_OFFSET = " + request.getWoOffset().toString();
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.WORK_SUPERVISOR", request.getWorkSupervisor());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED", request.getTemplateRouteCodeUsed());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        if (request.getTemplateRouteRevUsed() != null) {
-            str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + request.getTemplateRouteRevUsed().toString();
-            criteria.add(str);
-        }
-
-        if(!isNullorEmpty(request.getLotCode())) {
-            str = likeOrEqual("G_WORK_ORDERS.LOT_CODE", request.getLotCode());
-            criteria.add(str);
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.ROUTE_TYPE", request.getRouteType());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        if(request.getRouteNumber() != null) {
-            criteria.add(" G_WORK_ORDERS.ROUTE_NUMBER = " + request.getRouteNumber() + " ");
-        }
-
-        if (request.getPlanNumber() != null) {
-            criteria.add(" G_WORK_ORDERS.PLAN_NUMBER = " + request.getPlanNumber() + " ");
-        }
-
-        if (request.getPlanRevision() != null) {
-            criteria.add(" G_WORK_ORDERS.PLAN_REVISION = " + request.getPlanRevision() + " ");
-        }
-
-        str = likeOrEqual("G_WORK_ORDERS.ALTERNATE", request.getAlternate());
-        if (!str.isEmpty()) {
-            criteria.add(str);
-        }
-
-        if (!isListNullOrEmpty(request.getWorkOrderStatus())) {
-            List<String> workOrderStatus = request.getWorkOrderStatus();
-            StringBuilder sb = new StringBuilder(128);
-            sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS IN (");
-            for (int i = 0; i < workOrderStatus.size(); ++i) {
-                if (i > 0) {
-                    sb.append(", ");
-                }
-                sb.append("'" + workOrderStatus.get(i) + "'");
-            }
-            sb.append(")");
-            criteria.add(sb.toString());
-        }
-
+        
         // Get the customer value (needed for filtering)
         String customer = userInfo.getRestrictCustomer();
         
@@ -3764,7 +3677,6 @@ public class ShopFloorService {
             // Use the WorkOrderFindFromColumns class to map column names to database fields
             Map<String, Map<String,String>> result = com.tiptech.tipqadatamodel.enums.WorkOrderFindFromColumns.toMap();
             // Parse the filter options into SQL using PaginationUtilDAO
-            filterOptions = filterOptions.replaceAll("templateRouterCodeUsed", "templateRouteCodeUsed");
             filterString = paginationUtilDAO.getFilterString(filterOptions, result);
             // Replace table references if needed (similar to how partNumberList does it)
           //  filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
@@ -9847,7 +9759,7 @@ public class ShopFloorService {
 
     public void saveToolUsageOnOperationStepCompletion(SFEToolUsageDTO req) throws Exception{
         List<SFEToolUsage> sfeToolUsageList = shopFloorDAO.getSFEToolUSageListForRecord(req);
-        if (!isListNullOrEmpty(sfeToolUsageList)) {
+        if (!ListUtils.isListNullOrEmpty(sfeToolUsageList)) {
             List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
             for (SFEToolUsage toolUsage: sfeToolUsageList) {
                 gtMasterUsageList.add(getGtMasterUsageFromSFEToolUsage(toolUsage));

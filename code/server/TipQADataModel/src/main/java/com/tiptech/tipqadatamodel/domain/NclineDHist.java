@@ -169,24 +169,12 @@ public class NclineDHist  extends DomainBase {
     public void setLineQty(BigDecimal lineQty) {
         this.lineQty = lineQty;
     }
-    /**
-     * Gets the disposition MTSN (memo text sequence number).
-     * Returns 0 if the value is null to avoid NullPointerException.
-     *
-     * @return the disposition MTSN value, or 0 if null
-     */
     public Long getDispMtsn() {
-        return this.dispMtsn == null ? 0 : this.dispMtsn;
+        return this.dispMtsn;
     }
     
-    /**
-     * Sets the disposition MTSN (memo text sequence number).
-     * Converts null values to 0 to maintain consistency with getter behavior.
-     *
-     * @param dispMtsn the disposition MTSN value to set
-     */
     public void setDispMtsn(Long dispMtsn) {
-        this.dispMtsn = (dispMtsn == null) ? 0L : dispMtsn;
+        this.dispMtsn = dispMtsn;
     }
     public String getDresp() {
         return this.dresp;
@@ -314,24 +302,12 @@ public class NclineDHist  extends DomainBase {
     public void setReferenceDesignator(String referenceDesignator) {
         this.referenceDesignator = referenceDesignator;
     }
-    /**
-     * Gets the investigation MTSN (memo text sequence number).
-     * Returns 0 if the value is null to avoid NullPointerException.
-     *
-     * @return the investigation MTSN value, or 0 if null
-     */
     public Long getInvestigationMtsn() {
-        return this.investigationMtsn == null ? 0 : this.investigationMtsn;
+        return this.investigationMtsn;
     }
     
-    /**
-     * Sets the investigation MTSN (memo text sequence number).
-     * Converts null values to 0 to maintain consistency with getter behavior.
-     *
-     * @param investigationMtsn the investigation MTSN value to set
-     */
     public void setInvestigationMtsn(Long investigationMtsn) {
-        this.investigationMtsn = (investigationMtsn == null) ? 0L : investigationMtsn;
+        this.investigationMtsn = investigationMtsn;
     }
     public long getAttachmentGrpInvestigation() {
         return this.attachmentGrpInvestigation;
