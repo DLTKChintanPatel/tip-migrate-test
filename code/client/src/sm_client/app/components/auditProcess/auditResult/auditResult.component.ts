@@ -1786,7 +1786,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "amAuditToPnList":         amAuditToPartNumTabDTO,
             "amAuditToPartGrp":        amAuditToPgrpTabDTO,
             "amAuditToProcessCode":    amAuditToProcTabDTO,
-            "userAcceptedAllWarnings": true
+            "userAcceptedAllWarnings": true,
+            "isCreatingScheduleAudit": true
         };
         this.auditResultService.createOrUpdateAudit(params).subscribe(data => {
             if (data.message) {
