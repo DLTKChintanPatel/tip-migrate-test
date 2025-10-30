@@ -5441,7 +5441,11 @@ public class TraceableConfigurationListService {
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
         SnUpperLevelDTO snUpperLevelDto = null;
 
-        if (requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+        // CRITICAL FIX (Phase 7): Check for workOrder + partNumber + serialNumber FIRST (Test/Inspection scenario)
+        // This ensures unique config identification when all three parameters are available
+        if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByTraceability(requestDTO, businessUnits);
+        } else if (requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
         } else if (requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(), requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
