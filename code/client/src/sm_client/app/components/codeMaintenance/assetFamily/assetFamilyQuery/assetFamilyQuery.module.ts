@@ -14,6 +14,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module';
+import { AssetFamilyQuery } from './assetFamilyQuery.component';
 
 @NgModule({
     imports: [
@@ -29,6 +30,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
     path: '',
   }
 ]),
+        AssetFamilyQuery
     ],
 })
 export class AssetfamilyqueryModule {}

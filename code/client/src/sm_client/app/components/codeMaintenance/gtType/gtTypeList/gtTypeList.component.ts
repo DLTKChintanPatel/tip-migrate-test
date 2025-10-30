@@ -76,7 +76,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 	}
 
     getGTTypeList(): void {
-        if (!this.domain.gtTypeListGridData || this.domain.gtTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.gttype")) {
+        if (!this.domain.gtTypeListGridData || this.domain.gtTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/gttype")) {
 			let params: GtTypeRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};
@@ -84,7 +84,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+						this.navigate(['error'], { "data": data.message });
                     } else {
                         if (data.gtTypeList.length > 0) {
                             this.gtTypeListGridData = lodash.cloneDeep(data.gtTypeList);
@@ -143,7 +143,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.gttype.gttypeactivation')]);
+                    this.navigate(['/app/gttype/gttypeactivation'], {});
                 }
             }
         };

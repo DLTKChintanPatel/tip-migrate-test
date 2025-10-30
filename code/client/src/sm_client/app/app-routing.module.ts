@@ -1582,6 +1582,76 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'gttype',
+        loadComponent: () => import('./components/codeMaintenance/gtType/gtType.component').then(m => m.GtType),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gttypelist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gttypelist',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeList/gtTypeList.component').then(m => m.GtTypeList)
+          },
+          {
+            path: 'gttypeactivation',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeActivation/gtTypeActivation.component').then(m => m.GtTypeActivation)
+          },
+          {
+            path: 'gttypeintegration',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeIntegration/gtTypeIntegration.component').then(m => m.GtTypeIntegration)
+          },
+          {
+            path: 'gttypeescalation',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeEscalation/gtTypeEscalation.component').then(m => m.GtTypeEscalation)
+          },
+          {
+            path: 'gttypecalibration',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeCalibration/gtTypeCalibration.component').then(m => m.GtTypeCalibration)
+          },
+          {
+            path: 'gttypevalidation',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeValidation/gtTypeValidation.component').then(m => m.GtTypeValidation)
+          },
+          {
+            path: 'gttypecomments',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeComments/gtTypeComments.component').then(m => m.GtTypeComments)
+          },
+          {
+            path: 'gttypehistory',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeHistory/gtTypeHistory.component').then(m => m.GtTypeHistory)
+          },
+          {
+            path: 'gttypeuiconfig',
+            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeUiConfig/gtTypeUiConfig.component').then(m => m.GtTypeUiConfigComponent),
+            children: [
+              {
+                path: '',
+                redirectTo: 'identification',
+                pathMatch: 'full'
+              },
+              {
+                path: 'identification',
+                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterIdentification/gtMasterIdentification.component').then(m => m.GtMasterIdentificationComponent)
+              },
+              {
+                path: 'propertyrecord',
+                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component').then(m => m.GtMasterPropertyRecordComponent)
+              },
+              {
+                path: 'calibration',
+                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterCalibration/gtMasterCalibration.component').then(m => m.GtMasterCalibrationComponent)
+              },
+              {
+                path: 'toolstatus',
+                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolStatus/gtMasterToolStatus.component').then(m => m.GtMasterToolStatusComponent)
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: 'codemaintenance',
         loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent),
         children: [
@@ -1610,6 +1680,29 @@ export const routes: Routes = [
               {
                 path: 'actionformview',
                 loadComponent: () => import('./components/codeMaintenance/action/actionFormView/actionFormView.component').then(m => m.ActionFormView)
+              }
+            ]
+          },
+          {
+            path: 'assetfamily',
+            loadComponent: () => import('./components/codeMaintenance/assetFamily/assetFamily.component').then(m => m.AssetFamily),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetfamilyquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetfamilyquery',
+                loadComponent: () => import('./components/codeMaintenance/assetFamily/assetFamilyQuery/assetFamilyQuery.component').then(m => m.AssetFamilyQuery)
+              },
+              {
+                path: 'assetfamilylist',
+                loadComponent: () => import('./components/codeMaintenance/assetFamily/assetFamilyList/assetFamilyList.component').then(m => m.AssetFamilyList)
+              },
+              {
+                path: 'assetfamilyformview',
+                loadComponent: () => import('./components/codeMaintenance/assetFamily/assetFamilyFormView/assetFamilyFormView.component').then(m => m.AssetFamilyFormView)
               }
             ]
           },
@@ -3055,6 +3148,12 @@ export const routes: Routes = [
             loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
           }
         ]
+      },
+
+      // GT Notification Template
+      {
+        path: 'gtnotificationtemplate',
+        loadComponent: () => import('./components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.component').then(m => m.GtNotificationTemplate)
       },
       {
         path: 'logevents',
