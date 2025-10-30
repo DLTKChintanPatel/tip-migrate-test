@@ -43,6 +43,7 @@ import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 var inputElem = null;
 
 @Component({
@@ -1715,13 +1716,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             });
         }
         return new Promise<any>((resolve, reject) => {
-            let riMemoTextRequestDTO = {
+            let memoTextRequestDTO: MemoRequestDTO = {
                 "moduleType":   "IP",
-                "rStatus":      "A",
                 "mtsn":         mtsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
+            this.ipInspectInspectService.getIpMemoText(memoTextRequestDTO).subscribe(data => {
                 if (data.message) {
                     reject(data.message);
                 } else {
@@ -2055,6 +2055,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                             } else {
                                                 this.inspectionData.specificCriteriaDTOList[j].mean = 0;
                                             }
+                                        }
+
+                                        if (this.inspectionData.specificCriteriaDTOList[j].pk == result.ipCrit[i].pk &&
+                                            this.inspectionData.specificCriteriaDTOList[j].critSN == result.ipCrit[i].critSN &&
+                                            this.inspectionData.specificCriteriaDTOList[j].critType == result.ipCrit[i].critType) {
+                                            this.inspectionData.specificCriteriaDTOList[j].result = result.ipCrit[i].result;
+                                            this.inspectionData.specificCriteriaDTOList[j].resultMtsn = result.ipCrit[i].resultMtsn;
                                         }
                                     }
                                 }
