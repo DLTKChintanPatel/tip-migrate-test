@@ -76,7 +76,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.gttype.gttypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/gttype/gttypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -234,7 +234,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate([this.convertStateToRoute('app.gttype.gttypeactivation')], { queryParams: { "focus": "gtTypeCode" } });
+        this.navigate(['/app/gttype/gttypeactivation'], { "focus": "gtTypeCode" });
     }
 
     isDeleteDisable(): boolean {
@@ -330,8 +330,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let shouldPreventStateChange = false;
         let leavingState = transitionInfo.leavingState;
         let goingToState = transitionInfo.goingToState;
-        let allowedState = [ 'app.gttype.gttypeactivation', 'app.gttype.gttypecodeusage', 'app.gttype.gttypecomments', 'app.gttype.gttypeescalation', 'app.gttype.gttypeintegration', 'app.gttype.gttypevalidation', 'app.gttype.gttypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.gttype.gttypeuiconfig'));
+        let allowedState = [ '/app/gttype/gttypeactivation', '/app/gttype/gttypecodeusage', '/app/gttype/gttypecomments', '/app/gttype/gttypeescalation', '/app/gttype/gttypeintegration', '/app/gttype/gttypevalidation', '/app/gttype/gttypevoidrevreassign' ];
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/gttype/gttypeuiconfig'));
         return shouldPreventStateChange;
     }
 

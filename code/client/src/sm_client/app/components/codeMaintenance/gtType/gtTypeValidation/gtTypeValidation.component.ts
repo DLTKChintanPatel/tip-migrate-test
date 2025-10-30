@@ -8,6 +8,7 @@ import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeValidationService } from './gtTypeValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-validation',
@@ -15,7 +16,8 @@ import { GtTypeService } from '../gtType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];

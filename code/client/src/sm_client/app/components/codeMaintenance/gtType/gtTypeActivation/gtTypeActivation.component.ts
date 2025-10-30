@@ -13,6 +13,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { GtTypeService } from "../gtType.service";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-activation',
@@ -20,7 +21,9 @@ import { GtTypeService } from "../gtType.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
     ],  })
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;

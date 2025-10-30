@@ -17,18 +17,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'asset-family-form-view',
     templateUrl: './assetFamilyFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;
@@ -54,7 +56,9 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         this.domain = assetFamilyDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.navigationService = navigationService;
         this.record = {};
+        this.vari = this.angularDataService.languageObject;
 
         this.nmpOptions = [ {
             "id":   'N',

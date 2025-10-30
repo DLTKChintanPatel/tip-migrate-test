@@ -16,11 +16,20 @@ import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'asset-family-query',
 	templateUrl: './assetFamilyQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyQueryService: AssetFamilyQueryService;
@@ -61,9 +70,9 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GtToolFamilyRequestDTO = {
-            toolFamily:     this.domain.userData.assetFamily,
-            toolFamilyDesc: this.domain.userData.assetFamilyDesc,
-            rstatus:         this.domain.userData.active == true ? "A" : "I",
+            toolFamily:     this.domain.queryData.assetFamily,
+            toolFamilyDesc: this.domain.queryData.assetFamilyDesc,
+            rstatus:         this.domain.queryData.active == true ? "A" : "I",
             businessUnit:   this.userData.businessUnit,
         };
         this.assetFamilyQueryService.getAssetFamilyList(params)
