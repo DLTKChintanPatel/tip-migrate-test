@@ -2056,6 +2056,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].mean = 0;
                                             }
                                         }
+
+                                        if (this.inspectionData.specificCriteriaDTOList[j].pk == result.ipCrit[i].pk &&
+                                            this.inspectionData.specificCriteriaDTOList[j].critSN == result.ipCrit[i].critSN &&
+                                            this.inspectionData.specificCriteriaDTOList[j].critType == result.ipCrit[i].critType) {
+                                            this.inspectionData.specificCriteriaDTOList[j].result = result.ipCrit[i].result;
+                                            this.inspectionData.specificCriteriaDTOList[j].resultMtsn = result.ipCrit[i].resultMtsn;
+                                        }
                                     }
                                 }
                             }

@@ -600,7 +600,7 @@ public class InspectionService {
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         // Check if attachment loading should be restricted via DTO field (default: false = load attachments)
         boolean restrictAttachmentLoading = req.getRestrictAttachmentLoading() != null ? req.getRestrictAttachmentLoading() : false;
-        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn(), restrictAttachmentLoading));
+        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn(), restrictAttachmentLoading, false));
 
         if(response.getSpecificCriteriaDTOList() != null && !response.getSpecificCriteriaDTOList().isEmpty()) {
             List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList<>();
@@ -2014,7 +2014,7 @@ public class InspectionService {
         return resultMap;
     }
 
-    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn, boolean restrictAttachmentLoading) throws Exception {
+    private List<InspectionCriteriaDTO> transformIpResults(List<IpResult> ipResultList, IpType ipType, Long lotQty, IpSetup ipSetup, List<SerialDTO> serialList, Long ipsn, boolean restrictAttachmentLoading, boolean isFromReport) throws Exception {
         if ( isNull( ipType ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( ipType, IpType.class ) );
         }
@@ -2168,17 +2168,28 @@ public class InspectionService {
                 }
             }
 
-            inspectionCriteriaDTO.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
-                    "IP",
-                    inspectionCriteriaDTO.getBusinessUnit(),
-                    inspectionCriteriaDTO.getResultMtsn()
-            ));
-            inspectionCriteriaDTO.setInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn(
-                    "IP",
-                    inspectionCriteriaDTO.getBusinessUnit(),
-                    inspectionCriteriaDTO.getInstructionsMTSN(),
-                    usingHist ? "T" : "F"
-            ));
+            if(isFromReport) {
+                inspectionCriteriaDTO.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                        "IP",
+                        inspectionCriteriaDTO.getBusinessUnit(),
+                        inspectionCriteriaDTO.getResultMtsn()
+                ));
+                inspectionCriteriaDTO.setInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                        "IP",
+                        inspectionCriteriaDTO.getBusinessUnit(),
+                        inspectionCriteriaDTO.getInstructionsMTSN(),
+                        usingHist ? "T" : "F"
+                ));
+            } else {
+                if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() > 0){
+                    MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getResultMtsn());
+                    inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
+                }
+                if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() > 0){
+                    MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getInstructionsMTSN());
+                    inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit(), usingHist).getMemoHtml());
+                }
+            }
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }
 
@@ -7989,7 +8000,7 @@ public class InspectionService {
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRecord.getBusinessUnit(), ipRecord.getIpsn());
         // For reports, load attachments (false = don't restrict)
         List<InspectionCriteriaDTO> criteriaList = transformIpResults(
-                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn(), false);
+                ipResultList, ipType, ipRecord.getLotQty().longValue(), ipSetup, serialDTOList, ipRecord.getIpsn(), false, true);
         criteriaList.forEach(criteria -> {
             if (criteria.getPassQty() != null) {
                 criteria.setPassQty(criteria.getPassQty().setScale(4, RoundingMode.HALF_UP));
