@@ -53,21 +53,7 @@ public class StgOperationDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
-        List<StgOperation> operations = queryList(StgOperation.class, conditions, session);
-
-        // Fix for Bug 2428835: Handle null DEPARTMENT_ID values
-        // Set default value of 0 for any operation with null department ID
-        // This matches the behavior of other interfaces (Oracle, SAP, Deltek, D365)
-        if (operations != null) {
-            for (StgOperation operation : operations) {
-                // Ensure departmentId is set to 0 if it was null in the database
-                if (operation.getDepartmentId() == null) {
-                    operation.setDepartmentId(0L);
-                }
-            }
-        }
-
-        return operations;
+        return queryList(StgOperation.class, conditions, session);
     }
     public GOperation getGOperationWithMBU(String operationCode, List<String> businessUnitList, String currentBu) {
         Session session = sessionFactory.getCurrentSession();

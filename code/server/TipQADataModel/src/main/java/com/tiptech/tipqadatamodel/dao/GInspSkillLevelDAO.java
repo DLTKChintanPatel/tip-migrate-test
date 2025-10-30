@@ -53,14 +53,8 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
-
-
     
     public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits){
-        return getInspSkillLevelList(skillLevel, skillDesc, trainingTypeCode, trainingType, skillClass, module, appliesToValue, businessUnits, true);
-    }
-
-    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits, boolean queryActiveRecOnly){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
@@ -116,14 +110,13 @@ public class GInspSkillLevelDAO extends BaseDAO{
             }
             else if("GT".equals(module)){
                 conditions.add(new QueryCondition(ConditionType.EQ, "appliesToGt", appliesToValue));
-            }
+            } 
         }
         List<OrderCondition> orders = new ArrayList<>();
 		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "skillLevel"));
-
-        if(queryActiveRecOnly) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        }
+       
+                                
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         List<GInspSkillLevel> skillLevelList = queryList(GInspSkillLevel.class, conditions, session, orders, groupQueryConditions);
         return skillLevelList;

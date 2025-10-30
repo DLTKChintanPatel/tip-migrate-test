@@ -281,7 +281,7 @@ public class TrainingManagementService {
             }
         }
         else if(request.isIsCreating()){
-            List<GInspSkillLevel> skillLevelList = inspSkillLevelDAO.getInspSkillLevelList(requestData.getSkillLevel(), "", "", "", "", "","", businessUnitList, false);
+            List<GInspSkillLevel> skillLevelList = inspSkillLevelDAO.getInspSkillLevelList(requestData.getSkillLevel(), "", "", "", "", "","", businessUnitList);
             if(!skillLevelList.isEmpty()){
                 if(skillLevelList.get(0).getRStatus().equals("A")){
                     request.setMessage("ACTIVE_SKILL_LEVEL_EXIST");

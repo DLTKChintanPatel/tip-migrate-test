@@ -41,21 +41,4 @@ export class TipListCommonConfigComponent implements OnInit {
     }
   }
 
-  onConfigNameBlur() {
-    if(this.listHelper.selectedLayoutConfig.configName) {
-      this.listHelper.selectedLayoutConfig.configName = this.listHelper.selectedLayoutConfig.configName.trim();
-    }
-  }
-
-  isOkButtonDisabled(): boolean {
-    return !this.listHelper.selectedLayoutConfig.canEdit
-           || !this.listHelper.selectedLayoutConfig.configName
-           || this.listHelper.selectedLayoutConfig.configName.trim() === '';
-  }
-
-  isConfigNameInvalid(): boolean {
-    return !this.listHelper.selectedLayoutConfig.configName
-           || this.listHelper.selectedLayoutConfig.configName.trim() === '';
-  }
-
 }

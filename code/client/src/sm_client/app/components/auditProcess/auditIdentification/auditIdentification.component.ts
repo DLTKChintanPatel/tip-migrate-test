@@ -1827,7 +1827,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             {requiredField: "location", validationField: "locationValidate"},
             {requiredField: "factoryCode", validationField: "factoryValidate"},
             {requiredField: "programCode", validationField: "programValidate"},
-            {requiredField: "project", validationField: "projectValidate"},
             {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
             {requiredField: "customerNumber", validationField: "customerValidate"},
             {requiredField: "summary", validationField: "forceSummary"},
@@ -1956,7 +1955,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             {requiredField: "location", amRecordBindField: "location"},
             {requiredField: "factoryCode", amRecordBindField: "factoryCode"},
             {requiredField: "programCode", amRecordBindField: "programCode"},
-            {requiredField: "project", amRecordBindField: "project"},
             {requiredField: "fracasIdentifier", amRecordBindField: "fracasIdentifier"},
             {requiredField: "customerNumber", amRecordBindField: "customerNumber"},
             {requiredField: "summary", amRecordBindField: "summary"},
@@ -2676,12 +2674,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             return;
         }
 
-        if (this.amTypeData?.projectValidate == 'V' && this.isNullOrEmpty(this.setParams.project)) {
-            this.warningMessage = this.getVariMessage("ENTER_REQUIRED_FIELDS");
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-
         if (this.setParams.supplier) {
             this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
@@ -2777,9 +2769,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
-                    if (this.isProjectReq) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PROJECT"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
                 }
             });
         } else {

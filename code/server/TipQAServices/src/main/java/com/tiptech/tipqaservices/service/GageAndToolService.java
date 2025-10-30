@@ -6234,48 +6234,9 @@ public class GageAndToolService {
                 default:
                     break;
             }
-
-            // Update GT_MASTER with custodian and location fields to ensure persistence
-            updateGtMasterFromTransaction(gtTransRecordDTO);
         }
         response.setGtTransRecord(gtTransRecordDTO);
         return response;
-    }
-
-    private void updateGtMasterFromTransaction(GtTransRecordDTO gtTransRecordDTO) {
-        // Retrieve the GT_MASTER record
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(gtTransRecordDTO.getBusinessUnit(), gtTransRecordDTO.getToolNum());
-        if (gtMaster != null) {
-            boolean needsUpdate = false;
-
-            // Update custodian - handle both null and empty string (to allow clearing)
-            String newCustodian = gtTransRecordDTO.getCustodian();
-            String currentCustodian = gtMaster.getCustodian();
-            // Always update if value is present (including empty strings to allow clearing)
-            if (newCustodian != null && !newCustodian.equals(currentCustodian)) {
-                // Convert empty string to null for database
-                gtMaster.setCustodian(isNullorEmpty(newCustodian) ? null : newCustodian);
-                needsUpdate = true;
-            }
-
-            // Update location code - handle both null and empty string (to allow clearing)
-            String newLocation = gtTransRecordDTO.getLocation();
-            String currentLocation = gtMaster.getLocationCode();
-            // Always update if value is present (including empty strings to allow clearing)
-            if (newLocation != null && !newLocation.equals(currentLocation)) {
-                // Convert empty string to null for database
-                gtMaster.setLocationCode(isNullorEmpty(newLocation) ? null : newLocation);
-                needsUpdate = true;
-            }
-
-            // Save the GT_MASTER record if any fields were updated
-            if (needsUpdate) {
-                gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
-                gtMaster.setWhoModified(userInfo.getLoginId());
-                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-            }
-        }
     }
 
     private String validateAssetRecordChanges(GtTransRecordDTO gtTransRecordDTO) {

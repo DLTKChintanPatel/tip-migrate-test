@@ -70,12 +70,12 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.smQAAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GRID_CONTAINER;
         this.smQAGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
         this.smQAAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME;
-        if (!this.domain.accessMap.tsQualitativeAnalysis7) {
+        if (!this.domain.accessMap.qic) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
-        } else if (this.domain.accessMap.tsQualitativeAnalysis7 == "E" && this.domain.accessMap.qic == "E") {
+        } else if (this.domain.accessMap.qic == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -166,7 +166,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRtsQualitativeAnalysis7?.accessType == "V") {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }

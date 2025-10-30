@@ -264,9 +264,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
-                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' },
-                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
-                { 'displayKey': 'CM Summary', 'displayValue': 'CM Summary' }
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
             ];
         }
 

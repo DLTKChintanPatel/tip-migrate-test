@@ -435,14 +435,12 @@ export class TipDxListHelper {
             return;
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
-        //Trim the configuration name before saving to avoid whitespace issues
-        let trimmedConfigName = this.selectedLayoutConfig.configName.trim();
         //Save the settings in database
-        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, trimmedConfigName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
+        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
             .subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {
-                    "configName":      trimmedConfigName,
+                    "configName":      this.selectedLayoutConfig.configName,
                     "gUserSettingsPk": result.gUserSettingsPk,
                     "isPublic":        this.selectedLayoutConfig.isPublic,
                     "ldata":           gridSetting,
@@ -464,7 +462,7 @@ export class TipDxListHelper {
                 if (!found) {
                     this.configList.push({
                         "value": this.selectedLayoutConfig.configPk,
-                        "text":  trimmedConfigName
+                        "text":  this.selectedLayoutConfig.configName
                     });
                 }
                 if (!found || confirm) {
