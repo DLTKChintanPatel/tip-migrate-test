@@ -43,7 +43,6 @@ import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 var inputElem = null;
 
 @Component({
@@ -1716,12 +1715,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             });
         }
         return new Promise<any>((resolve, reject) => {
-            let memoTextRequestDTO: MemoRequestDTO = {
+            let riMemoTextRequestDTO = {
                 "moduleType":   "IP",
+                "rStatus":      "A",
                 "mtsn":         mtsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ipInspectInspectService.getIpMemoText(memoTextRequestDTO).subscribe(data => {
+            this.ipInspectInspectService.getIpMemoText(riMemoTextRequestDTO).subscribe(data => {
                 if (data.message) {
                     reject(data.message);
                 } else {
