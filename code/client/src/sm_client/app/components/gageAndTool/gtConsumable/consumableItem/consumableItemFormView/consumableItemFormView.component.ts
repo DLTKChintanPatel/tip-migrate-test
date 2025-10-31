@@ -22,6 +22,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'consumable-item-form-view',
     templateUrl: './consumableItemFormView.html',
@@ -33,9 +34,10 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         TipAttachmentBarComponent,
-        ManufacturerFindFormComponent
+        ManufacturerFindFormComponent,
+        TipAttributeDirectivesModule
     ]
-    
+
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemFormViewService: ConsumableItemFormViewService;
@@ -110,7 +112,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     }
 
     canEdit() {
-        return !(Object.keys(this.record).length > 0 && this.domain.userData.active && !this.domain.isViewOnly());
+        return !(Object.keys(this.record).length > 0 && this.domain.queryData.active && !this.domain.isViewOnly());
     }
 
     setMemoAndAttachment() : void {

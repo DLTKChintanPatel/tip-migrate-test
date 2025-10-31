@@ -3155,6 +3155,80 @@ export const routes: Routes = [
         path: 'gtnotificationtemplate',
         loadComponent: () => import('./components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.component').then(m => m.GtNotificationTemplate)
       },
+
+      // Consumable Item
+      {
+        path: 'consumableitem',
+        loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableItem/consumableItem.component').then(m => m.ConsumableItem),
+        children: [
+          {
+            path: '',
+            redirectTo: 'consumableitemquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'consumableitemquery',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableItem/consumableItemQuery/consumableItemQuery.component').then(m => m.ConsumableItemQuery)
+          },
+          {
+            path: 'consumableitemlist',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableItem/consumableItemList/consumableItemList.component').then(m => m.ConsumableItemList)
+          },
+          {
+            path: 'consumableitemformview',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableItem/consumableItemFormView/consumableItemFormView.component').then(m => m.ConsumableItemFormView)
+          }
+        ]
+      },
+
+      // Consumable Inventory
+      {
+        path: 'consumableinventory',
+        loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableInventory/consumableInventory.component').then(m => m.ConsumableInventory),
+        children: [
+          {
+            path: '',
+            redirectTo: 'consumableinventoryquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'consumableinventoryquery',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableInventory/consumableInventoryQuery/consumableInventoryQuery.component').then(m => m.ConsumableInventoryQuery)
+          },
+          {
+            path: 'consumableinventorylist',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableInventory/consumableInventoryList/consumableInventoryList.component').then(m => m.ConsumableInventoryList)
+          },
+          {
+            path: 'consumableinventoryformview',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/consumableInventory/consumableInventoryFormView/consumableInventoryFormView.component').then(m => m.ConsumableInventoryFormView)
+          }
+        ]
+      },
+      // View Consumable Transactions
+      {
+        path: 'viewconsumabletransactions',
+        loadComponent: () => import('./components/gageAndTool/gtConsumable/viewConsumableTransactions/viewConsumableTransactions.component').then(m => m.ViewConsumableTransactions),
+        children: [
+          {
+            path: '',
+            redirectTo: 'viewconsumabletransactionsquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'viewconsumabletransactionsquery',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/viewConsumableTransactions/viewConsumableTransactionsQuery/viewConsumableTransactionsQuery.component').then(m => m.ViewConsumableTransactionsQuery)
+          },
+          {
+            path: 'viewconsumabletransactionslist',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/viewConsumableTransactions/viewConsumableTransactionsList/viewConsumableTransactionsList.component').then(m => m.ViewConsumableTransactionsList)
+          },
+          {
+            path: 'viewconsumabletransactionsformview',
+            loadComponent: () => import('./components/gageAndTool/gtConsumable/viewConsumableTransactions/viewConsumableTransactionsFormView/viewConsumableTransactionsFormView.component').then(m => m.ViewConsumableTransactionsFormView)
+          }
+        ]
+      },
       {
         path: 'logevents',
         loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)

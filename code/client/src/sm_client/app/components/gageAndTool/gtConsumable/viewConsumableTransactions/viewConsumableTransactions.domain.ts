@@ -23,7 +23,6 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
     originalGridData: (GtInventoryTrans) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +35,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmViewConsumableTransactions1150';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewconsumabletransactions", "VIEW_CONSUMABLE_TRANSACTIONS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/viewconsumabletransactions", "VIEW_CONSUMABLE_TRANSACTIONS");
         this.clear();
     }
 
@@ -50,10 +49,6 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
