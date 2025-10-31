@@ -4654,7 +4654,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen(): void {
         this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
-        this.loadedPn = this.ncRecord.ncPn;        
+        this.loadedPn = this.ncRecord.ncPn;
+        // Initialize original PO values to prevent false change detection on blur events
+        this.originalPONumber = this.ncRecord.ncPo;
+        this.originalPOLineNumber = this.ncRecord.ncLn;
+        this.originalReleaseNumber = this.ncRecord.releaseNum;
         this.populateCodes();
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
@@ -4857,6 +4861,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+            // Validate required fields before making API call
+            if (!this.userData?.businessUnit) {
+                return;
+            }
+
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
