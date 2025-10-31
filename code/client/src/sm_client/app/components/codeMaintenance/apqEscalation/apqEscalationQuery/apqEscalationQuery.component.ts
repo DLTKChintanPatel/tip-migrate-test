@@ -1,9 +1,8 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { ApqEscalationQueryService } from './apqEscalationQuery.service';
@@ -17,7 +16,6 @@ import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.mod
 import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -28,14 +26,13 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './apqEscalationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         TipDateFieldModule,
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
-  })
+})
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;

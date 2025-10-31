@@ -62,8 +62,10 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         TipAuditTrailComponent,
         ApqSubscriptionComponent,
-        TipAttachmentBarComponent
-    ],    
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        ApqStatusPresentationModalComponent
+    ]
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     nextTaskAfterApprovalGroupFindFormClickOk: string;
