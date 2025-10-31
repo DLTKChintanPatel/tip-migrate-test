@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 
-SET @filename = 's251031a'
+SET @filename = 'm251031a'
 EXEC @res = update_begin_step @filename, '10.20'
 
 IF @res = 1
