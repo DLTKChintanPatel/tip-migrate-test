@@ -33,6 +33,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     selectFirstRouteHistory: boolean;
     continueModelGen: any[];
     isBUOracleERPIntegrated: Promise<boolean>;
+    isBUOracleERPIntegratedValue: boolean = false;
     newRouteCode: any;
     newRouteCodeNumber: any;
     copyRoute: any;
@@ -79,6 +80,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.isBUOracleERPIntegrated.then(value => {
+            this.isBUOracleERPIntegratedValue = value;
+        });
 
         //var self = this;
         let stateParams = this.tipSharedService.uiRouter.globals.params;
