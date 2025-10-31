@@ -19,6 +19,7 @@ export interface GRouteCode extends DomainBase {
     hostMrpType?: string;
     hostOrganization?: string;
     hostLastImportDate?: string;
+    hostManaged?: string;
     routeType?: string;
     routeReleased?: string;
     routeNumber?: number;
