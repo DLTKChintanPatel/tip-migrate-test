@@ -68,7 +68,6 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     recordCreationInProcess: boolean;
     doCreateNew: boolean;
     queryData: GtCalCriteriaSpecificCalibrationRequestDTO;
-    userData: any;
     criteriaGridData: GtCalCriteriaExt[];
     selectedListRow: GtCalCriteriaExt;
     currentCritRecordIndex: number;
@@ -130,7 +129,6 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
 
     clearQuery(): void {
         this.queryData = {};
-        this.userData = {};
         this.query = {
             "critCode":          null,
             "skillLevel":        null,
@@ -144,23 +142,6 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
 
     clearQueryData(): void {
         this.queryData = {
-            "toolNum":               "",
-            "skillLevel":            "",
-            "classification":        "",
-            "critCode":              "",
-            "critDesc":              "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
-            "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
-            "appliesToPmSemiAnnual": undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
-            "active":                true,
-        };
-        this.userData = {
             "toolNum":               "",
             "skillLevel":            "",
             "classification":        "",

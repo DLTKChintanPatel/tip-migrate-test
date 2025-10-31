@@ -50,9 +50,14 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        FormsModule,
+        TipDateFieldModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent
     ]
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {

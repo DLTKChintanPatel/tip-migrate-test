@@ -17,7 +17,11 @@ import { Router } from '@angular/router';
     selector: 'common-calibration-list',
     templateUrl: './commonCalibrationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        GridComponent
+    ]
 })
 export class CommonCalibrationListComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridInfo: CodeMaintenanceGridInfo<GtCommCrit> = {};

@@ -21,7 +21,6 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     originalGridData: (GtMasterResponseDTO) [];
     newRecord: boolean;
     queryData: GtEscalationQueryData;
-    userData: GtEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtEscalation476';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.gtescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/gtescalation", "RESULT");
         this.dateFields = ['escCalibDate', 'escTransDate'];
         this.clear();
     }
@@ -153,7 +152,6 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {};
-        this.userData = {};
     }
 
 }
