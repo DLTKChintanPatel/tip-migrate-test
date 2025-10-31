@@ -236,6 +236,17 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         };
 
         gridConfig.onCellClick = (e) => {
+            // BUG 2065707 FIX: Select the row when any cell is clicked (white space or ellipsis)
+            // This ensures manual typing or find form updates save to the correct row
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.relationDataEdited == false) {
+                    this.stnCurrentSelectedRecord = e.data;
+                    this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
+                }
+                let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+                dataGrid.selectRows([this.stnCurrentSelectedRecord], false);
+            }
+
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
