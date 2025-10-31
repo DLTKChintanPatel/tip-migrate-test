@@ -20,21 +20,23 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-consumable-transactions-query',
 	templateUrl: './viewConsumableTransactionsQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
-    FormsModule,
-    CommonModule,
     GenericCodeMaintenanceQueryComponent,
     TipDateFieldComponent,
     WorkOrderFindFormComponent,
     ConsumableInventoryFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
   ],
     
   })
@@ -76,7 +78,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
-        this.domain.userData.workOrder = data.workOrder;
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     openConsumableInventoryFindForm() {
@@ -84,15 +86,15 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     consumableInventoryFindFormClickOk(data) {
-        this.domain.userData.itemNumber = data[0].itemNumber;
+        this.domain.queryData.itemNumber = data[0].itemNumber;
     }
 
     queryData(){
-        if (this.domain.userData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
+        if (this.domain.queryData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         let params : GtInventoryTransListRequestDTO= {
-            ...this.domain.userData,
+            ...this.domain.queryData,
             businessUnit: this.userData.businessUnit,
         };
         this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{

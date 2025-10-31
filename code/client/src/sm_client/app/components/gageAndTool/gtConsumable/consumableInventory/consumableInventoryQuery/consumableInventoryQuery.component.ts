@@ -17,20 +17,24 @@ import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'consumable-inventory-query',
 	templateUrl: './consumableInventoryQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
-    FormsModule,
     GenericCodeMaintenanceQueryComponent,
     ConsumableItemFindFormComponent,
     StockRoomLocFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
   ],
     
   })
@@ -71,7 +75,7 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     }
 
     consumableItemFindFormClickOK(data) {
-        this.domain.userData.itemNumber = data[0].itemNumber;
+        this.domain.queryData.itemNumber = data[0].itemNumber;
     }
 
     openStockRoomLocationFindForm() {
@@ -79,13 +83,13 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     }
 
     stockLocationFindFormClickOK(data) {
-        this.domain.userData.location = data[0].location;
+        this.domain.queryData.location = data[0].location;
     }
 
     queryData(){
         let params : GtInventoryListRequestDTO = {
-            ...this.domain.userData,
-            rStatus:      this.domain.userData.active ? "A" : "I",
+            ...this.domain.queryData,
+            rStatus:      this.domain.queryData.active ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
         this.consumableInventoryQueryService.getConsumableInventoryList(params).subscribe(data =>{

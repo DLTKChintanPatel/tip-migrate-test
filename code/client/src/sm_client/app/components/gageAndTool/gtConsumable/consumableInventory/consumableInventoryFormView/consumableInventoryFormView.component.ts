@@ -25,20 +25,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'consumable-inventory-form-view',
     templateUrl: './consumableInventoryFormView.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
-    FormsModule,
-    CommonModule,
     TipAttachmentBarComponent,
     ConsumableItemFindFormComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule
   ]
     
 })
@@ -206,7 +208,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     canEdit() {
-        return (Object.keys(this.record).length > 0 && this.domain.userData.active && !this.domain.isViewOnly());
+        return (Object.keys(this.record).length > 0 && this.domain.queryData.active && !this.domain.isViewOnly());
     }
 
     qtyOnHandChange() {
