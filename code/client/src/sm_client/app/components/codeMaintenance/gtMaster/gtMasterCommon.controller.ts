@@ -1366,23 +1366,4 @@ export class GtMasterCommonController extends BaseComponentController  {
             map(res => res.body)
         );
     }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("GT Master hasUnsavedChanges called - newRecord:", this.domain.newRecord, "recordEdited:", this.domain.recordEdited);
-        // Check if user is currently creating or updating a GT Master record
-        if (this.domain.newRecord || this.domain.recordEdited) {
-            $log.info("GT Master has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking GT Master records on confirmed exit");
-        // Unlock the current record if it exists and is locked in current session
-        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && this.domain.lockedToolNum) {
-            this.unlockGtMaster(this.domain.gtMaster.toolNum);
-        }
-    }
 }

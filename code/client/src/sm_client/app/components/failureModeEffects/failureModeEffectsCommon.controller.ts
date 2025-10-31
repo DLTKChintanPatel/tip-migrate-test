@@ -85,7 +85,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     onInit(): void {
         super.onInit();
-        this.activate();
         this.subscribeForRecordLockNotification();
     }
 
@@ -1269,24 +1268,5 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
-    }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("FME hasUnsavedChanges called - isFmeCreating:", this.domain.isFmeCreating, "isFmeUpdating:", this.domain.isFmeUpdating);
-
-        // Check if user is currently creating or updating a record
-        if (this.domain.isFmeCreating || this.domain.isFmeUpdating) {
-            $log.info("FME has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking FME records on confirmed exit");
-        if (this.domain.getFmeRecord()?.fmesn && this.domain.lockedSnInCurrentSession !== 0) {
-            this.unlockFme(this.domain.getFmeRecord().fmesn, true);
-        }
     }
 }

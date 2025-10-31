@@ -61,7 +61,6 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
-        this.activate();
         this.recordLockIsProcessing = false;
         this.subscribeForRecordLockNotification();
     }
@@ -1254,24 +1253,5 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 }
                 this.domain.dispatchEvent("RECORD_REFRESHED");
             });
-    }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("APQ hasUnsavedChanges called - isApqCreating:", this.domain.isApqCreating, "isApqUpdating:", this.domain.isApqUpdating);
-        // Check if user is currently creating or updating a record
-        if (this.domain.isApqCreating || this.domain.isApqUpdating) {
-            $log.info("APQ has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking APQ records on confirmed exit");
-        // Unlock the current record if it exists and is locked in current session
-        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
-            this.unlockApq(this.getRecordLockedInCurrentSession(), true);
-        }
     }
 }

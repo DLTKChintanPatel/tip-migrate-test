@@ -1911,25 +1911,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             }
         });
     }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("RI hasUnsavedChanges called - recordIsEdited:", this.domain.recordIsEdited, "isIdentificationTabEdited:", this.domain.isIdentificationTabEdited, "isResultsTabEdited:", this.domain.isResultsTabEdited);
-        // Check if user is currently creating or updating a RI record
-        if (this.domain.recordIsEdited || this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
-            $log.info("RI has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking RI records on confirmed exit");
-        // Unlock the current record if it exists and is locked in current session
-        if (this.domain.lockedSn && this.domain.lockedSn > 0) {
-            this.unlockRecord(this.domain.lockedSn, true);
-        }
-    }
 }
 
 

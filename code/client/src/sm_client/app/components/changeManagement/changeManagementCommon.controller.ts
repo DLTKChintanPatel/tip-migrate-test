@@ -74,7 +74,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
-        this.activate();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("cmsn")) {
             let cmsn = url.searchParams.get("cmsn");
@@ -1431,25 +1430,5 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
-    }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("CM hasUnsavedChanges called - isCmCreating:", this.domain.isCmCreating, "isCmUpdating:", this.domain.isCmUpdating);
-
-        // Check if user is currently creating or updating a CM record
-        if (this.domain.isCmCreating || this.domain.isCmUpdating) {
-            $log.info("CM has unsaved changes - creating/updating flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking CM records on confirmed exit");
-        // Unlock the current record if it exists
-        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
-            this.unlockCm(this.getRecordLockedInCurrentSession(), true);
-        }
     }
 }
