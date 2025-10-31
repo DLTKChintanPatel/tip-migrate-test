@@ -2239,29 +2239,6 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'apqtaskplantemplate',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqtaskplantemplatequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqtaskplantemplatequery',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
-          },
-          {
-            path: 'apqtaskplantemplatelist',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
-          },
-          {
-            path: 'apqtaskplantemplateformview',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
-          }
-        ]
-      },
-      {
         path: 'apqescalation',
         loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation),
         children: [
@@ -4450,30 +4427,6 @@ export const routes: Routes = [
           {
             path: 'changepriorityformview',
             loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityFormView/changePriorityFormView.component').then(m => m.ChangePriorityFormView)
-          }
-        ]
-      },
-
-      {
-        path: 'cmtaskplantemplate',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
-        children: [
-          {
-            path: '',
-            redirectTo: 'cmtaskplantemplatequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'cmtaskplantemplatequery',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
-          },
-          {
-            path: 'cmtaskplantemplatelist',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
-          },
-          {
-            path: 'cmtaskplantemplateformview',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
           }
         ]
       },
