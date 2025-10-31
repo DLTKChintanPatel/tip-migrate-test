@@ -1207,34 +1207,5 @@ export class DmProcessCommonController extends BaseComponentController {
     setScreenReadOnly() {
         this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("DM hasUnsavedChanges called - saveDataDisable:", this.domain.saveDataDisable);
-
-        // If save button is enabled, it means there are unsaved changes
-        if (!this.domain.saveDataDisable) {
-            $log.info("DM has unsaved changes - save button is enabled");
-            return true;
-        }
-
-        // Check if data has been modified by comparing with copy
-        if (this.domain.dmData && this.domain.copyDmData) {
-            const hasDataChanges = !lodash.isEqual(this.domain.dmData, this.domain.copyDmData);
-            $log.info("DM data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("DM form has unsaved changes detected via data comparison");
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking DM records on confirmed exit");
-        if (this.domain.dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {
-            this.unlockDocument(true);
-        }
-    }
 }
 

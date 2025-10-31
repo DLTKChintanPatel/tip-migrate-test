@@ -725,37 +725,4 @@ export class AuditProcessCommonController extends BaseComponentController {
              });
         });
     }
-
-    unlockAudit(cleanup?: boolean): void {
-        if (!this.domain.lockedByOther && this.domain.amRecord?.amsn) {
-            let params: RecordLockingRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       this.domain.amRecord.amsn,
-                "moduleCode":   "AM"
-            };
-            $log.info('Unlocking audit record - params:', params);
-            this.auditProcessService.unlockAudit(params, cleanup || false).subscribe();
-            this.domain.lockedSn = 0;
-        }
-    }
-
-    override hasUnsavedChanges(): boolean {
-        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged);
-
-        // Check if record has been modified
-        if (this.domain.recordChanged) {
-            $log.info("Audit has unsaved changes - recordChanged flag is true");
-            return true;
-        }
-
-        return false;
-    }
-
-    override unlockRecordsOnExit(): void {
-        $log.info("Unlocking Audit records on confirmed exit");
-        if (this.domain.amRecord?.amsn && this.domain.lockedSn !== 0) {
-            this.unlockAudit(true);
-        }
-    }
 }

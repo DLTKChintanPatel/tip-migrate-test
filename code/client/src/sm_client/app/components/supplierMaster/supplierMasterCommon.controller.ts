@@ -84,6 +84,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
         this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
         this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
+        this.domain.accessMap.tsQualitativeAnalysis7 = this.checkUserPermission("tsQualitativeAnalysis7");
         if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.domain.accessMap.qic = "V";
         } else {
@@ -149,6 +150,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
     checkUserPermission(module: string): string {
         let permName = "SR" + module;
         if (!this.userData.menuAccessMap[permName]) {
+            return "";
+        } else if (this.userData.menuAccessMap[permName].accessType == "N") {
             return "";
         } else if (this.userData.menuAccessMap[permName].accessType == "V") {
             return "V";

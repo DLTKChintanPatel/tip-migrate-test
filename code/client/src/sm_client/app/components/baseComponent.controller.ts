@@ -127,12 +127,6 @@ class BaseComponentController {
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
-
-            // Unlock records when page is actually unloading (user confirmed exit)
-            // This runs AFTER user confirms in the beforeunload dialog
-            $log.info("Unlocking records on confirmed page unload");
-            this.unlockRecordsOnExit();
-
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 if(environment.production) {
                     //this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -140,36 +134,11 @@ class BaseComponentController {
             }
         };
 
-        this.beforeunloadHandler = (event?: BeforeUnloadEvent) => {
+        this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
             if (this.angularDataService.deleteOnUnload) {
                 this.angularDataService.deleteFilesFromDirectory();
             }
-
-            // Check if there are unsaved changes
-            const hasUnsavedChanges = this.hasUnsavedChanges();
-            $log.info("hasUnsavedChanges check result:", hasUnsavedChanges);
-
-            if (hasUnsavedChanges) {
-                $log.info("Unsaved changes detected - showing confirmation dialog");
-
-                // NOTE: We do NOT unlock here because user might cancel the dialog
-                // Unlock will happen in unloadHandler when page actually unloads
-
-                // Show browser confirmation dialog
-                const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
-                    ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
-                    : "You have unsaved changes. Are you sure you want to exit?";
-
-                // Modern browsers ignore custom messages, but we set it anyway for older browsers
-                if (event) {
-                    event.preventDefault();
-                    event.returnValue = confirmationMessage;
-                }
-
-                return confirmationMessage;
-            }
-
             this.cleanup("tip:download");
         };
 
@@ -480,17 +449,6 @@ class BaseComponentController {
         $log.info("Saml Logout");
         window.localStorage.clear();
         window.location.replace("../saml/logout");
-    }
-
-    hasUnsavedChanges(): boolean {
-        // Base implementation returns false
-        // Child controllers should override this to check for unsaved changes
-        return false;
-    }
-
-    unlockRecordsOnExit(): void {
-        // Base implementation does nothing
-        // Child controllers should override this to unlock records
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
