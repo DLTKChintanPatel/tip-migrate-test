@@ -1923,7 +1923,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }).then(isValid => {
             if (isValid) {
                 this.domain.requireRiInspection = inspReq ? "T" : "F";
-                this.domain.riSetup?.dispRiNcBthHst != 'N' ? this.openRiNcHistoryModal() : this.openInitiationModal();               
+                if (this.domain.riSetup?.dispRiNcBthHst != 'N') {
+                    this.openRiNcHistoryModal();
+                } else {
+                    this.isInitiatingRI = true;
+                    this.openInitiationModal();
+                }               
             }
             // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
         }).catch(error => {
