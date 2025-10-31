@@ -91,7 +91,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.cleanUpForPreviousRecord();
         this.domain.selectedApqListRow = record;
         this.setOriginalCurrentApqRecord();
-        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(record);
+        // Uses findIndex with property comparison instead of indexOf because the record parameter may be a cloned object
+        this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(r => r.apqsn === record.apqsn);
         this.domain.setApqData({});
         if (changeSelectedRow) {
             changeSelectedRow(false);
