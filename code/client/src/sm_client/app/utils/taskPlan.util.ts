@@ -58,6 +58,7 @@ export default class TaskPlanUtil {
     }
 
     static onReorderTask(
+        this: any,
         module: string,
         taskPlanGridDataName: string,
         taskPlanGridName: string,
@@ -71,11 +72,16 @@ export default class TaskPlanUtil {
         const draggingRowKey = this[taskPlanGridDataName][draggingIndex];
         const targetRowKey = this[taskPlanGridDataName][targetIndex];
         if (TaskPlanUtil.draggingAllowed(module, this[taskPlanGridDataName], draggingIndex, targetIndex)) {
-            let moveTo = lodash.cloneDeep(targetRowKey);
-            this[taskPlanGridDataName][draggingIndex].taskSequence =
-                moveTo.taskSequence;
+            // Remove task from original position and insert at new position
             this[taskPlanGridDataName].splice(draggingIndex, 1);
             this[taskPlanGridDataName].splice(targetIndex, 0, draggingRowKey);
+
+            // Resequence all tasks to ensure sequential numbering (1, 2, 3, ...)
+            for (let i = 0; i < this[taskPlanGridDataName].length; i++) {
+                this[taskPlanGridDataName][i].taskSequence = i + 1;
+            }
+
+            this.isRowUpdated = true;
             this[taskPlanGridName].getGridInstance().refresh();
             this[taskPlanGridName].getGridInstance().repaint();
         }
