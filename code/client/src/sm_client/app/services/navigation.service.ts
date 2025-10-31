@@ -833,7 +833,13 @@ export class NavigationService {
     'app.configurationinterface.options': '/app/configurationinterface/options',
     'app.configurationinterface.overwritesettings': '/app/configurationinterface/overwritesettings',
     'app.configurationinterface.schedule': '/app/configurationinterface/schedule',
-    
+
+    // Commoncalibration module
+    'app.commoncalibration': '/app/commoncalibration',
+    'app.commoncalibration.commoncalibrationdetail': '/app/commoncalibration/commoncalibrationdetail',
+    'app.commoncalibration.commoncalibrationlist': '/app/commoncalibration/commoncalibrationlist',
+    'app.commoncalibration.commoncalibrationquery': '/app/commoncalibration/commoncalibrationquery',
+
     // Consumableinventory module
     'app.consumableinventory': '/app/consumableinventory',
     'app.consumableinventory.consumableinventoryformview': '/app/consumableinventory/consumableinventoryformview',
@@ -1042,7 +1048,13 @@ export class NavigationService {
     'app.gtcheckouttransaction.outtocustomer': '/app/gtcheckouttransaction/outtocustomer',
     'app.gtcheckouttransaction.outtosupplier': '/app/gtcheckouttransaction/outtosupplier',
     'app.gtcheckouttransaction.outtotransfer': '/app/gtcheckouttransaction/outtotransfer',
-    
+
+    // Gtescalation module
+    'app.gtescalation': '/app/gtescalation',
+    'app.gtescalation.gtescalationquery': '/app/gtescalation/gtescalationquery',
+    'app.gtescalation.gtescalationlist': '/app/gtescalation/gtescalationlist',
+    'app.gtescalation.formview': '/app/gtescalation/formview',
+
     // Gtnotificationtemplate module
     'app.gtnotificationtemplate': '/app/gtnotificationtemplate',
     

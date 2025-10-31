@@ -1652,6 +1652,29 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'gtescalation',
+        loadComponent: () => import('./components/codeMaintenance/gtEscalation/gtEscalation.component').then(m => m.GtEscalation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'gtescalationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'gtescalationquery',
+            loadComponent: () => import('./components/codeMaintenance/gtEscalation/gtEscalationQuery/gtEscalationQuery.component').then(m => m.GtEscalationQuery)
+          },
+          {
+            path: 'gtescalationlist',
+            loadComponent: () => import('./components/codeMaintenance/gtEscalation/gtEscalationList/gtEscalationList.component').then(m => m.GtEscalationList)
+          },
+          {
+            path: 'gtescalationformview',
+            loadComponent: () => import('./components/codeMaintenance/gtEscalation/gtEscalationFormView/gtEscalationFormView.component').then(m => m.GtEscalationFormView)
+          }
+        ]
+      },
+      {
         path: 'codemaintenance',
         loadComponent: () => import('./components/codeMaintenance/codeMaintenance.component').then(m => m.CodeMaintenanceComponent),
         children: [
@@ -3230,6 +3253,44 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'commoncalibration',
+        loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibration.component').then(m => m.CommonCalibrationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'commoncalibrationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'commoncalibrationquery',
+            loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibrationQuery/commonCalibrationQuery.component').then(m => m.CommonCalibrationQueryComponent)
+          },
+          {
+            path: 'commoncalibrationlist',
+            loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibrationList/commonCalibrationList.component').then(m => m.CommonCalibrationListComponent)
+          },
+          {
+            path: 'commoncalibrationdetail',
+            loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibrationDetail/commonCalibrationDetail.component').then(m => m.CommonCalibrationDetailComponent)
+          }
+        ]
+      },
+      {
+        path: 'defaultcalibration',
+        loadComponent: () => import('./components/codeMaintenance/defaultcalibration/defaultcalibration.component').then(m => m.DefaultCalibration),
+        children: [
+          {
+            path: '',
+            redirectTo: 'defaultcalibrationdetail',
+            pathMatch: 'full'
+          },
+          {
+            path: 'defaultcalibrationdetail',
+            loadComponent: () => import('./components/codeMaintenance/defaultcalibration/defaultcalibrationDetail/defaultcalibrationDetail.component').then(m => m.DefaultCalibrationDetail)
+          }
+        ]
+      },
+      {
         path: 'logevents',
         loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
       },
@@ -3257,6 +3318,52 @@ export const routes: Routes = [
           {
             path: 'processtocommoncriteria',
             loadComponent: () => import('./components/processToCommonRelation/processToCommonCriteria/processToCommonCriteria.component').then(m => m.ProcessToCommonCriteria)
+          }
+        ]
+      },
+      {
+        path: 'proceduretocommonrelation',
+        loadComponent: () => import('./components/codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.component').then(m => m.ProcedureToCommonRelation),
+        children: [
+          {
+            path: '',
+            redirectTo: 'proceduretocommonrelationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'proceduretocommonrelationquery',
+            loadComponent: () => import('./components/codeMaintenance/procedureToCommonRelation/procedureToCommonRelationQuery/procedureToCommonRelationQuery.component').then(m => m.ProcedureToCommonRelationQuery)
+          },
+          {
+            path: 'proceduretocommonrelationlist',
+            loadComponent: () => import('./components/codeMaintenance/procedureToCommonRelation/procedureToCommonRelationList/procedureToCommonRelationList.component').then(m => m.ProcedureToCommonRelationList)
+          },
+          {
+            path: 'proceduretocommonrelationformview',
+            loadComponent: () => import('./components/codeMaintenance/procedureToCommonRelation/procedureToCommonRelationFormView/procedureToCommonRelationFormView.component').then(m => m.ProcedureToCommonRelationFormView)
+          }
+        ]
+      },
+      {
+        path: 'programtonotificationrelation',
+        loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelation.component').then(m => m.ProgramToNotificationRelationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'programtonotificationrelationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'programtonotificationrelationquery',
+            loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationQuery/programToNotificationRelationQuery.component').then(m => m.ProgramToNotificationRelationQueryComponent)
+          },
+          {
+            path: 'programtonotificationrelationlist',
+            loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationList/programToNotificationRelationList.component').then(m => m.ProgramToNotificationRelationListComponent)
+          },
+          {
+            path: 'programtonotificationrelationformview',
+            loadComponent: () => import('./components/codeMaintenance/programToNotificationRelation/programToNotificationRelationFormView/programToNotificationRelationFormView.component').then(m => m.ProgramToNotificationRelationFormViewComponent)
           }
         ]
       },
@@ -3366,6 +3473,29 @@ export const routes: Routes = [
           {
             path: 'specificcriteriausage',
             loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component').then(m => m.SpecificCriteriaUsage)
+          }
+        ]
+      },
+      {
+        path: 'specificcalibration',
+        loadComponent: () => import('./components/codeMaintenance/specificCalibration/specificCalibration.component').then(m => m.SpecificCalibrationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'specificcalibrationquery',
+            pathMatch: 'full'
+          },
+          {
+            path: 'specificcalibrationquery',
+            loadComponent: () => import('./components/codeMaintenance/specificCalibration/specificCalibrationQuery/specificCalibrationQuery.component').then(m => m.SpecificCalibrationQueryComponent)
+          },
+          {
+            path: 'specificcalibrationlist',
+            loadComponent: () => import('./components/codeMaintenance/specificCalibration/specificCalibrationList/specificCalibrationList.component').then(m => m.SpecificCalibrationListComponent)
+          },
+          {
+            path: 'specificcalibrationdetail',
+            loadComponent: () => import('./components/codeMaintenance/specificCalibration/specificCalibrationDetail/specificCalibrationDetail.component').then(m => m.SpecificCalibrationDetailComponent)
           }
         ]
       },

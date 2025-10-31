@@ -41,6 +41,9 @@ import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { SpecificCalibrationDetailService } from './specificCalibrationDetail.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ValidateNumber } from "src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive";
 
 @Component({
     selector: 'specific-calibration-detail',
@@ -49,9 +52,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxHtmlEditorModule,        GridComponent,
+        DxHtmlEditorModule,
+        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        ValidateNumber
     ],})
 
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

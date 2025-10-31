@@ -20,6 +20,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'specific-calibration-query',
     templateUrl: './specificCalibrationQuery.html',
@@ -32,7 +33,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceQueryComponent,
     SkillLevelFindFormComponent,
     ToolTypeFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
   ]
 })
 
@@ -76,7 +78,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
             if(this.domain.assetNumberFindFormOpenedFrom == "query") {
                 let response: AssetNumberFindFormResponseType = event.payload.response;
                 if (lodash.size(response.selectedRows) > 0) {
-                    this.domain.userData.toolNum = response.selectedRows[0].toolNum;
+                    this.domain.queryData.toolNum = response.selectedRows[0].toolNum;
                 }
             }
         });
@@ -94,25 +96,25 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
 
     queryOk(): void {
         this.domain.toolNum = "";
-        this.domain.queryActiveRecords = this.domain.userData.active;
-        this.domain.userData = this.domain.userData ? this.domain.userData : {};
+        this.domain.queryActiveRecords = this.domain.queryData.active;
+        this.domain.queryData = this.domain.queryData ? this.domain.queryData : {};
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "businessUnit":          this.userData.businessUnit,
-            "toolNum":               this.domain.userData.toolNum,
-            "skillLevel":            this.domain.userData.skillLevel,
-            "classification":        this.domain.userData.classification,
-            "critCode":              this.domain.userData.critCode,
-            "critDesc":              this.domain.userData.critDesc,
-            "newArticle":            this.domain.userData.newArticle,
-            "calArticle":            this.domain.userData.calArticle,
-            "appliesToPmNewArticle": this.domain.userData.appliesToPmNewArticle,
-            "appliesToPmQuarterly":  this.domain.userData.appliesToPmQuarterly,
-            "appliesToPmUses":       this.domain.userData.appliesToPmUses,
-            "appliesToPmWeekly":     this.domain.userData.appliesToPmWeekly,
-            "appliesToPmSemiAnnual": this.domain.userData.appliesToPmSemiAnnual,
-            "appliesToPmMonthly":    this.domain.userData.appliesToPmMonthly,
-            "appliesToPmAnnual":     this.domain.userData.appliesToPmAnnual,
-            "active":                this.domain.userData.active
+            "toolNum":               this.domain.queryData.toolNum,
+            "skillLevel":            this.domain.queryData.skillLevel,
+            "classification":        this.domain.queryData.classification,
+            "critCode":              this.domain.queryData.critCode,
+            "critDesc":              this.domain.queryData.critDesc,
+            "newArticle":            this.domain.queryData.newArticle,
+            "calArticle":            this.domain.queryData.calArticle,
+            "appliesToPmNewArticle": this.domain.queryData.appliesToPmNewArticle,
+            "appliesToPmQuarterly":  this.domain.queryData.appliesToPmQuarterly,
+            "appliesToPmUses":       this.domain.queryData.appliesToPmUses,
+            "appliesToPmWeekly":     this.domain.queryData.appliesToPmWeekly,
+            "appliesToPmSemiAnnual": this.domain.queryData.appliesToPmSemiAnnual,
+            "appliesToPmMonthly":    this.domain.queryData.appliesToPmMonthly,
+            "appliesToPmAnnual":     this.domain.queryData.appliesToPmAnnual,
+            "active":                this.domain.queryData.active
         };
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
@@ -128,7 +130,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                this.router.navigate([this.convertStateToRoute('app.specificcalibration.specificcalibrationlist')]);
+                this.navigate(['/app/specificcalibration/specificcalibrationlist']);
             }
         });
     }
@@ -142,7 +144,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     skillLevelFindFormGridClickOK(rowData: SkillLevelFindFormEvent): void {
         hideModal('#skillLevelQuery');
         if(!lodash.isEmpty(rowData) && !lodash.isEmpty(rowData[0])) {
-            this.domain.userData.skillLevel = rowData[0].skillLevel;
+            this.domain.queryData.skillLevel = rowData[0].skillLevel;
         }
         
     }

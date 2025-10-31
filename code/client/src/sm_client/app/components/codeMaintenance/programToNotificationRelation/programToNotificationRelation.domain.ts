@@ -27,7 +27,6 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     tabInfoList: TabInfo[];
     newRecord: boolean;
     queryData: ProgramCodeListRequestDTO;
-    userData: ProgramCodeListRequestDTO;
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -37,7 +36,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmGtProgramToLogin476';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtonotificationrelation", "PROGRAMME_TO_NOTIFICATION_GROUP_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/programtonotificationrelation", "PROGRAMME_TO_NOTIFICATION_GROUP_RELATION");
         this.clear();
     }
 
@@ -155,10 +154,6 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
 
     clearQueryData(){
         this.queryData = {
-            programCode:   '',
-            programDesc:   ''
-        };
-        this.userData = {
             programCode:   '',
             programDesc:   ''
         };
