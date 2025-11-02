@@ -295,7 +295,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let superCustomizeColumns = gridConfig['customizeColumns'];
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": this.purchasingDetailService.canEditAndIsActivePO,
         };
         gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
