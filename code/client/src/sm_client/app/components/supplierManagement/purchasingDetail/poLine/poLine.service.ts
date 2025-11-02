@@ -44,6 +44,7 @@ export class PoLineService {
                 "caption":   lang.CLAUSE_ID,
                 "cellTemplate": "clauseIdViewTemplate",
                 "editCellTemplate": "clauseIdEditTemplate",
+                "allowEditing": purchasingDetailService.canEditAndIsActivePO,
             },
             {
                 "alignment": 'center',
