@@ -107,6 +107,11 @@
                 "glob": "**/*",
                 "input": "src/sm_client/app/components/common/delaAssistant/lib",
                 "output": "dela/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/sm_client/images/icons/dela_icons",
+                "output": "dela/heroicons/"
               }
             ],
             "styles": [
@@ -222,6 +227,11 @@
                   "glob": "**/*",
                   "input": "src/sm_client/app/components/common/delaAssistant/lib",
                   "output": "dela/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/sm_client/images/icons/dela_icons",
+                  "output": "dela/heroicons/"
                 }
               ]
             }

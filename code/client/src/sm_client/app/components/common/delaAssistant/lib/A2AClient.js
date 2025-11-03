@@ -28,6 +28,7 @@ var A2AClient = class {
     try {
       const response = await fetch(agentCardUrl, {
         headers: { Accept: "application/json" },
+        credentials: 'include',  // TIP Integration: Send session cookies
       });
       if (!response.ok) {
         throw new Error(
@@ -61,6 +62,7 @@ var A2AClient = class {
       const agentCardUrl = `${specificAgentBaseUrl}/.well-known/agent.json`;
       const response = await fetch(agentCardUrl, {
         headers: { Accept: "application/json" },
+        credentials: 'include',  // TIP Integration: Send session cookies
       });
       if (!response.ok) {
         throw new Error(

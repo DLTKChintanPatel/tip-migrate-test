@@ -14,7 +14,7 @@ import $log from 'hlog';
  * - Provides authentication bridge between TIP and Dela
  * - Isolated component - no impact on existing TIP functionality
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 @Component({
