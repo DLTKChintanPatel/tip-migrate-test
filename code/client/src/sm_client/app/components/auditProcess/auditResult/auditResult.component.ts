@@ -231,7 +231,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
-        this.params = this.domain.getAuditIdentificationParams();
+        this.params = this.domain.getAuditIdentificationParams() ?? {};
         if (!this.domain.isAuditReadOnly) {
             this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
@@ -275,7 +275,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_CHANGED', () => {
-            this.params = this.domain.getAuditIdentificationParams();
+            this.params = this.domain.getAuditIdentificationParams() ?? {};
             delete this.selRowKey;
             delete this.selRowData;
             this.loadCriteria(this.params);
@@ -347,7 +347,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
+            this.adminUiDrawer?.handleAdminUIPaneOpenClose("parentId", false);
         }
 
     }
