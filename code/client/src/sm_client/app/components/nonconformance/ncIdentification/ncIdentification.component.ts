@@ -3088,6 +3088,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         // angular.element('#warningMessNcIdent').modal('show');
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
+
+                        // Clear PO and Receiver fields before populating Work Order data
+                        // This prevents fields from the previous ID type from persisting
+                        this.clearPORelatedFields();
+                        this.clearReceiverRelatedFields();
+
                         this.workOrder = workOrder;
                         this.ncRecord.ncLotQty = null;
                         this.stepQty = workOrder.orderQty;
@@ -4851,6 +4857,37 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateSupplierAndSiteCodeField();
     }
 
+    /**
+     * Clears PO-specific fields when switching to Work Order or Receiver (manually entered)
+     * This ensures that PO data doesn't persist when user switches to a different ID type
+     */
+    clearPORelatedFields(): void {
+        this.ncRecord.ncPo = "";
+        this.ncRecord.ncLn = null;
+        this.ncRecord.releaseNum = null;
+        this.oldPoNumber = null;
+        this.isPoValid = false;
+    }
+
+    /**
+     * Clears Work Order-specific fields when switching to PO or Receiver
+     * This ensures that Work Order data doesn't persist when user switches to a different ID type
+     */
+    clearWorkOrderRelatedFields(): void {
+        this.ncRecord.workOrder = "";
+        this.oldWorkOrder = null;
+        this.workOrder = null;
+        this.stepQty = null;
+    }
+
+    /**
+     * Clears Receiver-specific fields when switching to PO or Work Order
+     */
+    clearReceiverRelatedFields(): void {
+        this.ncRecord.ncRecNum = "";
+        this.loadedRecNum = null;
+    }
+
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -4906,6 +4943,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     poValidationSuccess(data: PartNumberResponseDTO): void {
+        // Clear Work Order and Receiver fields before populating PO data
+        // This prevents fields from the previous ID type from persisting
+        this.clearWorkOrderRelatedFields();
+        this.clearReceiverRelatedFields();
+
         // this.isSaveDisable = false;
         this.oldPoNumber = data.poNumber;
         this.setNcPn(data.partNumber);
@@ -5761,6 +5803,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     receiverFindFormGridClickOK(row: ReceiverFindFormEvent): void {
         let selectedRow = row[0];
         if (!this.addNewReceiversFlag) {
+            // Clear Work Order fields before populating Receiver data
+            // Note: Do NOT clear PO fields as Receiver can have an associated PO
+            this.clearWorkOrderRelatedFields();
+
             this.ncRecord.ncRecNum = selectedRow.receiverNum;
             this.ncRecord.ncLotQty = selectedRow.lotQty;
             this.setNcPn(selectedRow.partNumber);
@@ -5811,6 +5857,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if(data.receiverList && data.receiverList.length > 0) {
                     let receiverData = data.receiverList[0];
+
+                    // Clear Work Order fields before populating Receiver data
+                    // Note: Do NOT clear PO fields as Receiver can have an associated PO
+                    this.clearWorkOrderRelatedFields();
+
                     this.ncRecord.ncRecNum = receiverData.receiverNum;
                     this.ncRecord.ncLotQty = receiverData.lotQty;
                     this.setNcPn(receiverData.partNumber);
