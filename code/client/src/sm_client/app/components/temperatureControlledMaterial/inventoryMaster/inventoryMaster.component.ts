@@ -1451,9 +1451,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
         gridConfig.onSelectionChanged = (e) => {
             // Clear newLifeLimitExpDate from ALL rows when selection changes
             if (this.domain.inventoryMasterListGridData) {
@@ -1671,7 +1668,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshValues(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1733,7 +1730,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshDateOfInvManRecShi(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {

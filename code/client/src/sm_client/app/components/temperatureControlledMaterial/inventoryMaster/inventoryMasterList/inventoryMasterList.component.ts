@@ -549,7 +549,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         });
 
         // Open the modal directly since both components reference the same modal (JMW-0001.01)
-        showModal('#inventoryMassUpdateModal');
+        //showModal('#inventoryMassUpdateModal');
 
         this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
 		this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].manufactureDate);
