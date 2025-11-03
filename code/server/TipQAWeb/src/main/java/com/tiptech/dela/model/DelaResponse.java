@@ -10,7 +10,7 @@ import java.util.List;
  * Contains the generated answer, document citations, and metadata about
  * the response generation process.
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 public class DelaResponse implements Serializable {

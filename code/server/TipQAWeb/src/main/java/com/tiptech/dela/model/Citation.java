@@ -8,7 +8,7 @@ import java.io.Serializable;
  * Contains metadata about the source document including DMSN,
  * title, and link to the TIP document viewer.
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 public class Citation implements Serializable {
