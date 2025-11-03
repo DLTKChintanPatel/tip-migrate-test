@@ -6,7 +6,7 @@ package com.tiptech.dela.config;
  * This class holds runtime configuration values loaded from dela.properties.
  * In traditional Spring, this is populated via XML property injection.
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 public class DelaConfiguration {
@@ -281,5 +281,157 @@ public class DelaConfiguration {
 
     public void setSecurityPermissionCheckEnabled(Boolean securityPermissionCheckEnabled) {
         this.securityPermissionCheckEnabled = securityPermissionCheckEnabled;
+    }
+
+    // DGPT Configuration Fields (Deltek GPT Shared Service)
+    private String dgptAuthEndpoint;
+    private String dgptCompletionEndpoint;
+    private String dgptEmbeddingsEndpoint;
+    private String dgptCapabilitiesEndpoint;
+    private String dgptSystemBearerToken;
+    private Integer dgptJwtCacheDurationMinutes = 55;
+    private String dgptPreferredCompletionModel = "gpt4o-mini";
+    private String dgptPreferredEmbeddingModel = "text-embedding-3-large";
+    private Integer dgptMaxRetries = 3;
+    private Integer dgptRetryDelayMs = 2000;
+    private Integer dgptRequestTimeoutSeconds = 120;
+
+    // Redis Configuration (for DGPT JWT caching)
+    private String redisHost = "localhost";
+    private Integer redisPort = 6379;
+    private String redisPassword;
+    private Integer redisDatabase = 0;
+    private Integer redisConnectionTimeout = 2000;
+
+    // DGPT Getters and Setters
+
+    public String getDgptAuthEndpoint() {
+        return dgptAuthEndpoint;
+    }
+
+    public void setDgptAuthEndpoint(String dgptAuthEndpoint) {
+        this.dgptAuthEndpoint = dgptAuthEndpoint;
+    }
+
+    public String getDgptCompletionEndpoint() {
+        return dgptCompletionEndpoint;
+    }
+
+    public void setDgptCompletionEndpoint(String dgptCompletionEndpoint) {
+        this.dgptCompletionEndpoint = dgptCompletionEndpoint;
+    }
+
+    public String getDgptEmbeddingsEndpoint() {
+        return dgptEmbeddingsEndpoint;
+    }
+
+    public void setDgptEmbeddingsEndpoint(String dgptEmbeddingsEndpoint) {
+        this.dgptEmbeddingsEndpoint = dgptEmbeddingsEndpoint;
+    }
+
+    public String getDgptCapabilitiesEndpoint() {
+        return dgptCapabilitiesEndpoint;
+    }
+
+    public void setDgptCapabilitiesEndpoint(String dgptCapabilitiesEndpoint) {
+        this.dgptCapabilitiesEndpoint = dgptCapabilitiesEndpoint;
+    }
+
+    public String getDgptSystemBearerToken() {
+        return dgptSystemBearerToken;
+    }
+
+    public void setDgptSystemBearerToken(String dgptSystemBearerToken) {
+        this.dgptSystemBearerToken = dgptSystemBearerToken;
+    }
+
+    public Integer getDgptJwtCacheDurationMinutes() {
+        return dgptJwtCacheDurationMinutes;
+    }
+
+    public void setDgptJwtCacheDurationMinutes(Integer dgptJwtCacheDurationMinutes) {
+        this.dgptJwtCacheDurationMinutes = dgptJwtCacheDurationMinutes;
+    }
+
+    public String getDgptPreferredCompletionModel() {
+        return dgptPreferredCompletionModel;
+    }
+
+    public void setDgptPreferredCompletionModel(String dgptPreferredCompletionModel) {
+        this.dgptPreferredCompletionModel = dgptPreferredCompletionModel;
+    }
+
+    public String getDgptPreferredEmbeddingModel() {
+        return dgptPreferredEmbeddingModel;
+    }
+
+    public void setDgptPreferredEmbeddingModel(String dgptPreferredEmbeddingModel) {
+        this.dgptPreferredEmbeddingModel = dgptPreferredEmbeddingModel;
+    }
+
+    public Integer getDgptMaxRetries() {
+        return dgptMaxRetries;
+    }
+
+    public void setDgptMaxRetries(Integer dgptMaxRetries) {
+        this.dgptMaxRetries = dgptMaxRetries;
+    }
+
+    public Integer getDgptRetryDelayMs() {
+        return dgptRetryDelayMs;
+    }
+
+    public void setDgptRetryDelayMs(Integer dgptRetryDelayMs) {
+        this.dgptRetryDelayMs = dgptRetryDelayMs;
+    }
+
+    public Integer getDgptRequestTimeoutSeconds() {
+        return dgptRequestTimeoutSeconds;
+    }
+
+    public void setDgptRequestTimeoutSeconds(Integer dgptRequestTimeoutSeconds) {
+        this.dgptRequestTimeoutSeconds = dgptRequestTimeoutSeconds;
+    }
+
+    // Redis Getters and Setters
+
+    public String getRedisHost() {
+        return redisHost;
+    }
+
+    public void setRedisHost(String redisHost) {
+        this.redisHost = redisHost;
+    }
+
+    public Integer getRedisPort() {
+        return redisPort;
+    }
+
+    public void setRedisPort(Integer redisPort) {
+        this.redisPort = redisPort;
+    }
+
+    public String getRedisPassword() {
+        return redisPassword;
+    }
+
+    public void setRedisPassword(String redisPassword) {
+        this.redisPassword = redisPassword;
+    }
+
+    public Integer getRedisDatabase() {
+        return redisDatabase;
+    }
+
+    public void setRedisDatabase(Integer redisDatabase) {
+        this.redisDatabase = redisDatabase;
+    }
+
+    public Integer getRedisConnectionTimeout() {
+        return redisConnectionTimeout;
+    }
+
+    public void setRedisConnectionTimeout(Integer redisConnectionTimeout) {
+        this.redisConnectionTimeout = redisConnectionTimeout;
     }
 }

@@ -10,7 +10,7 @@ import java.util.Map;
  * It captures the user's business unit, department, and access permissions
  * from the TIP UserInfo service.
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 public class DelaUserContext implements Serializable {
@@ -19,21 +19,20 @@ public class DelaUserContext implements Serializable {
 
     private String loginId;
     private String businessUnit;
-    private String deptNumber;
+    private String deptResp;  // TIP uses deptResp, not deptNumber
     private Map<String, Object> menuAccessMap;
     private String firstName;
     private String lastName;
-    private String email;
 
     // Constructors
 
     public DelaUserContext() {
     }
 
-    public DelaUserContext(String loginId, String businessUnit, String deptNumber, Map<String, Object> menuAccessMap) {
+    public DelaUserContext(String loginId, String businessUnit, String deptResp, Map<String, Object> menuAccessMap) {
         this.loginId = loginId;
         this.businessUnit = businessUnit;
-        this.deptNumber = deptNumber;
+        this.deptResp = deptResp;
         this.menuAccessMap = menuAccessMap;
     }
 
@@ -46,11 +45,10 @@ public class DelaUserContext implements Serializable {
     public static class Builder {
         private String loginId;
         private String businessUnit;
-        private String deptNumber;
+        private String deptResp;  // TIP uses deptResp
         private Map<String, Object> menuAccessMap;
         private String firstName;
         private String lastName;
-        private String email;
 
         public Builder loginId(String loginId) {
             this.loginId = loginId;
@@ -62,8 +60,8 @@ public class DelaUserContext implements Serializable {
             return this;
         }
 
-        public Builder deptNumber(String deptNumber) {
-            this.deptNumber = deptNumber;
+        public Builder deptResp(String deptResp) {
+            this.deptResp = deptResp;
             return this;
         }
 
@@ -82,20 +80,14 @@ public class DelaUserContext implements Serializable {
             return this;
         }
 
-        public Builder email(String email) {
-            this.email = email;
-            return this;
-        }
-
         public DelaUserContext build() {
             DelaUserContext context = new DelaUserContext();
             context.loginId = this.loginId;
             context.businessUnit = this.businessUnit;
-            context.deptNumber = this.deptNumber;
+            context.deptResp = this.deptResp;
             context.menuAccessMap = this.menuAccessMap;
             context.firstName = this.firstName;
             context.lastName = this.lastName;
-            context.email = this.email;
             return context;
         }
     }
@@ -118,12 +110,12 @@ public class DelaUserContext implements Serializable {
         this.businessUnit = businessUnit;
     }
 
-    public String getDeptNumber() {
-        return deptNumber;
+    public String getDeptResp() {
+        return deptResp;
     }
 
-    public void setDeptNumber(String deptNumber) {
-        this.deptNumber = deptNumber;
+    public void setDeptResp(String deptResp) {
+        this.deptResp = deptResp;
     }
 
     public Map<String, Object> getMenuAccessMap() {
@@ -150,13 +142,6 @@ public class DelaUserContext implements Serializable {
         this.lastName = lastName;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     /**
      * Check if user has access to Dela based on menu permissions
@@ -172,10 +157,9 @@ public class DelaUserContext implements Serializable {
         return "DelaUserContext{" +
                 "loginId='" + loginId + '\'' +
                 ", businessUnit='" + businessUnit + '\'' +
-                ", deptNumber='" + deptNumber + '\'' +
+                ", deptResp='" + deptResp + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", email='" + email + '\'' +
                 '}';
     }
 }

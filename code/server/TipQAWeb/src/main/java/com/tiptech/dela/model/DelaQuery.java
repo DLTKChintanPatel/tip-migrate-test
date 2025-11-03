@@ -8,7 +8,7 @@ import java.io.Serializable;
  * This class encapsulates the user's question along with session context
  * for processing through the RAG pipeline.
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 public class DelaQuery implements Serializable {

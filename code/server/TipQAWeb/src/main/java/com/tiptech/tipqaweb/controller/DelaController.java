@@ -1,23 +1,30 @@
 // LINT_TAG AUTO_GENERATED
 package com.tiptech.tipqaweb.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.PrintWriter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -33,7 +40,7 @@ import java.util.Map;
  * - GET /sm/dela/.well-known/agent.json - Returns the Agent Card configuration
  * - POST /sm/dela - Handles JSON-RPC 2.0 requests (message/send, message/stream, etc.)
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 @RestController
@@ -110,7 +117,7 @@ public class DelaController {
      * @param response HTTP servlet response
      * @return JSON-RPC 2.0 response
      */
-    @RequestMapping(value = "/sm/dela", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
+    @RequestMapping(value = {"/sm/dela", "/sm/dela/**"}, method = RequestMethod.POST, produces = {MediaType.APPLICATION_JSON_VALUE, "text/event-stream"})
     public ResponseEntity<?> handleDelaRequest(
             @RequestBody Map<String, Object> requestBody,
             HttpServletRequest request,
@@ -135,7 +142,7 @@ public class DelaController {
 
             logger.info("Dela JSON-RPC request - Method: {}, User: {}, Session: {}",
                     method, userInfo.getLoginId(), request.getSession().getId());
-            logger.debug("Request params: {}", params);
+            logger.info("Request params: {}", params);
 
             // Route to appropriate handler based on method
             switch (method) {
@@ -143,7 +150,9 @@ public class DelaController {
                     return handleMessageSend(params, id, request);
 
                 case "message/stream":
-                    return handleMessageStream(params, id, request, response);
+                    // Special handling for SSE streaming - returns void
+                    handleMessageStream(params, id, request, response);
+                    return null; // Response already written
 
                 case "tasks/get":
                     return handleTaskGet(params, id, request);
@@ -180,20 +189,20 @@ public class DelaController {
     private ResponseEntity<?> handleMessageSend(Object params, Object id, HttpServletRequest request) {
         try {
             // TODO: Implement actual AI service integration
-            // For now, return a mock response
+            // For now, return a mock response following A2A protocol format
 
+            // Create content object (must be an object with type and text fields)
+            Map<String, Object> content = new HashMap<>();
+            content.put("type", "text");
+            content.put("text", "Hello! I'm Dela, your AI assistant integrated with TIP. I'm currently in development mode. " +
+                    "The backend is working correctly! How can I help you with your quality assurance tasks today?");
+
+            // Create the message result according to A2A protocol
             Map<String, Object> result = new HashMap<>();
-            result.put("type", "message");
+            result.put("role", "assistant");
+            result.put("content", content);
 
-            Map<String, Object> message = new HashMap<>();
-            message.put("id", "msg_" + System.currentTimeMillis());
-            message.put("role", "assistant");
-            message.put("content", "Hello! I'm Dela, your AI assistant. I'm currently in development mode. How can I help you today?");
-            message.put("timestamp", System.currentTimeMillis());
-
-            result.put("message", message);
-
-            logger.info("Returning mock response for message/send");
+            logger.info("Returning mock response for message/send to user: {}", userInfo.getLoginId());
 
             return ResponseEntity.ok(createSuccessResponse(result, id));
 
@@ -206,17 +215,91 @@ public class DelaController {
     /**
      * Handle message/stream JSON-RPC method
      * Streams responses back using Server-Sent Events (SSE)
+     * Note: This method writes directly to the response and returns void
      */
-    private ResponseEntity<?> handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
+    private void handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
         try {
-            // TODO: Implement SSE streaming
-            // For now, return an error indicating streaming is not yet implemented
-            logger.warn("message/stream called but streaming is not yet implemented");
-            return ResponseEntity.ok(createErrorResponse(-32601, "Streaming not yet implemented", id));
+            logger.info("message/stream called for user: {}, implementing SSE streaming", userInfo.getLoginId());
+
+            // Set SSE headers
+            response.setContentType("text/event-stream");
+            response.setCharacterEncoding("UTF-8");
+            response.setHeader("Cache-Control", "no-cache");
+            response.setHeader("Connection", "keep-alive");
+            response.setHeader("X-Accel-Buffering", "no"); // Disable nginx buffering if applicable
+            response.setStatus(HttpServletResponse.SC_OK);
+
+            // Get the writer
+            PrintWriter writer = response.getWriter();
+
+            // TODO: Integrate with actual Dela AI service using DGPTService
+            // Extract user message and implement RAG pipeline here
+            String responseText = "Hello! I'm Dela, your AI assistant integrated with TIP. " +
+                    "I'm currently in development mode. How can I help you with your quality assurance tasks today?";
+
+            // Create message parts for A2A status-update protocol
+            Map<String, Object> textPart = new HashMap<>();
+            textPart.put("kind", "text");
+            textPart.put("text", responseText);
+
+            java.util.List<Map<String, Object>> parts = new java.util.ArrayList<>();
+            parts.add(textPart);
+
+            // Create message object
+            Map<String, Object> message = new HashMap<>();
+            message.put("messageId", java.util.UUID.randomUUID().toString());
+            message.put("role", "assistant");
+            message.put("parts", parts);
+
+            // Create status object
+            Map<String, Object> status = new HashMap<>();
+            status.put("state", "completed");
+            status.put("message", message);
+
+            // Create the result according to A2A protocol for status-update
+            Map<String, Object> result = new HashMap<>();
+            result.put("kind", "status-update");
+            result.put("status", status);
+            result.put("final", true);
+
+            // Create the full JSON-RPC response
+            Map<String, Object> jsonRpcResponse = createSuccessResponse(result, id);
+
+            // Convert to JSON and send as SSE event
+            ObjectMapper mapper = new ObjectMapper();
+            String jsonData = mapper.writeValueAsString(jsonRpcResponse);
+
+            logger.debug("SSE Response JSON: {}", jsonData);
+
+            // Write SSE formatted data
+            // Format: "data: <json>\n\n" where \n\n signals end of event
+            String sseData = "data: " + jsonData + "\n\n";
+            writer.write(sseData);
+            writer.flush();
+
+            logger.info("SSE stream sent successfully to user: {} (length: {} bytes)",
+                    userInfo.getLoginId(), sseData.length());
+
+            // Close the writer to signal end of stream
+            writer.close();
 
         } catch (Exception e) {
             logger.error("Error in handleMessageStream", e);
-            return ResponseEntity.ok(createErrorResponse(-32603, "Error setting up stream: " + e.getMessage(), id));
+            try {
+                // If we haven't written to response yet, send error
+                if (!response.isCommitted()) {
+                    response.setContentType("application/json");
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    PrintWriter writer = response.getWriter();
+                    ObjectMapper mapper = new ObjectMapper();
+                    String errorJson = mapper.writeValueAsString(createErrorResponse(-32603, "Error setting up stream: " + e.getMessage(), id));
+                    writer.write(errorJson);
+                    writer.flush();
+                    writer.close();
+                }
+            } catch (Exception ex) {
+                logger.error("Error sending error response", ex);
+            }
         }
     }
 
