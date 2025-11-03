@@ -381,7 +381,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.activate();  
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
+            this.adminUiDrawer?.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
         }
         if(!isNullOrUndefined(this.params) && !isNullOrUndefined(this.params.auditApproved) && this.params.auditApproved === 'T') {
             setTimeout(() => {
