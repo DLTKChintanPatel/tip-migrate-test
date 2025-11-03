@@ -30,7 +30,7 @@ import { DelaAssistantComponent } from './delaAssistant.component';
  * Then use the component in your templates:
  * <dela-assistant></dela-assistant>
  *
- * @author TIP Development Team
+ * @author Ramesh
  * @version 1.0.0
  */
 @NgModule({

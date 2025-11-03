@@ -394,7 +394,7 @@ export class Assistant extends HTMLElement {
 
   onopen(event) {
     const message =
-      "Hi! I'm Dela! I can help you with anything in TIP, just ask."
+      "Hi! I'm Dela! I can help you with any questions related to DM Document content, just ask."
         .split(" ")
         .reverse();
 
