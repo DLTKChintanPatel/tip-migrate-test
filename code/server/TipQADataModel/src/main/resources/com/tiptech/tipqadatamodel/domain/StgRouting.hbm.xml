@@ -142,6 +142,18 @@
                 <comment>The standard time that it takes to perform this routing operation</comment>
             </column>
         </property>
+        
+        <property name="startDate" type="timestamp">
+            <column name="START_DATE" length="8">
+                <comment>Operation step start date from host ERP</comment>
+            </column>
+        </property>
+        
+        <property name="endDate" type="timestamp">
+            <column name="END_DATE" length="8">
+                <comment>Operation step end end date from host ERP (NULL = permanent)</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
