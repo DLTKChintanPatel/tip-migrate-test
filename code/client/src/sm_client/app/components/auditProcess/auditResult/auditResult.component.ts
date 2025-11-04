@@ -3289,6 +3289,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     setAuditInEditModeWhenUnapproved(){
+        // Check if audit is completed and user doesn't have permission to edit completed audits
+        if (this.domain.amRecord && this.domain.amRecord.auditStatus == "C" &&
+            (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F')) {
+            this.setAuditReadOnlyWhenApproved();
+            return;
+        }
         this.gridCanEdit = true;
         this.domain.isAuditReadOnly = false;
         this.auditorsRemarksAttachSettings.isViewOnly = false;
