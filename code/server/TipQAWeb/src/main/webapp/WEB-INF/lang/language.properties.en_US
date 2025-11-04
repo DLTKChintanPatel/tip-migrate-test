@@ -12412,3 +12412,4 @@ EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_WARNING = Warning: Lot Code: %1% PN: %2
 DATE_EXTENDED_MUST_BE_GREATER_THAN_DATE_SKILL_EXPIRES=Date Extended must be greater than Date Skill Expires.
 PRIMARY_SECONDARY=Primary/Secondary
 QUALITATIVE_ANALYSIS=Qualitative Analysis
+UNSAVED_CHANGES_EXIT_WARNING=You have unsaved changes. Are you sure you want to exit?
