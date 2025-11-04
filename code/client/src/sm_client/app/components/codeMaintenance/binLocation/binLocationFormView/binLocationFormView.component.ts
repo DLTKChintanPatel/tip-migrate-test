@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BinLocationFormViewService } from './binLocationFormView.service';
@@ -8,7 +8,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
@@ -24,9 +23,7 @@ import * as lodash from 'lodash';
         FormsModule
     ]
 })
-
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
-
     binLocationFormViewService: BinLocationFormViewService;
     domain: BinLocationDomain;
     record: GBinLocationCodes;
@@ -122,7 +119,6 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
         this.binLocationFormViewService.saveUpdateBinLocation( params )
             .subscribe( data => {
-                // $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);   

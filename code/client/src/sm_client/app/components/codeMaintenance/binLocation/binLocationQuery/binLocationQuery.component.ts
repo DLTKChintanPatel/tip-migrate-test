@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 
@@ -23,9 +22,7 @@ import { Router } from '@angular/router';
         FormsModule
     ]
 })
-
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
-   
     binLocationQueryService: BinLocationQueryService;
     domain: BinLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -51,24 +48,21 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.domain.active = true;
-        this.domain.userData.usingChildren = false;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "binLocationCode":     this.domain.userData.binLocationCode,
-            "binLocationCodeDesc": this.domain.userData.binLocationCodeDesc,
+            "binLocationCode":     this.domain.queryData.binLocationCode,
+            "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
             "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.binLocationQueryService.getBinLocationList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'binLocationList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {

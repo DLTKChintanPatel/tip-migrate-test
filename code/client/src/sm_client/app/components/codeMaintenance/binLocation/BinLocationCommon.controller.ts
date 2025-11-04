@@ -1,6 +1,5 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -9,7 +8,6 @@ import BaseComponentController from '../../baseComponent.controller';
 import { BinLocationDomain } from './binLocation.domain'
 
 export class BinLocationCommonController extends BaseComponentController {
-
     domain: BinLocationDomain
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService, router: Router) {
@@ -69,15 +67,15 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/binlocation/binlocationlist']);
+        this.navigate(['/app/codemaintenance/binlocation/binlocationlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/binlocation/binlocationquery']);
+        this.navigate(['/app/codemaintenance/binlocation/binlocationquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
+        this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
     }
 
 }
