@@ -452,14 +452,15 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 valid = false;
                 break;
             }
-            if (!valid) {
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                if (this.relationNewRecord) {
-                    this.setParamOnError();
-                } else {
-                    this.multiSelectFormViewFindForm = false;
-                    this.updatedDmTaskPlanTemplateRelationGridData = [];
-                }
+        }
+
+        if (!valid) {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            if (this.relationNewRecord) {
+                this.setParamOnError();
+            } else {
+                this.multiSelectFormViewFindForm = false;
+                this.updatedDmTaskPlanTemplateRelationGridData = [];
             }
         }
         return {
