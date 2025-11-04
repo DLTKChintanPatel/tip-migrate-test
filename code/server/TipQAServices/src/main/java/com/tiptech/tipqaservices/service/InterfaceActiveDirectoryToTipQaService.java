@@ -183,7 +183,6 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         String lastRanDateZuluStr = convertDateIntoZuluDateFormat(lastRanDate);
         return activeDirectoryContext.search(
                 query()
-                        .base("cn=users")
                         .where("objectclass").is("person").and("givenName").isPresent()
                         .and("whenChanged").gte(lastRanDateZuluStr)
                         .and("whenChanged").not().is(lastRanDateZuluStr)

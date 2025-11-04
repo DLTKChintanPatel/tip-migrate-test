@@ -3291,11 +3291,20 @@ public class DMDocumentDAO extends BaseDAO {
         if (("T").equals(doc.getAlwReleaseSecdOnly()) && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
             dmReleased.setDmrsn(doc.getDmrsnSecondary());
             dmReleased.setFilename(doc.getFilenameSecondary());
+            // Get repository for secondary document to get correct documentStoredAs
+            dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsnSecondary());
+        } else {
+            logger.info("CONDITION NOT MET - Using primary repository");
         }
+
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
+        } else {
+           logger.info("dmRepo is NULL - documentStoredAs not set");
         }
-        logger.info("Release Doc:" + dmReleased.toString());
+        logger.info("=== About to save DmReleased: dmsn=" + dmReleased.getDmsn() +
+                    ", dmrsn=" + dmReleased.getDmrsn() +
+                    ", documentStoredAs=" + dmReleased.getDocumentStoredAs() + " ===");
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {

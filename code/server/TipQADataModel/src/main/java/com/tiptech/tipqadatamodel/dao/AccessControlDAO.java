@@ -3237,8 +3237,11 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
     public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.GE,"expireDate", expireDate));
         List<GMotd> response =  queryList(GMotd.class, conditions);
+        // Filter to include records where expireDate is null OR expireDate >= current date
+        // Also exclude records without valid memo text (motdMtsn is null or 0)
+        response.removeIf(motd -> (motd.getExpireDate() != null && motd.getExpireDate().before(expireDate))
+                || motd.getMotdMtsn() == null || motd.getMotdMtsn() == 0);
         return response;
     }
 

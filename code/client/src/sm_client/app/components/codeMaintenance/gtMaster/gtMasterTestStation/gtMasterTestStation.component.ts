@@ -465,6 +465,17 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onCellClick = (e) => {
+            // BUG 2065707 FIX: Select the row when any cell is clicked (white space or ellipsis)
+            // This ensures manual typing or find form updates save to the correct row
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.relationDataEdited == false) {
+                    this.currentTestStationSelectedRecord = e.data;
+                    this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
+                }
+                let dataGrid = this.testStationListGridComponent.getGridInstance();
+                dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
+            }
+
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("subToolNum", "allowEditing", false);
@@ -566,6 +577,13 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.multiSelectProgramFindForm = false;
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
+                // BUG 2065707 FIX: Select the row that the ellipsis was clicked for
+                // This ensures that when the user updates the sub tool number via the find form,
+                // the save operation will save the correct row's data
+                this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[index];
+                this.masterTestStationRecordIndex = index;
+                datagrid.selectRows([this.currentTestStationSelectedRecord], false);
+
                 datagrid.byKey(key).then(data => {
                     setTimeout(() => {
                         this.assetNumberFindForm.loadComponent().then(component => {
