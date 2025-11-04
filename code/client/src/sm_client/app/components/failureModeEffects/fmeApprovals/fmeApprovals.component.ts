@@ -9,7 +9,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from '../failureModeEffects.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -33,6 +33,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 interface FmeApprovalData extends FmeData {
     recordAlreadyLocked?: boolean;
@@ -48,7 +49,12 @@ interface FmeApprovalData extends FmeData {
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceDirective,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        DxTextBoxModule,
+        TipAttachmentBarComponent
     ]
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

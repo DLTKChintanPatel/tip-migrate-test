@@ -8,14 +8,18 @@ import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
-
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-escalation',
     templateUrl: './fmeEscalation.html' ,
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
     ]
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
