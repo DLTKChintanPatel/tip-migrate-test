@@ -14,8 +14,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_table_count NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  v_column_count NUMBER;
 BEGIN
   filename := 'o251031b';
   res := update_begin_step(filename, '10.20');
@@ -64,40 +63,52 @@ BEGIN
     -- =====================================================
 
     -- Add START_DATE to G_ROUTE_OPERATION_STEPS (NOT NULL with DEFAULT)
-    BEGIN
+    SELECT COUNT(*) INTO v_column_count
+    FROM user_tab_columns
+    WHERE table_name = 'G_ROUTE_OPERATION_STEPS' AND column_name = 'START_DATE';
+
+    IF v_column_count = 0 THEN
       EXECUTE IMMEDIATE 'ALTER TABLE G_ROUTE_OPERATION_STEPS ADD START_DATE DATE DEFAULT SYSDATE NOT NULL';
       dbms_output.put_line('Added column: G_ROUTE_OPERATION_STEPS.START_DATE');
-    EXCEPTION
-      WHEN column_exists THEN
-        dbms_output.put_line('Column G_ROUTE_OPERATION_STEPS.START_DATE already exists, skipping...');
-    END;
+    ELSE
+      dbms_output.put_line('Column G_ROUTE_OPERATION_STEPS.START_DATE already exists, skipping...');
+    END IF;
 
     -- Add END_DATE to G_ROUTE_OPERATION_STEPS (NULL allowed)
-    BEGIN
+    SELECT COUNT(*) INTO v_column_count
+    FROM user_tab_columns
+    WHERE table_name = 'G_ROUTE_OPERATION_STEPS' AND column_name = 'END_DATE';
+
+    IF v_column_count = 0 THEN
       EXECUTE IMMEDIATE 'ALTER TABLE G_ROUTE_OPERATION_STEPS ADD END_DATE DATE NULL';
       dbms_output.put_line('Added column: G_ROUTE_OPERATION_STEPS.END_DATE');
-    EXCEPTION
-      WHEN column_exists THEN
-        dbms_output.put_line('Column G_ROUTE_OPERATION_STEPS.END_DATE already exists, skipping...');
-    END;
+    ELSE
+      dbms_output.put_line('Column G_ROUTE_OPERATION_STEPS.END_DATE already exists, skipping...');
+    END IF;
 
     -- Add START_DATE to STG_ROUTE_CODE (NULL allowed for staging)
-    BEGIN
+    SELECT COUNT(*) INTO v_column_count
+    FROM user_tab_columns
+    WHERE table_name = 'STG_ROUTE_CODE' AND column_name = 'START_DATE';
+
+    IF v_column_count = 0 THEN
       EXECUTE IMMEDIATE 'ALTER TABLE STG_ROUTE_CODE ADD START_DATE DATE NULL';
       dbms_output.put_line('Added column: STG_ROUTE_CODE.START_DATE');
-    EXCEPTION
-      WHEN column_exists THEN
-        dbms_output.put_line('Column STG_ROUTE_CODE.START_DATE already exists, skipping...');
-    END;
+    ELSE
+      dbms_output.put_line('Column STG_ROUTE_CODE.START_DATE already exists, skipping...');
+    END IF;
 
     -- Add END_DATE to STG_ROUTE_CODE (NULL allowed for staging)
-    BEGIN
+    SELECT COUNT(*) INTO v_column_count
+    FROM user_tab_columns
+    WHERE table_name = 'STG_ROUTE_CODE' AND column_name = 'END_DATE';
+
+    IF v_column_count = 0 THEN
       EXECUTE IMMEDIATE 'ALTER TABLE STG_ROUTE_CODE ADD END_DATE DATE NULL';
       dbms_output.put_line('Added column: STG_ROUTE_CODE.END_DATE');
-    EXCEPTION
-      WHEN column_exists THEN
-        dbms_output.put_line('Column STG_ROUTE_CODE.END_DATE already exists, skipping...');
-    END;
+    ELSE
+      dbms_output.put_line('Column STG_ROUTE_CODE.END_DATE already exists, skipping...');
+    END IF;
 
     dbms_output.put_line('Successfully added date effectiveness columns to G_ROUTE_OPERATION_STEPS and STG_ROUTE_CODE tables');
 
