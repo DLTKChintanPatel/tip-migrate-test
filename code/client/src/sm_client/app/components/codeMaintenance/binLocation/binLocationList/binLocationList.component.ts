@@ -1,6 +1,6 @@
 'use strict';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
-import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {  Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -9,7 +9,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
@@ -45,12 +44,9 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
-
         this.binLocationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_CONTAINER;
         this.binLocationListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.BIN_LOCATION_LIST_GRID_GENERIC_NAME;
-
         this.binLocationListGridData = [];
-        
         this.domain.createMapSource();
     }
 
@@ -114,7 +110,6 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.binLocationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -131,7 +126,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.binlocation.binlocationformview')]);
+                    this.navigate([this.convertStateToRoute('app.codemaintenance.binlocation.binlocationformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

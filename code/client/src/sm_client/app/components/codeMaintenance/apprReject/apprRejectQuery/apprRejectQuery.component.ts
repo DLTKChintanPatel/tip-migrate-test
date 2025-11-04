@@ -1,15 +1,13 @@
 'use strict';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {  ApprRejectQueryService } from './apprRejectQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
@@ -30,12 +28,13 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super('apprRejectQuery', angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
+    constructor(apprRejectQueryService:  ApprRejectQueryService, apprRejectDomain: ApprRejectDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectQuery', navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectQueryService = apprRejectQueryService;
         this.domain = apprRejectDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
             // TODO: Fix hlog usage - $log.info( 'recordChanged' );
@@ -51,34 +50,31 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        // this.domain.userData = {};
-        // this.domain.userData.usingChildren = false;
+        // this.domain.queryData = {};
+        // this.domain.queryData.usingChildren = false;
         this.domain.active = true;
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false
         };
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "apprRejectQuery": {
-                "apprRejectReason": this.domain.userData.apprRejectReason,
-                "apprRejectDesc":   this.domain.userData.apprRejectDesc,
-                "appliesToCa":      this.domain.userData.appliesToCa,
-                "appliesToCh":      this.domain.userData.appliesToCh,
-                "appliesToDm":      this.domain.userData.appliesToDm,
-                "appliesToNc":      this.domain.userData.appliesToNc 
+                "apprRejectReason": this.domain.queryData.apprRejectReason,
+                "apprRejectDesc":   this.domain.queryData.apprRejectDesc,
+                "appliesToCa":      this.domain.queryData.appliesToCa,
+                "appliesToCh":      this.domain.queryData.appliesToCh,
+                "appliesToDm":      this.domain.queryData.appliesToDm,
+                "appliesToNc":      this.domain.queryData.appliesToNc 
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
         this.apprRejectQueryService.getApprRejectList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'apprRejectList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -92,7 +88,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
 
     convertBooleanQueryDataToString(params, booleanFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] = this.domain.userData[dataField] != null ?  (this.domain.userData[dataField] ? 'T' : 'F') : null;
+            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
         });
     }
 

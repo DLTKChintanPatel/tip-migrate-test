@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ActionFormViewService } from './actionFormView.service';
@@ -10,13 +10,16 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+
 @Component({
     selector: 'action-form-view',
     templateUrl: './actionFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;
@@ -31,15 +34,14 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(actionFormViewService: ActionFormViewService, angularDataService: AngularDataService,
-        actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("actionFormView", angularDataService, navigationService, actionDomain, tipSharedService, router);
+    constructor(actionFormViewService: ActionFormViewService, actionDomain: ActionDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+        super("actionFormView", tipSharedService.angularDataService, navigationService, actionDomain, tipSharedService, router);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 
