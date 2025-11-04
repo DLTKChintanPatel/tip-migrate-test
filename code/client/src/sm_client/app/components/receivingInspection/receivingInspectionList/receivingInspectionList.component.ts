@@ -245,7 +245,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                                      params.completedSourceInspection;
 
             if (!hasStatusSelected) {
-                this.messageDialogBoxService.show("You must select Inspection Status before continuing.", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].SELECT_INSPECTION_STATUS_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
