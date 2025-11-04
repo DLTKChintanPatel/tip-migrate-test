@@ -74,7 +74,6 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         this.loadInspectionLevelList();
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            // TODO: Fix hlog usage - $log.info( "inspectionLevelList tip:logout" );
             self.removeOrAddListeners( false );
             var doLogout = self.cleanup( "tip:logout" );
             if (lodash.isUndefined( doLogout ) ) {
@@ -122,13 +121,11 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.inspectionLevelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -153,7 +150,6 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
                     self.isFilteredOrSorted = filter || sortOptions;
                     self.domain.mapSource.load()
                         .done(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
@@ -215,4 +211,4 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
             this.loadData();
         });
     }
-}// Missing CommonModule export
+}

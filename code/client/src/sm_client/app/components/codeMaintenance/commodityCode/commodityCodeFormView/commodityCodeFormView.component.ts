@@ -93,7 +93,6 @@ export class CommodityCodeFormView extends BaseComponentController implements On
 
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);

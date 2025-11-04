@@ -1,8 +1,6 @@
 import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
@@ -18,7 +16,7 @@ export class InspectionLevelToLotQtyCommonController extends BaseComponentContro
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([this.convertStateToRoute(tab.url)]);
         }
     }
 }

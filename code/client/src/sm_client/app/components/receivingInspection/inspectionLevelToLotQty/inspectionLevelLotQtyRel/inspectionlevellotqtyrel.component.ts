@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -138,13 +138,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -168,7 +166,6 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                     self.isFilteredOrSorted = filter || sortOptions;
                     self.mapSource.load()
                         .done(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelLotQtyRelGridData = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.currentSelectedRecord);
@@ -227,11 +224,9 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow') {
                 if (e.dataField == "codeLetter") {
                     e.editorOptions.onValueChanged = function (args) {
-                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         e.row.data.codeLetter = args.value;
                         self.domain.relationDataEdited = true;
                     };
@@ -239,7 +234,6 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 }
                 if (e.dataField == "lotSize") {
                     e.editorOptions.onValueChanged = function (args) {
-                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if(args.value > 9999999999) {
                             return;
                         }
