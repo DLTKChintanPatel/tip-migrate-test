@@ -716,7 +716,7 @@ public class DMDocumentService {
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll(
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
-        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(),
                 req.getDmsn());
@@ -737,6 +737,11 @@ public class DMDocumentService {
                 //setting parent record for tree view with parentId of 0(top node)
                 DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
                 BeanUtils.copyProperties(parentTree, upperLevel);
+                // Get documentStoredAs from DM_RELEASED table
+                DmReleased dmReleased = dmDocumentDAO.getDmReleased(upperLevel.getBusinessUnit(), upperLevel.getDmsn(), upperLevel.getDocRev());
+                if (dmReleased != null) {
+                    parentTree.setDocumentStoredAs(dmReleased.getDocumentStoredAs());
+                }
                 parentTree.setKeyId(upperLevel.getDmDocumentHistPk());
                 parentTree.setParentId(0L);
                 tempTree.add(parentTree);
@@ -768,6 +773,7 @@ public class DMDocumentService {
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
                 if ( upperLevel != null ) {
                     BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setDocumentStoredAs(lowerList1.getDocumentStoredAs());
                     tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
@@ -1910,15 +1916,20 @@ public class DMDocumentService {
                             dmDocument.getBusinessUnit());
                     for(DmChildDocsResponseDTO child : childDocs) {
                         if(child.getOwnedByParent().equals("T")){
-                            DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
+                            List<DmAppr> childApprList = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
                                     child.getChildDocRev(), businessUnits);
-                            if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
-                                childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                                childAppr.setApprovalStatus(req.getApprovalStatus());
-                                if(req.getApprovalStatus()!= null){
-                                    childAppr.setDatetimeAppr(currentDateTime);
+                            if(childApprList != null && !childApprList.isEmpty()) {
+                                // Find records with empty/null approval status and update them
+                                for(DmAppr childAppr : childApprList) {
+                                    if(isNullorEmpty(childAppr.getApprovalStatus())) {
+                                        childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                        childAppr.setApprovalStatus(req.getApprovalStatus());
+                                        if(req.getApprovalStatus()!= null){
+                                            childAppr.setDatetimeAppr(currentDateTime);
+                                        }
+                                        dmApprDAO.saveOrUpdate(childAppr);
+                                    }
                                 }
-                                dmApprDAO.saveOrUpdate(childAppr);
                             }
                         }
                     }
@@ -2126,9 +2137,9 @@ public class DMDocumentService {
                     boolean sendEmailAllowed = false;
                     Long numberOfAvailableRows = -1L * (long) approvalList.size();
                     for(DmAppr tempGrp : approvalList){
-                        DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
+                        List<DmAppr> existApprList = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
-                        if(isNull(existAppr)){
+                        if(existApprList == null || existApprList.isEmpty()){
                             if(!numberOfAvailableRows.equals(0L)) {
                                 tempGrp.setAsmntOrder(numberOfAvailableRows);
                                 numberOfAvailableRows = numberOfAvailableRows + 1L;
@@ -2141,7 +2152,7 @@ public class DMDocumentService {
                            }
                            sendEmailAllowed = true;
                         }
-                          
+
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(dmDocument.getDmsn(), Arrays.asList(dmDocument.getBusinessUnit()));
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group

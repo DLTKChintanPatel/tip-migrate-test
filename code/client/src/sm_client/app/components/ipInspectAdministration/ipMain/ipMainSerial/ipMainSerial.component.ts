@@ -238,12 +238,25 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         gridConfig.onSelectionChanged = (e) => {
             if (e.selectedRowsData.length > 0) {
                 e.component.saveEditData();
-                this.selectedRowIndex =  e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                this.selectedRowIndex =  e.component.getRowIndexByKey(e.selectedRowKeys[0]);
                 this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (e.rowIndex >= 0) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+            }
+        };
+        gridConfig.onKeyDown = (e) => {
+            if (e.event.key === 'ArrowDown' || e.event.key === 'ArrowUp') {
+                setTimeout(() => {
+                    const focusedRowIndex = e.component.option('focusedRowIndex');
+                    if (focusedRowIndex !== undefined && focusedRowIndex >= 0) {
+                        e.component.selectRowsByIndexes([focusedRowIndex]);
+                    }
+                }, 0);
+            }
         };
         return gridConfig;
     }

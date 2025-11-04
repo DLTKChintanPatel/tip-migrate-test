@@ -87,23 +87,25 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     ngAfterViewInit(): void{
          this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.routingListGenericName,
   this.dataGrid.getGridInstance());
-          if(this.vari){
-              this.gridConfig = this.getRoutingListGridConfig();
-             // this.setupGrid();
-          }else{
-              this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                  this.vari = this.tipSharedService.angularDataService.returnLanguage();
+
+          // Wait for ERP integration flag to be resolved before setting up grid
+          this.mdRoutingComponent.isBUOracleERPIntegrated.then(() => {
+              if(this.vari){
                   this.gridConfig = this.getRoutingListGridConfig();
-                 // this.setupGrid();
-              });
-          }
-           this.setupGrid();
+              }else{
+                  this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                      this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                      this.gridConfig = this.getRoutingListGridConfig();
+                  });
+              }
+              this.setupGrid();
+          });
     }
 
     getRoutingListGridConfig(): TipGridConfig<RoutingListRequestDTO> {
           let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
           //this.firstLoad = true;
-          gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.vari[0]);
+          gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.vari[0], this.mdRoutingComponent.isBUOracleERPIntegratedValue);
           gridConfig.columnAutoWidth = true;
           gridConfig.wordWrapEnabled = true;
     
@@ -194,10 +196,10 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           this.customStore = this.dataGrid.setupCustomStoreForQuery("grouteCodePk", params, (params) => this.performRoutingListQuery(params));
       }
 
-      
+
       performTaskAfterQuery() {
           let dataGrid = this.dataGrid.getGridInstance();
-          let columns = this.mdRoutingListService.getListGridColumns(this.vari[0]);
+          let columns = this.mdRoutingListService.getListGridColumns(this.vari[0], this.mdRoutingComponent.isBUOracleERPIntegratedValue);
           let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
           additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
           return additionalColumns;
@@ -221,111 +223,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                 "totalCount": 0
             });
         });
-    }
-
-    getListGridColumns(lang : Map<string, string>, isBUOracleERPIntegrated) {
-        let columns: Array<TipGridColumn> = [
-            {
-                "alignment": 'center',
-                "dataField": 'routeCode',
-                "caption":   lang["ROUTE_CODE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeDesc',
-                "caption":   lang["DESCRIPTION"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang["ROUTING_REVISION"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeNumber',
-                "caption":   lang["ROUTING_NUMBER"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeType',
-                "caption":   lang["ROUTING_TYPE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'alternate',
-                "caption":   lang["ALTERNATE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'hostOrganization',
-                "caption":   lang['HOST_ORG']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routingSequenceId',
-                "caption":   lang["ROUTE_SEQ_ID"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'origRouteCode',
-                "caption":   lang["ORIGINAL_ROUTE_CODE"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'supersedePrev',
-                "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType":  'date',
-                "format":    'MM/dd/yyyy hh:mm',
-                "caption":   lang["DATE_REVISED"]
-            },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'workCenter',
-            //     "caption":   lang.WORK_CENTER
-            // },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'workCenterDesc',
-            //     "caption":   lang.WORK_CENTER_DESCRIPTION
-            // },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'planNumber',
-                "caption":   lang["PLAN_NUMBER"]
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'planRevision',
-                "caption":   lang["PLAN_REVISION"]
-            }
-        ];
-        if (!isBUOracleERPIntegrated) {
-            columns.push({
-                "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang["ROUTING_RELEASED"]
-            });
-        }
-        return columns;
     }
 
 }

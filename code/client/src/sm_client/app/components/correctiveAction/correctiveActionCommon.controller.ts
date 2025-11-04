@@ -297,7 +297,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     saveAndCleanup(request: any, cleanup: boolean): void {
+        this.caDataWasSaved();
         this.tipSharedService.angularDataService.saveAndCleanupCa(request, cleanup);
+    }
+
+    caDataWasSaved() {
+        this.resetEditFlags();
+        if (this.domain.caData?.caResults?.casn) {
+            this.unlockCa(this.domain.caData.caResults.casn);
+        }
     }
 
     /**Load custom element in screen */
@@ -1916,5 +1924,41 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 this.domain.dispatchEvent("RECORD_REFRESHED");
             }
         });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("CA hasUnsavedChanges called - isCaCreating:", this.domain.getIsCaCreating(), "isCaUpdating:", this.domain.getIsCaUpdating());
+
+        // Check if user is currently creating or updating a record
+        if (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) {
+            $log.info("CA has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        // Check if form data has been modified by comparing with original copy
+        if (this.domain.caData && this.caDataCopy) {
+            const hasDataChanges = !lodash.isEqual(this.domain.caData, this.caDataCopy);
+            $log.info("CA data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("CA form has unsaved changes detected via data comparison");
+                return true;
+            }
+        } else {
+            $log.info("CA data or caDataCopy is null - caData:", !!this.domain.caData, "caDataCopy:", !!this.caDataCopy);
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CA records on confirmed exit");
+        // Unlock if we have a valid casn, regardless of lockedSn state
+        // to ensure we don't miss unlocking due to timing issues
+        if (this.domain.caData?.caResults?.casn) {
+            $log.info("CA unlocking casn:", this.domain.caData.caResults.casn, "lockedSn:", this.domain.lockedSn);
+            this.unlockCa(this.domain.caData.caResults.casn, true);
+        } else {
+            $log.info("CA no valid casn to unlock - caData:", !!this.domain.caData, "casn:", this.domain.caData?.caResults?.casn);
+        }
     }
 }

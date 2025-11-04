@@ -22,6 +22,7 @@
                 (click)="openReportModal()">
                 <i class="glyphicon glyphicon-download-alt noMargin"></i>
             </button>
+            <button id='tcListButton17' class="btn btn-default btn-sm" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
         </div>
     </div>
     <div id="" class="white-bk" *ngIf="!domain.externalDomain">
