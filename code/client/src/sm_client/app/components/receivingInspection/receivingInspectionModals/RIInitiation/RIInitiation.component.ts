@@ -271,8 +271,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (hasTransactData) {
             // Save serials with full error handling, then proceed if successful
             this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
-                // Only proceed if save was successful (or warnings accepted)
-                this.loadCriteriaBeforeInitiation();
+                return this.checkAndShowSkipLotModal();
+            }).then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
             }).catch(() => {
                 // If save failed or warnings rejected, stay in modal
                 console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
