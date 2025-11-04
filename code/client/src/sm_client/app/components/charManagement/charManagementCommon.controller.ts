@@ -56,7 +56,7 @@ export class CharManagementCommonController extends BaseComponentController {
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
             this.fromModule = "IP";
         }
-
+        
         this.getIpRiSetup();
         this.completedDrawingDeleteOrReactivate = false;
     }
@@ -77,7 +77,7 @@ export class CharManagementCommonController extends BaseComponentController {
                     return;
                 }
                 self.initNewRecord(self, self.domain.fileRef.name);
-                (evt.target as HTMLInputElement).value = '';
+                (evt.target as HTMLInputElement).value = ''; 
                 //self.inputElem.value = '';
             }, false);
         }
@@ -381,7 +381,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     updateListGrid(charManagementRecord, partNumberRelList) : void {
         if (this.domain.isReactivating) {
-            if (partNumberRelList && lodash.size(partNumberRelList) != 0) {
+            if (partNumberRelList && lodash.size(partNumberRelList) != 0) { 
                 lodash.forEach(partNumberRelList, rec => {
                     lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
                         (a) => (a.gCharManagementPk == rec.gCharManagementPk
