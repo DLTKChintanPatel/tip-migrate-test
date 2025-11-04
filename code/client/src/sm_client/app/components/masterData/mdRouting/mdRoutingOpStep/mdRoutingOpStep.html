@@ -72,6 +72,22 @@
         </div>
     </div>
 </div>
+<!-- TFS-2093935-JMW-0005.19 & JMW-0005.20: Prevent save without operation steps -->
+<div class="modal" id="preventSaveWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='preventSaveOkButton' type="button" class="btn-sm btn-primary"
+                        (click)="preventSaveWarningOk()" data-dismiss="modal">
+                    {{vari[0].OK}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- General routing yes model -->
 <div class="modal" id="yesRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
