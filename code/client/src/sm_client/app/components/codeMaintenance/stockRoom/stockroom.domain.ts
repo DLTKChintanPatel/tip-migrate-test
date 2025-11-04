@@ -22,8 +22,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     currentSelectedRecord: GtStockRoomResponseDTO;
     originalGridData: (GtStockRoomResponseDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtStockRooms262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.stockroom", "STOCK_ROOM");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/stockroom", "STOCK_ROOM");
         this.clear();
     }
 
@@ -51,10 +50,6 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,10 +156,6 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

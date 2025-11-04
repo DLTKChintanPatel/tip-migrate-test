@@ -21,8 +21,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
-    userData: FederalSupplyClassificationQueryType;
+    queryData: FederalSupplyClassificationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,7 +40,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.federalsupplyclassification", "FEDERAL_SUPPLY_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/federalsupplyclassification", "FEDERAL_SUPPLY_CLASSIFICATION");
         this.clear();
     }
 
@@ -55,9 +54,6 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -163,11 +159,6 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            fedSupplyClass: "",
-            fedSupplyClassDesc: ""
-        };
-        this.userData = {
             active: true,
             fedSupplyClass: "",
             fedSupplyClassDesc: ""

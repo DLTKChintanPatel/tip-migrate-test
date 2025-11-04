@@ -22,7 +22,6 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
     originalGridData: (GtLocationResponseDTO) [];
     newRecord: boolean;
     queryData: queryDataType;
-    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,10 +48,6 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,10 +156,6 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

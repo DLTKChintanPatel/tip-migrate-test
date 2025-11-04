@@ -17,18 +17,22 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
- 
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
 	selector: 'stock-room-location-query',
 	templateUrl: './stockRoomLocationQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
     GenericCodeMaintenanceComponent,
     LoginIdFindFormModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
     LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
   ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -83,29 +87,29 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
     loginIdFindFormClickOk(data) : void {
         switch(this.openedFindForm) {
             case 'primary':
-                this.domain.userData.primaryGtLocationContact = data[0].loginId;
+                this.domain.queryData.primaryGtLocationContact = data[0].loginId;
                 break;
             case 'secondary':
-                this.domain.userData.secondaryGtLocationContact = data[0].loginId;
+                this.domain.queryData.secondaryGtLocationContact = data[0].loginId;
                 break;
             case 'alternate':
-                this.domain.userData.alternateGtLocationContact = data[0].loginId;
+                this.domain.queryData.alternateGtLocationContact = data[0].loginId;
                 break;
         }
     }
 
     queryData(){
         let params : GtLocationRequestDTO = {
-            location:                     this.domain.userData.location,
-            locationDesc:                 this.domain.userData.locationDesc,
-            stockRoom:                    this.domain.userData.stockRoom,
-            gtype:                        this.domain.userData.gtype,
-            rstatus:                       this.domain.userData.active == true ? "A" : "I",
+            location:                     this.domain.queryData.location,
+            locationDesc:                 this.domain.queryData.locationDesc,
+            stockRoom:                    this.domain.queryData.stockRoom,
+            gtype:                        this.domain.queryData.gtype,
+            rstatus:                       this.domain.queryData.active == true ? "A" : "I",
             businessUnit:                 this.userData.businessUnit,
-            primaryGtLocationContact:     this.domain.userData.primaryGtLocationContact ? this.domain.userData.primaryGtLocationContact : null,
-            secondaryGtLocationContact:   this.domain.userData.secondaryGtLocationContact ? this.domain.userData.secondaryGtLocationContact : null,
-            alternateGtLocationContact:   this.domain.userData.alternateGtLocationContact ? this.domain.userData.alternateGtLocationContact : null,
-            queryLbu:                     this.domain.userData.usingChildren,
+            primaryGtLocationContact:     this.domain.queryData.primaryGtLocationContact ? this.domain.queryData.primaryGtLocationContact : null,
+            secondaryGtLocationContact:   this.domain.queryData.secondaryGtLocationContact ? this.domain.queryData.secondaryGtLocationContact : null,
+            alternateGtLocationContact:   this.domain.queryData.alternateGtLocationContact ? this.domain.queryData.alternateGtLocationContact : null,
+            queryLbu:                     this.domain.queryData.usingChildren,
         };
         this.stockRoomLocationQueryService.listStockRoomLocation(params)
             .subscribe(data => {

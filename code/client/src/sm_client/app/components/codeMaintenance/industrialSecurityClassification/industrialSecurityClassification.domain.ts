@@ -21,7 +21,6 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     originalGridData: (GtIndustrialSecClassResponseDTO) [];
     newRecord: boolean;
     queryData: IndustrialSecurityClassificationQueryData;
-    userData: IndustrialSecurityClassificationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmIndustrialSecClassification262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.industrialsecurityclassification", "INDUSTRIAL_SECURITY_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/industrialsecurityclassification", "INDUSTRIAL_SECURITY_CLASSIFICATION");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -156,9 +152,6 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

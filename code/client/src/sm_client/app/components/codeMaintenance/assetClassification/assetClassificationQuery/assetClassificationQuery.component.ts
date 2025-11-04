@@ -14,11 +14,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'asset-classification-query',
 	templateUrl: './assetClassificationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, CapitalizeDirective]
 })
 export class AssetClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -48,11 +49,11 @@ export class AssetClassificationQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolClass":     this.domain.userData.toolClass,
-            "toolClassDesc": this.domain.userData.toolClassDesc,
-            "status":        this.domain.userData.active == true ? "A" : "I",
+            "toolClass":     this.domain.queryData.toolClass,
+            "toolClassDesc": this.domain.queryData.toolClassDesc,
+            "status":        this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.assetClassificationQueryService.listAssetClassification(params)
             .subscribe( data => {

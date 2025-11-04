@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -16,20 +16,22 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'stockroom-query',
 	templateUrl: './stockroomQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        FormsModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         GenericCodeMaintenanceFormViewComponent,
-        CommonModule
+        CapitalizeDirective
     ]
 })
-export class StockroomQuery extends BaseComponentController {
+export class StockroomQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockroomQueryService: StockroomQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -48,23 +50,35 @@ export class StockroomQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: GtStockRoomRequestDTO = {
-            stockRoom: this.domain.userData.stockRoom,
-            stockRoomDesc: this.domain.userData.stockRoomDesc,
-            businessUnit: this.userData.businessUnit
-        };
+    ngOnInit(): void {
+        super.onInit();
+    }
 
-        this.stockroomQueryService.listStockRoomCM(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
+        let params : GtStockRoomRequestDTO = {
+            stockRoom:     this.domain.queryData.stockRoom,
+            stockRoomDesc: this.domain.queryData.stockRoomDesc,
+            rstatus:        this.domain.queryData.active == true ? "A" : "I",
+            businessUnit:  this.userData.businessUnit,
+            queryLbu:      this.domain.queryData.usingChildren
+        };
+        this.stockroomQueryService.listStockRoomCM( params )
+            .subscribe( data => {
+                // TODO: Fix hlog usage - $log.info( 'listStockRoom: ', data );
+                if ( data?.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.gtStockRoomList || [];
-                    this.domain.currentRecordIndex = 0;
+                    this.domain.originalGridData = data?.gtStockRoomList;
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
 }

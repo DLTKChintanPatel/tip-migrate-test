@@ -25,8 +25,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GenericCodeMaintenanceFormViewModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),  // Modal component - no routing needed
-        StockRoomLocationFormView
+        RouterModule.forChild([])  // Modal component - no routing needed
+        // MIGRATION: StockRoomLocationFormView removed - now standalone component
     ],
 })
 class StockRoomLocationFormViewModule { }

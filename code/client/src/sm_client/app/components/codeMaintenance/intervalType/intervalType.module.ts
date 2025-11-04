@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         IntervalTypeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        IntervalType
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: IntervalType removed - now standalone component
     ],
 })
 class IntervalTypeModule { }

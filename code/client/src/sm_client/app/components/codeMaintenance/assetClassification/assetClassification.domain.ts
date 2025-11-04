@@ -21,7 +21,6 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
     originalGridData: (GtToolClass) [];
     newRecord: boolean;
     queryData: AssetClassificationQueryData;
-    userData: AssetClassificationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtToolClass262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetclassification", "ASSET_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetclassification", "ASSET_CLASSIFICATION");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -156,9 +152,6 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

@@ -13,6 +13,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'federal-supply-classification-form-view',
     templateUrl: './federalSupplyClassificationFormView.html',
@@ -20,7 +21,8 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule
+    CommonModule,
+    CapitalizeDirective
   ]
 })
 export class FederalSupplyClassificationFormView extends BaseComponentController {
