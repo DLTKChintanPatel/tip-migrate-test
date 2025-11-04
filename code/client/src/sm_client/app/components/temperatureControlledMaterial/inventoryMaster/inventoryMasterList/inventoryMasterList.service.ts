@@ -368,7 +368,7 @@ export class InventoryMasterListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'mechanicalLifeMinutes',
+                "dataField": 'roomLifeMinutes',
                 "caption":   lang.MECHANICAL_LIFE_MINUTES
             },
             {
