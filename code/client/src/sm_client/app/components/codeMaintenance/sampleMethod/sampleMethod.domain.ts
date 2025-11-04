@@ -22,7 +22,6 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     originalGridData: (GSamplePlansDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +35,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmSampleMethod953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.samplemethod", "SAMPLE_METHOD");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/samplemethod", "SAMPLE_METHOD");
         this.tabInfoList.shift();
         this.clear();
     }
@@ -156,10 +155,6 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

@@ -69,7 +69,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
             };
             let self = this;
             this.sampleAdjustFormViewService.getSampleAdjustSetup(params).subscribe( data => {
-                // TODO: Fix hlog usage - $log.info("getSampleAdjustSetup: ", data);
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -211,7 +210,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         let self = this;
         self.record.autoLevel = lodash.toUpper(self.record.autoLevel);
         self.sampleAdjustFormViewService.saveSampleAdjustDetail(self.record).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info("saveSampleAdjustDetail: ", data);
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $('#autoLevel').focus();

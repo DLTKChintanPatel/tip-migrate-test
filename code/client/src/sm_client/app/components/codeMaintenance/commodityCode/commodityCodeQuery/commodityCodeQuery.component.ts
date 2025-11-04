@@ -1,9 +1,8 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CommodityCodeQueryService } from './commodityCodeQuery.service';
@@ -14,7 +13,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -25,15 +23,14 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './commodityCodeQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    LoginIdFindFormComponent
-  ]
-  })
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        LoginIdFindFormComponent
+    ]
+})
 export class CommodityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeQueryService: CommodityCodeQueryService;
     angularDataService: AngularDataService;
@@ -67,24 +64,22 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
         super.onDestroy();
     }
 
-    queryData(){
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
-        if (this.domain.userData.commRefNum) {
-            this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.userData.commRefNum);
+    queryData() {
+        if (this.domain.queryData.commRefNum) {
+            this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
         }
         let params : ListCommCodeRequestDTO = {
-            "commRefNum":       this.domain.userData.commRefNum,
-            "commDesc":         this.domain.userData.commDesc,
-            "loginId":          this.domain.userData.loginId,
-            "clauseCode":       this.domain.userData.clauseCode,
-            "opportunityCount": this.domain.userData.opportunityCount,
-            "RStatus":          this.domain.userData.active == true ? "A" : "I",
+            "commRefNum":       this.domain.queryData.commRefNum,
+            "commDesc":         this.domain.queryData.commDesc,
+            "loginId":          this.domain.queryData.loginId,
+            "clauseCode":       this.domain.queryData.clauseCode,
+            "opportunityCount": this.domain.queryData.opportunityCount,
+            "RStatus":          this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.commodityCodeQueryService.listCommodityCodes( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'listCommodityCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -104,7 +99,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
 
     loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
         if (selectedRow && selectedRow[0].loginId) {
-            this.domain.userData.loginId = selectedRow[0].loginId;
+            this.domain.queryData.loginId = selectedRow[0].loginId;
         }
     }
 

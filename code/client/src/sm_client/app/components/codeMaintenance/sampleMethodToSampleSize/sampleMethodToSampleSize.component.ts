@@ -1,8 +1,9 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';

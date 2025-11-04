@@ -1,5 +1,4 @@
-import { Component,
-        OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,7 +21,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'commodity-code-login-id-relation',
@@ -71,10 +69,8 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
-         // Add your grid container and generic name.
-         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER;
-         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME;
- 
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME;
     }
 
     ngOnInit(): void {
@@ -129,7 +125,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = e.component.getSelectedRowsData();
@@ -141,7 +136,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
        
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.commodityCodeLoginIdRelationListData.indexOf(e.data);
             console.log(`relationDataEdit: ${JSON.stringify(this.relationDataEdit)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey)}`);
             if ((this.relationDataEdit && e.key != this.selectedRelationKey) || (this.selectedRelationKey.businessUnit != this.userData.businessUnit)) {
@@ -157,7 +151,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
 
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
 
             if (this.screenIsViewOnly) {
@@ -168,7 +161,6 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (!this.relationDataEdit) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
