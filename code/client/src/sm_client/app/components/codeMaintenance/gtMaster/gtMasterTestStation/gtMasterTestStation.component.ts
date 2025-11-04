@@ -465,6 +465,17 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onCellClick = (e) => {
+            // BUG 2065707 FIX: Select the row when any cell is clicked (white space or ellipsis)
+            // This ensures manual typing or find form updates save to the correct row
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (this.relationDataEdited == false) {
+                    this.currentTestStationSelectedRecord = e.data;
+                    this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.data);
+                }
+                let dataGrid = this.testStationListGridComponent.getGridInstance();
+                dataGrid.selectRows([this.currentTestStationSelectedRecord], false);
+            }
+
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("subToolNum", "allowEditing", false);
