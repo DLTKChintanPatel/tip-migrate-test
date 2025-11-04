@@ -18,7 +18,7 @@ DECLARE
 
 BEGIN
     filename := 'o251104a';
-    res := update_begin_step(filename, '10.19.6');
+    res := update_begin_step(filename, '10.19.7');
     IF res = 1 THEN
         BEGIN
             dbms_output.put_line(concat('skipped ', filename));
