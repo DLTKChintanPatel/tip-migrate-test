@@ -63,6 +63,8 @@ public class StgRouting extends StgMasterBase {
     private Long stepOrderSub;
     private long routeNumber;
     private BigDecimal operationHours;
+    private Date startDate;
+    private Date endDate;
 
     public StgRouting() {
         this.routeNumber = 1L;
@@ -345,6 +347,12 @@ public class StgRouting extends StgMasterBase {
             this.stepOrderSub = stepOrderSub;
         }
     }
+
+    public Date getStartDate() { return startDate; }
+    public void setStartDate(Date startDate) { this.startDate = startDate; }
+
+    public Date getEndDate() { return endDate; }
+    public void setEndDate(Date endDate) { this.endDate = endDate; }
 
     public long getRouteNumber() {
         return routeNumber;
