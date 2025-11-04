@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -62,75 +63,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.ChCustomerType;
-import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
-import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
-import com.tiptech.tipqadatamodel.domain.GAltItem;
-import com.tiptech.tipqadatamodel.domain.GApprGroups;
-import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCategory;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GFactoryCode;
-import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
-import com.tiptech.tipqadatamodel.domain.GManufacturer;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GPartCriticality;
-import com.tiptech.tipqadatamodel.domain.GPartGroup;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
-import com.tiptech.tipqadatamodel.domain.GWorkCenter;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GtCategory;
-import com.tiptech.tipqadatamodel.domain.GtCommCode;
-import com.tiptech.tipqadatamodel.domain.GtCustTrans;
-import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
-import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
-import com.tiptech.tipqadatamodel.domain.GtLocation;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
-import com.tiptech.tipqadatamodel.domain.GtStatus;
-import com.tiptech.tipqadatamodel.domain.GtStockRoom;
-import com.tiptech.tipqadatamodel.domain.GtToolClass;
-import com.tiptech.tipqadatamodel.domain.GtToolFamily;
-import com.tiptech.tipqadatamodel.domain.GtToolUse;
-import com.tiptech.tipqadatamodel.domain.GtTransUse;
-import com.tiptech.tipqadatamodel.domain.GtTstStation;
-import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.GtVendUse;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrVendorType;
-import com.tiptech.tipqadatamodel.domain.TcmInventory;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
-import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
-import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
-import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
-import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import com.tiptech.tipqadatamodel.domain.TmWorkShift;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
@@ -273,6 +206,9 @@ public class ValidationService {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GRouteCodeDAO gRouteCodeDAO;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -618,6 +554,23 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aCommodityCode.equals(aRecord.getCommRefNum()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "commodity code", aCommodityCode);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateRouteCode(String routeCode, Long routeNumber, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(routeCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GRouteCode aRecord = gRouteCodeDAO.getRouteCode(routeCode, businessUnits, 0L,
+                routeNumber != null ? routeNumber : 0L, 0L, 0L, null, null, "A");
+            resultPair.isSuccessful = (aRecord != null && routeCode.equals(aRecord.getRouteCode()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "route code/route number combination", routeCode);
             }
         }
 
