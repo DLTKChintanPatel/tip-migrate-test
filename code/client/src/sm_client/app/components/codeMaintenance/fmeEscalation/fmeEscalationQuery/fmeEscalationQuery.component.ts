@@ -21,16 +21,20 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'fme-escalation-query',
 	templateUrl: './fmeEscalationQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
-    FormsModule,
-    CommonModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
