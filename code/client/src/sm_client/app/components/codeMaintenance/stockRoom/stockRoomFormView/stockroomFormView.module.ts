@@ -18,8 +18,8 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        StockroomFormView
+        RouterModule
+        // MIGRATION: StockroomFormView removed - now standalone component
     ],
 })
 class StockroomFormViewModule { }

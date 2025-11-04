@@ -16,11 +16,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'asset-limitation-query',
 	templateUrl: './assetLimitationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, CapitalizeDirective]
 })
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;
@@ -55,11 +56,11 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolLimitationCode": this.domain.userData.toolLimitationCode,
-            "toolLimitationDesc": this.domain.userData.toolLimitationDesc,
-            "rstatus":             this.domain.userData.active == true ? "A" : "I",
+            "toolLimitationCode": this.domain.queryData.toolLimitationCode,
+            "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
+            "rstatus":             this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.userData.usingChildren
+            "queryLbu":           this.domain.queryData.usingChildren
 
         };
         this.assetLimitationQueryService.getAssetLimitationList(params)

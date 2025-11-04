@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -18,13 +18,15 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import $log from 'hlog'
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'interval-type-query',
 	templateUrl: './intervalTypeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, CapitalizeDirective]
 })
-export class IntervalTypeQuery extends BaseComponentController {
+export class IntervalTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeQueryService: IntervalTypeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -43,21 +45,44 @@ export class IntervalTypeQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: GtIntervalRequestDTO = {
-            businessUnit: this.userData.businessUnit
-        };
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        // TODO: Fix hlog usage - $log.info( 'query' );
+        let params = {
+            "intervalType":             this.domain.queryData.intervalType,
+            "intervalDesc":             this.domain.queryData.intervalDesc,
+            "rstatus":                   this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
+            "alwInterQtyCheckInUpdate": this.domain.queryData.alwInterQtyCheckInUpdate == true ? 'T' : this.domain.queryData.alwInterQtyCheckInUpdate == false ? 'F' : null,
+            "alwInterQtyPmUpdate":      this.domain.queryData.alwInterQtyPmUpdate == true ? 'T' : this.domain.queryData.alwInterQtyPmUpdate == false ? 'F' : null,
+            "queryLbu":                 this.domain.queryData.usingChildren
+        };
         this.intervalTypeQueryService.listIntervalType(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            .subscribe( data => {
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.intervalTypeList || [];
+                    this.domain.originalGridData = data.gtIntervalList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+
 }

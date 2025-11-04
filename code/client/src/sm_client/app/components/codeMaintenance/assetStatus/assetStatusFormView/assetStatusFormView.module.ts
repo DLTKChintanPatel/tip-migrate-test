@@ -23,8 +23,8 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),  // Modal component - no routing needed
-        AssetStatusFormView
+        RouterModule.forChild([])  // Modal component - no routing needed
+        // MIGRATION: AssetStatusFormView removed - now standalone component
     ],
 })
 class AssetStatusFormViewModule { }
