@@ -181,6 +181,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
+    findFormLoaded: any;
+    skipLotModalResolve: any;
 
     constructor() {
         super();
@@ -193,6 +195,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.lockedSn = 0;
         this.saveRiSubTiersFromInitiation = false;
         this.validationMap = new Map();
+        this.findFormLoaded = {};
 
         this.clear();
     }
@@ -284,6 +287,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
         this.isPendingInitialization = false;
+        this.findFormLoaded = {};
     }
 
     clearQueryCheckBoxData() {
