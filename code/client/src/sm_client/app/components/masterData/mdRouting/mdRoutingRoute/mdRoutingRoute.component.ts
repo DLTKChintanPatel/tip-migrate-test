@@ -16,6 +16,7 @@ import { MdRoutingRouteService } from "./mdRoutingRoute.service";
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { AgentsInfoRequestDTO } from "../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
 
 @Component({
     selector: 'md-routing-route',
@@ -32,6 +33,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
     isBUOracleERPIntegrated: boolean;
     messageDialogBoxService: MessageDialogBoxService;
+    hostOrganizationList: any[];
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
         super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
@@ -43,7 +45,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.vari = this.angularDataService.returnLanguage();
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;
-        }); 
+        });
         if ( this.domain.routingData ) {
             this.routeCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             if (this.routeCode) {
@@ -54,10 +56,34 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         }
 
         this.historyRecord = {};
+        this.hostOrganizationList = [];
+
+        // TFS-2093935-JMW-0005.11: Check if Host Managed is set when component loads
+        // This handles the case when user clicks "Yes" and navigation brings them here
+        if (this.routeCode && this.routeCode.hostManaged === 'T') {
+            // Populate MRP Type from Business Unit's Primary Interface Profile
+            this.getBUIntegratedInterfaceInfoFromDBPromise().subscribe(data => {
+                if (!data.message && data.interfaceProfileToBuDTO && data.interfaceProfileToBuDTO.length > 0) {
+                    // Store in userData for future use
+                    this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(data.interfaceProfileToBuDTO);
+                    // Use the first (primary) interface profile
+                    this.routeCode.hostMrpType = this.userData.interfaceProfileListForCurrentBU[0].mrpType;
+                    // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+                    if (this.routeCode.hostMrpType) {
+                        this.loadOrganizationsByMrpType(this.routeCode.hostMrpType);
+                    }
+                } else {
+                    this.routeCode.hostMrpType = '';
+                }
+            });
+        }
 
         if ( !this.vari ) {
             this.initLanguage();
         }
+
+        // TFS-2093935-JMW-0005.12: Load Host Organization dropdown list
+        this.loadHostOrganizationList();
 
         var self = this;
         if (self.domain.routingData) {
@@ -86,11 +112,45 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             self.routeCode = lodash.cloneDeep(self.domain.routingData.routeCode);
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
             self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
+
+            // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations for existing routing if Host Managed
+            if (self.routeCode.hostManaged === 'T' && self.routeCode.hostMrpType) {
+                self.loadOrganizationsByMrpType(self.routeCode.hostMrpType);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
             self.routeCode = lodash.cloneDeep(self.domain.routingData.routeCode);
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+
+            // TFS-2093935-JMW-0005.11: Populate MRP Type ONLY when Host Managed is 'T' (checked)
+            // When Host Managed is 'F' (unchecked), MRP Type should remain blank
+            if (self.routeCode.hostManaged === 'T') {
+                // Check if MRP Type is already populated (to avoid duplicate API calls from constructor)
+                if (self.routeCode.hostMrpType) {
+                    return;
+                }
+
+                // Fetch interface profile data if not already loaded
+                self.getBUIntegratedInterfaceInfoFromDBPromise().subscribe(data => {
+                    if (!data.message && data.interfaceProfileToBuDTO && data.interfaceProfileToBuDTO.length > 0) {
+                        // Store in userData for future use
+                        self.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(data.interfaceProfileToBuDTO);
+                        // Use the first (primary) interface profile
+                        self.routeCode.hostMrpType = self.userData.interfaceProfileListForCurrentBU[0].mrpType;
+                        // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+                        if (self.routeCode.hostMrpType) {
+                            self.loadOrganizationsByMrpType(self.routeCode.hostMrpType);
+                        }
+                    } else {
+                        // No interface profile found - set to blank
+                        self.routeCode.hostMrpType = '';
+                    }
+                });
+            } else {
+                // TFS-2093935-JMW-0005.11: When Host Managed is 'F', MRP Type should be blank
+                self.routeCode.hostMrpType = '';
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
@@ -142,22 +202,158 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         }
     }
 
+    onHostManagedChange(event?: any) {
+        // TFS-2093935-JMW-0005.11 & 0005.12: When Host Managed checkbox is changed,
+        // populate/clear MRP Type and Host Organization accordingly
+
+        // Use setTimeout to ensure the model has been updated by tipTrueFalseValue directive
+        setTimeout(() => {
+            const isChecked = event?.target?.checked;
+
+            if (isChecked) {
+                // Host Managed is CHECKED - populate MRP Type and load organizations
+                // TFS-2093935-JMW-0005.11: Populate MRP Type from Business Unit's Primary Interface Profile
+                if (this.userData.interfaceProfileListForCurrentBU &&
+                    this.userData.interfaceProfileListForCurrentBU.length > 0) {
+                    // Use the first (primary) interface profile
+                    this.routeCode.hostMrpType = this.userData.interfaceProfileListForCurrentBU[0].mrpType;
+                    // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+                    this.loadOrganizationsByMrpType(this.routeCode.hostMrpType);
+                } else {
+                    // If not loaded, fetch it from the database
+                    this.getBUIntegratedInterfaceInfoFromDBPromise().subscribe(data => {
+                        if (!data.message && data.interfaceProfileToBuDTO && data.interfaceProfileToBuDTO.length > 0) {
+                            // Store in userData for future use
+                            this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(data.interfaceProfileToBuDTO);
+                            // Use the first (primary) interface profile
+                            this.routeCode.hostMrpType = this.userData.interfaceProfileListForCurrentBU[0].mrpType;
+                            // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+                            this.loadOrganizationsByMrpType(this.routeCode.hostMrpType);
+                        } else {
+                            // No interface profile found - set to blank
+                            this.routeCode.hostMrpType = '';
+                            this.hostOrganizationList = [];
+                        }
+                    });
+                }
+            } else {
+                // Host Managed is UNCHECKED - clear MRP Type, Host Organization and organizations list
+                // TFS-2093935-JMW-0005.11: Clear MRP Type when Host Managed is unchecked
+                this.routeCode.hostMrpType = '';
+                // TFS-2093935-JMW-0005.12: Clear Host Organization when Host Managed is unchecked
+                this.routeCode.hostOrganization = '';
+                // TFS-2093935-JMW-0005.13 & 0005.14: Clear organizations list
+                this.hostOrganizationList = [];
+            }
+
+            // Mark record as edited
+            this.startedEditing();
+        }, 0);
+    }
+
+    loadHostOrganizationList() {
+        // TFS-2093935-JMW-0005.13 & 0005.14: Load Host Organization dropdown based on MRP Type
+        // This method initializes empty list. Actual population happens when hostMrpType is set
+        this.hostOrganizationList = [];
+    }
+
+    loadOrganizationsByMrpType(mrpType: string) {
+        // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+        this.hostOrganizationList = [];
+
+        if (!mrpType || (mrpType !== 'ORACLE' && mrpType !== 'DELTEK')) {
+            // For non-ORACLE and non-DELTEK MRP types, list remains empty
+            return;
+        }
+
+        // Use getAgentsInfo endpoint to fetch agent configuration with parsed interfaceOptions
+        const params: AgentsInfoRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            serviceType: mrpType
+        };
+
+        this.angularDataService.getAgentsInfo(params).pipe(
+            map(response => response.body)
+        ).subscribe(data => {
+            if (!data.message && data.agentInfoList && data.agentInfoList.length > 0) {
+                // Find the inbound agent (TOQA) which contains organization configuration
+                const agent = data.agentInfoList.find(agent => agent.interfaceType && agent.interfaceType.includes('TOQA'));
+
+                if (agent && agent.interfaceOptions) {
+                    // interfaceOptions is already parsed as an object, no need to JSON.parse
+                    const interfaceOptions = agent.interfaceOptions;
+
+                    if (mrpType === 'ORACLE') {
+                        // TFS-2093935-JMW-0005.13: Oracle EBS Organization Code
+                        // Oracle stores organizations as semicolon-separated string in OrganizationID field
+                        const optionsKey = 'TOracleToQAOptions.Data';
+                        if (interfaceOptions[optionsKey] && interfaceOptions[optionsKey].OrganizationID) {
+                            const organizationIdString = interfaceOptions[optionsKey].OrganizationID;
+                            // Split by semicolon and filter out empty strings
+                            const orgCodes = organizationIdString.split(';')
+                                .map(org => org.trim())
+                                .filter(org => org.length > 0);
+
+                            // Map to dropdown format
+                            this.hostOrganizationList = orgCodes.map(org => ({ "name": org }));
+                        }
+                    } else if (mrpType === 'DELTEK') {
+                        // TFS-2093935-JMW-0005.14: Deltek Organization ID
+                        // Deltek stores organizations as array of objects
+                        const optionsKey = 'TDeltekToQAOptions.Data';
+                        if (interfaceOptions[optionsKey] && interfaceOptions[optionsKey].Organizations) {
+                            const organizations = interfaceOptions[optionsKey].Organizations;
+
+                            // Filter active organizations (RSTATUS != 'I') with non-empty FilterField
+                            // and map to dropdown format
+                            this.hostOrganizationList = organizations
+                                .filter(org => org.RSTATUS !== 'I' && org.FilterField && org.FilterField.trim())
+                                .map(org => ({ "name": org.FilterField.trim() }));
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    onHostOrganizationChange() {
+        // TFS-2093935-JMW-0005.12: Mark record as edited when Host Organization changes
+        this.startedEditing();
+    }
+
     validateRecord () {
         // TFS-2093935-JMW-0005.18: Validate and navigate to Operation Step Relation tab
         // Do NOT save to database - Apply function on OpStep tab will save header first
 
         // Validate Route Code
-        if ( !this.routeCode.routeCode ) {
+        if ( this.routeCode.routeCode ) {
             this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
             return;
         }
-
         // Validate Route Number
         if ( !this.routeCode.routeNumber ) {
             this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
             this.focusId = "routeNumber";
+            showModal("#generalRoutingRouteWarningModal");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
+        // If Host Managed is checked, Host Organization is required
+        if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
+            this.warningMessage = this.vari[0].PREVENT_UM_0005;
+            this.focusId = "hostOrganizationDropdown";
+            showModal("#generalRoutingRouteWarningModal");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.16: PREVENT-UM-0006
+        // If Host Managed is checked, Routing Revision (MRP Revision) is required
+        if (this.routeCode.hostManaged === 'T' && (!this.routeCode.routingRevision || !this.routeCode.routingRevision.trim())) {
+            this.warningMessage = this.vari[0].PREVENT_UM_0006;
+            this.focusId = "mdRoutingRoute5";
             showModal("#generalRoutingRouteWarningModal");
             return;
         }
@@ -264,13 +460,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-
-                // TFS-2093935-JMW-0005.18: Allow navigation with unsaved changes when Save button clicked
-                if (this.domain['allowNavigationWithUnsavedChanges']) {
-                    this.domain['allowNavigationWithUnsavedChanges'] = false;
-                    $log.info('TFS-2093935-JMW-0005.18: Navigation allowed via Save button with unsaved changes');
-                    // Continue with navigation - don't block
-                } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
