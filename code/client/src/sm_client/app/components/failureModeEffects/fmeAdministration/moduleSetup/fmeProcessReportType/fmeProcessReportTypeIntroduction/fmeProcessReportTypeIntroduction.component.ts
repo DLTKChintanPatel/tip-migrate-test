@@ -20,7 +20,6 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'fme-process-report-type-introduction',
@@ -31,7 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipTrimSpaceModule,
         TipAttributeDirectivesModule
     ]
 })

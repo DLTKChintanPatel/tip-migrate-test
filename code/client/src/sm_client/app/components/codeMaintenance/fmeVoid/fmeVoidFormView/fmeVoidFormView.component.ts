@@ -22,13 +22,20 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
     selector: 'fme-void-form-view',
     templateUrl: './fmeVoidFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
     CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceFormViewComponent,
     TipQaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule,

@@ -7,8 +7,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-type-void-revision-reassignment',
     templateUrl: './fmeTypeVoidRevisionReassignment.html' ,
@@ -16,10 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule
-    ]
+        FormsModule]
 })
 export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

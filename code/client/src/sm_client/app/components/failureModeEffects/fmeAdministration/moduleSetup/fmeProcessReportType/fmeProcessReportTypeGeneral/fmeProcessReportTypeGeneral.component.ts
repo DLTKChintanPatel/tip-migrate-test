@@ -10,7 +10,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-process-report-type-general',
@@ -19,7 +18,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule,
         TipAttributeDirectivesModule
     ]
 })
