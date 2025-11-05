@@ -33,6 +33,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     selectFirstRouteHistory: boolean;
     continueModelGen: any[];
     isBUOracleERPIntegrated: Promise<boolean>;
+    isBUOracleERPIntegratedValue: boolean = false;
     newRouteCode: any;
     newRouteCodeNumber: any;
     copyRoute: any;
@@ -79,6 +80,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.isBUOracleERPIntegrated.then(value => {
+            this.isBUOracleERPIntegratedValue = value;
+        });
 
         //var self = this;
         let stateParams = this.tipSharedService.uiRouter.globals.params;
@@ -462,7 +466,26 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     cancelRouting() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
-        this.getRouteCodeData(this.domain.routingData?.routeCode);
+
+        // Only reload data if routing exists in database (has valid PK)
+        // Attempting to fetch non-existent routing returns {routeCode: null} which corrupts domain state
+        if (this.domain.routingData?.routeCode?.grouteCodePk > 0) {
+            // Existing routing - reload from database
+            this.getRouteCodeData(this.domain.routingData.routeCode);
+        } else {
+            // No saved routing - restore from grid if available (matches mdWorkOrder pattern)
+            const headerPageResults = this.domain.getListGridHeaderPageResults();
+            const selectedIndex = this.domain.gridStateInfo?.selectedHeaderRowIndex;
+            if (headerPageResults && selectedIndex >= 0 && headerPageResults[selectedIndex]) {
+                // Restore previously selected routing from grid
+                this.setRecord(headerPageResults[selectedIndex]);
+            } else {
+                // No valid routing in grid - clear with proper empty structure
+                this.domain.routingData = {};
+                this.domain.routingData.routeCode = {};
+            }
+        }
+
         hideModal("#copyRouteCodeModal");
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
