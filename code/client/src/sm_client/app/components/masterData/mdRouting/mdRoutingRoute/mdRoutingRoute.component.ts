@@ -45,7 +45,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.vari = this.angularDataService.returnLanguage();
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;
-        }); 
+        });
         if ( this.domain.routingData ) {
             this.routeCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             if (this.routeCode) {
@@ -322,20 +322,24 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     validateRecord () {
+        // TFS-2093935-JMW-0005.18: Validate and navigate to Operation Step Relation tab
+        // Do NOT save to database - Apply function on OpStep tab will save header first
 
+        // Validate Route Code
         if ( this.routeCode.routeCode ) {
-            if ( this.routeCode.routeNumber ) {
-                this.saveRecord();
-            } else {
-                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
-                this.focusId = "routeNumber";
-                showModal("#generalRoutingRouteWarningModal");
-            }
-        } else {
             this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
+            return;
         }
+        // Validate Route Number
+        if ( !this.routeCode.routeNumber ) {
+            this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+            this.focusId = "routeNumber";
+            showModal("#generalRoutingRouteWarningModal");
+            return;
+        }
+
         // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
         // If Host Managed is checked, Host Organization is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
@@ -353,6 +357,20 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             showModal("#generalRoutingRouteWarningModal");
             return;
         }
+
+        // Validation passed - update domain with current form values
+        // Keep changes in memory for Apply function to save later
+        this.domain.routingData.routeCode = lodash.cloneDeep(this.routeCode);
+
+        // TFS-2093935-JMW-0005.18: Keep Save button enabled after navigation
+        // Set flag to allow navigation even with unsaved changes
+        // Enable Apply/Cancel buttons on OpStep tab since header has unsaved changes
+        this.domain['allowNavigationWithUnsavedChanges'] = true;
+        this.domain.applyOrCancelShow = true;
+
+        // Navigate to Operation Step Relation tab
+        $log.info('TFS-2093935-JMW-0005.18: Routing header validated. Navigating to Operation Step Relation tab. Save button will remain enabled.');
+        this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
     }
 
     doFocus () {
