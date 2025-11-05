@@ -361,10 +361,33 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 e.editorOptions.max = this.MAX_MEASUREMENT;
             }
         };
+        gridConfig['onCellClick'] = (e) => {
+            $log.info('onCellClick', e);
+            // When clicking on Clause ID column, prevent edit mode and select the row
+            if (e.rowType === 'data' && e.column && e.column.dataField === 'clauseCode') {
+                // Prevent the cell from entering edit mode
+                if (e.column.allowEditing !== false) {
+                    e.component.cancelEditData();
+                }
+                // Explicitly select the row
+                let rowIndex = e.rowIndex;
+                e.component.selectRowsByIndexes([rowIndex]);
+                // Only call selectClauseRow if we're not already editing a row
+                if (!this.relationDataEdited) {
+                    self.selectClauseRow();
+                }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.isNewRow) {
-                self.selectClauseRow();
+                // Explicitly select the clicked row to ensure visual feedback
+                let rowIndex = e.component.getRowIndexByKey(e.key);
+                e.component.selectRowsByIndexes([rowIndex]);
+                // Only call selectClauseRow if we're not already editing a row
+                if (!this.relationDataEdited) {
+                    self.selectClauseRow();
+                }
             }
         };
         gridConfig['onKeyDown'] = (e) => {
@@ -535,10 +558,9 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         setTimeout(() => {
             let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
             dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
-        }, 0);
-
-        // Don't auto-open find form - user must click 3-dots on the new row
-        // this.openClauseCodeFindForm(this.selectedRelationIndex);
+            // Auto-open find form after row is selected
+            this.openClauseCodeFindForm(this.selectedRelationIndex);
+        }, 100);
     }
 
     selectClause(val, e) {
