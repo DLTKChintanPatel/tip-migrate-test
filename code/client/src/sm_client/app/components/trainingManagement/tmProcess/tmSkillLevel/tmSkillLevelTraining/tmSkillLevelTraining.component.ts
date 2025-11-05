@@ -944,7 +944,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
                 const isWithinSkillLevel = destState.includes("tmskillleveldetail") || destState.includes("tmskillleveltraining");
 
                 // Block navigating outside skill-level module if we're creating a new record OR have unsaved changes
-                if ((!this.domain.saveDataDisable) && !isWithinSkillLevel) {
+                if ((this.domain.newRecord || !this.domain.saveDataDisable) && !isWithinSkillLevel) {
                     const warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
