@@ -228,11 +228,6 @@ and open the template in the editor.
             </column>
         </property>
         <!-- Enhanced Requalification Modal Fields (Bug TFS-2331817) -->
-        <property name="mechanicalLifeMinutes"  type="java.lang.Long">
-            <column name="MECHANICAL_LIFE_MINUTES"  precision="10" scale="0" default='0'>
-                <comment>Mechanical Life Minutes value from Item Master for enhanced requalification</comment>
-            </column>
-        </property>
         <property name="stagingLifeMinutes"  type="java.lang.Long">
             <column name="STAGING_LIFE_MINUTES"  precision="10" scale="0" default='0'>
                 <comment>Staging Life Minutes calculated value for enhanced requalification</comment>

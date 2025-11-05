@@ -56,7 +56,6 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         StepOrderFindFormModule,
         SerialAssignFindFormModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
         NcListModule,
         NcIdentificationModule,
         NcDiscrepancyModule,

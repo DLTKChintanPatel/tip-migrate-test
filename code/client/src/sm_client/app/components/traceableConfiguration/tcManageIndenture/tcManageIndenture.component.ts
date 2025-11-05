@@ -144,6 +144,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         });
     }
 
+    hasNonconformanceRows(): boolean {
+        return this.tcIndenturedGridList && this.tcIndenturedGridList.some(row => !isNullOrEmpty(row.ncnumber));
+    }
+
     getIndenturedList(): void {
         let params: TraceableIndenturedViewRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -229,7 +233,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
         let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments);
+        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
         gridConfig.height = 550;
         gridConfig.columnChooser = {
             "enabled":        true,
@@ -444,13 +448,13 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     });
                 }
             });
-            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true);
+            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true, this.hasNonconformanceRows());
             this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
             gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
             columns = columns.filter(column => column);
             treeList.option('columns', columns as Column[]);
         } else {
-            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false) as Column[]);
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false, this.hasNonconformanceRows()) as Column[]);
         }
         treeList.refresh();
         treeList.endUpdate();
