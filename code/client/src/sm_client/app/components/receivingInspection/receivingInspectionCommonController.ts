@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
-import { ReceivingInspectionDomain } from './receivingInspection.domain';
+import { ReceivingInspectionDomain, SkipLotModalResultType } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
@@ -1912,7 +1912,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         });
     }
 
-    checkAndShowSkipLotModal(): Promise<any> {
+    checkAndShowSkipLotModal(): Promise<SkipLotModalResultType> {
         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
             && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
             let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
@@ -1927,7 +1927,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
             if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
                 return this.hideRiInitiationModal().then(() => {
-                    return new Promise<any>((resolve) => {
+                    return new Promise<SkipLotModalResultType>((resolve) => {
                         this.domain.skipLotModalResolve = resolve;
                         this.openSkipLotModal();
                     });

@@ -85,6 +85,10 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     ngOnDestroy(): void {
+        if (this.domain.skipLotModalResolve) {
+            this.domain.skipLotModalResolve({ action: 'cancel' });
+            this.domain.skipLotModalResolve = null;
+        }
         super.onDestroy();
     }
 
