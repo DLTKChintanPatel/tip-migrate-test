@@ -1,6 +1,5 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -19,7 +18,6 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
-    userData: Query;
     originalGridData: (GProject) [];
     currentProjectGridResults: (GProject) [];
     currentSelectedRecord: GProject;
@@ -89,15 +87,6 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
         AP.set(this, {});
         this.active = true;
         this.queryData = {
-            "contractType":  '',
-            "usingChildren": false,
-            "project": '',
-            "projectDesc": '',
-            "contract": '',
-            "priorityRating": ''
-
-        };
-        this.userData = {
             "contractType":  '',
             "usingChildren": false,
             "project": '',

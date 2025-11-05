@@ -1100,27 +1100,12 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'mdriskassessmentlevel',
+        loadChildren: () => import("./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevel.route").then(m => m.RiskAssesmentLevelRoute)
+      },
+      {
         path: 'traceablebom',
-        loadComponent: () => import('./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.component').then(m => m.TraceableBOMComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'traceablebomquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'traceablebomquery',
-            loadComponent: () => import('./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOMQuery/traceableBOMQuery.component').then(m => m.TraceableBOMQueryComponent)
-          },
-          {
-            path: 'traceablebomupperlist',
-            loadComponent: () => import('./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOMUpperList/traceableBOMUpperList.component').then(m => m.TraceableBOMUpperListComponent)
-          },
-          {
-            path: 'traceablebomlowerrel',
-            loadComponent: () => import('./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOMLowerRel/traceableBOMLowerRel.component').then(m => m.TraceableBOMLowerRelComponent)
-          }
-        ]
+        loadChildren: () => import("./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.route").then(m => m.TraceableBomRoute)
       },
       {
         path: 'traceableconfiguration',
@@ -2258,49 +2243,7 @@ export const routes: Routes = [
           },
           {
             path: 'manufacturer',
-            loadComponent: () => import('./components/codeMaintenance/manufacturer/manufacturer.component').then(m => m.Manufacturer),
-            children: [
-              {
-                path: '',
-                redirectTo: 'manufacturerquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'manufacturerquery',
-                loadComponent: () => import('./components/codeMaintenance/manufacturer/manufacturerQuery/manufacturerQuery.component').then(m => m.ManufacturerQuery)
-              },
-              {
-                path: 'manufacturerList',
-                loadComponent: () => import('./components/codeMaintenance/manufacturer/manufacturerList/manufacturerList.component').then(m => m.ManufacturerList)
-              },
-              {
-                path: 'manufacturerformview',
-                loadComponent: () => import('./components/codeMaintenance/manufacturer/manufacturerFormView/manufacturerFormView.component').then(m => m.ManufacturerFormView)
-              }
-            ]
-          },
-          {
-            path: 'mdriskassessmentlevel',
-            loadComponent: () => import('./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevel.component').then(m => m.RiskAssessmentLevel),
-            children: [
-              {
-                path: '',
-                redirectTo: 'mdriskassessmentlevelquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'mdriskassessmentlevelquery',
-                loadComponent: () => import('./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevelQuery/riskAssessmentLevelQuery.component').then(m => m.RiskAssessmentLevelQuery)
-              },
-              {
-                path: 'mdriskassessmentlevellist',
-                loadComponent: () => import('./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevelList/riskAssessmentLevelList.component').then(m => m.RiskAssessmentLevelList)
-              },
-              {
-                path: 'mdriskassessmentlevelformview',
-                loadComponent: () => import('./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevelFormView/riskAssessmentLevelFormView.component').then(m => m.RiskAssessmentLevelFormView)
-              }
-            ]
+            loadChildren: () => import("./components/codeMaintenance/manufacturer/manufacturer.route").then(m => m.ManufacturerRoute)
           },
           {
             path: 'partcriticalitycode',

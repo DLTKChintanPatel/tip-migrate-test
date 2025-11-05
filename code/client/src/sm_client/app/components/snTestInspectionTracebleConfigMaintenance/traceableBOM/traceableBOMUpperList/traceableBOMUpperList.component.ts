@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -47,11 +46,6 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
         this.loadBomUpperMapSource();
         super.activate();
-    }
-
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        return stateName ? "/" + stateName.replace(/\./g, "/") : "";
     }
 
     ngOnInit(): void {
@@ -116,13 +110,11 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
    
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.traceableBOMUpperListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = this.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -145,7 +137,6 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
                         .then(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.traceableBOMUpperGridResults = items;
                             this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == this.domain.currentSelectedRecord.snBomUpperPk);
                         });
@@ -166,7 +157,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.traceablebom.traceablebomlowerrel')]);
+                    this.navigate([this.convertStateToRoute('app.traceablebom.traceablebomlowerrel')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -214,6 +205,4 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         }
         return true;
     }
-
 }
-

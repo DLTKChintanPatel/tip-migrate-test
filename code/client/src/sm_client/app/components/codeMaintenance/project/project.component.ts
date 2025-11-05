@@ -1,7 +1,7 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,8 +21,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
-  export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
+    ]
+})
+export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -182,7 +183,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.router.navigate([this.convertStateToRoute('app.codemaintenance.project.projectquery')]);
+            this.navigate([this.convertStateToRoute('app.codemaintenance.project.projectquery')]);
         }
     }
 
