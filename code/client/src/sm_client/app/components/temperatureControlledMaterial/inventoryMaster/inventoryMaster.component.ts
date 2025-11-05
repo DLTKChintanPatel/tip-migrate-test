@@ -69,6 +69,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     containerQtyActionType: string = 'decrease';
     mechanicalLifeActionType: string = 'decrease';
     handlingLifeActionType: string = 'decrease';
+    
 
     // Update amount properties for toggle functionality
     mechanicalLifeUpdateAmount: number = 0;
@@ -1451,9 +1452,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
         gridConfig.onSelectionChanged = (e) => {
             // Clear newLifeLimitExpDate from ALL rows when selection changes
             if (this.domain.inventoryMasterListGridData) {
@@ -1564,7 +1562,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      * Recalculates accumulated time based on mechanical life values
      */
     private recalculateAccumulatedTime(): void {
-        const mechanicalLife = this.domain.currentSelectedIM?.mechanicalLifeMinutes || this.mechanicalLifeUpdateValue || 0;
+        const mechanicalLife = this.domain.currentSelectedIM?.roomLifeMinutes || this.mechanicalLifeUpdateValue || 0;
         if (mechanicalLife > this.newRemainingMechanicalLifeMinutes) {
             this.newAccumulatedTime = mechanicalLife - this.newRemainingMechanicalLifeMinutes;
         } else {
@@ -1582,7 +1580,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
         // Set modal properties for header launch (JMW requirement: Default to Requalification, read-only)
         this.modalMode = 'requalification';
-        this.isModalReadOnly = true; // Form fields are read-only when launched from header
+        this.isModalReadOnly = false; // Form fields are read-only when launched from header
         this.launchedFromHeader = true;
 
         // Populate with current data
@@ -1652,7 +1650,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             const currentIM = this.domain.currentSelectedIM;
 
             // Populate basic fields
-            this.mechanicalLifeUpdateValue = currentIM.mechanicalLifeMinutes || 0;
+            this.mechanicalLifeUpdateValue = currentIM.roomLifeMinutes || 0;
             this.handlingLifeUpdateValue = currentIM.handlingLifeMinutes || 0;
             this.newRemainingMechanicalLifeMinutes = currentIM.remaininingRoomMinutes || 0;
             this.newRemainingHandlingLifeMinutes = currentIM.remainingHandlingLifeMinutes || 0;
@@ -1671,7 +1669,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshValues(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1733,7 +1731,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshDateOfInvManRecShi(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1800,7 +1798,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
         // Update enhanced fields in current record
         if (this.mechanicalLifeUpdateValue > 0) {
-            this.updateCurrentImAfterRequalification('mechanicalLifeMinutes', this.mechanicalLifeUpdateValue);
+            this.updateCurrentImAfterRequalification('roomLifeMinutes', this.mechanicalLifeUpdateValue);
             this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.newRemainingMechanicalLifeMinutes);
             this.updateCurrentImAfterRequalification('accumulatedTime', this.newAccumulatedTime);
         }
@@ -1964,7 +1962,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate) : null,
             "newStorageLifeExpirationDate": this.domain.newStorageLifeExpirationDate ? dateToFrmtDate(this.domain.newStorageLifeExpirationDate) : null,
             "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes || 0,
-            "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null
+            "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null,
+            "massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty
         };
     }
 

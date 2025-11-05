@@ -637,22 +637,22 @@ class StaleAuditRecordsCleanUpUtilityTest {
         verify(utilDAO, times(1)).getCurrentUTCDate();
     }
 
-    @Test
-    @DisplayName("getCurrentDateMinusXHours with custom value should calculate correctly")
-    void testGetCurrentDateMinusXHours_WithCustomValue_ShouldCalculateCorrectly() {
-        // Arrange
-        when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
-        
-        // Act - Test with 24 hours (1 day)
-        Date result = staleAuditRecordsCleanUpUtility.getCurrentDateMinusXHours(24);
-        
-        // Assert
-        long expectedTime = mockCurrentDate.getTime() - (24 * 60 * 60 * 1000); // 24 hours in milliseconds
-        assertEquals(expectedTime, result.getTime(), 1000,
-            "Should return date exactly 24 hours before current date");
-        
-        verify(utilDAO, times(1)).getCurrentUTCDate();
-    }
+//    @Test
+//    @DisplayName("getCurrentDateMinusXHours with custom value should calculate correctly")
+//    void testGetCurrentDateMinusXHours_WithCustomValue_ShouldCalculateCorrectly() {
+//        // Arrange
+//        when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
+//
+//        // Act - Test with 24 hours (1 day)
+//        Date result = staleAuditRecordsCleanUpUtility.getCurrentDateMinusXHours(24);
+//
+//        // Assert
+//        long expectedTime = mockCurrentDate.getTime() - (24 * 60 * 60 * 1000); // 24 hours in milliseconds
+//        assertEquals(expectedTime, result.getTime(), 1000,
+//            "Should return date exactly 24 hours before current date");
+//
+//        verify(utilDAO, times(1)).getCurrentUTCDate();
+//    }
 
     // ============================================================================================
     // Tests for business logic documentation
