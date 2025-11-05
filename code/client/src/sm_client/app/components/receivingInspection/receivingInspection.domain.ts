@@ -70,6 +70,10 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     configCreated?: string;
 }
 
+export interface SkipLotModalResultType {
+    action: 'cancel' | 'continue' | 'skip' | 'none';
+}
+
 @Injectable({
     providedIn: 'root'
 })
@@ -182,7 +186,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     previewCriteriaLoaded: boolean;
     findFormLoaded: any;
-    skipLotModalResolve: any;
+    skipLotModalResolve: ((value: SkipLotModalResultType) => void) | null;
 
     constructor() {
         super();
@@ -195,7 +199,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.lockedSn = 0;
         this.saveRiSubTiersFromInitiation = false;
         this.validationMap = new Map();
-        this.findFormLoaded = {};
 
         this.clear();
     }
@@ -288,6 +291,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationCanceled = false;
         this.isPendingInitialization = false;
         this.findFormLoaded = {};
+        this.skipLotModalResolve = null;
     }
 
     clearQueryCheckBoxData() {
