@@ -421,16 +421,15 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.selectedStep.transtat = 'D';
             }
 
-            // TFS-2093935-JMW-0005.22: Refresh grid to apply filter and hide deleted row
+            // Refresh grid to update transtat column display
             let dataGrid = this.opStepGridListComponent.getGridInstance();
-            if (this.selectedStep && this.selectedStep.transtat === 'D') {
-                this.applyTransstatFilter(dataGrid);
+            if (dataGrid) {
+                dataGrid.refresh();
             }
 
-            // Update selection to next available non-deleted row
+            // Update selection to next row
             if (this.opStepListGridData.length > 0) {
-                // TFS-2093935-JMW-0005.22: Find next row that is not deleted
-                let nextIndex = this.findNextNonDeletedRow(this.selectedStepIndex);
+                let nextIndex = this.selectedStepIndex;
 
                 if (nextIndex >= 0) {
                     this.selectedStepIndex = nextIndex;
@@ -456,50 +455,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             showModal("#yesNoDeleteWarningModal");
         }
-    }
-
-    /**
-     * TFS-2093935-JMW-0005.22: Find next non-deleted row for selection after delete
-     * Searches forward first, then backward if no forward row found
-     * @param startIndex - Index to start searching from
-     * @returns Index of next non-deleted row, or -1 if none found
-     */
-    findNextNonDeletedRow(startIndex: number): number {
-        // Search forward from startIndex
-        for (let i = startIndex; i < this.opStepListGridData.length; i++) {
-            if (this.opStepListGridData[i].transtat !== 'D') {
-                $log.info('TFS-2093935-JMW-0005.22: Found next non-deleted row forward at index', i);
-                return i;
-            }
-        }
-
-        // Search backward from startIndex
-        for (let i = startIndex - 1; i >= 0; i--) {
-            if (this.opStepListGridData[i].transtat !== 'D') {
-                $log.info('TFS-2093935-JMW-0005.22: Found next non-deleted row backward at index', i);
-                return i;
-            }
-        }
-
-        $log.info('TFS-2093935-JMW-0005.22: No non-deleted rows found');
-        return -1; // No non-deleted rows found
-    }
-
-    /**
-     * TFS-2093935-JMW-0005.22: Apply filter to hide deleted rows from grid display
-     * Rows with transtat='D' remain in opStepListGridData array for Apply function
-     * but are not visible in the grid UI
-     * @param gridComponent - DevExtreme grid component instance
-     */
-    applyTransstatFilter(gridComponent: any) {
-        if (!this.transtatEnabled) {
-            return;
-        }
-
-        // Filter rows where transtat is not 'D'
-        // Deleted rows stay in memory (opStepListGridData) but are hidden from view
-        gridComponent.filter(['transtat', '<>', 'D']);
-        $log.info('TFS-2093935-JMW-0005.22: Applied transtat filter to hide deleted rows');
     }
 
     applyRequest() {
@@ -705,10 +660,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
-
-            // TFS-2093935-JMW-0005.22: START - Filter out deleted rows from display
-            this.applyTransstatFilter(e.component);
-            // TFS-2093935-JMW-0005.22: END - Filter out deleted rows from display
 
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
