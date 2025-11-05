@@ -241,11 +241,11 @@
             
             <ng-template #clauseIdEditTemplate let-options="options">
                 <div class="cell-findform-editbox">
-                    <dx-text-box [value]="options.data.clauseCode" [maxLength]="8" (onValueChanged)="onClauseCodeValueChanged($event, options)" 
-                        [inputAttr]="{'style': 'text-transform: lowercase'}">
+                    <dx-text-box [value]="options.data.clauseCode" [maxLength]="8" (onValueChanged)="onClauseCodeValueChanged($event, options)"
+                        [inputAttr]="{'style': 'text-transform: lowercase'}" [disabled]="!purchasingDetailService.canEditAndIsActivePO">
                     </dx-text-box>
-                    <i  
-                        class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                    <i
+                        class="fa fa-ellipsis-v absolute-icon-middle-right"
                         (click)="openClauseCodeFindForm(options.rowIndex)">
                     </i>
                 </div>
