@@ -74,6 +74,15 @@ export class MdRoutingListService {
           },
           {
               "alignment": 'center',
+              "dataField": 'hostManaged',
+              "caption": lang['HOST_MANAGED'],
+              "dataType": 'boolean',
+              "calculateCellValue": function (data) {
+                  return (data.hostManaged == 'T' || data.hostManaged == true) ? true : false;
+              }
+          },
+          {
+              "alignment": 'center',
               "dataField": 'routingSequenceId',
               "caption": lang["ROUTE_SEQ_ID"]
           },

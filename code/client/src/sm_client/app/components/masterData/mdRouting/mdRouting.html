@@ -91,7 +91,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-5">
+        <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
             <input id='mdRouting6' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
@@ -110,6 +110,12 @@
             <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
             <input id='mdRouting9' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
+        </div>
+        <div class="col-md-2" style="padding-top: 20px">
+            <input id='hostManagedHeaderCheckbox' type="checkbox" tipTrueFalseValue
+            [disabled]="isQueryTab()"
+            [(ngModel)]="domain.routingData.routeCode.hostManaged" trueValue="T" falseValue="F">
+            <label attr.title="{{vari[0].HOST_MANAGED}}">{{vari[0].HOST_MANAGED}}</label>
         </div>
     </div>
 </div>
