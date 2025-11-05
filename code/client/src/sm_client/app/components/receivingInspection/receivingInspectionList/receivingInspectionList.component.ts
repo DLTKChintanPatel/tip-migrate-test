@@ -206,7 +206,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
-    queryRI(queryParams: QueryParamsType): void {	
+    queryRI(queryParams: QueryParamsType): void {
 		this.domain.initGridStateInfo();
         let params = queryParams.params;
         if (!params) {
@@ -235,6 +235,19 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
             params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
             params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+
+            // BUG 2108344: Validate that at least one status is selected
+            const hasStatusSelected = params.waitingInspection ||
+                                     params.startedInspection ||
+                                     params.completedInspection ||
+                                     params.waitingSourceInspection ||
+                                     params.startedSourceInspection ||
+                                     params.completedSourceInspection;
+
+            if (!hasStatusSelected) {
+                this.messageDialogBoxService.show(this.vari[0].SELECT_INSPECTION_STATUS_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
         }
         if (this.passedQuery) {
             if(params.conditions.includes(':385,'))

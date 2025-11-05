@@ -3551,7 +3551,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "traceCode":  selectedRow.traceCode,
             "heatCode":   selectedRow.heatCode,
             "ipsn":       this.domain.inspectDetails.ipRec.ipsn,
-            "accessType": "E"
+            "accessType": "E",
+            "stateToReturn": this.fromState.indexOf('shopfloorexecution') !== -1 ?
+                'app.shopfloorexecution.sfeipinspectresult' : 'app.ipinspect.ipinspectresult'
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
             this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
