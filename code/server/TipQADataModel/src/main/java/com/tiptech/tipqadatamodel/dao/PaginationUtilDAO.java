@@ -77,11 +77,14 @@ public class PaginationUtilDAO extends BaseDAO {
                 "            ELSE 1\n" +
                 "        END AS HAS_COUNTRY_CODE\n" +
                 "    FROM G_ITEM_MASTER " + lockString + "\n" +
-                "    WHERE PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
-        if (useOrigBu) {
-            sql.append("        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
-        } else {
-            sql.append("        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+                " WHERE 1=1\n");
+        if (!isNullorEmpty(tableName) && !isNullorEmpty(pnColumnName)) {
+            sql.append("    AND PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
+            if (useOrigBu) {
+                sql.append("        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+            } else {
+                sql.append("        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+            }
         }
         sql.append("    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n");
         sql.append(")");

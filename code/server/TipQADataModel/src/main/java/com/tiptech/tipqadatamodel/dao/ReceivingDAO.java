@@ -1098,7 +1098,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.CRIT_IS_100_PCT_REQUIRED,  \n"); //108
         sql.append("  RI_CRITERIA.ACCOUNTABILITY AS ACCOUNTABILITY, \n"); //109
         sql.append("  " + riCommCritTable + ".ACCOUNTABILITY AS ACCOUNTABILITY_2, \n"); // 110
-        sql.append("  RES.MEAN,  \n");
+        sql.append("  CASE WHEN RI_NUM_RESULT.MEASURE IS NULL THEN NULL ELSE RES.MEAN END AS MEAN,  \n");
         sql.append("  RES.INT_CRIT_TYPE,  \n");
         sql.append("  RI_CRITERIA.PERCENT_QTY, \n"); // 113
         sql.append("  " + riCommCritTable + ".MEASUREMENT_TYPE AS MEASURETYPE2, \n"); //114
