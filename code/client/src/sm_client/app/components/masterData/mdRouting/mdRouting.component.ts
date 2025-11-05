@@ -13,6 +13,7 @@ import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { isNullOrEmptyString } from '../../../utils/objectUtils';
 import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -76,6 +77,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
         if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
             this.getSfeSetup();
+            this.getMdSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
@@ -199,6 +201,22 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 if (isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
+    }
+
+    getMdSetup() {
+        let params: ModuleSetupRequestDTO = {
+            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'MD'
+        };
+        return this.angularDataService.getModuleSetupDataForMD(params).pipe(map(response => response.body))
+            .subscribe(data => {
+                if (data && !isNullOrEmptyString(data.message)) {
+                    // Handle any error messages if needed
+                } else if (data && data.mdPwadmin) {
+                    this.domain.mdSetup = data.mdPwadmin;
                 }
             });
     }
@@ -364,9 +382,57 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeType":          "S",
             "routeReleased":      "T",
             "routeNumber":        1,
-            "planApprovalStatus": "APPROVED"
+            "planApprovalStatus": "APPROVED",
+            "hostManaged":        "F"
         };
-        this.domain.dispatchEvent("ROUTING_CREATE");
+
+        // TFS-2093935-JMW-0005.01: Evaluate BU parameter for host routing enablement
+        // If "Create Outbound Host Routing Records" parameter is NOT selected,
+        // ignore AC Module Setup parameter and use existing functionality
+        const createOutboundEnabled = this.userData.businessUnitObj?.createOutboundHostRoutingRecords === 'T';
+
+        if (!createOutboundEnabled) {
+            // BU parameter NOT enabled - use existing flow, hostManaged remains 'F'
+            this.navigateToRouteTab();
+            this.domain.dispatchEvent("ROUTING_CREATE");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.02: BU parameter IS enabled - check AC Module Setup
+        // If "Allow user to Manage Host Routings" parameter is NOT selected,
+        // use existing functionality and do not prompt user
+        const allowManageHostRouting = this.domain.mdSetup?.alwManageHostRouting === 'T';
+
+        if (!allowManageHostRouting) {
+            // AC Module Setup NOT enabled - use existing flow, hostManaged remains 'F'
+            this.navigateToRouteTab();
+            this.domain.dispatchEvent("ROUTING_CREATE");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.03: Both parameters enabled - show prompt to user
+        // Prompt: "Do you wish to make this routing a Host Managed Routing?"
+        // with Yes, No, and Cancel buttons
+        this.warningMessage = this.vari[0].HOST_MANAGED_ROUTING_PROMPT;
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                // TFS-2093935-JMW-0005.06: User selected Yes - enable host managed
+                this.domain.routingData.routeCode.hostManaged = 'T';
+                this.navigateToRouteTab();
+                this.domain.dispatchEvent("ROUTING_CREATE");
+            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                // TFS-2093935-JMW-0005.05: User selected No - continue as non-host routing
+                // hostManaged remains 'F' (already set at line 386)
+                this.navigateToRouteTab();
+                this.domain.dispatchEvent("ROUTING_CREATE");
+            } else if (response == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                // TFS-2093935-JMW-0005.04: User selected Cancel - abort insert
+                // Reset flags that were set by createRouting() to cancel the operation
+                this.domain.recordEdited = false;
+                this.domain.newRecord = false;
+                // Do not dispatch ROUTING_CREATE - routing creation is aborted
+            }
+        });
     }
 
     requestSave() {

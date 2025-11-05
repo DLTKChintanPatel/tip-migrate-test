@@ -8,8 +8,8 @@
         <div [ngStyle]="{'white-space': preserveSpace ? 'pre-wrap' : 'pre-line'}" *ngIf="!isHtmlMessage">{{message}}</div>
     </div>
     <div class="modal-footer">
-        <button id='messageDialogBoxButton1' type="button" *ngIf="showNo" class="btn btn-primary" (mousedown)="cancel('NO')" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
         <button id='messageDialogBoxButton2' type="button" *ngIf="showYes" class="btn btn-primary" (keyup.enter)="ok('YES')" (click)="ok('YES')" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+        <button id='messageDialogBoxButton1' type="button" *ngIf="showNo" class="btn btn-primary" (mousedown)="cancel('NO')" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
         <button id='messageDialogBoxButton3' type="button" *ngIf="showCancel" class="btn btn-primary" (mousedown)="cancel('CANCEL')" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
         <button id='messageDialogBoxButton4' type="button" *ngIf="showOk" class="btn btn-primary" (keyup.enter)="ok('OK')" (click)="ok('OK')" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
         <button id='messageDialogBoxButton5' type="button" *ngIf="showWipe" class="btn btn-primary" 
