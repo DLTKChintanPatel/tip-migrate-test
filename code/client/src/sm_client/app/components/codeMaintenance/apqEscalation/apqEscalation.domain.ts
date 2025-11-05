@@ -22,7 +22,6 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
     originalGridData: (ApqRecord) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     queriedData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -51,9 +50,6 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
 
     clear () {
         this.queryData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
-        };
-        this.userData = {
             "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
         };
         this.recordEdited = false;
@@ -163,12 +159,8 @@ export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEv
         this.queryData = {
             "selectedStatus": [],
         };
-        this.userData = {
-            "selectedStatus": [],
-        };
         this.allOpenStatusSelected = false;
     }
-
 }
 
 interface QueryType {
