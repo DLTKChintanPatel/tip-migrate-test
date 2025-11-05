@@ -10,6 +10,7 @@ export interface FmeRecord extends BaseInterface {
      fmeDeptResp?: string;
      fmeType?: string;
      typeRev?: number;
+     fmeStyle?: string;
      fmeRev?: string;
      fmeSummary?: string;
      fmePo?: string;

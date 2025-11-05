@@ -14,10 +14,12 @@ import { FailureModeFindFormModule } from "../../common/findFormAngular/failureM
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
+import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.module";
 
 @NgModule({
     imports: [
-        CommonModule, 
+        CommonModule,
+        TipAgGridModule, 
         FormsModule,    
         UIRouterModule.forChild({
             states: [fmeTaskPlanState]

@@ -15,6 +15,7 @@ public class FmeTypeHist extends DomainBase {
     private String type;
     private long typeRev;
     private String typeDesc;
+    private String fmeStyle;
 //    private String approveAssignmnt;
 //    private String waitClsAssignmnt;
     private String alwVdFromNew;
@@ -305,6 +306,14 @@ public class FmeTypeHist extends DomainBase {
 
     public void setTypeDesc(String typeDesc) {
         this.typeDesc = typeDesc;
+    }
+
+    public String getFmeStyle() {
+        return fmeStyle;
+    }
+
+    public void setFmeStyle(String fmeStyle) {
+        this.fmeStyle = fmeStyle;
     }
 
 //    public String getApproveAssignmnt() {

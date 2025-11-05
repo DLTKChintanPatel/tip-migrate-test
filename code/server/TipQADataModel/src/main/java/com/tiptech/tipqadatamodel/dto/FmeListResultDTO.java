@@ -119,6 +119,7 @@ public class FmeListResultDTO extends FmeRecord {
         this.setFmeType((String) item[index++]);
         this.setTypeRev((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
         index++;
+        this.setFmeStyle((String) item[index++]);
         this.setRevision(((BigDecimal) item[index++]).longValue());
         this.setWhoModified((String) item[index++]);
         this.setDateModified((Date) item[index++]);

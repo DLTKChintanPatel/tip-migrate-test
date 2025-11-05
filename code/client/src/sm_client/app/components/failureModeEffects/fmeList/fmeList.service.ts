@@ -155,6 +155,12 @@ export class FmeListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'fmeStyle',
+                "dataType":  'string',
+                "caption":   'FME Style'
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'typeRev',
                 "dataType":  'number',
                 "caption":   lang.FME_TYPE_REVISION

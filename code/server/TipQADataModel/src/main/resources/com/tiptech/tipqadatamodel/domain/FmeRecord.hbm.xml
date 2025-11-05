@@ -59,6 +59,11 @@
                 </comment>
             </column>
         </property>
+        <property name="fmeStyle" type="string">
+            <column name="FME_STYLE" length="50">
+                <comment>FME Style: The FMEA style type from the associated FME Type (Design, Process, System, Software, Service, Functional, or Logistics).</comment>
+            </column>
+        </property>
         <property name="fmeRev" type="string">
             <column name="FME_REV" length="2">
                 <comment>Revision: An alpha character denoting the number of times the FME has been reversed from one or

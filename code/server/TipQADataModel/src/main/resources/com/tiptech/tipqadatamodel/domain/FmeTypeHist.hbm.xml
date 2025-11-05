@@ -26,6 +26,11 @@
                 <comment>Adv. Product Quality Type Code Description.</comment>
             </column>
         </property>
+        <property name="fmeStyle" type="string">
+            <column name="FME_STYLE" length="50">
+                <comment>FME Style: Determines the type of FMEA (Design, Process, System, Software, Service, Functional, or Logistics Failure Mode and Effects Analysis).</comment>
+            </column>
+        </property>
         <property name="alwVdFromNew" type="string">
             <column name="ALW_VD_FROM_NEW" length="1" not-null="true">
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>

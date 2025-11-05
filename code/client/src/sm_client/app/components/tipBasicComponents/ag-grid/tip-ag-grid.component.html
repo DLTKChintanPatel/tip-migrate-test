@@ -1,0 +1,71 @@
+<div class="tip-ag-grid-container" [attr.id]="gridContainer">
+    <!-- Debug: columnDefs length = {{columnDefs?.length}}, rowData length = {{rowData?.length}} -->
+    <ag-grid-angular
+        *ngIf="columnDefs && columnDefs.length > 0"
+        [class]="'ag-theme-balham ' + (gridContainer || '')"
+        [style.width]="gridConfig?.width || '100%'"
+        [style.height]="gridConfig?.height + 'px' || '500px'"
+
+        theme="legacy"
+        [enableCellSpan]="true"
+
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+
+        [rowSelection]="rowSelection"
+        [rowMultiSelectWithClick]="false"
+        [suppressRowClickSelection]="true"
+
+        [pagination]="pagination"
+        [paginationPageSize]="paginationPageSize"
+        [cacheBlockSize]="cacheBlockSize"
+
+        [enableRangeSelection]="true"
+        [enableFillHandle]="true"
+        [undoRedoCellEditing]="true"
+        [undoRedoCellEditingLimit]="20"
+
+        [suppressCopyRowsToClipboard]="false"
+        [suppressCopySingleCellRanges]="false"
+        [processDataFromClipboard]="processDataFromClipboard"
+        [processCellFromClipboard]="processCellFromClipboard"
+
+        [animateRows]="true"
+        [enableCellTextSelection]="true"
+        [suppressCellFocus]="false"
+
+        [rowHeight]="gridConfig.rowHeight"
+        [headerHeight]="gridConfig.headerHeight"
+
+        [suppressColumnVirtualisation]="false"
+        [suppressRowVirtualisation]="false"
+
+        [rowDragManaged]="gridConfig.rowDragging?.enabled || false"
+        [rowDragMultiRow]="true"
+
+        (gridReady)="onGridReady($event)"
+        (firstDataRendered)="onFirstDataRendered($event)"
+        (rowClicked)="onRowClicked($event)"
+        (cellClicked)="onCellClicked($event)"
+        (selectionChanged)="onSelectionChanged($event)"
+        (cellEditingStarted)="onCellEditingStarted($event)"
+        (cellValueChanged)="onCellValueChanged($event)"
+        (rowDragEnd)="onRowDragEnd($event)"
+    >
+    </ag-grid-angular>
+
+    <!-- Record count display (if configured) -->
+    <div *ngIf="gridContainer" [attr.id]="gridContainer + 'recordNumInfo'" class="record-num-info" style="display: none;">
+        <span>Records: </span>
+        <input type="text" [attr.id]="gridContainer + 'recordNum'" readonly class="record-num-display" />
+    </div>
+
+    <!-- Loading indicator -->
+    <div *ngIf="isExporting" class="grid-loading-overlay">
+        <div class="loading-spinner">
+            <i class="fa fa-spinner fa-spin"></i>
+            <span>Exporting...</span>
+        </div>
+    </div>
+</div>

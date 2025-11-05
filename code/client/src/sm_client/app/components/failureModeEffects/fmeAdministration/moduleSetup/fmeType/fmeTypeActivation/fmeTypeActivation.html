@@ -5,7 +5,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" [attr.title]="vari[0].GENERAL">{{vari[0].GENERAL}}</legend>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label [attr.title]="vari[0].FME_TYPE">{{vari[0].FME_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
@@ -13,16 +13,30 @@
                     </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
                     </div>
-                    <div class="col-sm-5">
+                    <div class="col-sm-2">
                         <input id='fmeTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                     </div>
+                    <div class="col-sm-2 text-right">
+                        <label title="FME Style">FME Style</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
+                            <option value="DFMEA">Design Failure Mode & Affects</option>
+                            <option value="PFMEA">Process Failure Mode & Affects</option>
+                            <option value="SFMEA">System Failure Mode & Affects</option>
+                            <option value="SoFMEA">Software Failure Mode & Affects</option>
+                            <option value="SeFMEA">Service Failure Mode & Affects</option>
+                            <option value="FFMEA">Functional Failure Mode & Affects</option>
+                            <option value="LFMEA">Logistics Failure Mode and Affects</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="row equal-margin">
-                    <div class="col-sm-3 text-right">
+                    <div class="col-sm-2 text-right">
                         <label [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
