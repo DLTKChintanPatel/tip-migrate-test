@@ -29,6 +29,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'out-transaction',
@@ -43,8 +44,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         WorkOrderFindFormComponent,
         LocationFindFormComponent,
         ProjectFindFormComponent,
-        ContractFindFormComponent
-    ],    
+        ContractFindFormComponent,
+        CapitalizeDirective
+    ],
 })
 
 export class OutTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

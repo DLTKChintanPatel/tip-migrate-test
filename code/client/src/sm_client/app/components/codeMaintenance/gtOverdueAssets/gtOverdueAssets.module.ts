@@ -34,8 +34,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDownloadFileModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        GtOverdueAssets
+        RouterModule
+        // GtOverdueAssets removed - component is now standalone
     ],
 })
 class GtOverdueAssetsModule { }

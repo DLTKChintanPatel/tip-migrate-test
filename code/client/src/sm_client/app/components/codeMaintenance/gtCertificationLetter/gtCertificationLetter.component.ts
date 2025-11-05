@@ -14,6 +14,7 @@ import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCertificationLetterDTO } from 'src/sm_client/app/common/dataservice/dto/gtCertificationLetterDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-certification-letter',
@@ -22,7 +23,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule
     ],  })
 export class GtCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;
@@ -33,6 +35,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     constructor(private gtCertificationLetterService: GtCertificationLetterService, angularDataService: AngularDataService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("gtCertificationLetter", angularDataService, navigationService, null, tipSharedService, router);
+        this.record = {};
     }
 
     ngOnInit(): void {

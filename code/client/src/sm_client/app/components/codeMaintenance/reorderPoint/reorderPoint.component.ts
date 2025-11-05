@@ -15,6 +15,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GtReorderPointReportDTO } from 'src/sm_client/app/common/dataservice/dto/gtReorderPointReportDTO.model';
 import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'reorder-point',
@@ -24,7 +25,10 @@ import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInven
         CommonModule,
         FormsModule,
         TipDownloadFileComponent,
-        StockRoomFindFormComponent
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent,
+        ConsumableInventoryFindFormComponent,
+        CapitalizeDirective
     ]
 })
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{

@@ -36,7 +36,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent,
-        StockRoomFindFormComponent
+        StockRoomFindFormComponent,
+        AssetNumberFindFormComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ToolTypeFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProcedureCodeFindFormComponent,
+        AssetStatusFindFormComponent,
+        StockRoomLocFindFormComponent,
+        AssetCategoryFindFormComponent
     ]
 })
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
@@ -100,6 +109,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
     constructor(private gtPMScheduleService: GtPMScheduleService, angularDataService: AngularDataService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("gtPMSchedule", angularDataService, navigationService, null, tipSharedService, router);
+        this.record = {};
     }
 
     ngOnInit(): void {
