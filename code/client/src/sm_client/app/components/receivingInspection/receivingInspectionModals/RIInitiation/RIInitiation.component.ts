@@ -282,8 +282,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 // Don't call loadCriteriaBeforeInitiation() - user stays in modal
             });
         } else {
-            // No serials to save, proceed directly
-            this.loadCriteriaBeforeInitiation();
+            // No serials to save, check skip lot then proceed directly
+            this.checkAndShowSkipLotModal().then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
+            }).catch(() => {
+                console.log("[Initiation] Criteria loading failed, staying in modal");
+            });
         }
     }
 
