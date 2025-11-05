@@ -1,12 +1,11 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
+import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
@@ -21,8 +20,8 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
-
+    ]
+})
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;
     vari: any[];
@@ -157,7 +156,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.router.navigate([this.convertStateToRoute('app.masterdata.planningtype.planningtypeformview')]);
+        this.navigate([this.convertStateToRoute('app.masterdata.planningtype.planningtypeformview')]);
     }
 
     cancelChanges() {

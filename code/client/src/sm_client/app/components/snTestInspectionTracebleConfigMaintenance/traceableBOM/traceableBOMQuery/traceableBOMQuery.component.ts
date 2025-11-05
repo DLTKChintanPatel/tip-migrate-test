@@ -3,10 +3,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
 import { TcBOMUpperQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperQueryRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -34,8 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         FormsModule,
         PartCriticalityFindFormComponent
-    ],    
-    
+    ] 
 })
 export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
@@ -66,19 +63,11 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         this.traceableBOMQueryService = traceableBOMQueryService;
         this.domain = domain;
         super.activate();
-
-    }
-
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        return stateName ? "/" + stateName.replace(/\./g, "/") : "";
     }
 
     ngOnInit(): void {
         super.onInit();
-
         this.setState(true, false, false);
-
     }
 
     ngOnDestroy(): void {
@@ -126,7 +115,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.router.navigate([this.convertStateToRoute('app.traceablebom.traceablebomupperlist')]);
+                this.navigate([this.convertStateToRoute('app.traceablebom.traceablebomupperlist')]);
                 this.loadTraceableConfiguration();
             }
         });
@@ -144,7 +133,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
             'llTraceByUid',
             'llExternallyManaged',
             'ulExternallyManaged'
-    ];
+        ];
 
         traceCodeStates.forEach(traceCodeState => {
             if (params.hasOwnProperty(traceCodeState)) {
@@ -164,13 +153,11 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
 
     updateSoftwareTypes() {
         const softwareTypeList = [ 'N', 'C', 'I' ];
-
         this.domain.query.llSoftwareType = softwareTypeList.filter(type => this.softwareTypes[type]);
     }
 
     updateItemTypes() {
         const itemTypeList = [ 'E', 'M', 'P' ];
-
         this.domain.query.llItemType = itemTypeList.filter(type => this.itemTypes[type]);
     }
 
@@ -190,7 +177,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     }
 
     openUlWorkOrderFind() {
-
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -201,7 +187,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     }
 
     openPartCriticalityFindForm(partCritSelector: string) {
-      
         this.domain.queryPartCriticalitySelector = partCritSelector;
         this.partCriticalityFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -222,4 +207,4 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-}// Missing CommonModule export
+}

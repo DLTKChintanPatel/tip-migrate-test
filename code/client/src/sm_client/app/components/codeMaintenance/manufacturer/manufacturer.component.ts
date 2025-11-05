@@ -1,10 +1,9 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -247,4 +246,4 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         }
         return true;
     }
-}// Missing CommonModule export
+}

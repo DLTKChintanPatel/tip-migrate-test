@@ -5,14 +5,11 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
-const AP = new WeakMap();
-
 export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MANUFACTURER_CHANGES' | 'CREATE_MANUFACTURER_RECORD' | 'DELETE_MANUFACTURER_RECORD' | 'SAVE_MANUFACTURER_CHANGES';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData: {
@@ -25,18 +22,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
         usingChildren: boolean,
-    }
-    userData: {
-        manufacturer: string,
-        manufacturerDesc: string,
-        city: string,
-        state: string,
-        zip: string,
-        country: string,
-        issuingAgencyCode: string,
-        enterpriseIdentifier: string,
-        usingChildren: boolean,
-    }
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -48,6 +34,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
     screenReadOnly: boolean;
     gridSettings: any;
     dataGrid: GridComponent;
+
     constructor() {
         super();
         this.clear();
@@ -62,20 +49,8 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
     }
 
     clear() {
-        AP.set(this, {});
         this.active = true;
         this.queryData = {
-            manufacturer: '',
-            manufacturerDesc: '',
-            city: '',
-            state: '',
-            zip: '',
-            country: '',
-            issuingAgencyCode: '',
-            enterpriseIdentifier: '',
-            usingChildren: false,
-        };
-        this.userData = {
             manufacturer: '',
             manufacturerDesc: '',
             city: '',
