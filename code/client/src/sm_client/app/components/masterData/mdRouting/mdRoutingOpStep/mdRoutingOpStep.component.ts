@@ -7,7 +7,7 @@ import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
-import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -171,15 +171,16 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         });
 
         // TFS-2093935-JMW-0005.19: Handle Save button click when on Operation Step Relation tab
-        // Check if operation steps exist and show PREVENT-UM-0001 warning if none
+        // Check if non-deleted operation steps exist and show PREVENT-UM-0001 warning if none
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
             $log.info('TFS-2093935-JMW-0005.19: Save button clicked on Operation Step Relation tab');
 
-            // Check if operation steps exist
-            if (!self.opStepListGridData || self.opStepListGridData.length === 0) {
+            // Check if non-deleted operation steps exist
+            let nonDeletedSteps = self.opStepListGridData ? self.opStepListGridData.filter(step => step.transtat !== 'D') : [];
+            if (!nonDeletedSteps || nonDeletedSteps.length === 0) {
                 self.warningMessage = self.vari[0].PREVENT_UM_0001;
-                showModal("#preventSaveWarningModal");
-                $log.info('TFS-2093935-JMW-0005.19: PREVENT-UM-0001 warning shown - no operation steps exist');
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                $log.info('TFS-2093935-JMW-0005.19: PREVENT-UM-0001 warning shown - no non-deleted operation steps exist');
             } else {
                 // Operation steps exist, trigger apply
                 $log.info('TFS-2093935-JMW-0005.19: Operation steps exist, triggering apply');
@@ -526,7 +527,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         let nonDeletedSteps = this.opStepListGridData ? this.opStepListGridData.filter(step => step.transtat !== 'D') : [];
         if (!nonDeletedSteps || nonDeletedSteps.length === 0) {
             this.warningMessage = this.vari[0].PREVENT_UM_0001;
-            showModal("#preventSaveWarningModal");
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             $log.info('TFS-2093935-JMW-0005.19: Preventing save - no non-deleted operation steps exist');
             return; // TFS-2093935-JMW-0005.20: Cancel save, stay on OpStep tab
         }
@@ -623,18 +624,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.warningMessage = this.vari[0].SAVE_FAILED || 'Operation steps apply failed';
                 showModal("#generalRoutingOpWarningModal");
             });
-    }
-
-    /**
-     * TFS-2093935-JMW-0005.20: Handle warning when trying to save without operation steps
-     * Cancel save, keep record in edit mode, stay on Operation Step Relation tab
-     */
-    preventSaveWarningOk() {
-        hideModal("#preventSaveWarningModal");
-        // Do nothing else - user stays on OpStep tab
-        // Record remains in edit mode (domain.recordEdited stays true)
-        // User can add operation steps and try Apply again
-        $log.info('TFS-2093935-JMW-0005.20: Save cancelled. User can add operation steps and retry.');
     }
 
     modelClickYes() {
