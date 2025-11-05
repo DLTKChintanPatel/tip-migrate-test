@@ -21,7 +21,6 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
     originalGridData: (GtFedSupplyCodeResponseDTO) [];
     newRecord: boolean;
     queryData: FederalSupplyCodeQueryData;
-    userData: FederalSupplyCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtFedSupplyCode262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.federalsupplycode", "FEDERAL_SUPPLY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/federalsupplycode", "FEDERAL_SUPPLY_CODE");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -156,9 +152,6 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

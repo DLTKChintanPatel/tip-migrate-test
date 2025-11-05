@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'asset-limitation-form-view',
     templateUrl: './assetLimitationFormView.html',
@@ -20,7 +21,8 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule
+    CommonModule,
+    CapitalizeDirective
   ]
 })
 export class AssetLimitationFormView extends BaseComponentController implements OnInit, OnDestroy {

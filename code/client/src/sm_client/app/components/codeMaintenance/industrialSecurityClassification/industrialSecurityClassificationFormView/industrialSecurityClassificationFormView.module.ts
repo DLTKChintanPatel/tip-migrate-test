@@ -25,8 +25,8 @@ import { CommonModule } from '@angular/common';
         DxCheckBoxModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),  // Modal component - no routing needed
-        IndustrialSecurityClassificationFormView
+        RouterModule.forChild([])  // Modal component - no routing needed
+        // MIGRATION: IndustrialSecurityClassificationFormView removed - now standalone component
     ],
 })
 class IndustrialSecurityClassificationFormViewModule { }

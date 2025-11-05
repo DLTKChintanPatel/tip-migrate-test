@@ -22,8 +22,8 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        StockroomQuery
+        RouterModule
+        // MIGRATION: StockroomQuery removed - now standalone component
     ],
 })
 class StockroomQueryModule { }

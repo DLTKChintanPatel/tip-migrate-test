@@ -1788,6 +1788,121 @@ export const routes: Routes = [
             ]
           },
           {
+            path: 'assetcategory',
+            loadComponent: () => import('./components/codeMaintenance/assetCategory/assetCategory.component').then(m => m.AssetCategory),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetcategoryquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetcategoryquery',
+                loadComponent: () => import('./components/codeMaintenance/assetCategory/assetCategoryQuery/assetCategoryQuery.component').then(m => m.AssetCategoryQuery)
+              },
+              {
+                path: 'assetcategorylist',
+                loadComponent: () => import('./components/codeMaintenance/assetCategory/assetCategoryList/assetCategoryList.component').then(m => m.AssetCategoryList)
+              },
+              {
+                path: 'assetcategoryformview',
+                loadComponent: () => import('./components/codeMaintenance/assetCategory/assetCategoryFormView/assetCategoryFormView.component').then(m => m.AssetCategoryFormView)
+              }
+            ]
+          },
+          {
+            path: 'assetclassification',
+            loadComponent: () => import('./components/codeMaintenance/assetClassification/assetClassification.component').then(m => m.AssetClassification),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetclassificationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetclassificationquery',
+                loadComponent: () => import('./components/codeMaintenance/assetClassification/assetClassificationQuery/assetClassificationQuery.component').then(m => m.AssetClassificationQuery)
+              },
+              {
+                path: 'assetclassificationlist',
+                loadComponent: () => import('./components/codeMaintenance/assetClassification/assetClassificationList/assetClassificationList.component').then(m => m.AssetClassificationList)
+              },
+              {
+                path: 'assetclassificationformview',
+                loadComponent: () => import('./components/codeMaintenance/assetClassification/assetClassificationFormView/assetClassificationFormView.component').then(m => m.AssetClassificationFormView)
+              }
+            ]
+          },
+          {
+            path: 'assetcriticalitycode',
+            loadComponent: () => import('./components/codeMaintenance/assetCriticalitycode/assetCriticalityCode.component').then(m => m.AssetCriticalityCode),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetcriticalitycodequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetcriticalitycodequery',
+                loadComponent: () => import('./components/codeMaintenance/assetCriticalitycode/assetCriticalitycodeQuery/assetCriticalityCodeQuery.component').then(m => m.AssetCriticalityCodeQuery)
+              },
+              {
+                path: 'assetcriticalitycodelist',
+                loadComponent: () => import('./components/codeMaintenance/assetCriticalitycode/assetCriticalitycodeList/assetCriticalityCodeList.component').then(m => m.AssetCriticalityCodeList)
+              },
+              {
+                path: 'assetcriticalitycodeformview',
+                loadComponent: () => import('./components/codeMaintenance/assetCriticalitycode/assetCriticalitycodeFormView/assetCriticalityCodeFormView.component').then(m => m.AssetCriticalityCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'assetlimitation',
+            loadComponent: () => import('./components/codeMaintenance/assetLimitation/assetLimitation.component').then(m => m.AssetLimitation),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetlimitationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetlimitationquery',
+                loadComponent: () => import('./components/codeMaintenance/assetLimitation/assetLimitationQuery/assetLimitationQuery.component').then(m => m.AssetLimitationQuery)
+              },
+              {
+                path: 'assetlimitationlist',
+                loadComponent: () => import('./components/codeMaintenance/assetLimitation/assetLimitationList/assetLimitationList.component').then(m => m.AssetLimitationList)
+              },
+              {
+                path: 'assetlimitationformview',
+                loadComponent: () => import('./components/codeMaintenance/assetLimitation/assetLimitationFormView/assetLimitationFormView.component').then(m => m.AssetLimitationFormView)
+              }
+            ]
+          },
+          {
+            path: 'assetstatus',
+            loadComponent: () => import('./components/codeMaintenance/assetStatus/assetStatus.component').then(m => m.AssetStatus),
+            children: [
+              {
+                path: '',
+                redirectTo: 'assetstatusquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'assetstatusquery',
+                loadComponent: () => import('./components/codeMaintenance/assetStatus/assetStatusQuery/assetStatusQuery.component').then(m => m.AssetStatusQuery)
+              },
+              {
+                path: 'assetstatuslist',
+                loadComponent: () => import('./components/codeMaintenance/assetStatus/assetStatusList/assetStatusList.component').then(m => m.AssetStatusList)
+              },
+              {
+                path: 'assetstatusformview',
+                loadComponent: () => import('./components/codeMaintenance/assetStatus/assetStatusFormView/assetStatusFormView.component').then(m => m.AssetStatusFormView)
+              }
+            ]
+          },
+          {
             path: 'binlocation',
             loadComponent: () => import('./components/codeMaintenance/binLocation/binLocation.component').then(m => m.BinLocation),
             children: [
@@ -2530,6 +2645,29 @@ export const routes: Routes = [
             ]
           },
           {
+            path: 'intervaltype',
+            loadComponent: () => import('./components/codeMaintenance/intervalType/intervalType.component').then(m => m.IntervalType),
+            children: [
+              {
+                path: '',
+                redirectTo: 'intervaltypequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'intervaltypequery',
+                loadComponent: () => import('./components/codeMaintenance/intervalType/intervalTypeQuery/intervalTypeQuery.component').then(m => m.IntervalTypeQuery)
+              },
+              {
+                path: 'intervaltypelist',
+                loadComponent: () => import('./components/codeMaintenance/intervalType/intervalTypeList/intervalTypeList.component').then(m => m.IntervalTypeList)
+              },
+              {
+                path: 'intervaltypeformview',
+                loadComponent: () => import('./components/codeMaintenance/intervalType/intervalTypeFormView/intervalTypeFormView.component').then(m => m.IntervalTypeFormView)
+              }
+            ]
+          },
+          {
             path: 'locationcode',
             loadComponent: () => import('./components/codeMaintenance/locationCode/locationCode.component').then(m => m.LocationCode),
             children: [
@@ -2572,6 +2710,98 @@ export const routes: Routes = [
               {
                 path: 'mdcategorycodeformview',
                 loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MDCategoryCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'procedurecode',
+            loadComponent: () => import('./components/codeMaintenance/procedureCode/procedureCode.component').then(m => m.ProcedureCode),
+            children: [
+              {
+                path: '',
+                redirectTo: 'procedurecodequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'procedurecodequery',
+                loadComponent: () => import('./components/codeMaintenance/procedureCode/procedureCodeQuery/procedureCodeQuery.component').then(m => m.ProcedureCodeQuery)
+              },
+              {
+                path: 'procedurecodelist',
+                loadComponent: () => import('./components/codeMaintenance/procedureCode/procedureCodeList/procedureCodeList.component').then(m => m.ProcedureCodeList)
+              },
+              {
+                path: 'procedurecodeformview',
+                loadComponent: () => import('./components/codeMaintenance/procedureCode/procedureCodeFormView/procedureCodeFormView.component').then(m => m.ProcedureCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'repair',
+            loadComponent: () => import('./components/codeMaintenance/repair/repair.component').then(m => m.Repair),
+            children: [
+              {
+                path: '',
+                redirectTo: 'repairquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'repairquery',
+                loadComponent: () => import('./components/codeMaintenance/repair/repairQuery/repairQuery.component').then(m => m.RepairQuery)
+              },
+              {
+                path: 'repairlist',
+                loadComponent: () => import('./components/codeMaintenance/repair/repairList/repairList.component').then(m => m.RepairList)
+              },
+              {
+                path: 'repairformview',
+                loadComponent: () => import('./components/codeMaintenance/repair/repairFormView/repairFormView.component').then(m => m.RepairFormView)
+              }
+            ]
+          },
+          {
+            path: 'stockroom',
+            loadComponent: () => import('./components/codeMaintenance/stockRoom/stockroom.component').then(m => m.Stockroom),
+            children: [
+              {
+                path: '',
+                redirectTo: 'stockroomquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'stockroomquery',
+                loadComponent: () => import('./components/codeMaintenance/stockRoom/stockRoomQuery/stockroomQuery.component').then(m => m.StockroomQuery)
+              },
+              {
+                path: 'stockroomlist',
+                loadComponent: () => import('./components/codeMaintenance/stockRoom/stockRoomList/stockroomList.component').then(m => m.StockroomList)
+              },
+              {
+                path: 'stockroomformview',
+                loadComponent: () => import('./components/codeMaintenance/stockRoom/stockRoomFormView/stockroomFormView.component').then(m => m.StockroomFormView)
+              }
+            ]
+          },
+          {
+            path: 'stockroomlocation',
+            loadComponent: () => import('./components/codeMaintenance/stockRoomLocation/stockRoomLocation.component').then(m => m.StockRoomLocation),
+            children: [
+              {
+                path: '',
+                redirectTo: 'stockroomlocationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'stockroomlocationquery',
+                loadComponent: () => import('./components/codeMaintenance/stockRoomLocation/stockRoomLocationQuery/stockRoomLocationQuery.component').then(m => m.StockRoomLocationQuery)
+              },
+              {
+                path: 'stockroomlocationlist',
+                loadComponent: () => import('./components/codeMaintenance/stockRoomLocation/stockRoomLocationList/stockRoomLocationList.component').then(m => m.StockRoomLocationList)
+              },
+              {
+                path: 'stockroomlocationformview',
+                loadComponent: () => import('./components/codeMaintenance/stockRoomLocation/stockRoomLocationFormView/stockRoomLocationFormView.component').then(m => m.StockRoomLocationFormView)
               }
             ]
           },
@@ -2934,6 +3164,75 @@ export const routes: Routes = [
               {
                 path: 'eventlocationformview',
                 loadComponent: () => import('./components/codeMaintenance/eventLocation/eventLocationFormView/eventLocationFormView.component').then(m => m.EventLocationFormView)
+              }
+            ]
+          },
+          {
+            path: 'federalsupplyclassification',
+            loadComponent: () => import('./components/codeMaintenance/federalSupplyClassification/federalSupplyClassification.component').then(m => m.FederalSupplyClassification),
+            children: [
+              {
+                path: '',
+                redirectTo: 'federalsupplyclassificationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'federalsupplyclassificationquery',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyClassification/federalSupplyClassificationQuery/federalSupplyClassificationQuery.component').then(m => m.FederalSupplyClassificationQuery)
+              },
+              {
+                path: 'federalsupplyclassificationlist',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyClassification/federalSupplyClassificationList/federalSupplyClassificationList.component').then(m => m.FederalSupplyClassificationList)
+              },
+              {
+                path: 'federalsupplyclassificationformview',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyClassification/federalSupplyClassificationFormView/federalSupplyClassificationFormView.component').then(m => m.FederalSupplyClassificationFormView)
+              }
+            ]
+          },
+          {
+            path: 'federalsupplycode',
+            loadComponent: () => import('./components/codeMaintenance/federalSupplyCode/federalSupplyCode.component').then(m => m.FederalSupplyCode),
+            children: [
+              {
+                path: '',
+                redirectTo: 'federalsupplycodequery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'federalsupplycodequery',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyCode/federalSupplyCodeQuery/federalSupplyCodeQuery.component').then(m => m.FederalSupplyCodeQuery)
+              },
+              {
+                path: 'federalsupplycodelist',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyCode/federalSupplyCodeList/federalSupplyCodeList.component').then(m => m.FederalSupplyCodeList)
+              },
+              {
+                path: 'federalsupplycodeformview',
+                loadComponent: () => import('./components/codeMaintenance/federalSupplyCode/federalSupplyCodeFormView/federalSupplyCodeFormView.component').then(m => m.FederalSupplyCodeFormView)
+              }
+            ]
+          },
+          {
+            path: 'industrialsecurityclassification',
+            loadComponent: () => import('./components/codeMaintenance/industrialSecurityClassification/industrialSecurityClassification.component').then(m => m.IndustrialSecurityClassification),
+            children: [
+              {
+                path: '',
+                redirectTo: 'industrialsecurityclassificationquery',
+                pathMatch: 'full'
+              },
+              {
+                path: 'industrialsecurityclassificationquery',
+                loadComponent: () => import('./components/codeMaintenance/industrialSecurityClassification/industrialSecurityClassificationQuery/industrialSecurityClassificationQuery.component').then(m => m.IndustrialSecurityClassificationQuery)
+              },
+              {
+                path: 'industrialsecurityclassificationlist',
+                loadComponent: () => import('./components/codeMaintenance/industrialSecurityClassification/industrialSecurityClassificationList/industrialSecurityClassificationList.component').then(m => m.IndustrialSecurityClassificationList)
+              },
+              {
+                path: 'industrialsecurityclassificationformview',
+                loadComponent: () => import('./components/codeMaintenance/industrialSecurityClassification/industrialSecurityClassificationFormView/industrialSecurityClassificationFormView.component').then(m => m.IndustrialSecurityClassificationFormView)
               }
             ]
           },

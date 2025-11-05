@@ -25,8 +25,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         AssetLimitationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        AssetLimitation
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: AssetLimitation removed - now standalone component
     ],
 })
 class AssetLimitationModule { }

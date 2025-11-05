@@ -40,7 +40,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.intervaltype", "INTERVAL_TYPE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/intervaltype", "INTERVAL_TYPE");
         this.clear();
     }
 

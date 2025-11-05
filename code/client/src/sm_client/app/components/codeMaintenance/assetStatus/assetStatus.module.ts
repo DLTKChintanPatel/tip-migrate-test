@@ -29,8 +29,8 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         AssetStatusFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        AssetStatus
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: AssetStatus removed - now standalone component
     ],
 })
 class AssetStatusModule { }
