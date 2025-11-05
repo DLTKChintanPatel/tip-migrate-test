@@ -4655,10 +4655,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     bindDataToScreen(): void {
         this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
         this.loadedPn = this.ncRecord.ncPn;
-        // Initialize original PO values to prevent false change detection on blur events
-        this.originalPONumber = this.ncRecord.ncPo;
-        this.originalPOLineNumber = this.ncRecord.ncLn;
-        this.originalReleaseNumber = this.ncRecord.releaseNum;
         this.populateCodes();
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
@@ -4861,13 +4857,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
-            // Validate required fields before making API call
-            if (!this.userData?.businessUnit) {
-                return;
-            }
-
             // Validate PO fields to prevent API call with null/undefined values
-            if (!this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+            if (!this.userData?.businessUnit || !this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
                 return;
             }
 
