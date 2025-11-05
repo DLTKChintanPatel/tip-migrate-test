@@ -23,6 +23,7 @@ import { AssetStatusFindFormComponent, AssetStatusFindFormEvent } from 'src/sm_c
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-calibration-history',
@@ -32,7 +33,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        LocationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent,
+        StockRoomLocFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetStatusFindFormComponent,
+        AssetCategoryFindFormComponent
     ],  })
 export class GtCalibrationHistory extends BaseComponentController implements OnInit, OnDestroy {
     findFormLoaded: {

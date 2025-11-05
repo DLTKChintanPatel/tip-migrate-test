@@ -19,6 +19,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-inactive-tools',
@@ -29,7 +30,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         DxCheckBoxModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent
     ]
 })
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {

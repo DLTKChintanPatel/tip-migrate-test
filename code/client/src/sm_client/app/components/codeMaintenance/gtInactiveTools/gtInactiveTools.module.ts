@@ -28,8 +28,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        GtInactiveTools
+        RouterModule
+        // GtInactiveTools removed - component is now standalone
     ],
 })
 class GtInactiveToolsModule { }

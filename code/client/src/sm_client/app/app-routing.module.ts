@@ -42,215 +42,11 @@ export const routes: Routes = [
       },
       {
         path: 'nonconformance',
-        loadComponent: () => import('./components/nonconformance/nonconformance.component').then(m => m.NonconformanceComponent),
-        children: [
-          {
-            path: 'nclist',
-            loadComponent: () => import('./components/nonconformance/ncList/ncList.component').then(m => m.NcListComponent)
-          },
-          {
-            path: 'ncidentification',
-            loadComponent: () => import('./components/nonconformance/ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
-          },
-          {
-            path: 'ncdiscrepancy',
-            loadComponent: () => import('./components/nonconformance/ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
-          },
-          {
-            path: 'ncdisposition',
-            loadComponent: () => import('./components/nonconformance/ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
-          },
-          {
-            path: 'nccausecorrectiveaction',
-            loadComponent: () => import('./components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
-          },
-          {
-            path: 'ncapprovals',
-            loadComponent: () => import('./components/nonconformance/ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)
-          },
-          {
-            path: 'ncclosure',
-            loadComponent: () => import('./components/nonconformance/ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
-          },
-          {
-            path: 'nctaskplan',
-            loadComponent: () => import('./components/nonconformance/ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)
-          },
-          {
-            path: 'ncactionhistory',
-            loadComponent: () => import('./components/nonconformance/ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/nonconformance.route').then(m => m.nonconformanceRoute)
       },
       {
         path: 'nctypesetup',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.component').then(m => m.NcTypeSetup),
-        children: [
-          {
-            path: '',
-            redirectTo: 'nctypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'nctypelist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupNcTypeList/ncTypeSetupNcTypeList.component').then(m => m.NcTypeSetupNcTypeList)
-          },
-          {
-            path: 'nctypesetupactivation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupActivation/ncTypeSetupActivation.component').then(m => m.NcTypeSetupActivation),
-            children: [
-              {
-                path: '',
-                redirectTo: 'general',
-                pathMatch: 'full'
-              },
-              {
-                path: 'general',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupActivation/ncTypeSetupActivationGeneral/ncTypeSetupActivationGeneral.component').then(m => m.NcTypeSetupActivationGeneral)
-              },
-              {
-                path: 'autoassign',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupActivation/ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign.component').then(m => m.NcTypeSetupActivationAutoAssign)
-              }
-            ]
-          },
-          {
-            path: 'nctypesetupcodeusage',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCodeUsage/ncTypeSetupCodeUsage.component').then(m => m.NcTypeSetupCodeUsage),
-            children: [
-              {
-                path: '',
-                redirectTo: 'force',
-                pathMatch: 'full'
-              },
-              {
-                path: 'general',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCodeUsage/ncTypeSetupCodeUsageGeneral/ncTypeSetupCodeUsageGeneral.component').then(m => m.NcTypeSetupCodeUsageGeneral)
-              },
-              {
-                path: 'force',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCodeUsage/ncTypeSetupCodeUsageForce/ncTypeSetupCodeUsageForce.component').then(m => m.NcTypeSetupCodeUsageForce)
-              }
-            ]
-          },
-          {
-            path: 'comments',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupComments/ncTypeSetupComments.component').then(m => m.NcTypeSetupComments)
-          },
-          {
-            path: 'nctypesetupdefectcoderelation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component').then(m => m.NcTypeSetupDefectCodeRelation)
-          },
-          {
-            path: 'nctypesetupdispcoderelation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDispCodeRelation/ncTypeSetupDispCodeRelation.component').then(m => m.NcTypeSetupDispCodeRelation)
-          },
-          {
-            path: 'nctypesetupcausecoderelation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation.component').then(m => m.NcTypeSetupCauseCodeRelation)
-          },
-          {
-            path: 'catyperelation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCATypeRelation/ncTypeSetupCaTypeRelation.component').then(m => m.NcTypeSetupCaTypeRelation)
-          },
-          {
-            path: 'history',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupHistory/ncTypeSetupHistory.component').then(m => m.NcTypeSetupHistory)
-          },
-          {
-            path: 'approvalgroup',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup.component').then(m => m.NcTypeSetupApprovalGroup)
-          },
-          {
-            path: 'notifications',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupNotifications/ncTypeSetupNotifications.component').then(m => m.NcTypeSetupNotifications),
-            children: [
-              {
-                path: '',
-                redirectTo: 'notification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'notification',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupNotifications/ncTypeSetupNotification/ncTypeSetupNotification.component').then(m => m.NcTypeSetupNotification)
-              },
-              {
-                path: 'escalation',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupNotifications/ncTypeSetupEscalation/ncTypeSetupEscalation.component').then(m => m.NcTypeSetupEscalation)
-              }
-            ]
-          },
-          {
-            path: 'nctypesetupintegration',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupIntegration/ncTypeSetupIntegration.component').then(m => m.NcTypeSetupIntegration),
-            children: [
-              {
-                path: '',
-                redirectTo: 'module',
-                pathMatch: 'full'
-              },
-              {
-                path: 'module',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupIntegration/ncTypeSetupIntegrationModule/ncTypeSetupIntegrationModule.component').then(m => m.NcTypeSetupIntegrationModule)
-              },
-              {
-                path: 'type',
-                loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupIntegration/ncTypeSetupIntegrationType/ncTypeSetupIntegrationType.component').then(m => m.NcTypeSetupIntegrationType)
-              }
-            ]
-          },
-          {
-            path: 'popup',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupPopup/ncTypeSetupPopup.component').then(m => m.NcTypeSetupPopup)
-          },
-          {
-            path: 'processreporttyperelation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation.component').then(m => m.NcTypeSetupProcessReportTypeRelation)
-          },
-          {
-            path: 'taskplantemplate',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate.component').then(m => m.NcTypeSetupTaskPlanTemplate)
-          },
-          {
-            path: 'validation',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupValidation/ncTypeSetupValidation.component').then(m => m.NcTypeSetupValidation)
-          },
-          {
-            path: 'voidrevreassign',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign.component').then(m => m.NcTypeSetupVoidRevReassign)
-          },
-          {
-            path: 'nctypesetupuiconfig',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupUiConfig/ncTypeSetupUiConfig.component').then(m => m.NcTypeSetupUiConfig),
-            children: [
-              {
-                path: '',
-                redirectTo: 'identification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'identification',
-                loadComponent: () => import('./components/nonconformance/ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
-              },
-              {
-                path: 'discrepancy',
-                loadComponent: () => import('./components/nonconformance/ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
-              },
-              {
-                path: 'causecorrectiveaction',
-                loadComponent: () => import('./components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
-              },
-              {
-                path: 'disposition',
-                loadComponent: () => import('./components/nonconformance/ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
-              },
-              {
-                path: 'closure',
-                loadComponent: () => import('./components/nonconformance/ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.route').then(m => m.ncTypeSetupRoute)
       },
       {
         path: 'correctiveaction',
@@ -1583,73 +1379,7 @@ export const routes: Routes = [
       },
       {
         path: 'gttype',
-        loadComponent: () => import('./components/codeMaintenance/gtType/gtType.component').then(m => m.GtType),
-        children: [
-          {
-            path: '',
-            redirectTo: 'gttypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'gttypelist',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeList/gtTypeList.component').then(m => m.GtTypeList)
-          },
-          {
-            path: 'gttypeactivation',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeActivation/gtTypeActivation.component').then(m => m.GtTypeActivation)
-          },
-          {
-            path: 'gttypeintegration',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeIntegration/gtTypeIntegration.component').then(m => m.GtTypeIntegration)
-          },
-          {
-            path: 'gttypeescalation',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeEscalation/gtTypeEscalation.component').then(m => m.GtTypeEscalation)
-          },
-          {
-            path: 'gttypecalibration',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeCalibration/gtTypeCalibration.component').then(m => m.GtTypeCalibration)
-          },
-          {
-            path: 'gttypevalidation',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeValidation/gtTypeValidation.component').then(m => m.GtTypeValidation)
-          },
-          {
-            path: 'gttypecomments',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeComments/gtTypeComments.component').then(m => m.GtTypeComments)
-          },
-          {
-            path: 'gttypehistory',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeHistory/gtTypeHistory.component').then(m => m.GtTypeHistory)
-          },
-          {
-            path: 'gttypeuiconfig',
-            loadComponent: () => import('./components/codeMaintenance/gtType/gtTypeUiConfig/gtTypeUiConfig.component').then(m => m.GtTypeUiConfigComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'identification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'identification',
-                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterIdentification/gtMasterIdentification.component').then(m => m.GtMasterIdentificationComponent)
-              },
-              {
-                path: 'propertyrecord',
-                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component').then(m => m.GtMasterPropertyRecordComponent)
-              },
-              {
-                path: 'calibration',
-                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterCalibration/gtMasterCalibration.component').then(m => m.GtMasterCalibrationComponent)
-              },
-              {
-                path: 'toolstatus',
-                loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolStatus/gtMasterToolStatus.component').then(m => m.GtMasterToolStatusComponent)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/gtType/gtType.route').then(m => m.gtTypeRoute),
       },
       {
         path: 'gtescalation',
@@ -1728,6 +1458,46 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/codeMaintenance/assetFamily/assetFamilyFormView/assetFamilyFormView.component').then(m => m.AssetFamilyFormView)
               }
             ]
+          },
+          {
+            path: 'gtassethistory',
+            loadComponent: () => import('./components/codeMaintenance/gtAssetHistory/gtAssetHistory.component').then(m => m.GtAssetHistory)
+          },
+          {
+            path: 'gtassetscurrentlyinuse',
+            loadComponent: () => import('./components/codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.component').then(m => m.GtAssetsCurrentlyInUse)
+          },
+          {
+            path: 'gtcalibrationhistory',
+            loadComponent: () => import('./components/codeMaintenance/gtCalibrationHistory/gtCalibrationHistory.component').then(m => m.GtCalibrationHistory)
+          },
+          {
+            path: 'gtcalibrationschedule',
+            loadComponent: () => import('./components/codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule.component').then(m => m.GtCalibrationSchedule)
+          },
+          {
+            path: 'gtcertificationletter',
+            loadComponent: () => import('./components/codeMaintenance/gtCertificationLetter/gtCertificationLetter.component').then(m => m.GtCertificationLetter)
+          },
+          {
+            path: 'gtinactivetools',
+            loadComponent: () => import('./components/codeMaintenance/gtInactiveTools/gtInactiveTools.component').then(m => m.GtInactiveTools)
+          },
+          {
+            path: 'gtoverdueassets',
+            loadComponent: () => import('./components/codeMaintenance/gtOverdueAssets/gtOverdueAssets.component').then(m => m.GtOverdueAssets)
+          },
+          {
+            path: 'gtpmhistory',
+            loadComponent: () => import('./components/codeMaintenance/gtPmHistory/gtPmHistory.component').then(m => m.GtPmHistory)
+          },
+          {
+            path: 'gtpmschedule',
+            loadComponent: () => import('./components/codeMaintenance/gtPMSchedule/gtPMSchedule.component').then(m => m.GtPMSchedule)
+          },
+          {
+            path: 'gtreprintreceipts',
+            loadComponent: () => import('./components/codeMaintenance/gtReprintReceipts/gtReprintReceipts.component').then(m => m.GtReprintReceipts)
           },
           {
             path: 'assetcategory',
@@ -2077,6 +1847,10 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/codeMaintenance/repair/repairFormView/repairFormView.component').then(m => m.RepairFormView)
               }
             ]
+          },
+          {
+            path: 'reorderpoint',
+            loadComponent: () => import('./components/codeMaintenance/reorderPoint/reorderPoint.component').then(m => m.ReorderPoint)
           },
           {
             path: 'stockroom',
@@ -2875,6 +2649,26 @@ export const routes: Routes = [
         path: 'recordtoolusage',
         loadComponent: () => import('./components/gageAndTool/process/transactions/recordToolUsage/recordToolUsage.component').then(m => m.RecordToolUsage)
       },
+      // Consumable Transaction
+      {
+        path: 'consumabletransaction',
+        loadComponent: () => import('./components/gageAndTool/process/transactions/consumableTransaction/consumableTransaction.component').then(m => m.ConsumableTransaction),
+        children: [
+          {
+            path: '',
+            redirectTo: 'outtransaction',
+            pathMatch: 'full'
+          },
+          {
+            path: 'outtransaction',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/consumableTransaction/outTransaction/outTransaction.component').then(m => m.OutTransaction)
+          },
+          {
+            path: 'intransaction',
+            loadComponent: () => import('./components/gageAndTool/process/transactions/consumableTransaction/inTransaction/inTransaction.component').then(m => m.InTransaction)
+          }
+        ]
+      },
       // Check Out Transaction
       {
         path: 'gtcheckouttransaction',
@@ -3379,97 +3173,11 @@ export const routes: Routes = [
       },
       {
         path: 'gtmaster',
-        loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMaster.component').then(m => m.GtMasterComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'gtmastergridview',
-            pathMatch: 'full'
-          },
-          {
-            path: 'gtmastergridview',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterGridview/gtMasterGridview.component').then(m => m.GtMasterGridViewComponent)
-          },
-          {
-            path: 'gtmasteridentification',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterIdentification/gtMasterIdentification.component').then(m => m.GtMasterIdentificationComponent)
-          },
-          {
-            path: 'gtmasterpropertyrecord',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component').then(m => m.GtMasterPropertyRecordComponent)
-          },
-          {
-            path: 'gtmasterteststation',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterTestStation/gtMasterTestStation.component').then(m => m.GtMasterTestStationComponent)
-          },
-          {
-            path: 'gtmastercalibration',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterCalibration/gtMasterCalibration.component').then(m => m.GtMasterCalibrationComponent)
-          },
-          {
-            path: 'gtmasterstandardtoolnumberrelation',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterStandardToolNumberRelation/gtMasterStandardToolNumberRelation.component').then(m => m.GtMasterStandardToolNumberRelationComponent)
-          },
-          {
-            path: 'gtmasterpreventivemaintenance',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.component').then(m => m.GtMasterPreventiveMaintenanceComponent)
-          },
-          {
-            path: 'gtmastertoolstatus',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolStatus/gtMasterToolStatus.component').then(m => m.GtMasterToolStatusComponent)
-          },
-          {
-            path: 'gtmastertoolusage',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterToolUsage/gtMasterToolUsage.component').then(m => m.GtMasterToolUsageComponent)
-          },
-          {
-            path: 'gtmasterviewtransaction',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterViewTransaction/gtMasterViewTransaction.component').then(m => m.GtMasterViewTransactionComponent)
-          },
-          {
-            path: 'gtmasterrevisionhistory',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterRevisionHistory/gtMasterRevisionHistory.component').then(m => m.GtMasterRevisionHistoryComponent)
-          },
-          {
-            path: 'gtmasterstockroomlocation',
-            loadComponent: () => import('./components/codeMaintenance/gtMaster/gtMasterStockRoomLocation/gtMasterStockRoomLocation.component').then(m => m.GtMasterStockRoomLocationComponent)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/gtMaster/gtMaster.route').then(m => m.gtMasterRoute)
       },
       {
         path: 'gtprocess',
-        loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess),
-        children: [
-          {
-            path: '',
-            redirectTo: 'gtprocesslist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'gtprocesslist',
-            loadComponent: () => import('./components/gtProcess/gtProcessList/gtProcessList.component').then(m => m.GtProcessListComponent)
-          },
-          {
-            path: 'gtprocessident',
-            loadComponent: () => import('./components/gtProcess/gtProcessIdent/gtProcessIdent.component').then(m => m.GtProcessIdent)
-          },
-          {
-            path: 'gtprocesstoolcriteria',
-            loadComponent: () => import('./components/gtProcess/gtProcessToolCriteria/gtProcessToolCriteria.component').then(m => m.GtProcessToolCriteria)
-          },
-          {
-            path: 'gtprocesspmresult',
-            loadComponent: () => import('./components/gtProcess/gtProcessPmResult/gtProcessPmResult.component').then(m => m.GtProcessPmResult)
-          },
-          {
-            path: 'gtprocesscaliresults',
-            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessCaliResults/gtProcessCaliResults.component').then(m => m.GtProcessCaliResultsComponent)
-          },
-          {
-            path: 'gtprocesspmresults',
-            loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
-          }
-        ]
+        loadChildren: () => import('./components/gtProcess/gtProcess.route').then(m => m.gtProcessRoute)
       },
 
       // GT Notification Template
