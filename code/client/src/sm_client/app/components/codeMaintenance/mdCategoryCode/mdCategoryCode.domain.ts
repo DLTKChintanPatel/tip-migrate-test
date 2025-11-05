@@ -1,6 +1,5 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
 import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -10,7 +9,6 @@ export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |
     'CANCEL_DATA' |
     'SAVE_DATA';
 
-const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
@@ -18,7 +16,6 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
-    userData: Query;
     originalGridData: (GCategory) [];
     currentMDCategoryCodeGridResults: (GCategory) [];
     booleanFields: (string)[];
@@ -34,6 +31,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
+
     constructor() {
         super();
         this.clear();
@@ -81,22 +79,9 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
+
     clearQueryData() {
         this.queryData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null,
-            appliesToCa: null,
-            appliesToApq: null,
-            appliesToFme: null,
-            appliesToRsk: null,
-            appliesToCm: null,
-            appliesToSfe: null
-        };
-        this.userData = {
             active: true,
             countryName: null,
             mdCategoryCode: null,
@@ -113,26 +98,9 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     }
 
     clear() {
-        AP.set(this, {});
         this.memoMap = new Map();
         this.active = true;
-        this.queryData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null
-        };
-        this.userData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null
-        };
-       
+        this.clearQueryData();
         this.originalGridData = [];
         this.currentMDCategoryCodeGridResults = [];
         this.booleanFields = this.getBooleanFields();

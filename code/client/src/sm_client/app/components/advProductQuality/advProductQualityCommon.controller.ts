@@ -1,9 +1,6 @@
 import * as lodash from 'lodash';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
-import $log from 'hlog'
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -115,20 +112,20 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['/app/advproductquality/apqidentification'], { queryParams: stateParams });
+            this.navigate(['/app/advproductquality/apqidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing() {
-        this.router.navigate(['/app/advproductquality/apqprocessing']);
+        this.navigate(['/app/advproductquality/apqprocessing']);
     }
 
     navigateToApproval() {
-        this.router.navigate(['/app/advproductquality/apqapprovals']);
+        this.navigate(['/app/advproductquality/apqapprovals']);
     }
 
     navigateToClosure() {
-        this.router.navigate(['/app/advproductquality/apqclosure']);
+        this.navigate(['/app/advproductquality/apqclosure']);
     }
 
     setApqDataInScreen(apqData: ApqData) {
@@ -1038,7 +1035,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     isGoingToIdentificationToCreate(goingToState) {
-        return goingToState.includes("app.advproductquality.apqidentification") && this.domain.isApqCreating;
+        return goingToState.includes("/app/advproductquality/apqidentification") && this.domain.isApqCreating;
     }
 
     isViewOnlyUIConfig() {
@@ -1121,7 +1118,6 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -1144,8 +1140,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup(eventType, transitionInfo);
-                // TODO: Fix hlog usage - $log.info("goingtostate=", goingToState);
-                if ((this.name == 'apqTaskPlan' || !goingToState.includes("app.advproductquality") || goingToState.includes("app.advproductquality.apqlist"))
+                if ((this.name == 'apqTaskPlan' || !goingToState.includes("/app/advproductquality") || goingToState.includes("/app/advproductquality/apqlist"))
                     && this.getRecordLockedInCurrentSession()) {
                     this.unlockApq(this.getRecordLockedInCurrentSession());
                 }
