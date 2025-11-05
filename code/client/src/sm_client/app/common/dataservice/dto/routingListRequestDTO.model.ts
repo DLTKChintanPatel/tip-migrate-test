@@ -8,6 +8,7 @@ export interface RoutingListRequestDTO extends BaseRequestDTO {
     routingRevision?: string;
     alternate?: string;
     hostOrganization?: string;
+    hostManaged?: any;
     orgRouteCode?: string;
     ncNumber?: string;
     dateRevisedFrom?: string;

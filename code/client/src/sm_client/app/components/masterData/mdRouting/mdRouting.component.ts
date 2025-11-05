@@ -141,6 +141,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
     }
 
+    // TFS-2093935-JMW-0003.01: Check if current tab is Query tab
+    isQueryTab() {
+        return this.tipSharedService.stateInfoService.getCurrentState() === 'app.masterdata.mdrouting.mdroutingquery';
+    }
+
     setRecord(routingRecord: any, navigateToRecord = false): void {
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
