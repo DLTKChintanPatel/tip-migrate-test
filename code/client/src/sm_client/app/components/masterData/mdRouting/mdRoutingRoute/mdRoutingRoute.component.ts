@@ -322,6 +322,20 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     validateRecord () {
+
+        if ( this.routeCode.routeCode ) {
+            if ( this.routeCode.routeNumber ) {
+                this.saveRecord();
+            } else {
+                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+                this.focusId = "routeNumber";
+                showModal("#generalRoutingRouteWarningModal");
+            }
+        } else {
+            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            this.focusId = "routeCode";
+            showModal("#generalRoutingRouteWarningModal");
+        }
         // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
         // If Host Managed is checked, Host Organization is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
@@ -338,20 +352,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             this.focusId = "mdRoutingRoute5";
             showModal("#generalRoutingRouteWarningModal");
             return;
-        }
-
-        if ( this.routeCode.routeCode ) {
-            if ( this.routeCode.routeNumber ) {
-                this.saveRecord();
-            } else {
-                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
-                this.focusId = "routeNumber";
-                showModal("#generalRoutingRouteWarningModal");
-            }
-        } else {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
-            this.focusId = "routeCode";
-            showModal("#generalRoutingRouteWarningModal");
         }
     }
 
