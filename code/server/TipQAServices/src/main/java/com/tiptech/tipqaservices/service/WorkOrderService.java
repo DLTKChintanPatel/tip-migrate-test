@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -66,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomDataSummary;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -1225,7 +1227,7 @@ public class WorkOrderService {
                         allOldWoOpSteps.stream().filter(step ->
                                         step.getStepOrder() == op.getStepOrder() && step.getStepOrderSub() == op.getStepOrderSub())
                                 .findAny().ifPresent(oldOpStep -> gWorkOrderOperationSteps.setGroupId(oldOpStep.getGroupId()));
-                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        saveOperationStepWithCustomData(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
                             List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
                                     gWorkOrderOperationSteps.getWorkOrder(),
@@ -1420,7 +1422,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
         } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
@@ -1441,7 +1443,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                saveOperationStepWithCustomData(gWorkOrderOperationSteps, true);
             }
         }
     }
@@ -3946,5 +3948,360 @@ public class WorkOrderService {
 
     private boolean isWorkOrderClosed(String workOrderStatus) {
         return "CMP".equals(workOrderStatus) || "CLS".equals(workOrderStatus);
+    }
+
+    /**
+     * Saves operation step and populates SN_CUSTOM_DATA_SUMMARY table.
+     * Creates normalized custom data records for pagination queries in shop floor execution.
+     *
+     * @param gWorkOrderOperationSteps The operation step to save
+     * @param isNew Whether this is a new operation step
+     */
+    public void saveOperationStepWithCustomData(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew) {
+        try {
+            // Save the operation step
+            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, isNew);
+
+            // Populate custom data summary
+            populateCustomDataSummaryForOperationStep(gWorkOrderOperationSteps);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error saving operation step with custom data: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Populates SN_CUSTOM_DATA_SUMMARY table for an already-saved operation step.
+     * Use this method when the operation step has already been persisted through a batch operation.
+     * Creates normalized custom data records for pagination queries in shop floor execution.
+     *
+     * @param gWorkOrderOperationSteps The already-saved operation step to populate custom data for
+     * @param isNew Whether this is a new operation step (use persist), false if updating (use merge)
+     */
+    public void populateCustomDataForSavedStep(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew) {
+        try {
+            // Populate custom data summary only (step is already saved)
+            populateCustomDataSummaryForOperationStep(gWorkOrderOperationSteps);
+        } catch (Exception e) {
+            throw new RuntimeException("Error populating custom data for saved operation step: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Populates SN_CUSTOM_DATA_SUMMARY table for an operation step.
+     * Fetches custom elements using CustomDataCaptureService and processes them in Java.
+     *
+     * @param gWorkOrderOperationSteps The operation step to populate custom data for
+     */
+    private void populateCustomDataSummaryForOperationStep(GWorkOrderOperationSteps gWorkOrderOperationSteps) {
+        Session session = null;
+        Transaction transaction = null;
+        try {
+            // Get operation history data
+            session = sessionFactory.openSession();
+            transaction = session.beginTransaction();
+            Long gOperationHistPk = gWorkOrderOperationSteps.getGOperationHistPk();
+            if (gOperationHistPk == null) {
+                return; // No operation history, skip
+            }
+
+            // Query G_OPERATION_HIST to get G_OPERATION_PK and REVISION
+            String sql = "SELECT G_OPERATION_PK, REVISION FROM G_OPERATION_HIST WHERE G_OPERATION_HIST_PK = :gOperationHistPk";
+            Object[] result = (Object[]) session.createNativeQuery(sql)
+                    .setParameter("gOperationHistPk", gOperationHistPk)
+                    .uniqueResult();
+
+            if (result == null) {
+                return; // No operation history found
+            }
+
+            Long gOperationPk = ((Number) result[0]).longValue();
+            Long revision = ((Number) result[1]).longValue();
+
+            // Create request for CustomDataCaptureService
+            CustomElementGetRequestDTO request = new CustomElementGetRequestDTO(
+                    gOperationPk,
+                    revision,
+                    "SN",
+                    "",  // screenName not needed
+                    gWorkOrderOperationSteps.getStepSn(),
+                    gWorkOrderOperationSteps.getBusinessUnit()
+            );
+
+            // Fetch custom elements
+            CustomElementGetResponseDTO response = customDataCaptureService.getElementsByCustomRecord(session, request);
+            if (response == null || response.getElements() == null || response.getElements().isEmpty()) {
+                return; // No custom elements configured
+            }
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            int recordsInserted = 0;
+
+            // Process each element
+            for (CustomElementDTO element : response.getElements()) {
+                String elementType = element.getElementType();
+
+                // Only process operation-level elements (DATA_CAPTURE_LEVEL = 'O')
+                if (!"O".equals(element.getDataCaptureLevel())) {
+                    continue;
+                }
+
+                // Skip non-data element types
+                if ("sectionHeader".equals(elementType) || "textarea".equals(elementType) ||
+                        "attachmentbarWithTextarea".equals(elementType) || "spcDataEntry".equals(elementType)) {
+                    continue;
+                }
+
+                // Handle special element types
+                if ("timeControlled".equals(elementType)) {
+                    recordsInserted += insertTimeControlledRecords(session, gWorkOrderOperationSteps, element);
+                } else if ("timeLapseEvent".equals(elementType)) {
+                    recordsInserted += insertTimeLapseEventRecords(session, gWorkOrderOperationSteps);
+                } else if ("recordAsset".equals(elementType)) {
+                    recordsInserted += insertRecordAssetRecords(session, gWorkOrderOperationSteps, element, objectMapper);
+                } else {
+                    // Standard element
+                    recordsInserted += insertStandardElement(session, gWorkOrderOperationSteps, element);
+                }
+            }
+
+            System.out.println("Inserted " + recordsInserted + " custom data summary records for operation step SNSN=" +
+                    gWorkOrderOperationSteps.getStepSn() + ", BU=" + gWorkOrderOperationSteps.getBusinessUnit());
+
+        } catch (Exception e) {
+            System.err.println("Error populating custom data summary for operation step: " + e.getMessage());
+            e.printStackTrace();
+            // Rollback transaction on error
+            if (transaction != null) {
+                try {
+                    transaction.rollback();
+                } catch (Exception rollbackEx) {
+                    System.err.println("Error rolling back transaction: " + rollbackEx.getMessage());
+                }
+            }
+            // Don't throw exception - this is not critical for operation step creation
+        } finally {
+            // Commit transaction if no exceptions occurred
+            if (transaction != null && transaction.isActive()) {
+                try {
+                    transaction.commit();
+                } catch (Exception commitEx) {
+                    System.err.println("Error committing transaction: " + commitEx.getMessage());
+                    commitEx.printStackTrace();
+                }
+            }
+            if (session != null) {
+                session.close();
+            }
+        }
+    }
+
+    private int insertStandardElement(Session session, GWorkOrderOperationSteps opStep, CustomElementDTO element) {
+        SnCustomDataSummary record = new SnCustomDataSummary();
+        record.setBusinessUnit(opStep.getBusinessUnit());
+        record.setSnsn(opStep.getStepSn());
+        record.setBatchNumber(null);
+        record.setElementId(String.valueOf(element.getElementId()));
+        record.setDisplayName(element.getLabel());
+        record.setElementValue("");
+
+        // Determine data type
+        String dataType = "string";
+        String elementType = element.getElementType();
+        if ("date".equals(elementType)) {
+            dataType = "date";
+        } else if ("datetime".equals(elementType)) {
+            dataType = "datetime";
+        } else if ("number".equals(elementType) || "customDataCalculation".equals(elementType)) {
+            dataType = "number";
+        }
+        record.setDataType(dataType);
+
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+        return 1;
+    }
+
+    private int insertTimeControlledRecords(Session session, GWorkOrderOperationSteps opStep, CustomElementDTO element) {
+        // TIME_DURATION
+        SnCustomDataSummary record1 = new SnCustomDataSummary();
+        record1.setBusinessUnit(opStep.getBusinessUnit());
+        record1.setSnsn(opStep.getStepSn());
+        record1.setBatchNumber(null);
+        record1.setElementId("TIME_DURATION");
+        record1.setDisplayName("Time Duration");
+        record1.setElementValue(element.getLabel());
+        record1.setDataType("string");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record1);
+
+        // START_TIME
+        SnCustomDataSummary record2 = new SnCustomDataSummary();
+        record2.setBusinessUnit(opStep.getBusinessUnit());
+        record2.setSnsn(opStep.getStepSn());
+        record2.setBatchNumber(null);
+        record2.setElementId("START_TIME");
+        record2.setDisplayName("Start Time");
+        record2.setElementValue("");
+        record2.setDataType("datetime");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record2);
+
+        // END_TIME
+        SnCustomDataSummary record3 = new SnCustomDataSummary();
+        record3.setBusinessUnit(opStep.getBusinessUnit());
+        record3.setSnsn(opStep.getStepSn());
+        record3.setBatchNumber(null);
+        record3.setElementId("END_TIME");
+        record3.setDisplayName("End Time");
+        record3.setElementValue("");
+        record3.setDataType("datetime");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record3);
+
+        // DURATION - extract from element attributes JSON
+        String durationValue = extractDurationFromElement(element);
+        SnCustomDataSummary record4 = new SnCustomDataSummary();
+        record4.setBusinessUnit(opStep.getBusinessUnit());
+        record4.setSnsn(opStep.getStepSn());
+        record4.setBatchNumber(null);
+        record4.setElementId("DURATION");
+        record4.setDisplayName("Duration");
+        record4.setElementValue(durationValue != null ? durationValue : "");
+        record4.setDataType("number");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record4);
+
+        return 4;
+    }
+
+    /**
+     * Extracts the duration value from a timeControlled element's attributes JSON.
+     *
+     * @param element The custom element DTO
+     * @return The duration value as a string, or null if not found
+     */
+    private String extractDurationFromElement(CustomElementDTO element) {
+        try {
+            String attributes = element.getAttributes();
+            if (attributes != null && !attributes.trim().isEmpty()) {
+                ObjectMapper objectMapper = new ObjectMapper();
+                JsonNode attributesNode = objectMapper.readTree(attributes);
+                if (attributesNode.has("duration")) {
+                    JsonNode durationNode = attributesNode.get("duration");
+                    return durationNode.isNull() ? null : durationNode.asText();
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Error extracting duration from element attributes: " + e.getMessage());
+        }
+        return null;
+    }
+
+    private int insertTimeLapseEventRecords(Session session, GWorkOrderOperationSteps opStep) {
+        // TIME_LAPSE_WARNING
+        SnCustomDataSummary record1 = new SnCustomDataSummary();
+        record1.setBusinessUnit(opStep.getBusinessUnit());
+        record1.setSnsn(opStep.getStepSn());
+        record1.setBatchNumber(null);
+        record1.setElementId("TIME_LAPSE_WARNING");
+        record1.setDisplayName("Time Lapse Warning");
+        record1.setElementValue("");
+        record1.setDataType("string");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record1);
+
+        // TIME_LAPSE_EXPIRATION_DATE
+        SnCustomDataSummary record2 = new SnCustomDataSummary();
+        record2.setBusinessUnit(opStep.getBusinessUnit());
+        record2.setSnsn(opStep.getStepSn());
+        record2.setBatchNumber(null);
+        record2.setElementId("TIME_LAPSE_EXPIRATION_DATE");
+        record2.setDisplayName("Time Lapse Expiration Date");
+        record2.setElementValue("");
+        record2.setDataType("datetime");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record2);
+
+        return 2;
+    }
+
+    private int insertRecordAssetRecords(Session session, GWorkOrderOperationSteps opStep, CustomElementDTO element, ObjectMapper objectMapper) {
+        try {
+            String attributes = element.getAttributes();
+            if (attributes == null || attributes.trim().isEmpty()) {
+                // No attributes, insert standard record
+                return insertRecordAssetUndefined(session, opStep, element);
+            }
+
+            JsonNode attributesNode = objectMapper.readTree(attributes);
+            JsonNode assetInputTypeNode = attributesNode.get("assetInputType");
+            String assetInputType = (assetInputTypeNode != null) ? assetInputTypeNode.asText() : "undefined";
+
+            if ("undefined".equals(assetInputType) || assetInputTypeNode == null) {
+                return insertRecordAssetUndefined(session, opStep, element);
+            } else if ("assetNumber".equals(assetInputType) || "assetFamily".equals(assetInputType)) {
+                return insertRecordAssetGrouped(session, opStep, element, attributesNode, assetInputType);
+            } else {
+                return insertRecordAssetUndefined(session, opStep, element);
+            }
+
+        } catch (Exception e) {
+            System.err.println("Error processing recordAsset element: " + e.getMessage());
+            return 0;
+        }
+    }
+
+    private int insertRecordAssetUndefined(Session session, GWorkOrderOperationSteps opStep, CustomElementDTO element) {
+        SnCustomDataSummary record = new SnCustomDataSummary();
+        record.setBusinessUnit(opStep.getBusinessUnit());
+        record.setSnsn(opStep.getStepSn());
+        record.setBatchNumber(null);
+        record.setElementId(String.valueOf(element.getElementId()));
+        record.setDisplayName(element.getLabel());
+        record.setElementValue("");
+        record.setDataType("string");
+        workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+        return 1;
+    }
+
+    private int insertRecordAssetGrouped(Session session, GWorkOrderOperationSteps opStep, CustomElementDTO element,
+                                         JsonNode attributesNode, String assetInputType) {
+        try {
+            JsonNode groupsNode = attributesNode.get("recordAssetGroupsGrid");
+            if (groupsNode == null || !groupsNode.isArray()) {
+                return 0;
+            }
+
+            // Collect distinct groupName values
+            java.util.Set<String> distinctGroupNames = new java.util.LinkedHashSet<>();
+            for (JsonNode groupNode : groupsNode) {
+                JsonNode groupNameNode = groupNode.get("groupName");
+                if (groupNameNode != null) {
+                    distinctGroupNames.add(groupNameNode.asText());
+                }
+            }
+
+            // Insert one record per distinct groupName
+            int count = 0;
+            for (String groupName : distinctGroupNames) {
+                String elementId = element.getElementId() + "_" + groupName.replace(" ", "_");
+                String displayName;
+                if ("assetNumber".equals(assetInputType)) {
+                    displayName = "Record Asset Number \"" + groupName + "\" When Used";
+                } else {
+                    displayName = "Record Asset From Asset Family \"" + groupName + "\" When Used";
+                }
+
+                SnCustomDataSummary record = new SnCustomDataSummary();
+                record.setBusinessUnit(opStep.getBusinessUnit());
+                record.setSnsn(opStep.getStepSn());
+                record.setBatchNumber(null);
+                record.setElementId(elementId);
+                record.setDisplayName(displayName);
+                record.setElementValue("");
+                record.setDataType("string");
+                workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+                count++;
+            }
+            return count;
+
+        } catch (Exception e) {
+            System.err.println("Error processing recordAsset grouped elements: " + e.getMessage());
+            return 0;
+        }
     }
 }

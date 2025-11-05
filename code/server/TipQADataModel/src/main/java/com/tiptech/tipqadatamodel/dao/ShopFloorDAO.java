@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomDataSummary;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -5423,6 +5424,57 @@ public class ShopFloorDAO extends BaseDAO {
         List<String> result = query.getResultList();
 
         return result;
+    }
+
+    /**
+     * Fetches all custom data elements for given operation batches.
+     * @param operationList List of operations containing SNSN, business unit, and batch information
+     * @return List of SnCustomDataSummary objects containing all custom data
+     */
+    public List<SnCustomDataSummary> getCustomDataByOperationBatches(List<WorkOrderOperationsResponseDTO> operationList) throws SQLException {
+        if (operationList == null || operationList.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        String lockString = "";
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+
+        // Build the WHERE clause with OR conditions for each (SNSN, BU, Batch) combination
+        StringBuilder whereClause = new StringBuilder();
+        whereClause.append("(");
+
+        boolean first = true;
+        for (WorkOrderOperationsResponseDTO operation : operationList) {
+            if (!first) {
+                whereClause.append(" OR ");
+            }
+            whereClause.append("(scds.SNSN = ").append(operation.getStepSn());
+            whereClause.append(" AND scds.BUSINESS_UNIT = ").append(StringHelper.stringToSQLString(operation.getBusinessUnit()));
+
+            // Handle null batch numbers
+            if (operation.getBatchNumber() != null && !operation.getBatchNumber().isEmpty()) {
+                whereClause.append(" AND scds.BATCH_NUMBER = ").append(StringHelper.stringToSQLString(operation.getBatchNumber()));
+            } else {
+                whereClause.append(" AND scds.BATCH_NUMBER IS NULL");
+            }
+
+            whereClause.append(")");
+            first = false;
+        }
+        whereClause.append(")");
+
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT scds.* \n");
+        sql.append("FROM SN_CUSTOM_DATA_SUMMARY scds ").append(lockString).append("\n");
+        sql.append("WHERE ").append(whereClause).append(" \n");
+        sql.append("ORDER BY scds.SNSN, scds.BATCH_NUMBER, scds.ELEMENT_ID");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<SnCustomDataSummary> query = session.createNativeQuery(sql.toString(), SnCustomDataSummary.class);
+
+        return query.getResultList();
     }
 
     public String addSerialTransactionQuery(Boolean returnJoinedQuery) {

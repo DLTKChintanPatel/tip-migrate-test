@@ -289,7 +289,7 @@ export class GridHelper extends TipDxListHelper{
 
     static processSortSelectors(optionValue) {
 		optionValue.map((sortOption) => {
-			if (sortOption.selector.startsWith('additionalFields')) {
+			if (sortOption.selector.startsWith('additionalFields') || sortOption.selector.startsWith('customDataSegments')) {
 				const newSelector = ColumnMappingUtil.getMapping(sortOption.selector);
 				if (newSelector && newSelector.name && typeof newSelector.name === 'string') { 
 					sortOption.selector = newSelector.name;
@@ -302,7 +302,8 @@ export class GridHelper extends TipDxListHelper{
 
     static replaceFilterSelectors(filterArray: any[]) {
 		if (Array.isArray(filterArray)) {
-			if (typeof filterArray[0] === 'string' && filterArray[0].startsWith('additionalFields')) {
+			if (typeof filterArray[0] === 'string' 
+                && (filterArray[0].startsWith('additionalFields') || filterArray[0].startsWith('customDataSegments'))) {
 				const newSelector = ColumnMappingUtil.getMapping(filterArray[0]);
 				if (newSelector?.name && typeof newSelector.name === 'string') {
 					filterArray[0] = newSelector.name;

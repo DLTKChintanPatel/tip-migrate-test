@@ -22,8 +22,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -1080,5 +1082,125 @@ public class PaginationUtilDAO extends BaseDAO {
                 ")");
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
+    }
+
+    /**
+     * Extract column names from filter JSON recursively
+     * @param filterOption JSON filter string from DevExtreme
+     * @return Set of column names used in filtering
+     */
+    public Set<String> extractColumnsFromFilter(String filterOption) {
+        Set<String> columns = new HashSet<>();
+        if (isNullorEmpty(filterOption)) {
+            return columns;
+        }
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            extractColumnsFromFilterNode(rootNode, columns);
+        } catch (IOException e) {
+            logger.error("Error parsing filter JSON for column extraction: " + e.getMessage(), e);
+        }
+        return columns;
+    }
+
+    /**
+     * Recursively extract column names from filter JsonNode
+     * @param filterNode Current JSON node to process
+     * @param columns Set to accumulate column names
+     */
+    private void extractColumnsFromFilterNode(JsonNode filterNode, Set<String> columns) {
+        if (filterNode == null || filterNode.isNull()) {
+            return;
+        }
+
+        // Check if this is a comparison filter: ["columnName", "operator", "value"]
+        if (filterNode.isArray() && filterNode.size() == 3 && filterNode.get(1).isTextual()
+                && isComparisonOperator(filterNode.get(1).asText())) {
+            String columnName = filterNode.get(0).asText();
+            columns.add(columnName);
+        } else if (filterNode.isArray()) {
+            // Recursively process nested arrays
+            for (JsonNode element : filterNode) {
+                if (element.isArray()) {
+                    extractColumnsFromFilterNode(element, columns);
+                }
+                // Skip logical operators (and/or) - they are TextNode but not column names
+            }
+        }
+    }
+
+    /**
+     * Extract column names from sort JSON
+     * @param sortOption JSON sort string from DevExtreme
+     * @return Set of column names used in sorting
+     */
+    public Set<String> extractColumnsFromSort(String sortOption) {
+        Set<String> columns = new HashSet<>();
+        if (isNullorEmpty(sortOption)) {
+            return columns;
+        }
+        try {
+            JsonNode rootNode = objectMapper.readTree(sortOption);
+            if (rootNode.isArray()) {
+                for (JsonNode sortItem : rootNode) {
+                    if (sortItem.has("selector")) {
+                        String columnName = sortItem.get("selector").asText();
+                        columns.add(columnName);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            logger.error("Error parsing sort JSON for column extraction: " + e.getMessage(), e);
+        }
+        return columns;
+    }
+
+    /**
+     * Extract all unique column names from loadOptions (both filter and sort)
+     * @param loadOptions Map containing filter and sort options from client
+     * @return Set of all unique column names used in filtering and sorting
+     */
+    public Set<String> extractAllColumnsFromLoadOptions(Map<String, String> loadOptions) {
+        Set<String> allColumns = new HashSet<>();
+
+        if (loadOptions != null) {
+            // Extract from filter
+            if (loadOptions.containsKey("filter")) {
+                Set<String> filterColumns = extractColumnsFromFilter(loadOptions.get("filter"));
+                allColumns.addAll(filterColumns);
+            }
+
+            // Extract from sort
+            if (loadOptions.containsKey("sort")) {
+                Set<String> sortColumns = extractColumnsFromSort(loadOptions.get("sort"));
+                allColumns.addAll(sortColumns);
+            }
+        }
+
+        return allColumns;
+    }
+
+    /**
+     * Identify which columns from the extracted list are custom data columns
+     * @param columns Set of all column names
+     * @param columnMapping Map of known static columns
+     * @return Set of column names that are custom data columns (not in static mapping)
+     */
+    public Set<String> identifyCustomDataColumns(Set<String> columns, Map<String, Map<String, String>> columnMapping) {
+        Set<String> customColumns = new HashSet<>();
+
+        for (String columnName : columns) {
+            // Check if column exists in static mapping
+            if (columnMapping != null && columnMapping.containsKey(columnName)) {
+                continue; // This is a static column, skip it
+            }
+
+            // Check if column exists in DynamicColumnManager (registered custom columns)
+            if (DynamicColumnManager.getDynamicColumnProperties(columnName) != null) {
+                customColumns.add(columnName);
+            }
+        }
+
+        return customColumns;
     }
 }

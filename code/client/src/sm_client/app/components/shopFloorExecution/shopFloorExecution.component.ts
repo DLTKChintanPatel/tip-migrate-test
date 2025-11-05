@@ -341,7 +341,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     pieceLevelElementsGridConfig: TipGridConfig<any>;
     pieceLevelGridDataChanged: boolean;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
-    gridcanedit: boolean;
     mapSource: any;
     snSetup: SnSetupDTO;
     snSetupObj: SnSetupDTO;

@@ -1049,5 +1049,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAltItemAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmMarineLocationPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SFEToolUsage.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomDataSummary.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

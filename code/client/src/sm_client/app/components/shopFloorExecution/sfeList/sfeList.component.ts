@@ -35,6 +35,7 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 import CustomStore from "devextreme/data/custom_store";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { ColumnMappingUtil } from "../../tipBasicComponents/grid/columnMappingUtil.util";
 
 @Component({
     selector: "sfe-list",
@@ -55,7 +56,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     internalUserOrAdmin: boolean;
     queryPromise: Promise<any>;
     isExecutingQuery: boolean;
-    showDataCapture: boolean = false;
     sfeListGridCustomStore: CustomStore | null = null;
     sfeTIListGridCustomStore: CustomStore | null = null;
     sfeRouteListGridCustomStore: CustomStore | null = null;
@@ -98,7 +98,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.stepsToDisable = [];
         this.domain.stepsToColorGroups = [];
         let self = this;
-        this.showDataCapture = false;
         this.isGridContentReadyExecuted = false;
         this.domain.gridStateInfo.listQueryInitiated  = false;
 
@@ -604,7 +603,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
         super.subMenuDisableAll();
         let self = this;
-        this.showDataCapture = params.showGroupOp == 'T';
         params.showRouteOperations = (queryType != 'SFE_TI' ? (params.showRouteOperations ? params.showRouteOperations : this.domain.current.showRouteOperations) : false);
         if (params.showRouteOperations) {
             this.domain.current.showRouteOperations = true;
@@ -1200,7 +1198,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
     }
 
-    addCustomSegmentInGrid(queryType: string, customDataFields: Map<String, CustomDataFieldDTO>, dataGrid: dxDataGrid, self: SfeListComponent): void {
+    addCustomSegmentInGrid(queryType: string, customDataFields: Map<string, CustomDataFieldDTO>, dataGrid: dxDataGrid, self: SfeListComponent): void {
         const state = dataGrid.state();
         //Add custom elements as a column
         if (!this.domain.current.intervals) {
@@ -1216,9 +1214,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             //Reset the columns because user may has changed value of "Show Route Operations" check box
             if (dataGrid) {
                 let columns: TipGridColumn[] =  queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if (this.showDataCapture) {
-                    columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
-                }
                 dataGrid.option("columns", columns as any);
             }
             //Start incrementing elapsed time every minute
@@ -1234,15 +1229,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
             if (customDataFields) {
                 let columns = queryType === 'SFE_WO' ? self.sfeListService.getListGridColumnsWO(self.vari[0]) : self.sfeListService.getListGridColumnsWORoute(self.vari[0]);
-                if (this.showDataCapture) {
-                    columns = columns.concat(this.sfeListService.getDataCaptureColumn(this.vari[0]));
-                }
                 //Add columns for custom elements
-                for (var key in customDataFields) {
+                for (let key in customDataFields) {
+                    const field = 'customDataSegments.' + customDataFields[key].elementId + '.elementValue';
                     let newColumn: TipGridColumn = {
                         "alignment": 'center',
-                        "dataField": 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
-                        "caption":   customDataFields[key].displayName
+                        "dataField": field,
+                        "caption":   customDataFields[key].displayName,
+                        "name":      key,
+                        "dataType":  customDataFields[key].dataType
                     };
                     //Add derived column
                     if (key == 'remainingTime') {
@@ -1250,13 +1245,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             if ((options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue) && (options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) && (options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null)) {
                                 let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
                                 options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;
-                                container[0].innerText = remainingTime < 0 ? "0" : remainingTime + "";
+                                $(container)[0].innerText = remainingTime < 0 ? "0" : remainingTime + "";
                             }
                         };
                     }
                     columns.push(newColumn);
+                    ColumnMappingUtil.setMapping(field, {name: key, type: customDataFields[key].dataType});
                 }
 
+                // TODO:
                 let timeDurationControl: TipGridColumn = {
                     "alignment":    'center',
                     "dataField":    'timeDurationControl',

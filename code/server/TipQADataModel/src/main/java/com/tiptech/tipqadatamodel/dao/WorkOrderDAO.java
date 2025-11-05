@@ -806,6 +806,85 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
+    /**
+     * Saves or updates a custom data summary record using proper upsert logic.
+     * This method queries for an existing record first, then merges with the PK if it exists.
+     * This ensures no constraint violations occur when records already exist.
+     *
+     * @param session The Hibernate session to use
+     * @param record The SnCustomDataSummary record to save or update
+     */
+    public void saveOrUpdateCustomDataSummaryRecord(Session session, SnCustomDataSummary record) {
+        // Query for existing record with same unique key (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID)
+        String findHql = "FROM SnCustomDataSummary " +
+                         "WHERE businessUnit = :businessUnit " +
+                         "AND snsn = :snsn " +
+                         "AND elementId = :elementId " +
+                         "AND (batchNumber = :batchNumber OR (batchNumber IS NULL AND :batchNumber IS NULL))";
+
+        org.hibernate.query.Query<SnCustomDataSummary> findQuery = session.createQuery(findHql, SnCustomDataSummary.class);
+        findQuery.setParameter("businessUnit", record.getBusinessUnit());
+        findQuery.setParameter("snsn", record.getSnsn());
+        findQuery.setParameter("elementId", record.getElementId());
+        findQuery.setParameter("batchNumber", record.getBatchNumber());
+
+        SnCustomDataSummary existing = findQuery.uniqueResult();
+
+        // If exists, set PK for merge to update; otherwise merge will insert
+        if (existing != null) {
+            record.setSnCustomDataSummaryPk(existing.getSnCustomDataSummaryPk());
+        }
+
+        // Use merge for both insert and update
+        session.merge(record);
+    }
+
+    /**
+     * Upserts (inserts or updates) a custom data summary entry with batch-aware logic:
+     * - If batchNumber is not null, removes NULL batch entries for this snsn and elementId
+     * - Delegates to saveOrUpdateCustomDataSummaryRecord for the actual upsert logic
+     *
+     * @param businessUnit The business unit
+     * @param snsn The serial number system number
+     * @param batchNumber The batch number (can be null)
+     * @param elementId The element ID
+     * @param displayName The display name for the element
+     * @param elementValue The element value
+     * @param dataType The data type of the element
+     */
+    public void upsertCustomDataSummaryValue(String businessUnit, long snsn, String batchNumber,
+                                               String elementId, String displayName, String elementValue, String dataType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        // If saving a non-NULL batch, first remove NULL batch entries for this element
+        if (batchNumber != null) {
+            String deleteNullBatchHql = "DELETE FROM SnCustomDataSummary " +
+                                         "WHERE businessUnit = :businessUnit " +
+                                         "AND snsn = :snsn " +
+                                         "AND elementId = :elementId " +
+                                         "AND batchNumber IS NULL";
+
+            session.createQuery(deleteNullBatchHql)
+                    .setParameter("businessUnit", businessUnit)
+                    .setParameter("snsn", snsn)
+                    .setParameter("elementId", elementId)
+                    .executeUpdate();
+        }
+
+        // Create the record with all fields set
+        SnCustomDataSummary record = new SnCustomDataSummary();
+        record.setBusinessUnit(businessUnit);
+        record.setSnsn(snsn);
+        record.setBatchNumber(batchNumber);
+        record.setElementId(elementId);
+        record.setDisplayName(displayName);
+        record.setElementValue(elementValue);
+        record.setDataType(dataType);
+
+        // Delegate to core upsert method (which queries and merges)
+        saveOrUpdateCustomDataSummaryRecord(session, record);
+    }
+
     public List<GWorkOrderOperationSteps> getAllWorkOrderOperationSteps(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         return getAllWorkOrderOperationSteps(session, workOrder, businessUnit);
@@ -1321,6 +1400,7 @@ public class WorkOrderDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions);
     }
+    //    TODO: remove this method
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             List<String> workOrderList,
             String businessUnit,
@@ -1388,7 +1468,20 @@ public class WorkOrderDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = ShopFloorWorkOrderRouteColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            // Apply time calculation replacements to filter string (uses scds_* table aliases)
+            filterString = applyTimeCalculationReplacementsForFilter(filterString);
         }
+
+        // Extract all columns from filter and sort for custom data handling
+        Set<String> allColumns = paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions);
+        Map<String, Map<String,String>> columnMapping = ShopFloorWorkOrderRouteColumns.toMap();
+        Set<String> customDataColumns = paginationUtilDAO.identifyCustomDataColumns(allColumns, columnMapping);
+
+        // Ensure time calculation columns are present when ELAPSED_TIME or REMAINING_TIME are requested
+        ensureTimeCalculationColumnsPresent(customDataColumns);
+
+        logger.debug("SFE Pagination - Custom data columns identified: " + customDataColumns);
+
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
@@ -1406,7 +1499,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(sfeWorkOrderPaginationCTE);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         getWorkOrderOperationsItemsCTE(sb, filterString, "BaseWorkOperationCTE", lockString, allowQueryLbu,
-                stepOrder, showBatchOp, changeEventNumber, qOptions, stepSnSet);
+                stepOrder, showBatchOp, changeEventNumber, qOptions, stepSnSet, customDataColumns);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         CteQueryResponseDTO deduplicatedSFEListCTE = getDeduplicatedWorkOrderListCTE("finalSfeCTE", "BaseWorkOperationCTE");
         sb.append(deduplicatedSFEListCTE.getQueryString() + NEW_LINE_SEPARATOR);
@@ -1414,8 +1507,10 @@ public class WorkOrderDAO extends BaseDAO {
         final String queryAlias = "PR";
         sb.append(paginationUtilDAO.getPaginatedResultsQueryString("finalSfeCTE", queryAlias));
 
+        // Build sort clause
+        StringBuilder sortQueryString = new StringBuilder();
         if (isListNullOrEmpty(sortOptions)) {
-            sb.append("ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC ");
+            sortQueryString.append("ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC ");
         } else {
             for (int i = 0; i< sortOptions.size(); i++) {
                 String sortSelector = sortOptions.get(i).getLeft();
@@ -1424,10 +1519,24 @@ public class WorkOrderDAO extends BaseDAO {
                 if (columnInfo == null) {
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
-                sb.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
-                sb.append("\n");
+
+                if (columnInfo == null) {
+                    // Column not found - use placeholder pattern (e.g., #ELAPSED_TIME, #REMAINING_TIME)
+                    // Similar to PaginationUtilDAO.appendSortClause line 1013-1015
+                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
+                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder);
+                    sortQueryString.append("\n");
+                } else {
+                    sortQueryString.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
+                    sortQueryString.append("\n");
+                }
             }
         }
+
+        // Apply time calculation replacements to sort clause (like sortClauseModifier pattern)
+        // Uses PR.CD_* column aliases for final result set
+        String finalSortClause = applyTimeCalculationReplacementsForSort(sortQueryString.toString());
+        sb.append(finalSortClause);
         if(exportingData != null && !exportingData) {
             paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
         }
@@ -1494,8 +1603,8 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("        SELECT t.*, \n");
 
         // Use ROW_NUMBER() to identify duplicates based on RI_RECORD_PK and RI_TRANSACT_SN
-        sql.append("               ROW_NUMBER() OVER (PARTITION BY t.WORK_ORDER, t.STEP_ORDER, t.STEP_ORDER_SUB \n");
-        sql.append("                               ORDER BY t.STEP_SN DESC) AS RN \n");
+        sql.append("            ROW_NUMBER() OVER (PARTITION BY t.WORK_ORDER, t.STEP_ORDER, t.STEP_ORDER_SUB, t.BATCH_NUMBER \n");
+        sql.append("                ORDER BY t.STEP_SN DESC) AS RN \n");
 
         sql.append("        FROM ").append(sourceCte).append(" t \n");
         sql.append("    ) PR \n");
@@ -1518,7 +1627,8 @@ public class WorkOrderDAO extends BaseDAO {
                                               String showBatchOp,
                                               Long changeEventNumber,
                                               QueryOptionsDTO qOptions,
-                                              Set<Long> stepSnSet) {
+                                              Set<Long> stepSnSet,
+                                              Set<String> customDataColumns) {
         sb.append(" " + cteName + " AS (\n");
         sb.append("SELECT DISTINCT\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
@@ -1591,6 +1701,20 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
         sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
         sb.append(getStepCompositeKey()).append(" AS compositeKey, \n");
+        sb.append("sbr.BATCH_NUMBER, \n");  // 70
+
+        // Add custom data columns dynamically for filtering/sorting
+        if (customDataColumns != null && !customDataColumns.isEmpty()) {
+            for (String elementId : customDataColumns) {
+                Map<String, String> properties = DynamicColumnManager.getDynamicColumnProperties(elementId);
+                if (properties != null && properties.containsKey("dbName")) {
+                    String tableAlias = properties.get("dbName");
+                    String aliasName = properties.getOrDefault("aliasName1", elementId);
+                    sb.append(tableAlias).append(".ELEMENT_VALUE AS \"").append(aliasName).append("\", \n");
+                }
+            }
+        }
+
         getQueryStringWorkOrder("WO", sb);
 
 
@@ -1609,6 +1733,24 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
                 "AND SN_TRANS_CURR.BUSINESS_UNIT IN (:businessUnitList) \n" );
         addWoOpStepItemsSubQueriesJoin(sb);
+        sb.append("LEFT JOIN SFE_BATCH_RECORDS sbr \n" +
+                "ON sbr.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" +
+                "AND sbr.SNSN = G_WORK_ORDER_OPERATION_STEPS.STEP_SN \n");
+
+        // Add dynamic joins for filtering/sorting custom columns
+        if (customDataColumns != null && !customDataColumns.isEmpty()) {
+            for (String elementId : customDataColumns) {
+                Map<String, String> properties = DynamicColumnManager.getDynamicColumnProperties(elementId);
+                if (properties != null && properties.containsKey("dbName")) {
+                    String tableAlias = properties.get("dbName");
+                    sb.append("LEFT JOIN SN_CUSTOM_DATA_SUMMARY ").append(tableAlias).append(" ").append(lockString).append("\n");
+                    sb.append("    ON ").append(tableAlias).append(".SNSN = G_WORK_ORDER_OPERATION_STEPS.STEP_SN \n");
+                    sb.append("    AND ").append(tableAlias).append(".BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+                    sb.append("    AND COALESCE(").append(tableAlias).append(".BATCH_NUMBER, '###') = COALESCE(sbr.BATCH_NUMBER, '###') \n");
+                    sb.append("    AND ").append(tableAlias).append(".ELEMENT_ID = '").append(elementId).append("' \n");
+                }
+            }
+        }
 
         if(!isNull(qOptions)) {
             for ( String crit : qOptions.getJoins() ) {
@@ -5538,75 +5680,9 @@ public class WorkOrderDAO extends BaseDAO {
 
     private String getStepCompositeKey() {
         List<String> pkList = new ArrayList<>(Arrays.asList(
-                "G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER",
                 "G_WORK_ORDER_OPERATION_STEPS.STEP_SN",
-                "G_WORK_ORDER_OPERATION_STEPS.GROUP_ID",
-                "G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV",
-                "G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER",
-                "G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION",
-                "G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS",
                 "G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT",
-                "G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER",
-                "G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS",
-                "G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE",
-                "G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE",
-                "G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE",
-                "G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM",
-                "G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE",
-                "G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL",
-                "G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC",
-                "G_WORK_ORDER_OPERATION_STEPS.R_STATUS",
-                "G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP",
-                "G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP",
-                "G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE",
-                "G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION",
-                "G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE",
-                "G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB",
-                "G_WORK_ORDER_OPERATION_STEPS.FROM_HOST",
-                "G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP",
-                "G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION",
-                "G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING",
-                "G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP",
-                "G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED",
-                "G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP",
-                "G_WORK_ORDER_OPERATION_STEPS.QTY_NCR",
-                "G_WORK_ORDER_OPERATION_STEPS.QTY_MFG",
-                "G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK",
-                "G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION",
-                "G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER",
-                "G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION",
-                "G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS",
-                "G_OPERATION_HIST.OPERATION_DESC",
-                "G_WORK_ORDERS.ORDER_QTY",                         // WORK_ORDER_QTY alias
-                "ipq.COMPLETED_QTY",
-                "pfc.FAILED_COUNT",
-                "onc.OPEN_COUNT",
-                "nc.CLOSED_COUNT",
-                "nc.OPEN_FAILCHAIN_COUNT",
-                "G_OPERATION_EXT.REQ_SFE_WITNESS",
-                "G_OPERATION_HIST.G_OPERATION_PK",
-                "G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE",
-                "G_OPERATION_HIST.REQ_TOOL_USAGE",
-                "G_OPERATION_HIST.MIN_TOOLS_REQUIRED",
-                "G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM",
-                "msn.MIN_SN",
-                "G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION",
-                "G_WORK_ORDER_OPERATION_STEPS.ALTERNATE_GRP",
-                "G_WORK_ORDER_OPERATION_STEPS.CHANGE_EVENT_NUM",
-                "G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK",
-                "G_WORK_ORDER_OPERATION_STEPS.OPERATOR",
-                "G_WORK_ORDER_OPERATION_STEPS.IS_STEP_REVERSED_FROM_COMPLETE",
-                "G_WORK_ORDER_OPERATION_STEPS.TOTAL_RUN_HOURS",
-                "G_WORK_ORDER_OPERATION_STEPS.MFG_PCT_COMPLETE",
-                "G_WORK_ORDER_OPERATION_STEPS.STEP_QTY",
-                "br.totalQuantity",
-                "SN_TRANS_CURR.NEXT_WORK_CENTER",
-                "G_WORK_ORDERS.G_WORK_ORDERS_PK"
+                "sbr.BATCH_NUMBER"
         ));
 
 
@@ -5690,5 +5766,190 @@ public class WorkOrderDAO extends BaseDAO {
         }
 
         return adjustedFilterString;
+    }
+
+    /**
+     * Ensures that when ELAPSED_TIME or REMAINING_TIME are requested, all required
+     * time-related columns (TIME_DURATION, START_TIME, END_TIME, DURATION) are also
+     * added to customDataColumns so they can be joined and referenced in calculations.
+     */
+    private void ensureTimeCalculationColumnsPresent(Set<String> customDataColumns) {
+        if (customDataColumns.contains("ELAPSED_TIME") || customDataColumns.contains("REMAINING_TIME")) {
+            customDataColumns.add("TIME_DURATION");
+            customDataColumns.add("START_TIME");
+            customDataColumns.add("END_TIME");
+            customDataColumns.add("DURATION");
+            logger.debug("SFE Pagination - Added time calculation columns: TIME_DURATION, START_TIME, END_TIME, DURATION");
+        }
+    }
+
+    /**
+     * Generates SQL expression for ELAPSED_TIME calculation for filtering.
+     * Uses table aliases: scds_START_TIME and scds_END_TIME (inside CTE where tables are joined).
+     */
+    private String getElapsedTimeSqlExpressionForFilter() {
+        String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
+
+        if ("MSSQL".equals(dbType)) {
+            return """
+                CASE
+                    WHEN scds_END_TIME.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CAST(scds_START_TIME.ELEMENT_VALUE AS DATETIME), CAST(scds_END_TIME.ELEMENT_VALUE AS DATETIME))
+                    WHEN scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CAST(scds_START_TIME.ELEMENT_VALUE AS DATETIME), GETUTCDATE())
+                    ELSE 0
+                END
+                """;
+        } else {
+            return """
+                CASE
+                    WHEN scds_END_TIME.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN ROUND((CAST(scds_END_TIME.ELEMENT_VALUE AS DATE) - CAST(scds_START_TIME.ELEMENT_VALUE AS DATE)) * 24 * 60)
+                    WHEN scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN ROUND((SYSTIMESTAMP - CAST(scds_START_TIME.ELEMENT_VALUE AS TIMESTAMP)) * 24 * 60)
+                    ELSE 0
+                END
+                """;
+        }
+    }
+
+    /**
+     * Generates SQL expression for ELAPSED_TIME calculation for sorting.
+     * Uses column aliases: PR.CD_START_TIME and PR.CD_END_TIME (in final result set).
+     */
+    private String getElapsedTimeSqlExpressionForSort() {
+        String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
+
+        if ("MSSQL".equals(dbType)) {
+            return """
+                CASE
+                    WHEN PR.CD_END_TIME IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CAST(PR.CD_START_TIME AS DATETIME), CAST(PR.CD_END_TIME AS DATETIME))
+                    WHEN PR.CD_START_TIME IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CAST(PR.CD_START_TIME AS DATETIME), GETUTCDATE())
+                    ELSE 0
+                END
+                """;
+        } else {
+            return """
+                CASE
+                    WHEN PR.CD_END_TIME IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
+                        THEN ROUND((CAST(PR.CD_END_TIME AS DATE) - CAST(PR.CD_START_TIME AS DATE)) * 24 * 60)
+                    WHEN PR.CD_START_TIME IS NOT NULL
+                        THEN ROUND((SYSTIMESTAMP - CAST(PR.CD_START_TIME AS TIMESTAMP)) * 24 * 60)
+                    ELSE 0
+                END
+                """;
+        }
+    }
+
+    /**
+     * Generates SQL expression for REMAINING_TIME calculation for filtering.
+     * Uses table aliases: scds_DURATION and scds_START_TIME (inside CTE where tables are joined).
+     */
+    private String getRemainingTimeSqlExpressionForFilter() {
+        String elapsedExpr = getElapsedTimeSqlExpressionForFilter();
+        String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
+
+        if ("MSSQL".equals(dbType)) {
+            return """
+                CASE
+                    WHEN scds_DURATION.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN CASE WHEN (CAST(scds_DURATION.ELEMENT_VALUE AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(scds_DURATION.ELEMENT_VALUE AS BIGINT) - (%s)) END
+                    ELSE 0
+                END
+                """.formatted(elapsedExpr, elapsedExpr);
+        } else {
+            return """
+                CASE
+                    WHEN scds_DURATION.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
+                        THEN GREATEST(TO_NUMBER(scds_DURATION.ELEMENT_VALUE) - (%s), 0)
+                    ELSE 0
+                END
+                """.formatted(elapsedExpr);
+        }
+    }
+
+    /**
+     * Generates SQL expression for REMAINING_TIME calculation for sorting.
+     * Uses column aliases: PR.CD_DURATION and PR.CD_START_TIME (in final result set).
+     */
+    private String getRemainingTimeSqlExpressionForSort() {
+        String elapsedExpr = getElapsedTimeSqlExpressionForSort();
+        String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
+
+        if ("MSSQL".equals(dbType)) {
+            return """
+                CASE
+                    WHEN PR.CD_DURATION IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
+                        THEN CASE WHEN (CAST(PR.CD_DURATION AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(PR.CD_DURATION AS BIGINT) - (%s)) END
+                    ELSE 0
+                END
+                """.formatted(elapsedExpr, elapsedExpr);
+        } else {
+            return """
+                CASE
+                    WHEN PR.CD_DURATION IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
+                        THEN GREATEST(TO_NUMBER(PR.CD_DURATION) - (%s), 0)
+                    ELSE 0
+                END
+                """.formatted(elapsedExpr);
+        }
+    }
+
+    /**
+     * Replaces #ELAPSED_TIME and #REMAINING_TIME placeholders in filter strings.
+     * Uses scds_* table aliases (for filtering inside CTE where tables are joined).
+     */
+    private String applyTimeCalculationReplacementsForFilter(String sqlString) {
+        if (sqlString == null || sqlString.isEmpty()) {
+            return sqlString;
+        }
+
+        String result = sqlString;
+
+        // Replace #ELAPSED_TIME with calculation expression
+        if (result.contains("#ELAPSED_TIME")) {
+            String elapsedExpr = getElapsedTimeSqlExpressionForFilter();
+            result = result.replace("#ELAPSED_TIME", "(" + elapsedExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #ELAPSED_TIME in filter with calculated expression");
+        }
+
+        // Replace #REMAINING_TIME with calculation expression
+        if (result.contains("#REMAINING_TIME")) {
+            String remainingExpr = getRemainingTimeSqlExpressionForFilter();
+            result = result.replace("#REMAINING_TIME", "(" + remainingExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #REMAINING_TIME in filter with calculated expression");
+        }
+
+        return result;
+    }
+
+    /**
+     * Replaces #ELAPSED_TIME and #REMAINING_TIME placeholders in sort strings.
+     * Uses PR.CD_* column aliases (for sorting in final result set).
+     */
+    private String applyTimeCalculationReplacementsForSort(String sqlString) {
+        if (sqlString == null || sqlString.isEmpty()) {
+            return sqlString;
+        }
+
+        String result = sqlString;
+
+        // Replace #ELAPSED_TIME with calculation expression
+        if (result.contains("#ELAPSED_TIME")) {
+            String elapsedExpr = getElapsedTimeSqlExpressionForSort();
+            result = result.replace("#ELAPSED_TIME", "(" + elapsedExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #ELAPSED_TIME in sort with calculated expression");
+        }
+
+        // Replace #REMAINING_TIME with calculation expression
+        if (result.contains("#REMAINING_TIME")) {
+            String remainingExpr = getRemainingTimeSqlExpressionForSort();
+            result = result.replace("#REMAINING_TIME", "(" + remainingExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #REMAINING_TIME in sort with calculated expression");
+        }
+
+        return result;
     }
 }
