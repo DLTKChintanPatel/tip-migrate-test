@@ -13,6 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'procedure-code-form-view',
     templateUrl: './procedureCodeFormView.html',
@@ -22,7 +24,9 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule
+    DxCheckBoxModule,
+    CapitalizeDirective,
+    TipTrueFalseValueDirective
   ]
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {

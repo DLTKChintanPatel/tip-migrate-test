@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -16,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'procedure-code-query',
 	templateUrl: './procedureCodeQuery.html',
@@ -26,10 +27,11 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
     ]
 })
-export class ProcedureCodeQuery extends BaseComponentController {
+export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -46,6 +48,15 @@ export class ProcedureCodeQuery extends BaseComponentController {
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     queryData(){

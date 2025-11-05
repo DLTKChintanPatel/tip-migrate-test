@@ -25,8 +25,8 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         IndustrialSecurityClassificationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        IndustrialSecurityClassification
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: IndustrialSecurityClassification removed - now standalone component
     ],
 })
 class IndustrialSecurityClassificationModule { }
