@@ -857,6 +857,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     element.hideModal();
                 });
                 this.hideRiInitiationModal();
+                this.domain.clearRiInitiateFlags();
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
