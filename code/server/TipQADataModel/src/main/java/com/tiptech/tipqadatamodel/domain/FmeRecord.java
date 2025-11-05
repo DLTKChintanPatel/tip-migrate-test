@@ -18,6 +18,7 @@ public class FmeRecord extends DomainBase {
     private String fmeDeptResp;
     private String fmeType;
     private Long typeRev;
+    private String fmeStyle;
     private String fmeRev;
     private String fmeSummary;
     private String fmePo;
@@ -165,6 +166,14 @@ public class FmeRecord extends DomainBase {
 
   public void setTypeRev(Long typeRev) {
     this.typeRev = typeRev;
+  }
+
+  public String getFmeStyle() {
+    return fmeStyle;
+  }
+
+  public void setFmeStyle(String fmeStyle) {
+    this.fmeStyle = fmeStyle;
   }
 
   public String getFmeRev() {

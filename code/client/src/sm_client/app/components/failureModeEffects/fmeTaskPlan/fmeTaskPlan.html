@@ -2,24 +2,14 @@
 <div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan" style="margin-bottom: 100px">
     <div id="FMETaskPlan" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid #fmeTaskPlanGrid
+            <tip-ag-grid #fmeTaskPlanGrid
                 [gridContainer]="fmeTaskPlanGridContainer"
                 [gridConfig]="fmeTaskPlanGridConfig"
-                [results]="fmeTaskPlanGridData"
+                [rowData]="fmeTaskPlanGridData"
                 [stateGenericName]="fmeTaskPlanGridGenericName"
                 [gridHelper]="fmeTaskPlanGridHelper"
-                [templates]="[
-                    {templateName: 'failureModeViewTemplate', template: failureModeViewTemplate},
-                    {templateName: 'failureModeEditTemplate', template: failureModeEditTemplate},
-                    {templateName: 'preventionControlViewTemplate', template: preventionControlViewTemplate},
-                    {templateName: 'preventionControlEditTemplate', template: preventionControlEditTemplate},
-                    {templateName: 'detectionControlViewTemplate', template: detectionControlViewTemplate},
-                    {templateName: 'detectionControlEditTemplate', template: detectionControlEditTemplate},
-                    {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
-                    {templateName: 'assignToEditTemplate', template: assignToEditTemplate}
-                ]"
                 [lang]="vari[0]">
-            </tip-grid>
+            </tip-ag-grid>
         </div>
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">

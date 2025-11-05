@@ -31,6 +31,11 @@ export class FmeTypeListService {
             },
             {
                 alignment: 'center',
+                dataField: 'fmeStyle',
+                caption:   'FME Style'
+            },
+            {
+                alignment: 'center',
                 dataField: 'typeOrder',
                 caption:   lang["DISPLAY_ORDER"]
             },

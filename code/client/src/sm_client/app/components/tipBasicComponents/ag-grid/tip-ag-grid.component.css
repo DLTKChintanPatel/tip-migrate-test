@@ -1,0 +1,356 @@
+/* TIP AG Grid Component Styles */
+
+/* Import AG Grid styles */
+@import "ag-grid-community/styles/ag-grid.css";
+@import "ag-grid-community/styles/ag-theme-balham.css";
+
+/* Container styling */
+.tip-ag-grid-container {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    border: 1px solid #dde2eb;
+    background-color: #fff;
+}
+
+/* Use ::ng-deep to penetrate Angular view encapsulation */
+:host ::ng-deep .ag-theme-balham {
+    /* Enable all borders */
+    --ag-borders: solid 1px !important;
+    /* --ag-border-color: #dde2eb !important;
+    --ag-header-column-separator-display: block !important;
+    --ag-header-column-separator-color: #dde2eb !important; */
+}
+
+/* Force column borders on all cells (vertical lines) */
+:host ::ng-deep .ag-theme-balham .ag-cell {
+    border-right: 1px solid #dde2eb !important;
+    /* border-left: 1px solid #dde2eb !important; */
+}
+
+/* Force borders on header cells (vertical lines) */
+:host ::ng-deep .ag-theme-balham .ag-header-cell {
+    border-right: 1px solid #dde2eb !important;
+    /* border-left: 1px solid #dde2eb !important; */
+}
+
+/* Force borders on all rows */
+:host ::ng-deep .ag-theme-balham .ag-row {
+    border-bottom: 1px solid #dde2eb !important;
+}
+
+/* Filtered column header styling (TIP standard) */
+.ag-theme-balham .ag-header-cell.ag-header-cell-filtered {
+    background-color: #fad6d3 !important;
+    color: #000000 !important;
+}
+
+/* Cell spanning styles */
+.ag-theme-balham .fme-spanned-cell {
+    background-color: #f0f8ff !important;
+    border-right: 2px solid #d4edda !important;
+}
+
+.ag-theme-balham .text-center {
+    text-align: center !important;
+}
+
+/* RPN (Risk Priority Number) color coding */
+.ag-theme-balham .rpn-critical {
+    background-color: #dc3545 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+.ag-theme-balham .rpn-high {
+    background-color: #fd7e14 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+.ag-theme-balham .rpn-medium {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+    font-weight: bold !important;
+}
+
+.ag-theme-balham .rpn-low {
+    background-color: #28a745 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+.ag-theme-balham .header-red {
+    color: #dc3545 !important;
+}
+
+.ag-theme-balham .rpn-contributing-value {
+    color: #ff0000 !important;
+    font-weight: bold !important;
+}
+
+/* Cell find form styles (matching existing TIP design) */
+.ag-theme-balham .cell-findform-editbox {
+    position: relative;
+    min-height: 15px;
+}
+
+.ag-theme-balham .cell-findform {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 2px 4px;
+    cursor: pointer;
+    color: #337ab7;
+    font-size: 12px;
+}
+
+.ag-theme-balham .cell-findform:hover {
+    color: #23527c;
+    background-color: #f5f5f5;
+    border-radius: 2px;
+}
+
+/* Custom Prevention Control spanning styles */
+.ag-theme-balham .prevention-control-span-top {
+    border-bottom: none !important;
+    background-color: #f0f8ff !important;
+}
+
+.ag-theme-balham .prevention-control-span-middle {
+    border-top: none !important;
+    border-bottom: none !important;
+    background-color: #f0f8ff !important;
+}
+
+.ag-theme-balham .prevention-control-span-bottom {
+    border-top: none !important;
+    background-color: #f0f8ff !important;
+}
+
+/* Read-only cell styling */
+.ag-theme-balham .ag-cell.readonly {
+    background-color: #f5f5f5;
+    color: #666;
+}
+
+/* Row alternation (already built into AG Grid, but can be customized) */
+.ag-theme-balham .ag-row-odd {
+    background-color: #ffffff;
+}
+
+.ag-theme-balham .ag-row-even {
+    background-color: #f9f9f9;
+}
+
+/* Hover state */
+.ag-theme-balham .ag-row-hover {
+    background-color: #e6f2ff !important;
+}
+
+/* Selected row styling */
+.ag-theme-balham .ag-row-selected {
+    background-color: #cce5ff !important;
+}
+
+/* Record count display */
+.record-num-info {
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #333;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ddd;
+}
+
+.record-num-display {
+    border: none;
+    background: transparent;
+    font-weight: bold;
+    width: 60px;
+    color: #337ab7;
+}
+
+/* Loading overlay for export */
+.grid-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner i {
+    font-size: 24px;
+    color: #337ab7;
+}
+
+.loading-spinner span {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Prevention Control Modal Styles (from POC) */
+.prevention-control-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prevention-control-modal .modal-content {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+.prevention-control-modal .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prevention-control-modal .modal-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.prevention-control-modal .modal-header .close {
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+    line-height: 1;
+}
+
+.prevention-control-modal .modal-header .close:hover {
+    color: #000;
+}
+
+.prevention-control-modal .modal-body {
+    padding: 20px;
+}
+
+.prevention-control-modal .prevention-control-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.prevention-control-modal .prevention-control-list li {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.prevention-control-modal .prevention-control-list li:hover {
+    background-color: #f8f9fa;
+}
+
+.prevention-control-modal .prevention-control-list li:last-child {
+    border-bottom: none;
+}
+
+/* Pagination styling */
+.ag-theme-balham .ag-paging-panel {
+    border-top: 1px solid #dde2eb;
+    background-color: #f5f5f5;
+    padding: 8px 10px;
+}
+
+/* Column header styling */
+.ag-theme-balham .ag-header {
+    background-color: #f5f5f5;
+    border-bottom: 2px solid #dde2eb;
+}
+
+.ag-theme-balham .ag-header-cell-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Filter styling */
+.ag-theme-balham .ag-floating-filter-body {
+    background-color: #fad6d3;
+}
+
+.ag-theme-balham .ag-floating-filter-button {
+    color: #337ab7;
+}
+
+/* Scrollbar styling */
+.ag-theme-balham .ag-body-horizontal-scroll {
+    min-height: 16px;
+}
+
+/* Checkbox styling for row selection */
+.ag-theme-balham .ag-checkbox-input-wrapper {
+    font-size: 16px;
+}
+
+.ag-theme-balham .ag-checkbox-input-wrapper.ag-checked::after {
+    color: #337ab7;
+}
+
+/* Column menu button */
+.ag-theme-balham .ag-header-cell-menu-button {
+    color: #337ab7;
+}
+
+.ag-theme-balham .ag-header-cell-menu-button:hover {
+    color: #23527c;
+}
+
+/* Sort indicator */
+.ag-theme-balham .ag-header-icon.ag-sort-ascending-icon,
+.ag-theme-balham .ag-header-icon.ag-sort-descending-icon {
+    color: #337ab7;
+}
+
+/* Hide headers for rowDrag and checkbox columns */
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="rowDrag"],
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="checkbox"] {
+    border: none !important;
+}
+
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="rowDrag"] .ag-header-cell-label,
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="checkbox"] .ag-header-cell-label {
+    display: none !important;
+}
+
+/* Hide menu button specifically for these columns */
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="rowDrag"] .ag-header-cell-menu-button,
+:host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="checkbox"] .ag-header-cell-menu-button {
+    display: none !important;
+}

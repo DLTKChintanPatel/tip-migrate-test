@@ -105,6 +105,7 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("    FME_RECORD.FME_REV, \n");
             sql.append("    FME_RECORD.FME_TYPE, \n");
             sql.append("    FME_RECORD.TYPE_REV, \n");
+            sql.append("    FME_TYPE_HIST.FME_STYLE, \n");
             sql.append("    FME_RECORD.REVISION, \n");
             sql.append("    FME_RECORD.WHO_MODIFIED, \n");
             sql.append("    FME_RECORD.DATE_MODIFIED, \n");

@@ -41,6 +41,9 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
+import { TipAgGridComponent } from '../../tipBasicComponents/ag-grid/tip-ag-grid.component';
+import { TipAgGridConfig } from '../../tipBasicComponents/ag-grid/tip-ag-grid.types';
+import { TipAgGridHelper } from '../../tipBasicComponents/ag-grid/tip-ag-grid-helper.util';
 
 @Component({
     selector: 'fme-task-plan',
@@ -57,24 +60,40 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     preventionControlList: FmePreventionControl[];
     failureModeList: FmeFailureMode[];
     fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[];
-    fmeTaskPlanGridData: FmeTaskPlanDTO[];
+    // fmeTaskPlanGridData: FmeTaskPlanDTO[];
     originalFmeTaskPlanGridData: FmeTaskPlanDTO[];
     gridCanEdit: boolean;
     isScreenViewOnly: boolean;
     isTaskPlanRestrictToClose: boolean;
     enableFmeTaskPlanRecordsForCaOk: boolean;
     selectedFmeTaskPlanRowIndex: number;
-    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
+    // fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
     fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>;
     loginIdFindFormClickIndex: number;
     rowIndexForFindForm: number;
-    fmeTaskPlanGridHelper: GridHelper;
+    // fmeTaskPlanGridHelper: GridHelper;
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
     editableColumns: string[] = [];
     isSaving: boolean = false;
 
-    @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
+    fmeTaskPlanGridConfig: TipAgGridConfig<FmeTaskPlanDTO>;
+    fmeTaskPlanGridData:  FmeTaskPlanDTO[];
+    fmeTaskPlanGridHelper: TipAgGridHelper;
+
+    // Selection-aware editing state tracking
+    private lastEditedRowIndex: number = -1;
+    private selectedRowIndicesBeforeEdit: Set<number> = new Set();
+    private oldValueBeforeEdit: any = null;
+    private editedField: string = '';
+
+    // @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;  // Commented out - migrating to AG Grid
+    @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGrid: TipAgGridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
+
+    // Temporary getter to redirect DevExtreme calls to AG Grid component
+    get fmeTaskPlanGridComponent(): any {
+        return this.fmeTaskPlanGrid;
+    }
 
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     reasonDateExtended: any;
@@ -124,6 +143,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_GRID_GENERIC_NAME;
         this.fmeTaskPlanRecordsForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
         this.fmeTaskPlanRecordsForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
+        // CRITICAL: Initialize grid config and data BEFORE ngAfterViewInit
+        this.initializeGrid();
+        // Initialize empty data array
+        if (!this.fmeTaskPlanGridData) {
+            this.fmeTaskPlanGridData = [];
+        }
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
             if (this.isModified) {
@@ -142,11 +167,394 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.fmeTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanGridContainer, this.fmeTaskPlanGridGenericName, this.fmeTaskPlanGridComponent.getGridInstance());
+        this.fmeTaskPlanGridHelper = new TipAgGridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanGridContainer, this.fmeTaskPlanGridGenericName);
         this.fmeTaskPlanRecordsForCaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanRecordsForCaGridContainer,
             this.fmeTaskPlanRecordsForCaGridGenericName, this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance());
         this.activate(false);
     }
+
+    initializeGrid() {
+        // Create grid configuration
+        this.fmeTaskPlanGridConfig = TipAgGridComponent.getGridDefaultConfig(
+            this.fmeTaskPlanGridContainer
+        );
+
+        console.log('Grid config created:', this.fmeTaskPlanGridConfig);
+
+        // Define all columns based on DevExtreme config
+        this.fmeTaskPlanGridConfig.columns = [
+            {
+                field: "rowDrag",
+                headerName: "",
+                width: 40,
+                pinned: "left",
+                rowDrag: true,
+                sortable: false,
+                filter: false,
+                editable: false,
+            },
+            {
+                field: "checkbox",
+                headerName: "",
+                width: 50,
+                pinned: "left",
+                checkboxSelection: true,
+                headerCheckboxSelection: true,
+                sortable: false,
+                filter: false,
+                editable: false,
+            },
+            {
+                field: "taskSequence",
+                headerName: "Task #",
+                width: 80,
+                editable: false,
+            },
+            {
+                field: "item",
+                headerName: "Item",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                sortable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "functions",
+                headerName: "Functions",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "requirements",
+                headerName: "Requirements",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "failureMode",
+                headerName: "Failure Mode",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+             {
+                field: "effects",
+                headerName: "Effects",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "severity",
+                headerName: "Severity",
+                width: 100,
+                editable: true,
+                spanRows: true,
+                // singleClickEdit: true,
+                cellEditor: "agSelectCellEditor",
+                cellEditorParams: {
+                    values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                    useFormatter: true,
+                },
+                valueGetter: (params: any) => {
+                    if (params.data) {
+                        return `${params.data.effects}__SPAN__${params.data.severity}`;
+                    }
+                    return '';
+                },
+                valueFormatter: (params: any) => {
+                    if (params.value) {
+                        if (typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                            return params.value.split('__SPAN__')[1] || params.value;
+                        }
+                        return params.value.toString();
+                    }
+                    return '';
+                },
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "causes",
+                headerName: "Causes",
+                width: 150,
+                editable: true,
+                spanRows: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                headerName: "Current Process",
+                headerClass: "text-center",
+                children: [
+                    {
+                        field: "preventionControl",
+                        headerName: "Prevention Control",
+                        width: 150,
+                        editable: true,
+                        spanRows: true,
+                        columnGroupShow: "open",
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
+                    },
+                    {
+                        field: "occurrence",
+                        headerName: "Occurrence",
+                        width: 100,
+                        editable: true,
+                        spanRows: true,
+                        columnGroupShow: "open",
+                        // singleClickEdit: true,
+                        cellEditor: "agSelectCellEditor",
+                        cellEditorParams: {
+                            values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                            useFormatter: true,
+                        },
+                        valueGetter: (params: any) => {
+                            if (params.data) {
+                                return `${params.data.causes}__SPAN__${params.data.occurrence}`;
+                            }
+                            return '';
+                        },
+                        valueFormatter: (params: any) => {
+                            if (params.value) {
+                                if (typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    return params.value.split('__SPAN__')[1] || params.value;
+                                }
+                                return params.value.toString();
+                            }
+                            return '';
+                        },
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
+                    },
+                    {
+                        field: "detectionControl",
+                        headerName: "Detection Control",
+                        width: 150,
+                        editable: true,
+                        columnGroupShow: "open",
+                    },
+                    {
+                        field: "detection",
+                        headerName: "Detection",
+                        width: 100,
+                        editable: true,
+                        columnGroupShow: "open",
+                        singleClickEdit: true,
+                        cellEditor: "agSelectCellEditor",
+                        cellEditorParams: {
+                            values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                        }
+                    },
+                ]
+            },
+            {
+                field: "rpn",
+                headerName: "RPN",
+                width: 80,
+                editable: false,
+                spanRows: true,
+                cellClass: "text-center",
+                valueGetter: (params: any) => {
+                    return this.calculateGroupRPN(params.data);
+                },
+                cellClassRules: {
+                    'rpn-critical': (params: any) => {
+                        const calculatedRpn = this.calculateGroupRPN(params.data);
+                        return calculatedRpn >= 200;
+                    },
+                    'rpn-high': (params: any) => {
+                        const calculatedRpn = this.calculateGroupRPN(params.data);
+                        return calculatedRpn >= 120 && calculatedRpn < 200;
+                    },
+                    'rpn-medium': (params: any) => {
+                        const calculatedRpn = this.calculateGroupRPN(params.data);
+                        return calculatedRpn >= 80 && calculatedRpn < 120;
+                    },
+                    'rpn-low': (params: any) => {
+                        const calculatedRpn = this.calculateGroupRPN(params.data);
+                        return calculatedRpn < 80;
+                    },
+                },
+                cellRenderer: (params: any) => {
+                    if (!params.data) {
+                        return '';
+                    }
+                    const calculatedRpn = this.calculateGroupRPN(params.data);
+                    const currentRow = params.data;
+                    return `<span title="RPN for '${currentRow.causes}': Max Severity (from '${currentRow.failureMode}') × Max Occurrence × Min Detection = ${calculatedRpn}">${calculatedRpn}</span>`;
+                },
+            },
+            {
+                field: "caRequired",
+                headerName: "CA Required",
+                width: 100,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "canumber",
+                headerName: "CA Number",
+                width: 120,
+                editable: false,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "action",
+                headerName: "Action",
+                width: 150,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "assignTo",
+                headerName: "Assign To",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "dateActionDue",
+                headerName: "Date Action Due",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "dateExtended",
+                headerName: "Date Extended",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "dateCompleted",
+                headerName: "Date Completed",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "reEvalSeverity",
+                headerName: "Re-Eval Severity",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "reEvalOccurrence",
+                headerName: "Re-Eval Occurrence",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "reEvalDetection",
+                headerName: "Re-Eval Detection",
+                width: 120,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "reEvalRpn",
+                headerName: "Re-Eval RPN",
+                width: 100,
+                editable: false,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+            {
+                field: "klass",
+                headerName: "Class",
+                width: 100,
+                editable: true,
+                valueSetter: (params: any) => {
+                    return true;
+                },
+            },
+        ];
+
+        // Configure grid settings
+        this.fmeTaskPlanGridConfig.height = 580;
+        this.fmeTaskPlanGridConfig.allowColumnReordering = false;
+        this.fmeTaskPlanGridConfig.columnAutoWidth = false;
+
+        // Configure selection
+        this.fmeTaskPlanGridConfig.selection = {
+            mode: 'multiple',
+            enableClickSelection: false,  // Prevent row click from selecting (same as suppressRowClickSelection in POC)
+            checkboxes: true,
+            headerCheckbox: true
+        };
+
+        // Configure row dragging
+        this.fmeTaskPlanGridConfig.rowDragging = {
+            enabled: true,
+        };
+
+        // Key expression for row identification
+        this.fmeTaskPlanGridConfig.keyExpr = 'fmeTaskPlanPk';
+
+        // Wire up selection-aware editing event handlers
+        this.fmeTaskPlanGridConfig.onCellEditingStarted = (event: any) => {
+            this.onCellEditingStarted(event);
+        };
+
+        this.fmeTaskPlanGridConfig.onCellValueChanged = (event: any) => {
+            this.onCellValueChanged(event);
+        };
+
+        this.fmeTaskPlanGridConfig.onRowDragEnd = (event: any) => {
+            this.onRowDragEnd(event);
+        };
+
+        console.log('Grid config complete. Columns:', this.fmeTaskPlanGridConfig.columns.length);
+        console.log('Grid data initialized:', this.fmeTaskPlanGridData);
+    }
+
 
     activate(isLockingFmeRecord?: boolean) {
         this.fmeRecord = this.domain.getFmeRecord();
@@ -183,9 +591,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         ];
 
         Promise.all([promises]).then(() => {
-            if (!this.fmeTaskPlanGridConfig) {
-                this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig();
-            }
+            // TODO: AG Grid migration - getFmeTaskPlanGridConfig() returns TipGridConfig, needs conversion to TipAgGridConfig
+            // if (!this.fmeTaskPlanGridConfig) {
+            //     this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig();
+            // }
             if (!this.fmeTaskPlanRecordsForCaGridConfig) {
                 this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig();
             }
@@ -380,7 +789,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             }
         };
 
-        gridConfig.stateStoring = this.fmeTaskPlanGridHelper.initGridStateStoring();
+        // TODO: AG Grid migration - TipAgGridHelper doesn't have initGridStateStoring, use initGridStateStoringForPagination
+        // gridConfig.stateStoring = this.fmeTaskPlanGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.fmeTaskPlanRecordsForCaGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
@@ -1060,7 +1470,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 return false;
             } else {
                 this.isModified = false;
-                this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...(data.fmeTaskPlanList ? data.fmeTaskPlanList : []));
+                // CRITICAL: Create NEW array reference to trigger Angular change detection
+                this.fmeTaskPlanGridData = [...(data.fmeTaskPlanList ? data.fmeTaskPlanList : [])];
                 this.resequence();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
                 this.unlockFme(this.fmeRecord.fmesn);
@@ -1137,7 +1548,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 foundItem.revision = item.revision;
             }
         });
-        this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...lodash.cloneDeep(this.originalFmeTaskPlanGridData));
+        // CRITICAL: Create NEW array reference to trigger Angular change detection
+        this.fmeTaskPlanGridData = [...lodash.cloneDeep(this.originalFmeTaskPlanGridData)];
         this.saveTaskPlans().then(() => {
             this.navBackToFmeProcessing();
         });
@@ -1166,7 +1578,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "reEvalOccurrence", "reEvalDetection", "klass"
         ];
 
-        let taskObject = {
+        let taskObject: any = {
             "fmesn":        this.fmeRecord.fmesn,
             "businessUnit": this.userData.businessUnit,
             "rpn":          0,
@@ -1175,7 +1587,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "taskSequence": this.getLastSequence() + 1,
             "taskComplete": "F",
             "existInDb":    "F",
-            "occurrence":   0,
+            "occurrence":   1,
             "daysRequired": 0,
             "caRequired":   "F",
             "tpsn":         0,
@@ -1187,8 +1599,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         nullFields.forEach(field => {
             taskObject[field] = null;
         });
-        this.fmeTaskPlanGridData.push(taskObject);
+
+        // CRITICAL: Create NEW array reference to trigger Angular change detection
+        this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData, taskObject];
         this.selectedFmeTaskPlanRowIndex = this.fmeTaskPlanGridData.length - 1;
+        this.isModified = true;
+
         setTimeout(() => {
             this.fmeTaskPlanGridComponent.getGridInstance().selectRowsByIndexes([this.selectedFmeTaskPlanRowIndex]);
         }, 100);
@@ -1245,15 +1661,22 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
         return firstValueFrom(this.fmeTaskPlanService.getFmeTaskPlanList(params)).then(data => {
             $log.info( 'Received: ', data );
+            console.log('=== loadFmeTaskPlanGrid - data received ===', data);
+
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let newFmeTaskPlanGridData = lodash.sortBy(data.fmeTaskPlanList, 'taskSequence');
                 newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
-                this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
-                this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...lodash.cloneDeep(newFmeTaskPlanGridData));
-                this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
-                this.fmeTaskPlanGridData.forEach(row => this.updateReEvalRpn(row));
+                newFmeTaskPlanGridData.forEach(row => this.updateRpn(row));
+                newFmeTaskPlanGridData.forEach(row => this.updateReEvalRpn(row));
+
+                // CRITICAL: Create NEW array reference to trigger Angular change detection
+                this.fmeTaskPlanGridData = [...newFmeTaskPlanGridData];
+                this.originalFmeTaskPlanGridData = lodash.cloneDeep(newFmeTaskPlanGridData);
+
+                console.log('=== Grid data loaded - rows:', this.fmeTaskPlanGridData.length);
+                console.log('Grid data:', this.fmeTaskPlanGridData);
             }
         });
     }
@@ -1439,5 +1862,371 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 break;
         }
         return true;
+    }
+
+    /**
+     * Event handler called when cell editing starts
+     * Captures the selected rows and old value BEFORE editing begins
+     * This is critical for selection-aware editing behavior
+     */
+    onCellEditingStarted(event: any) {
+        // Get the grid API to access selected nodes
+        // Use event.api directly for more reliable access
+        const gridApi = event.api || this.fmeTaskPlanGridComponent?.getGridInstance()?._gridApi;
+        if (!gridApi) {
+            console.error('Grid API not available in onCellEditingStarted');
+            return;
+        }
+        const selectedNodes = gridApi.getSelectedNodes();
+
+        // Capture the field being edited
+        this.editedField = event.colDef.field;
+
+        // Determine which row is actually being edited
+        // For spanned cells with selection, use the first selected row
+        // Otherwise, use the event's node
+        const actualEditedRowIndex = selectedNodes.length > 0
+            ? selectedNodes[0].rowIndex ?? event.node.rowIndex
+            : event.node.rowIndex;
+
+        // Capture the OLD value from the actual edited row BEFORE any modification
+        if (actualEditedRowIndex >= 0 && actualEditedRowIndex < this.fmeTaskPlanGridData.length) {
+            this.oldValueBeforeEdit = (this.fmeTaskPlanGridData[actualEditedRowIndex] as any)[this.editedField];
+        }
+
+        // Save the selected row INDICES (not objects) BEFORE the edit
+        // We use indices because multiple rows can have the same data values
+        this.selectedRowIndicesBeforeEdit = new Set(
+            selectedNodes
+                .map((node) => node.rowIndex)
+                .filter((idx): idx is number => idx !== null && idx !== undefined)
+        );
+
+        // Store which row is being edited
+        if (selectedNodes.length > 0) {
+            // Use the first selected row as the edit target
+            this.lastEditedRowIndex = selectedNodes[0].rowIndex ?? -1;
+        } else {
+            // Fallback to event node if no selection
+            this.lastEditedRowIndex = event.node.rowIndex ?? -1;
+        }
+
+        console.log('onCellEditingStarted:', {
+            field: this.editedField,
+            oldValue: this.oldValueBeforeEdit,
+            editedRowIndex: this.lastEditedRowIndex,
+            selectedIndices: Array.from(this.selectedRowIndicesBeforeEdit)
+        });
+    }
+
+    /**
+     * Event handler called when cell value changes after editing completes
+     * Applies propagation logic based on selection state and field type
+     */
+    onCellValueChanged(event: any) {
+        const changedField = event.colDef.field;
+        const newValue = event.newValue;
+        const oldValue = event.oldValue;
+
+        // Extract actual values from composite values (handling __SPAN__ delimiter)
+        const getActualValue = (value: any) => {
+            if (typeof value === 'string' && value.includes('__SPAN__')) {
+                return value.split('__SPAN__')[1] || value;
+            }
+            return value;
+        };
+
+        let actualNewValue = getActualValue(newValue);
+        let actualOldValue = getActualValue(oldValue);
+
+        // Use the captured old value if available (more reliable than event.oldValue)
+        if (changedField === this.editedField && this.oldValueBeforeEdit !== null) {
+            actualOldValue = this.oldValueBeforeEdit;
+        }
+
+        // Define propagation rules for different field types
+        const propagationRules: { [key: string]: (row: any) => boolean } = {
+            // Step-based columns that span based on item/step
+            item: this.createStepGroupPropagationRule('item', event, actualOldValue),
+            functions: this.createStepGroupPropagationRule('functions', event, actualOldValue),
+            requirements: this.createStepGroupPropagationRule('requirements', event, actualOldValue),
+            failureMode: this.createStepGroupPropagationRule('failureMode', event, actualOldValue),
+            effects: this.createStepGroupPropagationRule('effects', event, actualOldValue),
+            causes: this.createStepGroupPropagationRule('causes', event, actualOldValue),
+
+            // Prevention Control spans by causes
+            preventionControl: this.createCauseBasedPropagationRule('preventionControl', event, actualOldValue),
+
+            // Severity and Occurrence (simpler rules from POC)
+            severity: (row) => row.effects === event.data.effects,
+            occurrence: (row) => row.causes === event.data.causes,
+        };
+
+        // Handle special case for detection (no propagation)
+        if (changedField === 'detection') {
+            this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
+                columns: ['rpn', 'detection'],
+                force: true,
+            });
+        } else if (propagationRules[changedField]) {
+            // Save current scroll position
+            const viewport = document.querySelector('.ag-body-viewport');
+            const scrollTop = viewport?.scrollTop || 0;
+
+            // Apply propagation using the defined rule
+            const updatedIndices: number[] = [];
+            this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
+                if (propagationRules[changedField](row)) {
+                    updatedIndices.push(index);
+                    return { ...row, [changedField]: actualNewValue };
+                }
+                return row;
+            });
+
+            // Create NEW array reference to trigger Angular change detection
+            this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+            // Restore scroll position after a short delay to allow grid to render
+            setTimeout(() => {
+                if (viewport) {
+                    viewport.scrollTop = scrollTop;
+                }
+            }, 0);
+
+            console.log('onCellValueChanged propagation:', {
+                field: changedField,
+                oldValue: actualOldValue,
+                newValue: actualNewValue,
+                updatedRows: updatedIndices.length
+            });
+        }
+
+        // Mark as modified for save tracking
+        this.isModified = true;
+        this.lockFmeRecord(this.fmeRecord.fmesn);
+    }
+
+    /**
+     * Helper function to create step-group selection-aware propagation rule
+     * For columns that span based on item/step: item, functions, requirements, failureMode, effects, causes
+     */
+    private createStepGroupPropagationRule(field: string, event: any, actualOldValue: any) {
+        return (row: any) => {
+            // Use the captured edit row index (the row that was actually clicked/selected)
+            // instead of event.data which points to the first row in the span
+            const actualEditedRow = this.lastEditedRowIndex >= 0
+                ? this.fmeTaskPlanGridData[this.lastEditedRowIndex]
+                : event.data;
+
+            // Check for selected rows (captured BEFORE edit started in onCellEditingStarted)
+            if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
+                // Get the current row's index in fmeTaskPlanGridData
+                const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
+
+                // If there are selected rows, ONLY update those selected rows
+                // that match the step, field, and old value
+                if (
+                    row.item === actualEditedRow.item &&
+                    (row as any)[field] === actualOldValue &&
+                    this.selectedRowIndicesBeforeEdit.has(currentRowIndex)
+                ) {
+                    return true;
+                }
+                return false;
+            }
+
+            // No selection: use normal contiguous propagation
+            // Only propagate to rows with same step and same field value
+            if (
+                row.item !== actualEditedRow.item ||
+                (row as any)[field] !== actualOldValue
+            ) {
+                return false;
+            }
+
+            const changedRowIndex = this.fmeTaskPlanGridData.indexOf(actualEditedRow);
+            const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
+
+            return this.areRowsInSameContiguousGroup(
+                changedRowIndex,
+                currentRowIndex,
+                field,
+                actualEditedRow.item,
+                actualOldValue
+            );
+        };
+    }
+
+    /**
+     * Helper function to create cause-based selection-aware propagation rule
+     * For preventionControl which spans by causes (not by step/item)
+     */
+    private createCauseBasedPropagationRule(field: string, event: any, actualOldValue: any) {
+        return (row: any) => {
+            // Use the captured edit row index
+            const actualEditedRow = this.lastEditedRowIndex >= 0
+                ? this.fmeTaskPlanGridData[this.lastEditedRowIndex]
+                : event.data;
+
+            // Check for selected rows (captured BEFORE edit started in onCellEditingStarted)
+            if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
+                // Get the current row's index in fmeTaskPlanGridData
+                const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
+
+                // If there are selected rows, ONLY update those selected rows
+                // that match the cause, field, and old value
+                if (
+                    row.causes === actualEditedRow.causes &&
+                    (row as any)[field] === actualOldValue &&
+                    this.selectedRowIndicesBeforeEdit.has(currentRowIndex)
+                ) {
+                    return true;
+                }
+                return false;
+            }
+
+            // No selection: propagate to all rows with same cause and same old field value
+            return (
+                row.causes === actualEditedRow.causes &&
+                (row as any)[field] === actualOldValue
+            );
+        };
+    }
+
+    /**
+     * Helper function to check if two rows are in the same contiguous group
+     * A contiguous group means all rows between them have the same step (item) and same field value
+     */
+    private areRowsInSameContiguousGroup(
+        rowIndex1: number,
+        rowIndex2: number,
+        field: string,
+        stepValue: string,
+        fieldValue: any
+    ): boolean {
+        if (rowIndex1 === rowIndex2) return true;
+
+        const startIndex = Math.min(rowIndex1, rowIndex2);
+        const endIndex = Math.max(rowIndex1, rowIndex2);
+
+        // Check if all rows between the two indices have the same step and same field value
+        for (let i = startIndex; i <= endIndex; i++) {
+            const row = this.fmeTaskPlanGridData[i];
+            if (!row) return false;
+
+            // Must have same step (item)
+            if (row.item !== stepValue) return false;
+
+            // Must have same field value
+            if ((row as any)[field] !== fieldValue) return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Handle row drag end event
+     * Updates the rowData array to reflect the new order after drag-and-drop
+     */
+    onRowDragEnd(event: any) {
+        console.log('=== Row Drag End ===');
+        console.log('Event:', event);
+
+        // Get grid API from the component
+        const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+        if (!gridApi) {
+            console.error('Grid API not available');
+            return;
+        }
+
+        // Update the rowData array to reflect the new order
+        const newRowData: any[] = [];
+        gridApi.forEachNodeAfterFilterAndSort((node) => {
+            if (node.data) {
+                newRowData.push(node.data);
+            }
+        });
+
+        this.fmeTaskPlanGridData = newRowData;
+        console.log('Updated row order:', this.fmeTaskPlanGridData.length, 'rows');
+
+        // Mark as modified for save tracking
+        this.isModified = true;
+        this.lockFmeRecord(this.fmeRecord.fmesn);
+    }
+
+    /**
+     * Calculate Group RPN following the POC logic:
+     * RPN = Max Severity (from Failure Mode) × Max Occurrence (from Cause) × Min Detection (from Cause+Occurrence)
+     */
+    calculateGroupRPN(currentRowData: any): number {
+        if (!currentRowData) return 0;
+
+        const allCurrentData = this.fmeTaskPlanGridData;
+        if (!allCurrentData || allCurrentData.length === 0) return 0;
+
+        const step = currentRowData.item;
+        const processFunction = currentRowData.functions;
+        const potentialFailureMode = currentRowData.failureMode;
+        const potentialEffect = currentRowData.effects;
+        const potentialCause = currentRowData.causes;
+
+        // Step 1: Find highest Severity for the Potential Failure Mode group
+        // Must match: same step, same process function, same failure mode
+        const sameFailureModeRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode
+        );
+        if (sameFailureModeRows.length === 0) return 0;
+
+        const severityValues = sameFailureModeRows.map(
+            (row) => Number(row.severity) || 1
+        );
+        const maxSeverityFromFailureMode = Math.max(...severityValues);
+
+        // Step 2: Find highest Occurrence for the Potential Cause group
+        // Must match: same step, same process function, same failure mode, same effect, same cause
+        const sameCauseRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode &&
+                row.effects === potentialEffect &&
+                row.causes === potentialCause
+        );
+        if (sameCauseRows.length === 0) return 0;
+
+        const occurrenceValues = sameCauseRows.map(
+            (row) => Number(row.occurrence) || 1
+        );
+        const maxOccurrenceFromCause = Math.max(...occurrenceValues);
+
+        // Step 3: Find lowest Detection for rows with the same occurrence value
+        // Must match: same step, same process function, same failure mode, same cause, same occurrence
+        // Note: We don't filter by effect here - detection is grouped by cause + occurrence only
+        const currentOccurrence = Number(currentRowData.occurrence) || 1;
+        const sameCauseOccurrenceRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode &&
+                row.causes === potentialCause &&
+                Number(row.occurrence) === currentOccurrence
+        );
+
+        const detectionValues = sameCauseOccurrenceRows.map(
+            (row) => Number(row.detection) || 1
+        );
+        const minDetectionFromCause = Math.min(...detectionValues);
+
+        // Step 4: Calculate RPN = Max Severity × Max Occurrence × Min Detection
+        const groupRPN =
+            maxSeverityFromFailureMode *
+            maxOccurrenceFromCause *
+            minDetectionFromCause;
+
+        return groupRPN;
     }
 }
