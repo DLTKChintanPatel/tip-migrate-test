@@ -37,8 +37,8 @@
                 <button id='specInstWithDataSegmentsButton7' class="btn" attr.title="{{vari[0].END}}" [disabled]="parentScope.disableForwardCustom(element)" (click)="parentScope.goLastCustom(element)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button id='specInstWithDataSegmentsButton8' class="btn" title="Save" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='specInstWithDataSegmentsButton9' class="btn" title="Cancel" [disabled]="!parentScope.editCustomDataRow[element.id] ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='specInstWithDataSegmentsButton8' class="btn" title="Save" [disabled]="!parentScope.editCustomDataRow.get(element.id) ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='specInstWithDataSegmentsButton9' class="btn" title="Cancel" [disabled]="!parentScope.editCustomDataRow.get(element.id) ||objectIsEmpty(parentScope.domain.currentSelectedBatch)" (click)="parentScope.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <!-- <button id='specInstWithDataSegmentsButton10' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
             </div>
         </div>
@@ -65,7 +65,7 @@
                     </div>
                     <div class="row">
                         <input id='specInstWithDataSegments2' class="col-sm-12" type="text" readonly
-                            [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber"
+                            [value]="element.dateTimeRow?.opCollectionBatchNumber"
                             name="{{element.id}}_opCollectionBatchNumber"
                             (click)="element.ngClickEvent()"/>
                     </div>
@@ -93,7 +93,7 @@
             <div class="row">
                 <div class="col-sm-3">
                     <input id='specInstWithDataSegments3' class="col-sm-12" type="text" readonly
-                        [(ngModel)]="element.dateTimeRow.operationCode"
+                        [value]="element.dateTimeRow?.operationCode"
                         name="{{element.id}}_operationCode"
                         (click)="element.ngClickEvent()"
                     />
@@ -101,14 +101,14 @@
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
                         <input id='specInstWithDataSegments4' class="col-sm-12" type="text" readonly
-                            [(ngModel)]="element.dateTimeRow.stepOrder"
+                            [value]="element.dateTimeRow?.stepOrder"
                             name="{{element.id}}_stepOrder"
                             (click)="element.ngClickEvent()"
                         />
                     </div>
                     <div class="col-sm-6">
                         <input id='specInstWithDataSegments5' class="col-sm-12" type="text" readonly
-                            [(ngModel)]="element.dateTimeRow.subStepOrder"
+                            [value]="element.dateTimeRow?.subStepOrder"
                             name="{{element.id}}_subStepOrder"
                             (click)="element.ngClickEvent()"
                         />
@@ -116,7 +116,7 @@
                 </div>
                 <div class="col-sm-3">
                     <input id='specInstWithDataSegments6' class="col-sm-12" type="text" readonly
-                        [(ngModel)]="element.dateTimeRow.segmentName"
+                        [value]="element.dateTimeRow?.segmentName"
                         name="{{element.id}}_segmentName"
                         (click)="element.ngClickEvent()"
                     />
@@ -124,7 +124,7 @@
                 <div class="col-sm-4">
                     <input id='specInstWithDataSegments7' class="col-sm-12" type="datetime-local" readonly
                         placeholder="dd/mm/yy hh:mm:ss AM/PM"
-                        [(ngModel)]="element.dateTimeRow.completionDate"
+                        [value]="element.dateTimeRow?.completionDate"
                         name="{{element.id}}_completionDate"
                         (click)="element.ngClickEvent()"
                     />
@@ -141,14 +141,14 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <input id='specInstWithDataSegments8' class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM"
-                                [readonly]="!element.dateTimeRow.completionDate"
+                                [readonly]="!element.dateTimeRow?.completionDate"
                                 [(ngModel)]="parentScope.customElementInstData[element.id]"
                                 name="{{element.id}}_endTime"
                                 (click)="element.ngClickEvent()"
                             />
                         </div>
                         <div class="col-sm-1">
-                            <button id='specInstWithDataSegmentsButton11' class="btn btn-default btn-sm" *ngIf="!parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
+                            <button id='specInstWithDataSegmentsButton11' class="btn btn-default btn-sm" *ngIf="!parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow?.completionDate" (click)="element.startStampClickEvent(element)">
                                 {{vari[0].STAMP}}
                             </button>
                             <button id='specInstWithDataSegmentsButton12' class="btn btn-default btn-sm" *ngIf="parentScope.customElementInstData[element.id]" [disabled]="parentScope.isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">

@@ -131,6 +131,7 @@ public class WorkOrderOperationsResponseDTO {
     private String dataCapture;
     private Long totalCount;
     private String compositeKey;
+    private String batchNumber;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -211,6 +212,10 @@ public class WorkOrderOperationsResponseDTO {
         if (isFromPaginationQuery) {
             if (69 < element.length && !isNull(element[69])) {
                 this.compositeKey = (String) element[69];
+            }
+            // Extract BATCH_NUMBER from position 70
+            if (70 < element.length && !isNull(element[70])) {
+                this.batchNumber = (String) element[70];
             }
             this.totalCount = ((Number) element[element.length -1]).longValue();
         }
@@ -904,6 +909,15 @@ public class WorkOrderOperationsResponseDTO {
     public void setCompositeKey(String compositeKey) {
         this.compositeKey = compositeKey;
     }
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
 
     @Override
     public String toString() {

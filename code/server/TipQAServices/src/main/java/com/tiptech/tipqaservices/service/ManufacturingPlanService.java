@@ -2589,6 +2589,13 @@ public class ManufacturingPlanService {
                     }
                 }
                 manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+
+                // Populate custom data summary for all saved operation steps
+                for (Object obj : objectsToSaveOrUpdate) {
+                    if (obj instanceof GWorkOrderOperationSteps) {
+                        workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                    }
+                }
             }
         }
         return response;
@@ -3115,6 +3122,13 @@ public class ManufacturingPlanService {
             }
 
             manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+
+            // Populate custom data summary for all saved operation steps
+            for (Object obj : objectsToSaveOrUpdate) {
+                if (obj instanceof GWorkOrderOperationSteps) {
+                    workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                }
+            }
         } else {
             workOrderStringList = new ArrayList<>();
         }
@@ -4405,6 +4419,13 @@ public class ManufacturingPlanService {
                 }
 
                 manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
+
+                // Populate custom data summary for all saved operation steps
+                for (Object obj : objectsToSaveOrUpdate) {
+                    if (obj instanceof GWorkOrderOperationSteps) {
+                        workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                    }
+                }
             }
         }
     }
@@ -5371,7 +5392,7 @@ public class ManufacturingPlanService {
             allOldWoOpSteps.stream().filter(step ->
                             step.getStepOrder() == newStep.getStepOrder() && step.getStepOrderSub() == newStep.getStepOrderSub())
                     .findAny().ifPresent(oldOpStep -> newStep.setGroupId(oldOpStep.getGroupId()));
-            workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
+            workOrderSerive.saveOperationStepWithCustomData(newStep, true);
         }
 
         if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {

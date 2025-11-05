@@ -102,17 +102,17 @@ SQLSERVER_TEMPLATES = {
         );
     END""",
     
-    "add_column": """    set @ex = dbo.columnExists('YOUR_TABLE_NAME', 'COLUMN_NAME');
-    if @ex = 0
-    begin
+    "add_column": """    SET @ex = dbo.columnExists('YOUR_TABLE_NAME', 'COLUMN_NAME');
+    IF @ex = 0
+    BEGIN
         ALTER TABLE YOUR_TABLE_NAME ADD COLUMN_NAME NVARCHAR(100) NULL;
-    end;""",
-    
-    "alter_column": """    set @ex = dbo.columnExists('YOUR_TABLE_NAME', 'COLUMN_NAME');
-    if @ex > 0
-    begin
+    END;""",
+
+    "alter_column": """    SET @ex = dbo.columnExists('YOUR_TABLE_NAME', 'COLUMN_NAME');
+    IF @ex > 0
+    BEGIN
         ALTER TABLE YOUR_TABLE_NAME ALTER COLUMN COLUMN_NAME NVARCHAR(200) NULL;
-    end;""",
+    END;""",
     
     "add_index": """    IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'IDX_YOUR_TABLE_NAME_COL' AND object_id = OBJECT_ID('YOUR_TABLE_NAME'))
     BEGIN
@@ -172,7 +172,7 @@ def generate_oracle_script(file_path, issue_num, description, version, author_na
         operation_template = ORACLE_TEMPLATES[operation]
     
     script_content = f"""/*
-   Quality Database Modification SQL Script
+   Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-{datetime.datetime.now().year}
     mods by: {author_name}
        date: {datetime.datetime.now().strftime('%m/%d/%Y')}
@@ -184,8 +184,8 @@ def generate_oracle_script(file_path, issue_num, description, version, author_na
 set serveroutput on;
 
 
-DECLARE 
-  filename varchar(10);
+DECLARE
+  filename VARCHAR(10);
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
@@ -194,13 +194,13 @@ DECLARE
 BEGIN
   filename := '{os.path.basename(file_path).split(".")[0]}';
   res := update_begin_step(filename, '{version}');
-  if res = 1 then
-    Begin
+  IF res = 1 THEN
+    BEGIN
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
-    End;
-  Else
-    Begin
+    END;
+  ELSE
+    BEGIN
       dbms_output.put_line(concat('execute ', filename));
       -- ----------------------------------------------------------------------
       --            Put all SQL statements here
@@ -212,10 +212,10 @@ BEGIN
       -- This EXECUTE MUST be here to prevent this batch from running again
       -- ----------------------------------------------------------------------
       update_end_step(filename);
-      commit;
-      
-    end;
-  End If;    
+      COMMIT;
+
+    END;
+  END IF;    
 END;
 /
 Exit;"""
@@ -243,32 +243,32 @@ def generate_sqlserver_script(file_path, issue_num, description, version, author
 */
 
 
-DECLARE @filename varchar(10)
-DECLARE @res int
-DECLARE @ex int
-select @filename = '{os.path.basename(file_path).split(".")[0]}'
+DECLARE @filename VARCHAR(10)
+DECLARE @res INT
+DECLARE @ex INT
+SELECT @filename = '{os.path.basename(file_path).split(".")[0]}'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '{version}';
-if @res = 1
-Begin
-  PRINT 'skipped ' + @filename 
-  RETURN
-End
-Else
-Begin
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '{version}';
+IF @res = 1
+BEGIN
+    PRINT 'skipped ' + @filename
+    RETURN
+END
+ELSE
+BEGIN
     PRINT 'execute ' + @filename
     -- ----------------------------------------------------------------------
     --            Put all SQL statements here
     -- ----------------------------------------------------------------------
-    
+
 {operation_template if operation_template else "    -- Add your SQL Server statements here"}
-    
+
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
     -- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
-go"""
+    EXECUTE update_end_step @p_update_filename = @filename;
+END
+GO"""
     
     with open(file_path, 'w') as f:
         f.write(script_content)
