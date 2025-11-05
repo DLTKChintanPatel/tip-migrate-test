@@ -244,9 +244,9 @@ public class GRouteCodeDAO extends BaseDAO{
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
             if(req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")){
-                sql.append(" AND rc.ROUTING_REVISION LIKE :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION LIKE :routingRevision ");
             }else{
-                sql.append(" AND rc.ROUTING_REVISION = :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION = :routingRevision ");
             }
         }
 
@@ -328,7 +328,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
-            query.setParameter("mrpRevision", req.getRoutingRevision());
+            query.setParameter("routingRevision", req.getRoutingRevision());
         }
 
         if(!StringHelper.isNullorEmpty(req.getOrgRouteCode())){
@@ -640,9 +640,9 @@ public class GRouteCodeDAO extends BaseDAO{
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
             if(req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")){
-                sql.append(" AND rc.ROUTING_REVISION LIKE :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION LIKE :routingRevision ");
             }else{
-                sql.append(" AND rc.ROUTING_REVISION = :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION = :routingRevision ");
             }
         }
 
@@ -860,7 +860,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
-            query.setParameter("mrpRevision", req.getRoutingRevision());
+            query.setParameter("routingRevision", req.getRoutingRevision());
         }
 
         if(!StringHelper.isNullorEmpty(req.getAlternate())){
@@ -1171,9 +1171,9 @@ public class GRouteCodeDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
             if(req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")){
-                sql.append(" AND rc.ROUTING_REVISION LIKE :mrpRevision "); 
+                sql.append(" AND rc.ROUTING_REVISION LIKE :routingRevision "); 
             }else{
-                sql.append(" AND rc.ROUTING_REVISION = :mrpRevision "); 
+                sql.append(" AND rc.ROUTING_REVISION = :routingRevision "); 
             }
         }
         
@@ -1346,7 +1346,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
         
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
-           query.setParameter("mrpRevision", req.getRoutingRevision()); 
+           query.setParameter("routingRevision", req.getRoutingRevision()); 
         }
         
         if(!StringHelper.isNullorEmpty(req.getAlternate())){
@@ -2119,9 +2119,9 @@ public class GRouteCodeDAO extends BaseDAO{
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
             if(req.getRoutingRevision().contains("%") || req.getRoutingRevision().contains("_")){
-                sql.append(" AND rc.ROUTING_REVISION LIKE :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION LIKE :routingRevision ");
             }else{
-                sql.append(" AND rc.ROUTING_REVISION = :mrpRevision ");
+                sql.append(" AND rc.ROUTING_REVISION = :routingRevision ");
             }
         }
 
@@ -2227,7 +2227,7 @@ public class GRouteCodeDAO extends BaseDAO{
         }
 
         if(!StringHelper.isNullorEmpty(req.getRoutingRevision())){
-            query.setParameter("mrpRevision", req.getRoutingRevision());
+            query.setParameter("routingRevision", req.getRoutingRevision());
         }
 
         if(!StringHelper.isNullorEmpty(req.getOrgRouteCode())){
@@ -2303,7 +2303,7 @@ public class GRouteCodeDAO extends BaseDAO{
         return maxRouteRev;
     }
 
-    public List<GRouteCode> getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(String routeCode, String mrpRevision, String businessUnit) {
+    public List<GRouteCode> getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(String routeCode, String routingRevision, String businessUnit) {
         StringBuilder sql = new StringBuilder(11024);
         sql.append( "SELECT rc.*\n ");
         sql.append( "FROM G_ROUTE_CODE rc\n ");
@@ -2316,7 +2316,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND ((rc.ALTERNATE = gmp.ALTERNATE)\n");
         sql.append(" OR (rc.ALTERNATE is NULL AND  gmp.ALTERNATE is NULL))\n");
         sql.append( "WHERE rc.ROUTE_CODE = :routeCode\n ");
-        if(mrpRevision != null) {
+        if(routingRevision != null) {
             sql.append( " AND rc.ROUTING_REVISION = :routingRevision\n ");
         } else {
             sql.append(" AND rc.ROUTING_REVISION is NULL");
@@ -2330,8 +2330,8 @@ public class GRouteCodeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("routeCode", routeCode);
-        if(mrpRevision != null) {
-            query.setParameter("routingRevision", mrpRevision);
+        if(routingRevision != null) {
+            query.setParameter("routingRevision", routingRevision);
         }
         query.setParameter("businessUnit", businessUnit);
 
