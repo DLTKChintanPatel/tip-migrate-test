@@ -45,7 +45,8 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
         TipAdminUiDrawerComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipValidationTypeInfoComponent
+        TipValidationTypeInfoComponent,
+        TipQaUiComponent
     ]
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

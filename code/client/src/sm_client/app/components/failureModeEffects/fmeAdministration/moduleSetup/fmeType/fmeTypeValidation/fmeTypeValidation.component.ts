@@ -6,18 +6,13 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-type-validation',
     templateUrl: './fmeTypeValidation.html' ,
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule
-    ]
+        FormsModule]
 })
 export class FmeTypeValidationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     validationTypes: { id: string; name: string; }[];

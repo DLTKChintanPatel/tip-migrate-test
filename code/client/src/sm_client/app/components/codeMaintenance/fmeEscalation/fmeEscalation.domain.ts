@@ -37,7 +37,7 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'FMEfrmFmeEscalation1108';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.fmeescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/fmeescalation", "RESULT");
         this.clear();
     }
 

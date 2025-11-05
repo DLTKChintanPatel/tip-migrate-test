@@ -9,7 +9,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { DxHtmlEditorComponent, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxTextBoxComponent} from "devextreme-angular";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from '../failureModeEffects.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -53,7 +53,6 @@ interface FmeApprovalData extends FmeData {
         TipTrimSpaceDirective,
         TipInfoDrilldownComponent,
         ReassigneeFindFormComponent,
-        DxTextBoxModule,
         TipAttachmentBarComponent
     ]
 })

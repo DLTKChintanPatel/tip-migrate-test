@@ -36,7 +36,6 @@ import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getCustomerName } from '../../utils/customerUtils';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FmeListComponent } from './fmeList/fmeList.component';
 import { FmeIdentificationComponent } from './fmeIdentification/fmeIdentification.component';
 import { FmeClosureComponent } from './fmeClosure/fmeClosure.component';
@@ -69,15 +68,6 @@ type ProcessReportOption = {
         ReassigneeFindFormComponent,
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
-        TipAttributeDirectivesModule,
-        FmeListComponent,
-        FmeSubscriptionComponent,
-        FmeIdentificationComponent,
-        FmeClosureComponent,
-        FmeApprovalsComponent,
-        FmeProcessingComponent,
-        FmeActionHistoryComponent,
-        FmeTaskPlanComponent,
         TipAttachmentBarComponent
     ],
 })

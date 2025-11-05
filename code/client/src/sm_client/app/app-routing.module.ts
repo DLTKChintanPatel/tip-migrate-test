@@ -2620,6 +2620,31 @@ export const routes: Routes = [
         ]
       },
 
+      // ===== Code Maintenance - FME Void =====
+      {
+        path: 'fmevoid',
+        loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoid.component').then(m => m.FmeVoid),
+        children: [
+          {
+            path: '',
+            redirectTo: 'fmevoidlist',
+            pathMatch: 'full'
+          },
+          {
+            path: 'fmevoidlist',
+            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidList/fmeVoidList.component').then(m => m.FmeVoidList)
+          },
+          {
+            path: 'fmevoidform',
+            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidFormView/fmeVoidFormView.component').then(m => m.FmeVoidFormView)
+          },
+          {
+            path: 'fmevoidquery',
+            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidQuery/fmeVoidQuery.component').then(m => m.FmeVoidQuery)
+          }
+        ]
+      },
+
       {
         path: 'gagetool',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
