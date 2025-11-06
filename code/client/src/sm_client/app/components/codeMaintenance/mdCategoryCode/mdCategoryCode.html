@@ -13,7 +13,9 @@
             <button id='mdCategoryCodeButton6' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.screenIsViewOnly || !domain.active || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='mdCategoryCodeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='mdCategoryCodeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.screenIsViewOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button id='mdCategoryCodeButton9' *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+            @if (domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I') {
+                <button id='mdCategoryCodeButton9' [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+            }
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -23,19 +25,19 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="caQuery" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a id="tab_0" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" routerLink="/app/code-maintenance/mdcategorycode/mdcategorycodequery" aria-controls="tab_disposition"
+                <a id="tab_0" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/mdcategorycode/mdcategorycodequery" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a id="tab_1" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" routerLink="/app/code-maintenance/mdcategorycode/mdcategorycodelist" aria-controls="tab_disposition"
+                <a id="tab_1" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/mdcategorycode/mdcategorycodelist" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li id="caFormView" role="presentation" routerLinkActive="active">
-                <a id="tab_2" attr.title={{vari[0].FORM_VIEW}} class="inner_tab wrap-lablel" routerLink="/app/code-maintenance/mdcategorycode/mdcategorycodeformview" aria-controls="tab_disposition"
+                <a id="tab_2" attr.title={{vari[0].FORM_VIEW}} class="inner_tab wrap-lablel" routerLink="/app/codemaintenance/mdcategorycode/mdcategorycodeformview" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].FORM_VIEW}}
                 </a>

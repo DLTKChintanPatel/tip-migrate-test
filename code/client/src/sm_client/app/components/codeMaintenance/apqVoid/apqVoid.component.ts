@@ -1,19 +1,15 @@
 'use strict';
 
 import { Router, RouterModule } from '@angular/router';
-
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
-import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
@@ -35,6 +31,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
+
     constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -53,6 +50,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
