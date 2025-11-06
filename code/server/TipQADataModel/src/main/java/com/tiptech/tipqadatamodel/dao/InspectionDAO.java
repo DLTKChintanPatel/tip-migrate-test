@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.IpFirstPassYieldReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpMasterRelationQueryDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
@@ -3216,9 +3217,12 @@ public class InspectionDAO extends BaseDAO {
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = InspectionRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -3295,6 +3299,10 @@ public class InspectionDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for(String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         query.setParameter("loginId", loginId);

@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailDTO;
 import com.tiptech.tipqadatamodel.dto.PoClauseDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PoLineClauseCodeRelationDTO;
@@ -1433,6 +1434,7 @@ public class ReceivingDAO extends BaseDAO {
         Long takeRows = 0L;
         Long totalCount = 0L;
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         String currentDate = "";
 
@@ -1451,7 +1453,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = ReceivingInspectionRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1552,6 +1556,10 @@ public class ReceivingDAO extends BaseDAO {
             if(takeRows != null && takeRows > 0) {
                 query.setParameter("takeRows", takeRows);
             }
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<Object[]> queryResponse = query.list();
