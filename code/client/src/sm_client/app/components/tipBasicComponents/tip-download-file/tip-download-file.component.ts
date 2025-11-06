@@ -278,7 +278,7 @@ export class TipDownloadFileComponent implements OnInit {
         blob = response.body;
         const warningMessage = response.headers.get('Warning');
         if (warningMessage) {
-          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           return false;
         }
       }
@@ -315,7 +315,8 @@ export class TipDownloadFileComponent implements OnInit {
       this.angularDataService.updateResponses(false);
       let message = resp.headers.get('Warning');
       if (message) {
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        const translatedMessage = this.getTranslatedMessage(message);
+        this.messageDialogBoxService.show(translatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         return false;
       } else {
         let filename = overrideFilename ? overrideFilename : this.getFilename(resp);
@@ -327,6 +328,16 @@ export class TipDownloadFileComponent implements OnInit {
         document.body.removeChild(dllink);
         return true;
       }
+    }).catch((error) => {
+      this.angularDataService.updateResponses(false);
+      let message = error.message || 'Unknown error'; 
+      // Check if it's a server response with Warning header
+      if (error && error.headers && error.headers.get('Warning')) {
+        message = error.headers.get('Warning');
+      }
+      const translatedMessage = this.getTranslatedMessage(message);
+      this.messageDialogBoxService.show(translatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+      return false;
     });
   }
   /**
@@ -395,6 +406,13 @@ export class TipDownloadFileComponent implements OnInit {
         };
       }
     });
+  }
+
+  private getTranslatedMessage(messageKey: string): string {
+    if (this.vari && this.vari[0] && this.vari[0][messageKey]) {
+      return this.vari[0][messageKey];
+    }
+    return messageKey;
   }
 
 }

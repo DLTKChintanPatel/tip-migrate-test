@@ -17,6 +17,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -88,6 +89,7 @@ export class CommodityFindFormComponent implements OnInit {
         let params : GetCommodityCodesRequestDTO = {
             description:   this.findFormData.description,
             commodityCode: this.findFormData.commodity ? this.findFormData.commodity.toUpperCase() : this.findFormData.commodity,
+            includeInactive: this.includeInactive
         };
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {

@@ -1418,7 +1418,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
         let gVendorRequestDto: GVendorRequestDTO = {
             "vnumber":      this.domain.currentSupplierNumber,
-            "businessUnit": this.domain.supplierBusinessUnit
+            "businessUnit": this.domain.supplierBusinessUnit, 
+            "siteCode": this.domain.currentSiteCode
         };
         this.initAttachmentBars();
         this.smGeneralService.getGVendor(gVendorRequestDto).subscribe(data => {

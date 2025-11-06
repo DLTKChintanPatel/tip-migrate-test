@@ -182,7 +182,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     ngOnDestroy(): void {
-        super.onInit();
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {

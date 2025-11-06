@@ -58,7 +58,6 @@ import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-ba
     templateUrl: './receivinginspection.html'
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded:any;
     RIPurchasingDetailsGridContainer: string;
     keyDataGridContainer: string;
     inspectionTypeList:any;
@@ -183,8 +182,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     ngOnInit(): void {
-    super.onInit();
-        this.findFormLoaded = {};
+        super.onInit();
         this.thisContext = this;
         this.RIPurchasingDetailsGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
@@ -382,13 +380,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
-    openSkipLotModal() {
-        this.findFormLoaded.riskiplotmodal = true;
-        this.domain.riSkipLotModal.loadComponent().then(element => {
-            element.openRISkipLotModal();
-        })
-    }
-
     cancelSerialModal() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
     }
@@ -416,7 +407,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openRiNcHistoryModal() {
-        this.findFormLoaded.rinchistorymodal = true;
+        this.domain.findFormLoaded.rinchistorymodal = true;
         setTimeout(() => {
             this.domain.riNcHistoryModal.loadComponent().then(element => {
                 element.openRiNcHistoryModal(true);
@@ -857,6 +848,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     element.hideModal();
                 });
                 this.hideRiInitiationModal();
+                this.domain.clearRiInitiateFlags();
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
@@ -1223,7 +1215,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     // find forms
 
     openPartNumberFindForm() {
-        this.findFormLoaded.tippartnumberfindform = true;
+        this.domain.findFormLoaded.tippartnumberfindform = true;
     setTimeout(() => {
         this.domain.partNumberFindForm.loadComponent().then((element)=>{
             element.showFindForm();
@@ -1235,7 +1227,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openPartGroupFindForm() {
-        this.findFormLoaded.tippartgroupfindform = true;
+        this.domain.findFormLoaded.tippartgroupfindform = true;
     setTimeout(() => {
         this.domain.partGroupFindForm.loadComponent().then((element)=>{
             element.showFindForm();
@@ -1247,7 +1239,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openCommodityFindForm() {
-        this.findFormLoaded.tipcommodityfindform = true;
+        this.domain.findFormLoaded.tipcommodityfindform = true;
     setTimeout(() => {
         this.domain.commodityFindForm.loadComponent().then((element)=>{
             element.showFindForm();
@@ -1259,7 +1251,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openSupplierFindForm() {
-        this.findFormLoaded.tipsupplierfindform = true;
+        this.domain.findFormLoaded.tipsupplierfindform = true;
     setTimeout(() => {
             this.domain.supplierFindForm.loadComponent().then((element)=>{
                 element.showFindForm();
@@ -1275,7 +1267,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openManufacturerFindForm() {
-        this.findFormLoaded.tipmanufacturerfindform = true;
+        this.domain.findFormLoaded.tipmanufacturerfindform = true;
     setTimeout(() => {
             this.fromKeyData = false;
             this.domain.manufacturerFindForm.loadComponent().then((element)=>{
@@ -1294,7 +1286,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openCustomerFindForm() {
-        this.findFormLoaded.tipcustomerfindform = true;
+        this.domain.findFormLoaded.tipcustomerfindform = true;
     setTimeout(() => {
         this.domain.customerFindForm.loadComponent().then((element)=>{
             element.showFindForm();
@@ -1306,7 +1298,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openWarehouseFindForm() {
-        this.findFormLoaded.tipwarehousefindform = true;
+        this.domain.findFormLoaded.tipwarehousefindform = true;
     setTimeout(() => {
         this.domain.warehouseFindForm.loadComponent().then((element)=>{
             element.showFindForm();
@@ -1318,7 +1310,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openPartFamilyFindForm() {
-        this.findFormLoaded.tippartfamilyfindform = true;
+        this.domain.findFormLoaded.tippartfamilyfindform = true;
     setTimeout(() => {
             this.domain.partFamilyFindForm.loadComponent().then((element)=>{
                     element.showFindForm();
@@ -1335,7 +1327,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.domain.currentSelectedKeyData = data;
         this.domain.currentSelectedKeyDataIndex = index;
         this.changeSelectedKeyData();
-        this.findFormLoaded.tipmanufacturerfindform = true;
+        this.domain.findFormLoaded.tipmanufacturerfindform = true;
     setTimeout(() => {
             // openManufacturerFindForm(this);
             // angular.element('#manufacturerQuery').modal('show');
@@ -1572,11 +1564,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     openSourceCreateModal() {
         // Force component unload/reload to ensure fresh state
         this.sourceCreateModal.componentLoaded = false;
-        this.findFormLoaded.tipsourcecreate = false;
+        this.domain.findFormLoaded.tipsourcecreate = false;
         
         // Allow DOM to update before reloading
         setTimeout(() => {
-            this.findFormLoaded.tipsourcecreate = true;
+            this.domain.findFormLoaded.tipsourcecreate = true;
             this.sourceCreateModal.componentLoaded = true;
             
             // Additional timeout to ensure component initialization completes
@@ -1591,7 +1583,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     closeSourceCreateModal() {
         // Properly cleanup the source create modal component
         this.sourceCreateModal.componentLoaded = false;
-        this.findFormLoaded.tipsourcecreate = false;
+        this.domain.findFormLoaded.tipsourcecreate = false;
     }
 
     siCreateCallback(siData: SiCreateResponseDTO): void {
@@ -1658,12 +1650,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         setHtmlConfigToComponent(this.poLineHeaderTextHtmlEditorComponent, editorConfig);
     }
 
-    hideRiInitiationModal() {
-        this.domain.initiationRecordsSavedLocally = false;
-        this.domain.riInitiationModal.loadComponent().then((element)=> {
-            element.hideModal();
-        });
-    }
     openReportModal() {
         this.processReport = {
             'reportOption':               'selectedCurRi',
@@ -1923,7 +1909,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }).then(isValid => {
             if (isValid) {
                 this.domain.requireRiInspection = inspReq ? "T" : "F";
-                this.domain.riSetup?.dispRiNcBthHst != 'N' ? this.openRiNcHistoryModal() : this.openInitiationModal();               
+                if (this.domain.riSetup?.dispRiNcBthHst != 'N') {
+                    this.openRiNcHistoryModal();
+                } else {
+                    this.isInitiatingRI = true;
+                    this.openInitiationModal();
+                }
             }
             // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
         }).catch(error => {
@@ -2084,27 +2075,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     processAfterSelectingSI() {
         if (this.validMatchingSiWithReceiver) {
             this.integrateInventory().then(() => {
-                if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                    && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
-                    let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
-                    let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
-                    let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
-                    let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-                    let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
-                    let currentDate = new Date();
-                    let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
-                    let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
-                    let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
-
-                    if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
-                        // show skip lot screen
-                        this.openSkipLotModal();
-                    } else {
-                        this.doInitiation();
-                    }
-                } else {
-                    this.doInitiation();
-                }
+                this.doInitiation();
             });
         } else {
             this.riSelectSIModalHasClosed = false;
