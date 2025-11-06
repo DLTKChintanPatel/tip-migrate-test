@@ -40,6 +40,10 @@ public class ModelNumberDAO extends BaseDAO {
     private UtilDAO utilDAO;
 
     public List<GModelNumber> getModelNumberListSupplierRestricted(List<String> businessUnits, String modelNumber, String modelDesc, Map<String , Set<String>> supplierSiteMap, boolean activeBySiteCode){
+        return getModelNumberListSupplierRestricted(businessUnits, modelNumber, modelDesc, supplierSiteMap, activeBySiteCode, false);
+    }
+
+    public List<GModelNumber> getModelNumberListSupplierRestricted(List<String> businessUnits, String modelNumber, String modelDesc, Map<String , Set<String>> supplierSiteMap, boolean activeBySiteCode, boolean includeInactive){
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT ");
         sql.append(getModelNumColumnList("GM"));
@@ -48,7 +52,9 @@ public class ModelNumberDAO extends BaseDAO {
         sql.append(" JOIN G_ITEM_MASTER IM  ON GM.MODEL_NUMBER = IM.MODEL_NUMBER AND GM.BUSINESS_UNIT = IM.BUSINESS_UNIT ");
         sql.append(utilDAO.joinWihPoLineOnPartNumber("IM"));
         sql.append(" WHERE GM.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND GM.R_STATUS = 'A' ");
+        if (!includeInactive) {
+            sql.append(" AND GM.R_STATUS = 'A' ");
+        }
         sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteMap, "RI_PO", "SUPPLIER", "SITE_CODE", activeBySiteCode));
         if(!StringHelper.isNullorEmpty(modelNumber)){
             if(modelNumber.contains("%") || modelNumber.contains("_")){
@@ -112,12 +118,18 @@ public class ModelNumberDAO extends BaseDAO {
     }
 
     public List<GModelNumber> getModelNumberList(List<String> businessUnits, String modelNumber, String modelDesc){
+        return getModelNumberList(businessUnits, modelNumber, modelDesc, false);
+    }
+
+    public List<GModelNumber> getModelNumberList(List<String> businessUnits, String modelNumber, String modelDesc, boolean includeInactive){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (!includeInactive) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
         if(!StringHelper.isNullorEmpty(modelNumber)){
            if(modelNumber.contains("%") || modelNumber.contains("_")){
                conditions.add(new QueryCondition(ConditionType.LIKE, "modelNumber", modelNumber));

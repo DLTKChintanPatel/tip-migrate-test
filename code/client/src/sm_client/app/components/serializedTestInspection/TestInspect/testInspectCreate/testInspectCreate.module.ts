@@ -20,6 +20,7 @@ import { TestInspectionNcCreateModule } from "../testInspectNcCreate/testInspect
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
 import { testInspectCreateState } from "./testInspectCreate.state";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
     imports: [
@@ -41,6 +42,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TipInfoDrilldownModule,
         TestInspectionNcCreateModule,
         TipAttributeDirectivesModule,
+        TipQaUiModule,
         DxCheckBoxModule,
         UIRouterModule.forChild({
           states: [

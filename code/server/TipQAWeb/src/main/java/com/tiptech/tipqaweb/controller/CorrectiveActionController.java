@@ -198,7 +198,7 @@ public class CorrectiveActionController {
     @Autowired
     private HttpSession httpSession;
 
-    
+
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody

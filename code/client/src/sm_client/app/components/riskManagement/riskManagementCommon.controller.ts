@@ -77,6 +77,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.activate();
         this.subscribeForRecordLockNotification();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("rsksn")) {
@@ -1319,5 +1320,25 @@ export class RiskManagementCommonController extends BaseComponentController {
                 }
             });
 
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("RSK hasUnsavedChanges called - isRskCreating:", this.domain.isRskCreating, "isRskUpdating:", this.domain.isRskUpdating);
+
+        // Check if user is currently creating or updating a record
+        if (this.domain.isRskCreating || this.domain.isRskUpdating) {
+            $log.info("RSK has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking RSK records on confirmed exit");
+        // Unlock the current record if it exists and is locked in current session
+        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
+            this.unlockRsk(this.getRecordLockedInCurrentSession(), true);
+        }
     }
 }

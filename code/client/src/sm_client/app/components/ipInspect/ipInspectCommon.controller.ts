@@ -54,6 +54,7 @@ import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGrou
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 import { populateCustomerName } from "../../utils/customerUtils";
+import { IPInspectionResponseDTO } from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -980,6 +981,7 @@ export class IpInspectCommonController extends BaseComponentController {
             let params: IPInspectDetailRequestDTO = {
                 "lockRecord": this.canEditIP(),
                 "businessUnit": this.userData.businessUnit,
+                "restrictAttachmentLoading": true
             };
             if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
                 params.ipRecordPk = this.domain.ipSelectRow.ipRecordPk;
@@ -995,6 +997,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
+
+                    // Load attachments asynchronously in background (non-blocking)
+                    this.loadAttachmentsInBackground();
+
                     if (params.ipRecordPk == null) {
                         this.domain.ipSelectRow = lodash.cloneDeep(this.domain.inspectDetails.ipRec);
                     }
@@ -1039,6 +1045,38 @@ export class IpInspectCommonController extends BaseComponentController {
 
     getIPInspectDTO (params: IPInspectDetailRequestDTO) {
         return firstValueFrom(this.ipInspectService.getIpInspectionDetails( params )).then( data => data );
+    }
+
+    loadAttachmentsInBackground() {
+        // Load attachments in background
+        if (this.domain.inspectDetails.specificCriteriaDTOList &&
+            this.domain.inspectDetails.specificCriteriaDTOList.length > 0) {
+
+            this.loadAttachmentsAsync(this.domain.inspectDetails).then(response => {
+                if (response && response.specificCriteriaDTOList) {
+                    // Build a map of attachments by composite key
+                    const attachmentMap = new Map();
+                    response.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        attachmentMap.set(key, c.attachment);
+                    });
+
+                    // Update attachments in inspectDetails by looping through original list
+                    this.domain.inspectDetails.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        if (attachmentMap.has(key)) {
+                            c.attachment = attachmentMap.get(key);
+                        }
+                    });
+                }
+            }).catch(error => {
+                console.error('Error loading attachments:', error);
+            });
+        }
+    }
+
+    loadAttachmentsAsync (inspectDetails: IPInspectionResponseDTO) {
+        return firstValueFrom(this.ipInspectService.loadIpAttachments( inspectDetails )).then( data => data );
     }
 
     cleanup ( eventType?, transitionInfo? ) {
@@ -4334,4 +4372,33 @@ export class IpInspectCommonController extends BaseComponentController {
     getPartRevForIp(): string {
         return lodash.get(this.newRec, "partRevision", null);
     } 
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
+
+        // Check if flagChange is set (indicates unsaved changes)
+        if (this.domain.getFlagChange()) {
+            $log.info("IP has unsaved changes - flagChange is true");
+            return true;
+        }
+
+        // Check if inspection details have been modified
+        if (this.domain.inspectDetails && this.domain.origDetails) {
+            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails, this.domain.origDetails);
+            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("IP form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking IP records on confirmed exit");
+        if (this.domain.inspectDetails?.ipRec?.ipsn && this.domain.lockedSn !== 0) {
+            this.unlockIP(true);
+        }
+    }
 }

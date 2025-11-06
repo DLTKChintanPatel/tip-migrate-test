@@ -2530,6 +2530,31 @@ public class SupplierMasterService {
             GVendor gVendor = null;
             gVendor = gVendorDAO.getGVendor( req.getVnumber(),
                     req.getBusinessUnit() );
+
+            // Check if siteCode is populated and apply status logic
+            if ( gVendor != null && !isNullorEmpty(req.getSiteCode()) ) {
+                SupplierBySiteCodeDTO suppLierSiteCodeInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+                if (suppLierSiteCodeInfo != null) {
+                    Object[] statusResult = gVendorDAO.getStatusChangeBySiteCode(
+                        req.getVnumber(),
+                        req.getBusinessUnit(),
+                        req.getSiteCode(),
+                        suppLierSiteCodeInfo.getActivateSupplierBySiteCode()
+                    );
+
+                    // Update mrp_status and supplier_status if new_status is found
+                    if (statusResult != null) {
+                        String supplierStatus = (String) statusResult[0];
+                        String newStatus = (String) statusResult[1];
+
+                        if (newStatus != null || supplierStatus != null) {
+                            gVendor.setSupplierStatus(supplierStatus);
+                            gVendor.setVStatus(newStatus);
+                        }
+                    }
+                }
+            }
+
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties( gVendor, response, excludedProperties_ );
             response.setIsVendorSubtier( gVendorSubtiersDAO.checkIfVendorIsSubtier( gVendor ) );
