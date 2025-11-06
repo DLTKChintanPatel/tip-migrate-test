@@ -211,6 +211,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.domain.customDataEdited = false;
                 });
         });
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
+            this.setMemoAndAttachment()
+        });
     }
 
     ngOnDestroy(): void {

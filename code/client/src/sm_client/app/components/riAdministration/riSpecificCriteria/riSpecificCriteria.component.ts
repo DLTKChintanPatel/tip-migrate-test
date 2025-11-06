@@ -178,6 +178,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.domain.setRecordEdited(true);
         this.changeRecordTo(this.domain.getNewRecord(this.userData));
         this.copyHeaderFromCurrentRecord(copyRecord);
+        this.domain.dispatchEvent("COPY_HEADER");        
     }
 
     copyHeaderFromCurrentRecord(prevRecord: RiCriteria) {

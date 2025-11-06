@@ -35,7 +35,7 @@ export class TcManageIndentureService {
             .pipe(map(response => response.body));
     }
 
-    getIndentureGridColumns(lang : Map<string, string>, showEventIntervalSegments: boolean): Array<TipTreeListColumn> {
+    getIndentureGridColumns(lang : Map<string, string>, showEventIntervalSegments: boolean, showNcDrawColumns: boolean = false): Array<TipTreeListColumn> {
         let firstColumns: Array<TipTreeListColumn> = [
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
             {
@@ -90,7 +90,7 @@ export class TcManageIndentureService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'ncDateCls',				
+                "dataField": 'ncDateCls',
                 "dataType":  "date",
                 "caption":   lang['DATE_NC_CLOSED'],
             },
@@ -645,6 +645,24 @@ export class TcManageIndentureService {
             },
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
         ];
+
+        // Conditionally add NC drawing columns if there are NC rows
+        if (showNcDrawColumns) {
+            let ncDrawColumns: Array<TipTreeListColumn> = [
+                {
+                    "alignment": 'center',
+                    "dataField": 'ncDrawNum',
+                    "caption":   lang['NC_DRAWING_NUMBER'],
+                },
+                {
+                    "alignment": 'center',
+                    "dataField": 'ncDrawRev',
+                    "caption":   lang['NC_DRAWING_REVISION'],
+                }
+            ];
+            // Insert NC drawing columns after ncDateCls (index 2 in lastColumns)
+            lastColumns.splice(3, 0, ...ncDrawColumns);
+        }
 
         if (showEventIntervalSegments) {
             let middleColumns: Array<TipTreeListColumn> = [

@@ -19,6 +19,7 @@ public class GVendorRequestDTO {
     private boolean includeRatingHistory;
     private boolean includeAllInOneReport;
     private String smListJson;
+    private String siteCode;
 
     public GVendorRequestDTO() {
     }
@@ -70,7 +71,6 @@ public class GVendorRequestDTO {
     public void setIncludeAllInOneReport(boolean includeAllInOneReport) {
         this.includeAllInOneReport = includeAllInOneReport;
     }
-
     public String getSmListJson() {
         return smListJson;
     }
@@ -78,7 +78,14 @@ public class GVendorRequestDTO {
     public void setSmListJson(String smListJson) {
         this.smListJson = smListJson;
     }
+    public String getSiteCode() {
+        return siteCode;
+    }
 
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getVnumber() == null) {
