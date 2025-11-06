@@ -11,14 +11,13 @@ export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
     'SAVE_DATA' | 
     'DELETE_DATA';
 
-const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
 export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
-    userData:  Query;
+    queryData:  Query;
     originalGridData: (ApqVoidDTO) [];
     currentGridResults: (ApqVoidDTO) [];
     booleanFields: (string)[];
@@ -37,6 +36,7 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     recordEdited: any;
     usingChildren: boolean;
     readOnly: boolean;
+
     constructor() {
         super();
         this.clear();

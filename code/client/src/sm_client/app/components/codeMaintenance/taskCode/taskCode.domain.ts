@@ -16,11 +16,9 @@ export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
     providedIn: 'root'
 })   
 export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, any> implements DomainInterface {
-   
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
-    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -58,10 +56,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
     clear() {
         this.active = true;
         this.queryData = {
-            "active": true,
-            "usingChildren": false,
-        };
-        this.userData = {
             "active": true,
             "usingChildren": false,
         };

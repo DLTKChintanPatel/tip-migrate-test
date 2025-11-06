@@ -24,8 +24,8 @@ import { ReorderPoint }  from './reorderPoint.component';
         StockRoomFindFormModule,
         ConsumableInventoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        ReorderPoint
+        RouterModule
+        // MIGRATION: ReorderPoint removed - now standalone component
     ],
 })
 class ReorderPointModule { }

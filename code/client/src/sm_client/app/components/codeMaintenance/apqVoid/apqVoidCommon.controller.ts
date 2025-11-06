@@ -1,8 +1,6 @@
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import {ApqVoidDomain} from './apqVoid.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,6 +17,7 @@ export class ApqVoidCommonController extends BaseComponentController {
         this.apqVoidService = apqVoidService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
+
     setAccess() {
         if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.APQfrmApqVoid1079
             && this.userData.menuAccessMap.APQfrmApqVoid1079.accessType != 'N') {
@@ -32,15 +31,16 @@ export class ApqVoidCommonController extends BaseComponentController {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access APQ Void";
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['error'], { "data": this.warningMessage });
         }
     }
+
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params }).then(() => window.location.reload());
+            this.navigateWithReload(this.convertStateToRoute(pagePath), params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([this.convertStateToRoute(pagePath)], params);
         }
     }
 }

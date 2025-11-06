@@ -22,8 +22,9 @@ import { OutTransactionModule } from './outTransaction/outTransaction.module';
         OutTransactionModule,
         LoginIdFindFormModule,
         ConsumableInventoryFindFormModule,
-        TipAttributeDirectivesModule,
-        ConsumableTransaction],
+        TipAttributeDirectivesModule
+        // MIGRATION: ConsumableTransaction removed - now standalone component
+    ],
 })
 
 export class ConsumableTransactionModule {};
