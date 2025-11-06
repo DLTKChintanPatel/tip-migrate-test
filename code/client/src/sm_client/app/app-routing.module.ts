@@ -3122,8 +3122,8 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'characteristicmanagement',
-        loadComponent: () => import('./components/charManagement/charManagement.component').then(m => m.CharManagement)
+        path: 'charmanagement',
+        loadChildren: () => import('./components/charManagement/charManagement.route').then(m => m.charManagementRoute)
       },
       {
         path: 'configurationinterface',
