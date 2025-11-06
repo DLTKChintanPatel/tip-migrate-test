@@ -43,7 +43,7 @@ public class CaTaskPlanDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
         //If there is no letter in list, then return task plan for all letter
-        if(letters != null){
+        if(letters != null && !letters.isEmpty()){
             conditions.add(new QueryCondition(ConditionType.IN, "caLetter", letters));
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "caLetter"));

@@ -299,7 +299,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
         sb.append(" G_PROJECT.PROJECT_DESC, \n ");
-        sb.append(" sth.NEXT_OPERATION, \n"); // sth = SERIAL_TRANS_HIST table
+        sb.append(" SN_TRANS_HIST.NEXT_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
@@ -4790,7 +4790,8 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB,  \n");
-            sql.append("NEXT_WORK_CENTER  \n");
+            sql.append("NEXT_WORK_CENTER,  \n");
+            sql.append("NEXT_OPERATION  \n");
             sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
@@ -4802,7 +4803,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append(") \n");
         } else {
             sql.append("LEFT JOIN SNTransCurr SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN SNTransHist sth ON sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN SNTransHist SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         }
 
         return sql.toString();
