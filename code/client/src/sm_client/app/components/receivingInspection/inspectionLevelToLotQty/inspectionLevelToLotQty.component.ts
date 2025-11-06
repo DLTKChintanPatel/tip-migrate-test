@@ -9,11 +9,17 @@ import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, FormsModule]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+    ]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{

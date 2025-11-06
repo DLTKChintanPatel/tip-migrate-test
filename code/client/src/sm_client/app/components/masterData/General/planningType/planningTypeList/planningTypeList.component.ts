@@ -119,7 +119,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigate([this.convertStateToRoute('app.masterdata.planningtype.planningtypeformview')]);
+                    this.navigate(['/app/masterdata/planningtype/planningtypeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

@@ -12,6 +12,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import * as lodash from 'lodash'
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'appr-reject-form-view',
@@ -19,7 +21,9 @@ import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprRe
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
     ]
 })
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {

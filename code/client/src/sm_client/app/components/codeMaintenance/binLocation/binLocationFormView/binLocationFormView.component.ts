@@ -13,6 +13,8 @@ import { Router } from '@angular/router';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'bin-location-form-view',
@@ -20,7 +22,9 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
     ]
 })
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {

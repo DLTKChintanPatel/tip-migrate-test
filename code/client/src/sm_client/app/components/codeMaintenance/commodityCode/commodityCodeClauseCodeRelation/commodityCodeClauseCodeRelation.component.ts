@@ -25,6 +25,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'commodity-code-form-view',
@@ -35,7 +36,8 @@ import { Router } from '@angular/router';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {

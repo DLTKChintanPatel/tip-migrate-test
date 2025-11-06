@@ -126,7 +126,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigate([this.convertStateToRoute('app.codemaintenance.binlocation.binlocationformview')]);
+                    this.navigate(['/app/codemaintenance/binlocation/binlocationformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

@@ -13,6 +13,8 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'manufacturer-query',
@@ -22,7 +24,9 @@ import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCount
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        CountryCodeFindFormComponent
+        CountryCodeFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {

@@ -111,7 +111,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
 
     createRecord() {
         this.domain.createRecord();
-        this.navigate([this.convertStateToRoute('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
+        this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

@@ -138,7 +138,7 @@ export class ProjectList extends ProjectCommonController implements OnInit, OnDe
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigate([this.convertStateToRoute('app.codemaintenance.project.projectformview')]);
+                    this.navigate(['/app/codemaintenance/project/projectformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

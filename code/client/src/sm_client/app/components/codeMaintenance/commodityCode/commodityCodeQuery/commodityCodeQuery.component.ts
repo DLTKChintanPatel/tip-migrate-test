@@ -17,6 +17,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'commodity-code-query',
@@ -28,7 +30,9 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
     ]
 })
 export class CommodityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {

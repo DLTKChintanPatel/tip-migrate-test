@@ -11,6 +11,8 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'action-form-view',
@@ -18,6 +20,8 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
         FormsModule
     ]
 })

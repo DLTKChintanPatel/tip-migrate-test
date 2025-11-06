@@ -14,6 +14,8 @@ import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -21,7 +23,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
     ]
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
