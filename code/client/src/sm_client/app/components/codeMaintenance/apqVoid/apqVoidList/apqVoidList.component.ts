@@ -1,21 +1,18 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
-// MIGRATION: UI-Router removed
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import {  TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { ApqVoidListService } from './apqVoidList.service';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
@@ -30,9 +27,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         CommonModule,
         GridComponent,
         FormsModule
-    ],  })
-
-  export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;
     apqVoidListGridContainer: string;
     apqVoidListGenericName: string;
@@ -45,6 +42,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
+
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -63,6 +61,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
@@ -111,7 +110,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -128,7 +126,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormTab();

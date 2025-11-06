@@ -1104,66 +1104,11 @@ export const routes: Routes = [
       },
       {
         path: 'apqreports',
-        children: [
-          {
-            path: 'apqtrackingreport',
-            loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
-          }
-        ]
+        loadChildren: () => import('./components/advProductQuality/apqReports/apqReports.route').then(m => m.ApqReportsRoute)
       },
       {
         path: 'advproductquality',
-        loadComponent: () => import('./components/advProductQuality/advProductQuality.component').then(m => m.AdvProductQualityComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqlist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqlist',
-            loadComponent: () => import('./components/advProductQuality/apqList/apqList.component').then(m => m.ApqListComponent)
-          },
-          {
-            path: 'apqidentification',
-            loadComponent: () => import('./components/advProductQuality/apqIdentification/apqIdentification.component').then(m => m.ApqIdentificationComponent)
-          },
-          {
-            path: 'apqprocessing',
-            loadComponent: () => import('./components/advProductQuality/apqProcessing/apqProcessing.component').then(m => m.ApqProcessingComponent)
-          },
-          {
-            path: 'apqapprovals',
-            loadComponent: () => import('./components/advProductQuality/apqApprovals/apqApprovals.component').then(m => m.ApqApprovalsComponent)
-          },
-          {
-            path: 'apqclosure',
-            loadComponent: () => import('./components/advProductQuality/apqClosure/apqClosure.component').then(m => m.ApqClosureComponent)
-          },
-          {
-            path: 'apqtaskplan',
-            loadComponent: () => import('./components/advProductQuality/apqTaskPlan/apqTaskPlan.component').then(m => m.ApqTaskPlanComponent)
-          },
-          {
-            path: 'apqactionhistory',
-            loadComponent: () => import('./components/advProductQuality/apqActionHistory/apqActionHistory.component').then(m => m.ApqActionHistoryComponent)
-          },
-          {
-            path: 'apqreports',
-            loadComponent: () => import('./components/advProductQuality/apqReports/apqReports.component').then(m => m.ApqReports),
-            children: [
-              {
-                path: '',
-                redirectTo: 'apqtrackingreport',
-                pathMatch: 'full'
-              },
-              {
-                path: 'apqtrackingreport',
-                loadComponent: () => import('./components/advProductQuality/apqReports/apqTrackingReport/apqTrackingReport.component').then(m => m.ApqTrackingReport)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import("./components/advProductQuality/advProductQuality.route").then(m => m.AdvProductQualityRoute)
       },
       {
         path: 'auditmanagement',
@@ -1781,26 +1726,7 @@ export const routes: Routes = [
           },
           {
             path: 'mdcategorycode',
-            loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCode.component').then(m => m.MDCategoryCode),
-            children: [
-              {
-                path: '',
-                redirectTo: 'mdcategorycodequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'mdcategorycodequery',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeQuery/mdCategoryCodeQuery.component').then(m => m.MDCategoryCodeQuery)
-              },
-              {
-                path: 'mdcategorycodelist',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeList/mdCategoryCodeList.component').then(m => m.MDCategoryCodeList)
-              },
-              {
-                path: 'mdcategorycodeformview',
-                loadComponent: () => import('./components/codeMaintenance/mdCategoryCode/mdCategoryCodeFormView/mdCategoryCodeFormView.component').then(m => m.MDCategoryCodeFormView)
-              }
-            ]
+            loadChildren: () => import("./components/codeMaintenance/mdCategoryCode/mdCategoryCode.route").then(m => m.MdCategoryCodeRoute)
           },
           {
             path: 'procedurecode',
@@ -1900,26 +1826,7 @@ export const routes: Routes = [
           },
           {
             path: 'taskcode',
-            loadComponent: () => import('./components/codeMaintenance/taskCode/taskCode.component').then(m => m.TaskCode),
-            children: [
-              {
-                path: '',
-                redirectTo: 'taskcodequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'taskcodequery',
-                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeQuery/taskCodeQuery.component').then(m => m.TaskCodeQuery)
-              },
-              {
-                path: 'taskcodelist',
-                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeList/taskCodeList.component').then(m => m.TaskCodeList)
-              },
-              {
-                path: 'taskcodeformview',
-                loadComponent: () => import('./components/codeMaintenance/taskCode/taskCodeFormView/taskCodeFormView.component').then(m => m.TaskCodeFormView)
-              }
-            ]
+            loadChildren: () => import("./components/codeMaintenance/taskCode/taskCode.route").then(m => m.TaskCodeRoute)
           },
           {
             path: 'countrycode',
@@ -2383,187 +2290,19 @@ export const routes: Routes = [
       },
       {
         path: 'dmtaskplantemplate',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
-        children: [
-          {
-            path: '',
-            redirectTo: 'dmtaskplantemplatequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'dmtaskplantemplatequery',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
-          },
-          {
-            path: 'dmtaskplantemplatelist',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
-          },
-          {
-            path: 'dmtaskplantemplateformview',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
-          }
-        ]
+        loadChildren: () => import("./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.route").then(m => m.DmTaskPlanTemplateRoute)
       },
       {
         path: 'apqvoid',
-        loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoid.component').then(m => m.ApqVoid),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqvoidquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqvoidquery',
-            loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidQuery/apqVoidQuery.component').then(m => m.ApqVoidQuery)
-          },
-          {
-            path: 'apqvoidlist',
-            loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidList/apqVoidList.component').then(m => m.ApqVoidList)
-          },
-          {
-            path: 'apqvoidform',
-            loadComponent: () => import('./components/codeMaintenance/apqVoid/apqVoidForm/apqVoidForm.component').then(m => m.ApqVoidForm)
-          }
-        ]
-      },
-      {
-        path: 'apqtaskplantemplate',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqtaskplantemplatequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqtaskplantemplatequery',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
-          },
-          {
-            path: 'apqtaskplantemplatelist',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
-          },
-          {
-            path: 'apqtaskplantemplateformview',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
-          }
-        ]
+        loadChildren: () => import("./components/codeMaintenance/apqVoid/apqVoid.route").then(m => m.ApqVoidRoute)
       },
       {
         path: 'apqescalation',
-        loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqescalationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqescalationquery',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationQuery/apqEscalationQuery.component').then(m => m.ApqEscalationQuery)
-          },
-          {
-            path: 'apqescalationlist',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationList/apqEscalationList.component').then(m => m.ApqEscalationList)
-          },
-          {
-            path: 'apqescalationresult',
-            loadComponent: () => import('./components/codeMaintenance/apqEscalation/apqEscalationFormView/apqEscalationFormView.component').then(m => m.ApqEscalationFormView)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/apqEscalation/apqEscalation.route').then(m => m.ApqEscalationRoute)
       },
       {
         path: 'apqtype',
-        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqType.component').then(m => m.ApqType),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqtypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqtypelist',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeList/apqTypeList.component').then(m => m.ApqTypeList)
-          },
-          {
-            path: 'apqtypeactivation',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeActivation/apqTypeActivation.component').then(m => m.ApqTypeActivation)
-          },
-          {
-            path: 'apqtypecomments',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeComments/apqTypeComments.component').then(m => m.ApqTypeComments)
-          },
-          {
-            path: 'apqtypevoidrevisionreassignment',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeVoidRevisionReassignment/apqTypeVoidRevisionReassignment.component').then(m => m.ApqTypeVoidRevisionReassignment)
-          },
-          {
-            path: 'apqtyperelations',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelations.component').then(m => m.ApqTypeRelations),
-            children: [
-              {
-                path: '',
-                redirectTo: 'apqtyperelapprovalgroup',
-                pathMatch: 'full'
-              },
-              {
-                path: 'apqtyperelapprovalgroup',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelApprovalGroup/apqTypeRelApprovalGroup.component').then(m => m.ApqTypeRelApprovalGroup)
-              },
-              {
-                path: 'apqtyperelprocessreport',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelProcessReport/apqTypeRelProcessReport.component').then(m => m.ApqTypeRelProcessReport)
-              },
-              {
-                path: 'apqtypereltaskplantemplate',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeRelations/apqTypeRelTaskPlanTemplate/apqTypeRelTaskPlanTemplate.component').then(m => m.ApqTypeRelTaskPlanTemplate)
-              }
-            ]
-          },
-          {
-            path: 'apqtypenotifications',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqTypeNotifications.component').then(m => m.ApqTypeNotifications),
-            children: [
-              {
-                path: '',
-                redirectTo: 'apqnotification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'apqnotification',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqNotification/apqNotification.component').then(m => m.ApqNotification)
-              },
-              {
-                path: 'apqtypeescalation',
-                loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqTypeNotifications/apqEscalation/apqEscalation.component').then(m => m.ApqEscalation)
-              }
-            ]
-          },
-          {
-            path: 'apqtypeuiconfig',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqType/uiConfig/uiConfig.component').then(m => m.ApqTypeUiConfig),
-            children: [
-              {
-                path: '',
-                redirectTo: 'apqidentification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'apqidentification',
-                loadComponent: () => import('./components/advProductQuality/apqIdentification/apqIdentification.component').then(m => m.ApqIdentificationComponent)
-              },
-              {
-                path: 'apqprocessing', 
-                loadComponent: () => import('./components/advProductQuality/apqProcessing/apqProcessing.component').then(m => m.ApqProcessingComponent)
-              },
-              {
-                path: 'apqclosure',
-                loadComponent: () => import('./components/advProductQuality/apqClosure/apqClosure.component').then(m => m.ApqClosureComponent)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import("./components/advProductQuality/apqAdministration/moduleSetup/apqType/apqType.route").then(m => m.ApqTypeRoute)
       },
       {
         path: 'apqnotificationtemplate',
@@ -2571,30 +2310,7 @@ export const routes: Routes = [
       },
       {
         path: 'apqprocessreporttype',
-        loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.component').then(m => m.ApqProcessReportType),
-        children: [
-          {
-            path: '',
-            redirectTo: 'apqprocessreporttypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'apqprocessreporttypelist',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeList/apqProcessReportTypeList.component').then(m => m.ApqProcessReportTypeList)
-          },
-          {
-            path: 'apqprocessreporttypegeneral',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeGeneral/apqProcessReportTypeGeneral.component').then(m => m.ApqProcessReportTypeGeneral)
-          },
-          {
-            path: 'apqprocessreporttypeintroduction',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeIntroduction/apqProcessReportTypeIntroduction.component').then(m => m.ApqProcessReportTypeIntroduction)
-          },
-          {
-            path: 'apqprocessreporttypebodyandclosing',
-            loadComponent: () => import('./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportTypeBodyAndClosing/apqProcessReportTypeBodyAndClosing.component').then(m => m.ApqProcessReportTypeBodyAndClosing)
-          }
-        ]
+        loadChildren: () => import("./components/advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.route").then(m => m.ApqProcessReportTypeRoute)
       },
       {
         path: 'failuremodeeffects',
@@ -4865,30 +4581,6 @@ export const routes: Routes = [
           {
             path: 'changepriorityformview',
             loadComponent: () => import('./components/codeMaintenance/changePriority/changePriorityFormView/changePriorityFormView.component').then(m => m.ChangePriorityFormView)
-          }
-        ]
-      },
-
-      {
-        path: 'cmtaskplantemplate',
-        loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.component').then(m => m.DmTaskPlanTemplate),
-        children: [
-          {
-            path: '',
-            redirectTo: 'cmtaskplantemplatequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'cmtaskplantemplatequery',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateQuery/dmTaskPlanTemplateQuery.component').then(m => m.DmTaskPlanTemplateQuery)
-          },
-          {
-            path: 'cmtaskplantemplatelist',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateList/dmTaskPlanTemplateList.component').then(m => m.DmTaskPlanTemplateList)
-          },
-          {
-            path: 'cmtaskplantemplateformview',
-            loadComponent: () => import('./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplateFormView/dmTaskPlanTemplateFormView.component').then(m => m.DmTaskPlanTemplateFormView)
           }
         ]
       },
