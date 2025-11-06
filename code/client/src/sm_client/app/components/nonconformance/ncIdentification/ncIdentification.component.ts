@@ -4665,7 +4665,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.oldPoNumber = this.ncRecord.ncPo;
         }
         this.loadedPn = this.ncRecord.ncPn;        
-        this.loadedPn = this.ncRecord.ncPn;
         this.populateCodes();
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
