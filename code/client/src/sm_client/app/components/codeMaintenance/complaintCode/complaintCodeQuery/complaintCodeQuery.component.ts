@@ -1,11 +1,10 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ComplaintCodeQueryService } from './complaintCodeQuery.service';
 import {ComplaintCodeDomain} from '../complaintCode.domain';
@@ -14,6 +13,8 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ComplaintCodeCommonController } from '../complaintCodeCommon.controller';
 import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/complaintCodeListRequestDTO.model";
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'complaint-code-query',
@@ -22,7 +23,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
@@ -32,6 +35,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("complaintCodeQuery", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -45,10 +49,6 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -56,8 +56,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             "usingChildren": false,
             "complaintCode": "",
             "complaintDesc": "",
@@ -66,17 +65,15 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ComplaintCodeListRequestDTO = {
-            complaintCode : this.domain.userData.complaintCode,
-            complaintDesc : this.domain.userData.complaintDesc,
+            complaintCode : this.domain.queryData.complaintCode,
+            complaintDesc : this.domain.queryData.complaintDesc,
             rStatus :       this.domain.active == true ? "A" : "I",
             businessUnit:  this.userData.businessUnit,
-            queryLbu:      this.domain.userData.usingChildren
+            queryLbu:      this.domain.queryData.usingChildren
         };
         this.complaintCodeQueryService.getComplaintCodeList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getComplaintCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -89,4 +86,3 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
             } );
     }
 }
-

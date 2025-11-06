@@ -17,7 +17,6 @@ export type ComplaintCodeDomainEventTypes =
 @Injectable({
     providedIn: 'root',
 })
-
 export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEventTypes, any> implements DomainInterface {
     currentRecordIndex: number;
     gridDataResults: (GComplaintCode) [];
@@ -27,14 +26,14 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
-    userData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
     active: boolean;
     complaintCodeGridState: any;
     viewOnly: boolean;
-    constructor () {
+
+    constructor() {
         super();
         this.clear();
     }
@@ -67,11 +66,6 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     clear () {
         this.active = true;
         this.queryData = {
-            "usingChildren": false,
-            "complaintCode": "",
-            "complaintDesc": "",
-        };
-        this.userData = {
             "usingChildren": false,
             "complaintCode": "",
             "complaintDesc": "",
