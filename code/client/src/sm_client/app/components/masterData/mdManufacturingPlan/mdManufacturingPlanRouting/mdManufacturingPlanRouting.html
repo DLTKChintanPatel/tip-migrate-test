@@ -1,10 +1,10 @@
 <!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-2">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
+        <div class="col-md-1">
+            <label class="sr-cat-header-fontsize wrap-lablel" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
-        <div class="col-md-8">
+        <div class="col-md-9">
             <button id='mdManufacturingPlanRoutingButton1' class="btn btn-md btn-primary" attr.title="{{vari[0].FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
                 {{vari[0].FIND_ROUTING}}
             </button>
@@ -20,6 +20,12 @@
             <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
                 {{vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
+            <span style="margin-left: 10px; white-space: nowrap;">
+                <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
+                disabled
+                [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
+                <label attr.title="{{vari[0].HOST_MANAGED}}" style="margin-left: 5px;">{{vari[0].HOST_MANAGED}}</label>
+            </span>
         </div>
         <div class="col-md-2">
             <div class="pull-right">
@@ -35,7 +41,7 @@
                 [disabled] = "isNullOrEmpty(domain.routingData)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button> 
-                <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowCreate()" (click)="createRouting()" >
+                <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="true" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanRoutingButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
