@@ -1648,12 +1648,13 @@ public class TCMInventoryMasterService {
         // Update new handling life minutes and calculate staging life
         if(!isNull(requalRecord.getNewHandlingLifeMinutes())) {
             inventory.setHandlingLifeMinutes(requalRecord.getNewHandlingLifeMinutes());
-            // Calculate staging life minutes: Remaining Handling Life - 60 minutes
-            if(!isNull(requalRecord.getNewRemainingHandlingLifeMinutes())) {
-                Long newStagingLife = Math.max(0L, requalRecord.getNewRemainingHandlingLifeMinutes() - 60L);
-                inventory.setStagingLifeMinutes(newStagingLife);
-                requalRecord.setNewStagingLifeMinutes(newStagingLife);
-            }
+            // Calculate staging life minutes: New Mechanical Life - New Handling Life
+            Long mechanicalLife = !isNull(requalRecord.getNewMechanicalLifeMinutes())
+                ? requalRecord.getNewMechanicalLifeMinutes()
+                : 0L;
+            Long newStagingLife = Math.max(0L, mechanicalLife - requalRecord.getNewHandlingLifeMinutes());
+            inventory.setStagingLifeMinutes(newStagingLife);
+            requalRecord.setNewStagingLifeMinutes(newStagingLife);
         }
         
         // Update new remaining mechanical life minutes
@@ -1746,13 +1747,14 @@ public class TCMInventoryMasterService {
             
             inventory.setHandlingLifeMinutes(newHandlingLife);
             requalRecord.setNewHandlingLifeMinutes(newHandlingLife);
-            
-            // Recalculate staging life minutes
-            if(!isNull(requalRecord.getNewRemainingHandlingLifeMinutes())) {
-                Long newStagingLife = Math.max(0L, requalRecord.getNewRemainingHandlingLifeMinutes() - 60L);
-                inventory.setStagingLifeMinutes(newStagingLife);
-                requalRecord.setNewStagingLifeMinutes(newStagingLife);
-            }
+
+            // Recalculate staging life minutes: New Mechanical Life - New Handling Life
+            Long mechanicalLife = !isNull(requalRecord.getNewMechanicalLifeMinutes())
+                ? requalRecord.getNewMechanicalLifeMinutes()
+                : 0L;
+            Long newStagingLife = Math.max(0L, mechanicalLife - newHandlingLife);
+            inventory.setStagingLifeMinutes(newStagingLife);
+            requalRecord.setNewStagingLifeMinutes(newStagingLife);
         }
         
         // Update date of inventory/manufacture/receipt/shipped

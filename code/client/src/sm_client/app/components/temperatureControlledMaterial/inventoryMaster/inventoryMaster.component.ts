@@ -1516,7 +1516,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 break;
             case 'newRemainingHandlingLifeMinutes':
                 if (this.newRemainingHandlingLifeMinutes >= 0) {
-                    this.newStagingLifeMinutes = Math.max(0, this.newRemainingHandlingLifeMinutes - 60);
+                    // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+                    this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
                 }
                 break;
         }
@@ -1550,8 +1551,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             // New Remaining = New Handling Life - Current Accumulated Time
             this.newRemainingHandlingLifeMinutes = Math.max(0, this.handlingLifeUpdateValue - currentAccumulatedTime);
 
-            // New Staging Life = New Remaining Handling Life - 60 minutes (minimum 0)
-            this.newStagingLifeMinutes = Math.max(0, this.newRemainingHandlingLifeMinutes - 60);
+            // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+            this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - this.handlingLifeUpdateValue);
         } else {
             this.newRemainingHandlingLifeMinutes = 0;
             this.newStagingLifeMinutes = 0;
@@ -1731,7 +1732,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshDateOfInvManRecShi(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
+            this.getVariMessage('SHELF_LIFE_RECALCULATION_WARNING'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
