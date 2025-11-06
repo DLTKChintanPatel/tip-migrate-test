@@ -295,7 +295,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let superCustomizeColumns = gridConfig['customizeColumns'];
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
@@ -354,6 +354,20 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 e.editorOptions.max = this.MAX_MEASUREMENT;
             }
         };
+        gridConfig['onCellClick'] = (e) => {
+            $log.info('onCellClick', e);
+            // BUG 2065707 FIX: Select the row when any cell is clicked to show blue highlight
+            // and prevent value from disappearing in edit mode
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (!this.relationDataEdited) {
+                    this.selectedRelationIndex = this.purchasingDetailService.currentPOLine.clauses.indexOf(e.data);
+                    this.selectedRelation = e.data;
+                }
+                let dataGrid = this.dataGrid.getGridInstance();
+                dataGrid.selectRows([this.selectedRelation], false);
+                self.selectClauseRow();
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.isNewRow) {
@@ -386,6 +400,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         };
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
+
+            // BUG 2065707: Prevent clauseCode from entering edit mode on cell click
+            // Value should stay visible, editing only via ellipsis button (find form)
+            if (e.column && e.column.dataField == 'clauseCode') {
+                e.cancel = true;
+                return;
+            }
+
             if (e.column && e.column.dataField == 'shipmentNumber') {
                 if (!this.purchasingDetailService.currentPOLine.shipments || this.purchasingDetailService.currentPOLine.shipments.length == 0) {
                     e.cancel = true;

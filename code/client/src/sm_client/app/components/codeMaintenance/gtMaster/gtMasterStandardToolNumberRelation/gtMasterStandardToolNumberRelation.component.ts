@@ -268,19 +268,23 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "appliesToCalibration") {
+            // BUG 2065707: Ensure dataModified() is called for any cell edit
+            if (e.row && e.row.rowType == 'data') {
+                let originalOnValueChanged = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
-                    e.row.data.appliesToCalibration = args.value;
+                    // Call original handler if it exists (for stdToolNum template)
+                    if (originalOnValueChanged) {
+                        originalOnValueChanged.call(this, args);
+                    }
                     this.dataModified();
                 };
             }
+
+            if (e.dataField == "appliesToCalibration") {
+                e.row.data.appliesToCalibration = e.value;
+            }
             if (e.dataField == "appliesToPm") {
-                e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
-                    e.row.data.appliesToPm = args.value;
-                    this.dataModified();
-                };
+                e.row.data.appliesToPm = e.value;
             }
         };
 
