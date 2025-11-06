@@ -28,7 +28,7 @@ export class FmeTypeCommonController extends BaseComponentController {
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.fmetype.fmetypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/fmetype/fmetypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -63,7 +63,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         } else {
             this.domain.isScreenReadOnly = true;
             this.warningMessage = "You are not authorized to access FME Type";
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['error'], { data: this.warningMessage });
         }
     }
 
@@ -149,12 +149,12 @@ export class FmeTypeCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'fmeTypeRelApprovalGroup', 'fmeTypeRelProcessReport', 'fmeTypeRelTaskPlanTemplate' ];
         let fmeTypeTabListWithoutListAndUiConfigTab = [ 'fmeTypeActivation', 'fmeTypeComments', 'fmeEscalation', 'fmeTypeVoidRevisionReassignment' ];
-        let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
+        let allowedState = [ '/app/fmetype/fmetypeactivation', '/app/fmetype/fmetypenotifications/fmetypeescalation', '/app/fmetype/fmetypevoidrevisionreassignment', '/app/fmetype/fmetypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (fmeTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.fmetype.fmetypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('/app/fmetype/fmetypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
@@ -175,17 +175,17 @@ export class FmeTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 
-                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {      
+                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([goingToState], goingToStateParams);
                         });
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.fmetype")) {
+                if (!transitionInfo.goingToState.includes("/app/fmetype")) {
                     this.domain.fmeTypeGridData = [];
                 }
                 break;

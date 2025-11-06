@@ -94,14 +94,14 @@ export class FmeEscalationQuery extends BaseComponentController {
     }
 
     queryData(){
-        if (this.domain.userData.selectedStatus) {
-            this.domain.queriedData = lodash.cloneDeep(this.domain.userData);
+        if (this.domain.queryData.selectedStatus) {
+            this.domain.queriedData = lodash.cloneDeep(this.domain.queryData);
             let params = {
-                "selectedFMEType":     this.domain.userData.fmeType,
-                "fmeNumber":           this.domain.userData.fmeNumber,
-                "nextEscDate":         this.domain.userData.nextEscDate?  dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "selectedFMEType":     this.domain.queryData.fmeType,
+                "fmeNumber":           this.domain.queryData.fmeNumber,
+                "nextEscDate":         this.domain.queryData.nextEscDate?  dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                 "businessUnit":        this.userData.businessUnit,
-                "selectedFMEStatus":   this.domain.userData.selectedStatus,
+                "selectedFMEStatus":   this.domain.queryData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.fmeEscalationQueryService.getFmeListForEscFme(params)
@@ -127,11 +127,11 @@ export class FmeEscalationQuery extends BaseComponentController {
     }
 
     selectAllOpenStatus () {
-        this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+        this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
 
     selectNoStatus () {
-        this.domain.userData.selectedStatus = [];
+        this.domain.queryData.selectedStatus = [];
     }
 
 }

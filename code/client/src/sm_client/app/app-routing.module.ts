@@ -2411,238 +2411,40 @@ export const routes: Routes = [
       // ===== Process =====
       {
         path: 'failuremodeeffects',
-        loadComponent: () => import('./components/failureModeEffects/failureModeEffects.component').then(m => m.FailureModeEffectsComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'fmelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'fmelist',
-            loadComponent: () => import('./components/failureModeEffects/fmeList/fmeList.component').then(m => m.FmeListComponent),
-          },
-          {
-            path: 'fmeidentification',
-            loadComponent: () => import('./components/failureModeEffects/fmeIdentification/fmeIdentification.component').then(m => m.FmeIdentificationComponent)
-          },
-          {
-            path: 'fmeapprovals',
-            loadComponent: () => import('./components/failureModeEffects/fmeApprovals/fmeApprovals.component').then(m => m.FmeApprovalsComponent)
-          },
-          {
-            path: 'fmeclosure',
-            loadComponent: () => import('./components/failureModeEffects/fmeClosure/fmeClosure.component').then(m => m.FmeClosureComponent)
-          },
-          {
-            path: 'fmeprocessing',
-            loadComponent: () => import('./components/failureModeEffects/fmeProcessing/fmeProcessing.component').then(m => m.FmeProcessingComponent)
-          },
-          {
-            path: 'fmeactionhistory',
-            loadComponent: () => import('./components/failureModeEffects/fmeActionHistory/fmeActionHistory.component').then(m => m.FmeActionHistoryComponent)
-          },
-          {
-            path: 'fmetaskplan',
-            loadComponent: () => import('./components/failureModeEffects/fmeTaskPlan/fmeTaskPlan.component').then(m => m.FmeTaskPlanComponent)
-          }
-        ]
+        loadChildren: () => import('./components/failureModeEffects/failureModeEffects.route').then(m => m.FailureModeEffectsRoutes)
       },
       // ===== Reports =====
       {
         path: 'fmereports',
-        loadComponent: () => import('./components/failureModeEffects/fmeReports/fmeReports.component').then(m => m.FmeReports),
-        children: [
-          {
-            path: 'fmetrackingreport',
-            loadComponent: () => import('./components/failureModeEffects/fmeReports/fmeTrackingReport/fmeTrackingReport.component').then(m => m.FmeTrackingReport),
-          },
-        ]
+        loadChildren: () => import('./components/failureModeEffects/fmeReports/fmeReports.route').then(m => m.FmeReportsRoutes),
       },
       // ===== Administration - Module Setup =====
       // FME Notification Template
       {
         path: 'fmenotificationtemplate',
-        loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.component').then(m => m.FmeNotificationTemplateComponent)
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.route').then(m => m.FmeNotificationTemplateRoutes)
       },
       // FME Process Report Type
       {
         path: 'fmeprocessreporttype',
-        loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.component').then(m => m.FmeProcessReportType),
-        children: [
-          {
-            path: '',
-            redirectTo: 'fmeprocessreporttypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'fmeprocessreporttypelist',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportTypeList/fmeProcessReportTypeList.component').then(m => m.FmeProcessReportTypeList)
-          },
-          {
-            path: 'fmeprocessreporttypegeneral',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportTypeGeneral/fmeProcessReportTypeGeneral.component').then(m => m.FmeProcessReportTypeGeneral)
-          },
-          {
-            path: 'fmeprocessreporttypeintroduction',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportTypeIntroduction/fmeProcessReportTypeIntroduction.component').then(m => m.FmeProcessReportTypeIntroduction)
-          },
-          {
-            path: 'fmeprocessreporttypebodyandclosing',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportTypeBodyAndClosing/fmeProcessReportTypeBodyAndClosing.component').then(m => m.FmeProcessReportTypeBodyAndClosing)
-          }
-        ]
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.route').then(m => m.FmeProcessReportTypeRoutes),
       },
       // FME Type
       {
         path: 'fmetype',
-        loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.component').then(m => m.FmeTypeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'fmetypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'fmetypelist',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeList/fmeTypeList.component').then(m => m.FmeTypeListComponent)
-          },
-          {
-            path: 'fmetypeactivation',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeActivation/fmeTypeActivation.component').then(m => m.FmeTypeActivationComponent)
-          },
-          {
-            path: 'fmetypecomments',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeComments/fmeTypeComments.component').then(m => m.FmeTypeCommentsComponent)
-          },
-          {
-            path: 'fmetypeintegration',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeIntegration/fmeTypeIntegration.component').then(m => m.FmeTypeIntegrationComponent)
-          },
-          {
-            path: 'fmetypenotifications',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeNotifications/fmeTypeNotifications.component').then(m => m.FmeTypeNotificationsComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'fmenotification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'fmetypeescalation',
-                loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeNotifications/fmeEscalation/fmeEscalation.component').then(m => m.FmeEscalationComponent)
-              },
-              {
-                path: 'fmenotification',
-                loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeNotifications/fmeNotification/fmeNotification.component').then(m => m.FmeNotificationComponent)
-              }
-            ]
-          },
-          {
-            path: 'fmetyperelations',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeRelations/fmeTypeRelations.component').then(m => m.FmeTypeRelationsComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'fmetyperelapprovalgroup',
-                pathMatch: 'full'
-              },
-              {
-                path: 'fmetyperelapprovalgroup',
-                loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeRelations/fmeTypeRelApprovalGroup/fmeTypeRelApprovalGroup.component').then(m => m.FmeTypeRelApprovalGroupComponent)
-              },
-              {
-                path: 'fmetyperelcatype',
-                loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeRelations/fmeTypeRelCaType/fmeTypeRelCaType.component').then(m => m.FmeTypeRelCaTypeComponent)
-              },
-              {
-                path: 'fmetyperelprocessreport',
-                loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeRelations/fmeTypeRelProcessReport/fmeTypeRelProcessReport.component').then(m => m.FmeTypeRelProcessReportComponent)
-              }
-            ]
-          },
-          {
-            path: 'fmetypeuiconfig',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeUiConfig/fmeTypeUiConfig.component').then(m => m.FmeTypeUiConfigComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'fmeidentification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'fmeclosure',
-                loadComponent: () => import('./components/failureModeEffects/fmeClosure/fmeClosure.component').then(m => m.FmeClosureComponent)
-              },
-              {
-                path: 'fmeidentification',
-                loadComponent: () => import('./components/failureModeEffects/fmeIdentification/fmeIdentification.component').then(m => m.FmeIdentificationComponent)
-              },
-              {
-                path: 'fmeprocessing',
-                loadComponent: () => import('./components/failureModeEffects/fmeProcessing/fmeProcessing.component').then(m => m.FmeProcessingComponent)
-              }
-            ]
-          },
-          {
-            path: 'fmetypevalidation',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeValidation/fmeTypeValidation.component').then(m => m.FmeTypeValidationComponent)
-          },
-          {
-            path: 'fmetypevoidrevisionreassignment',
-            loadComponent: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeVoidRevisionReassignment/fmeTypeVoidRevisionReassignment.component').then(m => m.FmeTypeVoidRevisionReassignmentComponent)
-          }
-        ]
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.route').then(m => m.FmeTypeRoutes),
       },
 
       // ===== Code Maintenance - FME Escalation =====
       {
         path: 'fmeescalation',
-        loadComponent: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalation.component').then(m => m.FmeEscalation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'fmeescalationlist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'fmeescalationlist',
-            loadComponent: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalationList/fmeEscalationList.component').then(m => m.FmeEscalationList)
-          },
-          {
-            path: 'fmeescalationformview',
-            loadComponent: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalationFormView/fmeEscalationFormView.component').then(m => m.FmeEscalationFormView)
-          },
-          {
-            path: 'fmeescalationquery',
-            loadComponent: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalationQuery/fmeEscalationQuery.component').then(m => m.FmeEscalationQuery)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalation.route').then(m => m.FmeEscalationRoutes),
       },
 
       // ===== Code Maintenance - FME Void =====
       {
         path: 'fmevoid',
-        loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoid.component').then(m => m.FmeVoid),
-        children: [
-          {
-            path: '',
-            redirectTo: 'fmevoidlist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'fmevoidlist',
-            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidList/fmeVoidList.component').then(m => m.FmeVoidList)
-          },
-          {
-            path: 'fmevoidform',
-            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidFormView/fmeVoidFormView.component').then(m => m.FmeVoidFormView)
-          },
-          {
-            path: 'fmevoidquery',
-            loadComponent: () => import('./components/codeMaintenance/fmeVoid/fmeVoidQuery/fmeVoidQuery.component').then(m => m.FmeVoidQuery)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/fmeVoid/fmeVoid.route').then(m => m.FmeVoidRoutes),
       },
 
       {
