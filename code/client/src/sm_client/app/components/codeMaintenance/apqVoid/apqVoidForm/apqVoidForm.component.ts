@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,9 +32,9 @@ import { Router } from '@angular/router';
         FormsModule,
         TipAttachmentBarComponent,
         TipQaUiComponent
-    ],  })
-
-  export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;
     angularDataService: AngularDataService;
     domain: ApqVoidDomain;
@@ -54,6 +54,7 @@ import { Router } from '@angular/router';
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     lookUpUIElementById: any;
+
     constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -116,7 +117,6 @@ import { Router } from '@angular/router';
     }
 
     initialize() {
-        // TODO: Fix hlog usage - $log.info("initialize domain", this.domain);
         if ( this.domain ) {
             this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -397,4 +397,4 @@ import { Router } from '@angular/router';
     //     };
     //     return editorConfig;
     // }
-}// Missing CommonModule export
+}

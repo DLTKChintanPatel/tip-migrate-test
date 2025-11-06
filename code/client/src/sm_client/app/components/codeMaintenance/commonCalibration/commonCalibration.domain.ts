@@ -45,22 +45,6 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
         appliesToPmMonthly: boolean,
         appliesToPmAnnual: boolean,
     }
-    userData: {
-        critCode: string;
-        skillLevel: string;
-        critDesc: string;
-        classification: string;
-        newArticle: boolean,
-        calArticle: boolean,
-        appliesToPmNewArticle: boolean,
-        appliesToPmQuarterly: boolean,
-        appliesToPmUses: boolean,
-        appliesToPmWeekly: boolean,
-        appliesToPmSemiAnnual: boolean,
-        appliesToPmIntervals: boolean,
-        appliesToPmMonthly: boolean,
-        appliesToPmAnnual: boolean,
-    }
     skillLevelList: GInspSkillLevel[];
     classCodeList: GClassCode[];
     isReactivating?: boolean;
@@ -71,7 +55,7 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
         this.clearQueryData();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmGtCommCrit477';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.commoncalibration", "COMMON_CRITERIA", "detail");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/commoncalibration", "COMMON_CRITERIA", "detail");
         this.skillLevelList = [];
         this.classCodeList = [];
     }
@@ -101,22 +85,6 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
 
     clearQueryData(): void {
         this.queryData = {
-            "critCode":              "",
-            "skillLevel":            "",
-            "critDesc":              "",
-            "classification":        "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
-            "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
-            "appliesToPmSemiAnnual": undefined,
-            "appliesToPmIntervals":  undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
-        };
-        this.userData = {
             "critCode":              "",
             "skillLevel":            "",
             "critDesc":              "",

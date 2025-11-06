@@ -15,6 +15,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector:    'program-to-notification-relation-query',
 	templateUrl: './programToNotificationRelationQuery.html',
@@ -25,7 +26,8 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
     ProgramFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
   ]
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
@@ -51,8 +53,8 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
 
     queryProgram() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.userData.programCode,
-            "programDesc":  this.domain.userData.programDesc,
+            "programCode":  this.domain.queryData.programCode,
+            "programDesc":  this.domain.queryData.programDesc,
             "businessUnit": this.userData.businessUnit,
         };
         this.programToNotificationRelationQueryService.getProgramCodeList(params)
@@ -77,6 +79,6 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     }
 
     programFindFormGridClickOK (selectedRow: GProgramCode[]) {
-        this.domain.userData.programCode = selectedRow[0].programCode;
+        this.domain.queryData.programCode = selectedRow[0].programCode;
     }
 }// Missing CommonModule export

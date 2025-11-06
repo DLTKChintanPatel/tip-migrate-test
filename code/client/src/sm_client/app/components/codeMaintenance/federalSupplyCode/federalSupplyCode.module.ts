@@ -25,8 +25,8 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         FederalSupplyCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        FederalSupplyCode
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: FederalSupplyCode removed - now standalone component
     ],
 })
 class FederalSupplyCodeModule { }

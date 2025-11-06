@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
 import { StockRoomFindFormModule } from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
-import { CheckInTranssactionTransferInComponent } from "./transferIn.component";
+import { CheckInTransactionTransferInComponent } from "./transferIn.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StockRoomFindFormModule,
-        CheckInTranssactionTransferInComponent
+        CheckInTransactionTransferInComponent
     ],
 })
 export class TransferInModule {}

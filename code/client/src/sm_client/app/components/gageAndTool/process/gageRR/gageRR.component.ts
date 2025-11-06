@@ -24,7 +24,6 @@ import * as lodash from 'lodash';
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -34,9 +33,9 @@ import { Router } from '@angular/router';
     templateUrl: './gageRR.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceQueryComponent,
     FormsModule,
     CommonModule,
     CustomerFindFormComponent,
@@ -94,10 +93,10 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.processReport = {};
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.gagerr")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/gagerr")) {
             this.domain.clear();
         }
 
@@ -182,7 +181,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.router.navigate([this.convertStateToRoute('app.gagerr.gagerranalysis.gagerrappraiser')]);
+        this.navigate(['/app/gagerr/gagerranalysis/gagerrappraiser'], {});
 
     }
 

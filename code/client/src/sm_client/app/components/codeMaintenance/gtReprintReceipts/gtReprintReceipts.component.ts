@@ -15,6 +15,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-reprint-receipts',
@@ -27,7 +28,8 @@ import { Router } from '@angular/router';
         LoginIdFindFormComponent,
         AssetNumberFindFormComponent,
         LoginIdFindFormModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class GtReprintReceipts extends BaseComponentController implements OnInit, OnDestroy{
@@ -59,6 +61,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService, router);
+        this.record = {};
     }
 
     ngOnInit(): void {

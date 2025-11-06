@@ -833,7 +833,13 @@ export class NavigationService {
     'app.configurationinterface.options': '/app/configurationinterface/options',
     'app.configurationinterface.overwritesettings': '/app/configurationinterface/overwritesettings',
     'app.configurationinterface.schedule': '/app/configurationinterface/schedule',
-    
+
+    // Commoncalibration module
+    'app.commoncalibration': '/app/commoncalibration',
+    'app.commoncalibration.commoncalibrationdetail': '/app/commoncalibration/commoncalibrationdetail',
+    'app.commoncalibration.commoncalibrationlist': '/app/commoncalibration/commoncalibrationlist',
+    'app.commoncalibration.commoncalibrationquery': '/app/commoncalibration/commoncalibrationquery',
+
     // Consumableinventory module
     'app.consumableinventory': '/app/consumableinventory',
     'app.consumableinventory.consumableinventoryformview': '/app/consumableinventory/consumableinventoryformview',
@@ -1042,7 +1048,13 @@ export class NavigationService {
     'app.gtcheckouttransaction.outtocustomer': '/app/gtcheckouttransaction/outtocustomer',
     'app.gtcheckouttransaction.outtosupplier': '/app/gtcheckouttransaction/outtosupplier',
     'app.gtcheckouttransaction.outtotransfer': '/app/gtcheckouttransaction/outtotransfer',
-    
+
+    // Gtescalation module
+    'app.gtescalation': '/app/gtescalation',
+    'app.gtescalation.gtescalationquery': '/app/gtescalation/gtescalationquery',
+    'app.gtescalation.gtescalationlist': '/app/gtescalation/gtescalationlist',
+    'app.gtescalation.formview': '/app/gtescalation/formview',
+
     // Gtnotificationtemplate module
     'app.gtnotificationtemplate': '/app/gtnotificationtemplate',
     
@@ -2113,53 +2125,54 @@ export class NavigationService {
   }
 
   /**
+   * Check if two URLs share the same parent (sibling routes)
+   * Example: /app/charmanagement/query and /app/charmanagement/list → true
+   */
+  private hasSameParent(currentUrl: string, targetUrl: string): boolean {
+    // Clean URLs (remove query params and fragments)
+    const cleanCurrent = currentUrl.split('?')[0].split('#')[0];
+    const cleanTarget = targetUrl.split('?')[0].split('#')[0];
+
+    // Get parent paths by removing last segment
+    const currentParent = cleanCurrent.substring(0, cleanCurrent.lastIndexOf('/'));
+    const targetParent = cleanTarget.substring(0, cleanTarget.lastIndexOf('/'));
+
+    // Return true if parents match and are not empty
+    return currentParent === targetParent && currentParent.length > 0;
+  }
+
+  /**
    * Navigate to URL and reload specific component
    * Integrates with ComponentReloadService for targeted reloading
    */
   navigateWithReload(url: string, stateData?: any): Promise<boolean> {
     const [basePath] = url.split('?');
-
     // Schedule reload logic if needed
     this.scheduleComponentReload(basePath);
-
-    // Merge provided stateData with current history.state (if no stateData is provided)
-    const finalState = stateData && Object.keys(stateData).length > 0
-      ? { ...stateData }
-      : { ...this.stateInfoService.getCurrentStateParams() };
-
-    //this.updateStateInfoImmediately([basePath], finalState);
     // Navigate using state only (not in URL)
-    return this.router.navigate([basePath], { state: finalState });
+    return this.router.navigate([basePath], { state: stateData });
   }
 
   navigate(url: any[], queryParams?: any): Promise<boolean> {
-    //this.updateStateInfoImmediately(url, queryParams);
     return this.router.navigate(url, { state: queryParams });
   }
 
-   private updateStateInfoImmediately(url: any[], queryParams: any): void {
-    const targetUrl = Array.isArray(url) ? url.join('') : url;
-
-    const immediateStateInfo: StateInfo = {
-        currentState: targetUrl,
-        previousState: this.stateInfoService.getCurrentState() || '',
-        currentStateParams: {
-            ...queryParams
-        }
-    };
-
-    // Update state immediately
-    this.stateInfoService.setTransitionInfo(immediateStateInfo);
-  }
-
-  private parseQueryString(queryString?: string): any {
-    if (!queryString) return {};
-    const params = new URLSearchParams(queryString);
-    const result: any = {};
-    params.forEach((value, key) => {
-      result[key] = value;
-    });
-    return result;
+  getStateData(url: string, queryParams?: any): any {
+    const currentUrl = this.router.url;
+    const targetUrl = url;
+    // Determine final state
+    let finalState: any;
+    if (queryParams && Object.keys(queryParams).length > 0) {
+      // Explicit params provided - use them
+      finalState = { ...queryParams };
+    } else if (this.hasSameParent(currentUrl, targetUrl)) {
+      // Sibling navigation - inherit params automatically (like UI-Router)
+      finalState = { ...this.stateInfoService.getCurrentStateParams() };
+    } else {
+      // Different parent - fresh navigation, no params
+      finalState = {};
+    }
+    return finalState;
   }
 
 }

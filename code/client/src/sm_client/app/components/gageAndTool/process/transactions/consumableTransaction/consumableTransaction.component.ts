@@ -19,6 +19,7 @@ import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
 import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'consumable-transaction',
@@ -29,8 +30,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule,
         FormsModule,
         LoginIdFindFormComponent,
-        ConsumableInventoryFindFormComponent
-    ],    
+        ConsumableInventoryFindFormComponent,
+        CapitalizeDirective
+    ],
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {

@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         FederalSupplyClassificationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        FederalSupplyClassification
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: FederalSupplyClassification removed - now standalone component
     ],
 })
 class FederalSupplyClassificationModule { }

@@ -28,7 +28,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'issued-to-update',
@@ -38,6 +38,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
+        TipAttributeDirectivesModule,
         WorkOrderFindFormComponent,
         LoginIdFindFormComponent,
         AssetNumberFindFormComponent,
@@ -141,7 +142,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
-            this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+            this.navigate(['/app/dashboard'], {});
         }
     }
 

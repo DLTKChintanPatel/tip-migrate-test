@@ -16,6 +16,9 @@ import { InspectionSkillLevelFindFormComponent } from 'src/sm_client/app/compone
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 
 @Component({
     selector: 'common-calibration-queryData',
@@ -23,8 +26,12 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         DxCheckBoxModule,
-        FormsModule
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        InspectionSkillLevelFindFormComponent
     ]
 })
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
@@ -52,7 +59,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
                 this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.convertStateToRoute('app.commoncalibration.commoncalibrationlist')]);
+                this.navigate(['/app/commoncalibration/commoncalibrationlist']);
             }
         });
     }
@@ -64,7 +71,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
     }
 
     inspSkillLevelFindFormGridClickOK(selectedRows: GInspSkillLevel[]): void {
-        this.domain.userData.skillLevel = selectedRows[0].skillLevel;
+        this.domain.queryData.skillLevel = selectedRows[0].skillLevel;
     }
 
     checkBoxToggled(event: Event): void {

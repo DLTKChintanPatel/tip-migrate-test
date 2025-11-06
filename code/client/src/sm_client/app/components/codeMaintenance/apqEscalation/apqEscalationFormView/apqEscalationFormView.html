@@ -21,7 +21,7 @@
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                     <label class="wrap-lablel" attr.title={{vari[0].DATE_NEXT_ESC_DUE}}>{{vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <tip-date-field type="date" class="form-control" [(value)]="record.nextEscDate" (onValueChanged)="setNextEscDate($event)"
+                    <tip-date-field type="date" [(value)]="record.nextEscDate" (onValueChanged)="setNextEscDate($event)"
                         min="1900-01-01"
                         max="9999-12-31"
                         showMessageInModal="true"

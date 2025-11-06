@@ -18,11 +18,12 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'federal-supply-classification-query',
 	templateUrl: './federalSupplyClassificationQuery.html',
     standalone: true,
-    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent, CapitalizeDirective]
 })
 export class FederalSupplyClassificationQuery extends BaseComponentController {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
@@ -44,8 +45,8 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
 
     queryData() {
         let params: GtFedSupplyClassRequestDTO = {
-            fedSupplyClass: this.domain.userData.fedSupplyClass,
-            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc,
+            fedSupplyClass: this.domain.queryData.fedSupplyClass,
+            fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
             businessUnit: this.userData.businessUnit
         };
 

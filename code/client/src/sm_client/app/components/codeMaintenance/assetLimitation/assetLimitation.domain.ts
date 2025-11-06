@@ -21,8 +21,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData
-    userData: AssetLimitationQueryData;
+    queryData: AssetLimitationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,7 +40,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetlimitation", "ASSET_LIMITATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetlimitation", "ASSET_LIMITATION");
         this.clear();
     }
 
@@ -55,11 +54,6 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
     clear () {
         this.queryData = {
-            active: true,
-            toolLimitationCode: "",
-            toolLimitationDesc: "",
-        };
-        this.userData = {
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",
@@ -167,11 +161,6 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            toolLimitationCode: "",
-            toolLimitationDesc: "",
-        };
-        this.userData = {
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",

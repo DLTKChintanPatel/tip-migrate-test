@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         ProcedureCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        ProcedureCode
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: ProcedureCode removed - now standalone component
     ],
 })
 class ProcedureCodeModule { }

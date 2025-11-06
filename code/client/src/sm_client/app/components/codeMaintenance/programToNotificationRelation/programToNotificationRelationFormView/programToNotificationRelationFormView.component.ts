@@ -24,6 +24,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
 	selector:    'program-to-notification-relation-form-view',
@@ -32,7 +33,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        LoginIdFindFormComponent,
+        DxTextBoxModule
     ],})
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

@@ -29,21 +29,24 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'out-to-supplier',
     templateUrl: './outToSupplier.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        DxHtmlEditorModule,    TipDateFieldComponent,
-    SupplierFindFormComponent,
-    PoNumberFindFormComponent,
-  ],
-    
+        TipTreeListComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        TipDateFieldComponent,
+        TipAttributeDirectivesModule,
+        TipInfoDrilldownComponent,
+        SupplierFindFormComponent,
+        PoNumberFindFormComponent
+    ],
 })
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

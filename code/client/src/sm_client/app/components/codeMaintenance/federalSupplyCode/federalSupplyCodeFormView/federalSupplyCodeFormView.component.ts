@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'federal-supply-code-form-view',
     templateUrl: './federalSupplyCodeFormView.html',
@@ -22,6 +23,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
+    CapitalizeDirective
   ]
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {

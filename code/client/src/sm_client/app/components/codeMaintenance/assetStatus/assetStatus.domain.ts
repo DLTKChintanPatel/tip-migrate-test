@@ -46,7 +46,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
 
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtStatusCodes262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetstatus", "ASSET_STATUS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetstatus", "ASSET_STATUS");
         this.clear();
     }
 

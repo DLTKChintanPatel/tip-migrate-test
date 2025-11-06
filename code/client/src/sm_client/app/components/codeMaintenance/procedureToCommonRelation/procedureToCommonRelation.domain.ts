@@ -23,8 +23,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;};
-    userData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
+    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,7 +38,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmGtCommToCrit477';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.proceduretocommonrelation", "PROCEDURE_TO_COMMON_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/proceduretocommonrelation", "PROCEDURE_TO_COMMON_RELATION");
         this.clear();
     }
 
@@ -53,11 +52,6 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clear () {
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
-            usingChildren: false
-        };
-        this.userData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false
@@ -166,11 +160,6 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clearQueryData(){
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
-            usingChildren: false
-        };
-        this.userData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false

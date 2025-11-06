@@ -20,6 +20,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-in-transaction-by-employee',
@@ -31,7 +32,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     AssetCriticalityFindFormComponent,
-    StockRoomFindFormComponent
+    StockRoomFindFormComponent,
+    TipAttributeDirectivesModule
   ],
     
 })

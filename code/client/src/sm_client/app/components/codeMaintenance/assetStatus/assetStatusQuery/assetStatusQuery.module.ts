@@ -27,8 +27,8 @@ import {DxCheckBoxModule} from 'devextreme-angular';
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        DxCheckBoxModule,
-        AssetStatusQuery
+        DxCheckBoxModule
+        // MIGRATION: AssetStatusQuery removed - now standalone component
     ],
 })
 class AssetStatusQueryModule { }

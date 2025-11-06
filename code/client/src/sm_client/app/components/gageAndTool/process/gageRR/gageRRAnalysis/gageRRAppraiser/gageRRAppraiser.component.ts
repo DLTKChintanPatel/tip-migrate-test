@@ -17,7 +17,6 @@ import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import * as lodash from 'lodash';
 import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'gage-rr-appraiser',
@@ -25,8 +24,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent
+    ],
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{

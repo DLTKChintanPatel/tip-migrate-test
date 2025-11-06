@@ -22,6 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritRequestListDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'procedure-to-common-relation-form-view',
@@ -30,7 +31,10 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule
     ]
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {

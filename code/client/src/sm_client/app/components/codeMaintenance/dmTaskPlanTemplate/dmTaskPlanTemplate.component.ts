@@ -1,8 +1,9 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectorRef } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { filter, takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GTaskPlanTemplateUpperResponseDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model";
@@ -20,38 +21,68 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         CommonModule,
-        RouterOutlet,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class DmTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
-    vari: any[];
+    messageDialogBoxService: MessageDialogBoxService
     domain: DmTaskPlanTemplateDomain;
+    vari: any[];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(angularDataService: AngularDataService, dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, navigationService: NavigationService,
-        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmTaskPlanTemplateService: DmTaskPlanTemplateService,
-        private activatedRoute: ActivatedRoute, router: Router, private cdr: ChangeDetectorRef) {
-        super("dmTaskPlanTemplate", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
+    // Subject used to unsubscribe from router events when component is destroyed
+    private destroy$ = new Subject<void>();
 
+    constructor(dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
+        private dmTaskPlanTemplateService: DmTaskPlanTemplateService, router: Router) {
+        super("dmTaskPlanTemplate", tipSharedService.angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
         this.domain = dmTaskPlanTemplateDomain;
-        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        // MIGRATION: UI-Router globals.params replaced with Angular Router
-        const currentModule = this.tipSharedService.navigationService.getCurrentParams()?.module;
+        const currentModule = this.navigationService.getCurrentParams()?.module;
         this.domain.fromModuleChanged = this.domain.fromModule != currentModule;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+
+        /**
+         * Component Reuse Detection:
+         * This component is shared by APQ, CM, and DM modules with same URL.
+         * Angular Router reuses the component when navigating between these modules.
+         * Listen to NavigationEnd events to detect module changes and reinitialize accordingly.
+         */
+        this.router.events.pipe(
+            filter(event => event instanceof NavigationEnd),
+            takeUntil(this.destroy$)  // Auto-unsubscribe on component destroy
+        ).subscribe((event: NavigationEnd) => {
+            // Only process events for task plan template routes to avoid unnecessary overhead
+            if (!event.url.includes('taskplantemplate')) {
+                return;
+            }
+
+            // Get the module parameter from navigation state (APQ, CM, or DM)
+            const newModule = this.navigationService.getCurrentParams()?.module;
+
+            // If module changed, reinitialize component with new module context
+            if (newModule && this.domain.fromModule !== newModule) {
+                this.domain.fromModuleChanged = true;
+                this.domain.clear();  // Resets domain and sets correct menuAccessKey
+                this.domain.onBusinessUnitUpdated(this.userData);
+            }
+        });
     }
 
     ngOnDestroy(): void {
+        // Complete the Subject to unsubscribe from all router event listeners
+        this.destroy$.next();
+        this.destroy$.complete();
         super.onDestroy();
     }
 

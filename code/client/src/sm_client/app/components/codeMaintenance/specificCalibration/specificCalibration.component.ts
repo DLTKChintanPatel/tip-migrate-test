@@ -19,6 +19,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'specific-calibration',
@@ -29,7 +30,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent,
-        AssetNumberFindFormComponent
+        AssetNumberFindFormComponent,
+        CapitalizeDirective
     ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
@@ -57,7 +59,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
-        this.domain.userData.active = true;
+        this.domain.queryData.active = true;
         this.domain.queryActiveRecords = true;
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
@@ -187,7 +189,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     createNewCrit (): void {
         this.domain.doCreateNew = true;
         this.domain.dispatchEvent('CREATE_NEW_CRIT');
-        this.router.navigate([this.convertStateToRoute('app.specificcalibration.specificcalibrationdetail')]);
+        this.navigate(['/app/specificcalibration/specificcalibrationdetail']);
     }
 
     deleteRecord (): void {
@@ -203,7 +205,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     deleteDataFromDb (reactivate?: boolean): void {
-        if ( (!this.domain.deleteDisable || !this.domain.userData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
+        if ( (!this.domain.deleteDisable || !this.domain.queryData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
                 "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,
@@ -232,7 +234,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.router.navigate([this.convertStateToRoute('app.specificcalibration.specificcalibrationlist')]);
+                    this.navigate(['/app/specificcalibration/specificcalibrationlist']);
                 }
             } );
         }
@@ -509,8 +511,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     checkGoingToStateToSaveModifiedData (transitionInfo: StateTransitionInfo): boolean {
         let goingToState: string = transitionInfo.goingToState;
-        if ( goingToState == "app.specificcalibration.specificcalibrationdetail"
-            || goingToState == "app.specificcalibration.specificcalibrationreview" ) {
+        if ( goingToState == "/app/specificcalibration/specificcalibrationdetail"
+            || goingToState == "/app/specificcalibration/specificcalibrationreview" ) {
             return false;
         }
         return true;

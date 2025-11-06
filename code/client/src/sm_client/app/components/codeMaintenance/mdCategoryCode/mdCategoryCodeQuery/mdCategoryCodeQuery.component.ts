@@ -2,14 +2,13 @@ import { MDCategoryCodeQueryRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MDCategoryCodeQueryService } from './mdCategoryCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
@@ -23,8 +22,9 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ],  })
-  export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -58,11 +58,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
     performQuery(){
         let params : MDCategoryCodeQueryRequestDTO = {
-            "category":     this.domain.userData.category,
-            "categoryDesc": this.domain.userData.categoryDesc,
+            "category":     this.domain.queryData.category,
+            "categoryDesc": this.domain.queryData.categoryDesc,
             "businessUnit": this.domain.businessUnit,
             "RStatus":      this.domain.active ? "A" : "I",
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
 		this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
         this.mdCategoryCodeQueryService.getGCategoryList(params)
@@ -74,16 +74,18 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 					this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
 					this.domain.firstLoad = true;
 					this.domain.currentSelectedRecord = null;
-					this.router.navigate([this.convertStateToRoute('app.codemaintenance.mdcategorycode.mdcategorycodelist')]);
+					this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodelist']);
                 }
             });
     }
-	convertBooleanQueryDataToString(params, booleanFields) {
+
+    convertBooleanQueryDataToString(params, booleanFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] = this.domain.userData[dataField] != null ?  (this.domain.userData[dataField] ? 'T' : 'F') : null;
+            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
         });
     }
-	clear() {
+
+    clear() {
         this.domain.active = true;
         this.domain.clearQueryData();
         this.setAppliesToCheckBox();
@@ -92,19 +94,20 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     setAppliesToCheckBox() {
         switch (this.domain.module) {
             case "CA":
-                this.domain.userData.appliesToCa = true;
+                this.domain.queryData.appliesToCa = true;
                 break;
             case "APQ":
-                this.domain.userData.appliesToApq = true;
+                this.domain.queryData.appliesToApq = true;
                 break;
             case "CM":
-                this.domain.userData.appliesToCm = true;
+                this.domain.queryData.appliesToCm = true;
                 break;
             case "SFE":
-                this.domain.userData.appliesToSfe = true;
+                this.domain.queryData.appliesToSfe = true;
                 break;
         }
     }
+
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

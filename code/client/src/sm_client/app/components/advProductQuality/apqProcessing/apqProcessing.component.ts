@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -34,6 +34,7 @@ import { AdvProductQualityCommonController } from "../advProductQualityCommon.co
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
 import { ApqProcessingService } from "./apqProcessing.svc";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 interface ApqProcessingRecord extends ExtendedApqRecord {
     riskAssessmentComment?: string;
@@ -57,7 +58,8 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
         TipAttachmentBarComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
     ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -1004,7 +1006,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.router.navigate([this.convertStateToRoute('app.advproductquality.apqtaskplan')]);
+        this.navigate(['/app/advproductquality/apqtaskplan']);
     }
 
     updateDmWhereUsedList(): void {
@@ -1022,4 +1024,4 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}// Missing CommonModule export
+}
