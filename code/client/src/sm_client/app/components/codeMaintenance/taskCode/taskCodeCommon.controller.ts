@@ -1,14 +1,11 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { TaskCodeDomain } from './taskCode.domain'
 
 export class TaskCodeCommonController extends BaseComponentController {
-
     domain: TaskCodeDomain;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService, router: Router) {
@@ -68,15 +65,15 @@ export class TaskCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/taskcode/taskcodelist']);
+        this.navigate(['/app/codemaintenance/taskcode/taskcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/taskcode/taskcodequery']);
+        this.navigate(['/app/codemaintenance/taskcode/taskcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/taskcode/taskcodeformview']);
+        this.navigate(['/app/codemaintenance/taskcode/taskcodeformview']);
     }
 
 }
