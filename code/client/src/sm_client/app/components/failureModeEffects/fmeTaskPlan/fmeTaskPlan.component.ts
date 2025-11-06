@@ -462,7 +462,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
         this.saveTaskPlans().then(success => {
             if (success) {
-                this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() } });
+                this.navigate(['/app/correctiveaction/caidentification'], { casn: caRecord.casn, caReturnState: this.tipSharedService.stateInfoService.getCurrentState() });
             }
         });
     }
@@ -1244,7 +1244,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmeprocessing')]);
+        this.navigate(['/app/failuremodeeffects/fmeprocessing']);
     }
 
     loadFmeTaskPlanGrid() {

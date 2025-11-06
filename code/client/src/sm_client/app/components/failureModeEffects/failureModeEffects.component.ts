@@ -66,9 +66,9 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         ReassigneeFindFormComponent,
-        TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        FmeSubscriptionComponent
     ],
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -176,7 +176,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     isInFmeTaskPlan () {
-        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.failuremodeeffects.fmetaskplan';
+        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/failuremodeeffects/fmetaskplan';
     }
 
     allowPrev() {
@@ -388,7 +388,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
+                    this.navigate(['/app/failuremodeeffects/fmelist']);
                 }
             }
         });
@@ -408,7 +408,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
+                this.navigate(['/app/failuremodeeffects/fmelist']);
             }
         });
     }
