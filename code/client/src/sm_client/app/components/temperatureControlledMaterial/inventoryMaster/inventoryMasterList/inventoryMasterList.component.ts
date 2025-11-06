@@ -521,7 +521,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             element.roomLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
             element.handlingLifeMinutes = element.remainingHandlingLifeMinutes; // Current handling life from inventory
             element.accumulatedTime = element.roomLifeMinutes ? (element.roomLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
-            element.stagingLifeMinutes = element.handlingLifeMinutes ? Math.floor(element.handlingLifeMinutes * 0.1) : 0;
+            // Calculate: Staging Life = Mechanical Life - Handling Life
+            element.stagingLifeMinutes = Math.max(0, (element.roomLifeMinutes || 0) - (element.handlingLifeMinutes || 0));
             element.newLifeLimitExpDate = null; // Will be calculated when refresh is clicked
         });
         this.enabledSelectedRowsForMassReqalification = this.selectedRowsDataForMassUpdate.filter(row => !row.disableRow );
@@ -858,7 +859,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     calculateStagingLifeMinutes() {
         if (this.newHandlingLifeMinutes) {
-            this.newStagingLifeMinutes = Math.floor(this.newHandlingLifeMinutes * 0.1);
+            // Calculate: New Staging Life = Mechanical Life - Handling Life
+            const mechanicalLife = this.newMechanicalLifeMinutes || 0;
+            this.newStagingLifeMinutes = Math.max(0, mechanicalLife - this.newHandlingLifeMinutes);
         }
     }
 
