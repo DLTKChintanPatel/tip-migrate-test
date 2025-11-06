@@ -73,6 +73,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -1812,17 +1813,19 @@ public class ShopFloorDAO extends BaseDAO {
      * @param supplierSiteCodeMap Map of supplier site codes
      * @param activeBySiteCode Whether active by site code
      * @param sortOptions List of sort options
-     * @param filterString Additional filter string
+     * @param filterCriteria Additional filter conditions
      * @return Pair with total count and list of work orders
      */
     public Pair<Long, List<SFEWorkOrderDTO>> findWorkOrderListWithPagination(String bu, String customer, List<String> criteria, 
                                                      List<String> joins, Map<String, Date> dates, 
                                                      Long skipRows, Long takeRows, boolean isSupplierRestricted, 
                                                      Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode,
-                                                     ArrayList<Pair<String, String>> sortOptions, String filterString) {
+                                                     ArrayList<Pair<String, String>> sortOptions, ParameterizedFilter filterCriteria) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         Long totalCount = 0L;
         String lockString = "";
+        String filterString = filterCriteria != null ? filterCriteria.getFilterString() : "";
+        Map<String, Object> filterParams = filterCriteria != null ? filterCriteria.getParameters() : new HashMap<>();
         
         // Create a list with just the single business unit
         List<String> buList = new ArrayList<>();
@@ -2036,6 +2039,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter("skipRows", skipRows);
         if (takeRows > 0) {
             query.setParameter("takeRows", takeRows);
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
         
         // Execute the query
