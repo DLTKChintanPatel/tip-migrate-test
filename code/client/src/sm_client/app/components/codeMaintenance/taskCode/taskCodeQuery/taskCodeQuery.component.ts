@@ -1,6 +1,6 @@
 'use strict';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
@@ -26,7 +25,6 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
 })
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
-
     taskCodeQueryService:  TaskCodeQueryService;
     domain: TaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -53,8 +51,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             "active": true,
             "usingChildren": false
         };
@@ -63,18 +60,16 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "taskCode":     this.domain.userData.taskCode,
-            "taskDesc":     this.domain.userData.taskDesc,
-            "skillLevel":   this.domain.userData.skillLevel,
+            "taskCode":     this.domain.queryData.taskCode,
+            "taskDesc":     this.domain.queryData.taskDesc,
+            "skillLevel":   this.domain.queryData.skillLevel,
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                 } else {
@@ -91,7 +86,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
    }
 
   findFormOkClicked(rows) {
-    this.domain.userData.skillLevel = rows[0].skillLevel;
+    this.domain.queryData.skillLevel = rows[0].skillLevel;
    }
 
 }

@@ -17,7 +17,7 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
@@ -33,31 +33,31 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
     selector: 'dm-task-plan-template-form-view',
     templateUrl: './dmTaskPlanTemplateFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
         DxHtmlEditorModule,
-        DxCheckBoxModule,    DxTextBoxModule,
-    GridComponent,
-    TipAttachmentBarComponent,
-    ReassigneeFindFormComponent,
-    DmTaskCodeFindFormComponent,
-    DxRadioGroupModule,
-    TipAttributeDirectivesModule
-  ]
+        DxCheckBoxModule,
+        DxTextBoxModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        ReassigneeFindFormComponent,
+        DmTaskCodeFindFormComponent,
+        DxRadioGroupModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
@@ -539,7 +539,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let params: GTaskPlanTemplateUpperRequestDTO = {
                 "templateULSN": this.record.templateULSN,
                 "businessUnit": this.record.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.dmTaskPlanTemplateFormViewService.getGTaskPlanTemplateLowerList(params))
                 .then(data => {

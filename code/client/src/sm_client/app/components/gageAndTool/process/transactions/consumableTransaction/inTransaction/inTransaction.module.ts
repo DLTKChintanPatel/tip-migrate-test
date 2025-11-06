@@ -23,8 +23,9 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        InTransaction],
+        RouterModule
+        // MIGRATION: InTransaction removed - now standalone component
+    ],
 })
 class InTransactionModule { }
 

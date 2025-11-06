@@ -18,8 +18,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        GtCertificationLetter
+        RouterModule
+        // MIGRATION: GtCertificationLetter removed - now standalone component
     ],
 })
 class GtCertificationLetterModule { }

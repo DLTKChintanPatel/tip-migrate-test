@@ -33,8 +33,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        OutTransaction
+        RouterModule
+        // MIGRATION: OutTransaction removed - now standalone component
     ],
 })
 class OutTransactionModule { }

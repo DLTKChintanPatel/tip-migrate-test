@@ -23,6 +23,7 @@ import { GtPmHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservic
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-pm-history',
@@ -33,7 +34,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         FormsModule,
         TipDownloadFileComponent,
-        StockRoomFindFormComponent
+        TipAttributeDirectivesModule,
+        StockRoomFindFormComponent,
+        AssetNumberFindFormComponent,
+        StockRoomLocFindFormComponent,
+        LocationFindFormComponent,
+        ToolTypeFindFormComponent,
+        AssetStatusFindFormComponent,
+        WorkCenterFindFormComponent,
+        AssetCategoryFindFormComponent
     ]
 })
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
