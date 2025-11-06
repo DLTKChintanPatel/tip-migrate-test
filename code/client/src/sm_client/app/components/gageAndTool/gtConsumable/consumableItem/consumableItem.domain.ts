@@ -21,8 +21,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     currentSelectedRecord: GtConsumables;
     originalGridData: (GtConsumables) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmConsumableItem1150';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.consumableitem", "CONSUMABLE_ITEM");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/consumableitem", "CONSUMABLE_ITEM");
         this.clear();
     }
 
@@ -49,10 +48,6 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,10 +156,6 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

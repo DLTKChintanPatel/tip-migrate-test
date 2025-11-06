@@ -24,6 +24,8 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { SaveUpdateRecordToolUsagesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
 	selector: 'record-tool-usage',
@@ -33,6 +35,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
         CommonModule,
         GridComponent,
         FormsModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
         WorkOrderFindFormComponent,
         AssetNumberFindFormComponent,
         OperationFindFormComponent,

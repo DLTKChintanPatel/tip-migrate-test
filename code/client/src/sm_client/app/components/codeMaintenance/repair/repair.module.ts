@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         RepairFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        Repair
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: Repair removed - now standalone component
     ],
 })
 class RepairModule { }

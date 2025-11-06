@@ -59,9 +59,9 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
         let params: GtListEscalationRequestDTO = {
             "gtype":        this.userData.gtData.gtype,
             "stockRoom":    this.userData.gtData.stockRoom,
-            "toolNum":      this.domain.userData.toolNum ? this.domain.userData.toolNum : null,
-            "escCalibDate": this.domain.userData.escCalibDate ? dateToFrmtDate(this.domain.userData.escCalibDate) : null,
-            "escTransDate": this.domain.userData.escTransDate ? dateToFrmtDate(this.domain.userData.escTransDate) : null,
+            "toolNum":      this.domain.queryData.toolNum ? this.domain.queryData.toolNum : null,
+            "escCalibDate": this.domain.queryData.escCalibDate ? dateToFrmtDate(this.domain.queryData.escCalibDate) : null,
+            "escTransDate": this.domain.queryData.escTransDate ? dateToFrmtDate(this.domain.queryData.escTransDate) : null,
             "businessUnit": this.userData.businessUnit,
         };
         this.gtEscalationQueryService.getGtEscalationResultList(params)
@@ -98,6 +98,6 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
      }
      
      findFormOkClicked(rows: AssetNumberFindFormResponseType) {
-        this.domain.userData.toolNum = rows.selectedRows[0].toolNum;
+        this.domain.queryData.toolNum = rows.selectedRows[0].toolNum;
      }
 }

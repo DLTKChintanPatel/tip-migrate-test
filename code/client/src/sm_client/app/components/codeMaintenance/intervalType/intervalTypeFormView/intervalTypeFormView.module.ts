@@ -23,8 +23,8 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceFormViewModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),  // Modal component - no routing needed
-        IntervalTypeFormView
+        RouterModule.forChild([])  // Modal component - no routing needed
+        // MIGRATION: IntervalTypeFormView removed - now standalone component
     ],
 })
 class IntervalTypeFormViewModule { }

@@ -9,6 +9,7 @@ import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeCalibrationService } from './gtTypeCalibration.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-void-rev-reassign',
@@ -17,7 +18,8 @@ import { GtTypeService } from '../gtType.service';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
     domain: GtTypeDomain;

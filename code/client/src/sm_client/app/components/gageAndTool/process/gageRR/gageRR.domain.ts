@@ -23,7 +23,6 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     dataChanged: boolean;
     originalGridData: GageRRAnalysisObjDTO[];
     queryData: any; //$$ make sure
-    userData: any;
     buIndependent: boolean;
     menuAccessKey: string;
     currentGridResults: GageRRAnalysisObjDTO[];
@@ -41,10 +40,10 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     constructor() {
         super();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.gagerr', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/gagerr', this.customTabSettings);
         let additionalTab = {
             "name":   "GageRRAnalysis",
-            "url":    "app.gagerr.gagerranalysis.gagerrappraiser",
+            "url":    "/app/gagerr/gagerranalysis",
             "title":  "ANALYSIS"
         };
         this.tabInfoList.push(additionalTab);
@@ -104,10 +103,6 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
             active: true,
             usingChildren : false
         };
-        this.userData = {
-            active: true,
-            usingChildren : false
-        };
     }
     setDataGrid(dataGrid: GridComponent): void {
         this.dataGrid = dataGrid;
@@ -162,10 +157,6 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
 
     clear () {  
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

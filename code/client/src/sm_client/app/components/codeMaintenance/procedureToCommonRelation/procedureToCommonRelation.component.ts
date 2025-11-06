@@ -19,7 +19,8 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        GenericCodeMaintenanceHeaderButtonRowComponent
     ]
 })
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{

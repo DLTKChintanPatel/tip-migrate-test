@@ -21,7 +21,6 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     originalGridData: (GtToolCriticalityResponseDTO) [];
     newRecord: boolean;
     queryData: AssetCriticalityCodeQueryData;
-    userData: AssetCriticalityCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtToolCriticalityCode262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetcriticalitycode", "ASSET_CRITICALITY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetcriticalitycode", "ASSET_CRITICALITY_CODE");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -158,9 +154,6 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

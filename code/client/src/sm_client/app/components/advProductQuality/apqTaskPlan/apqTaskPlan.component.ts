@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -1305,7 +1305,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.router.navigate([this.convertStateToRoute('app.advproductquality.apqprocessing')]);
+            this.navigate(['/app/advproductquality/apqprocessing']);
         });
     }
 
@@ -1316,7 +1316,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         this.apqTaskPlanService.getApqTaskPlanList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -45,7 +45,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GridComponent,
     LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    GenericCodeMaintenanceListComponent
   ]
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

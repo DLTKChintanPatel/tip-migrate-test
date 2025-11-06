@@ -2861,13 +2861,6 @@ export default class AppComponent extends BaseComponentController implements OnI
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.APQ_PROCESS,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
-                                    // }
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmApqVoid1079'),
                                         "name":       lang.VOID_APQ,
@@ -2878,8 +2871,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmApqTaskPlanTemplates1079'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
-                                        "url":        "app.apqtaskplantemplate.apqtaskplantemplatequery",
-                                        "parentName": "app.apqtaskplantemplate",
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079 ? this.userData.menuAccessMap.APQfrmApqTaskPlanTemplates1079.accessType : "N",
                                         "module":     "APQ"
                                     },
@@ -2896,13 +2889,6 @@ export default class AppComponent extends BaseComponentController implements OnI
                             {
                                 "name": lang.MODULE_SETUP,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('APQAccessKey'),
-                                    //     "name":       lang.APQ_PROCESS,
-                                    //     "url":        "app.....",
-                                    //     "parentName": "app.....",
-                                    //     "accessType": (this.userData.menuAccessMap.APQ ? this.userData.menuAccessMap.APQ.accessType : "N")
-                                    // }
                                     {
                                         "isVisible":  this.userCanViewPage('APQfrmApqType1080'),
                                         "name":       lang.APQ_TYPE,
@@ -3026,8 +3012,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
-                                        "url":        "app.cmtaskplantemplate.cmtaskplantemplatequery",
-                                        "parentName": "app.cmtaskplantemplate",
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },

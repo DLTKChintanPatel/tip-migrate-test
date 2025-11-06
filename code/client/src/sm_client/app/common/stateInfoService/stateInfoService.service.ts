@@ -37,10 +37,18 @@ export class StateInfoService {
         this.navigationSubscription = this.router.events
         .pipe(filter(event => event instanceof NavigationStart))
         .subscribe((event: NavigationStart) => {
+            // Get params from navigation extras (if explicitly provided)
+            let params = this.router.currentNavigation()?.extras.state || {};
+
+            // If no params provided AND navigating between siblings, inherit params (like UI-Router)
+            if (Object.keys(params).length === 0 && this.hasSameParent(this.stateInfo?.currentState, event.url)) {
+                params = { ...this.stateInfo?.currentStateParams };
+            }
+
             const stateTransitionInfoOnSuccess: StateInfo = {
                 currentState: event.url,
                 previousState: this.stateInfo ? this.stateInfo.currentState : '',
-                currentStateParams: this.router.currentNavigation()?.extras.state || {}
+                currentStateParams: params
             };
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
         });
@@ -69,6 +77,30 @@ export class StateInfoService {
 
     getPreviousState(): string | null {
         return lodash.get(this.stateInfo,"previousState", null);
+    }
+
+    /**
+     * Check if two URLs share the same parent (sibling routes)
+     * Used to auto-preserve params like UI-Router does
+     *
+     * Example: /app/charmanagement/query and /app/charmanagement/list → true (siblings)
+     * Example: /app/charmanagement/query and /app/dashboard → false (different parents)
+     */
+    private hasSameParent(currentUrl: string | undefined, targetUrl: string): boolean {
+        if (!currentUrl) {
+            return false;
+        }
+
+        // Clean URLs (remove query params and fragments)
+        const cleanCurrent = currentUrl.split('?')[0].split('#')[0];
+        const cleanTarget = targetUrl.split('?')[0].split('#')[0];
+
+        // Get parent paths by removing last segment
+        const currentParent = cleanCurrent.substring(0, cleanCurrent.lastIndexOf('/'));
+        const targetParent = cleanTarget.substring(0, cleanTarget.lastIndexOf('/'));
+
+        // Return true if parents match and are not empty
+        return currentParent === targetParent && currentParent.length > 0;
     }
 
     ngOnDestroy(): void {

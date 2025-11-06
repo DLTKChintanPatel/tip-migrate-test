@@ -15,11 +15,12 @@ import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckbo
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'asset-criticality-code-query',
 	templateUrl: './assetCriticalityCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, CapitalizeDirective]
 })
 export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -49,14 +50,14 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolCriticalityCode": this.domain.userData.toolCriticalityCode,
-            "toolCriticalityDesc": this.domain.userData.toolCriticalityDesc,
-            "status":              this.domain.userData.active == true ? "A" : "I",
+            "toolCriticalityCode": this.domain.queryData.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.queryData.toolCriticalityDesc,
+            "status":              this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "isDefault":           prepareCheckboxParams(this.domain.userData, "isDefault"),
+            "isDefault":           prepareCheckboxParams(this.domain.queryData, "isDefault"),
             "isNew":               this.domain.newRecord,
-            "priority":            this.domain.userData.priority,
-            "queryLbu":            this.domain.userData.usingChildren
+            "priority":            this.domain.queryData.priority,
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params)
             .subscribe( data => {

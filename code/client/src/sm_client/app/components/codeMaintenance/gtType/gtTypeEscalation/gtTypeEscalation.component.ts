@@ -10,6 +10,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-escalation',
@@ -17,7 +18,9 @@ import { GtTypeService } from '../gtType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
     ],  })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

@@ -1,9 +1,8 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { ApqEscalationQueryService } from './apqEscalationQuery.service';
@@ -17,7 +16,6 @@ import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.mod
 import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -28,14 +26,13 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './apqEscalationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         TipDateFieldModule,
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
-  })
+})
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;
@@ -76,7 +73,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         };
         this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -94,19 +90,18 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     }
 
     queryData(){
-        if (this.domain.userData.selectedStatus.length > 0) {
-            this.domain.queriedData = this.domain.userData;
+        if (this.domain.queryData.selectedStatus.length > 0) {
+            this.domain.queriedData = this.domain.queryData;
             let params: ApqListEscalationRequestDTO = {
-                "selectedAPQType":     this.domain.userData.apqType ? this.domain.userData.apqType : null,
-                "apqNumber":           this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
-                "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "selectedAPQType":     this.domain.queryData.apqType ? this.domain.queryData.apqType : null,
+                "apqNumber":           this.domain.queryData.apqNumber ? this.domain.queryData.apqNumber : null,
+                "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                 "businessUnit":        this.userData.businessUnit,
-                "selectedAPQStatus":   this.domain.userData.selectedStatus,
+                "selectedAPQStatus":   this.domain.queryData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.apqEscalationQueryService.getApqListForEscApq(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -125,11 +120,11 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.userData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
             this.domain.allOpenStatusSelected = true;
           
         } else {
-            this.domain.userData.selectedStatus = [];
+            this.domain.queryData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
     }

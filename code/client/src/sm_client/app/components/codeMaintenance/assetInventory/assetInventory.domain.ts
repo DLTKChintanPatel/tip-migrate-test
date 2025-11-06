@@ -28,14 +28,14 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     currentRecordIndex: number;
     defaultAll: string;
     businessUnit: string;
-    userData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string; businessUnit: string};
+    queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string; businessUnit: string};
     mapSource: DataSource;
     
     constructor () {
         super();
         this.active = true;
         this.mapSource = null;
-        this.userData = {
+        this.queryData = {
             "outEmployee": null,
             "supplier": null,
             "supplierList": [],
@@ -60,11 +60,11 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     }
 
     shouldClear(userData: any): boolean {
-        return this.userData && userData && this.userData.businessUnit != userData.businessUnit;
+        return this.queryData && userData && this.queryData.businessUnit != userData.businessUnit;
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             "outEmployee": null,
             "supplier": null,
             "supplierList": [],

@@ -20,6 +20,8 @@ import { Router } from '@angular/router';import { GenericCodeMaintenanceComponen
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ToLowerCaseDirective } from 'src/sm_client/app/common/tipAttributeDirectives/toLowerCase/toLowerCase.directive';
 
 @Component({
     selector: 'stock-room-location-form-view',
@@ -31,7 +33,9 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     FormsModule,
     CommonModule,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    CapitalizeDirective,
+    ToLowerCaseDirective
   ]
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {

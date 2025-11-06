@@ -54,7 +54,7 @@ export class GtTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.gtType = null;
                     }
-                    this.router.navigate(['/app/gttype/gttypelist'], { queryParams: {"reload": 'app.gttype.gttypelist'} });
+                    this.navigateWithReload('/app/gttype/gttypelist', {});
                 }
             }
         });
@@ -62,7 +62,7 @@ export class GtTypeCommonController extends BaseComponentController {
 
     checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
         let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.gttype")) {
+        if (!goingToState.includes("/app/gttype")) {
             return true;
         }
         return false;
@@ -75,7 +75,7 @@ export class GtTypeCommonController extends BaseComponentController {
         }
         let warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.router.navigate(['/app/gttype/gttypecodeusage/force']);
+            this.navigate(['/app/gttype/gttypecodeusage/force'], {});
         });
         return false;
     }

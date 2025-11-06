@@ -16,18 +16,15 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
     selector: 'gage-rr-query',
     templateUrl: './gageRRQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
@@ -35,7 +32,6 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
-    LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryComponent
   ],
     
@@ -92,7 +88,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("gagerr")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/gagerr")) {
             this.initializeVariables();
         }
     }
@@ -106,39 +102,39 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     }
 
     initializeVariables() {
-        this.domain.userData.session = null;
-        this.domain.userData.customer = "";
-        this.domain.userData.partNumber = "";
-        this.domain.userData.nominal = null;
-        this.domain.userData.tolerancePlus = null;
-        this.domain.userData.toleranceMinus = null;
-        this.domain.userData.gageNumber = "";
-        this.domain.userData.dateStartedFrom = null;
-        this.domain.userData.dateStartedTo = null;
-        this.domain.userData.performedBy = "";
-        this.domain.userData.toolFamily = "";
+        this.domain.queryData.session = null;
+        this.domain.queryData.customer = "";
+        this.domain.queryData.partNumber = "";
+        this.domain.queryData.nominal = null;
+        this.domain.queryData.tolerancePlus = null;
+        this.domain.queryData.toleranceMinus = null;
+        this.domain.queryData.gageNumber = "";
+        this.domain.queryData.dateStartedFrom = null;
+        this.domain.queryData.dateStartedTo = null;
+        this.domain.queryData.performedBy = "";
+        this.domain.queryData.toolFamily = "";
     }
 
     performQuery() {
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
+        if (this.domain.queryData.customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
         }
         let params = {
             "businessUnit":    this.userData.businessUnit,
-            "session":         this.domain.userData.session,
-            "customer":        this.domain.userData.customer,
-            "partNumber":      this.domain.userData.partNumber,
-            "nominal":         this.domain.userData.nominal,
-            "tolerancePlus":   this.domain.userData.tolerancePlus,
-            "toleranceMinus":  this.domain.userData.toleranceMinus,
-            "gageNumber":      this.domain.userData.gageNumber,
-            "performedBy":     this.domain.userData.performedBy,
-            "toolFamily":      this.domain.userData.toolFamily,
-            "dateStartedFrom": this.domain.userData.dateStartedFrom ? dateToFrmtDate(this.domain.userData.dateStartedFrom) : this.domain.userData.dateStartedFrom,
-            "dateStartedTo":   this.domain.userData.dateStartedTo ? dateToFrmtDate(this.domain.userData.dateStartedTo) : this.domain.userData.dateStartedTo,
+            "session":         this.domain.queryData.session,
+            "customer":        this.domain.queryData.customer,
+            "partNumber":      this.domain.queryData.partNumber,
+            "nominal":         this.domain.queryData.nominal,
+            "tolerancePlus":   this.domain.queryData.tolerancePlus,
+            "toleranceMinus":  this.domain.queryData.toleranceMinus,
+            "gageNumber":      this.domain.queryData.gageNumber,
+            "performedBy":     this.domain.queryData.performedBy,
+            "toolFamily":      this.domain.queryData.toolFamily,
+            "dateStartedFrom": this.domain.queryData.dateStartedFrom ? dateToFrmtDate(this.domain.queryData.dateStartedFrom) : this.domain.queryData.dateStartedFrom,
+            "dateStartedTo":   this.domain.queryData.dateStartedTo ? dateToFrmtDate(this.domain.queryData.dateStartedTo) : this.domain.queryData.dateStartedTo,
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("getGageRrQueryResult: ", data);
@@ -168,7 +164,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.partNumber = selectedRows[0].partNumber;
+            this.domain.queryData.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -180,7 +176,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     customerFindFormGridClickOK(selectedListRows: CustomerFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
-            this.domain.userData.customer = selectedListRows[0].customer;
+            this.domain.queryData.customer = selectedListRows[0].customer;
         }
     }
 
@@ -198,7 +194,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
         if (selectedRows && selectedRows.selectedRows.length > 0) {
-            this.domain.userData.gageNumber = selectedRows.selectedRows[0].toolNum;
+            this.domain.queryData.gageNumber = selectedRows.selectedRows[0].toolNum;
         }
     }
 
@@ -210,7 +206,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.toolFamily = selectedRows[0].toolFamily;
+            this.domain.queryData.toolFamily = selectedRows[0].toolFamily;
         }
     }
 }// Missing CommonModule export

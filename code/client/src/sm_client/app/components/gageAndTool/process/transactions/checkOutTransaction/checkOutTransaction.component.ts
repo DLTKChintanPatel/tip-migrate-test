@@ -30,7 +30,7 @@ import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOu
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
 import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-out-transaction',
@@ -40,8 +40,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         RouterModule,
         FormsModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent,
         AssetNumberFindFormComponent
-    ],    
+    ],
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

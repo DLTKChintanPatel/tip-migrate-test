@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         StockRoomLocationFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        StockRoomLocation
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: StockRoomLocation removed - now standalone component
     ],
 })
 class StockRoomLocationModule { }

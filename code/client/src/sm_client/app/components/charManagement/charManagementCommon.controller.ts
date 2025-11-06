@@ -174,21 +174,21 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     navigateToFormView (alternateBroadcastMessage = null) : void {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.charmanagement.charmanagementformview')) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('/app/charmanagement/charmanagementformview')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['/app/charmanagement/charmanagementformview']);
+            this.navigate(['/app/charmanagement/charmanagementformview'], {});
         }
     }
 
     navigateToList () : void {
-        this.router.navigate(['/app/charmanagement/charmanagementlist']);
+        this.navigate(['/app/charmanagement/charmanagementlist'], {});
     }
 
     navigateToQuery () : void {
-        this.router.navigate(['/app/charmanagement/charmanagementquery']);
+        this.navigate(['/app/charmanagement/charmanagementquery'], {});
     }
 
     allowPrev() {
@@ -760,8 +760,8 @@ export class CharManagementCommonController extends BaseComponentController {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
                 this.domain.formViewScope.partNumberFindFormGridClickOK(rowData);
             } else {
-                this.domain.userData.partNumber = rowData[0].partNumber;
-                this.domain.userData.partRevision = rowData[0].partRevision;
+                this.domain.queryData.partNumber = rowData[0].partNumber;
+                this.domain.queryData.partRevision = rowData[0].partRevision;
             }
         }
     }
@@ -778,15 +778,15 @@ export class CharManagementCommonController extends BaseComponentController {
             this.domain.formViewScope.supplierFindFormGridClickOK(supplierRowData);
         } else {
             this.supplierUpdated();
-            this.domain.userData.supplier = supplierRowData[0].supplierNumber;
+            this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
         }
     }
 
     supplierUpdated() {
-        this.domain.userData.siteCodeList = [];
+        this.domain.queryData.siteCodeList = [];
         if (this.userData.restrictSupplier) {
-            this.domain.userData.siteCodeList = this.domain.userData.supplier ? [this.domain.userData.supplier] : [];
-            this.domain.userData.siteCodeList.sort();
+            this.domain.queryData.siteCodeList = this.domain.queryData.supplier ? [this.domain.queryData.supplier] : [];
+            this.domain.queryData.siteCodeList.sort();
         }
     }
 
@@ -801,7 +801,7 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
             this.domain.formViewScope.customerFindFormGridClickOK(selectedRow);
         } else {
-            this.domain.userData.customerNumber = selectedRow[0].customer;
+            this.domain.queryData.customerNumber = selectedRow[0].customer;
         }
     }
 
@@ -816,7 +816,7 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
             this.domain.formViewScope.manufacturerFindFormGridClickOK(selectedRow);
         } else {
-            this.domain.userData.manufacturer = selectedRow[0].manufacturer;
+            this.domain.queryData.manufacturer = selectedRow[0].manufacturer;
         }
     }
 
@@ -831,7 +831,7 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
             this.domain.formViewScope.poNumberFindFormGridClickOK(selectedRow);
         } else {
-            this.domain.userData.poNumber = selectedRow[0].poNumber;
+            this.domain.queryData.poNumber = selectedRow[0].poNumber;
         }
     }
 
@@ -846,7 +846,7 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
             this.domain.formViewScope.operationFindGridClickOK(selectedRow);
         } else {
-            this.domain.userData.operationCode = selectedRow[0].operationCode;
+            this.domain.queryData.operationCode = selectedRow[0].operationCode;
         }
     }
 
@@ -861,7 +861,7 @@ export class CharManagementCommonController extends BaseComponentController {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("charmanagementformview")) {
             this.domain.formViewScope.processCodeFindFormGridClickOK(selectedRow);
         } else {
-            this.domain.userData.processCode = selectedRow[0].processCode;
+            this.domain.queryData.processCode = selectedRow[0].processCode;
         }
     }
 }

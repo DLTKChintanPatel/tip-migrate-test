@@ -21,7 +21,6 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     originalGridData: (GtCategoryResponseDTO) [];
     newRecord: boolean;
     queryData: AssetCategoryQueryData;
-    userData: AssetCategoryQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtCategoryCodes262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetcategory", "ASSET_CATEGORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetcategory", "ASSET_CATEGORY");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -156,9 +152,6 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

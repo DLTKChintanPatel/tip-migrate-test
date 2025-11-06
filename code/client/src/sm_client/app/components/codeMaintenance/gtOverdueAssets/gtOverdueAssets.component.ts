@@ -22,6 +22,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-overdue-assets',
@@ -31,7 +32,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        LocationFindFormComponent,
+        StockRoomFindFormComponent,
+        StockRoomLocFindFormComponent,
+        ToolTypeFindFormComponent,
+        SupplierFindFormComponent,
+        LoginIdFindFormComponent
     ],  })
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];

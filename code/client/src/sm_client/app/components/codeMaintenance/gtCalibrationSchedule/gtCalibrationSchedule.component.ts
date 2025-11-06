@@ -29,6 +29,7 @@ import { GtCalibrationScheduleDTO } from 'src/sm_client/app/common/dataservice/d
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-calibration-schedule',
@@ -38,7 +39,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        AssetNumberFindFormComponent,
+        StockRoomLocFindFormComponent,
+        ProcedureCodeFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        ToolTypeFindFormComponent,
+        AssetStatusFindFormComponent,
+        LoginIdFindFormComponent,
+        WorkCenterFindFormComponent,
+        StockRoomFindFormComponent
     ],  })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];

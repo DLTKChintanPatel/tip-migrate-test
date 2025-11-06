@@ -21,8 +21,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
     currentSelectedRecord: GtToolFamilyResponseDTO;
     originalGridData: (GtToolFamilyResponseDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -38,7 +37,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtToolFamily475';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetfamily", "ASSET_FAMILY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetfamily", "ASSET_FAMILY");
         this.clear();
     }
 
@@ -52,10 +51,6 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -164,10 +159,6 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

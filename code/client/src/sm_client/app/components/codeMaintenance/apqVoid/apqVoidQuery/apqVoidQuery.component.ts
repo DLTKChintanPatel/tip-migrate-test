@@ -1,7 +1,7 @@
 'use strict';
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -23,8 +23,9 @@ import { ChangeDetectorRef } from '@angular/core';
         CommonModule,
         FormsModule,
         TipQaUiComponent
-    ],  })
-  export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -161,7 +162,6 @@ import { ChangeDetectorRef } from '@angular/core';
 
         var self = this;
         this.apqVoidQueryService.runQuery(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);

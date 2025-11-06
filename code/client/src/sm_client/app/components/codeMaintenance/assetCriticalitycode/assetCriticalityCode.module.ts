@@ -23,8 +23,8 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         AssetCriticalityCodeFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        AssetCriticalityCode
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: AssetCriticalityCode removed - now standalone component
     ],
 })
 class AssetCriticalityCodeModule { }

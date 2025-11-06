@@ -45,6 +45,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'char-management-form-view',
@@ -57,7 +58,10 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
         FormsModule,
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
-        DxLoadIndicatorModule
+        DxLoadIndicatorModule,
+        TipAttributeDirectivesModule,
+        RiSpecificCriteriaFormView,
+        SpecificCriteriaFormView
     ]
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {

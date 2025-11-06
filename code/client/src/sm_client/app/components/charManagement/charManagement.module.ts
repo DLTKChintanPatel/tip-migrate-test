@@ -42,8 +42,8 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
         CharManagementFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        CharManagement
+        GenericCodeMaintenanceTabsModule
+        // CharManagement removed - component is now standalone
     ],
 })
 class CharManagementModule { }

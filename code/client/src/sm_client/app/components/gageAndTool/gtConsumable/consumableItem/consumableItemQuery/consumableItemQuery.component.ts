@@ -16,20 +16,24 @@ import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/comm
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'consumable-item-query',
 	templateUrl: './consumableItemQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    CommonModule,
     FormsModule,
+    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceQueryComponent,
     AssetCategoryFindFormComponent,
     ManufacturerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
   ],
-    
+
   })
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableItemQueryService: ConsumableItemQueryService;
@@ -68,7 +72,7 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     }
 
     assetCategoryFindFormClickOK(data) : void {
-        this.domain.userData.category = data[0].caCategory;
+        this.domain.queryData.category = data[0].caCategory;
     }
 
     openManufacturerFindForm() : void {
@@ -76,13 +80,13 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     }
 
     manufacturerFindFormClickOK(data) : void {
-        this.domain.userData.manufacturer = data[0].manufacturer;
+        this.domain.queryData.manufacturer = data[0].manufacturer;
     }
 
     queryData(){
         let params : GtConsumablesListRequestDTO = {
-            ...this.domain.userData,
-            rStatus:      this.domain.userData.active ? "A" : "I",
+            ...this.domain.queryData,
+            rStatus:      this.domain.queryData.active ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
         this.consumableItemQueryService.getConsumableItemList(params).subscribe(data =>{

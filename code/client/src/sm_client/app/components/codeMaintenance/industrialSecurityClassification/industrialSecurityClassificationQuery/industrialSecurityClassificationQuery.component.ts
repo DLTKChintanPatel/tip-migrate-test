@@ -14,11 +14,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'industrial-security-classification-query',
 	templateUrl: './industrialSecurityClassificationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, CapitalizeDirective]
 })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -44,11 +46,11 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "industrialSecClass":     this.domain.userData.industrialSecClass,
-            "industrialSecClassDesc": this.domain.userData.industrialSecClassDesc,
-            "status":                 this.domain.userData.active == true ? "A" : "I",
+            "industrialSecClass":     this.domain.queryData.industrialSecClass,
+            "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
+            "status":                 this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":           this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "queryLbu":               this.domain.queryData.usingChildren
         };
         this.industrialSecurityClassificationQueryService.listIndustrialSecurityClassification(params)
             .subscribe( data => {
