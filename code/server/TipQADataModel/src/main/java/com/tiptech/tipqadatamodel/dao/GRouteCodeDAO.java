@@ -2062,6 +2062,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("rc.PLAN_APPROVAL_STATUS, ");
         sql.append("rc.APPROVAL_MTSN, ");
         sql.append("rc.ATTACH_GRP_APPR, ");
+        sql.append("rc.HOST_MANAGED, ");
         sql.append(" gmp.PART_NUMBER, ");
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");

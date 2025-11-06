@@ -11,6 +11,7 @@ export interface FindFormRouteCodeRequestDTO extends BaseRequestDTO {
     ncNumber?: string;
     routingType?: string;
     routingReleased?: string;
+    hostManaged?: string;
     auditTrailRevision?: number;
     currentBusinessUnitOnly?: boolean;
     planNumber?: number;
