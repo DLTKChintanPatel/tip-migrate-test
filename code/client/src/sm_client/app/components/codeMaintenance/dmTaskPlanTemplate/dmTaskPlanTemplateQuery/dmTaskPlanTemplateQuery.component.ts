@@ -13,24 +13,23 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+
 @Component({
 	selector: 'dm-task-plan-template-query',
 	templateUrl: './dmTaskPlanTemplateQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
@@ -62,13 +61,13 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: GTaskPlanTemplateUpperRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.userData.active ? 'A' : 'I',
-            "templateName": this.domain.userData.templateName,
-            "templateDesc": this.domain.userData.templateDesc,
-            "appliesToDM":  prepareCheckboxParams(this.domain.userData, 'appliesToDM'),
-            "appliesToAPQ": prepareCheckboxParams(this.domain.userData, 'appliesToAPQ'),
-            "appliesToCM":  prepareCheckboxParams(this.domain.userData, 'appliesToCM'),
-            "queryLbu":     this.domain.userData.usingChildren,
+            "rstatus":      this.domain.queryData.active ? 'A' : 'I',
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "appliesToDM":  prepareCheckboxParams(this.domain.queryData, 'appliesToDM'),
+            "appliesToAPQ": prepareCheckboxParams(this.domain.queryData, 'appliesToAPQ'),
+            "appliesToCM":  prepareCheckboxParams(this.domain.queryData, 'appliesToCM'),
+            "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params)
             .subscribe(data => {

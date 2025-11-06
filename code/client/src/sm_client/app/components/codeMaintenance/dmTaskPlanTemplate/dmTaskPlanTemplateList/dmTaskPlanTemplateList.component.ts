@@ -14,13 +14,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTaskPlanTemplateDomain, DmTaskPlanTemplateDomainEventTypes } from '../dmTaskPlanTemplate.domain';
 import { DmTaskPlanTemplateListService } from './dmTaskPlanTemplateList.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'dm-task-plan-template-list',
 	templateUrl: './dmTaskPlanTemplateList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [GenericCodeMaintenanceListComponent]
+})
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;
     domain: DmTaskPlanTemplateDomain;

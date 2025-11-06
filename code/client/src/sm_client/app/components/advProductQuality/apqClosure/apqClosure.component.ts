@@ -2,7 +2,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -30,6 +30,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
     closureComment?: string,
@@ -48,7 +49,8 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         TipAdminUiDrawerComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipValidationTypeInfoComponent
     ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
