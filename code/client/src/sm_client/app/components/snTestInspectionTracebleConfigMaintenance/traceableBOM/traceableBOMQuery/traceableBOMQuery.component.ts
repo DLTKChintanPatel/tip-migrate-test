@@ -115,7 +115,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.navigate([this.convertStateToRoute('app.traceablebom.traceablebomupperlist')]);
+                this.navigate(['/app/traceablebom/traceablebomupperlist']);
                 this.loadTraceableConfiguration();
             }
         });

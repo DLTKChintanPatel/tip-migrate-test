@@ -11,6 +11,8 @@ import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'bin-location-query',
@@ -19,7 +21,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {

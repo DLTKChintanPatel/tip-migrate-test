@@ -14,6 +14,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+
 @Component({
     selector: 'inspection-level-list',
     templateUrl: './inspectionLevelList.html',
@@ -24,7 +25,6 @@ import { Router } from '@angular/router';
         FormsModule
     ]
 })
-
 export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelListService: InspectionLevelListService;
     angularDataService: AngularDataService;

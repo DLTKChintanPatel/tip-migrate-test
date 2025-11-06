@@ -156,7 +156,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.navigate([this.convertStateToRoute('app.masterdata.planningtype.planningtypeformview')]);
+        this.navigate(['/app/masterdata/planningtype/planningtypeformview']);
     }
 
     cancelChanges() {

@@ -183,7 +183,7 @@ export class Project extends ProjectCommonController implements OnInit, OnDestro
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.navigate([this.convertStateToRoute('app.codemaintenance.project.projectquery')]);
+            this.navigate(['/app/codemaintenance/project/projectquery']);
         }
     }
 

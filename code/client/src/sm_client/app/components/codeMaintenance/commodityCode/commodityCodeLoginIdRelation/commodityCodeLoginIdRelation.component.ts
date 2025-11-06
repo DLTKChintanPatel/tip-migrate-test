@@ -21,6 +21,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'commodity-code-login-id-relation',
@@ -30,7 +31,8 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {

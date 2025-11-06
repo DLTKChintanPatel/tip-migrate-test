@@ -10,7 +10,9 @@ import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'appr-reject-query',
@@ -19,8 +21,11 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
+})
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
 
