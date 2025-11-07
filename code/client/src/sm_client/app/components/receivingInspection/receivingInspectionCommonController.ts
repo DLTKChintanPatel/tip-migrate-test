@@ -1699,7 +1699,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
+                this.checkSkipLotAndLoadCriteria();
             }
         }
     }
@@ -1753,7 +1753,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
+                this.checkSkipLotAndLoadCriteria();
             }
         }
     }
@@ -1948,6 +1948,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         this.domain.initiationRecordsSavedLocally = false;
         return this.domain.riInitiationModal.loadComponent().then((element) => {
             element.hideModal();
+        });
+    }
+
+    checkSkipLotAndLoadCriteria(): void {
+        this.checkAndShowSkipLotModal().then((result) => {
+            if (result.action === 'none' || result.action === 'continue') {
+                return this.loadCriteriaBeforeInitiation();
+            }
+        }).catch(() => {
+            console.log("[Initiation] Criteria loading failed");
         });
     }
 }
