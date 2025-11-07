@@ -6,7 +6,6 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CorrectiveActionCodeDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_DATA' | 'DELETE_DATA';
-const AP = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
@@ -18,7 +17,6 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
     saveDataDisable: boolean;
     active: boolean;    
     queryData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
-    userData: {usingChildren: boolean, correctCode: string, correctLongDesc: string, appliesToFracas: boolean, caTrace: boolean, chTrace: boolean, ncTrace: boolean};
     viewOnly: boolean;
     originalGridData: GCaCode [];
     gridSettings: {};
@@ -59,18 +57,8 @@ export class CorrectiveActionCodeDomain extends EventQueueService<CorrectiveActi
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            correctCode: null,
-            correctLongDesc: null,
-            appliesToFracas: null,
-            caTrace: null,
-            chTrace: null,
-            ncTrace: null,
-        };
-        this.userData = {
             usingChildren: false,
             correctCode: null,
             correctLongDesc: null,

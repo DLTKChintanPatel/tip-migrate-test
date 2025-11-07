@@ -2074,49 +2074,11 @@ export const routes: Routes = [
       },
       {
         path: 'contracttolocationrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.component').then(m => m.ContractToLocationRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttolocationrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttolocationrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationQuery/contractToLocationRelationQuery.component').then(m => m.ContractToLocationRelationQuery)
-          },
-          {
-            path: 'contracttolocationrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationList/contractToLocationRelationList.component').then(m => m.ContractToLocationRelationList)
-          },
-          {
-            path: 'contracttolocationrelationlocationcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.component').then(m => m.ContractToLocationRelationLocationCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.routes').then(m => m.ContractToLocationRelationRoutes)
       },
       {
         path: 'contracttoprogramrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.component').then(m => m.ContractToProgramRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttoprogramrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttoprogramrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationQuery/contractToProgramRelationQuery.component').then(m => m.ContractToProgramRelationQuery)
-          },
-          {
-            path: 'contracttoprogramrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationList/contractToProgramRelationList.component').then(m => m.ContractToProgramRelationList)
-          },
-          {
-            path: 'contracttoprogramrelationprogramcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.component').then(m => m.ContractToProgramRelationProgramCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.routes').then(m => m.ContractToProgramRelationRoutes)
       },
       {
         path: 'defectlocationtodefectrelation',

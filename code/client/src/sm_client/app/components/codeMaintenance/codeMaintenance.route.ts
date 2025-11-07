@@ -798,26 +798,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'correctiveactioncode',
-            loadComponent: () => import('./correctiveActionCode/correctiveActionCode.component').then(m => m.CorrectiveActionCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'correctiveactioncodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'correctiveactioncodequery',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeQuery/correctiveActionCodeQuery.component').then(m => m.CorrectiveActionCodeQuery)
-                },
-                {
-                    path: 'correctiveactioncodelist',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeList/correctiveActionCodeList.component').then(m => m.CorrectiveActionCodeList)
-                },
-                {
-                    path: 'correctiveactioncodeformview',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeFormView/correctiveActionCodeFormView.component').then(m => m.CorrectiveActionCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./correctiveActionCode/correctiveActionCode.routes').then(m => m.CorrectiveActionCodeRoutes)
         },
         {
             path: 'intervaltype',
