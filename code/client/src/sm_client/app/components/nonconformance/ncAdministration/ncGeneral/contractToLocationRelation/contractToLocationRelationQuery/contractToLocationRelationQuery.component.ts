@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,6 +18,8 @@ import { ContractFindFormComponent } from 'src/sm_client/app/components/common/f
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'contract-to-location-relation-query',
 	templateUrl: './contractToLocationRelationQuery.html',
@@ -27,9 +29,11 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         ContractFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
     ]
-  })
+})
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
     angularDataService: AngularDataService;
@@ -64,9 +68,9 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract:     this.domain.userData.contract,
+            contract:     this.domain.queryData.contract,
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.userData.usingChildren
+            queryLbu:     this.domain.queryData.usingChildren
         }
 
         this.contractToLocationRelationQueryService.getContractList(params)
@@ -88,6 +92,6 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     }
 
     contractFindFormOkClicked(rows) {
-        this.domain.userData.contract = rows[0].contract;
+        this.domain.queryData.contract = rows[0].contract;
     }
 }
