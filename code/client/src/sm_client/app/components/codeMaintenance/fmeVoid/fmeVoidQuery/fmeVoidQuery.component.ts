@@ -207,11 +207,11 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.fmevoid.' + pageName;
+        let pagePath = '/app/fmevoid/' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params);
         }
     }
 

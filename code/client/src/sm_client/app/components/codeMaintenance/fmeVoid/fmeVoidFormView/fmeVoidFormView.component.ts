@@ -356,11 +356,11 @@ export class FmeVoidFormView extends BaseComponentController {
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.fmevoid.' + pageName;
+        let pagePath = '/app/fmevoid/' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params);
         }
     }
 
