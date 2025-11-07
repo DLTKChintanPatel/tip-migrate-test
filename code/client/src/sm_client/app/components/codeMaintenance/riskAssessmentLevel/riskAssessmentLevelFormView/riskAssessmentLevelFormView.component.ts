@@ -1,7 +1,8 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -19,7 +20,8 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;
     dataSerice: AngularDataService;
@@ -123,7 +125,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params)
             .toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -152,7 +153,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     }
 
     loadData () {
-        // TODO: Fix hlog usage - $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -163,7 +163,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     }
 
     initNew () {
-        // TODO: Fix hlog usage - $log.info("initNew");
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.RStatus = "A";
@@ -224,4 +223,4 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         }
         return true;
     }
-}// Missing CommonModule export
+}

@@ -13,6 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'mdcategory-code-query',
@@ -21,7 +23,9 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {

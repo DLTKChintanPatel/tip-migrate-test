@@ -1,6 +1,6 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { RouterModule, Router } from '@angular/router';
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {ComplaintCodeService} from "./complaintCode.service";
@@ -23,7 +23,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeService: ComplaintCodeService;
     angularDataService: AngularDataService;
@@ -40,7 +39,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
         this.complaintCodeService = complaintCodeService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
     }
 
     ngOnInit(): void {
@@ -103,7 +101,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
         this.complaintCodeService.saveUpdateComplaintCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
@@ -139,7 +136,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
         this.complaintCodeService.saveUpdateComplaintCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
@@ -166,7 +162,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
                     this.complaintCodeService.saveUpdateComplaintCode( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                             if ( data.message ) {
                                 params.complaintRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

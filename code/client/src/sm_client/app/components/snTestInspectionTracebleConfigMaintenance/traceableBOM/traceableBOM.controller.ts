@@ -1,7 +1,8 @@
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { Router } from '@angular/router';
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
@@ -41,7 +42,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
            this.getSnPwAdmin();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.traceablebom")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/traceablebom")) {
             this.domain.clear();
         }
 
