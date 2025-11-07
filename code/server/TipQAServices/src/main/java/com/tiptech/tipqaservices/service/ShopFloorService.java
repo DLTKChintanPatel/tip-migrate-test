@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
 import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
@@ -504,8 +505,8 @@ public class ShopFloorService {
 
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
             // Use unified paginated method that supports both dashboard and regular queries
-            this.updateRouteOperationForPagination(pass, response, req.getShowGroupOp(), qOptions, customer,
-                    req.getLoadOptions(), req.getExportingData(), req.getrStatus(), stepSnSet, 
+            this.updateRouteOperationForPagination(req, pass, response, req.getShowGroupOp(), qOptions, customer,
+                    req.getLoadOptions(), req.getExportingData(), req.getrStatus(), stepSnSet,
                     req.getIsFromDashboard(), req.isShowRouteOperations());
         } else {
             response.setList( pass );
@@ -589,7 +590,7 @@ public class ShopFloorService {
         return response;
     }
 
-    private void updateRouteOperationForPagination (List<SFEWorkOrderDTO> workOrderDTOList, SFEWorkOrderListResponseDTO response,
+    private void updateRouteOperationForPagination (QueryRequestDTO req, List<SFEWorkOrderDTO> workOrderDTOList, SFEWorkOrderListResponseDTO response,
                                                     String showBatchOp, QueryOptionsDTO qOptions, String customer, Map<String,
                                                     String> loadOptions, Boolean exportingData, String rStatus, Set<Long> stepSnSet,
                                                     boolean isFromDashboard, boolean isShowRouteOperations) throws SQLException, IOException, ParseException {
@@ -600,6 +601,30 @@ public class ShopFloorService {
         HashSet<String> workOrderOperationList = new HashSet<>();
         if (!isNull(workOrderDTOList) && workOrderDTOList.size() > 0) {
             logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + workOrderDTOList.size());
+        }
+
+        // Register custom columns from client request before executing pagination query
+        // Client sends customDataFields from previous response, which allows query to use them for sorting/filtering
+        // Exclude calculated fields (elapsedTime, remainingTime) as they don't have database columns
+        if (req.getCustomDataFields() != null && !req.getCustomDataFields().isEmpty()) {
+            for (Map.Entry<String, CustomDataFieldDTO> entry : req.getCustomDataFields().entrySet()) {
+                CustomDataFieldDTO customField = entry.getValue();
+                String elementId = customField.getElementId();
+
+                // Skip calculated fields - they don't need DynamicColumnManager registration
+                if ("elapsedTime".equals(elementId) || "remainingTime".equals(elementId)) {
+                    continue;
+                }
+
+                if (!isNullorEmpty(elementId)) {
+                    String tableAlias = "scds_" + elementId;
+                    DynamicColumnManager.addDynamicColumn(elementId,
+                        Map.of("dbName", tableAlias,
+                               "columnName1", "ELEMENT_VALUE",
+                               "aliasName1", "cd_" + elementId,
+                                "dataType", customField.getDataType()));
+                }
+            }
         }
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -733,9 +758,6 @@ public class ShopFloorService {
         woBatchRecords.addAll(dtoList);
         response.setWorkOrderBatchs(woBatchRecords);
 
-        // Clear DynamicColumnManager for fresh registration with this request's custom data
-        DynamicColumnManager.clear();
-
         Map<String, Boolean> workOrderOperationMap = new HashMap<>();
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
         //Get custom elements
@@ -768,26 +790,18 @@ public class ShopFloorService {
                             customDataField.setDisplayName(element.getDisplayName());
                             customDataField.setDataType(element.getDataType());
                             customDataFields.put(element.getElementId(), customDataField);
-
-                            // Register dynamic column with unique alias
-                            String tableAlias = "scds_" + element.getElementId();
-                            DynamicColumnManager.addDynamicColumn(element.getElementId(),
-                                Map.of("dbName", tableAlias,
-                                       "columnName1", "ELEMENT_VALUE",
-                                       "aliasName1", "CD_" + element.getElementId(),
-                                        "dataType", element.getDataType()));
                         }
                     }
                 }
 
-                // Calculate ELAPSED_TIME and REMAINING_TIME for TIME_DURATION elements
-                if (customDataSegmentsResponse.containsKey("TIME_DURATION")) {
-                    SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                // Calculate elapsedTime and remainingTime for timeDuration elements
+                if (customDataSegmentsResponse.containsKey("timeDuration")) {
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                     Date currentTime = dateUtils.getCurrentUTCDate();
 
-                    OperationCustomElement startTimeElement = customDataSegmentsResponse.get("START_TIME");
-                    OperationCustomElement endTimeElement = customDataSegmentsResponse.get("END_TIME");
-                    OperationCustomElement durationElement = customDataSegmentsResponse.get("DURATION");
+                    OperationCustomElement startTimeElement = customDataSegmentsResponse.get("startTime");
+                    OperationCustomElement endTimeElement = customDataSegmentsResponse.get("endTime");
+                    OperationCustomElement durationElement = customDataSegmentsResponse.get("duration");
 
                     String startTimeValue = startTimeElement != null ? startTimeElement.getElementValue() : null;
                     String endTimeValue = endTimeElement != null ? endTimeElement.getElementValue() : null;
@@ -797,7 +811,7 @@ public class ShopFloorService {
                     boolean hasElapsedTime = false;
 
                     try {
-                        // Calculate ELAPSED_TIME
+                        // Calculate elapsedTime
                         if (!isNullorEmpty(endTimeValue) && !isNullorEmpty(startTimeValue)) {
                             // Both start and end times exist: elapsed = end - start
                             Date startTime = sdf.parse(startTimeValue);
@@ -813,27 +827,27 @@ public class ShopFloorService {
                             hasElapsedTime = true;
                         }
                     } catch (Exception e) {
-                        logger.error("Error calculating elapsed time for TIME_DURATION", e);
+                        logger.error("Error calculating elapsed time for timeDuration", e);
                     }
 
-                    // Add ELAPSED_TIME to customDataSegments
+                    // Add elapsedTime to customDataSegments
                     OperationCustomElement elapsedTimeElement = new OperationCustomElement();
-                    elapsedTimeElement.setElementId("ELAPSED_TIME");
+                    elapsedTimeElement.setElementId("elapsedTime");
                     elapsedTimeElement.setDisplayName("Elapsed Time");
                     elapsedTimeElement.setElementValue(hasElapsedTime ? String.valueOf(elapsedTimeMinutes) : "0");
                     elapsedTimeElement.setDataType("number");
-                    customDataSegmentsResponse.put("ELAPSED_TIME", elapsedTimeElement);
+                    customDataSegmentsResponse.put("elapsedTime", elapsedTimeElement);
 
-                    // Add ELAPSED_TIME to customDataFields if not already present (don't register with DynamicColumnManager)
-                    if (!customDataFields.containsKey("ELAPSED_TIME")) {
+                    // Add elapsedTime to customDataFields if not already present
+                    if (!customDataFields.containsKey("elapsedTime")) {
                         CustomDataFieldDTO elapsedTimeField = new CustomDataFieldDTO();
-                        elapsedTimeField.setElementId("ELAPSED_TIME");
+                        elapsedTimeField.setElementId("elapsedTime");
                         elapsedTimeField.setDisplayName("Elapsed Time");
                         elapsedTimeField.setDataType("number");
-                        customDataFields.put("ELAPSED_TIME", elapsedTimeField);
+                        customDataFields.put("elapsedTime", elapsedTimeField);
                     }
 
-                    // Calculate REMAINING_TIME
+                    // Calculate remainingTime
                     long remainingTimeMinutes = 0;
                     boolean hasRemainingTime = false;
 
@@ -843,25 +857,25 @@ public class ShopFloorService {
                             remainingTimeMinutes = Math.max(durationMinutes - elapsedTimeMinutes, 0);
                             hasRemainingTime = true;
                         } catch (NumberFormatException e) {
-                            logger.error("Error parsing duration value for REMAINING_TIME", e);
+                            logger.error("Error parsing duration value for remainingTime", e);
                         }
                     }
 
-                    // Add REMAINING_TIME to customDataSegments
+                    // Add remainingTime to customDataSegments
                     OperationCustomElement remainingTimeElement = new OperationCustomElement();
-                    remainingTimeElement.setElementId("REMAINING_TIME");
+                    remainingTimeElement.setElementId("remainingTime");
                     remainingTimeElement.setDisplayName("Remaining Time");
                     remainingTimeElement.setElementValue(hasRemainingTime ? String.valueOf(remainingTimeMinutes) : "0");
                     remainingTimeElement.setDataType("number");
-                    customDataSegmentsResponse.put("REMAINING_TIME", remainingTimeElement);
+                    customDataSegmentsResponse.put("remainingTime", remainingTimeElement);
 
-                    // Add REMAINING_TIME to customDataFields if not already present (don't register with DynamicColumnManager)
-                    if (!customDataFields.containsKey("REMAINING_TIME")) {
+                    // Add remainingTime to customDataFields if not already present (don't register with DynamicColumnManager)
+                    if (!customDataFields.containsKey("remainingTime")) {
                         CustomDataFieldDTO remainingTimeField = new CustomDataFieldDTO();
-                        remainingTimeField.setElementId("REMAINING_TIME");
+                        remainingTimeField.setElementId("remainingTime");
                         remainingTimeField.setDisplayName("Remaining Time");
                         remainingTimeField.setDataType("number");
-                        customDataFields.put("REMAINING_TIME", remainingTimeField);
+                        customDataFields.put("remainingTime", remainingTimeField);
                     }
                 }
             }

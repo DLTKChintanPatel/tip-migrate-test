@@ -244,7 +244,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     timeLapseCommencementGridConfig: TipGridConfig<SfeTimeLapseOperationDataRowDTO>;
     timeLapseCompletionGridConfig: TipGridConfig<any>;
     timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO;
-    timeLapseWarningData: any;
     currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
     savedCustomDataCalcElementId: number;
@@ -1203,8 +1202,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     }
                 } else if (!isCompletion && data.showTimeLapseWarning) {
                     this.domain.timeLapsePrevCheck = null;
-                    this.domain.parentScope.timeLapseWarningResponseData = data;
-                    this.domain.parentScope.currentTimeLapseWarneBatchIndex = 0;
+                    this.timeLapseWarningResponseData = data;
+                    this.currentTimeLapseWarneBatchIndex = 0;
                     this.domain.parentScope.isSerialized = this.domain.workOrderSerializable;
                     if (this.domain.parentScope.isSerialized) {
                         this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
@@ -1238,21 +1237,21 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let dateTimeRow: SfeTimeLapseOperationDataRowDTO = firstData.dateTimeRow;
         dateTimeRow.completionDate = frmtDateToDate(firstData.completionDate);
         this.timeLapseCommencementGridData = [ dateTimeRow ];
-        this.timeLapseWarningData = {};
-        this.timeLapseWarningData.currentTime = frmtDateToDate(this.timeLapseWarningResponseData.currentDate);
+        this.domain.timeLapseWarningData = {};
+        this.domain.timeLapseWarningData.currentTime = frmtDateToDate(this.timeLapseWarningResponseData.currentDate);
         this.domain.timeLapseBatchSelectGridData = this.timeLapseWarningResponseData.timeLapseEventsData[0].timeLapseBatchSelectList;
         this.setStatusTimeLapseWarningBatchSelectList(this.timeLapseWarningResponseData.timeLapseEventsData[0].timeLapseOperationDataList, this.domain.timeLapseBatchSelectGridData);
         if (firstData.gridRows && firstData.gridRows.length > 0) {
             this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, this.timeLapseWarningResponseData.timeLapseEventsData[0].attribute);
             if (dateTimeRow.completionDate) {
-                var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+                var elapsedTime = this.getTimeLapseDuration(this.domain.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
                 var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
                 var warnMinuteRow = firstData.gridRows.find(x => x.warnMinutes);
                 if (warnMinuteRow) {
-                    this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+                    this.domain.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
                 }
                 if (maxDurationRow) {
-                    this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+                    this.domain.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
                 }
                 firstData.gridRows.forEach(row => {
                     row.elapsedTime = elapsedTime;
@@ -1290,8 +1289,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         gridConfig.height = 200;
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "elapsedTime") {
-                e.cellElement.classList.add(this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.elapsedTime,
-                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes));
+                const cssClass = this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.elapsedTime,
+                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes);
+                if (cssClass) {
+                    e.cellElement.classList.add(cssClass);
+                }
             }
         };
         return gridConfig;

@@ -1212,7 +1212,7 @@ export class SfeListService {
             },
             {
                 "alignment":          'center',
-                "dataField":          'bacthNumber',
+                "dataField":          'batchNumber',
                 "caption":            lang['BATCH_NUMBER']
             },
             {

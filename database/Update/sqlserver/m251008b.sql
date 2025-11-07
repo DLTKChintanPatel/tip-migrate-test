@@ -125,8 +125,8 @@ BEGIN
                     WHEN scd.DATE_VALUE IS NOT NULL THEN
                         CASE
                             WHEN CAST(scd.DATE_VALUE AS TIME) = '00:00:00.000'
-                            THEN CONVERT(NVARCHAR(50), scd.DATE_VALUE, 101) -- MM/dd/yyyy for date only
-                            ELSE CONVERT(NVARCHAR(50), scd.DATE_VALUE, 101) + ' ' + CONVERT(NVARCHAR(50), scd.DATE_VALUE, 108) -- MM/dd/yyyy HH:mm:ss for datetime
+                            THEN CONVERT(NVARCHAR(50), scd.DATE_VALUE, 23) -- yyyy-MM-dd for date only
+                            ELSE CONVERT(NVARCHAR(50), scd.DATE_VALUE, 120) -- yyyy-MM-dd HH:mm:ss for datetime
                         END
                     ELSE ''
                 END AS FormattedValue,
@@ -259,7 +259,7 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'TIME_DURATION' AS ELEMENT_ID,
+                    'timeDuration' AS ELEMENT_ID,
                     'Time Duration' AS DISPLAY_NAME,
                     fd.LABEL AS ELEMENT_VALUE,
                     'string' AS DATA_TYPE
@@ -273,10 +273,10 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'START_TIME' AS ELEMENT_ID,
+                    'startTime' AS ELEMENT_ID,
                     'Start Time' AS DISPLAY_NAME,
                     CASE
-                        WHEN fd.START_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.START_TIME, 101) + ' ' + CONVERT(NVARCHAR(50), fd.START_TIME, 108)
+                        WHEN fd.START_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.START_TIME, 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
@@ -290,10 +290,10 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'END_TIME' AS ELEMENT_ID,
+                    'endTime' AS ELEMENT_ID,
                     'End Time' AS DISPLAY_NAME,
                     CASE
-                        WHEN fd.END_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.END_TIME, 101) + ' ' + CONVERT(NVARCHAR(50), fd.END_TIME, 108)
+                        WHEN fd.END_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.END_TIME, 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
@@ -307,7 +307,7 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'DURATION' AS ELEMENT_ID,
+                    'duration' AS ELEMENT_ID,
                     'Duration' AS DISPLAY_NAME,
                     ISNULL(JSON_VALUE(fd.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
                     'number' AS DATA_TYPE
@@ -348,14 +348,12 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'TIME_LAPSE_WARNING' AS ELEMENT_ID,
+                    'timeLapseWarning' AS ELEMENT_ID,
                     'Time Lapse Warning' AS DISPLAY_NAME,
                     CASE
                         WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.warnMinutes IS NOT NULL THEN
                             CONVERT(NVARCHAR(50), DATEADD(MINUTE, TRY_CAST(jt.warnMinutes AS INT),
-                                tlcd.COMPLETION_DATE), 101) + ' ' +
-                            CONVERT(NVARCHAR(50), DATEADD(MINUTE, TRY_CAST(jt.warnMinutes AS INT),
-                                tlcd.COMPLETION_DATE), 108)
+                                CONVERT(DATETIME2, tlcd.COMPLETION_DATE, 120)), 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
@@ -383,14 +381,12 @@ BEGIN
                     fd.BUSINESS_UNIT,
                     fd.SNSN,
                     fd.BATCH_NUMBER,
-                    'TIME_LAPSE_EXPIRATION_DATE' AS ELEMENT_ID,
+                    'timeLapseExpirationDate' AS ELEMENT_ID,
                     'Time Lapse Expiration Date' AS DISPLAY_NAME,
                     CASE
                         WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.maxDuration IS NOT NULL THEN
                             CONVERT(NVARCHAR(50), DATEADD(MINUTE, TRY_CAST(jt.maxDuration AS INT),
-                                tlcd.COMPLETION_DATE), 101) + ' ' +
-                            CONVERT(NVARCHAR(50), DATEADD(MINUTE, TRY_CAST(jt.maxDuration AS INT),
-                                tlcd.COMPLETION_DATE), 108)
+                                CONVERT(DATETIME2, tlcd.COMPLETION_DATE, 120)), 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE

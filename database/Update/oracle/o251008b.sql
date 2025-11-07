@@ -124,8 +124,8 @@ BEGIN
               WHEN scd.DATE_VALUE IS NOT NULL THEN
                 CASE
                   WHEN TO_CHAR(scd.DATE_VALUE, 'HH24:MI:SS') = '00:00:00'
-                  THEN TO_CHAR(scd.DATE_VALUE, 'MM/DD/YYYY')
-                  ELSE TO_CHAR(scd.DATE_VALUE, 'MM/DD/YYYY HH24:MI:SS')
+                  THEN TO_CHAR(scd.DATE_VALUE, 'YYYY-MM-DD')
+                  ELSE TO_CHAR(scd.DATE_VALUE, 'YYYY-MM-DD HH24:MI:SS')
                 END
               ELSE ''
             END AS FormattedValue,
@@ -261,7 +261,7 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'TIME_DURATION' AS ELEMENT_ID,
+              'timeDuration' AS ELEMENT_ID,
               'Time Duration' AS DISPLAY_NAME,
               fd.LABEL AS ELEMENT_VALUE,
               'string' AS DATA_TYPE
@@ -275,10 +275,10 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'START_TIME' AS ELEMENT_ID,
+              'startTime' AS ELEMENT_ID,
               'Start Time' AS DISPLAY_NAME,
               CASE
-                WHEN fd.START_TIME IS NOT NULL THEN TO_CHAR(fd.START_TIME, 'MM/DD/YYYY HH24:MI:SS')
+                WHEN fd.START_TIME IS NOT NULL THEN TO_CHAR(fd.START_TIME, 'YYYY-MM-DD HH24:MI:SS')
                 ELSE ''
               END AS ELEMENT_VALUE,
               'datetime' AS DATA_TYPE
@@ -292,10 +292,10 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'END_TIME' AS ELEMENT_ID,
+              'endTime' AS ELEMENT_ID,
               'End Time' AS DISPLAY_NAME,
               CASE
-                WHEN fd.END_TIME IS NOT NULL THEN TO_CHAR(fd.END_TIME, 'MM/DD/YYYY HH24:MI:SS')
+                WHEN fd.END_TIME IS NOT NULL THEN TO_CHAR(fd.END_TIME, 'YYYY-MM-DD HH24:MI:SS')
                 ELSE ''
               END AS ELEMENT_VALUE,
               'datetime' AS DATA_TYPE
@@ -309,7 +309,7 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'DURATION' AS ELEMENT_ID,
+              'duration' AS ELEMENT_ID,
               'Duration' AS DISPLAY_NAME,
               NVL(JSON_VALUE(fd.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
               'number' AS DATA_TYPE
@@ -350,11 +350,11 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'TIME_LAPSE_WARNING' AS ELEMENT_ID,
+              'timeLapseWarning' AS ELEMENT_ID,
               'Time Lapse Warning' AS DISPLAY_NAME,
               CASE
                 WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.warnMinutes IS NOT NULL THEN
-                  TO_CHAR(TO_DATE(tlcd.COMPLETION_DATE, 'MM/DD/YYYY HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.warnMinutes), 'MINUTE'), 'MM/DD/YYYY HH24:MI:SS')
+                  TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.warnMinutes), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
                 ELSE ''
               END AS ELEMENT_VALUE,
               'datetime' AS DATA_TYPE
@@ -385,11 +385,11 @@ BEGIN
               fd.BUSINESS_UNIT,
               fd.SNSN,
               fd.BATCH_NUMBER,
-              'TIME_LAPSE_EXPIRATION_DATE' AS ELEMENT_ID,
+              'timeLapseExpirationDate' AS ELEMENT_ID,
               'Time Lapse Expiration Date' AS DISPLAY_NAME,
               CASE
                 WHEN tlcd.COMPLETION_DATE IS NOT NULL AND jt.maxDuration IS NOT NULL THEN
-                  TO_CHAR(TO_DATE(tlcd.COMPLETION_DATE, 'MM/DD/YYYY HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.maxDuration), 'MINUTE'), 'MM/DD/YYYY HH24:MI:SS')
+                  TO_CHAR(TO_TIMESTAMP(tlcd.COMPLETION_DATE, 'YYYY-MM-DD HH24:MI:SS') + NUMTODSINTERVAL(TO_NUMBER(jt.maxDuration), 'MINUTE'), 'YYYY-MM-DD HH24:MI:SS')
                 ELSE ''
               END AS ELEMENT_VALUE,
               'datetime' AS DATA_TYPE

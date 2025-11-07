@@ -4127,7 +4127,7 @@ public class WorkOrderService {
         record1.setBusinessUnit(opStep.getBusinessUnit());
         record1.setSnsn(opStep.getStepSn());
         record1.setBatchNumber(null);
-        record1.setElementId("TIME_DURATION");
+        record1.setElementId("timeDuration");
         record1.setDisplayName("Time Duration");
         record1.setElementValue(element.getLabel());
         record1.setDataType("string");
@@ -4138,7 +4138,7 @@ public class WorkOrderService {
         record2.setBusinessUnit(opStep.getBusinessUnit());
         record2.setSnsn(opStep.getStepSn());
         record2.setBatchNumber(null);
-        record2.setElementId("START_TIME");
+        record2.setElementId("startTime");
         record2.setDisplayName("Start Time");
         record2.setElementValue("");
         record2.setDataType("datetime");
@@ -4149,7 +4149,7 @@ public class WorkOrderService {
         record3.setBusinessUnit(opStep.getBusinessUnit());
         record3.setSnsn(opStep.getStepSn());
         record3.setBatchNumber(null);
-        record3.setElementId("END_TIME");
+        record3.setElementId("endTime");
         record3.setDisplayName("End Time");
         record3.setElementValue("");
         record3.setDataType("datetime");
@@ -4199,7 +4199,7 @@ public class WorkOrderService {
         record1.setBusinessUnit(opStep.getBusinessUnit());
         record1.setSnsn(opStep.getStepSn());
         record1.setBatchNumber(null);
-        record1.setElementId("TIME_LAPSE_WARNING");
+        record1.setElementId("timeLapseWarning");
         record1.setDisplayName("Time Lapse Warning");
         record1.setElementValue("");
         record1.setDataType("string");
@@ -4210,7 +4210,7 @@ public class WorkOrderService {
         record2.setBusinessUnit(opStep.getBusinessUnit());
         record2.setSnsn(opStep.getStepSn());
         record2.setBatchNumber(null);
-        record2.setElementId("TIME_LAPSE_EXPIRATION_DATE");
+        record2.setElementId("timeLapseExpirationDate");
         record2.setDisplayName("Time Lapse Expiration Date");
         record2.setElementValue("");
         record2.setDataType("datetime");
