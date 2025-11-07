@@ -1,6 +1,6 @@
 import { Routes } from "@angular/router";
 
-export const RiskAssesmentLevelRoute: Routes = [{
+export const RiskAssessmentLevelRoute: Routes = [{
     path: '',
     loadComponent: () => import("./riskAssessmentLevel.component").then(m => m.RiskAssessmentLevel),
     children: [
