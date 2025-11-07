@@ -6,7 +6,6 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type RiskAssessmentLevelDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_RECORD' | 'DELETE_RECORD';
-const AP = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
@@ -18,7 +17,6 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
-    userData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
     viewOnly: boolean;
     originalGridData: GRiskAssessmentLevel [];
     gridSettings: {};
@@ -50,11 +48,6 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
         };
-        this.userData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
-        };
     }
 
     createRecord() {
@@ -75,18 +68,8 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
-        this.queryData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
-        };
-        this.userData = {
-            usingChildren: false,
-            riskAssessmentLevel: null,
-            riskAssessmentDescription: null,
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

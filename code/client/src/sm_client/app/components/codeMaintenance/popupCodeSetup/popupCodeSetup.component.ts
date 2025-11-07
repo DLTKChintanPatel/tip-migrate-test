@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -29,23 +28,23 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 
 @Component({
     selector: 'popup-code-setup',
     templateUrl: './popupCodeSetup.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    DxTextBoxModule,
-    LoginIdFindFormComponent
-  ]
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTreeListModule,
+        LoginIdFindFormModule,
+        DxTextBoxModule
+    ]
 })
-
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-
     angularDataService: AngularDataService;
     domain: PopupCodeSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -91,7 +90,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = popupCodeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_GENERIC_NAME;
         this.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.POPUP_CODE_SETUP_GRID_CONTAINER;
@@ -153,7 +151,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         };
         let superOnContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.newPopupCode == false) {
@@ -196,7 +193,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             }
         };
         treeListConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.popupCodeSetupGridData.indexOf(e.data);
             if (this.popupCodeSetupDataEdited == true && index != this.selectedPopupCodeIndex) {
                 e.cancel = true;
@@ -211,25 +207,21 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         };
         treeListConfig.onEditorPreparing = (e) => {
             let self = this;
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "codeId") {
                 e.editorOptions.onValueChanged = function (args) {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.codeId = args.value ? args.value : "";
                     self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = this.currentSelectedPopupCode.codeLength;
             } else if (e.dataField == "codeDesc") {
                 e.editorOptions.onValueChanged = function (args) {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.codeDesc = args.value ? args.value : "";
                     self.popupCodeSetupDataEdited = true;
                 };
                 e.editorOptions.maxLength = this.currentSelectedPopupCode.descLength;
             } else if (e.dataField == "loginid") {
                 e.editorOptions.onValueChanged = function (args) {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.loginid = args.value ? args.value : "";
                     self.popupCodeSetupDataEdited = true;
                 };
@@ -246,7 +238,6 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         this.popupCodeSetupService.getPopupCodeSetupData(params)
             .subscribe(data => {
                 let response: PopupSetupResponseDTO = data;
-                // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -549,5 +540,4 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
-
-}// Missing CommonModule export
+}

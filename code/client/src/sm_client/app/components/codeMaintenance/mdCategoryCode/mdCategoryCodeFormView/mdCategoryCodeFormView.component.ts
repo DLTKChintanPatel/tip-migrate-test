@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -14,6 +14,8 @@ import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'md-category-code-form-view',
@@ -21,8 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
     angularDataService: AngularDataService;

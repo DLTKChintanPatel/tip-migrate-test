@@ -45,7 +45,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmAdjustLevel953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.sampleadjust", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/sampleadjust");
         this.clear();
     }
 

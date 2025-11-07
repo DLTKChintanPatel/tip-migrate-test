@@ -1,10 +1,7 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import { ManufacturerDomain } from './manufacturer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
@@ -19,11 +16,11 @@ export class ManufacturerCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/manufacturer/manufacturerlist']);
+        this.navigate(['/app/codemaintenance/manufacturer/manufacturerlist']);
     }
 
     navToFormView() {
-        this.router.navigate(['/app/codemaintenance/manufacturer/manufacturerformview']);
+        this.navigate(['/app/codemaintenance/manufacturer/manufacturerformview']);
     }
 
     recordIsEdited() {

@@ -1,11 +1,7 @@
 import { Router } from '@angular/router';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {ComplaintCodeDomain} from './complaintCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -16,7 +12,6 @@ export class ComplaintCodeCommonController extends BaseComponentController {
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
         super(name, angularDataService, navigationService, complaintCodeDomain, tipSharedService, router);
         this.domain = complaintCodeDomain;
-        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -31,14 +26,14 @@ export class ComplaintCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodelist']);
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodequery']);
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/complaintcode/complaintcodeformview']);
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodeformview']);
     }
 }

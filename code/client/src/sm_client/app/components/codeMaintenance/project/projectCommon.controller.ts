@@ -1,13 +1,9 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {ProjectDomain} from './Project.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class ProjectCommonController extends BaseComponentController {
@@ -23,7 +19,7 @@ export class ProjectCommonController extends BaseComponentController {
     }
     createNewProject() {
         this.domain.newRecord = true;
-        this.router.navigate(['/app/codemaintenance/project/projectformview']);
+        this.navigate(['/app/codemaintenance/project/projectformview']);
         this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
     }
     setRecord(record) {
