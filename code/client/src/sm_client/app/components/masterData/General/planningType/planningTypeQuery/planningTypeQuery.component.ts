@@ -1,19 +1,14 @@
 'use strict';
 import { Router } from '@angular/router';
-import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
 import { PlanningTypeQueryService } from './planningTypeQuery.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
-
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from '../planningType.domain';
-import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 @Component({
 	selector: 'planning-type-query',
@@ -23,8 +18,8 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ],  })
-
+    ]
+})
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeQueryService: PlanningTypeQueryService;
 
@@ -33,7 +28,7 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(planningTypeQueryService: PlanningTypeQueryService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService, router);
         this.planningTypeQueryService = planningTypeQueryService;
         this.angularDataService = tipSharedService.angularDataService;

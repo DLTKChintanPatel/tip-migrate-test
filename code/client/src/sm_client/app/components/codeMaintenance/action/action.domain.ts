@@ -22,7 +22,6 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     originalGridData: (GActionCodes) [];
     newRecord: boolean;
     queryData: ActionQueryData;
-    userData: ActionQueryData; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmAction953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.action", "ACTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/action", "ACTION");
         this.clear();
     }
 
@@ -48,12 +47,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
-            active: true
-        };
-        this.userData = {
-            active: true
-        };
+        this.clearQueryData()
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -159,9 +153,6 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

@@ -23,7 +23,6 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     originalGridData: (GSampleLevelsDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -31,19 +30,17 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    customTabSettings: CustomTabInfoListSettings;
     loadData: boolean = true;
 
     constructor () {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmInspectionLevel953';
-        this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.codemaintenance.inspectionlevel", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/codemaintenance/inspectionlevel", this.customTabSettings());
         this.clear();
     }
 
-    setCustomTabSettings() {
+    customTabSettings(): CustomTabInfoListSettings {
         return [
             {
                 "name": CODE_MAINTENANCE_TABS.LIST,
@@ -175,10 +172,6 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

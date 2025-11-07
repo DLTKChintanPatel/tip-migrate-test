@@ -80,7 +80,6 @@ import { ProcessToCommonRelationModule } from "./processToCommonRelation/process
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
 import { IpCommonCriteriaModule } from "./codeMaintenance/ipCommonCriteria/ipCommonCriteria.module";
-import { IpDefaultCriteriaModule } from "./ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.module";
 import { IpGlobalParamsModule } from "./ipInspectAdministration/ipGlobalParams/ipGlobalParams.module";
 import {IpSkipLotModule} from "./ipInspectAdministration/ipSkipLot/ipSkipLot.module";
 import { ProcedureToCommonRelationModule } from "./codeMaintenance/procedureToCommonRelation/procedureToCommonRelation.module";
@@ -93,7 +92,6 @@ import {InternalCustSerialNumRelModule} from "./serializedTestInspection/snProce
 import { RiMasterRelationModule } from "./riAdministration/riMasterRelation/riMasterRelation.module";
 import { TmSkillLevelModule } from "./trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.module";
 import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module";
-import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
 
@@ -141,7 +139,6 @@ import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/d
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
-import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
 import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
 import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
@@ -249,7 +246,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     SupplierManagementModule,
     CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
-    IpDefaultCriteriaModule,
     IpGlobalParamsModule,
     WorkordertravellerModule,
     IpSkipLotModule,
@@ -263,7 +259,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     InternalCustSerialNumRelModule,
     RiMasterRelationModule,
     TraceableBOMModule,
-    IpMasterRelationModule,
     StatisticalProcessControlModule,
     IPpartGroupToCommonRelationModule,
     TmSkillLevelModule,
@@ -306,7 +301,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     DmHeaderPageModule,
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
-    IpMainModule,
     ViewDpmResultsModule,
     TraceableElementTransactionsModule,
     RiFaiModule,

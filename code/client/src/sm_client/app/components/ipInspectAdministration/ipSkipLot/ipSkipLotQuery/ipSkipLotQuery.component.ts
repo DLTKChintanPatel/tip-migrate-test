@@ -27,8 +27,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxCheckBoxModule,        FormsModule
-    ],    
+        DxCheckBoxModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        PartGroupFindFormComponent
+    ],
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
@@ -71,7 +75,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     clearQuery() {
         this.domain.active = true;
-        this.domain.userData = {};
+        this.domain.queryData = {};
     }
 
     querySkipLotList() {
@@ -85,15 +89,15 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
         numFields.forEach(fieldName => {
-            params[fieldName] = this.domain.userData[fieldName];
+            params[fieldName] = this.domain.queryData[fieldName];
         });
 
         dateFields.forEach(fieldName => {
-            params[fieldName] = dateToFrmtDate(this.domain.userData[fieldName]);
+            params[fieldName] = dateToFrmtDate(this.domain.queryData[fieldName]);
         });
 
         upperCaseFields.forEach(fieldName => {
-            params[fieldName] = isNullOrEmpty(this.domain.userData[fieldName]) ? null : this.domain.userData[fieldName].toUpperCase();
+            params[fieldName] = isNullOrEmpty(this.domain.queryData[fieldName]) ? null : this.domain.queryData[fieldName].toUpperCase();
         });
 
         if (params.partNumber) {
@@ -128,7 +132,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
-            this.domain.userData.partNumber = rowData[0].partNumber;
+            this.domain.queryData.partNumber = rowData[0].partNumber;
         }
     }
 
@@ -144,7 +148,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     selectOperationFind(selectRow: OperationFindFormEvent) {
         if (selectRow && selectRow.length > 0) {
-            this.domain.userData.operationCode = selectRow[0].operationCode;
+            this.domain.queryData.operationCode = selectRow[0].operationCode;
         }
     }
 
@@ -156,17 +160,17 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     partGroupFindFormGridClickOK(selectedRow: PartGroupFindFormEvent) {
         if (selectedRow && selectedRow[0].partGroup) {
-            this.domain.userData.partGroup = selectedRow[0].partGroup;
+            this.domain.queryData.partGroup = selectedRow[0].partGroup;
         }
     }
 
     clearPartGroup() {
-        this.domain.userData.partGroup = "";
+        this.domain.queryData.partGroup = "";
     }
 
     partGroupChanged() {
-        this.domain.userData.partNumber = "";
-        this.domain.userData.operationCode = "";
-        this.domain.userData.partRevision = "";
+        this.domain.queryData.partNumber = "";
+        this.domain.queryData.operationCode = "";
+        this.domain.queryData.partRevision = "";
     }
 }
