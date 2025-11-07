@@ -291,7 +291,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	ngOnInit(): void {
 		super.onInit();
 
-		this.stateParams = this.route.snapshot.queryParams;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.router.url;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
 		this.domain.stateToReturnFromParent = this.domain.stateToReturnFromParent ? this.domain.stateToReturnFromParent : this.stateParams.stateToReturnFromParent;
@@ -494,7 +494,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			super.updateDomainData(this.stateParams.caParams);
 			this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);
 			this.domain.isCAFromAM = true;
-		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
+		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/statisticalprocesscontrol') && this.stateParams.caParams) {
 			this.domain.setCaReturnState(this.stateParams.caReturnState);
 			super.updateDomainData(this.stateParams.caParams);
 		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance') && this.stateParams.caParams) {
