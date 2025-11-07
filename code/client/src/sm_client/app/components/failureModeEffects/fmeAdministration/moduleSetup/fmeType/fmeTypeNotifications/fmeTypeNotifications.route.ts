@@ -21,7 +21,7 @@ export const FmeTypeNotificationsRoutes: Routes = [
         loadComponent: () => import('./fmeNotification/fmeNotification.component').then(m => m.FmeNotificationComponent)
       },
       {
-        path: 'fmeescalation',
+        path: 'fmetypeescalation',
         loadComponent: () => import('./fmeEscalation/fmeEscalation.component').then(m => m.FmeEscalationComponent)
       }
     ]

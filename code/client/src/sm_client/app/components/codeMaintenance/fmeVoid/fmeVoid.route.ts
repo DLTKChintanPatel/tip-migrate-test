@@ -21,7 +21,7 @@ export const FmeVoidRoutes: Routes = [
         loadComponent: () => import('./fmeVoidList/fmeVoidList.component').then(m => m.FmeVoidList)
       },
       {
-        path: 'fmevoidformview',
+        path: 'fmevoidform',
         loadComponent: () => import('./fmeVoidFormView/fmeVoidFormView.component').then(m => m.FmeVoidFormView)
       },
       {
