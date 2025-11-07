@@ -1,6 +1,7 @@
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { Router } from '@angular/router';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -23,6 +24,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'ip-default-criteria',
@@ -35,7 +37,8 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         DxCheckBoxModule,
         FormsModule,
         TipTwoPaneFormComponent,
-        DefectLocationFindFormComponent
+        DefectLocationFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {

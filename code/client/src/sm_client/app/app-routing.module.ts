@@ -3415,110 +3415,27 @@ export const routes: Routes = [
       },
       {
         path: 'ipglobalparams',
-        loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParams.component').then(m => m.IpGlobalParams),
-        children: [
-          {
-            path: '',
-            redirectTo: 'ipglobalparamshistory',
-            pathMatch: 'full'
-          },
-          {
-            path: 'ipglobalparamshistory',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsHistory/ipGlobalParamsHistory.component').then(m => m.IpGlobalParamsHistory)
-          },
-          {
-            path: 'ipglobalparamsactivation',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsActivation/ipGlobalParamsActivation.component').then(m => m.IpGlobalParamsActivation)
-          },
-          {
-            path: 'ipglobalparamsautosampling',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsAutoSampling/ipGlobalParamsAutoSampling.component').then(m => m.IpGlobalParamsAutoSampling)
-          },
-          {
-            path: 'ipglobalparamsvalidation',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsValidation/ipGlobalParamsValidation.component').then(m => m.IpGlobalParamsValidation)
-          },
-          {
-            path: 'ipglobalparamscriteria',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsCriteria/ipGlobalParamsCriteria.component').then(m => m.IpGlobalParamsCriteria)
-          },
-          {
-            path: 'ipglobalparamsdefault',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsDefault/ipGlobalParamsDefault.component').then(m => m.IpGlobalParamsDefault)
-          },
-          {
-            path: 'ipglobalparamscomments',
-            loadComponent: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParamsComments/ipGlobalParamsComments.component').then(m => m.IpGlobalParamsComments)
-          }
-        ]
-
+        loadChildren: () => import('./components/ipInspectAdministration/ipGlobalParams/ipGlobalParams.route').then(m => m.ipGlobalParamsRoute)
+      },
+      {
+        path: 'ipdefaultcriteria',
+        loadChildren: () => import('./components/ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.route').then(m => m.ipDefaultCriteriaRoute)
+      },
+      {
+        path: 'ipmasterrelation',
+        loadChildren: () => import('./components/ipInspectAdministration/ipMasterRelation/ipMasterRelation.route').then(m => m.ipMasterRelationRoute)
       },
       {
         path: 'iptypeparams',
-        loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParams.component').then(m => m.IpTypeParams),
-        children: [
-          {
-            path: '',
-            redirectTo: 'iptypeparamslist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'iptypeparamslist',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsList/ipTypeParamsList.component').then(m => m.IpTypeParamsList)
-          },
-          {
-            path: 'iptypeparamsactivation',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsActivation/ipTypeParamsActivation.component').then(m => m.IpTypeParamsActivation)
-          },
-          {
-            path: 'iptypeparamscriteria',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsCriteria/ipTypeParamsCriteria.component').then(m => m.IpTypeParamsCriteria)
-          },
-          {
-            path: 'iptypeparamsdefault',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsDefault/ipTypeParamsDefault.component').then(m => m.IpTypeParamsDefault)
-          },
-          {
-            path: 'iptypeparamsintegration',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsIntegration/ipTypeParamsIntegration.component').then(m => m.IpTypeParamsIntegration)
-          },
-          {
-            path: 'iptypeparamsvalidation',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsValidation/ipTypeParamsValidation.component').then(m => m.IpTypeParamsValidation)
-          },
-          {
-            path: 'iptypeparamsreportsetup',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsReportSetup/ipTypeParamsReportSetup.component').then(m => m.IpTypeParamsReportSetup)
-          },
-          {
-            path: 'iptypeparamsuiconfig',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsUiConfig/ipTypeParamsUiConfig.component').then(m => m.IpTypeParamsUiConfig),
-            children: [
-              {
-                path: '',
-                redirectTo: 'ipinspectidentuiconfigidentification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'ipinspectidentuiconfigidentification',
-                loadComponent: () => import('./components/ipInspect/ipInspectIdent/ipInspectIdent.component').then(m => m.IpInspectIdent)
-              },
-              {
-                path: 'ipinspectcreateuiuiconfigcreate',
-                loadComponent: () => import('./components/ipInspect/ipInspectCreateUi/ipInspectCreateUi.component').then(m => m.IpInspectCreateUi)
-              }
-            ]
-          },
-          {
-            path: 'iptypeparamscomments',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsComments/ipTypeParamsComments.component').then(m => m.IpTypeParamsComments)
-          },
-          {
-            path: 'iptypeparamscodeusage',
-            loadComponent: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParamsCodeUsage/ipTypeParamsCodeUsage.component').then(m => m.IpTypeParamsCodeUsage)
-          }
-        ]
-
+        loadChildren: () => import('./components/ipInspectAdministration/ipTypeParams/ipTypeParams.route').then(m => m.ipTypeParamsRoute)
+      },
+      {
+        path: 'ipskiplot',
+        loadChildren: () => import('./components/ipInspectAdministration/ipSkipLot/ipSkipLot.route').then(m => m.ipSkipLotRoute)
+      },
+      {
+        path: 'ipmain',
+        loadChildren: () => import('./components/ipInspectAdministration/ipMain/ipMain.route').then(m => m.ipMainRoute)
       },
       {
         path: 'ipcommoncriteria',

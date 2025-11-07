@@ -2,7 +2,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import * as lodash from 'lodash';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
@@ -22,6 +23,7 @@ import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_cli
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { FirstPassYieldService } from './firstPassYield.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,
@@ -45,7 +47,8 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
         PartGroupFindFormComponent,
         LocationFindFormComponent,
         ProjectFindFormComponent,
-        ProgramFindFormComponent
+        ProgramFindFormComponent,
+        TipAttributeDirectivesModule
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

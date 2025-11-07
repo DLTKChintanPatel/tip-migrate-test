@@ -37,8 +37,11 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        PartGroupFindFormComponent
+    ],
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService;

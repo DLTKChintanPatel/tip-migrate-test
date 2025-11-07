@@ -1,6 +1,9 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
+import { Router } from '@angular/router';
+import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainListService } from "./ipMainList.service";
@@ -17,8 +20,13 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-main-list',
     templateUrl: './ipMainList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
-    
+    imports: [
+        CommonModule,
+        FormsModule,
+        QueryBuilderComponent,
+        DxCheckBoxModule,
+        GridComponent
+    ],
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;

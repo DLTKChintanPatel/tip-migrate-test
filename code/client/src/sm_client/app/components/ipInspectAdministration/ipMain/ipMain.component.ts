@@ -6,6 +6,11 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";
 import { IpMainCommonController } from "./ipMainCommon.controller";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
+import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
+import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'ip-main',
@@ -14,8 +19,13 @@ import { IpMainCommonController } from "./ipMainCommon.controller";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class IpMainComponent extends IpMainCommonController implements OnInit, OnDestroy {
 
