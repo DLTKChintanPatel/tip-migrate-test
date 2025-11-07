@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'manufacturer-query',
@@ -118,7 +119,9 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
         this.countryCodeFindFormComponent.showFindForm();
     }
 
-    countryCodeGridClickOK(data: GCountryCode[]) {
-        this.domain.queryData.country = data[0].countryCode;
+    countryCodeGridClickOK(data?: GCountryCode[]) {
+        if(!listNullOrEmpty(data)) {
+            this.domain.queryData.country = data[0].countryCode;
+        }
     }
 }

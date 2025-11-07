@@ -702,7 +702,7 @@ export const routes: Routes = [
       },
       {
         path: 'mdriskassessmentlevel',
-        loadChildren: () => import("./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevel.route").then(m => m.RiskAssesmentLevelRoute)
+        loadChildren: () => import("./components/codeMaintenance/riskAssessmentLevel/riskAssessmentLevel.route").then(m => m.RiskAssessmentLevelRoute)
       },
       {
         path: 'traceablebom',
