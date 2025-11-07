@@ -11,7 +11,6 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
@@ -19,10 +18,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	templateUrl: './potentialAreasOfImpactQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        FormsModule,
         GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent]
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class PotentialAreasOfImpactQuery extends BaseComponentController {
     potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
