@@ -437,7 +437,7 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("FROM " + finalResultCte + " " + aliasName);
             
             // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
-            if (paginationUtilDAO.isMSSQLDatabase()) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 assertThat(result).contains("FROM " + finalResultCte + " " + aliasName + " WITH (NOLOCK)");
             } else {
                 // Oracle database - should not contain WITH (NOLOCK)
@@ -460,7 +460,7 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             assertThat(result).contains("FROM " + finalResultCte + " null");
             
             // Database-specific assertions - either WITH (NOLOCK) for MSSQL or just newline for Oracle
-            if (paginationUtilDAO.isMSSQLDatabase()) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 assertThat(result).contains("FROM " + finalResultCte + " null WITH (NOLOCK)");
             } else {
                 // Oracle database - should not contain WITH (NOLOCK)
