@@ -2910,6 +2910,9 @@ public class ReceivingInspectionService {
         if (StringUtils.isNotEmpty(req.getWdsProject()) || req.isOverwriteRiData()) {
             riRecord.setWdsProject(req.getWdsProject());
         }
+        if (StringUtils.isNotEmpty(req.getPartGroup())) {
+            riRecord.setPartGroup(req.getPartGroup());
+        }
         if (StringUtils.isNotEmpty(req.getReinspect())) {
             String reinspect = req.getReinspect().toUpperCase();
             if (reinspect.length() > 1) {

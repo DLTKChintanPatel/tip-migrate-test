@@ -2097,8 +2097,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     updateIdentificationTabFieldsAndHideModal(): void {
-        const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
-            "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
+        const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location",
+            "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete", "partGroup"];
         keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
         this.hideRiInitiationModal();
     }
