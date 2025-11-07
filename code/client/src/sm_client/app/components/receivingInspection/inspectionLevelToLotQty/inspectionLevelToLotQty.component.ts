@@ -1,5 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -10,11 +9,17 @@ import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, FormsModule]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+    ]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{
@@ -49,7 +54,6 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
-            // TODO: Fix hlog usage - $log.info("InspectionLevelToLotQty tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (lodash.isUndefined(doLogout) ) {
@@ -67,4 +71,4 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}

@@ -18,6 +18,8 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'sample-adjust-form-view',
@@ -28,8 +30,10 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule
-  ]
+    CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustFormViewService: SampleAdjustFormViewService;
@@ -69,7 +73,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
             };
             let self = this;
             this.sampleAdjustFormViewService.getSampleAdjustSetup(params).subscribe( data => {
-                // TODO: Fix hlog usage - $log.info("getSampleAdjustSetup: ", data);
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -211,7 +214,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         let self = this;
         self.record.autoLevel = lodash.toUpper(self.record.autoLevel);
         self.sampleAdjustFormViewService.saveSampleAdjustDetail(self.record).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info("saveSampleAdjustDetail: ", data);
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $('#autoLevel').focus();

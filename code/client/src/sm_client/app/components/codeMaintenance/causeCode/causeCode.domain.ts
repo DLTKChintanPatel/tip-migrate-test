@@ -22,12 +22,7 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
         usingChildren : boolean;
         preventClosureIfUsed: string;
         [key: string]: any;
-    }
-    userData: {
-        usingChildren : boolean;
-        preventClosureIfUsed: string;
-        [key: string]: any;
-    }
+    };
     recordEdited : boolean;
     newRecord : boolean;
     saveDataDisable : boolean;
@@ -57,10 +52,6 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
     clear() {
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            preventClosureIfUsed: ""
-        };
-        this.userData = {
             usingChildren: false,
             preventClosureIfUsed: ""
         };

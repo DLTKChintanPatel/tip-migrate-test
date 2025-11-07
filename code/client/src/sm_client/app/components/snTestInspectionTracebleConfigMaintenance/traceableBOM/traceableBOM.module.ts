@@ -19,7 +19,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 // MIGRATION: State import disabled
 import { TraceableBOMLowerRelModule } from "./traceableBOMLowerRel/traceableBOMLowerRel.module";
 import { TraceableBOMQueryModule } from "./traceableBOMQuery/traceableBOMQuery.module";
-import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableBOMUpperList.module";
+import { TraceableBOMUpperListModule } from "./traceableBOMUpperList/traceableBOMUpperList.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({

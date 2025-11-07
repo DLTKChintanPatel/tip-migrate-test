@@ -2,7 +2,6 @@
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { SampleAdjustQueryService } from './sampleAdjustQuery.service';
 import {SampleAdjustDomain} from '../sampleAdjust.domain';
@@ -16,6 +15,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { CommonModule } from '@angular/common';
 import { SampleAdjustRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleAdjustRequestDTO.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
 	selector: 'sample-adjust-query',
 	templateUrl: './sampleAdjustQuery.html',
@@ -26,7 +28,9 @@ import { SampleAdjustRequestDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule, 
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        GenericCodeMaintenanceFormViewComponent
+        GenericCodeMaintenanceFormViewComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class SampleAdjustQuery extends BaseComponentController {

@@ -1,6 +1,6 @@
 'use strict';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,9 +10,9 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import * as lodash from 'lodash'
+import { Router } from '@angular/router';
+import * as lodash from 'lodash'
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -20,6 +20,8 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'task-code-form-view',
@@ -30,12 +32,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent,
-        SkillLevelFindFormModule
+        SkillLevelFindFormModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class TaskCodeFormView extends TaskCodeCommonController implements OnInit, OnDestroy {
-
     taskCodeFormViewService: TaskCodeFormViewService;
     domain: TaskCodeDomain;
     record: NcTaskCode;
@@ -154,7 +156,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             };
             this.taskCodeFormViewService.getMemo( params )
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'getMemoText: ', data );
                     if ( data.message ) {
 						this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                     } else {
@@ -271,7 +272,6 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
             this.taskCodeFormViewService.saveUpdateTaskCode( params )
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.message ) {
                         if ( data.message.includes('DUPLICATE') ) {
                             let message = data.message;
@@ -349,4 +349,3 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
 }
-
