@@ -73,7 +73,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
     }
 
     loadGridData(): void {
-        if( !lodash.size(this.domain.originalGridData) ) { // lodash.size
+        if( !lodash.size(this.domain.originalGridData) ) {
             this.domain.originalGridData = [];
         }
         if(this.domain.firstLoad) {
@@ -103,7 +103,6 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.domain.firstLoad = false;

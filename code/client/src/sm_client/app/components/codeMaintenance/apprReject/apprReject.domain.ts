@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
 import { isNull } from 'lodash';
 import { DomainInterface } from "../../../interfaces/domain.interface";
+
 export type ApprRejectDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
@@ -20,7 +21,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
-    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -42,10 +42,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
     clear() {
         this.active = true;
         this.queryData = {
-            "active": true,
-            "usingChildren": false
-        };
-        this.userData = {
             "active": true,
             "usingChildren": false
         };

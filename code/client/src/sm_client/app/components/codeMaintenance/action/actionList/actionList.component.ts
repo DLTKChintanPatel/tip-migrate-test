@@ -1,27 +1,25 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ActionListService } from './actionList.service';
 import {ActionDomain, ActionDomainEventTypes} from '../action.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+
 @Component({
 	selector: 'action-list',
 	templateUrl: './actionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [GenericCodeMaintenanceListComponent]
+})
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;
     domain: ActionDomain;
@@ -30,10 +28,9 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
     gridInfo: CodeMaintenanceGridInfo<GActionCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(actionListService: ActionListService, angularDataService: AngularDataService,
-        actionDomain: ActionDomain, 
+    constructor(actionListService: ActionListService, actionDomain: ActionDomain, 
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("actionList", angularDataService, navigationService, actionDomain, tipSharedService, router);
+        super("actionList", tipSharedService.angularDataService, navigationService, actionDomain, tipSharedService, router);
 
         this.actionListService = actionListService;
 
@@ -42,7 +39,7 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACTION_LIST_GRID_GENERIC_NAME;
 
         this.domain = actionDomain;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
         this.vari = this.angularDataService.languageObject;
     }

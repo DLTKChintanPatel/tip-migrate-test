@@ -23,6 +23,7 @@ import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInsp
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ip-main-serial',
@@ -33,8 +34,9 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
         GridComponent,
         FormsModule,
         TipInfoDrilldownComponent,
-        TipTwoPaneFormComponent
-    ],    
+        TipTwoPaneFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;

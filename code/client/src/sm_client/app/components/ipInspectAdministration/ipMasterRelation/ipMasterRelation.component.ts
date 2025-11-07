@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpMasterRelationService} from './ipMasterRelation.service';
@@ -20,6 +21,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
 	selector: 'ip-master-relation',
     templateUrl: './ipMasterRelation.html',
@@ -33,7 +36,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     PartNumberFindFormComponent,
     OperationFindFormComponent,
     LanguageOptionsComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
   ],
     
   })

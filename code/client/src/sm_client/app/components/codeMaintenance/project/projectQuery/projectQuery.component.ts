@@ -1,21 +1,18 @@
 'use strict';
-import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
+
 import { ProjectQueryService } from './projectQuery.service';
-import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ProjectCommonController } from '../projectCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from '../Project.domain'
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'project-query',
@@ -25,7 +22,8 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ],  })
+    ]
+})
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;
     angularDataService: AngularDataService;
@@ -44,9 +42,8 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
-        this.domain.userData = {
+        this.domain.queryData = {
             "contractType":  "",
             "usingChildren": false
         };
@@ -62,22 +59,20 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "project":         this.domain.userData.project,
-            "projectDesc":     this.domain.userData.projectDesc,
-            "contract":        this.domain.userData.contract,
-            "priorityRating":  this.domain.userData.priorityRating,
-            "contractType":    this.domain.userData.contractType,
-            "appliesToFracas": this.domain.userData.appliesToFracas == true ? 'T' : (this.domain.userData.appliesToFracas == false ? 'F' : null),
+            "project":         this.domain.queryData.project,
+            "projectDesc":     this.domain.queryData.projectDesc,
+            "contract":        this.domain.queryData.contract,
+            "priorityRating":  this.domain.queryData.priorityRating,
+            "contractType":    this.domain.queryData.contractType,
+            "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
             "RStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
             "loginId":         this.userData.loginId,
-            "queryLbu":        this.domain.userData.usingChildren
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.projectQueryService.getProjectList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('projectList: ', data);
                 if (data.message && data.messageType != "INFO") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
@@ -99,10 +94,11 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.project.projectlist')]);
+                    this.navigate(['/app/codemaintenance/project/projectlist']);
                 }
             });
     }
+
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

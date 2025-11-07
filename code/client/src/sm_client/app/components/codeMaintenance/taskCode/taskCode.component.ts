@@ -1,6 +1,6 @@
+'use strict';
+
 import { RouterModule, Router } from '@angular/router';
-'use strict';
-'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +8,6 @@ import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
@@ -22,8 +21,9 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
- export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;
     angularDataService: AngularDataService;
@@ -136,7 +136,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
         this.taskCodeService.saveUpdateTaskCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.message ) {
 					this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                 } else {
@@ -152,7 +151,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
                     }
                 }
             } );
-
     }
 
     removeFromGrid() {
@@ -183,6 +181,4 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 	isRecordInactive() {
 		return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I');
 	}
-
 }
-

@@ -30,8 +30,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     currentSelectedRecord: ExtendedIpMaster;
     originalGridData: (IpMaster) [];
     newRecord: boolean;
-    queryData: IpMasterQueryType; //Add properties, or create a separate type for queryData
-    userData: IpMasterQueryType;
+    queryData: IpMasterQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -65,13 +64,13 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 
         this.menuAccessKey = 'IPfrmIPCurrAutoLevel121';
 
-        this.tabInfoList = this.getDefaultTabInfoList("app.ipmasterrelation", "SAMPLING");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/ipmasterrelation", "SAMPLING");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
@@ -86,7 +85,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      'app.ipmasterrelation.ipmasterrelationsampling',
+                "url":      '/app/ipmasterrelation/ipmasterrelationsampling',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
@@ -237,10 +236,6 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

@@ -8,7 +8,6 @@ import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';

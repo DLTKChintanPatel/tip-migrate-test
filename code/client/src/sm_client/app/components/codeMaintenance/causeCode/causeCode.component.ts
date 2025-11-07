@@ -1,12 +1,10 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CauseCodeService} from './causeCode.service';
 import {CauseCodeDomain} from './causeCode.domain';
@@ -80,7 +78,6 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
         this.causeCodeService.saveUpdateCauseCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
@@ -146,7 +143,6 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
         this.causeCodeService.saveUpdateCauseCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
@@ -173,7 +169,6 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
                     this.causeCodeService.saveUpdateCauseCode( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);
                                 warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));

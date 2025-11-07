@@ -1,17 +1,15 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import  { ApprRejectService } from './apprReject.service'
-import  { ApprRejectDomain } from './apprReject.domain'
-import * as lodash from 'lodash'
+import  { ApprRejectService } from './apprReject.service';
+import  { ApprRejectDomain } from './apprReject.domain';
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -24,8 +22,7 @@ import { map } from 'rxjs/operators';
         FormsModule
     ]
 })
- export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
-   
+export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
     domain: ApprRejectDomain;
     angularDataService: AngularDataService;
     vari: any[];
@@ -34,14 +31,15 @@ import { map } from 'rxjs/operators';
     userData: any;
     apprRejectService: ApprRejectService;
    
-    constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super('apprReject', angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
+    constructor(apprRejectService: ApprRejectService, apprRejectDomain: ApprRejectDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+        super('apprReject', navigationService, apprRejectDomain, tipSharedService, router);
         this.domain = apprRejectDomain;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.apprRejectService = apprRejectService;
         this.vari = this.angularDataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         super.activate();
         super.setAccess();
@@ -115,7 +113,6 @@ import { map } from 'rxjs/operators';
 
         this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
