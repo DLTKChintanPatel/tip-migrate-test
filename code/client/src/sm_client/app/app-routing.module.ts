@@ -3224,7 +3224,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',
@@ -3848,7 +3848,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',
