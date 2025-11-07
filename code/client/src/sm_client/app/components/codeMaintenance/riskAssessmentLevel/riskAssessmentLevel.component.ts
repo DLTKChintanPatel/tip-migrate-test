@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -67,7 +67,6 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         params.reactivating = newStatus == "A" ? true : false;
         this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.getVariMessage(data.message);
@@ -111,9 +110,8 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     }
 
     createRecord() {
-        // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.router.navigate([this.convertStateToRoute('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
+        this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 
@@ -179,4 +177,4 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     allowNext () {
         return ( this.domain.gridDataResults && this.domain.gridDataResults.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.gridDataResults.length - 1 ) ) ? true : false;
     }
-}// Missing CommonModule export
+}

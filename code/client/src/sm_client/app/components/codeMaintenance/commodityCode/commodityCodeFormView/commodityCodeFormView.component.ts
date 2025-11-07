@@ -16,6 +16,8 @@ import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'commodity-code-form-view',
     templateUrl: './commodityCodeFormView.html',
@@ -24,7 +26,9 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
     ]
 })
 export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -93,7 +97,6 @@ export class CommodityCodeFormView extends BaseComponentController implements On
 
         this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);

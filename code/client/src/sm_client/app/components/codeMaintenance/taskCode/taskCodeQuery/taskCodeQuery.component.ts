@@ -10,8 +10,12 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { Router } from '@angular/router';
+import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'task-code-query',
 	templateUrl: './taskCodeQuery.html',
@@ -20,10 +24,11 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        SkillLevelFindFormModule
+        SkillLevelFindFormModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
     taskCodeQueryService:  TaskCodeQueryService;
     domain: TaskCodeDomain;

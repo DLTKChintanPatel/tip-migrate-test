@@ -1,11 +1,8 @@
-import { Router } from '@angular/router';
 'use strict';
-// MIGRATION: UI-Router removed
+
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {PlanningTypeDomain} from './planningType.domain';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -43,7 +40,6 @@ export class PlanningTypeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
     }
     populatePlanningTypeList() {
-        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "planningType": this.domain.query.planningType,
             "planningDesc": this.domain.query.planningDesc,
@@ -51,10 +47,8 @@ export class PlanningTypeCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.query.usingChildren
         };
-        // TODO: Fix hlog usage - $log.info('PARAMS = ', params);
         this.planningTypeService.listPlanningTypes( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'planningTypeList: ', data );
                 if ( data.message ) {
                     console.log('THIS IS HERE');
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -74,7 +68,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord = null;
                     if (this.domain.jumpToListTab == 1) {
                         this.domain.jumpToListTab = 0;
-                        this.router.navigate(['/app/masterdata/planningtype/planningtypelist']);
+                        this.navigate(['/app/masterdata/planningtype/planningtypelist']);
                     }
                 }
             });

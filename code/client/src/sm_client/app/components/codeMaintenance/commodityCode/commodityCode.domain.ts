@@ -22,7 +22,6 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     originalGridData: (GCommCode) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,25 +36,23 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
 
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmCommodity953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.commoditycode", "COMMODITY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/commoditycode", "COMMODITY_CODE");
         let additionalTab = (this.getAdditionalTabInfo());
-        this.tabInfoList.push(additionalTab[0]);
-        this.tabInfoList.push(additionalTab[1]);
+        this.tabInfoList.push(...additionalTab);
         this.clear();
     }
 
-    getAdditionalTabInfo() {
+    getAdditionalTabInfo(): TabInfo[] {
         return [{
-           "name":   "CommodityCodeLoginIdRelation",
-           "url":    "app.codemaintenance.commoditycode.commoditycodeloginidrelation",
-           "title":  "LOGIN_ID_RELATION"
+            "name":   "CommodityCodeLoginIdRelation",
+            "url":    "/app/codemaintenance/commoditycode/commoditycodeloginidrelation",
+            "title":  "LOGIN_ID_RELATION"
        },
        {
-        "name":   "CommodityCodeClauseCodeRelation",
-        "url":    "app.codemaintenance.commoditycode.commoditycodeclausecoderelation",
-        "title":  "CLAUSE_ID_RELATION"
-       }
-    ]
+            "name":   "CommodityCodeClauseCodeRelation",
+            "url":    "/app/codemaintenance/commoditycode/commoditycodeclausecoderelation",
+            "title":  "CLAUSE_ID_RELATION"
+       }];
    }
 
     onBusinessUnitUpdated(userData: any) {
@@ -67,14 +64,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -182,12 +172,8 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };
