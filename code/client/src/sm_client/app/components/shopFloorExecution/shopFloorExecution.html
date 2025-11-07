@@ -2425,7 +2425,7 @@
     <!-- Time Lapse Warning Prompt -->
     <div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-            <div class="modal-content" *ngIf="timeLapseWarningData">
+            <div class="modal-content" *ngIf="domain.timeLapseWarningData">
                 <div class="modal-header">
                     <h4 class="modal-title">{{vari[0].WORK_ORDER_IN_TIME_MANAGED_PROCESS}}</h4>
                 </div>
@@ -2504,7 +2504,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.currentTime"
+                                    [(value)]="domain.timeLapseWarningData.currentTime"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
@@ -2528,7 +2528,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.warningDate"
+                                    [(value)]="domain.timeLapseWarningData.warningDate"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
@@ -2538,7 +2538,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.mustCompletionDate"
+                                    [(value)]="domain.timeLapseWarningData.mustCompletionDate"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>

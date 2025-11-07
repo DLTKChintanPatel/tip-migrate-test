@@ -86,4 +86,5 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     changeCommentsMtsn?: number;
     attachGrpChangeComments?: number;
     compositeKey?: string;
+    batchNumber?: string;
 }

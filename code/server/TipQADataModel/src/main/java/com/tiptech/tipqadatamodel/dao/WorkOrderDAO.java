@@ -1477,8 +1477,8 @@ public class WorkOrderDAO extends BaseDAO {
         Map<String, Map<String,String>> columnMapping = ShopFloorWorkOrderRouteColumns.toMap();
         Set<String> customDataColumns = paginationUtilDAO.identifyCustomDataColumns(allColumns, columnMapping);
 
-        // Ensure time calculation columns are present when ELAPSED_TIME or REMAINING_TIME are requested
-        ensureTimeCalculationColumnsPresent(customDataColumns);
+        // Ensure time calculation columns are present when elapsedTime or remainingTime are requested
+        ensureTimeCalculationColumnsPresent(allColumns, customDataColumns);
 
         logger.debug("SFE Pagination - Custom data columns identified: " + customDataColumns);
 
@@ -1521,7 +1521,7 @@ public class WorkOrderDAO extends BaseDAO {
                 }
 
                 if (columnInfo == null) {
-                    // Column not found - use placeholder pattern (e.g., #ELAPSED_TIME, #REMAINING_TIME)
+                    // Column not found - use placeholder pattern (e.g., #elapsedTime, #remainingTime)
                     // Similar to PaginationUtilDAO.appendSortClause line 1013-1015
                     sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
                     sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder);
@@ -1710,7 +1710,7 @@ public class WorkOrderDAO extends BaseDAO {
                 if (properties != null && properties.containsKey("dbName")) {
                     String tableAlias = properties.get("dbName");
                     String aliasName = properties.getOrDefault("aliasName1", elementId);
-                    sb.append(tableAlias).append(".ELEMENT_VALUE AS \"").append(aliasName).append("\", \n");
+                    sb.append(tableAlias).append(".ELEMENT_VALUE AS ").append(aliasName).append(", \n");
                 }
             }
         }
@@ -5769,23 +5769,33 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     /**
-     * Ensures that when ELAPSED_TIME or REMAINING_TIME are requested, all required
-     * time-related columns (TIME_DURATION, START_TIME, END_TIME, DURATION) are also
-     * added to customDataColumns so they can be joined and referenced in calculations.
+     * Ensures that when elapsedTime or remainingTime are requested, their required
+     * dependency columns (startTime, endTime, duration) are also added to customDataColumns
+     * so they can be joined and referenced in SQL calculations.
+     *
+     * Dependencies:
+     * - elapsedTime: startTime, endTime
+     * - remainingTime: startTime, endTime, duration
+     *
+     * @param allColumns All columns requested in the query (from filter/sort/select)
+     * @param customDataColumns Set of custom data columns to be joined (will be modified)
      */
-    private void ensureTimeCalculationColumnsPresent(Set<String> customDataColumns) {
-        if (customDataColumns.contains("ELAPSED_TIME") || customDataColumns.contains("REMAINING_TIME")) {
-            customDataColumns.add("TIME_DURATION");
-            customDataColumns.add("START_TIME");
-            customDataColumns.add("END_TIME");
-            customDataColumns.add("DURATION");
-            logger.debug("SFE Pagination - Added time calculation columns: TIME_DURATION, START_TIME, END_TIME, DURATION");
+    private void ensureTimeCalculationColumnsPresent(Set<String> allColumns, Set<String> customDataColumns) {
+        // Check if calculated time columns are requested in the original request
+        if (allColumns.contains("elapsedTime") || allColumns.contains("remainingTime")) {
+            // Add all dependencies (startTime, endTime, duration)
+            // This covers both elapsedTime (needs startTime, endTime) and
+            // remainingTime (needs startTime, endTime, duration)
+            customDataColumns.add("startTime");
+            customDataColumns.add("endTime");
+            customDataColumns.add("duration");
+            logger.debug("SFE Pagination - Added time calculation column dependencies: startTime, endTime, duration");
         }
     }
 
     /**
      * Generates SQL expression for ELAPSED_TIME calculation for filtering.
-     * Uses table aliases: scds_START_TIME and scds_END_TIME (inside CTE where tables are joined).
+     * Uses table aliases: scds_startTime and scds_endTime (inside CTE where tables are joined).
      */
     private String getElapsedTimeSqlExpressionForFilter() {
         String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
@@ -5793,20 +5803,20 @@ public class WorkOrderDAO extends BaseDAO {
         if ("MSSQL".equals(dbType)) {
             return """
                 CASE
-                    WHEN scds_END_TIME.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN DATEDIFF(MINUTE, CAST(scds_START_TIME.ELEMENT_VALUE AS DATETIME), CAST(scds_END_TIME.ELEMENT_VALUE AS DATETIME))
-                    WHEN scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN DATEDIFF(MINUTE, CAST(scds_START_TIME.ELEMENT_VALUE AS DATETIME), GETUTCDATE())
+                    WHEN scds_endTime.ELEMENT_VALUE IS NOT NULL AND scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CONVERT(DATETIME, scds_startTime.ELEMENT_VALUE, 120), CONVERT(DATETIME, scds_endTime.ELEMENT_VALUE, 120))
+                    WHEN scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CONVERT(DATETIME, scds_startTime.ELEMENT_VALUE, 120), GETDATE())
                     ELSE 0
                 END
                 """;
         } else {
             return """
                 CASE
-                    WHEN scds_END_TIME.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN ROUND((CAST(scds_END_TIME.ELEMENT_VALUE AS DATE) - CAST(scds_START_TIME.ELEMENT_VALUE AS DATE)) * 24 * 60)
-                    WHEN scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN ROUND((SYSTIMESTAMP - CAST(scds_START_TIME.ELEMENT_VALUE AS TIMESTAMP)) * 24 * 60)
+                    WHEN scds_endTime.ELEMENT_VALUE IS NOT NULL AND scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN ROUND((TO_DATE(scds_endTime.ELEMENT_VALUE, 'YYYY-MM-DD HH24:MI:SS') - TO_DATE(scds_startTime.ELEMENT_VALUE, 'YYYY-MM-DD HH24:MI:SS')) * 24 * 60)
+                    WHEN scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN ROUND((SYSDATE - TO_DATE(scds_startTime.ELEMENT_VALUE, 'YYYY-MM-DD HH24:MI:SS')) * 24 * 60)
                     ELSE 0
                 END
                 """;
@@ -5815,7 +5825,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     /**
      * Generates SQL expression for ELAPSED_TIME calculation for sorting.
-     * Uses column aliases: PR.CD_START_TIME and PR.CD_END_TIME (in final result set).
+     * Uses column aliases: PR.cd_startTime and PR.cd_endTime (in final result set).
      */
     private String getElapsedTimeSqlExpressionForSort() {
         String dbType = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL) ? "MSSQL" : "ORACLE";
@@ -5823,20 +5833,20 @@ public class WorkOrderDAO extends BaseDAO {
         if ("MSSQL".equals(dbType)) {
             return """
                 CASE
-                    WHEN PR.CD_END_TIME IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
-                        THEN DATEDIFF(MINUTE, CAST(PR.CD_START_TIME AS DATETIME), CAST(PR.CD_END_TIME AS DATETIME))
-                    WHEN PR.CD_START_TIME IS NOT NULL
-                        THEN DATEDIFF(MINUTE, CAST(PR.CD_START_TIME AS DATETIME), GETUTCDATE())
+                    WHEN PR.cd_endTime IS NOT NULL AND PR.cd_startTime IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CONVERT(DATETIME, PR.cd_startTime, 120), CONVERT(DATETIME, PR.cd_endTime, 120))
+                    WHEN PR.cd_startTime IS NOT NULL
+                        THEN DATEDIFF(MINUTE, CONVERT(DATETIME, PR.cd_startTime, 120), GETDATE())
                     ELSE 0
                 END
                 """;
         } else {
             return """
                 CASE
-                    WHEN PR.CD_END_TIME IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
-                        THEN ROUND((CAST(PR.CD_END_TIME AS DATE) - CAST(PR.CD_START_TIME AS DATE)) * 24 * 60)
-                    WHEN PR.CD_START_TIME IS NOT NULL
-                        THEN ROUND((SYSTIMESTAMP - CAST(PR.CD_START_TIME AS TIMESTAMP)) * 24 * 60)
+                    WHEN PR.cd_endTime IS NOT NULL AND PR.cd_startTime IS NOT NULL
+                        THEN ROUND((TO_DATE(PR.cd_endTime, 'YYYY-MM-DD HH24:MI:SS') - TO_DATE(PR.cd_startTime, 'YYYY-MM-DD HH24:MI:SS')) * 24 * 60)
+                    WHEN PR.cd_startTime IS NOT NULL
+                        THEN ROUND((SYSDATE - TO_DATE(PR.cd_startTime, 'YYYY-MM-DD HH24:MI:SS')) * 24 * 60)
                     ELSE 0
                 END
                 """;
@@ -5845,7 +5855,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     /**
      * Generates SQL expression for REMAINING_TIME calculation for filtering.
-     * Uses table aliases: scds_DURATION and scds_START_TIME (inside CTE where tables are joined).
+     * Uses table aliases: scds_duration and scds_startTime (inside CTE where tables are joined).
      */
     private String getRemainingTimeSqlExpressionForFilter() {
         String elapsedExpr = getElapsedTimeSqlExpressionForFilter();
@@ -5854,16 +5864,16 @@ public class WorkOrderDAO extends BaseDAO {
         if ("MSSQL".equals(dbType)) {
             return """
                 CASE
-                    WHEN scds_DURATION.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN CASE WHEN (CAST(scds_DURATION.ELEMENT_VALUE AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(scds_DURATION.ELEMENT_VALUE AS BIGINT) - (%s)) END
+                    WHEN scds_duration.ELEMENT_VALUE IS NOT NULL AND scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN CASE WHEN (CAST(scds_duration.ELEMENT_VALUE AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(scds_duration.ELEMENT_VALUE AS BIGINT) - (%s)) END
                     ELSE 0
                 END
                 """.formatted(elapsedExpr, elapsedExpr);
         } else {
             return """
                 CASE
-                    WHEN scds_DURATION.ELEMENT_VALUE IS NOT NULL AND scds_START_TIME.ELEMENT_VALUE IS NOT NULL
-                        THEN GREATEST(TO_NUMBER(scds_DURATION.ELEMENT_VALUE) - (%s), 0)
+                    WHEN scds_duration.ELEMENT_VALUE IS NOT NULL AND scds_startTime.ELEMENT_VALUE IS NOT NULL
+                        THEN GREATEST(TO_NUMBER(scds_duration.ELEMENT_VALUE) - (%s), 0)
                     ELSE 0
                 END
                 """.formatted(elapsedExpr);
@@ -5872,7 +5882,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     /**
      * Generates SQL expression for REMAINING_TIME calculation for sorting.
-     * Uses column aliases: PR.CD_DURATION and PR.CD_START_TIME (in final result set).
+     * Uses column aliases: PR.cd_duration and PR.cd_startTime (in final result set).
      */
     private String getRemainingTimeSqlExpressionForSort() {
         String elapsedExpr = getElapsedTimeSqlExpressionForSort();
@@ -5881,16 +5891,16 @@ public class WorkOrderDAO extends BaseDAO {
         if ("MSSQL".equals(dbType)) {
             return """
                 CASE
-                    WHEN PR.CD_DURATION IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
-                        THEN CASE WHEN (CAST(PR.CD_DURATION AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(PR.CD_DURATION AS BIGINT) - (%s)) END
+                    WHEN PR.cd_duration IS NOT NULL AND PR.cd_startTime IS NOT NULL
+                        THEN CASE WHEN (CAST(PR.cd_duration AS BIGINT) - (%s)) < 0 THEN 0 ELSE (CAST(PR.cd_duration AS BIGINT) - (%s)) END
                     ELSE 0
                 END
                 """.formatted(elapsedExpr, elapsedExpr);
         } else {
             return """
                 CASE
-                    WHEN PR.CD_DURATION IS NOT NULL AND PR.CD_START_TIME IS NOT NULL
-                        THEN GREATEST(TO_NUMBER(PR.CD_DURATION) - (%s), 0)
+                    WHEN PR.cd_duration IS NOT NULL AND PR.cd_startTime IS NOT NULL
+                        THEN GREATEST(TO_NUMBER(PR.cd_duration) - (%s), 0)
                     ELSE 0
                 END
                 """.formatted(elapsedExpr);
@@ -5898,7 +5908,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     /**
-     * Replaces #ELAPSED_TIME and #REMAINING_TIME placeholders in filter strings.
+     * Replaces #elapsedTime and #remainingTime placeholders in filter strings.
      * Uses scds_* table aliases (for filtering inside CTE where tables are joined).
      */
     private String applyTimeCalculationReplacementsForFilter(String sqlString) {
@@ -5908,25 +5918,25 @@ public class WorkOrderDAO extends BaseDAO {
 
         String result = sqlString;
 
-        // Replace #ELAPSED_TIME with calculation expression
-        if (result.contains("#ELAPSED_TIME")) {
+        // Replace #elapsedTime with calculation expression
+        if (result.contains("#elapsedTime")) {
             String elapsedExpr = getElapsedTimeSqlExpressionForFilter();
-            result = result.replace("#ELAPSED_TIME", "(" + elapsedExpr.trim() + ")");
-            logger.debug("SFE Pagination - Replaced #ELAPSED_TIME in filter with calculated expression");
+            result = result.replace("#elapsedTime", "(" + elapsedExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #elapsedTime in filter with calculated expression");
         }
 
-        // Replace #REMAINING_TIME with calculation expression
-        if (result.contains("#REMAINING_TIME")) {
+        // Replace #remainingTime with calculation expression
+        if (result.contains("#remainingTime")) {
             String remainingExpr = getRemainingTimeSqlExpressionForFilter();
-            result = result.replace("#REMAINING_TIME", "(" + remainingExpr.trim() + ")");
-            logger.debug("SFE Pagination - Replaced #REMAINING_TIME in filter with calculated expression");
+            result = result.replace("#remainingTime", "(" + remainingExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #remainingTime in filter with calculated expression");
         }
 
         return result;
     }
 
     /**
-     * Replaces #ELAPSED_TIME and #REMAINING_TIME placeholders in sort strings.
+     * Replaces #elapsedTime and #remainingTime placeholders in sort strings.
      * Uses PR.CD_* column aliases (for sorting in final result set).
      */
     private String applyTimeCalculationReplacementsForSort(String sqlString) {
@@ -5936,18 +5946,18 @@ public class WorkOrderDAO extends BaseDAO {
 
         String result = sqlString;
 
-        // Replace #ELAPSED_TIME with calculation expression
-        if (result.contains("#ELAPSED_TIME")) {
+        // Replace #elapsedTime with calculation expression
+        if (result.contains("#elapsedTime")) {
             String elapsedExpr = getElapsedTimeSqlExpressionForSort();
-            result = result.replace("#ELAPSED_TIME", "(" + elapsedExpr.trim() + ")");
-            logger.debug("SFE Pagination - Replaced #ELAPSED_TIME in sort with calculated expression");
+            result = result.replace("#elapsedTime", "(" + elapsedExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #elapsedTime in sort with calculated expression");
         }
 
-        // Replace #REMAINING_TIME with calculation expression
-        if (result.contains("#REMAINING_TIME")) {
+        // Replace #remainingTime with calculation expression
+        if (result.contains("#remainingTime")) {
             String remainingExpr = getRemainingTimeSqlExpressionForSort();
-            result = result.replace("#REMAINING_TIME", "(" + remainingExpr.trim() + ")");
-            logger.debug("SFE Pagination - Replaced #REMAINING_TIME in sort with calculated expression");
+            result = result.replace("#remainingTime", "(" + remainingExpr.trim() + ")");
+            logger.debug("SFE Pagination - Replaced #remainingTime in sort with calculated expression");
         }
 
         return result;

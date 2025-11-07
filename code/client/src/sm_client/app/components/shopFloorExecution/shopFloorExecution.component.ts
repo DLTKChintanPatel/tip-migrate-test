@@ -6187,8 +6187,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 150;
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "duration") {
-                e.cellElement.classList.add(this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.duration,
-                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes));
+                const cssClass = this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.duration,
+                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes);
+                if (cssClass) {
+                    e.cellElement.classList.add(cssClass);
+                }
             }
         };
         return gridConfig;

@@ -1384,9 +1384,13 @@ public class CustomDataCaptureService {
                 && req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty();
         List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
 
+        // Use batchNumber from request if provided, otherwise use batchNumber from batchRecord
+        String batchNumberToUse = req.getBatchNumber() != null ? req.getBatchNumber()
+                : (batchRecord != null ? batchRecord.getBatchNumber() : null);
+
         success = initiateCustomDataSave(needToSaveCustomElementData, customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(),
                 req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName(),
-                batchRecord != null ? batchRecord.getBatchNumber(): null);
+                batchNumberToUse);
 
         response.setSuccess(success);
         return response;
@@ -3994,22 +3998,24 @@ public class CustomDataCaptureService {
                     // For timeControlled elements, save START_TIME, END_TIME, DURATION, and TIME_DURATION
                     // TIME_DURATION stores the element label for identification (matching WorkOrderService pattern)
                     workOrderDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
-                            "TIME_DURATION", "Time Duration", gUiElement.getLabel(), "string");
+                            "timeDuration", "Time Duration", gUiElement.getLabel(), "string");
 
                     if (snCustomData.getStartTime() != null) {
+                        String startTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(snCustomData.getStartTime());
                         workOrderDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
-                                "START_TIME", "Start Time", snCustomData.getStartTime().toString(), "datetime");
+                                "startTime", "Start Time", startTimeStr, "datetime");
                     }
                     if (snCustomData.getEndTime() != null) {
+                        String endTimeStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(snCustomData.getEndTime());
                         workOrderDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
-                                "END_TIME", "End Time", snCustomData.getEndTime().toString(), "datetime");
+                                "endTime", "End Time", endTimeStr, "datetime");
                     }
 
                     // DURATION comes from element's ATTRIBUTES JSON (not elapsedTime field)
                     String duration = extractDurationFromAttributes(gUiElement);
                     if (duration != null && !duration.isEmpty()) {
                         workOrderDAO.upsertCustomDataSummaryValue(businessUnit, moduleSn, batchNumber,
-                                "DURATION", "Duration", duration, "number");
+                                "duration", "Duration", duration, "number");
                     }
 
                 } else if ("recordAsset".equals(elementType)) {
@@ -4153,9 +4159,9 @@ public class CustomDataCaptureService {
                     cal.setTime(completionDate);
                     cal.add(Calendar.MINUTE, warnMinutes);
                     Date warningDate = cal.getTime();
-                    String warningDateStr = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(warningDate);
+                    String warningDateStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(warningDate);
                     workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
-                            "TIME_LAPSE_WARNING", "Time Lapse Warning", warningDateStr, "datetime");
+                            "timeLapseWarning", "Time Lapse Warning", warningDateStr, "datetime");
                 } catch (NumberFormatException e) {
                     System.err.println("Invalid warnMinutes value: " + warnMinutesStr);
                 }
@@ -4169,9 +4175,9 @@ public class CustomDataCaptureService {
                     cal.setTime(completionDate);
                     cal.add(Calendar.MINUTE, maxDuration);
                     Date expirationDate = cal.getTime();
-                    String expirationDateStr = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(expirationDate);
+                    String expirationDateStr = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(expirationDate);
                     workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
-                            "TIME_LAPSE_EXPIRATION_DATE", "Time Lapse Expiration Date", expirationDateStr, "datetime");
+                            "timeLapseExpirationDate", "Time Lapse Expiration Date", expirationDateStr, "datetime");
                 } catch (NumberFormatException e) {
                     System.err.println("Invalid maxDuration value: " + maxDurationStr);
                 }

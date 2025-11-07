@@ -5,7 +5,7 @@
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 
 public class CustomDataFieldDTO {

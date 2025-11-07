@@ -616,6 +616,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.showGroupOperationList = false;
             dataGrid.option("selection.mode", "single");
         }
+
+        // Send customDataFields from previous response to enable column sorting/filtering
+        if (this.customDataFields) {
+            params.customDataFields = this.customDataFields;
+        }
+
         this.queryPromise = firstValueFrom((this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<any>>).pipe(map(response => response.body)));
         return this.queryResultPromise = this.queryPromise.then(data => {
             if (data.message && !self.isMessageTypeInfo(data.message, data.messageType)) {
@@ -1185,7 +1191,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "moduleType":         "SN",
             "businessUnit":       row.businessUnit,
             "moduleFk":           row.goperationPk,
-            "moduleRev":          row.opcodeRevision
+            "moduleRev":          row.opcodeRevision,
+            "batchNumber":        row.batchNumber
         };
         return firstValueFrom(this.sfeListService.saveCustomElementDataForSn(params)).then(resp => {
             let message = resp.message;
@@ -1217,13 +1224,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 dataGrid.option("columns", columns as any);
             }
             //Start incrementing elapsed time every minute
-            for (let i = 0; i < self.domain.current.gridData.length; i++) {
-                if (self.domain.current.gridData[i].customDataSegments && self.domain.current.gridData[i].customDataSegments.elapsedTime && self.domain.current.gridData[i].customDataSegments.elapsedTime.elementValue && self.domain.current.gridData[i].customDataSegments.startTime.elementValue && !self.domain.current.gridData[i].customDataSegments.endTime.elementValue) {
+            for (const element of self.domain.current.gridData) {
+                if (element.customDataSegments?.elapsedTime?.elementValue 
+                    && element.customDataSegments.startTime?.elementValue 
+                    && !element.customDataSegments.endTime?.elementValue) {
                     let intervalSource = interval(60000);
-                    self.domain.current.gridData[i].customDataSegments.elapsedTime.timer = intervalSource.subscribe(() => {
-                        self.domain.current.gridData[i].customDataSegments.elapsedTime.elementValue++;
+                    element.customDataSegments.elapsedTime.timer = intervalSource.subscribe(() => {
+                        element.customDataSegments.elapsedTime.elementValue++;
                     });
-                    self.domain.current.intervals.push(self.domain.current.gridData[i].customDataSegments.elapsedTime.timer);
+                    self.domain.current.intervals.push(element.customDataSegments.elapsedTime.timer);
                 }
             }
 
@@ -1239,39 +1248,37 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         "name":      key,
                         "dataType":  customDataFields[key].dataType
                     };
-                    //Add derived column
-                    if (key == 'remainingTime') {
-                        newColumn.cellTemplate = function (container, options) {
-                            if ((options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue) && (options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) && (options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null)) {
-                                let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
-                                options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;
-                                $(container)[0].innerText = remainingTime < 0 ? "0" : remainingTime + "";
+
+                    if (key == 'timeDuration') {
+                        let timeDurationControl: TipGridColumn = {
+                            "alignment":    'center',
+                            "dataField":    'timeDurationControl',
+                            "allowFiltering": false,
+                            "allowSorting": false,
+                            "allowGrouping": false,
+                            "cellTemplate": (container, options) => {
+                                if (options.data.operationStatus !== "C"
+                                    && options.data.customDataSegments?.startTime && !options.data.customDataSegments.startTime.elementValue) {
+                                    $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
+                                        evt.stopPropagation();
+                                        self.startStampClick(options.rowIndex);
+                                    }).appendTo(container);
+                                } else if (options.data.operationStatus !== "C"
+                                    && options.data.customDataSegments?.startTime?.elementValue
+                                    && options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) {
+                                    $('<button type="button" class="btn btn-sm btn-default">Stop</button>').on('dxclick', function (evt) {
+                                        evt.stopPropagation();
+                                        self.stopStampClick(options.rowIndex);
+                                    }).appendTo(container);
+                                }
                             }
                         };
+                        columns.push(timeDurationControl);
                     }
                     columns.push(newColumn);
                     ColumnMappingUtil.setMapping(field, {name: key, type: customDataFields[key].dataType});
                 }
-
-                // TODO:
-                let timeDurationControl: TipGridColumn = {
-                    "alignment":    'center',
-                    "dataField":    'timeDurationControl',
-                    "cellTemplate": (container, options) => {
-                        if (options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && !options.data.customDataSegments.startTime.elementValue) {
-                            $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
-                                evt.stopPropagation();
-                                self.startStampClick(options.rowIndex);
-                            }).appendTo(container);
-                        } else if (options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && options.data.customDataSegments.startTime.elementValue && options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) {
-                            $('<button type="button" class="btn btn-sm btn-default">Stop</button>').on('dxclick', function (evt) {
-                                evt.stopPropagation();
-                                self.stopStampClick(options.rowIndex);
-                            }).appendTo(container);
-                        }
-                    }
-                };
-                columns.push(timeDurationControl);
+                
                 //Update the column in grid
                 dataGrid.option("columns", columns as any);
                 self.domain.current.gridColumns = columns;

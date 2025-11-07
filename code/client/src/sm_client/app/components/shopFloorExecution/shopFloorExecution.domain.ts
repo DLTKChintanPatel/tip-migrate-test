@@ -260,6 +260,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     currentSelectedTimeLapseBatchRecord: SfeTimeLapseBatchSelectListRecordDTO;
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
+    timeLapseWarningData: any;
     isNewBatch: boolean;
     completingMultipleSteps: boolean;
     hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
