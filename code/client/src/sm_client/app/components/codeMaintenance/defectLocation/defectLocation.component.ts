@@ -1,6 +1,6 @@
 'use strict';
 import { RouterModule, Router } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -8,7 +8,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import { DefectLocationService } from './defectLocation.service';
 import { DefectLocationDomain } from './defectLocation.domain';
 import { DefectLocationCommonController } from './defectLocationCommon.controller';
@@ -24,7 +23,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         FormsModule
     ]
 })
-  export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
+export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -45,7 +44,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectlocation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/defectlocation")) {
             this.domain.clear();
         }
     }
@@ -79,7 +78,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
@@ -144,7 +142,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
@@ -171,7 +168,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
                     this.defectLocationService.saveUpdateDefectLocation( params )
                         .subscribe(data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];
