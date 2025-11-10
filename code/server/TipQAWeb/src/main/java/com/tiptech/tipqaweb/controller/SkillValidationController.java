@@ -6,9 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import com.tiptech.tipqaservices.service.SkillValidationService;
@@ -23,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 /**
@@ -97,6 +94,40 @@ public class SkillValidationController {
             response = new GSkillLevelOverrideListResponseDTO();
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/skillValidation/checkSkillLevelActive", method = RequestMethod.PUT)
+    public CheckSkillLevelActiveResponseDTO checkSkillLevelActive(@RequestBody CheckSkillLevelActiveRequestDTO request) {
+        CheckSkillLevelActiveResponseDTO response = new CheckSkillLevelActiveResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231","IPfrmIpInspect4", "RIfrmRIInspect2"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    // Call service to check if skill level is active
+                    boolean isActive = skillValidationService.checkSkillLevelActive(
+                            request.getSkillLevel(),
+                            request.getBusinessUnit()
+                    );
+
+                    response.setIsActive(isActive);
+                    response.setSkillLevel(request.getSkillLevel());
+
+                    if (!isActive) {
+                        response.setMessage("Skill Level is not active or has been deleted");
+                    }
+
+                    //response.setSuccess(true);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            //response.setSuccess(false);
+            response.setMessage("Error checking skill level status: " + th.getMessage());
         }
         return response;
     }
