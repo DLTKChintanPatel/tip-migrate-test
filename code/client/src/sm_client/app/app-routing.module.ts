@@ -4006,6 +4006,11 @@ export const routes: Routes = [
         path: 'rskescalation',
         loadChildren: () => import('./components/riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation.route').then(m => m.RskEscalationRoute)
       },
+      // RSK Type routes
+      {
+        path: 'rsktype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.route').then(m => m.RskTypeRoute)
+      },
       {
         path: 'rskvoid',
         loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
