@@ -6,11 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.GtCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
-import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -69,6 +65,9 @@ public class SkillValidationService {
     private UtilDAO utilDAO;
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private GInspSkillLevelDAO inspSkillLevelDAO;
     
     public SkillLevelValidationResponseDTO getSkillLevelValidation(SkillLevelValidationRequestDTO req) throws SQLException{
         SkillLevelValidationResponseDTO response = new SkillLevelValidationResponseDTO();

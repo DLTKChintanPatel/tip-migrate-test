@@ -5428,6 +5428,10 @@ export class AngularDataService {
         return this.doPut<GSkillLevelOverrideListResponseDTO>('skillValidation/checkSkillOverride', params).pipe(map(response => response.body));
     }
 
+    checkSkillLevelActive(params: any) {
+        return this.doPut<any>('skillValidation/checkSkillLevelActive', params).pipe(map(response => response.body));
+    }
+
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidate', params).pipe(map(response => response.body));
     }
