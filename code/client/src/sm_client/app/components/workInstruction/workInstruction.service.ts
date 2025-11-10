@@ -5,6 +5,10 @@ import { AngularDataService } from "../../common/dataservice/angularDataService.
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { RoutingDataRequestDTO } from '../../common/dataservice/dto/routingDataRequestDTO.model';
 import { WoOpStepRelRequestDTO } from '../../common/dataservice/dto/woOpStepRelRequestDTO.model';
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -347,5 +351,16 @@ export class workInstructionService {
         return this.angularDataService.getWoOpStepRel(params).pipe(
             map(res => res.body)
         );
+    }
+    workInstructionLock(request: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
+        return this.angularDataService.workInstructionLock(request).pipe(map(result => result.body));
+    }
+
+    unlockWorkInstruction(request: RecordLockingRequestDTO, cleanUp?: boolean): Observable<RecordLockingResponseDTO> {
+        return this.angularDataService.unlockWorkInstruction(request, cleanUp).pipe(map(result => result.body));
+    }
+
+    workInstructionLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
+        return this.angularDataService.workInstructionLockStatus(request).pipe(map(result => result.body));
     }
 }

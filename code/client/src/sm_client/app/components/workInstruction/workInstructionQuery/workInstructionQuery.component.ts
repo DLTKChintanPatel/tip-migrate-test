@@ -3,6 +3,8 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import $log from 'hlog';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -153,8 +155,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
 
-    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super('workinstructionquery', workInstructionDomain, tipSharedService);
+    constructor ( public workInstructionQueryService: WorkInstructionQueryService, public workInstructionSvc: workInstructionService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService ) {
+        super('workinstructionquery', workInstructionDomain, tipSharedService, workInstructionSvc, notificationService);
 
 
     }

@@ -10,6 +10,8 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import $log from 'hlog';
 import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
@@ -37,12 +39,12 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     isGridFirstLoad: boolean;
     sortOptions: any;
     filter: any;
-    
+
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
     @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
     
-    constructor ( private workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstructionList', domain, tipSharedService );
+    constructor (public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService ) {
+        super( 'workInstructionList', domain, tipSharedService , workInstructionService, notificationService);
     }
     ngOnInit(): void {
         super.onInit();
@@ -290,6 +292,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
                 this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+                self.performNavigationLockSequence(self.domain.workInstructions.selectedWo.workOrder);
             } else {
                 self.clearGridSelection();
             }

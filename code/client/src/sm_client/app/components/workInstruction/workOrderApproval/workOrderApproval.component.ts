@@ -6,6 +6,8 @@ import { Component} from "@angular/core";
 import lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 
@@ -18,8 +20,8 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     gridIsViewOnly: boolean;
     thisContext: any;
     
-    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
-        super('workOrderApproval', domain, tipSharedService);
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+        super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService);
         if (!this.vari) {
             this.initLanguage();
         }

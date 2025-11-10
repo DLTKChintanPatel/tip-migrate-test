@@ -10,6 +10,8 @@ import { OperationFindFormComponent } from "../../common/findFormAngular/operati
 import { workInstructionSpecificInstructionsService } from "./workInstructionSpecificInstructions.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, shouldRemoveSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -55,21 +57,35 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
         this.routeCodeFindForm.componentSetter(element);
     }
-    
 
-    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
-        private elementRef: ElementRef) {
-        super( 'workInstructionSpecificinstructions', domain, tipSharedService);
+
+    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
+        private elementRef: ElementRef, public notificationService: NotificationService) {
+        super( 'workInstructionSpecificinstructions', domain, tipSharedService, workInstructionService, notificationService);
     }
 
 
     ngOnInit(): void {
         super.onInit();
-        this.onConstructor();        
+        this.onConstructor();
+
+        this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
+            this.domain.wiLockState.isSpecificInstructionsDataDirty = false;
+        });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    updateSpecificInstructions(): void {
+        this.domain.workInstructions.recordEdited = true;
+        this.acquireLockAndMarkDirty(
+            'Specific Instructions',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+            this.domain.screenIsViewOnly
+        );
     }
 
     onConstructor(): void {
@@ -169,6 +185,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     cancelChanges() {
+        this.releaseLockAndMarkClean(
+            'Specific Instructions',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; }
+        );
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
@@ -208,6 +229,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     createSpecificInstruction() {
+        this.acquireLockAndMarkDirty(
+            'Specific Instructions',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+            this.domain.screenIsViewOnly
+        );
         this.displaySpecInstDetail = true;
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
@@ -318,7 +345,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
-        return !this.domain.screenIsViewOnly && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        return !this.domain.screenIsViewOnly
+        && !this.domain.wiLockState.lockedByOther
+        && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
@@ -340,7 +369,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     isSpecificInstructionCreateDisabled() {
-        return this.domain.workInstructions.recordEdited
+        return this.domain.wiLockState.lockedByOther
+                 || this.domain.workInstructions.recordEdited
                  || this.domain.accessType != 'E'
                  || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && this.domain.workInstructions.selectedOperationStep.operationStatus != null && this.domain.workInstructions.selectedOperationStep.operationStatus != 'A'))
                  || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
@@ -389,7 +419,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         };
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.specificInstructionsHeaderText = "";
-        this.domain.workInstructions.recordEdited = true;
+        this.updateSpecificInstructions();
 
         this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
         this.navToSpecificInstructions();
@@ -442,6 +472,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         if (data.planApprovalStatus) {
                             this.setWorkOrderApprovalStatus(data.planApprovalStatus);
                         }
+                        console.log('PR- saveSpecificInstruction - isSpecificInstructionsDataDirty:',this.domain.wiLockState.isSpecificInstructionsDataDirty);
+                        this.releaseLockAndMarkClean(
+                            'Specific Instructions',
+                            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+                            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; }
+                        );
                         this.domain.workInstructions.recordEdited = false;
                         this.domain.workInstructions.textEdited = false;
                         //this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
@@ -512,6 +548,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                // Send notification to lock other users before delete
+                console.log('PR- Sending lock notification before delete');
+                this.sendWorkInstructionNotification(this.domain.workInstructions.selectedWo?.workOrder);
                 this.requestServerToDeleteSpecificInstruction();
             }
         });
@@ -530,6 +569,10 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 } else {
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
                     this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
+
+                    // Send unlock notification to clear the lock for other users
+                    console.log('PR- Sending unlock notification after successful delete');
+                    this.unlockAndResetState(this.domain.workInstructions.selectedWo?.workOrder, false);
                 }
             });
 

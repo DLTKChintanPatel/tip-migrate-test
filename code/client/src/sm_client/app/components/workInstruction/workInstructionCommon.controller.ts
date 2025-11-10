@@ -9,20 +9,30 @@ import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
+import { workInstructionService } from './workInstruction.service';
+import { NotificationService } from "../../common/notification/notification.service";
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
     pnData: GItemMaster;
     pnQueryRouteCode: string;
+    private currentSubscribedWorkOrder: string; // Track current WebSocket subscription for cleanup
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
-    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
+    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public workInstructionService: workInstructionService, public notificationService?: NotificationService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
     
     navigateToListTab () {
+        // Only block if currently on step order/work instruction page with unsaved changes
+        const currentState = this.tipSharedService.uiRouter.globals.current.name;
+        const isOnStepOrderPage = currentState.includes('workordersteprelation') ||
+                                  currentState.includes('workinstructionsteprelation');
+
+        if (isOnStepOrderPage && this.isStepOrderOrSpecificInstructionsDirty()) return;
+
         this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionlist' );
     }
 
@@ -373,7 +383,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     isChangeCommentsDisabled(): boolean {
-        let isDisabled: boolean = this.domain.screenIsViewOnly || this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW";
+        let isDisabled: boolean = this.domain.screenIsViewOnly ||
+                                  this.domain.workInstructions.selectedWo.planApprovalStatus !== "NEW" ||
+                                  this.domain.wiLockState.lockedByOther === true;
         if(this.domain.changeCommentsAttachSettings) {
             this.domain.changeCommentsAttachSettings.isViewOnly = isDisabled;
         }
@@ -381,12 +393,12 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     prevRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;
         this.setCurrentRecord(index - 1);
     }
 
     nextRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;         
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.workInstructions.selectedWoIndex : this.domain.workInstructions.selectedRoutingIndex;
         this.setCurrentRecord(index + 1);
     }
 
@@ -395,8 +407,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     lastRecord() {
-        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.woListGridData.length - 1 
-            : this.domain.routeListGridData.length - 1;         
+        let index = (this.domain.workInstructions.queryType == 'workOrder') ? this.domain.woListGridData.length - 1
+            : this.domain.routeListGridData.length - 1;
         this.setCurrentRecord(index);
     }
 
@@ -404,7 +416,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         index = (index < 0) ? 0 : index;
         let isRecordChanged = false;
         if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.woListGridData && this.domain.woListGridData.length > 1) {
-            index = (index > this.domain.woListGridData.length - 1) ? this.domain.woListGridData.length - 1 : index;                
+            index = (index > this.domain.woListGridData.length - 1) ? this.domain.woListGridData.length - 1 : index;
             this.domain.workInstructions.selectedWoIndex = index;
             this.domain.workInstructions.selectedWo = this.domain.woListGridData[this.domain.workInstructions.selectedWoIndex];
             isRecordChanged = true;
@@ -417,6 +429,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         if (isRecordChanged) {
             this.setHeader();
             this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+            if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.workInstructions.selectedWo?.workOrder) {
+                this.performNavigationLockSequence(this.domain.workInstructions.selectedWo.workOrder);
+            }
             this.domain.dispatchEvent("UPDATE_WORK_ORDER_SELECTION");
             this.domain.dispatchEvent("WO_RECORD_CHANGED", true);
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
@@ -445,6 +460,316 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             }
         }
         return result;
-    } 
-   
+    }
+
+    hasWorkOrderLock(): boolean {
+      return this.domain.wiLockState.pendingSaveCount > 0;
+  }
+
+  isStepOrderOrSpecificInstructionsDirty(): boolean {
+      if (this.domain.wiLockState.isStepOrderDirty ||
+          this.domain.wiLockState.isSpecificInstructionsDataDirty) {
+          this.tipSharedService.messageDialogBoxService.show(
+              this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"),
+              this.enums.MESSAGE_DIALOG_BOX.OK
+          );
+          return true; // Blocked
+      }
+      return false; // Not blocked
+  }
+
+  override hasUnsavedChanges(): boolean {
+      return this.hasWorkOrderLock();
+  }
+
+  override unlockRecordsOnExit(): void {
+          this.unlockAndResetState(undefined, true);
+  }
+
+  private setLockState(workOrder: string, lockedByOther: boolean): void {
+      this.domain.wiLockState.lockedWorkOrder = workOrder;
+      this.domain.wiLockState.lockedByOther = lockedByOther;
+  }
+
+  private setLockStateWithMessage(lockStatusData: any, workOrder: string, lockedByOther: boolean): void {
+      this.domain.wiLockState.recordLockStatusMessage = this.generateRecordLockInfoMessage(lockStatusData);
+      this.setLockState(workOrder, lockedByOther);
+  }
+  
+  private clearLockState(): void {
+      this.domain.wiLockState.lockedWorkOrder = '';
+      this.domain.wiLockState.lockedByOther = false;
+      this.domain.wiLockState.recordLockStatusMessage = '';
+  }
+
+  private buildLockParams(workOrder: string): any {
+      return {
+          "businessUnit": this.userData.businessUnit,
+          "loginId": this.userData.loginId,
+          "lockSN": 0,
+          "lockValue": workOrder,
+          "moduleCode": "WI"
+      };
+  }
+
+  private performNavigationLockSequence(newWorkOrder: string): void {
+      this.unlockAndResetState(this.domain.wiLockState.lockedWorkOrder);
+      this.clearLockState();
+      if (newWorkOrder) {
+          this.checkWorkInstructionLockStatus(newWorkOrder);
+      }
+  }
+
+  private fetchWorkInstructionLockStatus(workOrder: string): Promise<any> {
+      return this.workInstructionService.workInstructionLockStatus(this.buildLockParams(workOrder)).toPromise();
+  }
+
+  acquireLockAndMarkDirty(
+      sectionName: string,
+      dirtyFlagGetter: () => boolean,
+      dirtyFlagSetter: (value: boolean) => void,
+      isDisabled: boolean | (() => boolean),
+      onPrepare?: () => void
+  ): void {
+    
+    console.log('PR-acquireLockAndMarkDirty:',sectionName);
+    
+    const workOrder = this.domain.workInstructions.selectedWo?.workOrder;
+    const disabled = typeof isDisabled === 'function' ? isDisabled() : isDisabled;
+    
+      if (dirtyFlagGetter() === true || 
+      this.domain.screenIsViewOnly || 
+      !workOrder || 
+      disabled ||
+      (this.domain.wiLockState.pendingSaveCount === 0 && this.hasWorkOrderLock())) {return;}
+
+      if (this.domain.wiLockState.pendingSaveCount === 0) {
+
+          this.lockWorkInstruction(workOrder).then(
+              lockStatus => {
+                  if (lockStatus && lockStatus.lockedBy === this.userData.loginId) {
+                      if (onPrepare) {onPrepare();}
+                      if (!dirtyFlagGetter()) {
+                          this.domain.wiLockState.pendingSaveCount++;
+                      }
+                      dirtyFlagSetter(true);
+                  }
+              },
+              error => {
+                  console.error(`Error acquiring lock for ${sectionName}:`, error);
+              }
+          );
+      } else {
+          if (onPrepare) {onPrepare();}
+          if (!dirtyFlagGetter()) {
+              this.domain.wiLockState.pendingSaveCount++;
+          }
+          dirtyFlagSetter(true);
+      }
+  }
+
+  releaseLockAndMarkClean(
+      sectionName: string,
+      dirtyFlagGetter: () => boolean,
+      dirtyFlagSetter: (value: boolean) => void,
+      onCleanup?: () => void
+  ): void {
+      if (dirtyFlagGetter() && this.domain.wiLockState.pendingSaveCount > 0) {
+          this.domain.wiLockState.pendingSaveCount--;
+        if (this.domain.wiLockState.pendingSaveCount === 0) {
+              this.unlockAndResetState();
+          }
+      }
+      dirtyFlagSetter(false);
+      if (onCleanup) {onCleanup();}
+  }
+
+  lockWorkInstruction(workOrder: string): Promise<any> {
+
+      if (workOrder && workOrder !== '') {
+          return this.workInstructionService.workInstructionLock(this.buildLockParams(workOrder)).toPromise().then(data => {
+
+              if (data && data.lockStatus) {
+                  const lockedByOther = data.lockStatus.lockedBy != this.userData.loginId || data.lockStatus.lockedInOtherSession === 'T';
+                  const woToSet = (data.lockStatus.lockedBy == this.userData.loginId && data.lockStatus.lockedInOtherSession !== 'T') ? workOrder : '';
+
+                  this.setLockStateWithMessage(data.lockStatus, woToSet, lockedByOther);
+
+                  if (data.lockStatus.lockedBy == this.userData.loginId && data.lockStatus.lockedInOtherSession === 'T') {
+                      this.tipSharedService.messageDialogBoxService.show(
+                          this.domain.wiLockState.recordLockStatusMessage,
+                          this.enums.MESSAGE_DIALOG_BOX.OK
+                      );
+                  }
+
+                  return data.lockStatus;
+              }
+              return null;
+          });
+      }
+      return Promise.resolve(null);
+  }
+
+
+  unlockAndResetState(workOrder?: string, cleanup?: boolean): void {
+      let woToUnlock = workOrder || this.domain.workInstructions.selectedWo?.workOrder;
+
+      if (!woToUnlock || woToUnlock == '' || this.domain.wiLockState.lockedWorkOrder == '') {return;}
+
+          this.domain.wiLockState.pendingSaveCount = 0;
+
+          this.domain.dispatchEvent("RESET_ALL_DIRTY_FLAGS");
+
+          this.workInstructionService.unlockWorkInstruction(this.buildLockParams(woToUnlock), cleanup).subscribe();
+          this.clearLockState();
+          if (this.currentSubscribedWorkOrder === woToUnlock) {
+              const topic = "WI" + woToUnlock + this.userData.businessUnit;
+              this.unsubscribeFromTopic(topic);
+              this.currentSubscribedWorkOrder = undefined;
+          }
+
+  }
+
+  //Sends work instruction notification to other users WITHOUT creating database locks.
+  sendWorkInstructionNotification(workOrder: string): void {
+      if (!workOrder || workOrder === '') {return;}
+
+      this.angularDataService.workInstructionNotify(this.buildLockParams(workOrder)).subscribe(
+          data => {
+              if (data && data.success) {
+                  $log.info(`Work instruction notification sent for work order: ${workOrder}`);
+              } else {
+                  $log.warn(`Failed to send work instruction notification: ${data?.message}`);
+              }
+          },
+          error => {
+              $log.error('Error sending work instruction notification:', error);
+          }
+      );
+  }
+
+  private unsubscribeFromTopic(topic: string): void {
+      if (this.notificationService) {
+
+          const index = this.domain.topicSubscribers.findIndex(item =>item.topic === topic);
+          
+          if (index !== -1) {
+              const subscriber = this.domain.topicSubscribers[index];
+
+              this.notificationService.unsubscribe(topic, subscriber.scope);
+
+              this.domain.topicSubscribers.splice(index, 1);
+          }
+      }
+  }
+
+  async checkWorkInstructionLockStatus(workOrder: string): Promise<void> {
+      
+    if(!workOrder || workOrder == ''){return;}
+
+      if (this.currentSubscribedWorkOrder && this.currentSubscribedWorkOrder !== workOrder) {
+          const oldTopic = "WI" + this.currentSubscribedWorkOrder + this.userData.businessUnit;
+          this.unsubscribeFromTopic(oldTopic);
+      }
+      this.currentSubscribedWorkOrder = workOrder;
+
+      try {
+          const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
+
+          if (lockStatus && lockStatus.isLocked) {
+              const lockedByOther = lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T';
+              const woToSet = (lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') ? workOrder : '';
+              this.setLockStateWithMessage(lockStatus, woToSet, lockedByOther);
+          }
+
+          if (this.notificationService) {
+              const topic = "WI" + workOrder + this.userData.businessUnit;
+
+              this.manageSubscription(
+                  topic,
+                  this,
+                  this.domain.topicSubscribers,
+                  this.notificationService
+              );
+          }
+
+      } catch (error) {
+          console.error('Error checking lock status:', error);
+      }
+
+  }
+
+  generateRecordLockInfoMessage(lockStatus: any): string {
+      return (!lockStatus || !lockStatus.isLocked) ? '' : `Locked by: ${lockStatus.lockedBy || 'Unknown'} (${lockStatus.lockedByName || lockStatus.lockedBy || 'Unknown'}) on ${lockStatus.dateLocked ? new Date(lockStatus.dateLocked).toLocaleString() : ''}`;
+  }
+
+  /**
+   * Verifies lock status before proceeding with critical operation.
+   * Use it with await
+   EG: if (!await this.verifyLockAndProceed()) return;
+   **/
+  async verifyLockAndProceed(): Promise<boolean> {
+      let workOrder = this.domain.workInstructions.selectedWo?.workOrder;
+      if (!workOrder) {
+          return false;
+      }
+      try {
+          const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
+          if (lockStatus && lockStatus.isLocked) {
+              if (lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T') {
+                  let message = this.generateRecordLockInfoMessage(lockStatus);
+                  this.tipSharedService.messageDialogBoxService.show(
+                      message,
+                      this.enums.MESSAGE_DIALOG_BOX.OK
+                  );
+                  return false;
+              }
+          }
+
+          return true;
+      } catch (error) {
+          console.error('Error verifying lock status:', error);
+          this.tipSharedService.messageDialogBoxService.show(
+              'Unable to verify lock status. Please try again.',
+              this.enums.MESSAGE_DIALOG_BOX.OK
+          );
+          return false;
+      }
+  }
+
+  onNotificationArrived(data: any): void {
+      const currentWorkOrder = this.domain.workInstructions.selectedWo?.workOrder;
+
+      if (!currentWorkOrder || !data.lockValue || data.lockValue !== currentWorkOrder) {return;}
+
+      if (data.isLocked && data.lockedBy != this.userData.loginId) {
+          const wasAlreadyLocked = this.domain.wiLockState.lockedByOther;
+          this.setLockStateWithMessage(data, '', true);
+          // Prevent duplicate lock modals: if modal exists AND we were already locked, skip
+          const modalRef = this.tipSharedService.messageDialogBoxService.bsModalRef;
+          const isLockModalAlreadyShowing = modalRef && wasAlreadyLocked;
+
+          if (!isLockModalAlreadyShowing) {
+              this.tipSharedService.messageDialogBoxService.show(
+                  this.domain.wiLockState.recordLockStatusMessage,
+                  this.enums.MESSAGE_DIALOG_BOX.OK
+              );
+          }
+
+      } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+
+          this.handleRecordLockForSameUserOnNotificationArrived(data, "WI", {
+              "showPromptIfLockedInOtherSession": true,
+              "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
+              "handleLockInOtherSession": () => {
+                  this.setLockState('', true);
+              },
+              "onClickOkInPrompt": () => {
+              }
+          }, true);
+      } else if (!data.isLocked) {
+        this.clearLockState();
+    }
+
+  }
 }

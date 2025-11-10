@@ -1,9 +1,11 @@
 // LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
 import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
-import BaseComponentController from '../../../baseComponent.controller';
+import { WorkInstructionCommonController } from '../../workInstructionCommon.controller';
 import $log from 'hlog';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
+import { workInstructionService } from '../../workInstruction.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
@@ -34,11 +36,10 @@ import { DomSanitizer } from "@angular/platform-browser";
     selector: 'work-instruction-specific-instruction-data',
     templateUrl: './workinstructionspecificinstructionsdata.html'
 })
-export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
+export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstructionCommonController {
 
     workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
     customElementData: any;
-    domain: WorkInstructionDomain;
     recordAssetGroupsGridContainer: string;
     customDataCaptureView: any;
     visibleAttachSettings: any;
@@ -108,11 +109,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
+    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, workInstructionDomain : WorkInstructionDomain, tipSharedService: TipSharedService, workInstructionService: workInstructionService, notificationService: NotificationService,
         private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
-        super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
-        this.domain = workInstructionDomain;
-        this.angularDataService = angularDataService;
+        super( 'WorkInstructionSpecificInstructionsData', workInstructionDomain, tipSharedService, workInstructionService, notificationService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( );
@@ -368,6 +367,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     editRecord() {
+        this.acquireLockAndMarkDirty(
+            'Specific Instructions - Text',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+            this.domain.screenIsViewOnly
+        );
         this.domain.workInstructions.recordEdited = true;
         this.domain.workInstructions.textEdited = true;
     }
@@ -1055,6 +1060,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
+            this.acquireLockAndMarkDirty(
+                'Specific Instructions - Custom Element',
+                () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+                (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+                this.domain.screenIsViewOnly
+            );
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         } else {
@@ -1167,6 +1178,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
+        this.acquireLockAndMarkDirty(
+            'Specific Instructions - Attachment',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+            this.domain.screenIsViewOnly
+        );
         this.domain.workInstructions.recordEdited = true;
     }
 
@@ -1178,6 +1195,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
+        this.acquireLockAndMarkDirty(
+            'Specific Instructions - Visible Attachment',
+            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
+            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
+            this.domain.screenIsViewOnly
+        );
         this.domain.workInstructions.recordEdited = true;
     }
 

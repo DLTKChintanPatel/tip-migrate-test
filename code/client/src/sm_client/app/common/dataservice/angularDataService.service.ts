@@ -6978,6 +6978,26 @@ export class AngularDataService {
         }
     }
 
+    workInstructionLock(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('workInstructionLock', request, true);
+    }
+
+    workInstructionNotify(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('workInstructionNotify', request);
+    }
+
+    unlockWorkInstruction(request: RecordLockingRequestDTO, cleanUp?: boolean) {
+        if (cleanUp) {
+            return this.doSyncPut<RecordLockingResponseDTO>('unlockWorkInstruction', request);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('unlockWorkInstruction', request);
+        }
+    }
+
+    workInstructionLockStatus(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockStatusDTO>('workInstructionLockStatus', request);
+    }
+
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
         return this.doPut<NonconformSplitTraceResponseDTO>('nc/splitTraceable', params);
     }
