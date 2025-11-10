@@ -1443,6 +1443,46 @@ export const routes: Routes = [
           }
         ]
       },
+      // ===== Failure Mode & Effects MODULE =====
+      // ===== Process =====
+      {
+        path: 'failuremodeeffects',
+        loadChildren: () => import('./components/failureModeEffects/failureModeEffects.route').then(m => m.FailureModeEffectsRoutes)
+      },
+      // ===== Reports =====
+      {
+        path: 'fmereports',
+        loadChildren: () => import('./components/failureModeEffects/fmeReports/fmeReports.route').then(m => m.FmeReportsRoutes),
+      },
+      // ===== Administration - Module Setup =====
+      // FME Notification Template
+      {
+        path: 'fmenotificationtemplate',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.route').then(m => m.FmeNotificationTemplateRoutes)
+      },
+      // FME Process Report Type
+      {
+        path: 'fmeprocessreporttype',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.route').then(m => m.FmeProcessReportTypeRoutes),
+      },
+      // FME Type
+      {
+        path: 'fmetype',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.route').then(m => m.FmeTypeRoutes),
+      },
+
+      // ===== Code Maintenance - FME Escalation =====
+      {
+        path: 'fmeescalation',
+        loadChildren: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalation.route').then(m => m.FmeEscalationRoutes),
+      },
+
+      // ===== Code Maintenance - FME Void =====
+      {
+        path: 'fmevoid',
+        loadChildren: () => import('./components/codeMaintenance/fmeVoid/fmeVoid.route').then(m => m.FmeVoidRoutes),
+      },
+
       {
         path: 'gagetool',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)
