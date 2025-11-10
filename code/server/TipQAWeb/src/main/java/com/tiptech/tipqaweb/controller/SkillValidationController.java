@@ -106,27 +106,22 @@ public class SkillValidationController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
-                    // Call service to check if skill level is active
                     boolean isActive = skillValidationService.checkSkillLevelActive(
                             request.getSkillLevel(),
                             request.getBusinessUnit()
                     );
-
                     response.setIsActive(isActive);
                     response.setSkillLevel(request.getSkillLevel());
 
                     if (!isActive) {
                         response.setMessage("Skill Level is not active or has been deleted");
                     }
-
-                    //response.setSuccess(true);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            //response.setSuccess(false);
             response.setMessage("Error checking skill level status: " + th.getMessage());
         }
         return response;

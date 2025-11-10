@@ -142,7 +142,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                         }
                     }
                     if (lacksSkill && firstLackingSkill) {
-                        // Check if the skill level is active before showing any modal
                         let checkRequest = {
                             skillLevel: firstLackingSkill.skillLevel,
                             businessUnit: this.userData.businessUnit
@@ -151,10 +150,8 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                         this.angularDataService.checkSkillLevelActive(checkRequest).subscribe(
                             (response) => {
                                 if (response && response.isActive) {
-                                    // Skill level is active, proceed with showing modal
                                     this.proceedWithSkillValidationModal();
                                 } else {
-                                    // Skill level is not active (deleted/archived)
                                     let errorMessage = `The Skill Level ${firstLackingSkill.skillLevel} associated with this Operation Code has been deleted. Please review`;
                                     this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
@@ -177,10 +174,8 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 
     proceedWithSkillValidationModal() {
-        // Original logic to show the skill validation modal
         if (this.userData.samlUser === true) {
             this.skillLevelOverrideListData = [];
-            // SAML USER - check skill already override for current user
             let params: SkillLevelOverrideDTO = {
                 "modLinkFrom":  this.lookupParams.modLinkFrom,
                 "modLinkPk":  this.lookupParams.valueSn,
@@ -223,12 +218,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 
     openSupervisorOverrideModal() {
-        // Skill level has already been validated as active before the modal appeared
-        // Just proceed with opening the supervisor override modal
-        this.proceedWithSupervisorOverride();
-    }
-
-    proceedWithSupervisorOverride() {
         if (this.userData.samlUser != true) {
             showModal(this.supervisorOverrideComponent.nativeElement)
             $("#loginIdInput").trigger("focus");
@@ -236,7 +225,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                 $("#loginIdInput").select();
             }
         } else if (this.userData.samlUser === true) {
-            // SAML USER
             console.log("Open SSO Login");
             let valueSn = this.lookupParams.valueSn;
             window.localStorage.setItem('modLinkFrom', this.lookupParams.modLinkFrom);

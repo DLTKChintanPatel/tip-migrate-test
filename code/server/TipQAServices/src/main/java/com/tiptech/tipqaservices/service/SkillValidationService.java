@@ -140,7 +140,6 @@ public class SkillValidationService {
 
     public boolean checkSkillLevelActive(String skillLevel, String businessUnit) {
         try {
-            // Call DAO to check skill level status
             List<String> bussinessUnitList=new ArrayList<>();
             bussinessUnitList.add(businessUnit);
             GInspSkillLevel inspSkillLevel =inspSkillLevelDAO.checkActiveSkillLevel(skillLevel,bussinessUnitList);
@@ -150,7 +149,6 @@ public class SkillValidationService {
             }
             return isActive;
         } catch (Exception e) {
-            // Log error and return false if there's any issue
             return false;
         }
     }
