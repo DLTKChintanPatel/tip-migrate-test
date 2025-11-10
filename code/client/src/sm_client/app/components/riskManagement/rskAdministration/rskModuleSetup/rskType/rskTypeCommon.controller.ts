@@ -27,7 +27,7 @@ export class RskTypeCommonController extends BaseComponentController {
     
     activate(): void {
         super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.rsktype.rsktypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/rsktype/rsktypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -144,12 +144,12 @@ export class RskTypeCommonController extends BaseComponentController {
         let shouldPreventStateChange: boolean = false;
         let relationTabList: string[] = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab: string[] = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
-        let allowedState: string[] = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+        let allowedState: string[] = [ '/app/rsktype/rsktypeactivation', '/app/rsktype/rsktypenotifications/rsktypeescalation', '/app/rsktype/rsktypevoidrevisionreassignment', '/app/rsktype/rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
-        } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
+        } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('/app/rsktype/rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
