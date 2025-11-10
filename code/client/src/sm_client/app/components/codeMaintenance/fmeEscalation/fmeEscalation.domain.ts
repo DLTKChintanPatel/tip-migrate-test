@@ -23,7 +23,6 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
     originalGridData: (FmeRecord) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     queriedData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -37,7 +36,7 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'FMEfrmFmeEscalation1108';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.fmeescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/fmeescalation", "RESULT");
         this.clear();
     }
 
@@ -51,9 +50,6 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
 
     clear () {
         this.queryData = {
-            "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
-        };
-        this.userData = {
             "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
         };
         this.queriedData = {};
@@ -163,7 +159,6 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
 
     clearQueryData(){
         this.queryData = {};
-        this.userData = {};
     }
 
 }

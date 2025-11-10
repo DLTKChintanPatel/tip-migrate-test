@@ -25,6 +25,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'commodity-code-form-view',
@@ -35,7 +36,8 @@ import { Router } from '@angular/router';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
@@ -83,7 +85,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
-        // Add your grid container and generic name.
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
     }
@@ -209,7 +210,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -221,14 +221,12 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         };
       
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
                 e.editorOptions.maxLength = 20;
             }
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             console.log(`domain.recordEdited: ${JSON.stringify(this.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey)}`);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) || (this.selectedRelationKey.businessUnit != this.userData.businessUnit)) {
                 e.cancel = true;
@@ -250,7 +248,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         };
 
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
             if (this.screenIsViewOnly) {
             e.component.columnOption("clauseCode", "allowEditing", false);
@@ -259,7 +256,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowKeys.length > 0) {
                 if (!this.domain.recordEdited) {
                     this.selectedRelationKey = e.selectedRowKeys[0];

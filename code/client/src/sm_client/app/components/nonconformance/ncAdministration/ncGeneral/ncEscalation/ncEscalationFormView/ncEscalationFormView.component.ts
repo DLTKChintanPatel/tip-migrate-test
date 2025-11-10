@@ -13,22 +13,22 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'nc-escalation-form-view',
     templateUrl: './ncEscalationFormView.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    FormsModule,
     LoginIdFindFormComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipDateFieldComponent
   ],
     
 })
@@ -96,7 +96,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                     let params = {
                         "nonconform":       this.record,
                         "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain.userData.selectedStatus,
+                        "selectedNcStatus": this.domain.queryData.selectedStatus,
                     };
 
                     this.ncEscalationFormViewService.saveEscalationData(params)

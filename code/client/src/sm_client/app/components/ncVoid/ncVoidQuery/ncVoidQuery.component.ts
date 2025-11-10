@@ -25,16 +25,24 @@ import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 @Component({
 	selector: 'nc-void-query',
 	templateUrl: './ncVoidQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     CommonModule,
+    FormsModule,
+    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent,
     TipQaUiComponent,
+    TipQaUiLabelComponent,
+    ValidationSetupComponent,
+    TipQaUiDropDownComponent,
     WorkOrderFindFormComponent,
     PartNumberFindFormComponent,
     ReassigneeFindFormComponent,
@@ -75,7 +83,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        this.domain.userData.statusList = this.buildStatusList();
+        this.domain.queryData.statusList = this.buildStatusList();
         this.allOpenNcStatus();
         this.defaultUiFields();
     }
@@ -85,7 +93,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
             this.defaultUiFields();
-            this.domain.userData.statusList = this.buildStatusList();
+            this.domain.queryData.statusList = this.buildStatusList();
         });
     }
 
@@ -94,12 +102,12 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     queryData(){
-        let params = Object.assign({}, this.domain.userData, { "statusList": undefined });
-        if (this.domain.userData.ncStatus) {
-            if ( Array.isArray(this.domain.userData.ncStatus) ) {
-                params.ncStatus = this.domain.userData.ncStatus;
+        let params = Object.assign({}, this.domain.queryData, { "statusList": undefined });
+        if (this.domain.queryData.ncStatus) {
+            if ( Array.isArray(this.domain.queryData.ncStatus) ) {
+                params.ncStatus = this.domain.queryData.ncStatus;
             } else {
-                params.ncStatus = [ this.domain.userData.ncStatus ];
+                params.ncStatus = [ this.domain.queryData.ncStatus ];
             }
         } else {
             this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
@@ -133,7 +141,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncnumber",
                 "helpdoc_key":    "NC_NUMBER",
                 "ngClickEvent":     this.openCaNumberFindForm.bind(this),
@@ -148,7 +156,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        this.domain.userData,
+                "dataSource":        this.domain.queryData,
                 "dropdownselection": "statusList",
                 "bindValue":         "ncStatus",
                 "allOpenEvent":      this.allOpenNcStatus.bind(this),
@@ -164,7 +172,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "ncPn",
                 "ngClickEvent":     this.openPartNumberFindForm.bind(this),
                 "helpdoc_key":      "PART_NUMBER",
@@ -179,7 +187,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "ncCommodity",
                 "ngClickEvent":     this.openCommodityFindForm.bind(this),
                 "helpdoc_key":      "COMMODITY_CODE",
@@ -194,7 +202,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "ncWhoResp",
                 "ngClickEvent":     this.openPersonApprovalGroupFindForm.bind(this),
                 "helpdoc_key":      "ASSIGNED_TO",
@@ -209,7 +217,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "ncRecNum",
                 "ngClickEvent":     this.openReceiverFindForm.bind(this),
                 "helpdoc_key":      "RECEIVER_NUMBER",
@@ -224,7 +232,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncPo",
                 "helpdoc_key":    "PO_NUMBER",
                 "maxlength":      20
@@ -238,7 +246,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncLn",
                 "helpdoc_key":    "PO_LINE_NUMBER",
                 "maxlength":      10
@@ -252,7 +260,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":        this.domain.userData,
+                "dataSource":        this.domain.queryData,
                 "bindValue":        "ncSupplier",
                 "ngClickEvent":      this.openNcSupplierFindForm.bind(this),
                 "helpdoc_key":      "SUPPLIER",
@@ -267,7 +275,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncSupPn",
                 "helpdoc_key":    "SUPPLIER_PART_NUMBER",
                 "maxlength":      50
@@ -281,7 +289,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncFailChain",
                 "helpdoc_key":    "FAILURE_CHAIN",
                 "maxlength":      7
@@ -295,7 +303,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.userData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "ncReferenceDoc",
                 "helpdoc_key":    "REFERENCE_DOCUMENT",
                 "maxlength":      15
@@ -309,7 +317,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.userData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "workOrder",
                 "ngClickEvent":     this.openWorkOrderFindForm.bind(this),
                 "helpdoc_key":      "WORK_ORDER",
@@ -337,7 +345,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     workOrderFindFormClickedOk(data: WorkOrderFindFormEvent) {
-        this.domain.userData.workOrder = data.workOrder;
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     openNcSupplierFindForm() {
@@ -345,7 +353,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     supplierFindFormClickedOk(data) {
-        this.domain.userData.ncSupplier = data[0].supplierNumber;
+        this.domain.queryData.ncSupplier = data[0].supplierNumber;
     }
 
     openReceiverFindForm() {
@@ -353,7 +361,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     receiverFindFormClickedOk(data) {
-        this.domain.userData.ncRecNum = data[0].receiverNum;
+        this.domain.queryData.ncRecNum = data[0].receiverNum;
     }
 
     openPersonApprovalGroupFindForm() {
@@ -362,9 +370,9 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     approvalGroupFindFormGridClickOK(data) {
         if (data[0].apprGrp) {
-            this.domain.userData.ncWhoResp = data[0].apprGrp;
+            this.domain.queryData.ncWhoResp = data[0].apprGrp;
         } else if (data[0].loginId) {
-            this.domain.userData.ncWhoResp = data[0].loginId;
+            this.domain.queryData.ncWhoResp = data[0].loginId;
         }
     }
 
@@ -373,7 +381,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     commodityFindFormClickedOk(data) {
-        this.domain.userData.ncCommodity = data[0].commRefNum;
+        this.domain.queryData.ncCommodity = data[0].commRefNum;
     }
 
     openPartNumberFindForm() {
@@ -381,17 +389,17 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     partNumberFindFormClickedOk(data) {
-        this.domain.userData.ncPn = data[0].partNumber;
+        this.domain.queryData.ncPn = data[0].partNumber;
     }
 
     allOpenNcStatus(element?: any) {
-        this.domain.userData.ncStatus = this.domain.userData.statusList.map(item => item.id);
-        let index = this.domain.userData.ncStatus.indexOf('CLS');
-        this.domain.userData.ncStatus.splice(index, 1);
+        this.domain.queryData.ncStatus = this.domain.queryData.statusList.map(item => item.id);
+        let index = this.domain.queryData.ncStatus.indexOf('CLS');
+        this.domain.queryData.ncStatus.splice(index, 1);
     }
 
     clearNcStatus() {
-        this.domain.userData.ncStatus = [];
+        this.domain.queryData.ncStatus = [];
     }
 
     openCaNumberFindForm() {
@@ -400,7 +408,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     nonconformanceFindFormGridClickOK(data) {
         if ( data && data[0].ncnumber) {
-            this.domain.userData.ncnumber = data[0].ncnumber;
+            this.domain.queryData.ncnumber = data[0].ncnumber;
         }
     }
 

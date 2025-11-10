@@ -1,9 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import {CommodityCodeService} from './commodityCode.service';
@@ -85,7 +83,6 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
 
         this.commodityCodeService.saveUpdateCommodityCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessageParent = warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);

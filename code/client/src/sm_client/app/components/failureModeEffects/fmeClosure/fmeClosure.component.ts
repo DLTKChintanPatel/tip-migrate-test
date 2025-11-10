@@ -3,14 +3,14 @@ import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHel
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { Router, RouterModule } from '@angular/router';import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
@@ -25,6 +25,7 @@ import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponent
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     closureComment?: string,
@@ -37,8 +38,15 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     imports: [
         CommonModule,
         FormsModule,
+        RouterModule,
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipValidationTypeInfoComponent,
+        TipQaUiComponent
     ]
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

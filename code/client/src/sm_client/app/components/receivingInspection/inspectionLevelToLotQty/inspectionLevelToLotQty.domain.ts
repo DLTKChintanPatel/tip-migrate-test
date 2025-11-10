@@ -5,6 +5,7 @@ import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gS
 import { GSampleLettersDTO } from "src/sm_client/app/common/dataservice/dto/gSampleLettersDTO.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { DomainInterface } from "../../../interfaces/domain.interface";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 export type InspectionLevelToLotQtyDomainEventTypes = 'INSPECTION_LEVEL_RECORD_CHANGED' | 'UPDATED_INSPECTION_LEVEL_LIST';
 
 const AP = new WeakMap();
@@ -41,17 +42,17 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
         this.currentSelectedRecord = {};
     }
 
-    getTabSettings() {
+    getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title:'INSPECTION_LEVEL_LIST',
-                url:'app.riinspectionleveltolotqty.inspectionlevellist',
-                name:'inspectionLevelList'
+                title: 'INSPECTION_LEVEL_LIST',
+                url: '/app/riinspectionleveltolotqty/inspectionlevellist',
+                name: 'inspectionLevelList'
             },
             {
-                title:'LOT_QUANTITY_RELATION',
-                url:'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
-                name:'inspectionLevelLotQtyRel'
+                title: 'LOT_QUANTITY_RELATION',
+                url: '/app/riinspectionleveltolotqty/inspectionlevellotqtyrel',
+                name: 'inspectionLevelLotQtyRel'
             }]
     }
 

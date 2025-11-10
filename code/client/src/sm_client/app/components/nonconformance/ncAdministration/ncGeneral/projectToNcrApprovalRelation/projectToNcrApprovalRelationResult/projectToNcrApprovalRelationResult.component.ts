@@ -156,7 +156,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
             "project":      this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {
@@ -210,7 +210,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectNcrApprovalRelDeleteRequestDTO = {
             "ncProLogPk":   this.selectedRelation.ncProLogPk,
             "ncProject":    this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu":     this.domain.queryData.usingChildren,
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
 
         };
@@ -461,7 +461,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.projectToNcrApprovalRelationResultService.saveProjectToNcrApprovalCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
@@ -505,7 +505,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
             "project":      projectData.project,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {

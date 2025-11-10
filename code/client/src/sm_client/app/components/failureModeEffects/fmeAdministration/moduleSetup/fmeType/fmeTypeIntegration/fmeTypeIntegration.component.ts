@@ -6,14 +6,15 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-type-integration',
     templateUrl: './fmeTypeIntegration.html' ,
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class FmeTypeIntegrationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {

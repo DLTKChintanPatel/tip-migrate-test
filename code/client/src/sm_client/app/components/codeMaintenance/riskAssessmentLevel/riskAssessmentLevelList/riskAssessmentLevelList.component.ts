@@ -1,7 +1,8 @@
 'use strict';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -97,7 +98,6 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.riskAssessmentLevelGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -115,10 +115,9 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         gridConfig.toolbar = this.riskAssessmentLevelGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
+                    this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -135,4 +134,4 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
-}// Missing CommonModule export
+}

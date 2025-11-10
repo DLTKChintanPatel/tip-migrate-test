@@ -15,13 +15,15 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-task-plan-template-query',
 	templateUrl: './ncTaskPlanTemplateQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
+        CommonModule,
         FormsModule,
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
@@ -57,9 +59,9 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: TemplateNameListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "templateName": this.domain.userData.templateName,
-            "templateDesc": this.domain.userData.templateDesc,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.ncTaskPlanTemplateQueryService.getTemplateNameList(params)
             .subscribe(data => {

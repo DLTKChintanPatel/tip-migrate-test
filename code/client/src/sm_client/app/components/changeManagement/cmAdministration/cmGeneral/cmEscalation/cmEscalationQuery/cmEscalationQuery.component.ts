@@ -49,7 +49,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
         this.domain = cmEscalationDomain;
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
-        this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+        this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
 
     ngOnInit(): void {
@@ -83,18 +83,18 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        if (!this.domain.userData.selectedStatus) {
+        if (!this.domain.queryData.selectedStatus) {
             let warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "selectedCMType":      this.domain.userData.cmType ? this.domain.userData.cmType : null,
-            "cmNumber":            this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "selectedCMType":      this.domain.queryData.cmType ? this.domain.queryData.cmType : null,
+            "cmNumber":            this.domain.queryData.cmNumber ? this.domain.queryData.cmNumber : null,
+            "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
             "businessUnit":        this.userData.businessUnit,
-            "selectedCMStatus":    this.domain.userData.selectedStatus,
+            "selectedCMStatus":    this.domain.queryData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.cmEscalationQueryService.getCmListForEscCm(params)
@@ -114,10 +114,10 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.domain.allOpenStatusSelected = true;
         } else {
-            this.domain.userData.selectedStatus = [];
+            this.domain.queryData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
     }

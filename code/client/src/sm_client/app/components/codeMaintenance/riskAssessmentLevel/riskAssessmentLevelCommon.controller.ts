@@ -1,10 +1,8 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
- import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
+import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class RiskAssessmentLevelCommonController extends BaseComponentController {
@@ -14,6 +12,6 @@ export class RiskAssessmentLevelCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevellist']);
+        this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevellist']);
     }
 }

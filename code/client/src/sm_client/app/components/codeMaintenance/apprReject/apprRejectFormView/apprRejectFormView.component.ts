@@ -1,19 +1,19 @@
 'use strict';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApprRejectFormViewService } from './apprRejectFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash'
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'appr-reject-form-view',
@@ -21,9 +21,11 @@ import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprRe
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
-
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
+})
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {
 
     apprRejectFormViewService: ApprRejectFormViewService;
@@ -31,12 +33,13 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     record: GApprReject;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super('apprRejectFormView', angularDataService, navigationService, apprRejectDomain, tipSharedService, router);
+    constructor(apprRejectFormViewService: ApprRejectFormViewService, apprRejectDomain: ApprRejectDomain,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectFormView', navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -124,7 +127,6 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
 
         this.apprRejectFormViewService.saveUpdateApprReject( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);

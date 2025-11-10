@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,15 +8,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProjectDomain } from '../Project.domain'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
-// MIGRATION: UI-Router removed
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-
 import { ProjectCommonController } from '../projectCommon.controller';
 import { ProjectListService } from './projectList.service';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
@@ -30,8 +27,9 @@ import * as lodash from 'lodash';
         CommonModule,
         GridComponent,
         FormsModule
-    ],  })
-  export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
+    ]
+})
+export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {
     projectListService: ProjectListService;
     projectListGridContainer: string;
     projectListGenericName: string;
@@ -45,6 +43,7 @@ import * as lodash from 'lodash';
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;
+
     constructor(projectListService: ProjectListService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("projectList", projectListService,angularDataService, messageDialogBoxService,navigationService, projectDomain, tipSharedService, router);
         this.projectListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER;
@@ -60,6 +59,7 @@ import * as lodash from 'lodash';
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "PROJECT_RECORD_CHANGED", () => {
@@ -69,6 +69,7 @@ import * as lodash from 'lodash';
             this.changeSelectedRow();
         });
     }
+
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.projectGridHelper = new GridHelper(this.angularDataService, this.projectListGridContainer, this.projectListGenericName, this.dataGrid.getGridInstance());
@@ -83,6 +84,7 @@ import * as lodash from 'lodash';
         )
         this.loadData();
     }
+
     loadData() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
             this.originalGridData = this.domain.originalGridData;
@@ -114,7 +116,6 @@ import * as lodash from 'lodash';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,10 +136,9 @@ import * as lodash from 'lodash';
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.project.projectformview')]);
+                    this.navigate(['/app/codemaintenance/project/projectformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

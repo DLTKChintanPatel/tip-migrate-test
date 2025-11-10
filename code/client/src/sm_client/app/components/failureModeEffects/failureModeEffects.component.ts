@@ -36,6 +36,13 @@ import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getCustomerName } from '../../utils/customerUtils';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { FmeListComponent } from './fmeList/fmeList.component';
+import { FmeIdentificationComponent } from './fmeIdentification/fmeIdentification.component';
+import { FmeClosureComponent } from './fmeClosure/fmeClosure.component';
+import { FmeApprovalsComponent } from './fmeApprovals/fmeApprovals.component';
+import { FmeProcessingComponent } from './fmeProcessing/fmeProcessing.component';
+import { FmeActionHistoryComponent } from './fmeActionHistory/fmeActionHistory.component';
+import { FmeTaskPlanComponent } from './fmeTaskPlan/fmeTaskPlan.component';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -59,8 +66,10 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         ReassigneeFindFormComponent,
-        TipAttachmentBarComponent
-    ]
+        TipInfoDrilldownComponent,
+        TipAttachmentBarComponent,
+        FmeSubscriptionComponent
+    ],
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;
@@ -167,7 +176,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     isInFmeTaskPlan () {
-        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.failuremodeeffects.fmetaskplan';
+        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/failuremodeeffects/fmetaskplan';
     }
 
     allowPrev() {
@@ -379,7 +388,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
+                    this.navigate(['/app/failuremodeeffects/fmelist']);
                 }
             }
         });
@@ -399,7 +408,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmelist')]);
+                this.navigate(['/app/failuremodeeffects/fmelist']);
             }
         });
     }
