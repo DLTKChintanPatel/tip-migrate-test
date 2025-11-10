@@ -135,7 +135,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.gaApprovalsgridCanEdit = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.screenName = this.stateName?.includes("workinstruction") ? "workInstruction" : null;
- 
+
         this.getSfeSetup();
     }
 
@@ -272,6 +272,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
         return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
     }
 
+    hasUnsavedChanges(): boolean {
+        if (this.screenName === "workInstruction" && this.parentVm?.domain) {
+            // For Module 5 (Approval), only check if record is locked by another user
+            // Same user should be able to use approval buttons even with unsaved changes
+            if (this.parentVm.domain.wiLockState.lockedByOther === true) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     loadGAApprovalsGrid (): void {
         let param: GPlanApprListRequestDTO = {
             "planItem":     this.planItem,
@@ -391,6 +402,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
+                    // Send notification after successful approval for Work Instructions
+                    if (this.screenName === "workInstruction" && this.parentVm) {
+                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                    }
                     this.reload(data);
                 }
             });
@@ -459,6 +474,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 if (data.message) {
                                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
+                                    // Send notification after successful cancel approval for Work Instructions
+                                    if (this.screenName === "workInstruction" && this.parentVm) {
+                                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                                    }
                                     this.reload(data1.workOrder);
                                 }
                             });
@@ -531,6 +550,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
             if (message) {
                 this.showWarningMessage(message);
             } else {
+                // Send notification after successful add requirement for Work Instructions
+                if (this.screenName === "workInstruction" && this.parentVm) {
+                    this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                }
                 this.loadGAApprovalsGrid();
             }
             this.unlockGenericRecord();
@@ -733,6 +756,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.notifyParentToUpdateData(data);
                         }
                     }
+                    // Send notification after successful mark approval for Work Instructions
+                    if (this.screenName === "workInstruction" && this.parentVm) {
+                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                    }
                     this.loadGAApprovalsGrid();
                 }
                 this.unlockGenericRecord();
@@ -860,6 +887,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 "snSpecInstructionsResponse": data.snSpecInstructions
                             };
                             this.notifyParentToUpdateData(refreshData);
+                            // Send notification after successful save comments for Work Instructions
+                            if (this.screenName === "workInstruction" && this.parentVm) {
+                                this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                            }
                             this.unlockGenericRecord();
                             this.updateDmWhereUsedList();
                         }, 0);

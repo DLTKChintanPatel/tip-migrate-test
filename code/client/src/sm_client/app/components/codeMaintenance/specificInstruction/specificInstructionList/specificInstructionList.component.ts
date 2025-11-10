@@ -406,6 +406,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     deleteSpecificInstruction () {
+        console.log('PR- deleteSpecificInstruction from spedictinstruction list component')
         this.specificInstructionRecord = lodash.cloneDeep( this.domain.currentSelectedSpecificInstructionRecord );
         this.specificInstructionRecord.RStatus = "I";
         this.processToDeleteSpcificIns();

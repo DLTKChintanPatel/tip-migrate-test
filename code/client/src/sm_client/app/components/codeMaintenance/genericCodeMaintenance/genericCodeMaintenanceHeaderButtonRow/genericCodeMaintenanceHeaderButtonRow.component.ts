@@ -29,6 +29,7 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Input() disableNewButton: boolean = false;
     @Input() disableDeleteButton: boolean = false;
     @Input() disalbeSaveCancelButton: boolean = false;
+    @Input() externalLockedByOther?: boolean;
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
@@ -50,24 +51,30 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableNewButton || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
 
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableDeleteButton || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
     isSaveDisable() {
-        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.domain.isViewOnly() || this.disalbeSaveCancelButton;
     }
 
     isCancelDisable() {
-        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton;
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disalbeSaveCancelButton;
     }
 
     isReactiveDisable() {
         return this.domain.isViewOnly() || this.checkBusinessUnit();
+    }
+
+    hasUnsavedChangesInParent(): boolean {
+        // For Module 4, only check if record is locked by another user
+        // Same user should be able to use buttons even with unsaved changes
+        return this.externalLockedByOther === true;
     }
 
 	prevRecord() {

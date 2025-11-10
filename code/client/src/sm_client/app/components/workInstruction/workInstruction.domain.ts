@@ -24,7 +24,8 @@ export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'SPECIFIC_INSTRUCTION_LIST_CHANGED' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
     'WO_RECORD_CHANGED' |
-    'SPECIFIC_LIST_GRID_DATA_CLEARED';
+    'SPECIFIC_LIST_GRID_DATA_CLEARED' |
+    'RESET_ALL_DIRTY_FLAGS';
 
 const TIC = new WeakMap();
 const AP = new WeakMap();
@@ -32,6 +33,15 @@ const AP = new WeakMap();
 export type PartitionedHtmlStringsAndSpanIds = {
     instructionStringsPartionedBySpan: string[];
     customElementSpanIds: number[];
+}
+
+export interface WILockState {
+    lockedWorkOrder: string;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    pendingSaveCount: number;
+    isStepOrderDirty: boolean;
+    isSpecificInstructionsDataDirty: boolean;
 }
 
 @Injectable({
@@ -85,6 +95,15 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     scrapStatusBySerial: Map<any,any>;
     openNcSerialNumbers: any;
     changeCommentsAttachSettings: TipAttachmentSettings;
+    wiLockState: WILockState = {
+        lockedWorkOrder: '',
+        lockedByOther: false,
+        recordLockStatusMessage: '',
+        pendingSaveCount: 0,
+        isStepOrderDirty: false,
+        isSpecificInstructionsDataDirty: false
+    };
+    topicSubscribers: any[] = [];
 
     constructor () {
         super();

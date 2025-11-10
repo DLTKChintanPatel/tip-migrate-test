@@ -4,7 +4,9 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import $log from 'hlog';
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "../workInstruction.domain"
+import { WorkInstructionDomain } from "../workInstruction.domain";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
@@ -25,8 +27,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstructionStepRelation', domain, tipSharedService );
+    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService ) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, workInstructionService, notificationService );
 
         if ( !this.vari ) {
             this.initLanguage( );
