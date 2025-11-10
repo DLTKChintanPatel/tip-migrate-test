@@ -38,7 +38,15 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dashboardRoute)
+      },
+      {
+        path: 'dashboardchartwizard',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.chartWizardRoute)
+      },
+      {
+        path: 'dashboarddatamanager',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
         path: 'dayofweek',
