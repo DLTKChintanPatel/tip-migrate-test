@@ -132,56 +132,38 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                 } else {
                     this.skillValidationGridData = data?.skillList;
                     let lacksSkill = false;
+                    let firstLackingSkill: UserSkillLevelAccessInfo = null;
                     for (let skill of this.skillValidationGridData) {
                         if (skill.skillCurrent == 'No') {
                             lacksSkill = true;
-                            break;
+                            if (!firstLackingSkill) {
+                                firstLackingSkill = skill;
+                            }
                         }
                     }
-                    if (lacksSkill) {
-                        if (this.userData.samlUser === true) {
-                            this.skillLevelOverrideListData = [];
-                            // SAML USER - check skill already override for current user 
-                            let params: SkillLevelOverrideDTO = {
-                                "modLinkFrom":  this.lookupParams.modLinkFrom,
-                                "modLinkPk":  this.lookupParams.valueSn,
-                                "overriddenFor": this.userData.loginId,
-                                "businessUnit": this.userData.businessUnit,
-                            }
-                            this.angularDataService.checkSkillOverride(params).subscribe(data => {
-                                if (data?.message) {
-                                    let warningMessage = data.message;
-                                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (lacksSkill && firstLackingSkill) {
+                        // Check if the skill level is active before showing any modal
+                        let checkRequest = {
+                            skillLevel: firstLackingSkill.skillLevel,
+                            businessUnit: this.userData.businessUnit
+                        };
+
+                        this.angularDataService.checkSkillLevelActive(checkRequest).subscribe(
+                            (response) => {
+                                if (response && response.isActive) {
+                                    // Skill level is active, proceed with showing modal
+                                    this.proceedWithSkillValidationModal();
                                 } else {
-                                    this.skillLevelOverrideListData = data?.gSkillLevelOverrideList;
-                                    if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
-                                        let overrideCommentsText;
-                                        let params1 = {
-                                            "moduleType": this.lookupParams.module,
-                                            "rStatus": "A",
-                                            "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
-                                            "businessUnit": this.skillLevelOverrideListData[0].businessUnit
-                                        };
-                                        this.angularDataService.getMemoText(params).pipe(map(res => res.body)).subscribe(data => {
-                                            overrideCommentsText = data.text;
-                                        });
-                                        let skillLevelValidationResponse: SkillLevelValidationResponse = {
-                                            "validation": true,
-                                            "overrideComments": overrideCommentsText,
-                                            "attachmentGrp": this.skillLevelOverrideListData[0].overrideAttachmentGrp,
-                                            "whoApproved": this.skillLevelOverrideListData[0].whoApproved
-                                        }
-                                        this.onOkClicked.emit(skillLevelValidationResponse);
-                                    } else {
-                                        console.log("Open skillLevelModal for SAML User");
-                                        showModal(this.skillLevelModalComponent.nativeElement)
-                                    }
+                                    // Skill level is not active (deleted/archived)
+                                    let errorMessage = `The Skill Level ${firstLackingSkill.skillLevel} associated with this Operation Code has been deleted. Please review`;
+                                    this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
-    
-                            });
-                        } else {
-                            showModal(this.skillLevelModalComponent.nativeElement)
-                        }
+                            },
+                            (error) => {
+                                console.error("Error checking skill level active status", error);
+                                this.messageDialogBoxService.show("Error checking skill level status. Please try again.", MESSAGE_DIALOG_BOX.OK);
+                            }
+                        );
                     } else {
                         let skillLevelValidationResponse: SkillLevelValidationResponse = {
                             "validation": true
@@ -194,7 +176,59 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         }
     }
 
+    proceedWithSkillValidationModal() {
+        // Original logic to show the skill validation modal
+        if (this.userData.samlUser === true) {
+            this.skillLevelOverrideListData = [];
+            // SAML USER - check skill already override for current user
+            let params: SkillLevelOverrideDTO = {
+                "modLinkFrom":  this.lookupParams.modLinkFrom,
+                "modLinkPk":  this.lookupParams.valueSn,
+                "overriddenFor": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+            }
+            this.angularDataService.checkSkillOverride(params).subscribe(data => {
+                if (data?.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.skillLevelOverrideListData = data?.gSkillLevelOverrideList;
+                    if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
+                        let overrideCommentsText;
+                        let params1 = {
+                            "moduleType": this.lookupParams.module,
+                            "rStatus": "A",
+                            "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
+                            "businessUnit": this.skillLevelOverrideListData[0].businessUnit
+                        };
+                        this.angularDataService.getMemoText(params).pipe(map(res => res.body)).subscribe(data => {
+                            overrideCommentsText = data.text;
+                        });
+                        let skillLevelValidationResponse: SkillLevelValidationResponse = {
+                            "validation": true,
+                            "overrideComments": overrideCommentsText,
+                            "attachmentGrp": this.skillLevelOverrideListData[0].overrideAttachmentGrp,
+                            "whoApproved": this.skillLevelOverrideListData[0].whoApproved
+                        }
+                        this.onOkClicked.emit(skillLevelValidationResponse);
+                    } else {
+                        console.log("Open skillLevelModal for SAML User");
+                        showModal(this.skillLevelModalComponent.nativeElement)
+                    }
+                }
+            });
+        } else {
+            showModal(this.skillLevelModalComponent.nativeElement)
+        }
+    }
+
     openSupervisorOverrideModal() {
+        // Skill level has already been validated as active before the modal appeared
+        // Just proceed with opening the supervisor override modal
+        this.proceedWithSupervisorOverride();
+    }
+
+    proceedWithSupervisorOverride() {
         if (this.userData.samlUser != true) {
             showModal(this.supervisorOverrideComponent.nativeElement)
             $("#loginIdInput").trigger("focus");
