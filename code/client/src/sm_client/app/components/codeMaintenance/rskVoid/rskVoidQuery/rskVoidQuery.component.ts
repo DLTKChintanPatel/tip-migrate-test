@@ -20,11 +20,13 @@ import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'rsk-void-query',
 	templateUrl: './rskVoidQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent, GenericCodeMaintenanceQueryComponent]
+    imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, 
+        PartNumberFindFormComponent, GenericCodeMaintenanceQueryComponent, TipTrimSpaceModule]
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;
@@ -201,11 +203,11 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.rskvoid.' + pageName;
+        let pagePath = `/app/rskvoid/${pageName}`;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params);
         }
     }
 
