@@ -16,23 +16,23 @@ import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'rsk-escalation-query',
 	templateUrl: './rskEscalationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         TipDateFieldModule,
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule
     ]
 })
 export class RskEscalationQuery extends BaseComponentController {
