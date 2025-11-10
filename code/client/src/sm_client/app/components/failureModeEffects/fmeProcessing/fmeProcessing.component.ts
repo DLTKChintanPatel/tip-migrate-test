@@ -16,7 +16,7 @@ import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasic
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
@@ -32,6 +32,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'fme-processing',
@@ -41,7 +42,13 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipValidationTypeInfoComponent,
+        ReassigneeFindFormComponent,
     ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -745,7 +752,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmetaskplan')]);
+        this.navigate(['/app/failuremodeeffects/fmetaskplan']);
     }
 
     disableAllValidationIcons() {

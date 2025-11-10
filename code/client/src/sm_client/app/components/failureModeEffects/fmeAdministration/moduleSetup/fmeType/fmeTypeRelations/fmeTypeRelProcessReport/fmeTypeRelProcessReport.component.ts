@@ -18,6 +18,7 @@ import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/c
 import { FmeProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
+import { DevExtremeModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-type-rel-process-report',
@@ -26,7 +27,8 @@ import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fm
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DevExtremeModule
     ]
 })
 export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
