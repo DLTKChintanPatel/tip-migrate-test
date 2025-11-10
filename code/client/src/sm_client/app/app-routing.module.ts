@@ -3223,10 +3223,6 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statisticalprocesscontrol',
-        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
-      },
-      {
         path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
