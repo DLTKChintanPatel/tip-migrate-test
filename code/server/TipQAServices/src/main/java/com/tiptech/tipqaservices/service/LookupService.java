@@ -1222,9 +1222,9 @@ public class LookupService {
         List<GModelNumber> modelNumberList = null;
         if(utilService.isSupplierRestricted()) {
             boolean activeBySiteCode = userInfo.isActivateSupplierBySiteCode();
-            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode);
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode, req.getIncludeInactive());
         } else {
-            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getIncludeInactive());
         }
         response.setModelNumberList(modelNumberList);
         return response;

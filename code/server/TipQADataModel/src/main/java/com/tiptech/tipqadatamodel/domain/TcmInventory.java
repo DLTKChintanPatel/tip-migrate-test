@@ -108,7 +108,6 @@ public class TcmInventory extends DomainBase {
     private Long handlingLifeWarningMinutes;
     
     // Enhanced Requalification Modal Fields (Bug TFS-2331817)
-    private Long mechanicalLifeMinutes;
     private Long stagingLifeMinutes;
     private Long accumulatedTime;
 
@@ -724,13 +723,6 @@ public class TcmInventory extends DomainBase {
     }
 
     // Enhanced Requalification Modal Getters and Setters (Bug TFS-2331817)
-    public Long getMechanicalLifeMinutes() {
-        return mechanicalLifeMinutes;
-    }
-
-    public void setMechanicalLifeMinutes(Long mechanicalLifeMinutes) {
-        this.mechanicalLifeMinutes = mechanicalLifeMinutes;
-    }
 
     public Long getStagingLifeMinutes() {
         return stagingLifeMinutes;

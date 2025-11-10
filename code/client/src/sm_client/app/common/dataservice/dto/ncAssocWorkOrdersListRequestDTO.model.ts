@@ -8,4 +8,5 @@ export interface NcAssocWorkOrdersListRequestDTO {
     traceabilityList?: string[];
     selectedNcLetterLines?: string[];
     ncQtyToAddOrRemove: number;
+    associatedWorkOrder?: string;
 }

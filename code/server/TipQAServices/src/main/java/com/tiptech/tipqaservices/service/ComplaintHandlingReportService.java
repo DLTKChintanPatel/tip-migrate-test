@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -235,26 +236,16 @@ public class ComplaintHandlingReportService {
             PropertyHelper.copyProperties(t, rptTemplate);
 
             if ("T".equals(rptTemplate.getAddPageHeader())) {
-                rptTemplate.setPageHeaderText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CH", "A",
-                                isNull(rptTemplate.getPageHeaderMtsn()) ? 0 : rptTemplate.getPageHeaderMtsn(),
-                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml())));
+                rptTemplate.setPageHeaderText(reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.CH.name(), rptTemplate.getBusinessUnit(), rptTemplate.getPageHeaderMtsn()));
             }
             if ("T".equals(rptTemplate.getShowIntroduction())) {
-                rptTemplate.setIntroductionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
-                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml())));
+                rptTemplate.setIntroductionContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), rptTemplate.getBusinessUnit(), rptTemplate.getIntroductionMtsn()));
             }
             if ("T".equals(rptTemplate.getAddPageFooter())) {
-                rptTemplate.setPageFooterText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CH", "A",
-                                isNull(rptTemplate.getPageFooterMtsn()) ? 0 : rptTemplate.getPageFooterMtsn(),
-                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml())));
+                rptTemplate.setPageFooterText(reportService.getPrintableTextFromMtsn(EnumTypes.MODULE_NAME.CH.name(), rptTemplate.getBusinessUnit(), rptTemplate.getPageFooterMtsn()));
             }
             if ("T".equals(rptTemplate.getShowClosing())) {
-                rptTemplate.setClosingText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
-                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml())));
+                rptTemplate.setClosingContent(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), rptTemplate.getBusinessUnit(), rptTemplate.getClosingMtsn()));
             }
 
             if (req.getChList().size() == 1) {
@@ -434,16 +425,12 @@ public class ComplaintHandlingReportService {
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
         if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
-            MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
-            MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
-            params.put("closing", StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getMemoHtml())));
+            params.put("closing", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), let.getBusinessUnit(), let.getClosingMtsn()));
         } else {
             params.put("closing", null);
         }
         if ("T".equals(let.getShowIntroduction()) && let.getIntroductionMtsn() > 0) {
-            MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getIntroductionMtsn());
-            MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
-            params.put("introduction", StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml( dto.getMemoHtml())));
+            params.put("introduction", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), let.getBusinessUnit(), let.getIntroductionMtsn()));
         } else {
             params.put("introduction", null);
         }
@@ -495,9 +482,7 @@ public class ComplaintHandlingReportService {
         for (ChProduct chProd : prodList) {
             ChLetterReportDetailDTO detail = new ChLetterReportDetailDTO();
             if (chProd.getProductMtsn() > 0) {
-                MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chProd.getProductMtsn());
-                MemoResponseDTO dto = memoService.getMemoText(mreq, chProd.getBusinessUnit());
-                detail.setProductComments(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml( dto.getMemoHtml())));
+                detail.setProductComments(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), chProd.getBusinessUnit(), chProd.getProductMtsn()));
             }
             detail.setChLetter(chProd.getChLetter());
             detail.setPartNumber(chProd.getPartNumber());
@@ -505,9 +490,7 @@ public class ComplaintHandlingReportService {
             ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(),
                     chProd.getChLetter());
             if ("T".equals(let.getShowInvestigationSummary()) && eval != null && eval.getEvaluationMtsn() > 0) {
-                MemoRequestDTO mreq = new MemoRequestDTO("CH", null, eval.getEvaluationMtsn());
-                MemoResponseDTO dto = memoService.getMemoText(mreq, eval.getBusinessUnit());
-                detail.setInvestigationSummary(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml( dto.getMemoHtml())));
+                detail.setInvestigationSummary(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), eval.getBusinessUnit(), eval.getEvaluationMtsn()));
             }
             List<ChSerialProduct> serProdList = complaintHandlingDAO.getChSerialProductList(chProd.getChsn(), chProd.getChLetter(), chProd.getBusinessUnit());
             List<String> serNums = serProdList.stream().map(item -> (item.getSn())).collect(Collectors.toList());
@@ -1035,7 +1018,7 @@ public class ComplaintHandlingReportService {
 
                 ProcessRepSectDTO sect1 = dto.getSectContent1();
 
-                sect1.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(prod.getCommentsText())));
+                sect1.setDescText(reportService.getPrintableMemoTextDtoFromText(prod.getCommentsText()));
 
                 if (!isNull(prod.getAttachmentGrp()) && (prod.getAttachmentGrp() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1096,7 +1079,7 @@ public class ComplaintHandlingReportService {
 
                 ProcessRepSectDTO sect = dto.getSectContent1();
 
-                sect.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(complaint.getEventProblemDescription())));
+                sect.setDescText(reportService.getPrintableMemoTextDtoFromText(complaint.getEventProblemDescription()));
 
                 if (!isNull(complaint.getAttachmentGrp()) && (complaint.getAttachmentGrp() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1149,7 +1132,7 @@ public class ComplaintHandlingReportService {
                 ProcessReportDTO dto = fillEvaluationData(eval, chRecord, evalMap, layoutObject, attachMgr, req, evalCustRec);
 
                 ProcessRepSectDTO sect1 = dto.getSectContent1();
-                sect1.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(eval.getCommentsText())));
+                sect1.setDescText(reportService.getPrintableMemoTextDtoFromText(eval.getCommentsText()));
 
                 if (!isNull(eval.getAttachmentGrp()) && (eval.getAttachmentGrp() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1214,7 +1197,7 @@ public class ComplaintHandlingReportService {
                 ProcessRepSectDTO sect1 = dto.getSectContent1();
 
                 // Cause Comments
-                sect1.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(getCauseCorrectiveActionCommentForChProcessReport(cca))));
+                sect1.setDescText(reportService.getPrintableMemoTextDtoFromText(getCauseCorrectiveActionCommentForChProcessReport(cca)));
 
                 if (!isNull(cca.getAttachGrpCause()) && (cca.getAttachGrpCause() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1226,7 +1209,7 @@ public class ComplaintHandlingReportService {
                 ProcessRepSectDTO sect2 = new ProcessRepSectDTO();
                 dto.setSectContent2(sect2);
 
-                sect2.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(cca.getCorrectiveActionDescription())));
+                sect2.setDescText(reportService.getPrintableMemoTextDtoFromText(cca.getCorrectiveActionDescription()));
                 //"Corrective Action Comments"
 
                 if (!isNull(cca.getAttachGrpCorr()) && (cca.getAttachGrpCorr() > 0)) {
@@ -1239,7 +1222,7 @@ public class ComplaintHandlingReportService {
                 ProcessRepSectDTO sect3 = new ProcessRepSectDTO();
                 dto.setSectContent3(sect3);
 
-                sect3.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(cca.getPreventiveActionDescription())));
+                sect3.setDescText(reportService.getPrintableMemoTextDtoFromText(cca.getPreventiveActionDescription()));
                 //"Preventative Action Comments",
 
                 if (!isNull(cca.getAttachGrpPrev()) && (cca.getAttachGrpPrev() > 0)) {
@@ -1270,12 +1253,10 @@ public class ComplaintHandlingReportService {
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
 
-            sect.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                    new MemoRequestDTO("CH", "A", isNull(chRecord.getApprovalMtsn()) ? 0 : chRecord.getApprovalMtsn(),
-                            chRecord.getBusinessUnit()), chRecord.getBusinessUnit(), false).getMemoHtml())));
+            sect.setDescText(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), chRecord.getBusinessUnit(), chRecord.getApprovalMtsn()));
 
             if (!isNull(chRecord.getAttachGrpAppr()) && (chRecord.getAttachGrpAppr() > 0)) {
-                List<String> list = reportService.getAttachmentList(attachMgr, new AttachmentRequestDTO("CA", "A",
+                List<String> list = reportService.getAttachmentList(attachMgr, new AttachmentRequestDTO(EnumTypes.MODULE_NAME.CH.name(), "A",
                                 chRecord.getAttachGrpAppr(), chRecord.getBusinessUnit()),
                         req.isPrintAttach());
                 sect.setAttachmentNames(list);
@@ -1321,7 +1302,7 @@ public class ComplaintHandlingReportService {
 
                 ProcessRepSectDTO sect = dto.getSectContent1();
 
-                sect.setDescriptionText(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(close.getClsCommentsText())));
+                sect.setDescText(reportService.getPrintableMemoTextDtoFromText(close.getClsCommentsText()));
 
                 if (!isNull(close.getAttachmentGrp()) && (close.getAttachmentGrp() > 0)) {
                     List<String> list = reportService.getAttachmentList(attachMgr,
@@ -1413,7 +1394,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chApprovalDataSource", chApprovalDataSource);
         if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
-            parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
+            parameters.put("chApprovalText", approvalData.getSectContent1().getDescText());
         } else {
             parameters.put("chApprovalAttachments", null);
             parameters.put("chApprovalText", null);

@@ -3085,6 +3085,7 @@ public class WorkOrderDAO extends BaseDAO {
         Long totalCount = 0L;
         String lockString = "";
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String currentDate = "";
         Map<String, String> loadOptions = req.getLoadOptions();
         if (loadOptions == null) {
@@ -3106,7 +3107,9 @@ public class WorkOrderDAO extends BaseDAO {
         if(loadOptions.containsKey("filter")){
                 String filterOptions = loadOptions.get("filter");
                 Map<String, Map<String,String>> columnMapping = WorkOrderListColumns.toMap();
-                filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
+                ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, columnMapping);
+                filterString = filterCriteria.getFilterString();
+                filterParams = filterCriteria.getParameters();
         }
 
         if (loadOptions.containsKey("take")) {
@@ -3819,11 +3822,13 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("workCenter", req.getWorkCenter());
         }
 
-            query.setParameter("skipRows", skipRows);
-            if(takeRows > 0) {
-                query.setParameter("takeRows", takeRows);
-            }
-        
+        query.setParameter("skipRows", skipRows);
+        if(takeRows > 0) {
+            query.setParameter("takeRows", takeRows);
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
 
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();

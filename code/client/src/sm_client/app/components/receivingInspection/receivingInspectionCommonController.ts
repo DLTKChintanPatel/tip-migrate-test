@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
-import { ReceivingInspectionDomain } from './receivingInspection.domain';
+import { ReceivingInspectionDomain, SkipLotModalResultType } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
@@ -1929,6 +1929,45 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         if (this.domain.lockedSn && this.domain.lockedSn > 0) {
             this.unlockRecord(this.domain.lockedSn, true);
         }
+    }
+
+    checkAndShowSkipLotModal(): Promise<SkipLotModalResultType> {
+        if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
+            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
+            let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
+            let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
+            let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
+            let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
+            let dateInspected = this.domain.skipMaster.lastInspection ? this.domain.skipMaster.lastInspection : null;
+            let currentDate = new Date();
+            let differenceInTime = dateInspected ? (currentDate.getTime() - new Date(dateInspected).getTime()) : 0;
+            let differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+            let overrideDays = this.domain.skipMaster.overrideDays ? this.domain.skipMaster.overrideDays : 0;
+
+            if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
+                return this.hideRiInitiationModal().then(() => {
+                    return new Promise<SkipLotModalResultType>((resolve) => {
+                        this.domain.skipLotModalResolve = resolve;
+                        this.openSkipLotModal();
+                    });
+                });
+            }
+        }
+        return Promise.resolve({ action: 'none' });
+    }
+
+    openSkipLotModal(): Promise<void> {
+        this.domain.findFormLoaded.riskiplotmodal = true;
+        return this.domain.riSkipLotModal.loadComponent().then(element => {
+            element.openRISkipLotModal();
+        });
+    }
+
+    hideRiInitiationModal(): Promise<void> {
+        this.domain.initiationRecordsSavedLocally = false;
+        return this.domain.riInitiationModal.loadComponent().then((element) => {
+            element.hideModal();
+        });
     }
 }
 

@@ -20,7 +20,7 @@ export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO 
     reqLimitByPerformed?: string;
     disableRow?: boolean;
     // Enhanced Modal Fields (Bug TFS-2331817)
-    mechanicalLifeMinutes?: number;
+    roomLifeMinutes?: number;
     handlingLifeMinutes?: number;
     accumulatedTime?: number;
     stagingLifeMinutes?: number;

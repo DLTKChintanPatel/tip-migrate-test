@@ -2,9 +2,9 @@
 <ng-container *ngIf="!multiple; else mutipleSelection">
     <select id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
         [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
-        (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-        [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent($event, element)" 
-        (focus)="onFocus && onFocus.emit()">
+        (ngModelChange)="onModelChange($event)" 
+        [disabled]="element.isReadOnly" (keyup)="onEnterKey($event)" 
+        (focus)="onFocusEvent()">
         <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
             <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions">
                 <option *ngFor="let temp of group.values" [value]="temp.id">
@@ -22,9 +22,9 @@
 <ng-template #mutipleSelection>
     <select multiple id="{{element.id}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control" 
         [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}"
-        (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
-        [disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent($event, element)" 
-        (focus)="onFocus.emit()" >
+        (ngModelChange)="onModelChange($event)" 
+        [disabled]="element.isReadOnly" (keyup)="onEnterKey($event)" 
+        (focus)="onFocusEvent()" >
         <ng-container *ngIf="dropDownHasGroups(); else optionTemplate">
             <optgroup [attr.label]="group.name" *ngFor="let group of groupedSelectionOptions">
                 <option *ngFor="let temp of group.values" [value]="temp.id">
