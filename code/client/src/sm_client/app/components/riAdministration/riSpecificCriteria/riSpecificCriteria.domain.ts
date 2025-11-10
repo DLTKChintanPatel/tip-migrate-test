@@ -15,7 +15,7 @@ import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.mod
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
-export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
+export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
 
 @Injectable({
   providedIn: 'root',

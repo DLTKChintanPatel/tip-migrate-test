@@ -372,9 +372,11 @@
 <tip-info-drill-down [lang]="lang"></tip-info-drill-down>
 
 <tip-commodity-find-form
-    [lang]="lang" (onOkClicked)="clickCommodityOkFunction($event)"> 
+    [lang]="lang" (onOkClicked)="clickCommodityOkFunction($event)"
+    [includeInactive]="includeInactive">
 </tip-commodity-find-form>
 
 <tip-model-number-find-form
-    [lang]="lang" (onOkClicked)="modelNumberGridClickOK($event)"> 
+    [lang]="lang" (onOkClicked)="modelNumberGridClickOK($event)"
+    [includeInactive]="includeInactive">
 </tip-model-number-find-form>

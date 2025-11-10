@@ -543,8 +543,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ATTACH_GRP, \n");
         sb.append(" G_MANUFACTURING_PLAN.SHOP_FLOOR_HEADER_ENABLE, \n");
         sb.append(" G_WORK_ORDERS.ROUTE_NUMBER, \n");
-        sb.append(" G_PROJECT.PROJECT_DESC, \n");
-        sb.append("  sth.NEXT_OPERATION, \n");
+        sb.append(" G_PROJECT.PROJECT_DESC, \n ");
+        sb.append(" SN_TRANS_HIST.NEXT_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.LAST_OPERATION, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER, \n");
         sb.append(" SN_TRANS_CURR.STEP_ORDER_SUB, \n");
@@ -2279,17 +2279,19 @@ public class ShopFloorDAO extends BaseDAO {
      * @param supplierSiteCodeMap Map of supplier site codes
      * @param activeBySiteCode Whether active by site code
      * @param sortOptions List of sort options
-     * @param filterString Additional filter string
+     * @param filterCriteria Additional filter conditions
      * @return Pair with total count and list of work orders
      */
     public Pair<Long, List<SFEWorkOrderDTO>> findWorkOrderListWithPagination(String bu, String customer, List<String> criteria, 
                                                      List<String> joins, Map<String, Date> dates, 
                                                      Long skipRows, Long takeRows, boolean isSupplierRestricted, 
                                                      Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode,
-                                                     ArrayList<Pair<String, String>> sortOptions, String filterString) {
+                                                     ArrayList<Pair<String, String>> sortOptions, ParameterizedFilter filterCriteria) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         Long totalCount = 0L;
         String lockString = "";
+        String filterString = filterCriteria != null ? filterCriteria.getFilterString() : "";
+        Map<String, Object> filterParams = filterCriteria != null ? filterCriteria.getParameters() : new HashMap<>();
         
         // Create a list with just the single business unit
         List<String> buList = new ArrayList<>();
@@ -2503,6 +2505,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter("skipRows", skipRows);
         if (takeRows > 0) {
             query.setParameter("takeRows", takeRows);
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
         
         // Execute the query
@@ -5308,7 +5313,8 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("STEP_ORDER_SUB, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER, \n");
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB,  \n");
-            sql.append("NEXT_WORK_CENTER  \n");
+            sql.append("NEXT_WORK_CENTER,  \n");
+            sql.append("NEXT_OPERATION  \n");
             sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
             sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
             sql.append(")\n");
@@ -5320,7 +5326,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append(") \n");
         } else {
             sql.append("LEFT JOIN SNTransCurr SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN SNTransHist sth ON sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sql.append("LEFT JOIN SNTransHist SN_TRANS_HIST ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         }
 
         return sql.toString();

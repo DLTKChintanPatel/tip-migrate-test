@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
@@ -249,12 +250,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NUMBER");
             columnMapping.put("supplier", supplierMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("G_VENDOR.V_NUMBER = '12345'");
+            assertThat(result).contains("G_VENDOR.V_NUMBER = :filterParam0");
+            assertThat(filterParameters).containsEntry("filterParam0", "12345");
         }
 
         @Test
@@ -266,12 +269,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierNameMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME");
             columnMapping.put("supplierName", supplierNameMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER('%Test%')");
+            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER(:filterParam0)");
+            assertThat(filterParameters).containsEntry("filterParam0", "%Test%");
         }
 
         @Test
@@ -283,12 +288,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierNameMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME");
             columnMapping.put("supplierName", supplierNameMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER('ABC%')");
+            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER(:filterParam0)");
+            assertThat(filterParameters).containsEntry("filterParam0", "ABC%");
         }
 
         @Test
@@ -300,12 +307,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierNameMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME");
             columnMapping.put("supplierName", supplierNameMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER('%XYZ')");
+            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER(:filterParam0)");
+            assertThat(filterParameters).containsEntry("filterParam0", "%XYZ");
         }
 
         @Test
@@ -317,12 +326,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierNameMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME");
             columnMapping.put("supplierName", supplierNameMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) NOT LIKE LOWER('%Test%')");
+            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) NOT LIKE LOWER(:filterParam0)");
+            assertThat(filterParameters).containsEntry("filterParam0", "%Test%");
         }
 
         @Test
@@ -334,12 +345,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NUMBER");
             columnMapping.put("supplier", supplierMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
             assertThat(result).contains("G_VENDOR.V_NUMBER IS NULL");
+            assertThat(filterParameters).isEmpty(); // No parameters for IS NULL
         }
 
         @Test
@@ -351,12 +364,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
             Map<String, String> supplierMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NUMBER");
             columnMapping.put("supplier", supplierMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
             assertThat(result).contains("G_VENDOR.V_NUMBER IS NOT NULL");
+            assertThat(filterParameters).isEmpty(); // No parameters for IS NOT NULL
         }
 
         @Test
@@ -370,14 +385,17 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             Map<String, String> supplierNameMapping = Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME");
             columnMapping.put("supplier", supplierMapping);
             columnMapping.put("supplierName", supplierNameMapping);
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("G_VENDOR.V_NUMBER = '12345'");
+            assertThat(result).contains("G_VENDOR.V_NUMBER = :filterParam0");
             assertThat(result).contains("AND");
-            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER('%Test%')");
+            assertThat(result).contains("LOWER(G_VENDOR.V_NAME) LIKE LOWER(:filterParam1)");
+            assertThat(filterParameters).containsEntry("filterParam0", "12345");
+            assertThat(filterParameters).containsEntry("filterParam1", "%Test%");
         }
 
         @Test
@@ -387,12 +405,14 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             String filterJson = "[\"unknownColumn\", \"=\", \"value\"]";
             JsonNode filterOptions = objectMapper.readTree(filterJson);
             Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            Map<String, Object> filterParameters = new HashMap<>();
 
             // When
-            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping);
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(filterOptions, columnMapping, filterParameters);
 
             // Then
-            assertThat(result).contains("#unknownColumn = 'value'");
+            assertThat(result).contains("#unknownColumn = :filterParam0");
+            assertThat(filterParameters).containsEntry("filterParam0", "value");
         }
 
         @Test
@@ -405,10 +425,12 @@ class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
             columnMapping.put("supplier", supplierMapping);
 
             // When
-            String result = paginationUtilDAO.getFilterString(filterOption, columnMapping);
+            ParameterizedFilter result = paginationUtilDAO.getFilterStringWithParameters(filterOption, columnMapping);
 
             // Then
-            assertThat(result).contains("G_VENDOR.V_NUMBER = '12345'");
+            assertThat(result).isNotNull();
+            assertThat(result.getFilterString()).contains("G_VENDOR.V_NUMBER = :filterParam0");
+            assertThat(result.getParameters()).containsEntry("filterParam0", "12345");
         }
 
     }

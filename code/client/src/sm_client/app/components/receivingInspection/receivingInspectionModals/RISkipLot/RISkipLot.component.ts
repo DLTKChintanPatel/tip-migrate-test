@@ -85,6 +85,10 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     ngOnDestroy(): void {
+        if (this.domain.skipLotModalResolve) {
+            this.domain.skipLotModalResolve({ action: 'cancel' });
+            this.domain.skipLotModalResolve = null;
+        }
         super.onDestroy();
     }
 
@@ -338,8 +342,11 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     clickContinue() {
-        this.parentScope.doInitiation();
         hideModal(this.riSkipLotModal.nativeElement);
+        if (this.domain.skipLotModalResolve) {
+            this.domain.skipLotModalResolve({ action: 'continue' });
+            this.domain.skipLotModalResolve = null;
+        }
     }
 
     clickSkip() {
@@ -389,6 +396,10 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             }
         }
 
+        if (this.domain.skipLotModalResolve) {
+            this.domain.skipLotModalResolve({ action: 'skip' });
+            this.domain.skipLotModalResolve = null;
+        }
         this.parentScope.doSkipLot(params, false);
     }
 

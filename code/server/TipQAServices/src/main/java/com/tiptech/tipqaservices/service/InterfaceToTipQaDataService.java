@@ -2998,6 +2998,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                 "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
+                        workOrder.setWarehouse(null);
                     }
 
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
