@@ -15,25 +15,24 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'rsk-escalation-form-view',
     templateUrl: './rskEscalationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    LoginIdFindFormComponent,
-    TipInfoDrilldownComponent
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipTrimSpaceModule
   ],
     
 })

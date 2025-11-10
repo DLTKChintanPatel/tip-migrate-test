@@ -4000,7 +4000,16 @@ export const routes: Routes = [
             loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionFormView/assetTransactionFormView.component').then(m => m.AssetTransactionFormViewComponent)
           }
         ]
-      }
+      }, 
+      // RSK Escalation routes
+      {
+        path: 'rskescalation',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation.route').then(m => m.RskEscalationRoute)
+      },
+      {
+        path: 'rskvoid',
+        loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
+      },
     ]
   },
   

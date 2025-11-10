@@ -37,7 +37,7 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'RSKfrmRskEscalation1121';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.rskescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rskescalation", "RESULT");
         this.clear();
     }
 
