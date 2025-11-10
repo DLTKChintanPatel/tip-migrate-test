@@ -680,6 +680,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "faiIncomplete": 'F',
                 "programCode":   this.domain.currentSelectedRI.programCode,
                 "wdsProject":    this.domain.currentSelectedRI.wdsProject,
+                "partGroup":     this.domain.currentSelectedRI.partGroup,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -1217,7 +1218,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             return {
                 "supplier":             riRecord.supplier,
                 "siteCode":             riRecord.siteCode,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
                 // Removed all other field validations from the initialization modal
             }
         }
