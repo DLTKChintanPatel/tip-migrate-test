@@ -5,10 +5,8 @@ import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
 import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
-import { NcVoidModule } from "./ncVoid/ncVoid.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
-import { NcEscalationModule } from "./nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.module";
 import { AdvProductQualityModule } from "./advProductQuality/advProductQuality.module";
 import { CaVoidModule } from "./caVoid/caVoid.module";
 import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
@@ -42,8 +40,6 @@ import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.modu
 import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
-import { FirstpassyieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
-import { IpfaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
 import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
 import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
@@ -67,7 +63,6 @@ import { SnNotificationTemplateModule } from "./serializedTestInspection/snModul
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
 import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
-import { NcTaskPlanTemplateModule } from "./nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.module";
 import { TcsessionvariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
 import { NcTypeSetupModule } from './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.module';
@@ -134,7 +129,6 @@ import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
-import { IplotcertificationletterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
@@ -173,10 +167,8 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChLetterTypeModule,
     AuditAdministrationModule,
     GtConsumablesModule,
-    NcVoidModule,
     ReceivingInspectionModule,
     RskAdministrationModule,
-    NcEscalationModule,
     ChangeManagementModule,
     AdvProductQualityModule,
     CaVoidModule,
@@ -208,8 +200,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CorrectiveActionModule,
     CareportsactionpendingModule,
     TrainingManagementModule,
-    FirstpassyieldModule,
-    IpfaiModule,
     AmSpecificCriteriaModule,
     AmCommonCriteriaModule,
     FmeProcessReportTypeModule,
@@ -232,7 +222,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TemperatureControllerMaterialModule,
     DocumentManagementModule,
     ErrorModule,
-    NcTaskPlanTemplateModule,
     TcsessionvariablesModule,
     FailureModeEffectsModule,
     NcTypeSetupModule,
@@ -295,7 +284,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CheckOutTransactionModule,
     SerialAssignModule,
     ConfigurationInterfaceModule,
-    IplotcertificationletterModule,
     ShopFloorExecutionModule,
     DefaultCalibrationModule,
     DmHeaderPageModule,

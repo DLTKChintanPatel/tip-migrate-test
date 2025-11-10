@@ -31,7 +31,6 @@ import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import * as lodash from 'lodash';
 import { NcListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncListingReportRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
