@@ -10,6 +10,7 @@ import { RskTypeDomain } from "../../rskType.domain";
 import { RskTypeService } from "../../rskType.svc";
 import { RskTypeCommonController } from "../../rskTypeCommon.controller";
 import { RskTypeNotificationService } from "./rskTypeNotification.svc";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-type-notifications-notification',
@@ -17,8 +18,10 @@ import { RskTypeNotificationService } from "./rskTypeNotification.svc";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
+    ],
 })
 export class RskTypeNotificationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
