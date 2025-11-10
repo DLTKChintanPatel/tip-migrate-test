@@ -1438,6 +1438,10 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: "popupcodesetup",
             loadComponent: () => import("./popupCodeSetup/popupCodeSetup.component").then(m => m.PopupCodeSetup)
+        },
+        {
+            path: "potentialareasofimpact",
+            loadChildren: () => import("./potentialAreasOfImpact/potentialAreasOfImpact.route").then(m => m.potentialAreasOfImpactRoute)
         }
     ]
 }];
