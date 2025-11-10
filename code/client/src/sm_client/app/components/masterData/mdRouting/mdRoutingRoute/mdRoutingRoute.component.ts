@@ -326,7 +326,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // Do NOT save to database - Apply function on OpStep tab will save header first
 
         // Validate Route Code
-        if ( this.routeCode.routeCode ) {
+        if ( !this.routeCode.routeCode ) {
             this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
@@ -460,7 +460,12 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                  // TFS-2093935-JMW-0005.18: Allow navigation with unsaved changes when Save button clicked
+                if (this.domain['allowNavigationWithUnsavedChanges']) {
+                    this.domain['allowNavigationWithUnsavedChanges'] = false;
+                    $log.info('TFS-2093935-JMW-0005.18: Navigation allowed via Save button with unsaved changes');
+                    // Continue with navigation - don't block
+                } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
