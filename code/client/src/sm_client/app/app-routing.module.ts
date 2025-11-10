@@ -53,6 +53,18 @@ export const routes: Routes = [
         loadChildren: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.route').then(m => m.ncTypeSetupRoute)
       },
       {
+        path: 'ncreports',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncReports/ncReports.route').then(m => m.ncReportsRoute)
+      },
+      {
+        path: 'ncescalation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.route').then(m => m.ncEscalationRoute)
+      },
+      {
+        path: 'nctaskplantemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.route').then(m => m.ncTaskPlanTemplateRoute)
+      },
+      {
         path: 'correctiveaction',
         loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
         children: [
@@ -940,7 +952,7 @@ export const routes: Routes = [
       },
       {
         path: 'ncvoid',
-        loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
+        loadChildren: () => import('./components/ncVoid/ncVoid.route').then(m => m.ncVoidRoute)
       },
       {
         path: 'apqreports',
