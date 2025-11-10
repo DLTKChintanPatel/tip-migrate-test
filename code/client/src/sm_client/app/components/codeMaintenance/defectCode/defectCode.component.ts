@@ -1,11 +1,10 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DefectCodeService} from './defectCode.service';
 import {DefectCodeDomain} from './defectCode.domain';
@@ -22,7 +21,8 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
     domain : DefectCodeDomain;
     angularDataService : AngularDataService;
@@ -43,7 +43,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectcode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/defectcode")) {
             this.domain.clear();
         }
     }
@@ -96,7 +96,6 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
         this.defectCodeService.saveUpdateDefectCode( params )
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_CODE));
@@ -140,7 +139,6 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
         this.defectCodeService.saveUpdateDefectCode( params )
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
                     params.defectRecord.RStatus = "A";
                     let warningMessage = this.getVariMessage(data.message);
@@ -168,7 +166,6 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
                     this.defectCodeService.saveUpdateDefectCode( params )
                         .subscribe(data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);
