@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div *ngIf="!internalUserOrAdmin">
+<div>
     <tip-sfe-query-builder [lang]="vari[0]" (query)="executeFromQueryBuilder($event)" (saveSessionVars)="saveSessionVars()" (queryPopReady)="onQueryPopUpReady($event)"></tip-sfe-query-builder>
 </div>
 <div role="tabpanel" class="tab-pane active">
@@ -36,22 +36,8 @@
             [lang]="vari[0]">
         </tip-grid>
     </div>
-</div>  
-
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='sfeListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
 </div>
 
 <tip-condition-format [lang]="vari[0]" moduleType="SN" [isQueryViewOnly]="false"
-                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+    (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>

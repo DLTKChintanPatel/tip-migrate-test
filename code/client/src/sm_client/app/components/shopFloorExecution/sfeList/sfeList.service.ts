@@ -1,13 +1,12 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
+import { SfeListComponent } from "./sfeList.component";
 
 @Injectable({
     providedIn: 'root'
@@ -1226,6 +1225,32 @@ export class SfeListService {
             }
         ];
         return columns;
+    }
+
+    getTimeDurationControlColumn(scope: SfeListComponent): TipGridColumn {
+        return {
+            "alignment":    'center',
+            "dataField":    'timeDurationControl',
+            "allowFiltering": false,
+            "allowSorting": false,
+            "allowGrouping": false,
+            "cellTemplate": (container, options) => {
+                if (options.data.operationStatus !== "C"
+                    && options.data.customDataSegments?.startTime && !options.data.customDataSegments.startTime.elementValue) {
+                    $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
+                        evt.stopPropagation();
+                        scope.startStampClick(options.data);
+                    }).appendTo(container);
+                } else if (options.data.operationStatus !== "C"
+                    && options.data.customDataSegments?.startTime?.elementValue
+                    && options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) {
+                    $('<button type="button" class="btn btn-sm btn-default">Stop</button>').on('dxclick', function (evt) {
+                        evt.stopPropagation();
+                        scope.stopStampClick(options.data);
+                    }).appendTo(container);
+                }
+            }
+        };
     }
 
     saveCustomElementDataForSn ( request: CustomElementSaveRequestDto ) {

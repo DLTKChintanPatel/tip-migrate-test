@@ -122,6 +122,15 @@ export function calculateTimeDifferenceInSeconds(startTime: Date, endTime: Date)
     return (endTime.getTime()-startTime.getTime())/1000;
 }
 
+export function calculateTimeDifferenceInMinute(startTime: Date | string, endTime: Date | string): number {
+    const start = frmtDateToDate(startTime, true);
+    const end = frmtDateToDate(endTime, true);
+
+    if (!start || !end) return 0;
+
+    return Math.floor(calculateTimeDifferenceInSeconds(start, end) / 60);
+}
+
 
 /**
  * Takes a date object or string and returns a formatted date string with the current time.
