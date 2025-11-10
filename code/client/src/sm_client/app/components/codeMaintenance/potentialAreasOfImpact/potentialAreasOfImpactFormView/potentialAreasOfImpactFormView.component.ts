@@ -12,13 +12,15 @@ import { PotentialAreasOfImpactSaveUpdateRequestDTO } from "src/sm_client/app/co
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'potential-areas-of-impact-form-view',
     templateUrl: './potentialAreasOfImpactFormView.html',
     standalone: true,
     imports: [
         FormsModule,
-        GenericCodeMaintenanceFormViewComponent
+        GenericCodeMaintenanceFormViewComponent,
+        TipTrimSpaceModule
     ]
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {

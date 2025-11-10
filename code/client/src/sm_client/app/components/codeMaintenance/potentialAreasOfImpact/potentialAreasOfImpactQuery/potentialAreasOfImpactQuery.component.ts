@@ -13,6 +13,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'potential-areas-of-impact-query',
 	templateUrl: './potentialAreasOfImpactQuery.html',
@@ -20,7 +21,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule
     ]
 })
 export class PotentialAreasOfImpactQuery extends BaseComponentController {
