@@ -301,6 +301,9 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "planNumber":             0,
                 "planRevision":           0,
                 "operator":               "",
+                // TFS-2093935-JMW-0013.03: Date effectiveness fields
+                "startDate":              new Date(),  // Default to current date
+                "endDate":                null,         // Optional field
                 // TFS-2093935-JMW-0005.22: Mark new row as 'Add'
                 "transtat":               'A'
             };
@@ -361,11 +364,137 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
+        // TFS-2093935-JMW-0013.04, 0013.06, 0013.09: Date effectiveness validation
+        if (!this.validateOperationStepDates(data)) {
+            response = false;
+        }
+
         return response;
+    }
+
+    /**
+     * Validate operation step date effectiveness
+     * TFS-2093935-JMW-0013.04, 0013.06, 0013.09
+     */
+    validateOperationStepDates(data): boolean {
+        // PREVENT-UM-0002: Start Date is required
+        if (!data.startDate || data.startDate === null || data.startDate === '') {
+            this.warningMessage = this.vari[0].PREVENT_UM_0002;
+            // TFS-2093935-JMW-0013.05: Focus to Start Date after modal closes
+            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                this.setFocusToDateField(data, 'startDate');
+            });
+            showModal("#generalRoutingOpWarningModal");
+            return false;
+        }
+
+        // PREVENT-UM-0004: End Date >= Start Date
+        if (data.endDate && data.startDate) {
+            const startTime = new Date(data.startDate).getTime();
+            const endTime = new Date(data.endDate).getTime();
+
+            if (endTime < startTime) {
+                this.warningMessage = this.vari[0].PREVENT_UM_0004;
+                // TFS-2093935-JMW-0013.10: Focus to End Date after modal closes
+                $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                    this.setFocusToDateField(data, 'endDate');
+                });
+                showModal("#generalRoutingOpWarningModal");
+                return false;
+            }
+        }
+
+        // PREVENT-UM-0003: Sub-step start date validation
+        const parentSubStep = this.findParentSubStep(data.stepOrder);
+
+        if (parentSubStep && data.startDate) {
+            const currentStepTime = new Date(data.startDate).getTime();
+
+            if (parentSubStep.stepOrderSub === data.stepOrderSub) {
+                // This IS the parent substep - check that its date is <= all other substeps
+                const childSubSteps = this.opStepListGridData.filter(step =>
+                    step.stepOrder === data.stepOrder && step.stepOrderSub > data.stepOrderSub
+                );
+
+                for (const childStep of childSubSteps) {
+                    if (childStep.startDate) {
+                        const childStepTime = new Date(childStep.startDate).getTime();
+                        if (currentStepTime > childStepTime) {
+                            this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                            // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
+                            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                                this.setFocusToDateField(data, 'startDate');
+                            });
+                            showModal("#generalRoutingOpWarningModal");
+                            return false;
+                        }
+                    }
+                }
+            } else if (parentSubStep.stepOrderSub < data.stepOrderSub) {
+                // This is NOT the parent - validate that parent date <= current date
+                if (parentSubStep.startDate) {
+                    const parentStepTime = new Date(parentSubStep.startDate).getTime();
+                    if (parentStepTime > currentStepTime) {
+                        this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                        // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
+                        $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                            this.setFocusToDateField(data, 'startDate');
+                        });
+                        showModal("#generalRoutingOpWarningModal");
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Find the parent substep (smallest/lowest substep) for the same step order
+     * Example: If Step 10 has substeps 4, 5, 6 → Parent is 10.4
+     * TFS-2093935-JMW-0013.06
+     */
+    findParentSubStep(stepOrder: number): any {
+        // Get all sub-steps for the same step order
+        const allSubSteps = this.opStepListGridData.filter(step =>
+            step.stepOrder === stepOrder
+        );
+
+        // If no sub-steps found, return null
+        if (!allSubSteps || allSubSteps.length === 0) {
+            return null;
+        }
+
+        // Find the substep with the minimum stepOrderSub (parent)
+        return allSubSteps.reduce((minSubStep, current) => {
+            return (current.stepOrderSub < minSubStep.stepOrderSub) ? current : minSubStep;
+        });
+    }
+
+    /**
+     * Set focus to date field after validation error
+     * TFS-2093935-JMW-0013.05, 0013.07, 0013.10
+     */
+    setFocusToDateField(data: any, fieldName: string): void {
+        if (this.opStepGridListComponent) {
+            const dataGrid = this.opStepGridListComponent.getGridInstance();
+            const rowIndex = this.opStepListGridData.indexOf(data);
+            if (rowIndex >= 0) {
+                setTimeout(() => {
+                    dataGrid.editCell(rowIndex, fieldName);
+                }, 100);
+            }
+        }
     }
 
     saveStepRelation() {
         let success = false;
+        // TFS-2093935-JMW-0013.04: Close active cell editor before validation
+        if (this.opStepGridListComponent) {
+            const dataGrid = this.opStepGridListComponent.getGridInstance();
+            dataGrid.closeEditCell();
+        }
         if (this.RowValidation(this.selectedStep, false)) {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
@@ -809,6 +938,10 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 if (e.column.dataField === 'routingSequenceId') {
                     this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
                 }
+                // TFS-2093935-JMW-0013.02: Add red border to Start Date cell
+                if (e.column.dataField === 'startDate') {
+                    $(e.cellElement).addClass('required-field2');
+                }
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -939,6 +1072,10 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     } else if (e.dataField == 'priorityOverrideType') {
                         e.editorOptions.readOnly = !canEditStep;
                     } else if (e.dataField == 'routingSequenceId') {
+                        e.editorOptions.readOnly = !canEditStep;
+                    } else if (e.dataField == 'startDate') {
+                        // TFS-2093935-JMW-0013.02: Add red border to Start Date field
+                        e.editorElement.classList.add('required-field2');
                         e.editorOptions.readOnly = !canEditStep;
                     }
                 }
@@ -1324,6 +1461,36 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "dataField":    'origBusinessUnit',
                 "allowEditing": false,
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+            },
+            // TFS-2093935-JMW-0013.01, 0013.02: Start Date column with red asterisk
+            {
+                "alignment":    'center',
+                "dataField":    'startDate',
+                "dataType":     'date',
+                "caption":      lang["START_DATE"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "format":       'MM/dd/yyyy',
+                "editorOptions": {
+                    "type": 'date',
+                    "displayFormat": 'MM/dd/yyyy'
+                },
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.append(`${lang["START_DATE"]} *`);
+                    $(columnHeader).addClass("red-color");
+                }
+            },
+            // TFS-2093935-JMW-0013.08: End Date column
+            {
+                "alignment":    'center',
+                "dataField":    'endDate',
+                "dataType":     'date',
+                "caption":      lang["END_DATE"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "format":       'MM/dd/yyyy',
+                "editorOptions": {
+                    "type": 'date',
+                    "displayFormat": 'MM/dd/yyyy'
+                }
             },
             {
                 "alignment":    'center',
