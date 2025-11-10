@@ -83,7 +83,7 @@ public enum WorkOrderRecordColumns {
     lastSubStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STEP_ORDER_SUB", "dataType", "number")),
     nextStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_OPERATION_STEP_ORDER", "dataType", "number")),
     nextSubStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_OPERATION_STEP_ORDER_SUB", "dataType", "number")),
-    openNcCount(Map.of("dbName", "onc", "columnName1", "OPEN_COUNT", "dataType", "number")),
+    openNcCount(Map.of("dbName", "onc", "columnName1", "OPEN_COUNT", "aliasName1", "OPEN_NC_COUNT", "dataType", "number")),
     changeCommentsMtsn(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "CHANGE_COMMENTS_MTSN", "dataType", "number")),
     attachGrpChangeComments(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ATTACH_GRP_CHANGE_COMMENTS", "dataType", "number")),
     nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER", "dataType", "string"));

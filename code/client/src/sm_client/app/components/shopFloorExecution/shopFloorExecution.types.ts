@@ -40,19 +40,13 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
     "query"?: string,
-    "recordIndex"?: number
-    "gridController"?: GRID_CONTAINERS_GENERIC_NAMES | string,
     "gridConfig"?: TipGridConfig<T>,    
     "gridData"?: T[],   
     "gridContainer"?: string,
-    "gridResults"?: T[],    
-    "selectedListRow"?: T,
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
     "showRouteOperations"?: boolean,
     "lastQuery"?: QueryBuilderQueryType,
     "gridHelper"?: GridHelper,
-    "mapSource"?: DataSource,
-    "gridColumns"?: TipGridColumn[],
     "woBatches"?: WorkOrderOperationStepBatchDTO[],
     "sfeMaterialAllocationList"?: SfeMaterialAllocationDTO[],
     "intervals"?: Subscription[]

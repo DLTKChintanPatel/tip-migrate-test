@@ -31,6 +31,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
@@ -1400,76 +1401,77 @@ public class WorkOrderDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getWorkOrderOperationsItems(session, workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions);
     }
-    //    TODO: remove this method
-    public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
-            List<String> workOrderList,
-            String businessUnit,
-            List<String> businessUnitList,
-            Long routeRev,
-            boolean allowQueryLbu,
-            long stepOrder,
+
+    /**
+     * Builds the composite CTE for SFE pagination query.
+     * Combines sub-queries, base work operation CTE, and deduplication CTE.
+     */
+    private CteQueryResponseDTO getSfeWorkOrderPaginationCte(
+            String sfeWorkOrderPaginationCTE,
             String showBatchOp,
-            Long changeEventNumber,
-            QueryOptionsDTO qOptions) {
-        Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderOperationsItems(session, workOrderList, businessUnit, businessUnitList, routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions);
+            QueryOptionsDTO qOptions,
+            Set<String> customDataColumns) {
+
+        String lockString = "";
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            lockString = "WITH (NOLOCK)";
+        }
+
+        StringBuilder sb = new StringBuilder(11000);
+        addWoOpStepItemsSubQueries(sb, lockString);
+        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sb.append(sfeWorkOrderPaginationCTE);
+        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        getWorkOrderOperationsItemsCTE(sb, "BaseWorkOperationCTE", lockString, showBatchOp, qOptions, customDataColumns);
+        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        CteQueryResponseDTO deduplicatedSFEListCTE = getDeduplicatedWorkOrderListCTE("finalSfeCTE", "BaseWorkOperationCTE");
+        sb.append(deduplicatedSFEListCTE.getQueryString() + NEW_LINE_SEPARATOR);
+
+        CteQueryResponseDTO response = new CteQueryResponseDTO();
+        response.setCteName("finalSfeCTE");
+        response.setQueryString(sb.toString());
+        return response;
     }
 
-    public List<Object[]> getWorkOrderOperationsItemsForPagination(
-            String sfeWorkOrderPaginationCTE,
+    /**
+     * Creates a Consumer that sets query parameters for SFE pagination query.
+     */
+    private Consumer<NativeQuery<Object[]>> getSfeQueryParametersSetter(
             String businessUnit,
             List<String> businessUnitList,
-            Long routeRev,
-            boolean allowQueryLbu,
-            long stepOrder,
-            String showBatchOp,
-            Long changeEventNumber,
-            QueryOptionsDTO qOptions,
-            Map<String, String> loadOptions,
-            Boolean exportingData,
-            String loginId,
             String customer,
             String rStatus,
-            Set<Long> stepSnSet) {
-        Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderOperationsItemsForPagination(session, sfeWorkOrderPaginationCTE, businessUnit, businessUnitList,
-                routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions, loadOptions, exportingData, loginId,
-                customer, rStatus, stepSnSet);
+            String loginId) {
+
+        return query -> {
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("businessUnitList", businessUnitList);
+            query.setParameterList("buList", businessUnitList);
+
+            if (!isNullorEmpty(customer)) {
+                query.setParameter("customerId", customer);
+            }
+
+            if (!isNullorEmpty(rStatus)) {
+                query.setParameter("rStatus", rStatus);
+            }
+
+            query.setParameter("loginId", loginId);
+        };
     }
 
-    public List<Object[]> getWorkOrderOperationsItemsForPagination( Session session,
-                                                                             String sfeWorkOrderPaginationCTE,
+    public List<Object[]> getWorkOrderOperationsItemsForPagination(String sfeWorkOrderPaginationCTE,
                                                                              String businessUnit,
                                                                              List<String> businessUnitList,
-                                                                             Long routeRev,
-                                                                             boolean allowQueryLbu,
-                                                                             long stepOrder,
                                                                              String showBatchOp,
-                                                                             Long changeEventNumber,
                                                                              QueryOptionsDTO qOptions,
                                                                              Map<String, String> loadOptions,
                                                                              Boolean exportingData,
                                                                              String loginId,
                                                                              String customer,
-                                                                             String rStatus,
-                                                                             Set<Long> stepSnSet) {
-        Long skipRows = 0L;
-        Long takeRows = 0L;
-        String filterString = "";
-        String lockString = "";
+                                                                             String rStatus) {
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
-        }
-
-        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
-        if (loadOptions.containsKey("sort")) {
-            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
-        }
-        if (loadOptions.containsKey("filter")) {
-            Map<String, Map<String,String>> columnMapping = ShopFloorWorkOrderRouteColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
-            // Apply time calculation replacements to filter string (uses scds_* table aliases)
-            filterString = applyTimeCalculationReplacementsForFilter(filterString);
         }
 
         // Extract all columns from filter and sort for custom data handling
@@ -1480,119 +1482,29 @@ public class WorkOrderDAO extends BaseDAO {
         // Ensure time calculation columns are present when elapsedTime or remainingTime are requested
         ensureTimeCalculationColumnsPresent(allColumns, customDataColumns);
 
-        logger.debug("SFE Pagination - Custom data columns identified: " + customDataColumns);
+        // Build composite CTE
+        CteQueryResponseDTO sfeCte = getSfeWorkOrderPaginationCte(
+                sfeWorkOrderPaginationCTE, showBatchOp,
+                qOptions, customDataColumns);
 
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
-            takeRows = Long.parseLong(loadOptions.get("take"));
-        }
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
-            skipRows = Long.parseLong(loadOptions.get("skip"));
-        }
+        // Configure pagination params following ComplaintHandlingDAO#queryChList pattern
+        PaginationQueryParams params = PaginationQueryParams.builder()
+                .qOptions(qOptions)
+                .loadOptions(loadOptions)
+                .exportingData(exportingData)
+                .baseCte(sfeCte)
+                .defaultOrderByColumn("G_WORK_ORDERS_PK")
+                .columnMapping(ShopFloorWorkOrderRouteColumns.toMap())
+                .filterClauseModifier(this::applyTimeCalculationReplacementsForFilter)
+                .sortClauseModifier(this::applyTimeCalculationReplacementsForSort)
+                .exportRestrictionConfig("PR", "PART_NUMBER", false)
+                .queryParametersSetter(getSfeQueryParametersSetter(
+                        businessUnit, businessUnitList, customer, rStatus, loginId))
+                .build();
 
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            lockString = "WITH (NOLOCK)";
-        }
+        // Execute with consolidated pagination logic
+        List<Object[]> queryResult = paginationUtilDAO.executePaginationQuery(params);
 
-        StringBuilder sb = new StringBuilder(11000);
-        addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
-        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-        sb.append(sfeWorkOrderPaginationCTE);
-        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-        getWorkOrderOperationsItemsCTE(sb, filterString, "BaseWorkOperationCTE", lockString, allowQueryLbu,
-                stepOrder, showBatchOp, changeEventNumber, qOptions, stepSnSet, customDataColumns);
-        sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-        CteQueryResponseDTO deduplicatedSFEListCTE = getDeduplicatedWorkOrderListCTE("finalSfeCTE", "BaseWorkOperationCTE");
-        sb.append(deduplicatedSFEListCTE.getQueryString() + NEW_LINE_SEPARATOR);
-
-        final String queryAlias = "PR";
-        sb.append(paginationUtilDAO.getPaginatedResultsQueryString("finalSfeCTE", queryAlias));
-
-        // Build sort clause
-        StringBuilder sortQueryString = new StringBuilder();
-        if (isListNullOrEmpty(sortOptions)) {
-            sortQueryString.append("ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC ");
-        } else {
-            for (int i = 0; i< sortOptions.size(); i++) {
-                String sortSelector = sortOptions.get(i).getLeft();
-                String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = ShopFloorWorkOrderRouteColumns.getMappedColumn(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
-                }
-
-                if (columnInfo == null) {
-                    // Column not found - use placeholder pattern (e.g., #elapsedTime, #remainingTime)
-                    // Similar to PaginationUtilDAO.appendSortClause line 1013-1015
-                    sortQueryString.append(i == 0 ? "ORDER BY " : ", ");
-                    sortQueryString.append("#").append(sortSelector).append(" ").append(sortOrder);
-                    sortQueryString.append("\n");
-                } else {
-                    sortQueryString.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "PR", i == 0));
-                    sortQueryString.append("\n");
-                }
-            }
-        }
-
-        // Apply time calculation replacements to sort clause (like sortClauseModifier pattern)
-        // Uses PR.CD_* column aliases for final result set
-        String finalSortClause = applyTimeCalculationReplacementsForSort(sortQueryString.toString());
-        sb.append(finalSortClause);
-        if(exportingData != null && !exportingData) {
-            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
-        }
-        String sql = sb.toString();
-        System.out.println("HABIB: TEST PASSED " + filterString);
-
-
-        logger.debug("TWJ-8149: routeRev: " + routeRev);
-        logger.debug("TWJ-8149: Step Order: " + stepOrder);
-        logger.debug("TWJ-8149: BU: " + businessUnit);
-        logger.debug("TWJ-8149: BU List: " + StringUtils.join(businessUnitList, ", "));
-        logger.debug("TWJ-8149: End of Params Listing.");
-        logger.debug("TWJ-8149: Query That is being performed: " + sql);
-
-        NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("businessUnitList", businessUnitList);
-        query.setParameterList( "buList", businessUnitList );
-        if ( org.apache.maven.shared.utils.StringUtils.isNotEmpty( customer ) ) {
-            query.setParameter( "customerId", customer );
-        }
-        if ( !isNullorEmpty( rStatus ) ) {
-            query.setParameter( "rStatus", rStatus );
-        }
-        query.setParameter( "loginId", loginId );
-        if(stepOrder != 0) {
-            query.setParameter("stepOrder", stepOrder);
-        }
-        if(changeEventNumber != null && changeEventNumber >= 0) {
-            query.setParameter("changeEventNumber", changeEventNumber);
-        }
-        if(!isNull(qOptions)) {
-            Map<String, List> vars = qOptions.getLists();
-            for (String key : vars.keySet()) {
-                query.setParameterList(key, vars.get(key));
-            }
-            Map<String, Date> dates = qOptions.getDates();
-            for ( String key : dates.keySet() ) {
-                query.setParameter( key, dates.get( key ) );
-            }
-        }
-        query.setParameter("loginId", loginId);
-        if(exportingData != null && !exportingData) {
-            query.setParameter("skipRows", skipRows);
-            if(takeRows != null && takeRows > 0) {
-                query.setParameter("takeRows", takeRows);
-            }
-        }
-
-        List<Object[]> queryResult = query.list();
-
-        if(queryResult != null) {
-            logger.debug("TWJ-8149: Total Record Found So Far: " + queryResult.size());
-        } else {
-            logger.debug("TWJ-8149: No Records Found");
-        }
         return queryResult;
     }
 
@@ -1619,15 +1531,10 @@ public class WorkOrderDAO extends BaseDAO {
 
 
     public void getWorkOrderOperationsItemsCTE(StringBuilder sb,
-                                              String filterString,
                                               String cteName,
                                               String lockString,
-                                              boolean allowQueryLbu,
-                                              long stepOrder,
                                               String showBatchOp,
-                                              Long changeEventNumber,
                                               QueryOptionsDTO qOptions,
-                                              Set<Long> stepSnSet,
                                               Set<String> customDataColumns) {
         sb.append(" " + cteName + " AS (\n");
         sb.append("SELECT DISTINCT\n");
@@ -1675,7 +1582,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION,\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS,\n");
         sb.append("G_OPERATION_HIST.OPERATION_DESC,\n");  // 43
-        sb.append("G_WORK_ORDERS.ORDER_QTY as WORK_ORDER_QTY,\n");  // 44
+        sb.append("G_WORK_ORDERS.ORDER_QTY as WORK_ORDER_QTY,\n");  // remove
         sb.append("ipq.COMPLETED_QTY as IP_COMPLETED_QTY,\n");
         sb.append("pfc.FAILED_COUNT as PREV_FAILED_COUNT,\n");
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
@@ -1703,21 +1610,79 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(getStepCompositeKey()).append(" AS compositeKey, \n");
         sb.append("sbr.BATCH_NUMBER, \n");  // 70
 
-        // Add custom data columns dynamically for filtering/sorting
+        // Work order columns from WO CTE (positions 71-127) - only columns visible in frontend grid
+        sb.append("WO.PART_NUMBER, \n");  // 71
+        sb.append("WO.PART_REVISION, \n");
+        sb.append("WO.WORK_ORDER_STATUS, \n");
+        sb.append("WO.PRIORITY, \n");
+        sb.append("WO.SN_PATTERN, \n");
+        sb.append("WO.ADDDATE, \n");
+        sb.append("WO.JOBDATE, \n");
+        sb.append("WO.PROJECT, \n");
+        sb.append("WO.CONTRACT, \n");
+        sb.append("WO.ORDER_QTY, \n");  // Added - enum line 18
+        sb.append("WO.SCH_COMPLETE_DATE, \n");
+        sb.append("WO.PLANNER, \n");
+        sb.append("WO.SUBJOB_NUM, \n");
+        sb.append("WO.CUSTOMER_ID, \n");
+        sb.append("WO.WO_OFFSET, \n");
+        sb.append("WO.PART_STD_COST, \n");
+        sb.append("WO.ACTUAL_COST, \n");
+        sb.append("WO.TOTAL_INCURRED_COST, \n");
+        sb.append("WO.WORK_ORDER_TYPE, \n");
+        sb.append("WO.ACCT_CLASS_CODE, \n");
+        sb.append("WO.CONFIG_EFF_DATE, \n");
+        sb.append("WO.BOM_CONFIG_ID, \n");
+        sb.append("WO.PRODUCT_GROUP, \n");
+        sb.append("WO.PRODUCT_SUBGROUP, \n");
+        sb.append("WO.FRACAS_IDENTIFIER, \n");
+        sb.append("WO.WORK_SUPERVISOR, \n");
+        sb.append("WO.TEMPLATE_ROUTE_CODE_USED, \n");
+        sb.append("WO.TEMPLATE_ROUTE_REV_USED, \n");
+        sb.append("WO.TEMPLATE_ROUTE_NUMBER_USED, \n");
+        sb.append("WO.WO_ROUTING_TEMPLATE, \n");
+        sb.append("WO.WO_ROUTING_TEMPLATE_REV, \n");
+        sb.append("WO.ROUTE_REV, \n");  // Added - enum line 40
+        sb.append("WO.WHO_MODIFIED_ROUTING, \n");
+        sb.append("WO.DATE_MODIFIED_ROUTING, \n");
+        sb.append("WO.ROUTING_FROM_HOST, \n");
+        sb.append("WO.MRP_ROUTE_REV, \n");
+        sb.append("WO.REPAIR_NUMBER, \n");
+        sb.append("WO.HOST_ORGANIZATION, \n");  // Added - enum line 46
+        sb.append("WO.BUSINESS_UNIT, \n");  // Added - enum line 47
+        sb.append("WO.ROUTE_TYPE, \n");
+        sb.append("WO.ROUTE_RELEASED, \n");
+        sb.append("WO.PART_DESC, \n");
+        sb.append("WO.PLAN_NUMBER, \n");
+        sb.append("WO.PLAN_REVISION, \n");
+        sb.append("WO.LOT_CODE, \n");
+        sb.append("WO.PRIORITY_RATING, \n");
+        sb.append("WO.PRIORITY_SEQUENCE, \n");
+        sb.append("WO.HOST_WORK_ORDER_PRIORITY, \n");
+        sb.append("WO.PROJECT_DESC, \n");
+        sb.append("WO.NEXT_OPERATION, \n");
+        sb.append("WO.LAST_OPERATION, \n");
+        sb.append("WO.STEP_ORDER, \n");  // lastStepOrder from SN_TRANS_CURR
+        sb.append("WO.STEP_ORDER_SUB, \n");  // lastSubStepOrder from SN_TRANS_CURR
+        sb.append("WO.NEXT_OPERATION_STEP_ORDER, \n");
+        sb.append("WO.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+        sb.append("WO.OPEN_NC_COUNT, \n");
+        sb.append("WO.NEXT_WORK_CENTER ");  // 127
+
+        // Add custom data columns dynamically for filtering/sorting (positions 128+)
         if (customDataColumns != null && !customDataColumns.isEmpty()) {
             for (String elementId : customDataColumns) {
                 Map<String, String> properties = DynamicColumnManager.getDynamicColumnProperties(elementId);
                 if (properties != null && properties.containsKey("dbName")) {
                     String tableAlias = properties.get("dbName");
-                    String aliasName = properties.getOrDefault("aliasName1", elementId);
-                    sb.append(tableAlias).append(".ELEMENT_VALUE AS ").append(aliasName).append(", \n");
+                    String aliasName = properties.get("aliasName1");
+                    sb.append(", \n").append(tableAlias).append(".ELEMENT_VALUE AS ").append(aliasName);
                 }
             }
         }
 
-        getQueryStringWorkOrder("WO", sb);
 
-
+        sb.append(" \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
         sb.append(" INNER JOIN WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append(" INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
@@ -1773,58 +1738,19 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("     WHERE  ");
         sb.append("     G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("     AND G_WORK_ORDER_OPERATION_STEPS_1.ROUTE_REV <= G_WORK_ORDERS_1.ROUTE_REV\n");
-
-        if (allowQueryLbu) {
-            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
-            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + "WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
-        } else {
-            sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList)\n");
-        }
-
-        logger.debug("TWJ-8149: Start of Params Listing.");
-        logger.debug("TWJ-8149: changeEventNumber " + changeEventNumber);
-        if(changeEventNumber != null && changeEventNumber >= 0) {
-            sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.CHANGE_EVENT_NUM <= :changeEventNumber \n");
-        }
+        sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:businessUnitList)\n");
         sb.append("            GROUP BY GROUP_ID) \n");
-
-        logger.debug("TWJ-8149: allowQueryLbu: " + allowQueryLbu);
-        if (allowQueryLbu) {
-            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
-            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU " + lockString + " WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
-        } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList)) \n");
-        }
-
-        logger.debug("TWJ-8149: showBatchOp: " + showBatchOp);
         if("T".equals(showBatchOp)) {
             sb.append("AND ("+ getWorkOrderOperationExtConditionForOpGroup() +") \n");
             sb.append("AND ("+ getWorkOrderOperationStepConditionForOpGroup() + ")\n");
         }
 
-        if(stepOrder != 0) {
-            sb.append("AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
-        }
         if(!isNull(qOptions)) {
             for ( String crit : qOptions.getCriteria() ) {
                 sb.append( crit );
                 sb.append( "\n" );
             }
-        }
-        
-        // Add stepSnSet filtering for dashboard queries to maintain proper pagination
-        if(stepSnSet != null && !stepSnSet.isEmpty()) {
-            sb.append("AND ");
-            sb.append(getInClause("G_WORK_ORDER_OPERATION_STEPS.STEP_SN", new ArrayList<>(stepSnSet)));
-        }
-        
-        if(!filterString.isEmpty()){
-            String adjustFilterString = adjustFilterStringTableAlias("WO", filterString);
-            sb.append(" AND ( \n");
-            sb.append(adjustFilterString);
-            sb.append(" )\n");
         }
         sb.append(")");
     }
@@ -1875,7 +1801,7 @@ public class WorkOrderDAO extends BaseDAO {
             workOrdersWithQuote.add(StringHelper.stringToSQLString(workOrder));
         }
         StringBuilder sb = new StringBuilder(11000);
-        addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
+        addWoOpStepItemsSubQueries(sb, lockString);
         sb.append("SELECT DISTINCT\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
         sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN,\n");
@@ -2376,46 +2302,6 @@ public class WorkOrderDAO extends BaseDAO {
             session.close();
             throw e;
         }
-    }
-
-    public List<String> getWorkOrderSerialForOp(String workOrder, String businessUnit, String operation, Long step, Long substep) {
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT SERIALNUM ");
-        sb.append("FROM SN_TRANS_CURR \n ");
-        sb.append("WHERE BUSINESS_UNIT = :busUnit \n ");
-        sb.append("AND WORK_ORDER = :wo \n ");
-        if (StringUtils.isNotEmpty(operation)) {
-            sb.append("AND LAST_OPERATION = :op \n ");
-        }
-        if (step != null) {
-            sb.append("AND STEP_ORDER = :stepOrder \n ");
-        }
-        if (substep != null) {
-            sb.append("AND STEP_ORDER_SUB = :stepOrderSub \n ");
-        }
-        sb.append("ORDER BY SERIALNUM ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-
-        query.setParameter("busUnit", businessUnit);
-        query.setParameter("wo", workOrder);
-        if (StringUtils.isNotEmpty(operation)) {
-            query.setParameter("op", operation);
-        }
-        if (step != null) {
-            query.setParameter("stepOrder", step);
-        }
-        if (substep != null) {
-            query.setParameter("stepOrderSub", substep);
-        }
-
-        List<String> list = query.list();
-
-        if (list == null) {
-            list = new ArrayList<>();
-        }
-        return list;
     }
 
     public GWorkOrderType getGWorkOrderType(String woType, List<String> businessUnits) {
@@ -5520,7 +5406,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    private void addWoOpStepItemsSubQueries(StringBuilder sb, String lockString, boolean allowQueryLbu) {
+    private void addWoOpStepItemsSubQueries(StringBuilder sb, String lockString) {
         sb.append("WITH IpCompletedQty AS (\n" +
                 "    SELECT \n" +
                 "        OPERATION_CODE,\n" +
@@ -5687,85 +5573,6 @@ public class WorkOrderDAO extends BaseDAO {
 
 
         return getNestedConcatString(pkList, "'|'").toString();
-    }
-
-    private void getQueryStringWorkOrder(String aliasName, StringBuilder sb) {
-        List<String> columns = getWorkOrderColumnNames();
-        for (int i = 0; i < columns.size(); i++) {
-            String column = columns.get(i);
-            sb.append(aliasName).append(".").append(column);
-            
-            // Add comma and newline for all columns except the last one
-            if (i < columns.size() - 1) {
-                sb.append(", \n");
-            } else {
-                sb.append(" \n");
-            }
-        }
-    }
-
-    /**
-     * Returns the list of work order column names used in SQL queries.
-     * This is the single source of truth for all work order columns.
-     * 
-     * @return List of work order column names in the order they should appear in SQL
-     */
-    private List<String> getWorkOrderColumnNames() {
-        return Arrays.asList(
-            "PART_NUMBER", "PART_REVISION", "WORK_ORDER_STATUS", "PRIORITY", "SN_PATTERN",
-            "ADDDATE", "JOBDATE", "PROJECT", "CONTRACT", "SCH_COMPLETE_DATE", "PLANNER",
-            "SUBJOB_NUM", "CUSTOMER_ID", "WO_OFFSET", "PART_STD_COST", "ACTUAL_COST",
-            "TOTAL_INCURRED_COST", "WORK_ORDER_TYPE", "ACCT_CLASS_CODE", "CONFIG_EFF_DATE",
-            "BOM_CONFIG_ID", "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER",
-            "WORK_SUPERVISOR", "TEMPLATE_ROUTE_CODE_USED", "TEMPLATE_ROUTE_REV_USED",
-            "TEMPLATE_ROUTE_NUMBER_USED", "WO_ROUTING_TEMPLATE", "WO_ROUTING_TEMPLATE_REV",
-            "WHO_MODIFIED_ROUTING", "DATE_MODIFIED_ROUTING", "ROUTING_FROM_HOST",
-            "MRP_ROUTE_REV", "REPAIR_NUMBER", "ROUTE_RELEASED", "PART_IS_ON_HOLD",
-            "PART_DESC", "WORK_ORDER_NOTE_MTSN", "TRACE_BY_SERIAL_NUMBER", "WO_SERIAL_COUNT",
-            "WAREHOUSE", "FACTORY_CODE", "ATTACHMENT_GRP", "PART_FAMILY", "COMM_REF_NUM",
-            "PART_CRITICALITY_CODE", "MSL_LEVEL", "UNIT_OF_MEASURE", "MANUFACTURING_PLAN_REQUIRED",
-            "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "TASK_NAME", "ALTERNATE", "LOT_CODE",
-            "PRIORITY_RATING", "PRIORITY_SEQUENCE", "HOST_WORK_ORDER_PRIORITY", "HOLD_STEP_ORDER",
-            "HOLD_STEP_ORDER_SUB", "SHOP_FLOOR_HEADER_MTSN", "SHOP_FLOOR_HEADER_ATTACH_GRP",
-            "SHOP_FLOOR_HEADER_ENABLE", "ROUTE_NUMBER", "PROJECT_DESC", "NEXT_OPERATION",
-            "LAST_OPERATION", "NEXT_OPERATION_STEP_ORDER", "NEXT_OPERATION_STEP_ORDER_SUB",
-            "CHANGE_COMMENTS_MTSN", "ATTACH_GRP_CHANGE_COMMENTS"
-        );
-    }
-
-    /**
-     * Adjusts filter strings to use proper table aliases instead of hardcoded table names.
-     * This method replaces table.column references with alias.column references to work with CTE structures.
-     * This fixes "multi-part identifier could not be bound" errors when using CTEs.
-     *
-     * @param aliasName The alias name to replace table names with (e.g., "WO")
-     * @param filterString The original filter string containing table.column references
-     * @return The adjusted filter string with correct table aliases
-     */
-    private String adjustFilterStringTableAlias(String aliasName, String filterString) {
-        if (filterString == null || filterString.isEmpty()) {
-            return filterString;
-        }
-
-        // Get the list of work order columns
-        List<String> workOrderColumns = getWorkOrderColumnNames();
-        
-        String adjustedFilterString = filterString;
-
-        // Replace table.column with alias.column if column exists in getWorkOrderColumnNames
-        for (String column : workOrderColumns) {
-            // Find any table.column pattern and replace table with alias
-            String pattern = "\\b\\w+\\." + column + "\\b";
-            String replacement = aliasName + "." + column;
-            
-            // Case-insensitive replacement
-            adjustedFilterString = adjustedFilterString.replaceAll(
-                    "(?i)" + pattern,
-                    replacement
-            );
-        }
-
-        return adjustedFilterString;
     }
 
     /**

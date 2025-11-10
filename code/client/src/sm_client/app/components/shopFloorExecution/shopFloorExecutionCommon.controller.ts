@@ -374,11 +374,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.headerPartNumber = '';
     }
 
-    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, rowIndex: number, fromNotification?: boolean, preventDispatchEvent?: boolean): Promise<void> {
+    setSelectedWorkOrderData(rowData: ShopFloorWorkOrderItem, showItemHoldWarning: boolean, fromNotification?: boolean): Promise<void> {
         if (rowData == null || rowData == undefined || isNullOrEmpty(rowData.workOrder)) {
-            return;
+            return Promise.resolve();
         }
-        this.domain.current.recordIndex = rowIndex;
         this.domain.selectedWorkOrderData = rowData;
         this.domain.selectedWoHasLessSerialThanOrderQty = false;
         rowData.selectedWoHasLessSerialThanOrderQty = false;
@@ -417,9 +416,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         timeLapseWarningPromise.then(() => {
                             let promise3 = this.verifyOrCorrectActivePage();
                             promise3.then(() => {
-                                if (!preventDispatchEvent) {
-                                    this.domain.dispatchEvent('SFE_RECORD_CHANGED');
-                                }
+                                this.domain.dispatchEvent('SFE_RECORD_CHANGED');
                                 resolve();
                             });
                         });
@@ -1732,20 +1729,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.customDataCaptureInstView = [];
         let operationStepObj;
         let workOrderObj;
-        let currentGridRecordObj;
         if (objectIsEmpty(groupManagementInfo)) {
             operationStepObj = this.domain.currentOperationInfo ? this.domain.currentOperationInfo.woOperationStepRecord : null;
             workOrderObj = this.domain.selectedWorkOrderData;
-            currentGridRecordObj = this.domain.current.gridData[this.domain.current.recordIndex];
         } else {
             operationStepObj = groupManagementInfo;
             workOrderObj = groupManagementInfo;
-            currentGridRecordObj = groupManagementInfo;
         }
-        if ( operationStepObj  && currentGridRecordObj &&
-            (currentGridRecordObj.manufacturingPlanRequired != "T"
-            || (currentGridRecordObj.planNumber
-                && currentGridRecordObj.planRevision))) {
+        if ( operationStepObj && workOrderObj &&
+            (workOrderObj.manufacturingPlanRequired != "T" || (workOrderObj.planNumber && workOrderObj.planRevision))) {
             /* This request object should always be consistent with instruction fetching api call for sfe instruction screen
             located on sfeInstruction.controller file inside the method getSpecificInstructions */
             let request = {
@@ -7554,7 +7546,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             };
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
-            this.domain.listQuery.loadFunction(params);
+            this.domain.listQuery.loadFunction(params, fromDashboard);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
                 this.navigateToListTab();
             }

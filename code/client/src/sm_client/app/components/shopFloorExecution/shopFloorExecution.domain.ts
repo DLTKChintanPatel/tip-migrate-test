@@ -1,5 +1,4 @@
 import { Injectable, QueryList } from "@angular/core";
-import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
@@ -120,7 +119,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     listQuery: ListQueryType;
     snSetup: SnSetupDTO;
     sfePwAdmin: SfePwadmin;
-    sfeList: any;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
     originalOperationGridData: ShopFloorWorkOrderStep[];
@@ -243,7 +241,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     partNumberRecordWithExtention: ItemMasterDTO;
     opListResPromise: Promise<void>;
     showGroupOperationList: boolean;
-    selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
     operationListModifiedNotApproved: any[];
     batchToSerialNumsMap: Map<string, SfeBatchToSerialNums[]>;
     currentBatchSerialNumbers: GSerialAssign[];
@@ -362,7 +359,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     userAcceptedWarnings: string[];
     sfeOperation: ShopFloorOperationInfo;
     step: ShopFloorWorkOrderStep;
-    woInfo: ShopFloorWorkOrderItem;
     clockState: SfeClock;
     sfeIncompleteOpGridData: any[];
     operationAttachSettings: TipAttachmentSettings;
@@ -426,7 +422,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
 
     originalSerialNumbers: string[];
     originalAssignedSerialNumbers: string[];
-    private readonly KEY_NAME = 'compositeKey';
 
     constructor() {
         super();
@@ -472,12 +467,9 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.infoTI = {
             "queryType":      'SFE_TI',
             "query":          'getSFETraceableItemList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerTI",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerTI',
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
         };
 
@@ -486,19 +478,15 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.infoWORoute = {
             "queryType":      'SFE_WO_ROUTE',
             "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWORoute",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerWORoute',
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
         };
 
         this.snSetup = {};
         this.current = this.infoWO;
         this.sfePwAdmin = {};
-        this.sfeList = null;
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
         this.originalOperationGridData = [];
@@ -571,10 +559,8 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.sfeOperationNotesData = null;
         this.userHasSkill = false;
         this.current.gridData = [];
-        this.current.gridResults = [];
         this.originalOperationGridData = [];
         this.opGridResults = [];
-        this.current.recordIndex = 0;
         this.opResIndex = 0;
         this.selectedWorkOrderData = {};
         this.currentOperationInfo = {};
@@ -587,28 +573,12 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.sfeOperationNotesData = null;
     }
 
-    setCurrentGridResults(results: ShopFloorWorkOrderItem[]): void{
-        this.current.gridResults = results;
-    }
-
-    getCurrentGridResults(): ShopFloorWorkOrderItem[] {
-        return this.current.gridResults;
-    }
-
     setOpCurrentGridResults(results: ShopFloorWorkOrderStep[]): void {
         this.opGridResults = results;
     }
 
     getOpCurrentGridResults(): ShopFloorWorkOrderStep[] {
         return this.opGridResults;
-    }
-
-    getSelectedListRow(): ShopFloorWorkOrderItem {
-        return this.current.selectedListRow;
-    }
-
-    setSelectedListRow(selectedListRow: ShopFloorWorkOrderItem): void {
-        this.current.selectedListRow = selectedListRow;
     }
 
     getQueryType(): TipSfeQueryBuilderModuleType {
@@ -697,14 +667,14 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     setLastStepRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): void {
-        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+        if (this.revisionChangeWarningData?.[workOrder]) {
             this.revisionChangeWarningData[workOrder].lastSelectedStep = { stepOrder, stepOrderSub, operationCode };
         }
     }
 
     didAcknowledgeRevisionChangeWarning(workOrder: string, stepOrder: number, stepOrderSub: number, operationCode: string): boolean {
         let acknowledged = false;
-        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+        if (this.revisionChangeWarningData?.[workOrder]) {
             acknowledged = Boolean(this.revisionChangeWarningData[workOrder]
                 .acknowledgedBySteps
                 .find(step => step.stepOrder == stepOrder && step.stepOrderSub == stepOrderSub && step.operationCode == operationCode));
@@ -762,12 +732,9 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.infoWO = {
             "queryType":      'SFE_WO',
             "query":          'getSFEWorkOrderList',
-            "recordIndex":    0,
-            "gridController": "sfeListGridContainerWO",
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
-            "gridResults":    [],
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
         };
     }
@@ -777,7 +744,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     getKeyName(): string {
-        return this.KEY_NAME;
+        return 'compositeKey';
     }
 
 }

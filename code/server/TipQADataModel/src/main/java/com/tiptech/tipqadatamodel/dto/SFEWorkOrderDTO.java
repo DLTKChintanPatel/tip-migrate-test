@@ -146,6 +146,81 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         super();
     }
 
+    /**
+     * Constructor for pagination query with work order columns.
+     * Maps both operation step data (via super) and work order specific fields.
+     * WO columns are at fixed positions 71-142 in the query result.
+     *
+     * @param element Query result array
+     */
+    public SFEWorkOrderDTO(Object[] element) {
+        super(element);
+
+        if (element.length > 71) {
+            // WO columns start at fixed position 71 (positions 71-127) - only frontend-visible columns
+            int pos = 71;
+
+            // Map WO columns in the order they appear in the query
+            if (pos < element.length) this.partNumber = (String) element[pos++];  // 71
+            if (pos < element.length) this.partRevision = (String) element[pos++];
+            if (pos < element.length) this.workOrderStatus = (String) element[pos++];
+            if (pos < element.length) this.priority = (String) element[pos++];
+            if (pos < element.length) this.snPattern = (String) element[pos++];
+            if (pos < element.length) this.adddate = (Date) element[pos++];
+            if (pos < element.length) this.jobdate = (Date) element[pos++];
+            if (pos < element.length) this.project = (String) element[pos++];
+            if (pos < element.length) this.contract = (String) element[pos++];
+            if (pos < element.length) this.orderQty = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;  // 80
+            if (pos < element.length) this.schCompleteDate = (Date) element[pos++];
+            if (pos < element.length) this.planner = (String) element[pos++];
+            if (pos < element.length) this.subjobNum = (String) element[pos++];
+            if (pos < element.length) this.customerId = (String) element[pos++];
+            if (pos < element.length) this.woOffset = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
+            if (pos < element.length) this.partStdCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
+            if (pos < element.length) this.actualCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
+            if (pos < element.length) this.totalIncurredCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
+            if (pos < element.length) this.workOrderType = (String) element[pos++];
+            if (pos < element.length) this.acctClassCode = (String) element[pos++];  // 90
+            if (pos < element.length) this.configEffDate = (Date) element[pos++];
+            if (pos < element.length) this.bomConfigId = (String) element[pos++];
+            if (pos < element.length) this.productGroup = (String) element[pos++];
+            if (pos < element.length) this.productSubgroup = (String) element[pos++];
+            if (pos < element.length) this.fracasIdentifier = (String) element[pos++];
+            if (pos < element.length) this.workSupervisor = (String) element[pos++];
+            if (pos < element.length) this.templateRouterCodeUsed = (String) element[pos++];
+            if (pos < element.length) this.templateRouteRevUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.templateRouteNumberUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.woRoutingTemplate = (String) element[pos++];  // 100
+            if (pos < element.length) this.woRoutingTemplateRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.routeRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : 0L; pos++;
+            if (pos < element.length) this.whoModifiedRouting = (String) element[pos++];
+            if (pos < element.length) this.dateModifiedRouting = (Date) element[pos++];
+            if (pos < element.length) this.routingFromHost = (String) element[pos++];
+            if (pos < element.length) this.mrpRouteRev = (String) element[pos++];
+            if (pos < element.length) this.repairNumber = (String) element[pos++];
+            if (pos < element.length) this.hostOrganization = (String) element[pos++];
+            if (pos < element.length) this.businessUnit = (String) element[pos++];
+            if (pos < element.length) this.routeType = (String) element[pos++];  // 110
+            if (pos < element.length) this.routeReleased = (String) element[pos++];
+            if (pos < element.length) this.partDesc = (String) element[pos++];
+            if (pos < element.length) this.planNumber = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.planRevision = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.lotCode = (String) element[pos++];
+            if (pos < element.length) this.projectPriorityRating = (String) element[pos++];
+            if (pos < element.length) this.prioritySequence = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.hostWorkOrderPriority = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.projectDesc = (String) element[pos++];
+            if (pos < element.length) this.nextOperation = (String) element[pos++];  // 120
+            if (pos < element.length) this.lastOperation = (String) element[pos++];
+            if (pos < element.length) this.lastStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.lastSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.nextStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            if (pos < element.length) this.nextSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
+            pos++;  // Skip OPEN_NC_COUNT (position 126) - no matching field in DTO
+            if (pos < element.length) this.nextWorkCenter = (String) element[pos++];  // 127
+        }
+    }
+
     public String getWorkOrder () {
         return workOrder;
     }
