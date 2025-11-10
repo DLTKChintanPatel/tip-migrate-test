@@ -15,7 +15,6 @@ import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/co
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -26,14 +25,13 @@ import { Router } from '@angular/router';
 	templateUrl: './ncEscalationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
-        TipDateFieldModule,
-        FormsModule,
         CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
         TipDateFieldComponent,
-        NonconformanceFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        NonconformanceFindFormComponent
     ],
     
   })
@@ -54,7 +52,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
-        this.domain.userData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
+        this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
     }
 
     ngOnInit(): void {
@@ -84,21 +82,21 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        if (!this.domain.userData.selectedStatus) {
+        if (!this.domain.queryData.selectedStatus) {
             let warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
         // TODO: Fix hlog usage - $log.info( 'query' );
-        if (this.domain.userData.ncnumber) {
-            this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.userData.ncnumber);
+        if (this.domain.queryData.ncnumber) {
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncnumber);
         }
         let params = {
-            "ncType":              this.domain.userData.ncType ? this.domain.userData.ncType : null,
-            "ncnumber":            this.domain.userData.ncnumber ? this.domain.userData.ncnumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "ncType":              this.domain.queryData.ncType ? this.domain.queryData.ncType : null,
+            "ncnumber":            this.domain.queryData.ncnumber ? this.domain.queryData.ncnumber : null,
+            "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
             "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.userData.selectedStatus,
+            "selectedNcStatus":    this.domain.queryData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
         };
         this.ncEscalationQueryService.getNcListForEsca(params)
@@ -118,10 +116,10 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.userData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
             this.domain.allOpenStatusSelected = true;
         } else {
-            this.domain.userData.selectedStatus = [];
+            this.domain.queryData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
     }
@@ -131,6 +129,6 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     }
      
     findFormOkClicked(rows) {
-        this.domain.userData.ncnumber = rows[0].ncnumber;
+        this.domain.queryData.ncnumber = rows[0].ncnumber;
     }
 }

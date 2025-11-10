@@ -25,7 +25,6 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({

@@ -23,7 +23,6 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
     originalGridData: (FmeVoidDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,10 +41,10 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.fmevoid", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/fmevoid", "FORM_VIEW");
         this.tabInfoList = this.tabInfoList.map(obj => {
             if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: 'app.fmevoid.fmevoidform'};
+              return {...obj, url: '/app/fmevoid/fmevoidform'};
             }
           
             return obj;
@@ -167,10 +166,6 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

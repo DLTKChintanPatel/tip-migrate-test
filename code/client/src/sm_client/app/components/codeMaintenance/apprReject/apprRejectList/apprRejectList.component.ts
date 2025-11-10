@@ -1,18 +1,14 @@
 'use strict';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApprRejectListService } from './apprRejectList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
-import * as lodash from 'lodash'
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -27,7 +23,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         CommonModule,
         FormsModule,
         GridComponent
-    ],})
+    ]
+})
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 
     apprRejectListService: ApprRejectListService;
@@ -41,12 +38,11 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     apprRejectGridDataSource: any;
     firstLoad: boolean;
 
-    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(apprRejectListService: ApprRejectListService, apprRejectdomain: ApprRejectDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
         
-        super('apprRejectList', angularDataService, navigationService, apprRejectdomain, tipSharedService, router);
-        
+        super('apprRejectList', navigationService, apprRejectdomain, tipSharedService, router);
         this.apprRejectListService = apprRejectListService;
-
         this.domain = apprRejectdomain;
         this.apprRejectListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_CONTAINER;
         this.apprRejectGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_GENERIC_NAME;
@@ -121,7 +117,6 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.apprRejectGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -138,7 +133,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.apprreject.apprrejectformview')]);
+                    this.navigate(['/app/codemaintenance/apprreject/apprrejectformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

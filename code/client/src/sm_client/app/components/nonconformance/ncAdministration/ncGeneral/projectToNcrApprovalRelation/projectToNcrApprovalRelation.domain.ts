@@ -23,7 +23,6 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
     queryData: ProjectToNcrApprovalRelationQueryType;
-    userData: ProjectToNcrApprovalRelationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcProLog199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.projecttoncrapprovalrelation", "NCR_APPROVAL_REL", "result");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/projecttoncrapprovalrelation", "NCR_APPROVAL_REL", "result");
         this.clear();
     }
 
@@ -51,10 +50,6 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -162,10 +157,6 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

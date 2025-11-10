@@ -2,6 +2,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
+import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -57,6 +62,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipAttributeDirectivesModule,
         WorkOrderFindFormComponent,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
@@ -65,8 +75,23 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CustomerFindFormComponent,
         ProgramFindFormComponent,
         ProjectFindFormComponent,
-        SupplierFindFormComponent
-    ],    
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        PartGroupFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProcessFindFormComponent,
+        FracasIdentifierFindFormComponent,
+        PartCriticalityFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent
+    ],
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 

@@ -15,6 +15,8 @@ import { ManufacturerFormViewService } from "./manufacturerFormView.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { ManufacturerUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturerUpdateRequestDTO.model';
 import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'manufacturer-form-view',
@@ -23,7 +25,9 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
     imports: [
         CommonModule,
         FormsModule,
-        CountryCodeFindFormComponent
+        CountryCodeFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 

@@ -5,7 +5,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InspectionLevelListService } from './inspectionLevelList.service';
 import {InspectionLevelDomain, InspectionLevelDomainEventTypes} from '../inspectionLevel.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -40,13 +39,11 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
         this.inspectionLevelListService = inspectionLevelListService;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_GRID_GENERIC_NAME;
 
         this.domain = inspectionLevelDomain;
         this.angularDataService = angularDataService;
-
         this.vari = this.angularDataService.languageObject;
     }
 

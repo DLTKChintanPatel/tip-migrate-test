@@ -46,19 +46,19 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypelist']);
+        this.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypegeneral']);
+        this.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypeintroduction']);
+        this.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypebodyandclosing']);
+        this.navigate(['/app/fmeprocessreporttype/fmeprocessreporttypebodyandclosing']);
     }
 
     loadFmeProcessReportTypeMemoText(memoType, mtsn) {
@@ -133,9 +133,9 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.fmeprocessreporttype.fmeprocessreporttypeintroduction',
-            'app.fmeprocessreporttype.fmeprocessreporttypegeneral',
-            'app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing'
+            '/app/fmeprocessreporttype/fmeprocessreporttypeintroduction',
+            '/app/fmeprocessreporttype/fmeprocessreporttypegeneral',
+            '/app/fmeprocessreporttype/fmeprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
