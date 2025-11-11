@@ -884,7 +884,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     isGoingToIdentificationToCreate(goingToState: string): boolean {
-        return goingToState.includes( "app.riskmanagement.rskidentification") && this.domain.isRskCreating;
+        return goingToState.includes( "/app/riskmanagement/rskidentification") && this.domain.isRskCreating;
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
@@ -903,7 +903,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState);
-                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rskList" ) )
+                if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "/app/riskmanagement" ) || goingToState.includes( "/app/riskmanagement/rsklist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockRsk( this.getRecordLockedInCurrentSession() );
                 }
@@ -1210,7 +1210,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
-        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('app.riskmanagement.rskidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('/app/riskmanagement/rskidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
