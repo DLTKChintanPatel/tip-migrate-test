@@ -1516,15 +1516,20 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 break;
             case 'newRemainingHandlingLifeMinutes':
                 if (this.newRemainingHandlingLifeMinutes >= 0) {
-                    // Calculate: New Staging Life = New Mechanical Life - New Handling Life
-                    this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
+                    this.updateNewStagingLifeMinutes();
                 }
                 break;
         }
     }
+        
+    private updateNewStagingLifeMinutes() {
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2516521#2458196
+        // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+        this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
+    }
 
     /**
-     * Recalculates remaining mechanical life and accumulated time (JMW-0002.01)
+     * Recalculates remaining mechanical life and accumulated time (TFS-2331817 JMW-0002.05)
      */
     private recalculateRemainingMechanicalLife(): void {
         if (this.mechanicalLifeUpdateValue && this.mechanicalLifeUpdateValue > 0) {
@@ -1543,20 +1548,17 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     /**
-     * Recalculates handling life fields including staging life (JMW-0002.02)
+     * Recalculates handling life fields including staging life (TFS-2331817 JMW-0002.06)
      */
     private recalculateHandlingLifeFields(): void {
         if (this.handlingLifeUpdateValue && this.handlingLifeUpdateValue > 0) {
             const currentAccumulatedTime = this.domain.currentSelectedIM?.accumulatedTime || 0;
             // New Remaining = New Handling Life - Current Accumulated Time
             this.newRemainingHandlingLifeMinutes = Math.max(0, this.handlingLifeUpdateValue - currentAccumulatedTime);
-
-            // Calculate: New Staging Life = New Mechanical Life - New Handling Life
-            this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - this.handlingLifeUpdateValue);
         } else {
             this.newRemainingHandlingLifeMinutes = 0;
-            this.newStagingLifeMinutes = 0;
         }
+        this.updateNewStagingLifeMinutes();
     }
 
     /**
