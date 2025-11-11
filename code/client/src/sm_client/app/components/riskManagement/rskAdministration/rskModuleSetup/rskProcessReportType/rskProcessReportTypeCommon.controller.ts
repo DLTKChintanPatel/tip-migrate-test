@@ -133,9 +133,9 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.rskprocessreporttype.rskprocessreporttypeintroduction',
-            'app.rskprocessreporttype.rskprocessreporttypegeneral',
-            'app.rskprocessreporttype.rskprocessreporttypebodyandclosing'
+            '/app/rskprocessreporttype/rskprocessreporttypeintroduction',
+            '/app/rskprocessreporttype/rskprocessreporttypegeneral',
+            '/app/rskprocessreporttype/rskprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

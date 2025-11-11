@@ -4011,6 +4011,11 @@ export const routes: Routes = [
         path: 'rsktype',
         loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.route').then(m => m.RskTypeRoute)
       },
+      // RSK Process Report Type routes
+      {
+        path: 'rskprocessreporttype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.route').then(m => m.RskProcessReportTypeRoute)
+      },
       {
         path: 'rskvoid',
         loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
