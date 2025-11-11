@@ -1573,7 +1573,7 @@ export class NavigationService {
     'app.riskmanagement.rskapprovals': '/app/riskmanagement/rskapprovals',
     'app.riskmanagement.rskclosure': '/app/riskmanagement/rskclosure',
     'app.riskmanagement.rskidentification': '/app/riskmanagement/rskidentification',
-    'app.riskmanagement.rskList': '/app/riskmanagement/rskList',
+    'app.riskmanagement.rsklist': '/app/riskmanagement/rsklist',
     'app.riskmanagement.rskprocessing': '/app/riskmanagement/rskprocessing',
     'app.riskmanagement.rsktaskplan': '/app/riskmanagement/rsktaskplan',
     
