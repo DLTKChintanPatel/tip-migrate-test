@@ -112,9 +112,9 @@
             (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
         </div>
         <div class="col-md-2" style="padding-top: 20px">
-            <input id='hostManagedHeaderCheckbox' type="checkbox" tipTrueFalseValue
-            [disabled]="isQueryTab()"
-            [(ngModel)]="domain.routingData.routeCode.hostManaged" trueValue="T" falseValue="F">
+            <input id='hostManagedHeaderCheckbox' type="checkbox"
+            [disabled]="true"
+            [checked]="domain.routingData?.routeCode?.hostManaged === 'T'">
             <label attr.title="{{vari[0].HOST_MANAGED}}">{{vari[0].HOST_MANAGED}}</label>
         </div>
     </div>
