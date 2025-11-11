@@ -2435,7 +2435,7 @@ export const routes: Routes = [
       },
       {
         path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
+        loadChildren: () => import('./components/riskManagement/riskManagement.route').then(m => m.RiskManagementRoute)
       },
       {
         path: 'serialassign',
@@ -2853,10 +2853,6 @@ export const routes: Routes = [
       {
         path: 'rimaintenance',
         loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
-      },
-      {
-        path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
         path: 'serialassign',
