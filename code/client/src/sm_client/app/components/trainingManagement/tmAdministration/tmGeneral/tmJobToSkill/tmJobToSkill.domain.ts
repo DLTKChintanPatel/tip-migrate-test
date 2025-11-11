@@ -47,7 +47,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmjobtoskill", "SKILL_RELATION",'relation');
+        this.tabInfoList = this.getDefaultTabInfoList("/app/trainingmanagement/tmjobtoskill", "SKILL_RELATION",'relation');
         this.clear();
     }
 
@@ -60,23 +60,22 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
+                "url":      baseUrl + "/" + baseScreenName + "query",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + "/" + baseScreenName + "list",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + formViewUrl,
+                "url":      baseUrl + "/" + baseScreenName + formViewUrl,
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

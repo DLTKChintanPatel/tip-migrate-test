@@ -80,7 +80,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmGInspSkillLevel571';
-        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmskilllevel", "detail", "training");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/trainingmanagement/tmskilllevel", "detail", "training");
         this.clear();
     }
 
@@ -242,27 +242,25 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     }
 
     getDefaultTabInfoList(baseUrl: string, skillLevelDetailUrl: string, skillLevelTrainingUrl: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
                 "name":     TM_SKILL_LEVEL_TABS.QUERY,
-                "url":      baseUrl + "query",
+                "url":      baseUrl + "/tmskilllevelquery",
                 "title":    "QUERY"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + "/tmskilllevellist",
                 "title":    "LIST"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.FORM_VIEW,
-                "url":      baseUrl + skillLevelDetailUrl,
+                "url":      baseUrl + "/tmskilllevel" + skillLevelDetailUrl,
                 "title":    "SKILL_LEVEL"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.TRAINING,
-                "url":      baseUrl + skillLevelTrainingUrl,
+                "url":      baseUrl + "/tmskilllevel" + skillLevelTrainingUrl,
                 "title":    "SKILL_TRAINING"
             }
         ]
