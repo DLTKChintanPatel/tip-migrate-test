@@ -170,5 +170,4 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
             usingChildren : false
         };
     }
-
 }
