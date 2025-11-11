@@ -54,8 +54,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    constructor(public fmeProcessingService: FmeProcessingService, 
-        public domain: FailureModeEffectsDomain, 
+    constructor(public fmeProcessingService: FmeProcessingService,
+        public domain: FailureModeEffectsDomain,
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -73,6 +73,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.fmeRecord = {};
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
+        }
+
+        // Auto-navigate to Failure Mode & Affects sub-tab
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        if (currentState === 'app.failuremodeeffects.fmeprocessing') {
+            this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing.failuremodeaffects');
         }
 
         this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (event) => {
@@ -689,7 +695,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "processingComment",
-                "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
                 "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "disableResize":           this.isProcessingViewOnly(),

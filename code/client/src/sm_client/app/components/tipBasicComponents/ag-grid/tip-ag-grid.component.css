@@ -17,6 +17,7 @@
 :host ::ng-deep .ag-theme-balham {
     /* Enable all borders */
     --ag-borders: solid 1px !important;
+    --ag-font-size: 14px;
     /* --ag-border-color: #dde2eb !important;
     --ag-header-column-separator-display: block !important;
     --ag-header-column-separator-color: #dde2eb !important; */
@@ -82,11 +83,6 @@
 
 .ag-theme-balham .header-red {
     color: #dc3545 !important;
-}
-
-.ag-theme-balham .rpn-contributing-value {
-    color: #ff0000 !important;
-    font-weight: bold !important;
 }
 
 /* Cell find form styles (matching existing TIP design) */

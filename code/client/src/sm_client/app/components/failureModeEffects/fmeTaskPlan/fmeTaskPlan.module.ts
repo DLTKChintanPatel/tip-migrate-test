@@ -19,8 +19,8 @@ import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.mo
 @NgModule({
     imports: [
         CommonModule,
-        TipAgGridModule, 
-        FormsModule,    
+        TipAgGridModule,
+        FormsModule,
         UIRouterModule.forChild({
             states: [fmeTaskPlanState]
         }),
@@ -35,6 +35,7 @@ import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.mo
         DxTextBoxModule,
         TipTaskPlanCommonModule
     ],
-    declarations: [FmeTaskPlanComponent]
+    declarations: [FmeTaskPlanComponent],
+    exports: [FmeTaskPlanComponent]
 })
 export class FmeTaskPlanModule {};
