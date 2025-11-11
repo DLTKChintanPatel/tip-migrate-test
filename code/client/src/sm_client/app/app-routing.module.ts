@@ -4016,6 +4016,15 @@ export const routes: Routes = [
         path: 'rskprocessreporttype',
         loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.route').then(m => m.RskProcessReportTypeRoute)
       },
+      // RSK Notification Template route
+      {
+        path: 'rsknotificationtemplate',
+        loadComponent: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.component').then(m => m.RskNotificationTemplateComponent)
+      },
+      {
+        path: 'rskreports',
+        loadChildren: () => import('./components/riskManagement/rskReports/rskReports.route').then(m => m.RskReportsRoute)
+      },
       {
         path: 'rskvoid',
         loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
