@@ -581,21 +581,30 @@
                             <div class="row" style="margin-bottom: 8px;">
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}} <span style="color: red;">*</span></label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.dateOfRequalification"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.dateOfRequalification"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
+                                    <!--Not available in the old code-->
                                 </div>
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newShelfLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.newShelfLifeExpirationDate"
+                                        [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly">
+                                    </tip-date-field>
+                                    <!--Reference to the old code before it was modified under Bug 2331817.
+                                    <tip-date-field
+                                        inputId="newShelfLife"
+                                        className="form-control"
+                                        [(value)]="newShelfLifeExpirationDate"
+                                        [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                        width="80%">
+                                    </tip-date-field> -->
                                 </div>
                             </div>
 
@@ -615,6 +624,13 @@
                                         showMessageInModal="true"
                                         [cssClassMap]="{'form-control': true}">
                                     </tip-date-field>
+                                    <!--Reference to the old code before it was modified under Bug 2331817.
+                                    <tip-date-field
+                                         [(value)]="newShelfLifeWipExpirationDate"
+                                         type="datetime"
+                                         [cssClassMap]="{'form-control': true}"
+                                         width="80%">
+                                    </tip-date-field> -->
                                 </div>
                             </div>
 
@@ -622,22 +638,31 @@
                             <div class="row" style="margin-bottom: 8px;">
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newStorageLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.newStorageLifeExpirationDate"
+                                        [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly">
+                                    </tip-date-field>
+                                    <!--Reference to the old code before it was modified under Bug 2331817.
+                                    <tip-date-field
+                                         inputId="newStorageLife"
+                                         className="form-control"
+                                         [(value)]="newStorageLifeExpirationDate"
+                                         [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                         width="80%">
+                                     </tip-date-field> -->
                                 </div>
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_LIFE_LIMIT_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newLifeLimitExpDate"
-                                               (ngModelChange)="onNewLifeLimitExpDateChange()"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="newLifeLimitExpDate"
+                                        (valueChange)="onNewLifeLimitExpDateChange()"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
+                                    <!--Not available in the old code-->
                                 </div>
                             </div>
 
@@ -674,6 +699,13 @@
                                                 showMessageInModal="true"
                                                 [cssClassMap]="{'form-control': true}">
                                             </tip-date-field>
+                                            <!--Reference to the old code before it was modified under Bug 2331817.
+                                            <tip-date-field
+                                                 [(value)]="dateOfInvManRecShi"
+                                                 type="datetime"
+                                                 showMessageInModal="true"
+                                                 [cssClassMap]="{'form-control': true}">
+                                            </tip-date-field> -->
                                             <div class="input-group-btn">
                                                 <button class="btn btn-default" style="height: 20px; padding: 1px 4px; font-size: 10px;"
                                                         (click)="refreshDateOfInvManRecShi()" attr.title="{{vari[0].REFRESH}}" [disabled]="isModalReadOnly">

@@ -56,9 +56,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
     newInvnStatus: string;
     massCommentsText: string;
-    statusUpdateOnly: boolean;
     massUpdateType: string;
-    allowShelfLifeExpEdit: boolean;
     newShelfLifeExpirationDate: string;
     newStorageLifeExpirationDate: string;
     newShelfLifeWipExpirationDate: string;

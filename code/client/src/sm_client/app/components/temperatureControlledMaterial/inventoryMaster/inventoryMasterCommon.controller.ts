@@ -40,6 +40,8 @@ export class InventoryMasterCommonController extends BaseComponentController {
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
     massReasonForAdjustmentOfContainerQty: string;
+    allowShelfLifeExpEdit: boolean;
+    statusUpdateOnly: boolean;
 
     constructor(public name: string, 
         public inventoryMasterService: InventoryMasterService,
