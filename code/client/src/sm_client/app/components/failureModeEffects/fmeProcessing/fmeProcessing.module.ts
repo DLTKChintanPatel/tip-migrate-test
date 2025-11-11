@@ -12,13 +12,16 @@ import { fmeProcessingState } from "./fmeProcessing.state";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { FmeTaskPlanModule } from "../fmeTaskPlan/fmeTaskPlan.module";
+import { FmeProcessingFailureModeAffectsComponent } from "./fmeProcessingFailureModeAffects/fmeProcessingFailureModeAffects.component";
+import { fmeProcessingFailureModeAffectsState } from "./fmeProcessingFailureModeAffects/fmeProcessingFailureModeAffects.state";
 
 @NgModule({
     imports: [
-        CommonModule, 
+        CommonModule,
         FormsModule,
         UIRouterModule.forChild({
-            states: [fmeProcessingState]
+            states: [fmeProcessingState, fmeProcessingFailureModeAffectsState]
         }),
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
@@ -27,8 +30,9 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAttachmentBarModule,
-        ReassigneeFindFormModule
+        ReassigneeFindFormModule,
+        FmeTaskPlanModule
     ],
-    declarations: [FmeProcessingComponent]
+    declarations: [FmeProcessingComponent, FmeProcessingFailureModeAffectsComponent]
 })
 export class FmeProcessingModule {};

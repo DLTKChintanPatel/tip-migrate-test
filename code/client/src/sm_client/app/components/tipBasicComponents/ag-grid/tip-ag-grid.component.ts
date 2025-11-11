@@ -408,6 +408,7 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 resizable: column.resizable !== false,
                 editable: column.editable === true ? true : false,
                 cellClass: column.cellClass,
+                cellClassRules: column.cellClassRules,
                 headerClass: column.headerClass,
                 valueGetter: column.valueGetter,
                 valueFormatter: column.valueFormatter,
@@ -433,14 +434,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             // Explicitly ensure children property is not passed through
             // This prevents AG Grid from seeing a children property on regular columns
             delete (colDef as any).children;
-
-            // Log detection column
-            if (colDef.field === 'detection') {
-                console.log('Built detection column def:', JSON.stringify(colDef, null, 2));
-                console.log('Has children property?', 'children' in colDef);
-                console.log('cellEditorParams:', colDef.cellEditorParams);
-            }
-
             return colDef;
         });
     }

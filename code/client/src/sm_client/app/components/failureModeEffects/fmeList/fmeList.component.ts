@@ -39,6 +39,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     clickTimer: any;
     lastRowCLickedId: number;
     fmeListGridHelper: GridHelper;
+    shouldTriggerSelectionChange: boolean = true;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
 
     constructor(public fmeListService: FmeListService, 
@@ -99,7 +100,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         };
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
-            this.changeSelectedRow(false);
+            this.changeSelectedRow(true); // Pass true to show selection when returning to list tab
             this.subscribeForRecordLockNotification();
         } );
 
@@ -154,6 +155,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 let lastSelectedRow = this.domain.selectedFmeListRow;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
+                    // Suppress onSelectionChanged for initial selection
+                    this.shouldTriggerSelectionChange = false;
                     e.component.selectRowsByIndexes([0]);
                     if (e.component.getSelectedRowsData()[0]) {
                         this.setCurrentRecord(this.domain.currentGridResults[0]);
@@ -161,7 +164,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 } else if (lastSelectedRow) {
                     this.setCurrentRecord(lastSelectedRow);
                 }
-              
+
             }
 
             if (this.fmeListGridData && this.fmeListGridData.length > 0) {
@@ -194,12 +197,62 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
+            // Skip processing if we're programmatically updating selections
+            // This matches CA/NC behavior (shouldTriggerGridSelectionChange flag)
+            if (!this.shouldTriggerSelectionChange) {
+                this.shouldTriggerSelectionChange = true;
+                return;
+            }
+
+            // Skip processing if a row click is in progress to prevent race conditions
+            if (this.clickTimer) {
+                return;
+            }
+
+            let previousSelectedRows = this.domain.allSelectedFmeListRows || [];
             this.domain.allSelectedFmeListRows = e.selectedRowsData;
+
+            // Find the newly selected row by comparing current selection with previous selection
+            // This allows us to load the "last clicked" row's details when multiple rows are selected
+            if (e.selectedRowsData && e.selectedRowsData.length > 0) {
+                let newlySelectedRow = null;
+
+                // If selection increased, find the newly added row
+                if (e.selectedRowsData.length > previousSelectedRows.length) {
+                    newlySelectedRow = e.selectedRowsData.find(row =>
+                        !previousSelectedRows.some(prevRow =>
+                            prevRow.fmesn === row.fmesn && prevRow.businessUnit === row.businessUnit
+                        )
+                    );
+                } else if (e.selectedRowsData.length === 1) {
+                    // If only one row is selected, use it
+                    newlySelectedRow = e.selectedRowsData[0];
+                }
+
+                // Load the newly selected row's details if it's different from currently loaded record
+                if (newlySelectedRow && this.domain.selectedFmeListRow !== newlySelectedRow) {
+                    this.setCurrentRecord(newlySelectedRow);
+                    if (this.userData.restrictSupplier) {
+                        this.getDefaultContacts(newlySelectedRow);
+                    }
+                }
+            }
         };
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                // Update grid selection immediately to match CA/NC behavior
+                // This clears previous selections and selects only the clicked row
+                let dataGrid = this.fmeListGridComponent.getGridInstance();
+                if (dataGrid) {
+                    // Suppress onSelectionChanged processing for this programmatic update
+                    this.shouldTriggerSelectionChange = false;
+                    dataGrid.selectRows([e.data], false);
+                }
+                // Update domain array to match grid selection
+                this.domain.allSelectedFmeListRows = [e.data];
+
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
                     $log.info("rowIndex: ", e.rowIndex);
@@ -241,7 +294,10 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } else if ( data ) {
                 this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn && item.businessUnit == source.businessUnit);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
-                this.setFmeDataInScreen(data);
+                // Update originalCurrentSelectedRow so cancel returns to the correct record
+                // This is needed because double-click cancels the single-click timeout
+                // which would have called setCurrentRecord and updated this
+                this.setOriginalCurrentFmeRecord();
                 if(!this.domain.isRecordRefreshing) {
                     this.navigateToIdentification();
                 }
@@ -309,16 +365,17 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
     }
 
-    changeSelectedRow(preserve: boolean) {
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false) {
         let dataGrid = this.fmeListGridComponent.getGridInstance();
-        if (dataGrid) {
+        if (dataGrid && shouldUpdateDatagrid) {
             if (dataGrid.pageSize() != 8) {
                 dataGrid.pageSize(8);
             }
+            this.shouldTriggerSelectionChange = false;
             if (this.domain.allSelectedFmeListRows && this.domain.allSelectedFmeListRows.length > 1) {
-                dataGrid.selectRows( this.domain.allSelectedFmeListRows, preserve );
+                dataGrid.selectRows( this.domain.allSelectedFmeListRows, false );
             } else {
-                dataGrid.selectRows( [this.domain.selectedFmeListRow], preserve );
+                dataGrid.selectRows( [this.domain.selectedFmeListRow], false );
             }
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentFmeRecordIndex, this.domain.selectedFmeListRow);
         }

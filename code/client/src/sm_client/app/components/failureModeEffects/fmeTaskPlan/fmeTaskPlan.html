@@ -1,6 +1,21 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan" style="margin-bottom: 100px">
     <div id="FMETaskPlan" class="white-bk">
+        <!-- Grid Action Buttons -->
+        <div class="tipitem" style="margin-bottom: 10px;">
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
+                (click)="insertTask()">Add New Row</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
+                (click)="insertRowAbove()" style="margin-left: 5px;">Insert Above</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
+                (click)="insertRowBelow()" style="margin-left: 5px;">Insert Below</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="deleteDisable()"
+                (click)="clickDelete()" style="margin-left: 5px;">Delete Selected Rows</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="!canCreateCa()"
+                (click)="openFmeTaskPlanRecordsForCaModal()" style="margin-left: 5px;">Create CA</button>
+            <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose"
+                (click)="clickComplete()" style="margin-left: 5px;">{{vari[0].COMPLETE_REOPEN}}</button>
+        </div>
         <div class="tipitem margin-betn-divs">
             <tip-ag-grid #fmeTaskPlanGrid
                 [gridContainer]="fmeTaskPlanGridContainer"
@@ -11,7 +26,8 @@
                 [lang]="vari[0]">
             </tip-ag-grid>
         </div>
-        <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
+        <!-- Footer buttons removed - Save/Cancel now handled by header -->
+        <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important; display: none;">
             <div class="div-display-inline">
                 <button id='fmeTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
                     (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
