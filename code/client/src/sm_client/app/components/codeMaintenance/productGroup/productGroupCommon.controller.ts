@@ -1,14 +1,11 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { ProductGroupDomain } from './productGroup.domain'
 
 export class ProductGroupCommonController extends BaseComponentController {
-
     domain: ProductGroupDomain;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService, router: Router) {
