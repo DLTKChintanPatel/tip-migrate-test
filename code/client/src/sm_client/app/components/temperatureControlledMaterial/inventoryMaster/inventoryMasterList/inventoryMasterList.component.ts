@@ -518,7 +518,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow);
 
             // Populate new Enhanced Modal fields for grid display (JMW-0001.15)
-            element.roomLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
             element.handlingLifeMinutes = element.remainingHandlingLifeMinutes; // Current handling life from inventory
             element.accumulatedTime = element.roomLifeMinutes ? (element.roomLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
             // Calculate: Staging Life = Mechanical Life - Handling Life
