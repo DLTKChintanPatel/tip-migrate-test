@@ -6,14 +6,11 @@ import { Injectable } from '@angular/core';
 import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
-const AP = new WeakMap();
-
 export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
@@ -23,7 +20,6 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
-    userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
@@ -42,7 +38,6 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     }
 
     clear () {
-        AP.set( this, {} );
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
@@ -50,12 +45,6 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "allowQueryLbu": false,
-            "active":        true,
-            "machine": null,
-            "machineDesc": null
-        };
-        this.userData = {
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,
@@ -74,6 +63,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     dumpToLog () {
         // TODO: Fix hlog usage - $log.info( 'machineCodeDomain ', AP.get( this ) );
     }
+
     public getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }

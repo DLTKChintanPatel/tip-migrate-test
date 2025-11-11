@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
@@ -14,16 +14,19 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { PartCriticalityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'part-criticality-code-form-view',
     templateUrl: './partCriticalityCodeFormView.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;
     angularDataService: AngularDataService;
@@ -32,6 +35,7 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
     navigationService: NavigationService;
     vari: any[];
     record: any;
+
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("partCriticalityCodeFormView", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);

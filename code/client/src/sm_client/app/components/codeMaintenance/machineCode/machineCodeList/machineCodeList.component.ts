@@ -1,6 +1,6 @@
 'use strict';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,7 +26,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     machineCodeListService: MachineCodeListService;
     angularDataService: AngularDataService;
@@ -43,6 +42,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     machineCodeGridHelper: GridHelper;
     machineCodeGridDataSource: TipGridDataSource<any>;
+
     constructor(machineCodeListService: MachineCodeListService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
             super('machineCodeList', angularDataService, navigationService, machineCodeDomain, tipSharedService, router)
 
@@ -118,7 +118,6 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.machineCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -136,7 +135,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if(e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.machinecode.machinecodeformview')]);
+                    this.navigate(['/app/codemaintenance/machinecode/machinecodeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
