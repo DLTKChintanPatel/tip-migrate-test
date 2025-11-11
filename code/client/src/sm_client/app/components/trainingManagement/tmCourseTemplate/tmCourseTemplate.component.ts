@@ -201,7 +201,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.router.navigate([this.convertStateToRoute('app.tmcoursetemplate.tmcoursetemplatelist')], { queryParams: {} });
+                            this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
                         }
                     });
                 }
@@ -231,7 +231,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
             } else {
                 this.domain.tmCourseTemplateListData.splice(this.domain.tmCourseTemplateListData.indexOf(this.domain.currentSelectedRecord), 1);
                 this.domain.saveCancel();
-                this.router.navigate([this.convertStateToRoute('app.tmcoursetemplate.tmcoursetemplatelist')], { queryParams: {} });
+                this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
             }
         });
     }
@@ -256,7 +256,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
         this.domain.memoText = "";
-        this.router.navigate([this.convertStateToRoute('app.tmcoursetemplate.tmcoursetemplatecourse')], { queryParams: {} });
+        this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatecourse'], { queryParams: {} });
     }
 
     updateDmWhereUsedList(): void {
