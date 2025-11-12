@@ -2396,26 +2396,7 @@ export const routes: Routes = [
       },
       {
         path: 'planningapprovaltype',
-        loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'planningapprovaltypequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'planningapprovaltypequery',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeQuery/planningApprovalTypeQuery.component').then(m => m.PlanningApprovalTypeQueryComponent)
-          },
-          {
-            path: 'planningapprovaltypelist',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeList/planningApprovalTypeList.component').then(m => m.PlanningApprovalTypeListComponent)
-          },
-          {
-            path: 'planningapprovaltypeformview',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeFormView/planningApprovalTypeFormView.component').then(m => m.PlanningApprovalTypeFormViewComponent)
-          }
-        ]
+        loadChildren: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.routes').then(m => m.PlanningApprovalTypeRoutes)
       },
       {
         path: 'programtoplanapprovalrelation',
