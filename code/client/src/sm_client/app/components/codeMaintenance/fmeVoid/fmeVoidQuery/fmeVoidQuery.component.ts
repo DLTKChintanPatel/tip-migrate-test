@@ -15,6 +15,9 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
 	selector: 'fme-void-query',
@@ -22,7 +25,10 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        TipQaUiComponent
     ]
 })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -201,11 +207,11 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.fmevoid.' + pageName;
+        let pagePath = '/app/fmevoid/' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params);
         }
     }
 

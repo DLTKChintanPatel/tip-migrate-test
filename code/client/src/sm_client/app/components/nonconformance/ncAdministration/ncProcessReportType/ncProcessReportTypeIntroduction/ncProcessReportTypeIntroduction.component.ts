@@ -19,6 +19,7 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-process-report-type-introduction',
@@ -28,8 +29,9 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    
+        TipZoomMemoFormComponent,
+        TipTrueFalseValueDirective
+    ],
   })
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;

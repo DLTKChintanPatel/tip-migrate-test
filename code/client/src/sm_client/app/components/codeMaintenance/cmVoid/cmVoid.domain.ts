@@ -23,7 +23,6 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
     originalGridData: (CmVoidDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -168,10 +167,6 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

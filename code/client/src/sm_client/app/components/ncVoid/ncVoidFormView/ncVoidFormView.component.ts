@@ -19,15 +19,17 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'nc-void-form-view',
     templateUrl: './ncVoidFormView.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
     TipQaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule

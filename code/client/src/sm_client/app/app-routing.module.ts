@@ -38,7 +38,15 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dashboardRoute)
+      },
+      {
+        path: 'dashboardchartwizard',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.chartWizardRoute)
+      },
+      {
+        path: 'dashboarddatamanager',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
         path: 'dayofweek',
@@ -51,6 +59,38 @@ export const routes: Routes = [
       {
         path: 'nctypesetup',
         loadChildren: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.route').then(m => m.ncTypeSetupRoute)
+      },
+      {
+        path: 'ncreports',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncReports/ncReports.route').then(m => m.ncReportsRoute)
+      },
+      {
+        path: 'ncescalation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.route').then(m => m.ncEscalationRoute)
+      },
+      {
+        path: 'nctaskplantemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.route').then(m => m.ncTaskPlanTemplateRoute)
+      },
+      {
+        path: 'projecttoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.route').then(m => m.projectToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'programtoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.route').then(m => m.programToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'factorytodispositionrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation.route').then(m => m.factoryToDispositionRelationRoute)
+      },
+      {
+        path: 'ncnotificationtemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.route').then(m => m.ncNotificationTemplateRoute)
+      },
+      {
+        path: 'ncprocessreporttype',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.route').then(m => m.ncProcessReportTypeRoute)
       },
       {
         path: 'correctiveaction',
@@ -940,7 +980,7 @@ export const routes: Routes = [
       },
       {
         path: 'ncvoid',
-        loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
+        loadChildren: () => import('./components/ncVoid/ncVoid.route').then(m => m.ncVoidRoute)
       },
       {
         path: 'apqreports',
@@ -1423,6 +1463,46 @@ export const routes: Routes = [
           }
         ]
       },
+      // ===== Failure Mode & Effects MODULE =====
+      // ===== Process =====
+      {
+        path: 'failuremodeeffects',
+        loadChildren: () => import('./components/failureModeEffects/failureModeEffects.route').then(m => m.FailureModeEffectsRoutes)
+      },
+      // ===== Reports =====
+      {
+        path: 'fmereports',
+        loadChildren: () => import('./components/failureModeEffects/fmeReports/fmeReports.route').then(m => m.FmeReportsRoutes),
+      },
+      // ===== Administration - Module Setup =====
+      // FME Notification Template
+      {
+        path: 'fmenotificationtemplate',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplate.route').then(m => m.FmeNotificationTemplateRoutes)
+      },
+      // FME Process Report Type
+      {
+        path: 'fmeprocessreporttype',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.route').then(m => m.FmeProcessReportTypeRoutes),
+      },
+      // FME Type
+      {
+        path: 'fmetype',
+        loadChildren: () => import('./components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.route').then(m => m.FmeTypeRoutes),
+      },
+
+      // ===== Code Maintenance - FME Escalation =====
+      {
+        path: 'fmeescalation',
+        loadChildren: () => import('./components/codeMaintenance/fmeEscalation/fmeEscalation.route').then(m => m.FmeEscalationRoutes),
+      },
+
+      // ===== Code Maintenance - FME Void =====
+      {
+        path: 'fmevoid',
+        loadChildren: () => import('./components/codeMaintenance/fmeVoid/fmeVoid.route').then(m => m.FmeVoidRoutes),
+      },
+
       {
         path: 'gagetool',
         loadComponent: () => import('./components/gtProcess/gtProcess.component').then(m => m.GtProcess)

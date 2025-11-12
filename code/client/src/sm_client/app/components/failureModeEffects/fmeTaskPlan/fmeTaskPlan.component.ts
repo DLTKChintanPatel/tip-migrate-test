@@ -45,6 +45,8 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DxTextBoxComponent, DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-task-plan',
@@ -54,7 +56,15 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         CommonModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        LoginIdFindFormComponent,
+        TipLinkedCaCreationPromptComponent,
+        DetectionControlFindFormComponent,
+        PreventionControlFindFormComponent,
+        FailureModeFindFormComponent,
+        ReassigneeFindFormComponent,
+        DxTextBoxModule,
+        TipTaskPlanCommonComponent,
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -452,7 +462,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
         this.saveTaskPlans().then(success => {
             if (success) {
-                this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() } });
+                this.navigate(['/app/correctiveaction/caidentification'], { casn: caRecord.casn, caReturnState: this.tipSharedService.stateInfoService.getCurrentState() });
             }
         });
     }
@@ -1234,7 +1244,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.router.navigate([this.convertStateToRoute('app.failuremodeeffects.fmeprocessing')]);
+        this.navigate(['/app/failuremodeeffects/fmeprocessing']);
     }
 
     loadFmeTaskPlanGrid() {

@@ -10,14 +10,15 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-process-report-type-general',
     templateUrl: './fmeProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy {
