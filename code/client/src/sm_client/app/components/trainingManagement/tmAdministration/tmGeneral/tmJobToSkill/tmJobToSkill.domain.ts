@@ -23,7 +23,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     originalGridData: (TmJobCode) [];
     newRecord: boolean;
     queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData
-    userData: TmJobToSkillQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -188,12 +187,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            jobCode: null,
-            jobCodeDesc: null
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             jobCode: null,

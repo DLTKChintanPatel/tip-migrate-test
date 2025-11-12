@@ -2586,79 +2586,36 @@ export const routes: Routes = [
         path: 'suppliermaster',
         loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
+      // ===== Training Management MODULE =====
       {
         path: 'trainingmanagement',
-        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
-        children: [
-          {
-            path: 'tmjobtype',
-            loadChildren: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.route').then(m => m.TmJobTypeRoutes)
-          },
-          {
-            path: 'tmpersonnelclass',
-            loadChildren: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.route').then(m => m.TmPersonnelClassRoutes)
-          },
-          {
-            path: 'tmpersonneltype',
-            loadChildren: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.route').then(m => m.TmPersonnelTypeRoutes)
-          },
-          {
-            path: 'tmjobtoskill',
-            loadChildren: () => import('./components/trainingManagement/tmAdministration/tmGeneral/tmJobToSkill/tmJobToSkill.route').then(m => m.TmJobToSkillRoutes)
-          },
-          {
-            path: 'tmsetup',
-            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetup.component').then(m => m.TmSetupComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'tmsetuplist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'tmsetuplist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupList/tmSetupList.component').then(m => m.TmSetupList)
-              },
-              {
-                path: 'tmsetupcomments',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupComments/tmSetupComments.component').then(m => m.TmSetupComments)
-              },
-              {
-                path: 'tmsetupescalation',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupEscalation/tmSetupEscalation.component').then(m => m.TmSetupEscalation)
-              },
-              {
-                path: 'tmsetupvalidation',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupValidation/tmSetupValidation.component').then(m => m.TmSetupValidation)
-              }
-            ]
-          },
-          {
-            path: 'tmclassscheduling',
-            loadChildren: () => import('./components/trainingManagement/tmProcess/tmClassScheduling/tmClassScheduling.route').then(m => m.TmClassSchedulingRoutes)
-          },
-          {
-            path: 'tmpersonnelmaster',
-            loadChildren: () => import('./components/trainingManagement/tmProcess/tmPersonnelMaster/tmPersonnelMaster.route').then(m => m.TmPersonnelMasterRoutes)
-          },
-          {
-            path: 'tmpersonneltoskillrelation',
-            loadChildren: () => import('./components/trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.route').then(m => m.TmPersonnelToSkillRelationRoutes)
-          },
-          {
-            path: 'tmskilllevel',
-            loadChildren: () => import('./components/trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel.route').then(m => m.TmSkillLevelRoutes)
-          },
-          {
-            path: 'tmreports',
-            loadChildren: () => import('./components/trainingManagement/tmReports/tmReports.route').then(m => m.TmReportsRoutes)
-          },
-        ]
+        loadChildren: () => import('./components/trainingManagement/trainingManagement.route').then(m => m.TrainingManagementRoutes)
       },
       {
         path: 'tmcoursetemplate',
         loadChildren: () => import('./components/trainingManagement/tmCourseTemplate/tmCourseTemplate.route').then(m => m.TmCourseTemplateRoutes)
       },
+      {
+        path: 'tmescalation',
+        loadChildren: () => import('./components/codeMaintenance/tmEscalation/tmEscalation.route').then(m => m.TmEscalationRoutes)
+      },
+      {
+        path: 'tmskillclassification',
+        loadChildren: () => import('./components/codeMaintenance/tmSkillClassification/tmSkillClassification.route').then(m => m.TmSkillClassificationRoutes)
+      },
+      {
+        path: 'tmsurveyfollowupfreq',
+        loadChildren: () => import('./components/codeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.route').then(m => m.TmSurveyFollowUpFreqRoutes)
+      },
+      {
+        path: 'tmtrainingmethod',
+        loadChildren: () => import('./components/codeMaintenance/tmTrainingMethod/tmTrainingMethod.route').then(m => m.TmTrainingMethodRoutes)
+      },
+      {
+        path: 'tmroomsetup',
+        loadChildren: () => import('./components/codeMaintenance/tmRoomSetup/tmRoomSetup.route').then(m => m.TmRoomSetupRoutes)
+      },
+      // ===== End of Training Management MODULE =====
       {
         path: 'temperaturecontrolledmaterial',
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
