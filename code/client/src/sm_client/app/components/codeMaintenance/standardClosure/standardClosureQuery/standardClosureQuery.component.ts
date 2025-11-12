@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,10 +19,12 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	templateUrl: './standardClosureQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent]
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -47,10 +50,10 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "shortDesc":    this.domain.userData.shortDesc,
-            "rStatus":      this.domain.userData.active == true ? "A" : "I",
+            "shortDesc":    this.domain.queryData.shortDesc,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.standardClosureQueryService.getStandardClosureList(params)
             .subscribe( data => {

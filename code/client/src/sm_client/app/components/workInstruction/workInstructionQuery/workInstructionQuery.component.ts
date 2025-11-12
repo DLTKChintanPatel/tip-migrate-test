@@ -266,7 +266,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     updateQueryData(type) {
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.domain.dataObject = {};
         this.domain.workInstructions = {
             header: {},
@@ -332,7 +332,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     clearRouting() {
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.queryRouteType = {};
     }
 
