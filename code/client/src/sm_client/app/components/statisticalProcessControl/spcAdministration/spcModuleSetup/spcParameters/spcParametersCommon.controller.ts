@@ -18,7 +18,7 @@ export class SpcParametersCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url], {});
         }
     }
 
@@ -58,9 +58,9 @@ export class SpcParametersCommonController extends BaseComponentController {
         let tabList = ['spcParametersRevisionHistory', 'spcParametersGeneral', 'spcParametersControl',
             'spcParametersComments'];
         if (tabList.indexOf(this.name) != -1) {
-            let allowedState = ['app.statisticalprocesscontrol.spcparameters.spcparametersgeneral',
-                'app.statisticalprocesscontrol.spcparameters.spcparameterscontrol',
-                'app.statisticalprocesscontrol.spcparameters.spcparameterscomments'];
+            let allowedState = ['/app/statisticalprocesscontrol/spcparameters/spcparametersgeneral',
+                '/app/statisticalprocesscontrol/spcparameters/spcparameterscontrol',
+                '/app/statisticalprocesscontrol/spcparameters/spcparameterscomments'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
