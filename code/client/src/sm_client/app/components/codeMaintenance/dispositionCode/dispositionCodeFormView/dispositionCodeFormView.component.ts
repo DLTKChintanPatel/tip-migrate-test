@@ -13,6 +13,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'disposition-code-form-view',
     templateUrl: './dispositionCodeFormView.html',
@@ -20,7 +21,8 @@ import { Router } from '@angular/router';
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule
+    CommonModule,
+    TipTrueFalseValueDirective
   ]
 })
 export class DispositionCodeFormView extends BaseComponentController {

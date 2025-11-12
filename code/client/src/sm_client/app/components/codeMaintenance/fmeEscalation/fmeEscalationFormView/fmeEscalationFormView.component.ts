@@ -20,6 +20,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'fme-escalation-form-view',
@@ -27,10 +29,12 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
-    FormsModule,
     LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
@@ -80,7 +84,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                             "fmeRecord":      this.record,
                             "fmeType":        this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
                             "fmeNumber":      this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
-                            "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                            "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                             "businessUnit":   this.userData.businessUnit,
                             "selectedStatus": this.domain.queriedData.selectedStatus,
                         };

@@ -7,7 +7,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-
 @Component({
     selector: 'fme-type-void-revision-reassignment',
     templateUrl: './fmeTypeVoidRevisionReassignment.html' ,
@@ -15,8 +14,7 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ]
+        FormsModule]
 })
 export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
