@@ -7,6 +7,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-type-activation',
     templateUrl: './fmeTypeActivation.html' ,
@@ -14,7 +15,8 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
