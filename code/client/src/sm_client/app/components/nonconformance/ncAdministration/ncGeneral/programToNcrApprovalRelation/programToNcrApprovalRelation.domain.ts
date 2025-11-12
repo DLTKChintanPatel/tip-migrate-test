@@ -23,7 +23,6 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     originalGridData: NcGeneralProgramDataDTO[];
     newRecord: boolean;
     queryData: ProgramToNcrApprovalRelationQueryType;
-    userData: ProgramToNcrApprovalRelationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,13 +43,13 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.programtoncrapprovalrelation", "NCR_APPROVAL_REL","result");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/programtoncrapprovalrelation", "NCR_APPROVAL_REL","result");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
@@ -82,10 +81,6 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     clear () {
         this.originalGridData = [];
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -193,10 +188,6 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

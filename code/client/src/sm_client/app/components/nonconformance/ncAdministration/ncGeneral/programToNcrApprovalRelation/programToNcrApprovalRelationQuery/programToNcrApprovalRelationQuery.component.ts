@@ -70,10 +70,10 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     queryData(){
         let params : ProgramListRequestDTO = {
             "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
-            "programDesc":       this.domain.userData.programDesc ? this.domain.userData.programDesc : "",
-            "useProgramMrbAppr": this.domain.userData.useProgramMrbAppr == true ? 'T' : (this.domain.userData.useProgramMrbAppr == false ? 'F' : this.domain.userData.useProgramMrbAppr),
-            "queryLbu":          this.domain.userData.usingChildren
+            "programCode":       this.domain.queryData.programCode ? this.domain.queryData.programCode.toUpperCase() : "",
+            "programDesc":       this.domain.queryData.programDesc ? this.domain.queryData.programDesc : "",
+            "useProgramMrbAppr": this.domain.queryData.useProgramMrbAppr == true ? 'T' : (this.domain.queryData.useProgramMrbAppr == false ? 'F' : this.domain.queryData.useProgramMrbAppr),
+            "queryLbu":          this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationQueryService.getNCProgramList(params)
             .subscribe( data => {
@@ -96,7 +96,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     }
 
     programFindFormGridClickOK ( selectedRow : ProgramFindFormEvent ) {
-        this.domain.userData.programCode = selectedRow[0].programCode;
+        this.domain.queryData.programCode = selectedRow[0].programCode;
     }
 
     checkBoxToggled(event: any): void {

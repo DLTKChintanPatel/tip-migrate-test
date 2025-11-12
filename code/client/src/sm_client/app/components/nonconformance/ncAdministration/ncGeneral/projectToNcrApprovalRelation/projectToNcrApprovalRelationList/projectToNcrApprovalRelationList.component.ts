@@ -11,11 +11,15 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'project-to-ncr-approval-relation-list',
 	templateUrl: './projectToNcrApprovalRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceListComponent
+  ],
     
   })
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
