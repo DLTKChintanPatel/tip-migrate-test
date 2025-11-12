@@ -21,16 +21,20 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'fme-escalation-query',
 	templateUrl: './fmeEscalationQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
-    FormsModule,
-    CommonModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
@@ -90,14 +94,14 @@ export class FmeEscalationQuery extends BaseComponentController {
     }
 
     queryData(){
-        if (this.domain.userData.selectedStatus) {
-            this.domain.queriedData = lodash.cloneDeep(this.domain.userData);
+        if (this.domain.queryData.selectedStatus) {
+            this.domain.queriedData = lodash.cloneDeep(this.domain.queryData);
             let params = {
-                "selectedFMEType":     this.domain.userData.fmeType,
-                "fmeNumber":           this.domain.userData.fmeNumber,
-                "nextEscDate":         this.domain.userData.nextEscDate?  dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "selectedFMEType":     this.domain.queryData.fmeType,
+                "fmeNumber":           this.domain.queryData.fmeNumber,
+                "nextEscDate":         this.domain.queryData.nextEscDate?  dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                 "businessUnit":        this.userData.businessUnit,
-                "selectedFMEStatus":   this.domain.userData.selectedStatus,
+                "selectedFMEStatus":   this.domain.queryData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.fmeEscalationQueryService.getFmeListForEscFme(params)
@@ -123,11 +127,11 @@ export class FmeEscalationQuery extends BaseComponentController {
     }
 
     selectAllOpenStatus () {
-        this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+        this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
 
     selectNoStatus () {
-        this.domain.userData.selectedStatus = [];
+        this.domain.queryData.selectedStatus = [];
     }
 
 }

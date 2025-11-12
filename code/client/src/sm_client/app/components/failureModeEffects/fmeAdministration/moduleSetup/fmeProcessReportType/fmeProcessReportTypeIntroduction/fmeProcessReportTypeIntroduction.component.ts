@@ -20,7 +20,7 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'fme-process-report-type-introduction',
 	templateUrl: './fmeProcessReportTypeIntroduction.html',
@@ -29,7 +29,8 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

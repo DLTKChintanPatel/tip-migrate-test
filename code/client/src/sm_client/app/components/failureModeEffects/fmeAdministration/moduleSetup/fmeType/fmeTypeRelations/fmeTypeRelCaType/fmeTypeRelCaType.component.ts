@@ -18,6 +18,7 @@ import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model
 import { FmeCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
 import { FmeCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
+import { DevExtremeModule } from 'devextreme-angular';
 
 interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     description?: string
@@ -30,7 +31,8 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DevExtremeModule
     ]
 })
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
