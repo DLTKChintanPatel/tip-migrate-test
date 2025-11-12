@@ -2,7 +2,7 @@
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -13,6 +13,8 @@ import {ProgramCodeQueryService} from "./programCodeQuery.service";
 import {ProgramCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'program-code-query',
@@ -21,15 +23,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],})
-
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeQueryService: ProgramCodeQueryService;
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
+
     constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("programCodeQuery", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -42,10 +47,6 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -57,29 +58,25 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false
         };
         this.domain.active = true;
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProgramCodeListRequestDTO = {
-            "programCode":         this.domain.userData.programCode,
-            "programDesc":         this.domain.userData.programDesc,
-            "appliesToFracas":     this.domain.userData.appliesToFracas == true ? "T" : this.domain.userData.appliesToFracas == false ? "F" : null,
-            "useAutogenTraceInRi": this.domain.userData.useAutogenTraceInRi == true ? "T" : this.domain.userData.useAutogenTraceInRi == false ? "F" : null,
-            "useProgramMrbAppr":   this.domain.userData.useProgramMrbAppr == true ? "T" : this.domain.userData.useProgramMrbAppr == false ? "F" : null,
+            "programCode":         this.domain.queryData.programCode,
+            "programDesc":         this.domain.queryData.programDesc,
+            "appliesToFracas":     this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
+            "useAutogenTraceInRi": this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
+            "useProgramMrbAppr":   this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
             "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.programCodeQueryService.getProgramCodeList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getProgramCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

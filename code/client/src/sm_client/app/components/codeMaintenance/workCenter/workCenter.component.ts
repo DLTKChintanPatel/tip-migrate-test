@@ -1,6 +1,6 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -19,7 +19,8 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;
     dataSerice: AngularDataService;
@@ -93,7 +94,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -127,7 +127,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     this.domain.currentSelectedRecord.RStatus = "I";
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -193,8 +192,4 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToQueryTab() {
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.workcenter.workcenterquery')]);
-    }
-}// Missing CommonModule export
+}

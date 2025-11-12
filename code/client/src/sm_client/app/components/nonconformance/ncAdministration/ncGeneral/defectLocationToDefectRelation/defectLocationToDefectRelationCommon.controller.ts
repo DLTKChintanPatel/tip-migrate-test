@@ -1,6 +1,5 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -45,7 +44,7 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     defectLocationData.businessUnit : this.userData.businessUnit,
                 "defectLocation": defectLocationData.defectLocation,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
                 .then(data => {

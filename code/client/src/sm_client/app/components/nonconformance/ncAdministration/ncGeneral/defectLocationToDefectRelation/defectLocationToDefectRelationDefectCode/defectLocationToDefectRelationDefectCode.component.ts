@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,6 +22,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { DefectLocationDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelSaveRequestDTO.model';
 import { DefectLocationDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDeleteRequestDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 interface DefectCodeToSave extends GDefectCodes {
     gdefectLocRelPk?: number
@@ -33,10 +34,11 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         DefectCodeFindFormComponent
-    ],    
+    ]
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;
@@ -127,7 +129,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -151,7 +152,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -179,7 +179,6 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -221,7 +220,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
             "defectLocation":  this.domain.currentSelectedRecord.defectLocation,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.defectLocationToDefectRelationDefectCodeService.deleteDefectLocationToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -330,7 +329,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.defectLocationToDefectRelationDefectCodeService.saveDefectLocationToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_DEFECT_CODE") {
