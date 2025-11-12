@@ -1546,6 +1546,8 @@ public class ItemDAO extends BaseDAO {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
@@ -1633,6 +1635,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1696,6 +1702,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
         }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
+        }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
             query.setParameter("altMfgPart", altMfgPart);
@@ -1721,15 +1731,17 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
-        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
+        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId, customerNumber);
     }
 
     public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request,
-                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         Long skipRows = 0L;
         Long takeRows =  0L;
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1769,6 +1781,19 @@ public class ItemDAO extends BaseDAO {
             }
             supplierRestricted = true;
         }
+
+        // Customer filtering logic - ensures customers only see parts they are authorized to access
+        if (!isNullorEmpty(customerNumber)) {
+            partWithCustRel = getPartNumberListHavingRelWithCustomer(buList, customerNumber);
+            if(isNull(partWithCustRel) || partWithCustRel.isEmpty()) {
+                // Customer has no parts - return empty result
+                logger.debug("Customer " + customerNumber + " has no part number relationships. Returning empty result.");
+                return new HashMap();
+            }
+            customerRestricted = true;
+            logger.debug("Customer restriction applied: " + customerNumber + " has access to " + partWithCustRel.size() + " parts");
+        }
+
         if (request.isIsTypeAhead()) {
             partNumber = partNumber + "%";  //When using with auto complete text box
         }
@@ -1876,6 +1901,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PN.PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PN.PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PN.PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1980,6 +2009,10 @@ public class ItemDAO extends BaseDAO {
         }
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
+        }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
         }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
@@ -2293,6 +2326,31 @@ public class ItemDAO extends BaseDAO {
         query.setParameterList("businessUnits", businessUnits);
 
         List<String> partList =  query.list();
+
+        return partList;
+    }
+
+    /**
+     * Get list of part numbers that have relationship with the given customer
+     * This ensures customers can only see parts they are authorized to access
+     * @param businessUnits - List of business units to search within
+     * @param customerNumber - Customer number to filter by
+     * @return List of part numbers related to the customer
+     */
+    public List<String> getPartNumberListHavingRelWithCustomer(List<String> businessUnits, String customerNumber) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT DISTINCT PART_NUMBER ");
+        sb.append(" FROM G_CUSTOMER_PARTS ");
+        sb.append(" WHERE ");
+        sb.append(" CUSTOMER_NUMBER = :customerNumber ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnits) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("customerNumber", customerNumber);
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<String> partList = query.list();
 
         return partList;
     }
