@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
+
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.GtCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -140,9 +146,9 @@ public class SkillValidationService {
 
     public boolean checkSkillLevelActive(String skillLevel, String businessUnit) {
         try {
-            List<String> bussinessUnitList=new ArrayList<>();
-            bussinessUnitList.add(businessUnit);
-            GInspSkillLevel inspSkillLevel =inspSkillLevelDAO.checkActiveSkillLevel(skillLevel,bussinessUnitList);
+            List<String> businessUnitList=new ArrayList<>();
+            businessUnitList.add(businessUnit);
+            GInspSkillLevel inspSkillLevel =inspSkillLevelDAO.checkActiveSkillLevel(skillLevel,businessUnitList);
             boolean isActive=false;
             if(!isNull(inspSkillLevel)) {
                 isActive=true;
