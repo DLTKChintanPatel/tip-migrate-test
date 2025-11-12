@@ -50,8 +50,8 @@ export class TmTrainingMethodQuery extends BaseComponentController {
 
     queryData() {
         let params: TrainingMethodListRequestDTO = {
-            trainingMethod: this.domain.userData.trainingMethod,
-            trainingMethodDesc: this.domain.userData.trainingMethodDesc,
+            trainingMethod: this.domain.queryData.trainingMethod,
+            trainingMethodDesc: this.domain.queryData.trainingMethodDesc,
             businessUnit: this.userData.businessUnit
         };
 

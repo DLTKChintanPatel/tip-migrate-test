@@ -33,9 +33,9 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
 
     constructor () {
         super();
-        this.buIndependent = false;    
+        this.buIndependent = false;
         this.menuAccessKey = 'TMfrmGInspSkillClass575';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmskillclassification", "SKILL_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/tmskillclassification", "SKILL_CLASSIFICATION");
         this.clear();
     }
 
