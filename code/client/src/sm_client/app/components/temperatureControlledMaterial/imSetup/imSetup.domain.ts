@@ -62,22 +62,22 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
         return [
             {
                 "name": "revisionhistory",
-                "url": "app.imsetup.revisionhistory",
+                "url": "/app/imsetup/revisionhistory",
                 "title": "LIST"
             },
             {
                 "name": "activation",
-                "url": "app.imsetup.activation",
+                "url": "/app/imsetup/activation",
                 "title": "ACTIVATION"
             },
             {
                 "name": "validation",
-                "url": "app.imsetup.validation",
+                "url": "/app/imsetup/validation",
                 "title": "VALIDATION"
             },
             {
                 "name": "comments",
-                "url": "app.imsetup.comments",
+                "url": "/app/imsetup/comments",
                 "title": "COMMENTS"
             }
         ]
