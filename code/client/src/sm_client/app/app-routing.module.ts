@@ -2635,22 +2635,6 @@ export const routes: Routes = [
         path: 'tmescalation',
         loadChildren: () => import('./components/codeMaintenance/tmEscalation/tmEscalation.route').then(m => m.TmEscalationRoutes)
       },
-      {
-        path: 'tmskillclassification',
-        loadChildren: () => import('./components/codeMaintenance/tmSkillClassification/tmSkillClassification.route').then(m => m.TmSkillClassificationRoutes)
-      },
-      {
-        path: 'tmsurveyfollowupfreq',
-        loadChildren: () => import('./components/codeMaintenance/tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.route').then(m => m.TmSurveyFollowUpFreqRoutes)
-      },
-      {
-        path: 'tmtrainingmethod',
-        loadChildren: () => import('./components/codeMaintenance/tmTrainingMethod/tmTrainingMethod.route').then(m => m.TmTrainingMethodRoutes)
-      },
-      {
-        path: 'tmroomsetup',
-        loadChildren: () => import('./components/codeMaintenance/tmRoomSetup/tmRoomSetup.route').then(m => m.TmRoomSetupRoutes)
-      },
       // ===== End of Training Management MODULE =====
       {
         path: 'temperaturecontrolledmaterial',

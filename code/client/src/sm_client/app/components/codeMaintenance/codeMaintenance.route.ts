@@ -1450,6 +1450,22 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: "popupcodesetup",
             loadComponent: () => import("./popupCodeSetup/popupCodeSetup.component").then(m => m.PopupCodeSetup)
-        }
+        },
+        {
+            path: 'tmskillclassification',
+            loadChildren: () => import('./tmSkillClassification/tmSkillClassification.route').then(m => m.TmSkillClassificationRoutes)
+        },
+        {
+            path: 'tmsurveyfollowupfreq',
+            loadChildren: () => import('./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.route').then(m => m.TmSurveyFollowUpFreqRoutes)
+        },
+        {
+            path: 'tmtrainingmethod',
+            loadChildren: () => import('./tmTrainingMethod/tmTrainingMethod.route').then(m => m.TmTrainingMethodRoutes)
+        },
+        {
+            path: 'tmroomsetup',
+            loadChildren: () => import('./tmRoomSetup/tmRoomSetup.route').then(m => m.TmRoomSetupRoutes)
+        },
     ]
 }];

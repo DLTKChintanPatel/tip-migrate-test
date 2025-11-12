@@ -35,7 +35,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmTMRoomSetup575';
 
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/tmroomsetup", "TRAINING_ROOM_SETUP");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/tmroomsetup", "TRAINING_ROOM_SETUP");
         this.clear();
     }
 
