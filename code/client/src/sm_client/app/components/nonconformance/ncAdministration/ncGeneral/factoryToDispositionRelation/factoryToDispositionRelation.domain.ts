@@ -30,11 +30,6 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         factoryCode: string,
         factoryDesc: string
     };
-    userData: {
-        usingChildren: boolean,
-        factoryCode: string,
-        factoryDesc: string
-    };
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -44,7 +39,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmFactoryToDispCmnts199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.factorytodispositionrelation", "DISP_COMMENT_REL", "result");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/factorytodispositionrelation", "DISP_COMMENT_REL", "result");
         this.clear();
     }
 
@@ -162,11 +157,6 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            factoryCode:   '',
-            factoryDesc:   ''
-        };
-        this.userData = {
             usingChildren: false,
             factoryCode:   '',
             factoryDesc:   ''

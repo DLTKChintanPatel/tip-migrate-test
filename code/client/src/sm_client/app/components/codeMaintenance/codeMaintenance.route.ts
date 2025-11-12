@@ -223,6 +223,10 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'dispositioncode',
+            loadChildren: () => import('./dispositionCode/dispositionCode.route').then(m => m.dispositionCodeRoute)
+        },
+        {
             path: 'causecode',
             loadChildren: () => import('./causeCode/causeCode.route').then(m => m.CauseCodeRoute)
         },
@@ -795,6 +799,14 @@ export const CodeMaintenanceRoute: Routes = [{
                     loadComponent: () => import('./standardText/standardTextFormView/standardTextFormView.component').then(m => m.StandardTextFormView)
                 }
             ]
+        },
+        {
+            path: 'standardclosure',
+            loadChildren: () => import('./standardClosure/standardClosure.route').then(m => m.standardClosureRoute)
+        },
+        {
+            path: 'standarddisposition',
+            loadChildren: () => import('./standardDisposition/standardDisposition.route').then(m => m.standardDispositionRoute)
         },
         {
             path: 'correctiveactioncode',

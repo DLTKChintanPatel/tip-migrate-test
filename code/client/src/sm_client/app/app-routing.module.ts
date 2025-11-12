@@ -38,7 +38,15 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dashboardRoute)
+      },
+      {
+        path: 'dashboardchartwizard',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.chartWizardRoute)
+      },
+      {
+        path: 'dashboarddatamanager',
+        loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
         path: 'dayofweek',
@@ -51,6 +59,38 @@ export const routes: Routes = [
       {
         path: 'nctypesetup',
         loadChildren: () => import('./components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup.route').then(m => m.ncTypeSetupRoute)
+      },
+      {
+        path: 'ncreports',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncReports/ncReports.route').then(m => m.ncReportsRoute)
+      },
+      {
+        path: 'ncescalation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncEscalation/ncEscalation.route').then(m => m.ncEscalationRoute)
+      },
+      {
+        path: 'nctaskplantemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.route').then(m => m.ncTaskPlanTemplateRoute)
+      },
+      {
+        path: 'projecttoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.route').then(m => m.projectToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'programtoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.route').then(m => m.programToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'factorytodispositionrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation.route').then(m => m.factoryToDispositionRelationRoute)
+      },
+      {
+        path: 'ncnotificationtemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.route').then(m => m.ncNotificationTemplateRoute)
+      },
+      {
+        path: 'ncprocessreporttype',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.route').then(m => m.ncProcessReportTypeRoute)
       },
       {
         path: 'correctiveaction',
@@ -940,7 +980,7 @@ export const routes: Routes = [
       },
       {
         path: 'ncvoid',
-        loadComponent: () => import('./components/ncVoid/ncVoid.component').then(m => m.NcVoid)
+        loadChildren: () => import('./components/ncVoid/ncVoid.route').then(m => m.ncVoidRoute)
       },
       {
         path: 'apqreports',
@@ -2571,10 +2611,6 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
-      },
-      {
         path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
@@ -3041,7 +3077,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',

@@ -158,7 +158,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]);
+                    this.navigate(['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsdetails'], {});
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -184,20 +184,20 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.router.navigate([this.convertStateToRoute('app.ipinspect.ipinspectident')], { queryParams: { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/ipinspect/ipinspectident'], {
+                        "ipsn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                 });
+                 );
                 break;
             case "RI":
-                this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {
+                        "risn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                 });
+                 );
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
