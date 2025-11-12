@@ -11,12 +11,17 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'factory-to-disposition-relation-list',
 	templateUrl: './factoryToDispositionRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ],
+
 })
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

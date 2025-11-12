@@ -10,12 +10,13 @@ import { DispositionCodeService } from './dispositionCode.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 @Component({
 	selector: 'disposition-code',
     templateUrl: './dispositionCode.html',
     standalone: true,
     imports: [
+        RouterModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent

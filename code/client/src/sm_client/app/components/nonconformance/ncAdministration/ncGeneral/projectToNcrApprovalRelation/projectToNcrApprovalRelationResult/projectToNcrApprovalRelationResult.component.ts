@@ -21,7 +21,6 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProjectLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectLoginRelDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
@@ -31,7 +30,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
     GridComponent,

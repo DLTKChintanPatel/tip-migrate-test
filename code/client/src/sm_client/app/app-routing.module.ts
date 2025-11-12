@@ -73,6 +73,26 @@ export const routes: Routes = [
         loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate.route').then(m => m.ncTaskPlanTemplateRoute)
       },
       {
+        path: 'projecttoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.route').then(m => m.projectToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'programtoncrapprovalrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.route').then(m => m.programToNcrApprovalRelationRoute)
+      },
+      {
+        path: 'factorytodispositionrelation',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation.route').then(m => m.factoryToDispositionRelationRoute)
+      },
+      {
+        path: 'ncnotificationtemplate',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.route').then(m => m.ncNotificationTemplateRoute)
+      },
+      {
+        path: 'ncprocessreporttype',
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.route').then(m => m.ncProcessReportTypeRoute)
+      },
+      {
         path: 'correctiveaction',
         loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
         children: [

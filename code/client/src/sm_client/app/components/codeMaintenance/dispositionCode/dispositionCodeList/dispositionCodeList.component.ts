@@ -13,11 +13,16 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'disposition-code-list',
 	templateUrl: './dispositionCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
   })
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
