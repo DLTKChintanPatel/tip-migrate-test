@@ -2162,95 +2162,19 @@ export const routes: Routes = [
       },
       {
         path: 'defectlocationtodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.component').then(m => m.DefectLocationToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'defectlocationtodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'defectlocationtodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationQuery/defectLocationToDefectRelationQuery.component').then(m => m.DefectLocationToDefectRelationQuery)
-          },
-          {
-            path: 'defectlocationtodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationList/defectLocationToDefectRelationList.component').then(m => m.DefectLocationToDefectRelationList)
-          },
-          {
-            path: 'defectlocationtodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationDefectCode/defectLocationToDefectRelationDefectCode.component').then(m => m.DefectLocationToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.routes').then(m => m.DefectLocationToDefectRelationRoutes)
       },
       {
         path: 'defecttofactoryrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.component').then(m => m.DefectToFactoryRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'defecttofactoryrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'defecttofactoryrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationQuery/defectToFactoryRelationQuery.component').then(m => m.DefectToFactoryRelationQuery)
-          },
-          {
-            path: 'defecttofactoryrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationList/defectToFactoryRelationList.component').then(m => m.DefectToFactoryRelationList)
-          },
-          {
-            path: 'defecttofactoryrelationfactorycode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationFactoryCode/defectToFactoryRelationFactoryCode.component').then(m => m.DefectToFactoryRelationFactoryCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.routes').then(m => m.DefectToFactoryRelationRoutes)
       },
       {
         path: 'factorytodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.component').then(m => m.FactoryToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'factorytodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'factorytodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationQuery/factoryToDefectRelationQuery.component').then(m => m.FactoryToDefectRelationQuery)
-          },
-          {
-            path: 'factorytodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationList/factoryToDefectRelationList.component').then(m => m.FactoryToDefectRelationList)
-          },
-          {
-            path: 'factorytodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationDefectCode/factoryToDefectRelationDefectCode.component').then(m => m.FactoryToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.routes').then(m => m.FactoryToDefectRelationRoutes)
       },
       {
         path: 'factorytooperationrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation.component').then(m => m.FactoryToOperationRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'factorytooperationrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'factorytooperationrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationQuery/factoryToOperationRelationQuery.component').then(m => m.FactoryToOperationRelationQuery)
-          },
-          {
-            path: 'factorytooperationrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationList/factoryToOperationRelationList.component').then(m => m.FactoryToOperationRelationList)
-          },
-          {
-            path: 'factorytooperationrelationoperationcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationOperationCode/factoryToOperationRelationOperationCode.component').then(m => m.FactoryToOperationRelationOperationCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation.routes').then(m => m.FactoryToOperationRelationRoutes)
       },
       {
         path: 'locationtofactoryrelation',
@@ -2300,26 +2224,7 @@ export const routes: Routes = [
       },
       {
         path: 'processtodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.component').then(m => m.ProcessToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'processtodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'processtodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationQuery/processToDefectRelationQuery.component').then(m => m.ProcessToDefectRelationQuery)
-          },
-          {
-            path: 'processtodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationList/processToDefectRelationList.component').then(m => m.ProcessToDefectRelationList)
-          },
-          {
-            path: 'processtodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationDefectCode/processToDefectRelationDefectCode.component').then(m => m.ProcessToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.routes').then(m => m.ProcessToDefectRelationRoutes)
       },
       {
         path: 'programtoprojectrelation',

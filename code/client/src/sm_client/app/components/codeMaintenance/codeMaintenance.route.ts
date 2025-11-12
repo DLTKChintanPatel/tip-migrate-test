@@ -394,26 +394,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'programcode',
-            loadComponent: () => import('./programCode/programCode.component').then(m => m.ProgramCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'programcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'programcodequery',
-                    loadComponent: () => import('./programCode/programCodeQuery/programCodeQuery.component').then(m => m.ProgramCodeQuery)
-                },
-                {
-                    path: 'programcodelist',
-                    loadComponent: () => import('./programCode/programCodeList/programCodeList.component').then(m => m.ProgramCodeList)
-                },
-                {
-                    path: 'programcodeformview',
-                    loadComponent: () => import('./programCode/programCodeFormView/programCodeFormView.component').then(m => m.ProgramCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
             path: 'recordlock',
@@ -860,26 +841,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'workcenter',
-            loadComponent: () => import('./workCenter/workCenter.component').then(m => m.WorkCenter),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workcenterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workcenterquery',
-                    loadComponent: () => import('./workCenter/workCenterQuery/workCenterQuery.component').then(m => m.WorkCenterQuery)
-                },
-                {
-                    path: 'workcenterlist',
-                    loadComponent: () => import('./workCenter/workCenterList/workCenterList.component').then(m => m.WorkCenterList)
-                },
-                {
-                    path: 'workcenterformview',
-                    loadComponent: () => import('./workCenter/workCenterFormView/workCenterFormView.component').then(m => m.WorkCenterFormView)
-                }
-            ]
+            loadChildren: () => import('./workCenter/workCenter.routes').then(m => m.WorkCenterRoutes)
         },
         {
             path: 'workshift',

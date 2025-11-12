@@ -9,9 +9,6 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
 import {ProgramCodeFormView} from "./programCodeFormView.component";
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// 
-import {programCodeFormViewRoute} from './programCodeFormView.state';
 
 @NgModule({
     imports: [
