@@ -129,10 +129,11 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long attachGrpChangeComments;
 
     private String nextWorkCenter;
+    private String enableCustomDataCapture;  // Position 128 - from G_UI_CUSTOM_RECORDS to avoid N+1
     private Date dateAdded; // G_WORK_ORDER_CALL_BOARD
     private Long totalCount;
 
-    private String compositeKey;
+    private String dynamicKey;
     
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
@@ -218,6 +219,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
             if (pos < element.length) this.nextSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
             pos++;  // Skip OPEN_NC_COUNT (position 126) - no matching field in DTO
             if (pos < element.length) this.nextWorkCenter = (String) element[pos++];  // 127
+            if (pos < element.length) this.enableCustomDataCapture = (String) element[pos++];  // 128
         }
     }
 
@@ -983,6 +985,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.nextWorkCenter = nextWorkCenter;
     }
 
+    public String getEnableCustomDataCapture() {
+        return enableCustomDataCapture;
+    }
+
+    public void setEnableCustomDataCapture(String enableCustomDataCapture) {
+        this.enableCustomDataCapture = enableCustomDataCapture;
+    }
 
     public Date getDateAdded() {
         return dateAdded;
@@ -1000,11 +1009,11 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.totalCount = totalCount;
     }
 
-    public String getCompositeKey() {
-        return compositeKey;
+    public String getDynamicKey() {
+        return dynamicKey;
     }
 
-    public void setCompositeKey(String compositeKey) {
-        this.compositeKey = compositeKey;
+    public void setDynamicKey(String dynamicKey) {
+        this.dynamicKey = dynamicKey;
     }
 }

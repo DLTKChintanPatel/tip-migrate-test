@@ -4,12 +4,12 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public enum ShopFloorWorkOrderRouteColumns {
+public enum SfeWorkOrderRouteColumns {
     workOrder(Map.of("dbName", "WO", "columnName1", "WORK_ORDER", "dataType", "string")),
     partNumber(Map.of("dbName", "WO", "columnName1", "PART_NUMBER", "dataType", "string")),
     partRevision(Map.of("dbName", "WO", "columnName1", "PART_REVISION", "dataType", "string")),
     workOrderStatus(Map.of("dbName", "WO", "columnName1", "WORK_ORDER_STATUS", "dataType", "string")),
-    priority(Map.of("dbName", "SFE_PRIORITY", "columnName1", "PRIORITY", "dataType", "string")),
+    priority(Map.of("dbName", "WO", "columnName1", "PRIORITY", "dataType", "string")),
     snPattern(Map.of("dbName", "WO", "columnName1", "SN_PATTERN", "dataType", "string")),
     adddate(Map.of("dbName", "WO", "columnName1", "ADDDATE", "dataType", "date")),
     jobdate(Map.of("dbName", "WO", "columnName1", "JOBDATE", "dataType", "date")),
@@ -47,22 +47,22 @@ public enum ShopFloorWorkOrderRouteColumns {
     businessUnit(Map.of("dbName", "WO", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
     routeType(Map.of("dbName", "WO", "columnName1", "ROUTE_TYPE", "dataType", "string")),
     routeReleased(Map.of("dbName", "WO", "columnName1", "ROUTE_RELEASED", "dataType", "string")),
-    partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC", "dataType", "string")),
+    partDesc(Map.of("dbName", "WO", "columnName1", "PART_DESC", "dataType", "string")),
     planNumber(Map.of("dbName", "WO", "columnName1", "PLAN_NUMBER", "dataType", "number")),
     planRevision(Map.of("dbName", "WO", "columnName1", "PLAN_REVISION", "dataType", "number")),
     lotCode(Map.of("dbName", "WO", "columnName1", "LOT_CODE", "dataType", "string")),
-    projectPriorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING", "dataType", "string")),
-    prioritySequence(Map.of("dbName", "SFE_WORK_ORDER_PRIORITY", "columnName1", "PRIORITY_SEQUENCE", "dataType", "number")),
+    projectPriorityRating(Map.of("dbName", "WO", "columnName1", "PRIORITY_RATING", "dataType", "string")),
+    prioritySequence(Map.of("dbName", "WO", "columnName1", "PRIORITY_SEQUENCE", "dataType", "number")),
     hostWorkOrderPriority(Map.of("dbName", "WO", "columnName1", "HOST_WORK_ORDER_PRIORITY", "dataType", "number")),
-    projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
-    nextOperation(Map.of("dbName", "sth", "columnName1", "NEXT_OPERATION", "dataType", "string")),
-    lastOperation(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "LAST_OPERATION", "dataType", "string")),
-    lastStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STEP_ORDER", "dataType", "number")),
-    lastSubStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STEP_ORDER_SUB", "dataType", "number")),
-    nextStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_OPERATION_STEP_ORDER", "dataType", "number")),
-    nextSubStepOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_OPERATION_STEP_ORDER_SUB", "dataType", "number")),
-    openNcCount(Map.of("dbName", "onc", "columnName1", "OPEN_COUNT", "aliasName1", "OPEN_NC_COUNT", "dataType", "number")),
-    nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER", "dataType", "string")),
+    projectDesc(Map.of("dbName", "WO", "columnName1", "PROJECT_DESC", "dataType", "string")),
+    nextOperation(Map.of("dbName", "WO", "columnName1", "NEXT_OPERATION", "dataType", "string")),
+    lastOperation(Map.of("dbName", "WO", "columnName1", "LAST_OPERATION", "dataType", "string")),
+    lastStepOrder(Map.of("dbName", "WO", "columnName1", "STEP_ORDER", "dataType", "number")),
+    lastSubStepOrder(Map.of("dbName", "WO", "columnName1", "STEP_ORDER_SUB", "dataType", "number")),
+    nextStepOrder(Map.of("dbName", "WO", "columnName1", "NEXT_OPERATION_STEP_ORDER", "dataType", "number")),
+    nextSubStepOrder(Map.of("dbName", "WO", "columnName1", "NEXT_OPERATION_STEP_ORDER_SUB", "dataType", "number")),
+    openNcCount(Map.of("dbName", "WO", "columnName1", "OPEN_COUNT", "aliasName1", "OPEN_NC_COUNT", "dataType", "number")),
+    nextWorkCenter(Map.of("dbName", "WO", "columnName1", "NEXT_WORK_CENTER", "dataType", "string")),
 
     // for Route Steps
     altOperation(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "ALT_OPERATION", "dataType", "string")),
@@ -94,7 +94,7 @@ public enum ShopFloorWorkOrderRouteColumns {
 
     private final Map<String, String> columnMap;
 
-    ShopFloorWorkOrderRouteColumns(Map<String, String> columnMap) {
+    SfeWorkOrderRouteColumns(Map<String, String> columnMap) {
         this.columnMap = columnMap;
     }
     public Map<String, String> getColumnMap() {
@@ -102,7 +102,7 @@ public enum ShopFloorWorkOrderRouteColumns {
     }
 
     public static Map<String, String> getMappedColumn(String key) {
-        for (ShopFloorWorkOrderRouteColumns field : ShopFloorWorkOrderRouteColumns.values()) {
+        for (SfeWorkOrderRouteColumns field : SfeWorkOrderRouteColumns.values()) {
             if (field.name().equalsIgnoreCase(key)) {
                 return field.getColumnMap();
             }
@@ -112,6 +112,6 @@ public enum ShopFloorWorkOrderRouteColumns {
 
     public static Map<String, Map<String, String>> toMap() {
         return Arrays.stream(values())
-                .collect(Collectors.toMap(Enum::name, ShopFloorWorkOrderRouteColumns::getColumnMap));
+                .collect(Collectors.toMap(Enum::name, SfeWorkOrderRouteColumns::getColumnMap));
     }
 }

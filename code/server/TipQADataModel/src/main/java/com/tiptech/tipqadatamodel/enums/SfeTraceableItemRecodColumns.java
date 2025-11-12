@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public enum TraceableItemRecodColumns {
+public enum SfeTraceableItemRecodColumns {
     workOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "WORK_ORDER", "dataType", "string")),
     priority(Map.of("dbName", "SFE_PRIORITY", "columnName1", "PRIORITY", "dataType", "string")),
     prioritySequence(Map.of("dbName", "SFE_WORK_ORDER_PRIORITY", "columnName1", "PRIORITY_SEQUENCE", "dataType", "number")),
@@ -65,7 +65,7 @@ public enum TraceableItemRecodColumns {
 
     private Map<String, String> traceableItemRecordListColumnIndicator;
 
-    private TraceableItemRecodColumns(Map<String, String> traceableItemRecordListColumnIndicator) {
+    private SfeTraceableItemRecodColumns(Map<String, String> traceableItemRecordListColumnIndicator) {
         this.traceableItemRecordListColumnIndicator = traceableItemRecordListColumnIndicator;
     }
 
@@ -73,20 +73,11 @@ public enum TraceableItemRecodColumns {
         return traceableItemRecordListColumnIndicator;
     }
 
-    public static Map<String, String> getMappedColumn(String key) {
-        for (TraceableItemRecodColumns mapper : TraceableItemRecodColumns.values()) {
-            if (mapper.name().equalsIgnoreCase(key)) {
-                return mapper.getTraceableItemRecordListColumnIndicator();
-            }
-        }
-        return null;
-    }
-
     public static Map<String, Map<String, String>> toMap() {
         return Arrays.stream(values())
                 .collect(Collectors.toMap(
                         Enum::name,
-                        TraceableItemRecodColumns::getTraceableItemRecordListColumnIndicator
+                        SfeTraceableItemRecodColumns::getTraceableItemRecordListColumnIndicator
                 ));
     }
 }

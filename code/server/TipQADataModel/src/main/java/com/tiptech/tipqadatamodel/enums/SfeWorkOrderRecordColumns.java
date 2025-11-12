@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public enum WorkOrderRecordColumns {
+public enum SfeWorkOrderRecordColumns {
     workOrder(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_ORDER", "dataType", "string")),
     partNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PART_NUMBER", "dataType", "string")),
     partRevision(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PART_REVISION", "dataType", "string")),
@@ -90,7 +90,7 @@ public enum WorkOrderRecordColumns {
 
     private final Map<String, String> columnMap;
 
-    WorkOrderRecordColumns(Map<String, String> columnMap) {
+    SfeWorkOrderRecordColumns(Map<String, String> columnMap) {
         this.columnMap = columnMap;
     }
 
@@ -98,17 +98,8 @@ public enum WorkOrderRecordColumns {
         return columnMap;
     }
 
-    public static Map<String, String> getMappedColumn(String key) {
-        for (WorkOrderRecordColumns field : WorkOrderRecordColumns.values()) {
-            if (field.name().equalsIgnoreCase(key)) {
-                return field.getColumnMap();
-            }
-        }
-        return null;
-    }
-
     public static Map<String, Map<String, String>> toMap() {
         return Arrays.stream(values())
-                .collect(Collectors.toMap(Enum::name, WorkOrderRecordColumns::getColumnMap));
+                .collect(Collectors.toMap(Enum::name, SfeWorkOrderRecordColumns::getColumnMap));
     }
 }

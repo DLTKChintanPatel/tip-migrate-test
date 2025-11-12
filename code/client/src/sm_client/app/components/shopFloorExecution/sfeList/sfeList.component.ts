@@ -417,13 +417,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             } else if (queryType === 'SFE_WO_ROUTE') {
                 this.domain.infoWO.lastQuery = params;
             }
-            this.setOriginalOperationGridData();
 
+            this.setOriginalOperationGridData();
             super.subMenuDisableAll();
+            params.customDataFields = this.customDataFields;
             params.showRouteOperations = (queryType == 'SFE_TI' ? false : (params.showRouteOperations ?? this.domain.current.showRouteOperations));
             if (params.showRouteOperations) {
                 this.domain.current.showRouteOperations = true;
             }
+
             let dataGrid: dxDataGrid = this.getDataGridBasedOnQueryType(queryType);
             if (params.showGroupOp === 'T' || params.showRouteOperations) {
                 this.domain.showGroupOperationList = true;
@@ -432,8 +434,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.showGroupOperationList = false;
                 dataGrid.option("selection.mode", "single");
             }
-            
-            params.customDataFields = this.customDataFields;
 
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
             const data = await firstValueFrom(response$.pipe(map(res => res.body)));
@@ -447,6 +447,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.populateWoToBatchData();
                 this.customDataFields = data.customDataFields;
             }
+            
             return {
                 "data": gridData ,
                 "totalCount": data.totalCount ?? 0
@@ -638,9 +639,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    refreshData(){
+    refreshData(): void {
         if (this.domain.current.lastQuery) {
-            return this.setupCustomStoreForQuery(this.domain.current.lastQuery);
+            this.setupCustomStoreForQuery(this.domain.current.lastQuery);
         }
     }
     

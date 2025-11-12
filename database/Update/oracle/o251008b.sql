@@ -138,16 +138,16 @@ BEGIN
             END AS DataType
           FROM temp_max_step_records msr
           INNER JOIN G_OPERATION_HIST oh ON oh.G_OPERATION_HIST_PK = msr.G_OPERATION_HIST_PK
-          INNER JOIN G_UI_CUSTOM_RECORDS ucr
-            ON ucr.MODULE_NAME = 'SN'
-            AND ucr.MODULE_FK = oh.G_OPERATION_PK
-            AND ucr.MODULE_REV <= oh.REVISION
-          -- Anti-join to find latest G_UI_CUSTOM_RECORDS revision (ucr2 IS NULL means ucr is the latest)
-          LEFT JOIN G_UI_CUSTOM_RECORDS ucr2
-            ON ucr2.MODULE_NAME = 'SN'
-            AND ucr2.MODULE_FK = oh.G_OPERATION_PK
-            AND ucr2.MODULE_REV <= oh.REVISION
-            AND ucr2.MODULE_REV > ucr.MODULE_REV
+          -- INNER JOIN LATERAL to find latest G_UI_CUSTOM_RECORDS revision (only process ops with custom records)
+          INNER JOIN LATERAL (
+            SELECT ucr.G_UI_CUSTOM_RECORDS_PK
+            FROM G_UI_CUSTOM_RECORDS ucr
+            WHERE ucr.MODULE_NAME = 'SN'
+              AND ucr.MODULE_FK = oh.G_OPERATION_PK
+              AND ucr.MODULE_REV <= oh.REVISION
+            ORDER BY ucr.MODULE_REV DESC, ucr.VERSION_NUMBER DESC
+            FETCH FIRST 1 ROWS ONLY
+          ) ucr ON 1=1
           INNER JOIN G_UI_RECORDS_TO_ELEMENTS rte ON rte.G_UI_CUSTOM_RECORDS_PK = ucr.G_UI_CUSTOM_RECORDS_PK
           INNER JOIN G_UI_ELEMENTS ue ON ue.ELEMENT_ID = rte.G_UI_ELEMENTS_PK
             AND ue.REVISION = rte.G_UI_ELEMENTS_REVISION
@@ -155,20 +155,19 @@ BEGIN
             AND ue.ELEMENT_TYPE NOT IN ('sectionHeader', 'textarea', 'attachmentbarWithTextarea', 'spcDataEntry')
           LEFT JOIN SFE_BATCH_RECORDS sbr ON sbr.SNSN = msr.minStepSn
             AND sbr.BUSINESS_UNIT = msr.BUSINESS_UNIT
-          LEFT JOIN SN_CUSTOM_DATA scd ON scd.BUSINESS_UNIT = msr.BUSINESS_UNIT
-            AND scd.SNSN = msr.minStepSn
-            AND scd.BATCH_NUMBER = sbr.BATCH_NUMBER
-            AND scd.ELEMENT_ID = ue.ELEMENT_ID
-            AND scd.SCREEN_NAME = 'shopData'
-          -- Anti-join to find latest SN_CUSTOM_DATA revision (scd2 IS NULL means scd is the latest)
-          LEFT JOIN SN_CUSTOM_DATA scd2 ON scd2.BUSINESS_UNIT = msr.BUSINESS_UNIT
-            AND scd2.SNSN = msr.minStepSn
-            AND scd2.BATCH_NUMBER = sbr.BATCH_NUMBER
-            AND scd2.ELEMENT_ID = ue.ELEMENT_ID
-            AND scd2.SCREEN_NAME = 'shopData'
-            AND scd2.REVISION > scd.REVISION
-          WHERE ucr2.MODULE_REV IS NULL
-            AND scd2.REVISION IS NULL;
+          -- LEFT JOIN LATERAL to find latest SN_CUSTOM_DATA revision (may not have data values yet)
+          LEFT JOIN LATERAL (
+            SELECT scd.SN_CUSTOM_DATA_PK, scd.START_TIME, scd.END_TIME,
+                   scd.TEXT_VALUE, scd.NUMBER_VALUE, scd.DATE_VALUE
+            FROM SN_CUSTOM_DATA scd
+            WHERE scd.BUSINESS_UNIT = msr.BUSINESS_UNIT
+              AND scd.SNSN = msr.minStepSn
+              AND scd.BATCH_NUMBER = sbr.BATCH_NUMBER
+              AND scd.ELEMENT_ID = ue.ELEMENT_ID
+              AND scd.SCREEN_NAME = 'shopData'
+            ORDER BY scd.REVISION DESC
+            FETCH FIRST 1 ROWS ONLY
+          ) scd ON 1=1;
 
           -- Gather statistics for optimizer
           DBMS_STATS.GATHER_TABLE_STATS(NULL, 'TEMP_FILTERED_DATA', CASCADE => TRUE);

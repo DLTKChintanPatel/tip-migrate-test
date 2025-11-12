@@ -744,7 +744,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     getKeyName(): string {
-        return 'compositeKey';
+        return 'dynamicKey';
     }
-
 }
