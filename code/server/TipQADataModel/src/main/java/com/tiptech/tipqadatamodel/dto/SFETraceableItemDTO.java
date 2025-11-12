@@ -86,7 +86,7 @@ public class SFETraceableItemDTO {
 
     private long GWorkOrderPk;
 
-    private String compositeKey;
+    private String dynamicKey;
 
     public SFETraceableItemDTO () {
     }
@@ -555,11 +555,11 @@ public class SFETraceableItemDTO {
         this.GWorkOrderPk = GWorkOrderPk;
     }
 
-    public String getCompositeKey() {
-        return compositeKey;
+    public String getDynamicKey() {
+        return dynamicKey;
     }
 
-    public void setCompositeKey(String compositeKey) {
-        this.compositeKey = compositeKey;
+    public void setDynamicKey(String dynamicKey) {
+        this.dynamicKey = dynamicKey;
     }
 }

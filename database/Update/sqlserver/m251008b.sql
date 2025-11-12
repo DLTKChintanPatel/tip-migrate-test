@@ -139,16 +139,15 @@ BEGIN
                 END AS DataType
             FROM TEMP_MAX_STEP_RECORDS msr
             INNER JOIN G_OPERATION_HIST oh WITH (NOLOCK) ON oh.G_OPERATION_HIST_PK = msr.G_OPERATION_HIST_PK
-            INNER JOIN G_UI_CUSTOM_RECORDS ucr WITH (NOLOCK)
-                ON ucr.MODULE_NAME = 'SN'
-                AND ucr.MODULE_FK = oh.G_OPERATION_PK
-                AND ucr.MODULE_REV <= oh.REVISION
-            -- Anti-join to find latest G_UI_CUSTOM_RECORDS revision (ucr2 IS NULL means ucr is the latest)
-            LEFT JOIN G_UI_CUSTOM_RECORDS ucr2 WITH (NOLOCK)
-                ON ucr2.MODULE_NAME = 'SN'
-                AND ucr2.MODULE_FK = oh.G_OPERATION_PK
-                AND ucr2.MODULE_REV <= oh.REVISION
-                AND ucr2.MODULE_REV > ucr.MODULE_REV
+            -- CROSS APPLY to find latest G_UI_CUSTOM_RECORDS revision (only process ops with custom records)
+            CROSS APPLY (
+                SELECT TOP 1 ucr.G_UI_CUSTOM_RECORDS_PK
+                FROM G_UI_CUSTOM_RECORDS ucr WITH (NOLOCK)
+                WHERE ucr.MODULE_NAME = 'SN'
+                  AND ucr.MODULE_FK = oh.G_OPERATION_PK
+                  AND ucr.MODULE_REV <= oh.REVISION
+                ORDER BY ucr.MODULE_REV DESC, ucr.VERSION_NUMBER DESC
+            ) ucr
             INNER JOIN G_UI_RECORDS_TO_ELEMENTS rte WITH (NOLOCK) ON rte.G_UI_CUSTOM_RECORDS_PK = ucr.G_UI_CUSTOM_RECORDS_PK
             INNER JOIN G_UI_ELEMENTS ue WITH (NOLOCK) ON ue.ELEMENT_ID = rte.G_UI_ELEMENTS_PK
                 AND ue.REVISION = rte.G_UI_ELEMENTS_REVISION
@@ -156,20 +155,18 @@ BEGIN
                 AND ue.ELEMENT_TYPE NOT IN ('sectionHeader', 'textarea', 'attachmentbarWithTextarea', 'spcDataEntry')
             LEFT JOIN SFE_BATCH_RECORDS sbr WITH (NOLOCK) ON sbr.SNSN = msr.minStepSn
                 AND sbr.BUSINESS_UNIT = msr.BUSINESS_UNIT
-            LEFT JOIN SN_CUSTOM_DATA scd WITH (NOLOCK) ON scd.BUSINESS_UNIT = msr.BUSINESS_UNIT
-                AND scd.SNSN = msr.minStepSn
-                AND scd.BATCH_NUMBER = sbr.BATCH_NUMBER
-                AND scd.ELEMENT_ID = ue.ELEMENT_ID
-                AND scd.SCREEN_NAME = 'shopData'
-            -- Anti-join to find latest SN_CUSTOM_DATA revision (scd2 IS NULL means scd is the latest)
-            LEFT JOIN SN_CUSTOM_DATA scd2 WITH (NOLOCK) ON scd2.BUSINESS_UNIT = msr.BUSINESS_UNIT
-                AND scd2.SNSN = msr.minStepSn
-                AND scd2.BATCH_NUMBER = sbr.BATCH_NUMBER
-                AND scd2.ELEMENT_ID = ue.ELEMENT_ID
-                AND scd2.SCREEN_NAME = 'shopData'
-                AND scd2.REVISION > scd.REVISION
-            WHERE ucr2.MODULE_REV IS NULL
-                AND scd2.REVISION IS NULL;
+            -- OUTER APPLY to find latest SN_CUSTOM_DATA revision (may not have data values yet)
+            OUTER APPLY (
+                SELECT TOP 1 scd.SN_CUSTOM_DATA_PK, scd.START_TIME, scd.END_TIME,
+                       scd.TEXT_VALUE, scd.NUMBER_VALUE, scd.DATE_VALUE
+                FROM SN_CUSTOM_DATA scd WITH (NOLOCK)
+                WHERE scd.BUSINESS_UNIT = msr.BUSINESS_UNIT
+                  AND scd.SNSN = msr.minStepSn
+                  AND scd.BATCH_NUMBER = sbr.BATCH_NUMBER
+                  AND scd.ELEMENT_ID = ue.ELEMENT_ID
+                  AND scd.SCREEN_NAME = 'shopData'
+                ORDER BY scd.REVISION DESC
+            ) scd;
 
             UPDATE STATISTICS TEMP_FILTERED_DATA WITH FULLSCAN;
 
