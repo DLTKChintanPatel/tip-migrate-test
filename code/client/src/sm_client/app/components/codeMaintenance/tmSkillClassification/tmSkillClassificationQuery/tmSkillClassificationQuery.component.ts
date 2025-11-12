@@ -13,11 +13,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'tm-skill-classification-query',
 	templateUrl: './tmSkillClassificationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+        imports: [
+            GenericCodeMaintenanceComponent, 
+            FormsModule, 
+            GenericCodeMaintenanceQueryComponent, 
+            GenericCodeMaintenanceQueryButtonRowComponent,
+            GenericCodeMaintenanceFormViewComponent,
+            CommonModule
+        ]
     })
 export class TmSkillClassificationQuery extends BaseComponentController {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;

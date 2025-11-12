@@ -34,7 +34,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmTMTrainingMethod575';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/tmtrainingmethod", "TRAINING_METHOD");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/tmtrainingmethod", "TRAINING_METHOD");
         this.clear();
     }
 
