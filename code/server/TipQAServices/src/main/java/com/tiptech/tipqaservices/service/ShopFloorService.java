@@ -2096,7 +2096,6 @@ public class ShopFloorService {
         } else {
             response.setLoginId(acIds.getLoginid());
         }
-
         return;
     }
 

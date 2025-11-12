@@ -15,6 +15,8 @@ import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/use
 import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { map } from 'rxjs/operators';
+import { CheckSkillLevelActiveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/checkSkillLevelActiveResponseDTO.model';
+import { CheckSkillLevelActiveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/checkSkillLevelActiveRequestDTO.model';
 
 const USER = new WeakMap();
 
@@ -54,7 +56,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     skillLevelOverrideListData: GSkillLevelOverride[];
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         USER.set(this, angularDataService.getUser());
 
@@ -142,23 +144,23 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                         }
                     }
                     if (lacksSkill && firstLackingSkill) {
-                        let checkRequest = {
+                        let checkRequest: CheckSkillLevelActiveRequestDTO = {
                             skillLevel: firstLackingSkill.skillLevel,
                             businessUnit: this.userData.businessUnit
                         };
 
                         this.angularDataService.checkSkillLevelActive(checkRequest).subscribe(
-                            (response) => {
+                            (response: CheckSkillLevelActiveResponseDTO) => {
                                 if (response && response.isActive) {
                                     this.proceedWithSkillValidationModal();
                                 } else {
-                                    let errorMessage = `The Skill Level ${firstLackingSkill.skillLevel} associated with this Operation Code has been deleted. Please review`;
+                                    const messageKey = response?.message ?? "SKILL_LEVEL_DELETED_OPERATION_CODE";
+                                    const errorMessage = this.getVariMessage(messageKey).replace("%1%", firstLackingSkill.skillLevel);
                                     this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                             },
                             (error) => {
                                 console.error("Error checking skill level active status", error);
-                                this.messageDialogBoxService.show("Error checking skill level status. Please try again.", MESSAGE_DIALOG_BOX.OK);
                             }
                         );
                     } else {
@@ -177,8 +179,8 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         if (this.userData.samlUser === true) {
             this.skillLevelOverrideListData = [];
             let params: SkillLevelOverrideDTO = {
-                "modLinkFrom":  this.lookupParams.modLinkFrom,
-                "modLinkPk":  this.lookupParams.valueSn,
+                "modLinkFrom": this.lookupParams.modLinkFrom,
+                "modLinkPk": this.lookupParams.valueSn,
                 "overriddenFor": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
             }
@@ -207,7 +209,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                         }
                         this.onOkClicked.emit(skillLevelValidationResponse);
                     } else {
-                        console.log("Open skillLevelModal for SAML User");
                         showModal(this.skillLevelModalComponent.nativeElement)
                     }
                 }

@@ -9603,6 +9603,7 @@ SKILL_CLASSIFICATION=Skill Classification
 SKILL_CURRENT=Skill Current
 SKILL_DESCRIPTION=Skill Description
 SKILL_LEVEL=Skill Level
+SKILL_LEVEL_ASSOCIATED_OPERATION_CODE_DELETED=The Skill Level %1% associated with this Operation Code has been deleted. Please review.
 SKILL_LEVEL_AUDIT_TRAIL=Skill Level Audit Trail
 SKILL_LEVEL_BY_PERSONNEL=Skill Level by Personnel
 SKILL_LEVEL_CONTROL=Skill Level Control

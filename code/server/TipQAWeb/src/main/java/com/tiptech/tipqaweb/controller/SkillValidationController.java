@@ -6,7 +6,13 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.*;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CheckSkillLevelActiveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CheckSkillLevelActiveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
 import com.tiptech.tipqaservices.service.SkillValidationService;
@@ -19,9 +25,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
-import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Map;
 
 /**
  *
@@ -114,7 +120,7 @@ public class SkillValidationController {
                     response.setSkillLevel(request.getSkillLevel());
 
                     if (!isActive) {
-                        response.setMessage("Skill Level is not active or has been deleted");
+                        response.setMessage("SKILL_LEVEL_ASSOCIATED_OPERATION_CODE_DELETED");
                     }
                 }
             }else{
@@ -122,7 +128,7 @@ public class SkillValidationController {
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
-            response.setMessage("Error checking skill level status: " + th.getMessage());
+            response.setMessage(th.getMessage());
         }
         return response;
     }
