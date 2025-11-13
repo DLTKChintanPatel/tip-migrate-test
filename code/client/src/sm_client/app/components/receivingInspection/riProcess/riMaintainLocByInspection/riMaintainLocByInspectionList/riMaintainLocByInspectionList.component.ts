@@ -19,8 +19,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ri-maintain-loc-by-inspection-list',
 	templateUrl: './riMaintainLocByInspectionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiMaintainLocByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService;
     domain: RiMaintainLocByInspectionDomain;

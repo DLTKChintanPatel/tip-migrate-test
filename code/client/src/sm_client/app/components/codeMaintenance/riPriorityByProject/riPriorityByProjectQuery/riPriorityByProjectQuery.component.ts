@@ -17,18 +17,20 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-priority-by-project-query',
 	templateUrl: './riPriorityByProjectQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    ProjectFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        ProjectFindFormComponent,
+        CapitalizeDirective
+    ]
   })
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
@@ -69,16 +71,16 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
     }
 
     updateMRUs () {
-        if (this.domain.userData.project) {
-            this.angularDataService.addMRUEntry('projectMRU', this.domain.userData.project);
+        if (this.domain.queryData.project) {
+            this.angularDataService.addMRUEntry('projectMRU', this.domain.queryData.project);
         }
     }
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "project":         this.domain.userData.project,
-            "inspPriority":    this.domain.userData.inspPriority,
+            "project":         this.domain.queryData.project,
+            "inspPriority":    this.domain.queryData.inspPriority,
             "businessUnit":    this.userData.businessUnit,
             "onlyWithProject": true
         };
@@ -109,9 +111,9 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
 
     projectFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.userData.project = selectedRows[0].project;
-            this.domain.userData.contract = selectedRows[0].contract;
-            this.domain.userData.priority = selectedRows[0].priorityRating;
+            this.domain.queryData.project = selectedRows[0].project;
+            this.domain.queryData.contract = selectedRows[0].contract;
+            this.domain.queryData.priority = selectedRows[0].priorityRating;
         }
        
     }
