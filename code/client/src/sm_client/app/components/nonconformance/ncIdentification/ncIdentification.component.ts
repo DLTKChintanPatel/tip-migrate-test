@@ -4868,6 +4868,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+            // Validate PO fields to prevent API call with null/undefined values
+            if (!this.userData?.businessUnit || !this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+                return;
+            }
+
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4876,34 +4881,41 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
 
             this.ncIdentificationService.validatePO(params)
-                .subscribe(data => {
-                    let message = data.message;
-                    if (message && shouldDisplayValidation) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            this.poValidationFailure();
-                        } else {
-                            this.clearPartNumberAndRelatedFields();
-
-                            if (this.ncType.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.poValidationSuccess(data);
-                                        } else {
-                                            this.poValidationFailure();
-                                            this.isPoValid = true;
-                                        }
-                                    });
-                            } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                .subscribe({
+                    next: (data) => {
+                        let message = data.message;
+                        if (message && shouldDisplayValidation) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
+                            } else {
+                                this.clearPartNumberAndRelatedFields();
+
+                                if (this.ncType.poNumberValidate === 'L') {
+                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                        .then(response => {
+                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                this.poValidationSuccess(data);
+                                            } else {
+                                                this.poValidationFailure();
+                                                this.isPoValid = true;
+                                            }
+                                        });
+                                } else {
+                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.poValidationFailure();
+                                }
                             }
+                        } else {
+                            this.poValidationSuccess(data);
                         }
-                    } else {
-                        this.poValidationSuccess(data);
+                    },
+                    error: (error) => {
+                        // Handle API errors to prevent unhandled console errors
+                        console.error('Error validating PO:', error);
+                        this.poValidationFailure();
                     }
                 });
     }
@@ -8337,9 +8349,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 	}
 	
     isValidPo(): Promise<boolean> {
+		// Validate required fields before making API call
+		if (!this.userData?.businessUnit || !this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+			return Promise.resolve(false);
+		}
+
 		let params = {
 			"businessUnit": this.userData.businessUnit,
-			"poNumber":     (this.ncRecord.ncPo)?.toUpperCase(),
+			"poNumber":     (this.ncRecord.ncPo).toUpperCase(),
 			"poLine":       this.ncRecord.ncLn,
 			"releaseNum":   this.ncRecord.releaseNum
 		};
@@ -8348,10 +8365,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 			.then(data => {
 				if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
 					isValidPoNumber = false;
-				} 
+				}
 				return isValidPoNumber;
 			})
-		 
+			.catch(error => {
+				// Handle API errors to prevent unhandled promise rejections
+				console.error('Error validating PO:', error);
+				return false;
+			});
 	}
 
     updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
