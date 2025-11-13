@@ -791,53 +791,11 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'workordertype',
-            loadComponent: () => import('./workOrderType/workOrderType.component').then(m => m.WorkOrderType),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workordertypequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workordertypequery',
-                    loadComponent: () => import('./workOrderType/workOrderTypeQuery/workOrderTypeQuery.component').then(m => m.WorkOrderTypeQuery)
-                },
-                {
-                    path: 'workordertypelist',
-                    loadComponent: () => import('./workOrderType/workOrderTypeList/workOrderTypeList.component').then(m => m.WorkOrderTypeList)
-                },
-                {
-                    path: 'workordertypeformview',
-                    loadComponent: () => import('./workOrderType/workOrderTypeFormView/workOrderTypeFormView.component').then(m => m.WorkOrderTypeFormView)
-                }
-            ]
+            loadChildren: () => import('./workOrderType/workOrderType.routes').then(m => m.WorkOrderTypeRoutes)
         },
         {
             path: 'warehouse',
-            loadComponent: () => import('./warehouse/warehouse.component').then(m => m.Warehouse),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'warehousequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'warehousequery',
-                    loadComponent: () => import('./warehouse/warehouseQuery/warehouseQuery.component').then(m => m.WarehouseQuery)
-                },
-                {
-                    path: 'warehouselist',
-                    loadComponent: () => import('./warehouse/warehouseList/warehouseList.component').then(m => m.WarehouseList)
-                },
-                {
-                    path: 'warehouseformview',
-                    loadComponent: () => import('./warehouse/warehouseFormView/warehouseFormView.component').then(m => m.WarehouseFormView)
-                },
-                {
-                    path: 'warehousepartnumber',
-                    loadComponent: () => import('./warehouse/warehousePartNumber/warehousePartNumber.component').then(m => m.WarehousePartNumber)
-                }
-            ]
+            loadChildren: () => import('./warehouse/warehouse.routes').then(m => m.WarehouseRoutes)
         },
         {
             path: 'workcenter',

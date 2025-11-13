@@ -1,28 +1,32 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { ProgramToProjectRelationQueryService } from './programToProjectRelationQuery.service';
+import { Router } from '@angular/router';
+import { ProgramToProjectRelationQueryService } from './programToProjectRelationQuery.service';
 import {ProgramToProjectRelationDomain} from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
-
 import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import * as lodash from 'lodash';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'program-to-project-relation-query',
 	templateUrl: './programToProjectRelationQuery.html',
     standalone: true,
     imports: [
-        FormsModule, 
-        GenericCodeMaintenanceQueryComponent, 
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
         ProgramFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
@@ -66,14 +70,13 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     queryProgram() {
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
+            "programCode":       this.domain.queryData.programCode ? this.domain.queryData.programCode.toUpperCase() : "",
             "programDesc":       "",
             "useProgramMrbAppr": null,
-            "queryLbu":          this.domain.userData.usingChildren
+            "queryLbu":          this.domain.queryData.usingChildren
         };
         this.programToProjectRelationQueryService.getNCProgramList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -93,7 +96,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     }
 
     programFindFormGridClickOK ( selectedRow ) {
-        this.domain.userData.programCode = selectedRow[0].programCode;
+        this.domain.queryData.programCode = selectedRow[0].programCode;
     }
 
 }

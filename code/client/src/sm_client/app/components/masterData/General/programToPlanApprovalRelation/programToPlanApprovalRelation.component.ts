@@ -1,9 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRelation.domain";
@@ -23,7 +21,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;

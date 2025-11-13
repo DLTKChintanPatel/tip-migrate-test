@@ -1,7 +1,7 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,7 +22,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeService: WorkOrderTypeService
     angularDataService: AngularDataService;
@@ -30,6 +29,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
         super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
@@ -69,7 +69,6 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
         this.workOrderTypeService.saveUpdateWorkOrderType( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -134,7 +133,6 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
         this.workOrderTypeService.saveUpdateWorkOrderType( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -159,7 +157,6 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
                     this.workOrderTypeService.saveUpdateWorkOrderType( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
