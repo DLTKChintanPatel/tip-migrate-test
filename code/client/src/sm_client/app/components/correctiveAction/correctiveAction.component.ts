@@ -40,7 +40,7 @@ import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
 import { TipEmailReportComponent } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component";
 import { CaTaskPlanService } from "./caTaskPlan/caTaskPlan.service";
 import { CaTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model";
@@ -52,6 +52,13 @@ import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { CaListComponent } from "./caList/caList.component";
+import { CaIdentificationComponent } from "./caIdentification/caIdentification.component";
+import { CaApprovalsComponent } from "./caApprovals/caApprovals.component";
+import { CaFollowUpComponent } from "./caFollowUp/caFollowUp.component";
+import { CaClosureComponent } from "./caClosure/caClosure.component";
+import { CaActionHistoryComponent } from "./caActionHistory/caActionHistory.component";
+import { CaTaskPlanComponent } from "./caTaskPlan/caTaskPlan.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -80,7 +87,20 @@ type ProcessReportOption = {
         TipInfoDrilldownComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        TipEmailReportComponent
+        TipEmailReportComponent,
+        LoginIdFindFormComponent,
+        DxTextBoxModule,
+        //CaAdministrationCompo,
+        //CaProcessReportTypeModule,
+        CaListComponent,
+        CaIdentificationComponent,
+        CaApprovalsComponent,
+        CaFollowUpComponent,
+        CaClosureComponent,
+        CaActionHistoryComponent,
+        CaTaskPlanComponent,
+        Popup5WhyComponent,
+        TipPopupComponent,
     ],    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -225,7 +245,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     .subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
-                            this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                            this.navigate(['error'], { "data": data.message });
                         } else {
                             this.domain.setCaPwadmin(data?.caPwadmin);
                             resolve([]);
@@ -478,7 +498,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
                                 let state =  this.navigationService.getCurrentState().name;
                                 if (state != null) {
-                                    this.router.navigate([this.convertStateToRoute(state)], { queryParams: {'reload': state} }).then(() => window.location.reload());
+                                    this.navigateWithReload(state, {'reload': state});
                                 }
                                 this.domain.setProcessEnabled();
                             }
@@ -531,7 +551,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-						this.router.navigate([this.convertStateToRoute('app.correctiveaction.calist')]);
+						this.navigate(['/app/correctiveaction/calist'], {});
                     }
                 });
             } else {
@@ -573,7 +593,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message });
 
                 } else {
                     this.caTypeListGridData = data.caTypes;

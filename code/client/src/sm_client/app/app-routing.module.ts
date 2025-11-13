@@ -54,49 +54,7 @@ export const routes: Routes = [
       },
       {
         path: 'correctiveaction',
-        loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
-        children: [
-          {
-            path: 'caactionhistory',
-            loadComponent: () => import('./components/correctiveAction/caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
-          },
-          {
-            path: 'administration',
-            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReports.component').then(m => m.CaReports)
-          },
-          {
-            path: 'caapprovals',
-            loadComponent: () => import('./components/correctiveAction/caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
-          },
-          {
-            path: 'cacausecorrectiveaction',
-            loadComponent: () => import('./components/correctiveAction/caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
-          },
-          {
-            path: 'caclosure',
-            loadComponent: () => import('./components/correctiveAction/caClosure/caClosure.component').then(m => m.CaClosureComponent)
-          },
-          {
-            path: 'cadiscrepancy',
-            loadComponent: () => import('./components/correctiveAction/caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
-          },
-          {
-            path: 'cafollowup',
-            loadComponent: () => import('./components/correctiveAction/caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
-          },
-          {
-            path: 'caidentification',
-            loadComponent: () => import('./components/correctiveAction/caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
-          },
-          {
-            path: 'calist',
-            loadComponent: () => import('./components/correctiveAction/caList/caList.component').then(m => m.CaListComponent)
-          },
-          {
-            path: 'cataskplan',
-            loadComponent: () => import('./components/correctiveAction/caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
-          }
-        ]
+        loadChildren: () => import('./components/correctiveAction/correctiveAction.route').then(m => m.correctiveActionRoute)
       },
       {
         path: 'careports',
