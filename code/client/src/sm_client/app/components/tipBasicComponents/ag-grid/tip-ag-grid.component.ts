@@ -23,6 +23,7 @@ import {
     ModuleRegistry,
     AllCommunityModule,
     SelectEditorModule,
+    ITextFilterParams,
 } from "ag-grid-community";
 
 import {
@@ -347,11 +348,25 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             // Default column definition
             const defaultColDef: ColDef = {
                 sortable: true,
-                filter: false,
+                filter: "agMultiColumnFilter",
+                // filter: 'agTextColumnFilter',
+                filterParams: {
+                    // applyMiniFilterWhileTyping: true,
+                    filters: [
+                        {
+                            filter: "agTextColumnFilter",
+                        },
+                        {
+                            filter: "agSetColumnFilter",
+                        },
+                    ],
+                } as ITextFilterParams,
                 resizable: this.gridConfig.allowColumnResizing !== false,
-                floatingFilter:
-                    this.gridConfig.filtering?.enableFloatingFilter !== false,
-                editable: false,
+                // floatingFilter:
+                //     this.gridConfig.filtering?.enableFloatingFilter !== false,
+                editable: true,
+                singleClickEdit: true,
+                floatingFilter: true,
             };
 
             // Only set flex if columnAutoWidth is enabled
@@ -404,9 +419,9 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 maxWidth: column.maxWidth,
                 pinned: column.pinned,
                 sortable: column.sortable === true ? true : false,
-                filter: column.filter !== false,
+                filter: column.filter !== false ? (column.filter || undefined) : false,
                 resizable: column.resizable !== false,
-                editable: column.editable === true ? true : false,
+                editable: column.editable !== undefined ? column.editable : undefined,
                 cellClass: column.cellClass,
                 cellClassRules: column.cellClassRules,
                 headerClass: column.headerClass,

@@ -1,0 +1,47 @@
+/* Vertical header styling for Task Plan grid */
+::ng-deep .vertical-header {
+    min-height: 60px !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+::ng-deep .vertical-header .ag-header-cell-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 8px 0;
+}
+
+::ng-deep .vertical-header .ag-header-cell-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+/* Allow multi-line wrapping for all headers */
+::ng-deep .ag-header-cell-text {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.2 !important;
+}
+::ng-deep .ag-header-cell-label {
+    white-space: normal !important;
+    overflow: visible !important;
+}
+::ng-deep .ag-header-cell {
+    white-space: normal !important;
+    line-height: 1.2 !important;
+}
+/* Red header text for PFMEA Operation and Step columns */
+::ng-deep .red-header .ag-header-cell-text {
+  color: #ff0000 !important;
+}
+
+/* FME Task Plan - Highlight RPN contributing values */
+::ng-deep .rpn-contributing-value {
+  color: #ff0000 !important;
+  font-weight: bold !important;
+}
