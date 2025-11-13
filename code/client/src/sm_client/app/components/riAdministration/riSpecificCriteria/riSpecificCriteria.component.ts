@@ -178,7 +178,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.domain.setRecordEdited(true);
         this.changeRecordTo(this.domain.getNewRecord(this.userData));
         this.copyHeaderFromCurrentRecord(copyRecord);
-        this.domain.dispatchEvent("COPY_HEADER");        
+        this.domain.dispatchEvent("COPY_HEADER");
     }
 
     copyHeaderFromCurrentRecord(prevRecord: RiCriteria) {
@@ -474,6 +474,13 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     //closes modal after successful criteria creation
     doneFunction() {
+        // If criteria was already created (via Again button), just close the modal
+        if (this.domain.isCritCreated) {
+            hideModal('#copyWizardModal');
+            return;
+        }
+
+        // Otherwise, create criteria first then close the modal
         this.createCritFromWizard();
         setTimeout(() => {
             if (this.domain.isCritCreated) {
