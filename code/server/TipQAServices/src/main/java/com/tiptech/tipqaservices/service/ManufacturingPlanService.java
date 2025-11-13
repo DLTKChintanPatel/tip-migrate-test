@@ -2786,6 +2786,9 @@ public class ManufacturingPlanService {
         Map<String, String> mfgChangeRecordAlreadyListed = new HashMap<>();
         boolean isTransactionCompleted = false;
         String planItemType="";
+        String transactingLoginId = (req.getValidatedApproverLoginId() != null && !req.getValidatedApproverLoginId().isEmpty())
+            ? req.getValidatedApproverLoginId()
+            : userInfo.getLoginId();
         for (GPlanAppr approval : approvalList) {
             approval.setPlanNumber(req.getPlanNumber());
             approval.setPlanRevision(req.getPlanRevision());
@@ -2833,14 +2836,14 @@ public class ManufacturingPlanService {
                         }
                     }
 // Ending changes
-                    approval.setTransactedBy(userInfo.getLoginId());
+                    approval.setTransactedBy(transactingLoginId);
                     approval.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
                     saveObjectList.add(approval);
                     isTransactionCompleted = true;
                     break;
                 case "N/A":
-                    approval.setTransactedBy(userInfo.getLoginId());
+                    approval.setTransactedBy(transactingLoginId);
                     approval.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
                     saveObjectList.add(approval);
@@ -2849,7 +2852,7 @@ public class ManufacturingPlanService {
                 case "REJ":
                     GPlanAppr newApproval = new GPlanAppr();
                     BeanUtils.copyProperties(approval, newApproval, "gPlanApprPk","transactionCompleted","transactedBy");
-                    approval.setTransactedBy(userInfo.getLoginId());
+                    approval.setTransactedBy(transactingLoginId);
                     approval.setTransactionCompleted(dateUtils.getCurrentUTCDate());
                     approval.setPlanApprovalStatus(req.getPlanApprovalStatus());
                     saveObjectList.add(approval);
