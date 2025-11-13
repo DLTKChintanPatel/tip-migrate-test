@@ -1,6 +1,6 @@
 'use strict';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
@@ -8,7 +8,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -22,7 +21,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
@@ -31,7 +31,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent
     ]
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
@@ -91,6 +94,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngAfterViewInit() {
         this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadEndUsePartModelLoginIdRelationList();
@@ -128,7 +132,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
             if (this.newRelation) {
@@ -141,7 +144,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         };
         
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) 
                 || (this.selectedRelationKey && this.selectedRelationKey.businessUnit != this.userData.businessUnit) 
                 || (e.column.dataField == "loginId" && !this.newRelation)) {
@@ -158,7 +160,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 		};
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             if (!this.domain.recordEdited && key) {
                 this.setCurrentSelectedRecord(key);

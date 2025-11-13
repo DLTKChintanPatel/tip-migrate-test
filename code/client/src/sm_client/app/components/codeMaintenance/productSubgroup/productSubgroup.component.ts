@@ -1,7 +1,7 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,7 +22,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{
     productSubgroupService: ProductSubgroupService;
     angularDataService: AngularDataService;
@@ -30,6 +29,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);
@@ -73,7 +73,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -140,7 +139,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -167,7 +165,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
                     this.productSubgroupService.saveUpdateProductSubgroup( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

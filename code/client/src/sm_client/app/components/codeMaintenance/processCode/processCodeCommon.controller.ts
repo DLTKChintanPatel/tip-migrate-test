@@ -1,10 +1,7 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {ProcessCodeDomain} from './processCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
@@ -14,14 +11,14 @@ export class ProcessCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/processcode/processcodelist']);
+        this.navigate(['/app/codemaintenance/processcode/processcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/processcode/processcodequery']);
+        this.navigate(['/app/codemaintenance/processcode/processcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/processcode/processcodeformview']);
+        this.navigate(['/app/codemaintenance/processcode/processcodeformview']);
     }
 }

@@ -1,7 +1,9 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
@@ -13,6 +15,7 @@ import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormV
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'corrective-action-code-form-view',
@@ -20,7 +23,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
@@ -112,7 +117,6 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
         this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -160,4 +164,4 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
         }
         return true;
     }
-}// Missing CommonModule export
+}

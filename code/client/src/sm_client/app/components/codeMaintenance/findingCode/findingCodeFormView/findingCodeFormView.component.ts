@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,14 +12,20 @@ import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'finding-code-form-view',
 	templateUrl: './findingCodeFormView.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;
     angularDataService: AngularDataService;
@@ -32,6 +38,7 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
+
     constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -48,9 +55,11 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "FINDING_CODE_RECORD_CHANGED", () => {

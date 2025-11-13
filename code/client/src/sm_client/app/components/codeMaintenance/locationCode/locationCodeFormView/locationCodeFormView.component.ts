@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -14,22 +14,24 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'location-code-form-view',
     templateUrl: './locationCodeFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    LoginIdFindFormComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        LoginIdFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeFormViewService: LocationCodeFormViewService;
@@ -89,7 +91,6 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
 
             this.locationCodeFormViewService.saveUpdateLocationCode( params )
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                     if ( data.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

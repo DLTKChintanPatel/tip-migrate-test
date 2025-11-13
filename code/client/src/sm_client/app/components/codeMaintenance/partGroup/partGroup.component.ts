@@ -2,7 +2,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {PartGroupService} from './partGroup.service';
 import {PartGroupDomain} from './partGroup.domain';
@@ -15,17 +14,18 @@ import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
+
 @Component({
 	selector: 'part-group',
     templateUrl: './partGroup.html',
     standalone: true,
     imports: [
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent
-  ]
-  })
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
     angularDataService: AngularDataService;
@@ -45,7 +45,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupService = partGroupService;
         this.vari = this.angularDataService.returnLanguage();
-        // Removed UI-Router reference - replaced with NavigationService
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
             this.createNewSegment();
@@ -71,7 +70,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
             self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            // TODO: Fix hlog usage - $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -141,7 +139,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
         this.partGroupService.saveUpdatePartGroup( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     if(isReactivating) {
                         params.partGroupRecord.RStatus = "I";
