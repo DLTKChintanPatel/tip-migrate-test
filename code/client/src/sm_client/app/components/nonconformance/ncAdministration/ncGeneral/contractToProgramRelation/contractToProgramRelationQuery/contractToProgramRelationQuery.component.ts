@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,6 +17,7 @@ import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'contract-to-program-relation-query',
 	templateUrl: './contractToProgramRelationQuery.html',
@@ -24,10 +25,11 @@ import { FormsModule } from '@angular/forms';
     imports: [
         FormsModule, 
         GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
         ContractFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        TipTrimSpaceModule
     ]
-  })
+})
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
     angularDataService: AngularDataService;
@@ -63,12 +65,11 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     queryData(){
         let params: ContractListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "contract":     this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "contract":     this.domain.queryData.contract ? lodash.toUpper(this.domain.queryData.contract) : "",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.contractToProgramRelationQueryService.getContractList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('ContractList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -86,7 +87,6 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     }
 
     findFormOkClicked(rows) {
-        this.domain.userData.contract = rows[0].contract;
+        this.domain.queryData.contract = rows[0].contract;
     }
-
 }

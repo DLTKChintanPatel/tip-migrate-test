@@ -1,8 +1,6 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
 
@@ -17,5 +15,17 @@ export class PlanningApprovalTypeCommonController extends BaseComponentControlle
         } else {
             this.domain.screenIsViewOnly = false;
         }
+    }
+
+    navToListTab() {
+        this.navigate(['/app/planningapprovaltype/planningapprovaltypelist']);
+    }
+
+    navToQueryTab() {
+        this.navigate(['/app/planningapprovaltype/planningapprovaltypequery']);
+    }
+
+    navToFormViewTab() {
+        this.navigate(['/app/planningapprovaltype/planningapprovaltypeformview']);
     }
 }

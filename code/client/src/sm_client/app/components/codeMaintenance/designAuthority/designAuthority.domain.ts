@@ -7,8 +7,6 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DesignAuthorityDomainEventTypes = 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
 
-const AP = new WeakMap();
-
 @Injectable({
     providedIn: 'root',
 })
@@ -16,7 +14,6 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
     mapSource: any[];
     active: boolean;
     queryData: {usingChildren: boolean, designAuthority: string, description: string};
-    userData: {usingChildren: boolean, designAuthority: string, description: string};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -61,19 +58,13 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
     }
 
     clear () {
-        AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
         this.queryData = {
             usingChildren: false,
             designAuthority: null,
             description: null
-        }
-        this.userData = {
-            usingChildren: false,
-            designAuthority: null,
-            description: null
-        }
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

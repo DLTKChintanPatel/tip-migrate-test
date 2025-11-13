@@ -2154,49 +2154,11 @@ export const routes: Routes = [
       },
       {
         path: 'contracttolocationrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.component').then(m => m.ContractToLocationRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttolocationrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttolocationrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationQuery/contractToLocationRelationQuery.component').then(m => m.ContractToLocationRelationQuery)
-          },
-          {
-            path: 'contracttolocationrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationList/contractToLocationRelationList.component').then(m => m.ContractToLocationRelationList)
-          },
-          {
-            path: 'contracttolocationrelationlocationcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.component').then(m => m.ContractToLocationRelationLocationCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.routes').then(m => m.ContractToLocationRelationRoutes)
       },
       {
         path: 'contracttoprogramrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.component').then(m => m.ContractToProgramRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttoprogramrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttoprogramrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationQuery/contractToProgramRelationQuery.component').then(m => m.ContractToProgramRelationQuery)
-          },
-          {
-            path: 'contracttoprogramrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationList/contractToProgramRelationList.component').then(m => m.ContractToProgramRelationList)
-          },
-          {
-            path: 'contracttoprogramrelationprogramcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.component').then(m => m.ContractToProgramRelationProgramCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.routes').then(m => m.ContractToProgramRelationRoutes)
       },
       {
         path: 'defectlocationtodefectrelation',
@@ -2434,26 +2396,7 @@ export const routes: Routes = [
       },
       {
         path: 'planningapprovaltype',
-        loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'planningapprovaltypequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'planningapprovaltypequery',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeQuery/planningApprovalTypeQuery.component').then(m => m.PlanningApprovalTypeQueryComponent)
-          },
-          {
-            path: 'planningapprovaltypelist',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeList/planningApprovalTypeList.component').then(m => m.PlanningApprovalTypeListComponent)
-          },
-          {
-            path: 'planningapprovaltypeformview',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeFormView/planningApprovalTypeFormView.component').then(m => m.PlanningApprovalTypeFormViewComponent)
-          }
-        ]
+        loadChildren: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.routes').then(m => m.PlanningApprovalTypeRoutes)
       },
       {
         path: 'programtoplanapprovalrelation',
@@ -2629,10 +2572,6 @@ export const routes: Routes = [
             loadComponent: () => import('./components/codeMaintenance/specificCalibration/specificCalibrationDetail/specificCalibrationDetail.component').then(m => m.SpecificCalibrationDetailComponent)
           }
         ]
-      },
-      {
-        path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
       },
       {
         path: 'suppliercategory',
@@ -3179,7 +3118,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',

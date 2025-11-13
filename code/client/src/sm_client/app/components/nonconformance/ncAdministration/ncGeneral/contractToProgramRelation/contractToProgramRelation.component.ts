@@ -12,17 +12,18 @@ import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-an
 import { ContractToProgramRelationCommonController } from './contractToProgramRelationCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'contract-to-program-relation',
     templateUrl: './contractToProgramRelation.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent
-  ],
-    
-  })
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
     contractToProgramRelationService: ContractToProgramRelationService;
     angularDataService: AngularDataService;

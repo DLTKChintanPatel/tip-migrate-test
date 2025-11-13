@@ -5,19 +5,16 @@ import DataSource from 'devextreme/data/data_source';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { isNull } from 'lodash';
 import { DomainInterface } from "../../../interfaces/domain.interface";
-export type criterialClassificationDomainEventTypes = 
-'CRITERIA_CLASSIFICATION_RECORD_CHANGED' 
-| 'SAVE_CRITERIA_CLASSIFICATION_CHANGES'
+
+export type criterialClassificationDomainEventTypes =  'CRITERIA_CLASSIFICATION_RECORD_CHANGED' | 'SAVE_CRITERIA_CLASSIFICATION_CHANGES'
 
 @Injectable({
     providedIn: 'root'
 })
 export class CriteriaClassificationDomain extends EventQueueService<criterialClassificationDomainEventTypes, any> implements DomainInterface {
-
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
-    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     originalGridData: (GClassCode)[];
@@ -43,7 +40,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     }
 
     clear () {
-        
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
@@ -51,10 +47,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active":        true,
-            "usingChildren": false
-        };
-        this.userData = {
             "active":        true,
             "usingChildren": false
         };
@@ -110,7 +102,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     public setCurrentRecordIndex(currentRecordIndex: number): void {
         this.currentRecordIndex = currentRecordIndex;
     }
-
 }
 
 interface Query {

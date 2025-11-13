@@ -1,9 +1,8 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
-
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +22,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeService: ProcessCodeService;
     angularDataService: AngularDataService;
@@ -31,6 +29,7 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
@@ -48,7 +47,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     }
     
     ngOnInit(): void {
-        super.onInit();    
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -99,7 +99,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
         this.processCodeService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -128,7 +127,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
                     this.processCodeService.saveUpdateProcessCode( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                             if (data?.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 this.domain.currentSelectedRecord.rstatus = "I";

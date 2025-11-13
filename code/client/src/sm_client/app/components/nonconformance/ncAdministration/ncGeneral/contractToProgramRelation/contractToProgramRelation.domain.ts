@@ -8,8 +8,8 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
@@ -24,7 +24,6 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
     queryData: QueryData;
-    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,7 +39,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmContractToProgram953';
 
-        this.tabInfoList = this.getDefaultTabInfoList("app.contracttoprogramrelation", "CONTRACT_TO_PROGRAM_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/contracttoprogramrelation", "CONTRACT_TO_PROGRAM_RELATION", "programcode");
         this.clear();
     }
 
@@ -53,14 +52,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     }
 
     clear () {
-        this.queryData = {
-            usingChildren: false,
-            contract: ""
-        };
-        this.userData = {
-            usingChildren: false,
-            contract: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -163,39 +155,12 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             usingChildren : false,
             contract: ""
         };
-        this.userData = {
-            usingChildren : false,
-            contract: ""
-        };
     }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "programcode",
-                "title":    formViewTitle
-            }
-        ]
-    }
-
 }
 
 interface QueryData{

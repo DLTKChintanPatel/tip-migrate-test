@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,10 +19,11 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -30,9 +31,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
         TipInfoDrilldownComponent,
-        FormsModule
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
@@ -225,7 +228,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                 "businessUnit": this.userData.businessUnit
             };
             this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info( 'criteriaStatusAuditTrailList: ', data );
                 if (data.message) {
                     let warningMessage = this.getVariMessage(this.vari[0][data.message]);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -261,7 +263,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {

@@ -1,12 +1,10 @@
 'use strict';
 import { RouterModule } from '@angular/router';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed, using Angular Router
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FactoryCodeService } from './factoryCode.service';
@@ -26,7 +24,6 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
         FormsModule
     ]
 })
-
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeService: FactoryCodeService;
     angularDataService: AngularDataService;
@@ -34,7 +31,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    // MIGRATION: StateParams replaced with Angular Router params
     stateParams: any;
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
@@ -54,7 +50,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
-        // MIGRATION: UI-Router StateParams replaced with Angular Router params
         this.stateParams = this.activatedRoute.snapshot.queryParams;
         if (this.stateParams && this.stateParams.accessType == "E") {
             this.domain.viewOnly = false;
@@ -111,7 +106,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
         this.factoryCodeService.saveUpdateFactoryCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -139,7 +133,6 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
                     this.factoryCodeService.saveUpdateFactoryCode( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                             if ( data?.message ) {
                                 params.factoryRecord.RStatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
