@@ -27,7 +27,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './allocationStatusFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,

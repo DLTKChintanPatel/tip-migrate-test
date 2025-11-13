@@ -127,6 +127,10 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'allocationstatus',
+            loadChildren: () => import('./allocationStatus/allocationStatus.route').then(m => m.AllocationStatusRoute)
+        },
+        {
             path: 'assetcriticalitycode',
             loadComponent: () => import('./assetCriticalitycode/assetCriticalityCode.component').then(m => m.AssetCriticalityCode),
             children: [
@@ -483,6 +487,10 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'inspectionlevel',
             loadChildren: () => import('./inspectionLevel/inspectionLevel.route').then(m => m.InspectionLevelRoute)
+        },
+        {
+            path: 'inventorystatus',
+            loadChildren: () => import('./inventoryStatus/inventoryStatus.route').then(m => m.InventoryStatusRoute)
         },
         {
             path: 'itemmaster',
