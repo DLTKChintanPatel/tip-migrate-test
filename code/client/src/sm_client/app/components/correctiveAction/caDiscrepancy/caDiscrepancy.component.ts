@@ -20,7 +20,7 @@ import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasic
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -35,7 +35,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent,gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -49,6 +49,8 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_cli
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
 	selector: 'ca-discrepancy',
@@ -66,7 +68,16 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
         DataSegmentFindFormComponent,
         ReassigneeFindFormComponent,
         Ca6mPopUpComponent,
-        CaSupplierRecoveryPopUpComponent
+        CaSupplierRecoveryPopUpComponent,
+        TipValidationTypeInfoComponent,
+		TipQaUiComponent,
+		TipUiSortableComponent,
+		TipInfoDrilldownComponent,
+		TipValidationTypeInfoComponent,
+		TipAttachmentBarComponent,
+		DataSegmentFindFormComponent,
+		DxTextBoxModule
+
     ],    
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -180,7 +191,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -188,13 +199,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.domain.clearMemoText();
-			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -223,7 +234,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.domain.clearMemoText();
-			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 	}
 
@@ -1379,7 +1390,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-				this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+				this.navigate(['error'], { "data": this.warningMessage });
 			}
 		}
 	}
@@ -1671,11 +1682,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
-							this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+							this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 						} else {
 							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 							params.autoDisplayPopup82 = isautoDisplayPopup82;
-							this.router.navigate([this.convertStateToRoute('app.correctiveaction.cacausecorrectiveaction')], { queryParams: params });
+							this.navigate(['/app/correctiveaction/cacausecorrectiveaction'], params);
 						}
 					}
 				});
@@ -1824,7 +1835,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setSelectedListRow(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
 											this.domain.setIsCaUpdating(false);
-											this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')]);
+											this.navigate(['/app/correctiveaction/caidentification'], {});
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
@@ -1917,7 +1928,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -2654,7 +2665,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-					this.router.navigate(['error'], { queryParams: { "data": data.message } });
+					this.navigate(['error'], { "data": data.message });
                 } else {
                     if (data && data.calineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
@@ -2669,7 +2680,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                         if ( params1.mtsn != null && params1.mtsn != 0 ) {
                             this.caDiscrepancyService.getMemoText(params1).subscribe(data1 => {
                                 if ( data1.message ) {
-									this.router.navigate(['error'], { queryParams: { "data": data1.message } });
+									this.navigate(['error'], { "data": data1.message });
                                 } else {
                                     this.closureCommentsModel = data1.text;
                                 }
@@ -2704,9 +2715,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.openCaSupplierRecoveryPopUp();
             } else if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-	    } else {
-                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
-            }
+			} else {
+					this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+			}
         }
     }
 
@@ -2935,23 +2946,4 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
 	}
 
-	/**
-	 * Convert UI-Router state names to Angular Router paths
-	 * Converts dots to slashes following the directive pattern
-	 */
-	protected convertStateToRoute(stateName: string): string {
-		if (!stateName) return '';
-		
-		// Convert dots to slashes and ensure it starts with /
-		const route = stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-		
-		// Handle specific state mappings
-		const stateMap: { [key: string]: string } = {
-			'/app/correctiveaction/cadiscrepancy': '/app/corrective-action/discrepancy',
-			'/app/correctiveaction/cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
-			'/app/correctiveaction/caidentification': '/app/corrective-action/identification'
-		};
-		
-		return stateMap[route] || route;
-	}
 }
