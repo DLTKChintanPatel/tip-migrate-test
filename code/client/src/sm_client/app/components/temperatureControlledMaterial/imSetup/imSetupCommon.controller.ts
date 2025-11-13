@@ -19,19 +19,10 @@ export class ImSetupCommonController extends BaseComponentController {
         this.setAccess();
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        // If already in new format (/app/...), return as-is
-        // If in old format (app....), convert it
-        if (!stateName) return "";
-        if (stateName.startsWith("/")) return stateName;
-        return "/" + stateName.replace(/\./g, "/");
-    }
-
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 
@@ -88,7 +79,7 @@ export class ImSetupCommonController extends BaseComponentController {
         let shouldPreventStateChange = false;
         let tabList = ['revisionHistory', 'activation', 'validation', 'comments'];
         if (tabList.indexOf(this.name) != -1) {
-            let allowedState = ['app.imsetup.activation', 'app.imsetup.comments', 'app.imsetup.validation'];
+            let allowedState = ['/app/imsetup/activation', 'app/imsetup/comments', 'app/imsetup/validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

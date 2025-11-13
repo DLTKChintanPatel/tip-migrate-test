@@ -138,15 +138,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         };
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        // If already in new format (/app/...), return as-is
-        // If in old format (app....), convert it
-        if (!stateName) return '';
-        if (stateName.startsWith('/')) return stateName;
-        return '/' + stateName.replace(/\./g, '/');
-    }
-
     ngOnInit(): void {
         super.onInit();
         this.getCurrentDate();
@@ -364,7 +355,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.inventorymaster.inventory')]);
+                    this.navigate(['/app/inventorymaster/inventory']);
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
