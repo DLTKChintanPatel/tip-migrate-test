@@ -73,6 +73,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     ApprPassword: any;
     memoTextModal: string;
     displayDetail: boolean;
+    validatedApproverLoginId: string;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
@@ -571,8 +572,11 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         this.apprModelClear();
                     } else {
                         if (data.isValid == true) {
+                            this.validatedApproverLoginId = this.ApprUserName;
+                            // Clear only username and password, NOT validatedApproverLoginId
+                            this.ApprUserName = null;
+                            this.ApprPassword = null;
                             this.validateApproval(this.nextStatus, this.currentSelectedIndex + 1);
-                            this.apprModelClear();
                         } else {
                             this.apprModelClear();
                             showModal("#changeApprovalModel");
@@ -616,12 +620,15 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "planRevision":       this.planRevision,
             "planApprovalStatus": status,
             "businessUnit":       this.businessUnit,
-            "approvalList":       this.selectedRowDataList
+            "approvalList":       this.selectedRowDataList,
+            "validatedApproverLoginId": this.validatedApproverLoginId
         };
         this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
             this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
             if (data.message) {
                 this.showWarningMessage(data.message);
+                // Clear on error too
+                this.validatedApproverLoginId = null;
             } else {
                 // let approved = false;
                 if (data.approvalList && data.approvalList.length) {
@@ -642,12 +649,15 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 this.refreshParentData();
                 this.loadGAApprovalsGrid();
             }
+            // Clear the validated approver login ID after approval completes
+            this.validatedApproverLoginId = null;
         });
     }
 
     apprModelClear() {
         this.ApprUserName = null;
         this.ApprPassword = null;
+        this.validatedApproverLoginId = null;
     }
 
     loadCommentMemoText() {
