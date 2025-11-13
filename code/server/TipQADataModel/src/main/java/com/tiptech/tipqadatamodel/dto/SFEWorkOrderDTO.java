@@ -21,7 +21,6 @@ import java.util.Date;
  * @author Paul
  */
 public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
-    private String workOrder;
     private String partNumber;
     private String partRevision;
     private String workOrderStatus;
@@ -61,7 +60,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long templateRouteNumberUsed;
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
-    private long routeRev;
     private String whoModifiedRouting;
     @JsonSerialize( using = UTCDateSerializer.class )
     @JsonDeserialize( using = UTCDateDeserializer.class )
@@ -69,8 +67,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String routingFromHost;
     private String mrpRouteRev;
     private String repairNumber;
-    private String hostOrganization;
-    private String businessUnit;
     private String routeType;
     private String routeReleased;
     private String partIsOnHold;
@@ -92,14 +88,9 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
-    private Long planNumber;
-    private Long planRevision;
     private long attachmentGrp;
     private long routeNumber;
-    
-    private String planApprovalStatus;
     private String manufacturingPlanRequired;
-    
     private Long projectId;
     private Long taskId;
     private String planningGroup;
@@ -109,7 +100,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String projectPriorityRating;
     private Long prioritySequence;
     private Long hostWorkOrderPriority;
-    private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
     private Long shopFloorHeaderMtsn;
@@ -122,26 +112,9 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long nextStepOrder;
     private Long lastSubStepOrder;
     private Long nextSubStepOrder;
-    private Long stepOrderPlanNumber;
-    private Long stepOrderPlanRevision;
-    private boolean dataCapture;
     private Long changeCommentsMtsn;
     private Long attachGrpChangeComments;
-
-    private String nextWorkCenter;
-    private String enableCustomDataCapture;  // Position 128 - from G_UI_CUSTOM_RECORDS to avoid N+1
-    private Date dateAdded; // G_WORK_ORDER_CALL_BOARD
     private Long totalCount;
-
-    private String dynamicKey;
-    
-    public String getPlanApprovalStatus() {
-        return planApprovalStatus;
-    }
-
-    public void setPlanApprovalStatus(String planApprovalStatus) {
-        this.planApprovalStatus = planApprovalStatus;
-    }
 
     public SFEWorkOrderDTO () {
         super();
@@ -150,85 +123,71 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     /**
      * Constructor for pagination query with work order columns.
      * Maps both operation step data (via super) and work order specific fields.
-     * WO columns are at fixed positions 71-142 in the query result.
+     * WO columns are at fixed positions 73-143 in the query result.
      *
      * @param element Query result array
      */
     public SFEWorkOrderDTO(Object[] element) {
         super(element);
-
-        if (element.length > 71) {
-            // WO columns start at fixed position 71 (positions 71-127) - only frontend-visible columns
-            int pos = 71;
-
-            // Map WO columns in the order they appear in the query
-            if (pos < element.length) this.partNumber = (String) element[pos++];  // 71
-            if (pos < element.length) this.partRevision = (String) element[pos++];
-            if (pos < element.length) this.workOrderStatus = (String) element[pos++];
-            if (pos < element.length) this.priority = (String) element[pos++];
-            if (pos < element.length) this.snPattern = (String) element[pos++];
-            if (pos < element.length) this.adddate = (Date) element[pos++];
-            if (pos < element.length) this.jobdate = (Date) element[pos++];
-            if (pos < element.length) this.project = (String) element[pos++];
-            if (pos < element.length) this.contract = (String) element[pos++];
-            if (pos < element.length) this.orderQty = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;  // 80
-            if (pos < element.length) this.schCompleteDate = (Date) element[pos++];
-            if (pos < element.length) this.planner = (String) element[pos++];
-            if (pos < element.length) this.subjobNum = (String) element[pos++];
-            if (pos < element.length) this.customerId = (String) element[pos++];
-            if (pos < element.length) this.woOffset = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
-            if (pos < element.length) this.partStdCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
-            if (pos < element.length) this.actualCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
-            if (pos < element.length) this.totalIncurredCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO; pos++;
-            if (pos < element.length) this.workOrderType = (String) element[pos++];
-            if (pos < element.length) this.acctClassCode = (String) element[pos++];  // 90
-            if (pos < element.length) this.configEffDate = (Date) element[pos++];
-            if (pos < element.length) this.bomConfigId = (String) element[pos++];
-            if (pos < element.length) this.productGroup = (String) element[pos++];
-            if (pos < element.length) this.productSubgroup = (String) element[pos++];
-            if (pos < element.length) this.fracasIdentifier = (String) element[pos++];
-            if (pos < element.length) this.workSupervisor = (String) element[pos++];
-            if (pos < element.length) this.templateRouterCodeUsed = (String) element[pos++];
-            if (pos < element.length) this.templateRouteRevUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.templateRouteNumberUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.woRoutingTemplate = (String) element[pos++];  // 100
-            if (pos < element.length) this.woRoutingTemplateRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.routeRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : 0L; pos++;
-            if (pos < element.length) this.whoModifiedRouting = (String) element[pos++];
-            if (pos < element.length) this.dateModifiedRouting = (Date) element[pos++];
-            if (pos < element.length) this.routingFromHost = (String) element[pos++];
-            if (pos < element.length) this.mrpRouteRev = (String) element[pos++];
-            if (pos < element.length) this.repairNumber = (String) element[pos++];
-            if (pos < element.length) this.hostOrganization = (String) element[pos++];
-            if (pos < element.length) this.businessUnit = (String) element[pos++];
-            if (pos < element.length) this.routeType = (String) element[pos++];  // 110
-            if (pos < element.length) this.routeReleased = (String) element[pos++];
-            if (pos < element.length) this.partDesc = (String) element[pos++];
-            if (pos < element.length) this.planNumber = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.planRevision = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.lotCode = (String) element[pos++];
-            if (pos < element.length) this.projectPriorityRating = (String) element[pos++];
-            if (pos < element.length) this.prioritySequence = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.hostWorkOrderPriority = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.projectDesc = (String) element[pos++];
-            if (pos < element.length) this.nextOperation = (String) element[pos++];  // 120
-            if (pos < element.length) this.lastOperation = (String) element[pos++];
-            if (pos < element.length) this.lastStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.lastSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.nextStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            if (pos < element.length) this.nextSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null; pos++;
-            pos++;  // Skip OPEN_NC_COUNT (position 126) - no matching field in DTO
-            if (pos < element.length) this.nextWorkCenter = (String) element[pos++];  // 127
-            if (pos < element.length) this.enableCustomDataCapture = (String) element[pos++];  // 128
-        }
-    }
-
-    public String getWorkOrder () {
-        return workOrder;
-    }
-
-    public void setWorkOrder ( String workOrder ) {
-        this.workOrder = workOrder;
+        int pos = 73;
+        this.partNumber = (String) element[pos++];
+        this.partRevision = (String) element[pos++];
+        this.workOrderStatus = (String) element[pos++];
+        this.priority = (String) element[pos++];
+        this.snPattern = (String) element[pos++];
+        this.adddate = (Date) element[pos++];
+        this.jobdate = (Date) element[pos++];
+        this.project = (String) element[pos++];
+        this.contract = (String) element[pos++];
+        this.schCompleteDate = (Date) element[pos++];
+        this.planner = (String) element[pos++];
+        this.subjobNum = (String) element[pos++];
+        this.customerId = (String) element[pos++];
+        this.woOffset = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;
+        pos++;
+        this.partStdCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;
+        pos++;
+        this.actualCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;
+        pos++;
+        this.totalIncurredCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;
+        pos++;
+        this.workOrderType = (String) element[pos++];
+        this.acctClassCode = (String) element[pos++];
+        this.configEffDate = (Date) element[pos++];
+        this.bomConfigId = (String) element[pos++];
+        this.productGroup = (String) element[pos++];
+        this.productSubgroup = (String) element[pos++];
+        this.fracasIdentifier = (String) element[pos++];
+        this.workSupervisor = (String) element[pos++];
+        this.templateRouterCodeUsed = (String) element[pos++];
+        this.templateRouteRevUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.templateRouteNumberUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.woRoutingTemplate = (String) element[pos++];
+        this.woRoutingTemplateRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.whoModifiedRouting = (String) element[pos++];
+        this.dateModifiedRouting = (Date) element[pos++];
+        this.routingFromHost = (String) element[pos++];
+        this.mrpRouteRev = (String) element[pos++];
+        this.repairNumber = (String) element[pos++];
+        this.routeType = (String) element[pos++];
+        this.routeReleased = (String) element[pos++];
+        this.partDesc = (String) element[pos++];
+        this.lotCode = (String) element[pos++];
+        this.projectPriorityRating = (String) element[pos++];
+        this.prioritySequence = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.hostWorkOrderPriority = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.projectDesc = (String) element[pos++];
+        this.nextOperation = (String) element[pos++];
+        this.lastOperation = (String) element[pos++];
+        this.nextStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        pos++;
+        this.nextSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;
+        this.totalCount = ((Number) element[element.length - 1]).longValue();
     }
 
     public String getPartNumber () {
@@ -479,14 +438,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.woRoutingTemplateRev = woRoutingTemplateRev;
     }
 
-    public long getRouteRev () {
-        return routeRev;
-    }
-
-    public void setRouteRev ( long routeRev ) {
-        this.routeRev = routeRev;
-    }
-
     public String getWhoModifiedRouting () {
         return whoModifiedRouting;
     }
@@ -525,22 +476,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setRepairNumber ( String repairNumber ) {
         this.repairNumber = repairNumber;
-    }
-
-    public String getHostOrganization () {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization ( String hostOrganization ) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public String getBusinessUnit () {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit ( String businessUnit ) {
-        this.businessUnit = businessUnit;
     }
 
     public String getRouteType () {
@@ -766,22 +701,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     public void setPlanningGroup(String planningGroup) {
         this.planningGroup = planningGroup;
     }
-    
-    public Long getPlanNumber() {
-        return (planNumber != null ? planNumber : 0L);
-    }
-
-    public void setPlanNumber(Long planNumber) {
-        this.planNumber = (planNumber != null ? planNumber : 0L);
-    }
-
-    public Long getPlanRevision() {
-        return (planRevision != null ? planRevision : 0L);
-    }
-
-    public void setPlanRevision(Long planRevision) {
-        this.planRevision = (planRevision != null ? planRevision : 0L);
-    }
 
     public String getAlternate() {
         return alternate;
@@ -822,16 +741,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
     }
-
-    public long getChangeEventNum() {
-        return changeEventNum;
-    }
-
-    public void setChangeEventNum(long changeEventNum) {
-        this.changeEventNum = changeEventNum;
-    }
-
-
 
     public Long getHoldStepOrder() {
         return holdStepOrder;
@@ -937,30 +846,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.nextSubStepOrder = nextSubStepOrder;
     }
 
-    public Long getStepOrderPlanNumber() {
-        return stepOrderPlanNumber;
-    }
-
-    public void setStepOrderPlanNumber(Long stepOrderPlanNumber) {
-        this.stepOrderPlanNumber = stepOrderPlanNumber;
-    }
-
-    public Long getStepOrderPlanRevision() {
-        return stepOrderPlanRevision;
-    }
-
-    public void setStepOrderPlanRevision(Long stepOrderPlanRevision) {
-        this.stepOrderPlanRevision = stepOrderPlanRevision;
-    }
-
-    public boolean isDataCapture() {
-        return dataCapture;
-    }
-
-    public void setDataCapture(boolean dataCapture) {
-        this.dataCapture = dataCapture;
-    }
-
     public Long getChangeCommentsMtsn() {
         return changeCommentsMtsn;
     }
@@ -977,43 +862,11 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.attachGrpChangeComments = attachGrpChangeComments;
     }
 
-    public String getNextWorkCenter() {
-        return nextWorkCenter;
-    }
-
-    public void setNextWorkCenter(String nextWorkCenter) {
-        this.nextWorkCenter = nextWorkCenter;
-    }
-
-    public String getEnableCustomDataCapture() {
-        return enableCustomDataCapture;
-    }
-
-    public void setEnableCustomDataCapture(String enableCustomDataCapture) {
-        this.enableCustomDataCapture = enableCustomDataCapture;
-    }
-
-    public Date getDateAdded() {
-        return dateAdded;
-    }
-
-    public void setDateAdded(Date dateAdded) {
-        this.dateAdded = dateAdded;
-    }
-
     public Long getTotalCount() {
         return totalCount;
     }
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
-    }
-
-    public String getDynamicKey() {
-        return dynamicKey;
-    }
-
-    public void setDynamicKey(String dynamicKey) {
-        this.dynamicKey = dynamicKey;
     }
 }

@@ -461,7 +461,6 @@ public class ShopFloorService {
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
-        String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );
         if ( userInfo.getMasterBusinessUnit() != null ) {
@@ -475,18 +474,16 @@ public class ShopFloorService {
 
         if (req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
             // Use unified paginated method that supports both dashboard and regular queries
-            // Work order data is now fetched directly from query results (no separate workOrderDTOList needed)
-            this.updateRouteOperationForPagination(req, response, qOptions, customer);
+            this.updateRouteOperationForPagination(req, qOptions, response);
         } else {
-            Pair<Long, List<SFEWorkOrderDTO>> result = shopFloorDAO.getSfeWorkOrderPaginationList(userInfo.getLoginId(),
-                    buList, customer, qOptions, req.getrStatus(), req.getLoadOptions(), req.getExportingData());
-            response.setList(result.getRight());
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getSfeWorkOrderPaginationList(req, qOptions, buList,
+                    userInfo.getLoginId(), userInfo.getRestrictCustomer());
+            response.setList(result);
             response.setWorkOrderBatchs(new ArrayList<>());
         }
 
         if (!response.getList().isEmpty()) {
-            List<String> workOrderList = response.getList().stream().map(SFEWorkOrderDTO::getWorkOrder)
-                    .distinct().collect(Collectors.toList());
+            List<String> workOrderList = response.getList().stream().map(SFEWorkOrderDTO::getWorkOrder).distinct().toList();
             response.setSfeMaterialAllocationList(tcmInventoryDAO.getSfeMaterialAllocationList(workOrderList, userInfo.getBusinessUnit(), buList));
         }
         if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
@@ -494,20 +491,6 @@ public class ShopFloorService {
             response.setTotalCount(total);
         }
         return response;
-    }
-
-    private List<WorkOrderOperationsResponseDTO> getFilteredSfeWorkOrderOperationForDashboardQuery(Set<Long> stepSnSet, List<WorkOrderOperationsResponseDTO> woOperationList) {
-        List<WorkOrderOperationsResponseDTO> filteredList = new ArrayList<>();
-        for (long stepSn: stepSnSet) {
-            WorkOrderOperationsResponseDTO workOrderOperationsResponseDTO = woOperationList.stream()
-                    .filter(item -> item.getStepSn() == stepSn)
-                    .findFirst()
-                    .orElse(null);
-            if (!isNull(workOrderOperationsResponseDTO)) {
-                filteredList.add(workOrderOperationsResponseDTO);
-            }
-        }
-        return filteredList;
     }
 
     public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(BatchInformationForWorkOrdersRequestDTO req) {
@@ -560,63 +543,54 @@ public class ShopFloorService {
         return response;
     }
 
-    private void updateRouteOperationForPagination(QueryRequestDTO req, SFEWorkOrderListResponseDTO response,
-                                                    QueryOptionsDTO qOptions, String customer) throws SQLException {
-        // Extract parameters from req
-        String showBatchOp = req.getShowGroupOp();
-        Map<String, String> loadOptions = req.getLoadOptions();
-        Boolean exportingData = req.getExportingData();
-        String rStatus = req.getrStatus();
-        boolean isFromDashboard = req.getIsFromDashboard();
-
-        List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
+    private void updateRouteOperationForPagination(QueryRequestDTO req, QueryOptionsDTO qOptions,
+                                                   SFEWorkOrderListResponseDTO response) throws SQLException {
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
-        HashSet<String> workOrderOperationList = new HashSet<>();
 
         // Register custom columns from client request before executing pagination query
         registerCustomDataColumns(req.getCustomDataFields());
 
-        // Use unified query string for both dashboard and regular queries
-        String workOrderQueryString = shopFloorDAO.getSfeWorkOrderListQuery(
-                rStatus, qOptions, customer, userInfo.getLoginId(), businessUnitList, req, "WO");
-        workOrderQueryString += " )"; // add the closing brace that lacs in the shopFloorDAO.getSfeWorkOrderListQuery()
+        // Use unified query CTE for both dashboard and regular queries
+        String workOrderCte = shopFloorDAO.getSfeWorkOrderListQuery(
+                qOptions, userInfo.getRestrictCustomer(), userInfo.getLoginId(), userInfo.getBusinessUnit(), req, "WO");
+        workOrderCte += " )"; // add the lacking closing brace
 
         List<Object[]> queryResult = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                workOrderQueryString, userInfo.getBusinessUnit(), businessUnitList, showBatchOp,
-                qOptions, loadOptions, exportingData, userInfo.getLoginId(), customer, rStatus);
+                workOrderCte, businessUnitList, req, qOptions, userInfo.getLoginId(), userInfo.getRestrictCustomer());
 
         List<SFEWorkOrderDTO> operationList = convertOperationListRawQueryResult(queryResult);
 
-        // Fetch ALL custom data for all operations in a single batch query
-        Map<String, List<SnCustomDataSummary>> customDataByDynamicKey = fetchCustomDataInBatch(operationList);
-
         // Build work order batch records with group information
-        woBatchRecords.addAll(buildWorkOrderBatchRecords(operationList, newResponse, workOrderOperationList));
-        response.setWorkOrderBatchs(woBatchRecords);
+        response.setWorkOrderBatchs(buildWorkOrderBatchRecords(operationList));
 
+        // Build map to check if operation steps have any data segments under specific instructions
+        HashSet<String> workOrderOperationList = operationList.stream()
+                .map(op -> op.getWorkOrder() + "@" + op.getOperationCode())
+                .collect(Collectors.toCollection(HashSet::new));
         Map<String, Boolean> workOrderOperationMap = new HashMap<>();
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
-        //Get custom elements
-        for(SFEWorkOrderDTO row : newResponse) {
-            // Use enableCustomDataCapture from main query (position 128) to avoid N+1 query problem
+
+        // Fetch all custom data for all operations in a single batch query
+        Map<String, List<SnCustomDataSummary>> customDataByDynamicKey = fetchCustomDataInBatch(operationList);
+
+        // Populate custom data
+        for(SFEWorkOrderDTO row : operationList) {
             String workOrderOp = row.getWorkOrder() + "@" + row.getOperationCode();
-            row.setDataCapture("T".equals(row.getEnableCustomDataCapture())
-                    || (workOrderOperationMap.getOrDefault(workOrderOp, false)));
+            // The dataCapture property is already being set using G_UI_CUSTOM_RECORDS.ENABLE_CUSTOM_DATA_CAPTURE from the main query (position 68).
+            if (Boolean.TRUE.equals(workOrderOperationMap.get(workOrderOp))) {
+                row.setDataCapture("T");
+            }
 
             // Populate custom data segments from normalized custom data and calculate time duration fields
             List<SnCustomDataSummary> customDataRows = customDataByDynamicKey.get(row.getDynamicKey());
             Map<String, OperationCustomElement> customDataSegmentsResponse = populateCustomDataSegments(customDataRows, customDataFields);
             calculateTimeDurationFields(customDataSegmentsResponse, customDataFields);
 
-            //Set data of custom elements for each row
             row.setCustomDataSegments(customDataSegmentsResponse);
         }
-        //set columns of custom elements
         response.setCustomDataFields(customDataFields);
-        //Done, send the result
-        response.setList( newResponse );
+        response.setList(operationList);
     }
 
     private List<SFEWorkOrderDTO> convertOperationListRawQueryResult(List<Object[]> queryResult) {
@@ -625,6 +599,86 @@ public class ShopFloorService {
             operationList.add(new SFEWorkOrderDTO(element));
         }
         return operationList;
+    }
+
+    /**
+     * Registers custom data columns with DynamicColumnManager for filtering and sorting.
+     * Client sends customDataFields from previous response, which allows query to use them for sorting/filtering.
+     * Excludes calculated fields (elapsedTime, remainingTime) as they don't have database columns.
+     *
+     * @param customDataFields Map of custom data field definitions from client request
+     */
+    private void registerCustomDataColumns(Map<String, CustomDataFieldDTO> customDataFields) {
+        if (customDataFields != null && !customDataFields.isEmpty()) {
+            for (Map.Entry<String, CustomDataFieldDTO> entry : customDataFields.entrySet()) {
+                CustomDataFieldDTO customField = entry.getValue();
+                String elementId = customField.getElementId();
+
+                // Skip calculated fields - they don't need DynamicColumnManager registration
+                if ("elapsedTime".equals(elementId) || "remainingTime".equals(elementId)) {
+                    continue;
+                }
+
+                if (!isNullorEmpty(elementId)) {
+                    String tableAlias = "scds_" + elementId;
+                    DynamicColumnManager.addDynamicColumn(elementId,
+                            Map.of("dbName", tableAlias,
+                                    "columnName1", "ELEMENT_VALUE",
+                                    "aliasName1", "cd_" + elementId,
+                                    "dataType", customField.getDataType()));
+                }
+            }
+        }
+    }
+
+    /**
+     * Builds work order batch records with associated group information.
+     * Creates a hierarchical structure of work orders with their operation batches and serial numbers.
+     *
+     * @param operationList List of operations to process (already unique)
+     * @return List of work order batch records with complete hierarchy
+     */
+    private List<WorkOrderOperationStepBatchDTO> buildWorkOrderBatchRecords(
+            List<SFEWorkOrderDTO> operationList) {
+    Map<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new HashMap<>();
+
+        // TODO: Perform a single batch query instead of multiple queries in the loop
+        for(SFEWorkOrderDTO operationData : operationList) {
+            Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
+            WorkOrderOperationStepBatchDTO woBatchDto = woBatchMap.getOrDefault(key, new WorkOrderOperationStepBatchDTO());
+            woBatchDto.setWorkOrder(operationData.getWorkOrder());
+            woBatchDto.setBusinessUnit(operationData.getBusinessUnit());
+            List<OperationStepBatchDTO> operationBatches = Optional.ofNullable(woBatchDto.getBatchesUnderWo()).orElse(new ArrayList<>());
+
+            List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
+            operationData.setAssociatedToGroup(!groupInfo.isEmpty());
+
+            if(!groupInfo.isEmpty()) {
+                for(SfeWorkOrderGroups group : groupInfo) {
+                    OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
+                    BeanUtils.copyProperties(group, groupDto);
+                    BeanUtils.copyProperties(operationData, groupDto);
+                    BeanUtils.copyProperties(operationData, groupDto);
+                    groupDto.setgOperationPk(operationData.getGOperationPk());
+                    if(group.getBatchNumber() != null) {
+                        SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
+                        if(opBatchRecord != null)  {
+                            groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
+                            String[] propertiesToSkip = {"quantity"};
+                            BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
+                            groupDto.setBatchRevision(opBatchRecord.getRevision());
+                            List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
+                            groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
+                        }
+                    }
+                    operationBatches.add(groupDto);
+                }
+            }
+            woBatchDto.setBatchesUnderWo(operationBatches);
+            woBatchMap.put(key, woBatchDto);
+        }
+
+        return new ArrayList<>(woBatchMap.values());
     }
 
     /**
@@ -792,119 +846,6 @@ public class ShopFloorService {
             remainingTimeField.setDataType("number");
             customDataFields.put("remainingTime", remainingTimeField);
         }
-    }
-
-    /**
-     * Registers custom data columns with DynamicColumnManager for filtering and sorting.
-     * Client sends customDataFields from previous response, which allows query to use them for sorting/filtering.
-     * Excludes calculated fields (elapsedTime, remainingTime) as they don't have database columns.
-     *
-     * @param customDataFields Map of custom data field definitions from client request
-     */
-    private void registerCustomDataColumns(Map<String, CustomDataFieldDTO> customDataFields) {
-        if (customDataFields != null && !customDataFields.isEmpty()) {
-            for (Map.Entry<String, CustomDataFieldDTO> entry : customDataFields.entrySet()) {
-                CustomDataFieldDTO customField = entry.getValue();
-                String elementId = customField.getElementId();
-
-                // Skip calculated fields - they don't need DynamicColumnManager registration
-                if ("elapsedTime".equals(elementId) || "remainingTime".equals(elementId)) {
-                    continue;
-                }
-
-                if (!isNullorEmpty(elementId)) {
-                    String tableAlias = "scds_" + elementId;
-                    DynamicColumnManager.addDynamicColumn(elementId,
-                        Map.of("dbName", tableAlias,
-                               "columnName1", "ELEMENT_VALUE",
-                               "aliasName1", "cd_" + elementId,
-                                "dataType", customField.getDataType()));
-                }
-            }
-        }
-    }
-
-    /**
-     * Builds work order batch records with associated group information.
-     * Creates a hierarchical structure of work orders with their operation batches and serial numbers.
-     *
-     * @param operationList List of operations to process (already unique)
-     * @param newResponse List to populate with processed operation DTOs (updated in place)
-     * @param workOrderOperationList Set to collect work order + operation identifiers (updated in place)
-     * @return List of work order batch records with complete hierarchy
-     * @throws SQLException if database access fails
-     */
-    private List<WorkOrderOperationStepBatchDTO> buildWorkOrderBatchRecords(
-            List<SFEWorkOrderDTO> operationList,
-            List<SFEWorkOrderDTO> newResponse,
-            HashSet<String> workOrderOperationList) throws SQLException {
-
-        // Initialize woBatchMap for tracking work order batches
-        Map<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new HashMap<>();
-        for(SFEWorkOrderDTO operationData : operationList) {
-            Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
-            if (!woBatchMap.containsKey(key)) {
-                WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
-                woBatchDto.setWorkOrder(operationData.getWorkOrder());
-                woBatchDto.setBusinessUnit(operationData.getBusinessUnit());
-                woBatchDto.setBatchesUnderWo(new ArrayList<>());
-                woBatchMap.put(key, woBatchDto);
-            }
-        }
-
-        // Process each operation (operations are already unique from pagination query)
-        for(SFEWorkOrderDTO operationData : operationList) {
-            Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
-            WorkOrderOperationStepBatchDTO woBatchDto = woBatchMap.getOrDefault(key, new WorkOrderOperationStepBatchDTO());
-            woBatchDto.setWorkOrder(operationData.getWorkOrder());
-            woBatchDto.setBusinessUnit(operationData.getBusinessUnit());
-            List<OperationStepBatchDTO> operationBatches = Optional.ofNullable(woBatchDto.getBatchesUnderWo()).orElse(new ArrayList<>());
-            workOrderOperationList.add(operationData.getWorkOrder()+ "@" + operationData.getOperationCode());
-            SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
-
-            Long totalAssignedQty = operationData.getTotalAssignedQty() == null ? 0L : operationData.getTotalAssignedQty();
-            BigDecimal availableQty = new BigDecimal(0);
-            if(operationData.getStepQty() != null) {
-                availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
-            }
-
-            operationData.setAvailableQuantity(availableQty);
-            List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
-            operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
-            BeanUtils.copyProperties(operationData, woListDto);
-            // Prevent Work Order Plan Number information from getting overridden by Step Order information
-            String[] ignoreProperties = {"planNumber", "planRevision"};
-            BeanUtils.copyProperties(operationData, woListDto, ignoreProperties);
-            woListDto.setStepOrderPlanNumber(operationData.getPlanNumber());
-            woListDto.setStepOrderPlanRevision(operationData.getPlanRevision());
-            newResponse.add(woListDto);
-
-            if(groupInfo != null && groupInfo.size() > 0)  {
-                for(SfeWorkOrderGroups group : groupInfo) {
-                    OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
-                    BeanUtils.copyProperties(group, groupDto);
-                    BeanUtils.copyProperties(operationData, groupDto);
-                    BeanUtils.copyProperties(operationData, groupDto);
-                    groupDto.setgOperationPk(operationData.getGOperationPk());
-                    if(group.getBatchNumber() != null) {
-                        SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
-                        if(opBatchRecord != null)  {
-                            groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
-                            String[] propertiesToSkip = {"quantity"};
-                            BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
-                            groupDto.setBatchRevision(opBatchRecord.getRevision());
-                            List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
-                            groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
-                        }
-                    }
-                    operationBatches.add(groupDto);
-                }
-            }
-            woBatchDto.setBatchesUnderWo(operationBatches);
-            woBatchMap.put(key, woBatchDto);
-        }
-
-        return woBatchMap.values().stream().collect(Collectors.toList());
     }
 
     public void getCustomDataSegments(List<SFEWorkOrderDTO> newResponse) throws Exception {
@@ -9586,24 +9527,6 @@ public class ShopFloorService {
             errorMessage += error.get("message") + "\n";
         }
         return errorMessage;
-    }
-
-    private String getDataTypeFromElementType(String elementType) {
-        switch (elementType) {
-            case "number":
-                return "number";
-            case "date":
-            case "datetime":
-                return "date";
-            case "input":
-            case "checkbox":
-            case "dropdown":
-            case "radiogroup":
-            case "textarea":
-            case "attachmentbarWithTextarea":
-            default:
-                return "string";
-        }
     }
 
     public ExternalClockData prepareClockoutExternalClockDataToSave(ExternalClockData extClockData, GBusinessUnit buObj, boolean fromCron) {

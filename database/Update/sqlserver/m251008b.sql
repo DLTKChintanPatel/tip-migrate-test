@@ -146,7 +146,7 @@ BEGIN
                 WHERE ucr.MODULE_NAME = 'SN'
                   AND ucr.MODULE_FK = oh.G_OPERATION_PK
                   AND ucr.MODULE_REV <= oh.REVISION
-                ORDER BY ucr.MODULE_REV DESC, ucr.VERSION_NUMBER DESC
+                ORDER BY ucr.MODULE_REV DESC, ucr.REVISION DESC
             ) ucr
             INNER JOIN G_UI_RECORDS_TO_ELEMENTS rte WITH (NOLOCK) ON rte.G_UI_CUSTOM_RECORDS_PK = ucr.G_UI_CUSTOM_RECORDS_PK
             INNER JOIN G_UI_ELEMENTS ue WITH (NOLOCK) ON ue.ELEMENT_ID = rte.G_UI_ELEMENTS_PK

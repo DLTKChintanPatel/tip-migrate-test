@@ -579,7 +579,6 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-
     public void updateEnumWithCustomFields(List<SelectDTO> selectDTOList) {
         for (SelectDTO entry: selectDTOList) {
             String[] dbProperties = entry.getDbField().split("\\.");

@@ -57,7 +57,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.containsSubstring;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static org.apache.commons.collections4.CollectionUtils.emptyIfNull;
 

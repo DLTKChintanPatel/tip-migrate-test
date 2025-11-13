@@ -118,20 +118,16 @@ public class WorkOrderOperationsResponseDTO {
     private Date roomTemperatureExpirationDate;
     private Long imMaterialAllocationPk;
     private String isStepReversedFromComplete;
-
     private BigDecimal totalRunHours;
     private Long mfgPercentageCmplt;
     private BigDecimal stepQty;
     private Long totalAssignedQty;
     private String nextWorkCenter;
 
-
     //non DB field
-
     private String dataCapture;
-    private Long totalCount;
-    private String compositeKey;
     private String batchNumber;
+    private String dynamicKey;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -204,20 +200,22 @@ public class WorkOrderOperationsResponseDTO {
         this.totalRunHours = (BigDecimal) element[63];
         this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
         this.stepQty = (BigDecimal) element[65];
+        this.totalAssignedQty = ( element[66] != null ) ? ((BigDecimal) element[66]).longValue() : 0L;
         this.nextWorkCenter = (String) element[67];
-    }
-
-    public WorkOrderOperationsResponseDTO(Object[] element, boolean isFromPaginationQuery) {
-        this(element);
-        if (isFromPaginationQuery) {
-            if (69 < element.length && !isNull(element[69])) {
-                this.compositeKey = (String) element[69];
-            }
-            // Extract BATCH_NUMBER from position 70
-            if (70 < element.length && !isNull(element[70])) {
-                this.batchNumber = (String) element[70];
-            }
-            this.totalCount = ((Number) element[element.length -1]).longValue();
+        if (68 < element.length) {
+            this.availableQuantity = element[68] != null ? (BigDecimal) element[68] : BigDecimal.ZERO;
+        }
+        if (69 < element.length) {
+            this.dataCapture = (String) element[69];
+        }
+        if (70 < element.length) {
+            this.batchNumber = (String) element[70];
+        }
+        if (71 < element.length && !isNull(element[71])) {
+            this.GWorkOrderPk = ((Number) element[71]).longValue();
+        }
+        if (72 < element.length) {
+            this.dynamicKey = (String) element[72];
         }
     }
 
@@ -894,22 +892,6 @@ public class WorkOrderOperationsResponseDTO {
         this.totalAssignedQty = totalAssignedQty;
     }
 
-    public Long getTotalCount() {
-        return totalCount;
-    }
-
-    public void setTotalCount(Long totalCount) {
-        this.totalCount = totalCount;
-    }
-
-    public String getCompositeKey() {
-        return compositeKey;
-    }
-
-    public void setCompositeKey(String compositeKey) {
-        this.compositeKey = compositeKey;
-    }
-
     public String getBatchNumber() {
         return batchNumber;
     }
@@ -918,6 +900,13 @@ public class WorkOrderOperationsResponseDTO {
         this.batchNumber = batchNumber;
     }
 
+    public String getDynamicKey() {
+        return dynamicKey;
+    }
+
+    public void setDynamicKey(String dynamicKey) {
+        this.dynamicKey = dynamicKey;
+    }
 
     @Override
     public String toString() {
