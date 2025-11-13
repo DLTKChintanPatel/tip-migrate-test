@@ -33,8 +33,7 @@ type currentMetaType = {
         RouterModule,
         FormsModule,
         TipDownloadFileComponent,
-        WorkOrderFindFormComponent,
-        GridComponent
+        WorkOrderFindFormComponent
     ],    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {

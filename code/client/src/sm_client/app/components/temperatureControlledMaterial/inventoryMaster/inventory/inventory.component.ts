@@ -70,7 +70,9 @@ interface TcmInventoryExtenedType extends TcmInventory {
         DxHtmlEditorModule,
         FormsModule,
         PoNumberFindFormComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        AssetNumberFindFormComponent,
+        ReceiverFindFormComponent
     ],    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
