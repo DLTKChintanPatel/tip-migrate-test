@@ -18,12 +18,5 @@ public class DynamicColumnManager {
     public static Set<String> getDynamicColumnNames() {
         return dynamicColumns.keySet();
     }
-
-    /**
-     * Clears all dynamic columns
-     */
-    public static void clear() {
-        dynamicColumns.clear();
-    }
 }
 

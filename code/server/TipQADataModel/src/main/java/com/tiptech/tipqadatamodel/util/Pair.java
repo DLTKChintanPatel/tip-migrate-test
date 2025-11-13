@@ -27,10 +27,9 @@ public class Pair<L, R> {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Pair<?, ?>)) return false;
-        Pair<?, ?> pair = (Pair<?, ?>) o;
-        return Objects.equals(left, pair.left) &&
-                Objects.equals(right, pair.right);
+        if (!(o instanceof Pair<?, ?> other)) return false;
+        return Objects.equals(left, other.left) &&
+                Objects.equals(right, other.right);
     }
 
     @Override

@@ -145,7 +145,7 @@ BEGIN
             WHERE ucr.MODULE_NAME = 'SN'
               AND ucr.MODULE_FK = oh.G_OPERATION_PK
               AND ucr.MODULE_REV <= oh.REVISION
-            ORDER BY ucr.MODULE_REV DESC, ucr.VERSION_NUMBER DESC
+            ORDER BY ucr.MODULE_REV DESC, ucr.REVISION DESC
             FETCH FIRST 1 ROWS ONLY
           ) ucr ON 1=1
           INNER JOIN G_UI_RECORDS_TO_ELEMENTS rte ON rte.G_UI_CUSTOM_RECORDS_PK = ucr.G_UI_CUSTOM_RECORDS_PK

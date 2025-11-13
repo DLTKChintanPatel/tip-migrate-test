@@ -83,9 +83,6 @@ public class SFETraceableItemDTO {
 
     private String projectDesc;
     private String nextWorkCenter;
-
-    private long GWorkOrderPk;
-
     private String dynamicKey;
 
     public SFETraceableItemDTO () {
@@ -545,14 +542,6 @@ public class SFETraceableItemDTO {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
-    }
-
-    public long getGWorkOrderPk() {
-        return GWorkOrderPk;
-    }
-
-    public void setGWorkOrderPk(long GWorkOrderPk) {
-        this.GWorkOrderPk = GWorkOrderPk;
     }
 
     public String getDynamicKey() {
