@@ -49,22 +49,27 @@ export class TmTrainingMethodQuery extends BaseComponentController {
     }
 
     queryData() {
-        let params: TrainingMethodListRequestDTO = {
-            trainingMethod: this.domain.queryData.trainingMethod,
-            trainingMethodDesc: this.domain.queryData.trainingMethodDesc,
-            businessUnit: this.userData.businessUnit
-        };
 
-        this.tmTrainingMethodQueryService.getTmTrainingMethodList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+        let params = {
+            "trainingMethod":     this.domain.queryData.trainingMethod,
+            "trainingMethodDesc": this.domain.queryData.trainingMethodDesc,
+            "rStatus":            this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit,
+            "queryLbu":           this.domain.queryData.usingChildren
+        };
+        this.tmTrainingMethodQueryService.getTmTrainingMethodList( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                   this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.tmTrainingMethodList || [];
-                    this.domain.currentRecordIndex = 0;
+                   
+                    this.domain.setOriginalGridData(data.trainingMethodList);
+                    this.domain.setCurrentGridResults(data.trainingMethodList);
+                    this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+
                 }
-            });
+            } );
     }
 }

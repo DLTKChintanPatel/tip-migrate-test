@@ -1467,5 +1467,9 @@ export const CodeMaintenanceRoute: Routes = [{
             path: 'tmroomsetup',
             loadChildren: () => import('./tmRoomSetup/tmRoomSetup.route').then(m => m.TmRoomSetupRoutes)
         },
+        {
+            path: 'tmtrainingtype',
+            loadChildren: () => import('./tmTrainingType/tmTrainingType.route').then(m => m.TmTrainingTypeRoutes)
+        },
     ]
 }];
