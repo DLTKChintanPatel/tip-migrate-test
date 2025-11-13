@@ -44,10 +44,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmPartGroup953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/partgroup", "PART_GROUP");
         let additionalTab = {
             "name":   "clauseIdRelation",
-            "url":    "app.codemaintenance.partgroup.partgroupclausecoderelation",
+            "url":    "/app/codemaintenance/partgroup/partgroupclausecoderelation",
             "title":  "CLAUSE_ID_RELATION"
         };
         this.tabInfoList.push(additionalTab);

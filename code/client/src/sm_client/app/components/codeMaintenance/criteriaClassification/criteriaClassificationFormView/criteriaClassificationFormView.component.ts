@@ -1,6 +1,6 @@
 'use strict';
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
@@ -9,11 +9,13 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import {  GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import * as lodash from 'lodash'
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-classification-form-view',
@@ -21,7 +23,10 @@ import * as lodash from 'lodash'
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxCheckBoxModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 

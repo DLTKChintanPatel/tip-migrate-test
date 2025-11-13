@@ -1,10 +1,7 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {FindingCodeDomain} from './findingCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -136,7 +133,7 @@ export class FindingCodeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
-        this.router.navigate(['/app/codemaintenance/findingcode/findingcodeformview']);
+        this.navigate(['/app/codemaintenance/findingcode/findingcodeformview']);
     }
 
     cancelChanges() {

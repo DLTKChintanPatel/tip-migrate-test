@@ -44,7 +44,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.causecode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/causecode")) {
             this.domain.clear();
         }
     }
