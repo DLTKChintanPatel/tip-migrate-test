@@ -3571,7 +3571,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" :serialNumber \n ");
     }
     
-    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, long routeNumber, List<String> businessUnits) {
+    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String routingRevision, long routeNumber, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT  ");
@@ -3602,8 +3602,8 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
         
-        if (Strings.isNotBlank(mrpRouteRev)) {
-            sb.append("      AND G_MANUFACTURING_PLAN.ROUTING_REVISION = :mrpRouteRev \n");
+        if (Strings.isNotBlank(routingRevision)) {
+            sb.append("      AND G_MANUFACTURING_PLAN.ROUTING_REVISION = :routingRevision \n");
         } else {
             sb.append("        AND G_MANUFACTURING_PLAN.ROUTING_REVISION IS NULL ");
         }
@@ -3635,8 +3635,8 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("alternate", alternate);
         }
 
-        if (Strings.isNotBlank(mrpRouteRev)) {
-            query.setParameter("mrpRouteRev", mrpRouteRev);
+        if (Strings.isNotBlank(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
         
         if(routeNumber > 0) {
