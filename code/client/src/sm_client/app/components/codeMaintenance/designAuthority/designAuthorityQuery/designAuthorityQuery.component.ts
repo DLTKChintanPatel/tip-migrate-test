@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'design-authority-query',
@@ -19,7 +21,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
@@ -43,10 +47,6 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
  
     ngOnDestroy(): void {
@@ -54,8 +54,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             designAuthority: null,
             description: null,
             usingChildren: false,
@@ -64,17 +63,15 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "designAuthority": this.domain.userData.designAuthority,
-            "description":     this.domain.userData.description,
+            "designAuthority": this.domain.queryData.designAuthority,
+            "description":     this.domain.queryData.description,
             "rStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -86,4 +83,4 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
                 }
             } );
     }
-}// Missing CommonModule export
+}

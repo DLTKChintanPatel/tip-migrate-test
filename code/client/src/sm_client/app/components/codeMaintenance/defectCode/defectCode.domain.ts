@@ -18,14 +18,9 @@ export type DefectCodeDomainEventTypes =
 @Injectable({
   providedIn: 'root',
 })
-
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
     active : boolean;
     queryData: {
-        usingChildren : boolean;
-        [key: string]: any;
-    }
-    userData: {
         usingChildren : boolean;
         [key: string]: any;
     }
@@ -53,9 +48,6 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
         });
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-        };
-        this.userData = {
             usingChildren: false,
         };
         this.recordEdited = false;

@@ -1,6 +1,6 @@
 'use strict';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,8 +10,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-classification-query',
@@ -19,8 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         DxCheckBoxModule,
-        FormsModule
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
@@ -46,28 +49,25 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.userData = {
+        this.domain.queryData = {
             "active":        true,
             "usingChildren": false
         };
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "classification":       this.domain.userData.classification,
-            "description":          this.domain.userData.description,
-            "classCriticalityCode": this.domain.userData.classCriticalityCode,
-            "rStatus":              this.domain.userData.active == true ? "A" : "I",
+            "classification":       this.domain.queryData.classification,
+            "description":          this.domain.queryData.description,
+            "classCriticalityCode": this.domain.queryData.classCriticalityCode,
+            "rStatus":              this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "queryLbu":             this.domain.queryData.usingChildren
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'criteriaClassificationList: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.classCodeList != null) {
@@ -78,7 +78,7 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.criteriaclassification.criteriaclassificationlist')]);
+                    this.navToList();
                 }
             } );
     }

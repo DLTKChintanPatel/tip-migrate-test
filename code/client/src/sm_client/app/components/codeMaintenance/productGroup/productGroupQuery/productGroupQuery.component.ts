@@ -1,6 +1,6 @@
 'use strict';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,9 +9,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'product-group-query',
 	templateUrl: './productGroupQuery.html',
@@ -19,12 +21,12 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {
-
     productGroupQueryService:  PoductGroupQueryService;
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,10 +37,6 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        } );
     }
 
     ngOnInit(): void {
@@ -50,24 +48,21 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.domain.active = true;
-        this.domain.userData.usingChildren = false;
+        this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "productGroup":     this.domain.userData.productGroup,
-            "productGroupDesc": this.domain.userData.productGroupDesc,
+            "productGroup":     this.domain.queryData.productGroup,
+            "productGroupDesc": this.domain.queryData.productGroupDesc,
             "rstatus":          this.domain.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.productGroupQueryService.getProductGroupList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productGroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

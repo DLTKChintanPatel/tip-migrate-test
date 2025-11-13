@@ -17,7 +17,6 @@ export type CountryCodeDomainEventTypes =
     providedIn: 'root',
 })
 export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
-
     currentRecordIndex: number;
     gridDataResults: (GDefectLocation) [];
     recordEdited: boolean;
@@ -26,10 +25,6 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     newRecord: boolean;
     saveDataDisable: boolean;
     queryData: {
-        usingChildren : boolean;
-        [key: string]: any;
-    };
-    userData: {
         usingChildren : boolean;
         [key: string]: any;
     };
@@ -55,9 +50,6 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren : false
-        };
-        this.userData = {
             usingChildren : false
         };
         this.recordEdited = false;

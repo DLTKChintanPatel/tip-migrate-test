@@ -1,19 +1,18 @@
-import { Router } from '@angular/router';
 'use strict';
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ProductSubgroupDomain } from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+
 export class ProductSubgroupCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: ProductSubgroupDomain;
+
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
         super(name, angularDataService, navigationService, productSubgroupDomain, tipSharedService, router);
-        // Removed UI-Router reference - replaced with NavigationService
         this.domain = productSubgroupDomain;
     }
 
@@ -23,15 +22,15 @@ export class ProductSubgroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgrouplist']);
+        this.navigate(['/app/codemaintenance/productsubgroup/productsubgrouplist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgroupquery']);
+        this.navigate(['/app/codemaintenance/productsubgroup/productsubgroupquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/productsubgroup/productsubgroupformview']);
+        this.navigate(['/app/codemaintenance/productsubgroup/productsubgroupformview']);
     }
 
 }
