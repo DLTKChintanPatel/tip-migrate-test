@@ -2178,49 +2178,11 @@ export const routes: Routes = [
       },
       {
         path: 'locationtofactoryrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.component').then(m => m.LocationToFactoryRelationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'locationtofactoryrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'locationtofactoryrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationQuery/locationToFactoryRelationQuery.component').then(m => m.LocationToFactoryRelationQueryComponent)
-          },
-          {
-            path: 'locationtofactoryrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationList/locationToFactoryRelationList.component').then(m => m.LocationToFactoryRelationListComponent)
-          },
-          {
-            path: 'locationtofactoryrelationresult',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationResult/locationToFactoryRelationResult.component').then(m => m.LocationToFactoryRelationResultComponent)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.routes').then(m => m.LocationToFactoryRelationRoutes)
       },
       {
         path: 'locationtoworkcenterrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.component').then(m => m.LocationToWorkCenterRelationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'locationtoworkcenterrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'locationtoworkcenterrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationQuery/locationToWorkCenterRelationQuery.component').then(m => m.LocationToWorkCenterRelationQueryComponent)
-          },
-          {
-            path: 'locationtoworkcenterrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationList/locationToWorkCenterRelationList.component').then(m => m.LocationToWorkCenterRelationListComponent)
-          },
-          {
-            path: 'locationtoworkcenterrelationresult',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationResult/locationToWorkCenterRelationResult.component').then(m => m.LocationToWorkCenterRelationResultComponent)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.routes').then(m => m.LocationToWorkCenterRelationRoutes)
       },
       {
         path: 'processtodefectrelation',
@@ -2228,49 +2190,11 @@ export const routes: Routes = [
       },
       {
         path: 'programtoprojectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.component').then(m => m.ProgramToProjectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'programtoprojectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'programtoprojectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationQuery/programToProjectRelationQuery.component').then(m => m.ProgramToProjectRelationQuery)
-          },
-          {
-            path: 'programtoprojectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationList/programToProjectRelationList.component').then(m => m.ProgramToProjectRelationList)
-          },
-          {
-            path: 'programtoprojectrelationprojectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationProjectCode/programToProjectRelationProjectCode.component').then(m => m.ProgramToProjectRelationProjectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.routes').then(m => m.ProgramToProjectRelationRoutes)
       },
       {
         path: 'projecttoprogramrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.component').then(m => m.ProjectToProgramRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'projecttoprogramrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'projecttoprogramrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationQuery/projectToProgramRelationQuery.component').then(m => m.ProjectToProgramRelationQuery)
-          },
-          {
-            path: 'projecttoprogramrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationList/projectToProgramRelationList.component').then(m => m.ProjectToProgramRelationList)
-          },
-          {
-            path: 'projecttoprogramrelationprogramcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationProgramCode/projectToProgramRelationProgramCode.component').then(m => m.ProjectToProgramRelationProgramCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.routes').then(m => m.ProjectToProgramRelationRoutes)
       },
       {
         path: 'operationcommonrelation',
@@ -2305,49 +2229,7 @@ export const routes: Routes = [
       },
       {
         path: 'programtoplanapprovalrelation',
-        loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelation.component').then(m => m.ProgramToPlanApprovalRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'programtoplanapprovalrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'programtoplanapprovalrelationquery',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationQuery/programToPlanApprovalRelationQuery.component').then(m => m.ProgramToPlanApprovalRelationQuery)
-          },
-          {
-            path: 'programtoplanapprovalrelationlist',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationList/programToPlanApprovalRelationList.component').then(m => m.ProgramToPlanApprovalRelationList)
-          },
-          {
-            path: 'programtoplanapprovalrelationformview',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationFormView/programToPlanApprovalRelationFormView.component').then(m => m.ProgramToPlanApprovalRelationFormView)
-          }
-        ]
-      },
-      {
-        path: 'projecttoplanapprovalrelation',
-        loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'projecttoplanapprovalrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'projecttoplanapprovalrelationquery',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationQuery/projectToPlanApprovalRelationQuery.component').then(m => m.ProjectToPlanApprovalRelationQuery)
-          },
-          {
-            path: 'projecttoplanapprovalrelationlist',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationList/projectToPlanApprovalRelationList.component').then(m => m.ProjectToPlanApprovalRelationList)
-          },
-          {
-            path: 'projecttoplanapprovalrelationformview',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationFormView/projectToPlanApprovalRelationFormView.component').then(m => m.ProjectToPlanApprovalRelationFormView)
-          }
-        ]
+        loadChildren: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelation.routes').then(m => m.ProgramToPlanApprovalRelationRoutes)
       },
       {
         path: 'receivinginspection',
