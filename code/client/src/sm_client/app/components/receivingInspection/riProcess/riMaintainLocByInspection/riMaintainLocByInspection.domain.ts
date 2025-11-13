@@ -33,18 +33,6 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         warehouse: string,
         factoryCode: string
     };
-    userData: {
-        receiverNum: string,
-        partNumber: string,
-        dateRecFrom: Date,
-        dateRecTo : Date,
-        supplier: string,
-        siteCode: string,
-        poNumber: string,
-        location: string,
-        warehouse: string,
-        factoryCode: string
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -58,7 +46,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
 
         this.buIndependent = true;
         this.menuAccessKey = 'RIfrmLocationField2';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.rimaintainlocbyinspection", "BY_INSPECTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rimaintainlocbyinspection", "BY_INSPECTION");
         this.clear();
     }
 
@@ -72,18 +60,6 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
 
     clear () {
         this.queryData = {
-            receiverNum: "",
-            partNumber: "",
-            dateRecFrom: null,
-            dateRecTo : null,
-            supplier: "",
-            siteCode: "",
-            poNumber: "",
-            location: "",
-            warehouse: "",
-            factoryCode: ""
-        };
-        this.userData = {
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
