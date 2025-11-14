@@ -881,6 +881,53 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
 
+   
+    public String getReceiverNumByRisn(Integer risn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<String> criteria = builder.createQuery(String.class);
+            Root<RiRecord> root = criteria.from(RiRecord.class);
+
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.equal(root.get("risn"), risn));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+            criteria.select(root.get("receiverNum")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            return session.createQuery(criteria).getSingleResult();
+        } finally {
+            session.close();
+        }
+    }
+
+   
+    public Map<String, Object> getInspectionTypeInfo(Integer risn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        try {
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<Object[]> criteria = builder.createQuery(Object[].class);
+            Root<RiRecord> root = criteria.from(RiRecord.class);
+
+            final List<Predicate> predicates = new ArrayList<>(2);
+            predicates.add(builder.equal(root.get("risn"), risn));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+            criteria.multiselect(root.get("inspOrigin"), root.get("srcsn"))
+                    .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+            Object[] result = session.createQuery(criteria).getSingleResult();
+
+            Map<String, Object> info = new HashMap<>();
+            info.put("inspOrigin", result[0]);  // 'R' or 'S'
+            info.put("srcsn", result[1]);       // Long (can be null for Regular inspections)
+
+            return info;
+        } finally {
+            session.close();
+        }
+    }
+
     @Transactional
     public List<PoClauseDetailDTO> getPoClauseDetailList(List<String> businessUnitList, PoClauseDetailRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
