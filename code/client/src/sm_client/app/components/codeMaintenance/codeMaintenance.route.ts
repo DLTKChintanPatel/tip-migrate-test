@@ -232,29 +232,6 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./customerMaster/customerMaster.routes').then(m => m.CustomerMasterRoutes)
         },
         {
-            path: 'datasegment',
-            loadComponent: () => import('./dataSegment/dataSegment.component').then(m => m.DataSegment),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'datasegmentquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'datasegmentquery',
-                    loadComponent: () => import('./dataSegment/dataSegmentQuery/dataSegmentQuery.component').then(m => m.DataSegmentQuery)
-                },
-                {
-                    path: 'datasegmentlist',
-                    loadComponent: () => import('./dataSegment/dataSegmentList/dataSegmentList.component').then(m => m.DataSegmentList)
-                },
-                {
-                    path: 'datasegmentdetail',
-                    loadComponent: () => import('./dataSegment/dataSegmentDetail/dataSegmentDetail.component').then(m => m.DataSegmentDetail)
-                }
-            ]
-        },
-        {
             path: 'defectlocation',
             loadChildren: () => import('./defectLocation/defectLocation.routes').then(m => m.DefectLocationRoutes)
         },
@@ -281,53 +258,6 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'inspectionlevel',
             loadChildren: () => import('./inspectionLevel/inspectionLevel.route').then(m => m.InspectionLevelRoute)
-        },
-        {
-            path: 'itemmaster',
-            loadComponent: () => import('./itemMaster/itemMaster.component').then(m => m.ItemMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'itemmasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'itemmasterquery',
-                    loadComponent: () => import('./itemMaster/itemMasterQuery/itemMasterQuery.component').then(m => m.ItemMasterQuery)
-                },
-                {
-                    path: 'itemmasterlist',
-                    loadComponent: () => import('./itemMaster/itemMasterList/itemMasterList.component').then(m => m.ItemMasterList)
-                },
-                {
-                    path: 'itemmasterpartnumber',
-                    loadComponent: () => import('./itemMaster/itemMasterPartNumber/itemMasterPartNumber.component').then(m => m.ItemMasterPartNumber)
-                },
-                {
-                    path: 'itemmastercontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterControl/itemMasterControl.component').then(m => m.ItemMasterControl)
-                },
-                {
-                    path: 'itemmasteralternateparts',
-                    loadComponent: () => import('./itemMaster/itemMasterAlternateParts/itemMasterAlternateParts.component').then(m => m.ItemMasterAlternateParts)
-                },
-                {
-                    path: 'itemmasterintegration',
-                    loadComponent: () => import('./itemMaster/itemMasterIntegration/itemMasterIntegration.component').then(m => m.ItemMasterIntegration)
-                },
-                {
-                    path: 'itemmasteropportunitycount',
-                    loadComponent: () => import('./itemMaster/itemMasterOpportunityCount/itemMasterOpportunityCount.component').then(m => m.ItemMasterOpportunityCount)
-                },
-                {
-                    path: 'itemmasterrelatedsegments',
-                    loadComponent: () => import('./itemMaster/itemMasterRelatedSegments/itemMasterRelatedSegments.component').then(m => m.ItemMasterRelatedSegments)
-                },
-                {
-                    path: 'itemmastersncontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterSnControl/itemMasterSnControl.component').then(m => m.ItemMasterSnControl)
-                }
-            ]
         },
         {
             path: 'machinecode',

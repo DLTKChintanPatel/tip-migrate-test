@@ -7,15 +7,12 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterSnControlService} from "./itemMasterSnControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {
-    PartNumberFindFormComponent
-} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import * as lodash from 'lodash';
 import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
-import {
-    GetItemMasterQueryResponseObject
-} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { GetItemMasterQueryResponseObject } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'item-master-sn-control',
@@ -24,13 +21,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        PartNumberFindFormComponent
     ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
     itemMasterSnControlService: ItemMasterSnControlService;
-
     isDataModified: boolean;
     dataLoading: boolean;
     isScreenReadOnly: boolean;

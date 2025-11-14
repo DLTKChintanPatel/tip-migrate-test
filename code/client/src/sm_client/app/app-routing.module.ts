@@ -53,6 +53,10 @@ export const routes: Routes = [
         loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.component').then(m => m.DayOfWeek)
       },
       {
+        path: 'datasegment',
+        loadChildren: () => import('./components/codeMaintenance/dataSegment/dataSegment.routes').then(m => m.DataSegmentRoutes)
+      },
+      {
         path: 'nonconformance',
         loadChildren: () => import('./components/nonconformance/nonconformance.route').then(m => m.nonconformanceRoute)
       },
@@ -2515,6 +2519,10 @@ export const routes: Routes = [
       {
         path: 'ipskiplot',
         loadChildren: () => import('./components/ipInspectAdministration/ipSkipLot/ipSkipLot.route').then(m => m.ipSkipLotRoute)
+      },
+      {
+        path: 'itemmaster',
+        loadChildren: () => import('./components/codeMaintenance/itemMaster/itemmaster.routes').then(m => m.ItemMasterRoutes)
       },
       {
         path: 'ipmain',
