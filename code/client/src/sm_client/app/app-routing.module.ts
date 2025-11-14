@@ -1165,42 +1165,7 @@ export const routes: Routes = [
       },
       {
         path: 'operationcode',
-        loadComponent: () => import('./components/codeMaintenance/operationCode/operationCode.component').then(m => m.OperationCodeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'operationcodequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'operationcodequery',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeQuery/operationCodeQuery.component').then(m => m.OperationCodeQueryComponent)
-          },
-          {
-            path: 'operationcodelist',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeList/operationCodeList.component').then(m => m.OperationCodeListComponent)
-          },
-          {
-            path: 'operationcodedetails',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.component').then(m => m.OperationCodeDetailsComponent)
-          },
-          {
-            path: 'operationcustomdatacapture',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component').then(m => m.OperationCustomDataCaptureComponent)
-          },
-          {
-            path: 'operationcodeskilllevelrelation',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component').then(m => m.OperationCodeSkillLevelRelationComponent)
-          },
-          {
-            path: 'operationcodedefectrelation',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component').then(m => m.OperationCodeDefectRelationComponent)
-          },
-          {
-            path: 'operationcodeapprovals',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeApprovals/operationCodeApprovals.component').then(m => m.OperationCodeApprovalsComponent)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/operationCode/operationCode.routes').then(m => m.OperationCodeRoutes)
       },
       {
         path: 'gttype',
