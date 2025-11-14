@@ -10,6 +10,7 @@ import MessageDialogBoxService from "../../../../../messageDialogBox/messageDial
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ca-process-report-type-general',
@@ -17,8 +18,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;

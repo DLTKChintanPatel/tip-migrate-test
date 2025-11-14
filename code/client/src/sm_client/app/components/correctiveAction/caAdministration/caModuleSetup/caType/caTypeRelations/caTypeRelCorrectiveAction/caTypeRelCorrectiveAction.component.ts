@@ -19,6 +19,7 @@ import { CaCodeFindFormComponent } from 'src/sm_client/app/components/common/fin
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
 import { Router } from '@angular/router';
+import { CorrectiveActionCode } from 'src/sm_client/app/components/codeMaintenance/correctiveActionCode/correctiveActionCode.component';
 @Component({
 	selector: 'ca-type-rel-corrective-action',
 	templateUrl: './catypeRelCorrectiveAction.html',
@@ -26,7 +27,8 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+		CaCodeFindFormComponent
     ],    
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

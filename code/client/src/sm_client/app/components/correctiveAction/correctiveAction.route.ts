@@ -46,6 +46,10 @@ export const correctiveActionRoute: Routes = [
       {
         path: 'cataskplan',
         loadComponent: () => import('./caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
+      },
+      {
+        path: 'canotificationtemplate',
+        loadComponent: () => import('./caAdministration/caNotificationTemplate/caNotificationTemplate.component').then(m => m.CaNotificationTemplate)
       }
     ]
   }
