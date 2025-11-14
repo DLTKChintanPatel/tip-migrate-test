@@ -23,7 +23,6 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     originalGridData: (CaHumanFactorCategory) [];
     newRecord: boolean;
     queryData: CaHumanFactoryCategoryQuery;
-    userData: CaHumanFactoryCategoryQuery; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,7 +39,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.buIndependent = false;
        
         this.menuAccessKey = 'CAfrmCaHumanFactorCategory168';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cahumanfactorycategory", "HUMAN_FACTORY_CATEGORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cahumanfactorycategory", "HUMAN_FACTORY_CATEGORY");
         this.clear();
     }
 
@@ -54,11 +53,6 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     clear () {
         this.queryData = {
-            active: true,
-            humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
-        };
-        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",
@@ -166,11 +160,6 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
-        };
-        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",

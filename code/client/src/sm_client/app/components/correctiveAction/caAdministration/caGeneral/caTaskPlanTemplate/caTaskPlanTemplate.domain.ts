@@ -26,7 +26,6 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     originalGridData: (CaTaskPlanTemplateUpper) [];
     newRecord: boolean;
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
-    userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,7 +40,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CAfrmCaTaskPlanTemplates160';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cataskplantemplate", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cataskplantemplate", "RESULT");
         this.clear();
     }
 
@@ -163,12 +162,6 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            templateName: '',
-            templateDesc: '',
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',

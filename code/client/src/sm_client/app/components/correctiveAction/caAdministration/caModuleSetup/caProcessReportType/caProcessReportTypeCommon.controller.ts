@@ -133,9 +133,9 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.caprocessreporttype.caprocessreporttypeintroduction',
-            'app.caprocessreporttype.caprocessreporttypegeneral',
-            'app.caprocessreporttype.caprocessreporttypebodyandclosing'
+            '/app/caprocessreporttype/caprocessreporttypeintroduction',
+            '/app/caprocessreporttype/caprocessreporttypegeneral',
+            '/app/caprocessreporttype/caprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
