@@ -581,12 +581,9 @@ public class LookupService {
         boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         String loginId = userInfo.getLoginId();
 
-        // Extract customer number - use from request if provided, otherwise check if user has customer restriction
+        // Extract customer number from request only (from CH record)
+        // DO NOT use userInfo.getRestrictCustomer() - only use customer from complaint handling context
         String customerNumber = request.getCustomerNumber();
-        if (customerNumber == null || customerNumber.trim().isEmpty()) {
-            // Check if user has customer restriction (for customer-specific users)
-            customerNumber = userInfo.getRestrictCustomer();
-        }
 
         Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId, customerNumber);
         List<GItemMaster> resultList = new ArrayList<>();

@@ -294,8 +294,9 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getFindPartNumberQueryParams (): FindPartNumberRequestDTO {
-        // Priority: 1) Context override (complaint customer), 2) User restriction, 3) null
-        let customerNumber = this.customerNumberOverride || this.userData.restrictCustomer || null;
+        // Priority: 1) Context override (complaint customer), 2) null
+        // DO NOT use user restriction - only use customer from CH record
+        let customerNumber = this.customerNumberOverride || null;
 
         const params: FindPartNumberRequestDTO = {
             "partNumber":             this.findFormData.partNumber,
@@ -315,7 +316,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             "itemType":               this.findFormData.itemType,
             "businessUnit":           this.userData.businessUnit,
             "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
-            "customerNumber":         customerNumber, // Uses priority logic: context > user restriction > null
+            "customerNumber":         customerNumber, // Uses CH record customer only (no user restriction)
 			"exportingData":		  this.isExporting
         };
 
