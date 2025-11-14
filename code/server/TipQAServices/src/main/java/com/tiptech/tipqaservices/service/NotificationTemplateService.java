@@ -908,6 +908,21 @@ public class NotificationTemplateService {
         }
     }
 
+    public void sendSingleTaskPlanEmailForCa(Correct caRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal CaTaskPlan with just the task codes for template population
+            CaTaskPlan caTaskPlan = new CaTaskPlan();
+            caTaskPlan.setCorrectCode(String.join(",", taskCodeList));
+            caTaskPlan.setAssignTo(assignTo);
+
+            writeEmailRecordForCa(caRecord, notifiTemplate, null, false,
+                    assignTo, null, false, null, false, caTaskPlan, false, false);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: CA record (%s) , Task Codes (%s)", caRecord.getCasn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
