@@ -548,7 +548,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Work Order', 'displayValue': 'Work Order' },
                 { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
                 { 'displayKey': 'Part Revision', 'displayValue': 'Part Revision' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Date Released', 'displayValue': 'Date Released' }
             ];
@@ -781,7 +781,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
                 { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
                 { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },
@@ -807,7 +807,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'Responsible for Approval', 'displayValue': 'Responsible for Approval' },
                 { 'displayKey': 'Routing Number', 'displayValue': 'Routing Number' },
-                { 'displayKey': 'MRP Revision', 'displayValue': 'MRP Revision' },
+                { 'displayKey': 'Routing Revision', 'displayValue': 'Routing Revision' },  // TFS-2506384: Changed from "MRP Revision"
                 { 'displayKey': 'Alternate', 'displayValue': 'Alternate' },
                 { 'displayKey': 'Change Comments', 'displayValue': 'Change Comments' },
                 { 'displayKey': 'Planning Approval Type', 'displayValue': 'Planning Approval Type' },

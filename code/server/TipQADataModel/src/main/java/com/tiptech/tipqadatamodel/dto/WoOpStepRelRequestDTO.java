@@ -14,7 +14,7 @@ import java.util.List;
  */
 public class WoOpStepRelRequestDTO extends BaseRequestDTO{
     private String workOrder;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private List<String> launchExternalTypeList;
 
     public String getWorkOrder() {
@@ -25,12 +25,12 @@ public class WoOpStepRelRequestDTO extends BaseRequestDTO{
         this.workOrder = workOrder;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public List<String> getLaunchExternalTypeList() {

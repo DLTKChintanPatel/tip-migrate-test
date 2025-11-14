@@ -55,12 +55,12 @@
                     (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:4')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="mrpRouteRev">{{vari[0].MRP_REVISION}}</label>
-                <input id="mrpRouteRev" class="form-control input-sm"
+                <label for="routingRevision">{{vari[0].ROUTING_REVISION}}</label>
+                <input id="routingRevision" class="form-control input-sm"
                     [ngClass]="{'required-field': domain.newRecord && isManufacturingPlanRequired()}"
-                    [disabled]="viewOnlyState" [(ngModel)]="workOrderData.mrpRouteRev" capitalize="true"
+                    [disabled]="viewOnlyState" [(ngModel)]="workOrderData.routingRevision" capitalize="true"
                     (ngModelChange)="dataChanged()" (blur)="getWorkOrderAssociatedPlan()" maxlength="20"
-                    (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
+                    (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:37')">
             </div>
         </div>
 
@@ -303,20 +303,31 @@
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                    <label for="templateRouteCodeUsed">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
+                    <label for="templateRouteCodeUsed">{{vari[0].TEMPLATE_ROUTE_CODE_USED}}</label>
                     <input id='workOrder24' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteCodeUsed" capitalize="true"
-                    (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_USED, 'Route_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:34')" >
+                    (focus)="helpModalListener(vari[0].TEMPLATE_ROUTE_CODE_USED, 'Route_Code', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:34')" >
                     <span (click)="openRouteCode()" [hidden]="viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <!-- TFS-2506375: Removed 'Routing Header Revision' field from Work Order Tab -->
+                <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vari[0].ROUTE_TEMPLATE_REV}}</label>
                     <input id='workOrder25' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true"
                     (focus)="helpModalListener(vari[0].ROUTE_TEMPLATE_REV, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:35')" >
-<!--                    <input id='workOrder26' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true">-->
-                </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                  <input id='workOrder26' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteRevUsed" capitalize="true">
+                </div>-->
+                 <!-- TFS-2506375: Moved 'Work Order Template Used' from Row 4 to Row 1 Column 2 -->
+                  <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                      <label for="workOrderTemplateUsed">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
+                      <input id='workOrder32' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.workOrderTemplateUsed" capitalize="true"
+                      (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'Template_Name', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:41')" >       
+                      <span class="form-control-feedback" [hidden]="viewOnlyState || domain.newRecord" (click)="queryWorkOrderRouting()" style="pointer-events:auto;cursor:pointer;left: calc(100% - 46px)">
+                          <i class="fa fa-ellipsis-v"></i>
+                      </span>
+                  </div>
+
+                <div class="col-sm-12 col-md-4 col-lg-4" style="margin-top: 25px;">
                     <button id='workOrderButton4' class="btn btn-primary btn-md" [disabled]="viewOnlyState || domain.newRecord || workOrderData.workOrderStatus == 'CMP'" (click)="completeWO()" type="button" name="button">{{vari[0].COMPLETE}}</button>
                 </div>
             </div>
@@ -328,22 +339,30 @@
                     (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:36')" >
                     <!--<input id='workOrder28' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <!-- TFS-2506375: Removed 'Routing Header Revision' field from Work Order Tab -->
+                <!--<div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="workOrder29">{{vari[0].ROUTING_HEADER_REVISION}}</label>
                     <input id='workOrder29' type="text" validate-number min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
                     (focus)="helpModalListener(vari[0].ROUTING_HEADER_REVISION, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:38')" >
-                </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                </div>
+                </div> -->
+                <!--<div class="col-sm-12 col-md-4 col-lg-4"></div>-->
+                <!-- TFS-2506375: Moved 'Plan Number' from Row 4 to Row 2 Column 2 -->
+                  <div class="col-sm-12 col-md-4 col-lg-4">
+                      <label for="planNumber">{{vari[0].PLAN_NUMBER}}</label>
+                      <input id='workOrder35' class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planNumber"
+                      (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:43')" >
+                  </div>
+                  <div class="col-sm-12 col-md-4 col-lg-4">
+                  </div>
             </div>
 
             <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
+               <!--   <div class="col-sm-12 col-md-4 col-lg-4" [hidden]="domain.isBUOracleERPIntegrated">
                     <input id='workOrder30' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routeReleased"
                     (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:39')" />
-                    <!-- <div dx-check-box="{value: undefined, disabled: viewOnlyState || domain.newRecord, onValueChanged: checkBoxValueChanged }"  [(ngModel)]="workOrderData.routeReleased"></div> -->
+                   <div dx-check-box="{value: undefined, disabled: viewOnlyState || domain.newRecord, onValueChanged: checkBoxValueChanged }"  [(ngModel)]="workOrderData.routeReleased"></div> 
                     <label style="margin-left:5px;">{{vari[0].ROUTING_RELEASED}}</label>
-                </div>
+                </div>-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <input id='workOrder31' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true" [(ngModel)]="workOrderData.routingFromHost"
                     (focus)="helpModalListener(vari[0].FROM_HOST, 'From_Host', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:40')" />
@@ -351,37 +370,25 @@
                     <label style="margin-left:5px;">{{vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                    <label for="woRoutingTemplate">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input id='workOrder32' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplate" capitalize="true"
-                    (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'Template_Name', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:41')" >
-                    <span class="form-control-feedback" [hidden]="viewOnlyState || domain.newRecord" (click)="queryWorkOrderRouting()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="woRoutingTemplateRev">{{vari[0].WO_TEMPLATE_REV}}</label>
-                    <input id='workOrder33' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true"
-                    (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:42')" >
-                    <!--<input id='workOrder34' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true">-->
-                </div>
-                <!--planNumber-->
-                <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="planNumber">{{vari[0].PLAN_NUMBER}}</label>
-                    <input id='workOrder35' class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planNumber"
-                    (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:43')" >
-                </div>
-                <!--planRevision-->
-                <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planRevision">{{vari[0].PLAN_REVISION}}</label>
                     <input id='workOrder36' class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planRevision"
                     (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:44')" >
                 </div>
+                <!--<div class="col-sm-12 col-md-4 col-lg-4">
+                </div>-->
             </div>
+
+          <!--  <div class="row">
+                 TFS-2506375: Removed 'Work Order Template Revision' field from Work Order Tab
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="woRoutingTemplateRev">{{vari[0].WO_TEMPLATE_REV}}</label>
+                    <input id='workOrder33' class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true"
+                    (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:42')" >
+                    <input id='workOrder34' class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState || domain.newRecord" [(ngModel)]="workOrderData.woRoutingTemplateRev" capitalize="true">
+                </div>
+                planRevision
+                
+            </div> -->
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">

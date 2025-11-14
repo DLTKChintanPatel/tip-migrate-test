@@ -28,7 +28,7 @@ export interface StgWorkOrder extends StgMasterBase {
     projectId?: number;
     taskId?: number;
     planningGroup?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     alternate?: string;
     lotCode?: string;
     hostWorkOrderPriority?: number;

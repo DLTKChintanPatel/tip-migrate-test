@@ -137,7 +137,7 @@ public class WorkOrderUpdateNotificationDTO {
 
     public void setWorkOrderInfo(GWorkOrders workOrder) {
         setWorkOrder(workOrder.getWorkOrder());
-        setRoutingRev(workOrder.getRouteRev());
+        setRoutingRev(workOrder.getAuditTrailRevision());
         setBusinessUnit(workOrder.getBusinessUnit());
         setChangeEventNum(workOrder.getChangeEventNum());
     }
