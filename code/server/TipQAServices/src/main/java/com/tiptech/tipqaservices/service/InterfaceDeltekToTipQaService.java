@@ -754,7 +754,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
         stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "S")); //S - Standard workorder
         stgWorkOrder.setWorkOrderNoteMtsn(memoService.saveMemo("G", businessUnit, Objects.toString(queryResult[26], null), 0L));
-        stgWorkOrder.setMrpRouteRev(stgWorkOrder.getPartRevision());
+        stgWorkOrder.setRoutingRevision(stgWorkOrder.getPartRevision());  // TFS-2506375
         stgWorkOrder.setBldInvtAbbrv(Objects.toString(queryResult[27], null));
         stgWorkOrder.setBldProjAbbvr(Objects.toString(queryResult[28], null));
         stgWorkOrder.setSasyInvtAbbrv(Objects.toString(queryResult[29], null));
@@ -1594,7 +1594,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrderRouteHeader.setHostLastModifiedDate((Date) queryResult[0]);
         stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
         stgWorkOrderRouteHeader.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[3]));
-        stgWorkOrderRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+        stgWorkOrderRouteHeader.setRoutingRevision(StringHelper.getStringValueFromQueryResult(queryResult[5]));  // TFS-2506375
         stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.convertToLong(queryResult[8]));
         stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
     }
@@ -2754,7 +2754,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         stgRouting.setRouteCode(Objects.toString(queryResult[3], null));
                         stgRouting.setRouteDesc(Objects.toString(queryResult[4], null));
-                        stgRouting.setMrpRouteRev(Objects.toString(queryResult[5], null));
+                        stgRouting.setRoutingRevision(Objects.toString(queryResult[5], null));  // TFS-2506375
                         stgRouting.setRouteType(Objects.toString(queryResult[6], null));
                         stgRouting.setRouteReleased(Objects.toString(queryResult[7], null));
                         stgRouting.setRouteNumber((queryResult[8] != null)? ((Number)queryResult[8]).longValue() : 1L);

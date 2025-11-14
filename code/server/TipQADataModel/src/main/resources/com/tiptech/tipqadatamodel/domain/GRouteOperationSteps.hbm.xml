@@ -26,9 +26,9 @@
         <comment>The order of the operations on the routing</comment>
       </column>
     </property>
-    <property name="routeRev" type="long">
-      <column name="ROUTE_REV" not-null="true" precision="10" scale="0">
-        <comment>Route Revision: Routing Revision for that part number.</comment>
+    <property name="auditTrailRevision" type="long">
+      <column name="AUDIT_TRAIL_REVISION" not-null="true" precision="10" scale="0">
+        <comment>Audit Trail Revision: Routing Revision for that part number.</comment>
       </column>
     </property>
     <property name="altOperation" type="string">
@@ -137,8 +137,8 @@
     <property name="planRevision" type="java.lang.Long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
     </property>
-    <property name="mrpRouteRev" type="string">
-        <column length="20" name="MRP_ROUTE_REV"/>
+    <property name="routingRevision" type="string">
+        <column length="20" name="ROUTING_REVISION"/>
     </property>
     <property name="alternate" type="string">
       <column length="60" name="ALTERNATE"/>
@@ -171,7 +171,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_ROUTE_OPERATION_STEPS002" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "ROUTE_REV", "OPERATION_CODE", "BUSINESS_UNIT") 
+      CREATE INDEX "G_ROUTE_OPERATION_STEPS002" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "OPERATION_CODE", "BUSINESS_UNIT") 
     </create>
     <drop></drop>
   </database-object>
@@ -179,7 +179,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_ROUTE_OPERATION_STEPS003" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "ROUTE_REV", "STEP_ORDER", "HOST_ITEMID", "BUSINESS_UNIT") 
+      CREATE INDEX "G_ROUTE_OPERATION_STEPS003" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "STEP_ORDER", "HOST_ITEMID", "BUSINESS_UNIT") 
     </create>
     <drop></drop>
   </database-object>
@@ -187,7 +187,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS001" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "ROUTE_REV", "ROUTE_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTING_SEQUENCE_ID", "HOST_ITEMID", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "MRP_ROUTE_REV", "ALTERNATE")
+      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS001" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "ROUTE_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTING_SEQUENCE_ID", "HOST_ITEMID", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "ROUTING_REVISION", "ALTERNATE")
     </create>
     <drop></drop>
   </database-object>

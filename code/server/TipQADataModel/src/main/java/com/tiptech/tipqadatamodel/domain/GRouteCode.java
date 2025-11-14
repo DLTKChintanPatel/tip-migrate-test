@@ -22,7 +22,7 @@ public class GRouteCode  extends DomainBase {
      private long GRouteCodePk;
      private String routeCode;
      private String routeDesc;
-     private long routeRev;
+     private long auditTrailRevision;
      private String RStatus;
      private String whoModified;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -35,7 +35,7 @@ public class GRouteCode  extends DomainBase {
      private Long lineNumber;
      private String origRouteCode;
      private String workOrder;
-     private String mrpRouteRev;
+     private String routingRevision;
      private String supersedePrev;
      private String hostMrpType;
      private String hostOrganization;
@@ -60,7 +60,7 @@ public class GRouteCode  extends DomainBase {
     public GRouteCode(long GRouteCodePk, String routeCode, long routeRev, String RStatus, String businessUnit, String workOrder, String supersedePrev, String routeType, String routeReleased, long routeNumber, long routingSequenceId) {
         this.GRouteCodePk = GRouteCodePk;
         this.routeCode = routeCode;
-        this.routeRev = routeRev;
+        this.auditTrailRevision = routeRev;
         this.RStatus = RStatus;
         this.businessUnit = businessUnit;
         this.workOrder = workOrder;
@@ -70,11 +70,11 @@ public class GRouteCode  extends DomainBase {
         this.routeNumber = routeNumber;
         this.routingSequenceId = routingSequenceId;
     }
-    public GRouteCode(long GRouteCodePk, String routeCode, String routeDesc, long routeRev, String RStatus, String whoModified, Date dateModified, String businessUnit, Long ncsn, String ncnumber, String ncLetter, Long lineNumber, String origRouteCode, String workOrder, String mrpRouteRev, String supersedePrev, String hostMrpType, String hostOrganization, Date hostLastImportDate, String routeType, String routeReleased, long routeNumber, long routingSequenceId, String alternate) {
+    public GRouteCode(long GRouteCodePk, String routeCode, String routeDesc, long routeRev, String RStatus, String whoModified, Date dateModified, String businessUnit, Long ncsn, String ncnumber, String ncLetter, Long lineNumber, String origRouteCode, String workOrder, String routingRevision, String supersedePrev, String hostMrpType, String hostOrganization, Date hostLastImportDate, String routeType, String routeReleased, long routeNumber, long routingSequenceId, String alternate) {
        this.GRouteCodePk = GRouteCodePk;
        this.routeCode = routeCode;
        this.routeDesc = routeDesc;
-       this.routeRev = routeRev;
+       this.auditTrailRevision = routeRev;
        this.RStatus = RStatus;
        this.whoModified = whoModified;
        this.dateModified = dateModified;
@@ -85,7 +85,7 @@ public class GRouteCode  extends DomainBase {
        this.lineNumber = lineNumber;
        this.origRouteCode = origRouteCode;
        this.workOrder = workOrder;
-       this.mrpRouteRev = mrpRouteRev;
+       this.routingRevision = routingRevision;
        this.supersedePrev = supersedePrev;
        this.hostMrpType = hostMrpType;
        this.hostOrganization = hostOrganization;
@@ -101,7 +101,7 @@ public class GRouteCode  extends DomainBase {
         this.routeCode = (String)queryResult[0];
         this.routeDesc = (String)queryResult[1];
         if(queryResult[2] != null){
-            this.routeRev = ((BigDecimal)queryResult[2]).longValue();
+            this.auditTrailRevision = ((BigDecimal)queryResult[2]).longValue();
         }
         this.RStatus = queryResult[3] != null? queryResult[3].toString(): null;
         this.whoModified = (String)queryResult[4];
@@ -117,7 +117,7 @@ public class GRouteCode  extends DomainBase {
         }
         this.origRouteCode = (String)queryResult[11];
         this.workOrder = (String)queryResult[12];
-        this.mrpRouteRev = (String)queryResult[13];
+        this.routingRevision = (String)queryResult[13];
         this.supersedePrev = (String)queryResult[14];
         this.hostMrpType = (String)queryResult[15];
         this.hostOrganization = (String)queryResult[16];
@@ -162,12 +162,12 @@ public class GRouteCode  extends DomainBase {
     public void setRouteDesc(String routeDesc) {
         this.routeDesc = routeDesc;
     }
-    public long getRouteRev() {
-        return this.routeRev;
+    public long getAuditTrailRevision() {
+        return this.auditTrailRevision;
     }
     
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
     public String getRStatus() {
         return this.RStatus;
@@ -239,12 +239,12 @@ public class GRouteCode  extends DomainBase {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
-    public String getMrpRouteRev() {
-        return this.mrpRouteRev;
+    public String getRoutingRevision() {
+        return this.routingRevision;
     }
     
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
     public String getSupersedePrev() {
         return this.supersedePrev;
@@ -352,7 +352,7 @@ public class GRouteCode  extends DomainBase {
 
     @Override
     public String toString() {
-        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", routeRev=" + routeRev + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", mrpRouteRev=" + mrpRouteRev + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
+        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", auditTrailRevision=" + auditTrailRevision + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", routingRevision=" + routingRevision + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
     }
     
 }

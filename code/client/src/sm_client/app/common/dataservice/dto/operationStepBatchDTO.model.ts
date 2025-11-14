@@ -14,7 +14,7 @@ export interface OperationStepBatchDTO extends BaseInterface {
     gOperationPk?: number;
     opcodeRevision?: number;
     businessUnit?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev to match backend
     opControlManufacturing?: string;
     launchExternalType?: string;
     allowProcessPreReleaseTcm?: string;
@@ -56,9 +56,9 @@ export interface OperationStepBatchDTO extends BaseInterface {
     planNumber?: number;
     planRevision?: number;
     partRevision?: string;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
-    templateRouteNumberUsed?: number;
+    routingNumber?: number;
 
 
 

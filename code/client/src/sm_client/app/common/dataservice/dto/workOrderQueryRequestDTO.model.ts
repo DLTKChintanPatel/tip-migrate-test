@@ -36,10 +36,10 @@ export interface WorkOrderQueryRequestDTO extends BaseDTO {
     templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
     templateRouteNumberUsed?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     routeReleased?: string;
     routingFromHost?: string;
-    woRoutingTemplate?: string;
+    workOrderTemplateUsed?: string;  // TFS-2506375: Renamed from woRoutingTemplate
     woRoutingTemplateRev?: number;
     routeType?: string;
     selectedWorkOrderSteps?: string;

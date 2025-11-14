@@ -20,6 +20,6 @@ export interface RouteCodeTemplateResponseDTO {
     hostOrganization?: string;
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     alternate?: string;
 }
