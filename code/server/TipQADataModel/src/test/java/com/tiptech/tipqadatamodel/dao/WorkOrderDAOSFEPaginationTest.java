@@ -50,6 +50,12 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
     @Mock
     private GSetupDAO gSetupDAO;
 
+    @Mock
+    private com.tiptech.tipqadatamodel.util.ProjectAccess projectAccess;
+
+    @InjectMocks
+    private ShopFloorDAO shopFloorDAO;
+
     @InjectMocks
     private WorkOrderDAO workOrderDAO;
 
@@ -68,6 +74,17 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
         ReflectionTestUtils.setField(workOrderDAO, "paginationUtilDAO", paginationUtilDAO);
         ReflectionTestUtils.setField(workOrderDAO, "codeMaintenanceUtilDAO", codeMaintenanceUtilDAO);
         ReflectionTestUtils.setField(workOrderDAO, "gSetupDao", gSetupDAO);
+
+        // Inject dependencies into ShopFloorDAO
+        ReflectionTestUtils.setField(shopFloorDAO, "sessionFactory", sessionFactory);
+        ReflectionTestUtils.setField(shopFloorDAO, "paginationUtilDAO", paginationUtilDAO);
+        ReflectionTestUtils.setField(shopFloorDAO, "codeMaintenanceUtilDAO", codeMaintenanceUtilDAO);
+        ReflectionTestUtils.setField(shopFloorDAO, "workOrderDao", workOrderDAO);
+        ReflectionTestUtils.setField(shopFloorDAO, "projectAccess", projectAccess);
+
+        // Mock projectAccess behavior
+        lenient().when(projectAccess.createProjectSQL(anyString(), anyString(), anyString()))
+                .thenReturn(" 1=1 ");
 
         // Setup common test data
         loadOptions = new HashMap<>();
@@ -126,10 +143,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(mockResults);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, exportingData, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, exportingData, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             assertThat(result).isNotNull().hasSize(1);
@@ -143,10 +159,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // executePaginationQuery will be called with default pagination values
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             assertThat(result).isNotNull();
@@ -161,10 +176,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("take", "20");
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, true, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, true, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert - When exporting, executePaginationQuery is called with exportingData=true
             assertThat(result).isNotNull();
@@ -177,10 +191,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange - executePaginationQuery handles null loadOptions
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", null, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", null, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert - Should not throw exception
             assertThat(result).isNotNull();
@@ -200,10 +213,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", filterJson);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified filter was applied to SQL query
@@ -220,10 +232,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", filterJson);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified time calculation placeholders were replaced in SQL
@@ -239,10 +250,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", "");
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified empty filter was handled gracefully
@@ -264,10 +274,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified sort options were applied to SQL ORDER BY clause
@@ -282,10 +291,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange - No sort in loadOptions
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified default sort (G_WORK_ORDERS_PK DESC) was applied
@@ -302,10 +310,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified multiple sort columns were processed correctly
@@ -322,10 +329,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified time calculation columns in sort clause were replaced with expressions
@@ -356,10 +362,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             when(paginationUtilDAO.identifyCustomDataColumns(eq(allColumns), any())).thenReturn(customDataColumns);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified custom data columns triggered JOIN to SN_CUSTOM_DATA_SUMMARY in SQL
@@ -379,10 +384,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             when(paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions)).thenReturn(allColumns);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified START_TIME, END_TIME columns were added for time calculations
@@ -402,10 +406,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             when(paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions)).thenReturn(allColumns);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified query handled standard columns without custom data JOINs
@@ -425,10 +428,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, "A"),
-                    qOptions, "admin", "CUST001");
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, "A"),
+                    qOptions, businessUnitList, "admin", "CUST001");
 
             // Assert
             // Original test verified parameter binding (businessUnit, buList, customerId, rStatus, loginId)
@@ -443,10 +445,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified stepOrder parameter binding when non-zero
@@ -461,10 +462,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified stepOrder parameter was not bound when zero
@@ -479,10 +479,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified changeEventNumber parameter binding
@@ -505,10 +504,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             qOptions.setDates(dates);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified QueryOptionsDTO lists and dates parameter binding
@@ -523,10 +521,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act - customer, rStatus, changeEventNumber are null/empty
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, ""),
-                    null, "admin", "");
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, ""),
+                    null, businessUnitList, "admin", "");
 
             // Assert
             // Original test verified optional parameters were skipped when not provided
@@ -552,10 +549,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(mockResults);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             assertThat(result).isNotNull().hasSize(2);
@@ -570,10 +566,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(new ArrayList<>());
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             assertThat(result).isNotNull().isEmpty();
@@ -588,10 +583,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(null);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             assertThat(result).isNull();
@@ -610,10 +604,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.MSSQL;
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified SQL contained WITH (NOLOCK) hints for SQL Server
@@ -630,10 +623,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified SQL did not contain WITH (NOLOCK) hints for Oracle
@@ -655,10 +647,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("take", "1000");
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified large skip/take values were bound as parameters (skipRows, takeRows)
@@ -675,10 +666,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", complexFilter);
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified complex filters with multiple AND/OR conditions were processed correctly
@@ -693,10 +683,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified SQL contained linked business unit logic (PARENT_BU, BU_IS_MASTER_BU)
@@ -712,10 +701,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             String showBatchOp = "T";
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest(showBatchOp, loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest(showBatchOp, loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified batch operation flag affected SQL query generation
@@ -731,10 +719,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             Set<Long> emptyStepSnSet = new HashSet<>();
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified empty stepSnSet was handled without errors
@@ -750,10 +737,9 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             Set<Long> stepSnSet = new HashSet<>(Arrays.asList(1001L, 1002L, 1003L));
 
             // Act
-            List<Object[]> result = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                    "WITH WO_CTE AS (SELECT * FROM WO)",
-                    businessUnitList, createQueryRequest("F", loadOptions, false, null),
-                    qOptions, "admin", null);
+            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                    createQueryRequest("F", loadOptions, false, null),
+                    qOptions, businessUnitList, "admin", null);
 
             // Assert
             // Original test verified stepSn filtering logic was included in SQL query
