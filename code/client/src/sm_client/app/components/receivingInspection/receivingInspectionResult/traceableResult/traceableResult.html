@@ -143,7 +143,8 @@
                 <button id='traceableResultButton10' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="!allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
                 <button id='traceableResultButton11' type="button" class="btn btn-primary" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
                 <button id='traceableResultButton12' type="button" class="btn btn-primary" style="margin: 1px; width: 15em" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.lockedByOther || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-                <button id='traceableResultButton13' type="button" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" class="btn btn-primary" style="margin: 1px;" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
+                <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
+                <!-- <button id='traceableResultButton13' type="button" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" class="btn btn-primary" style="margin: 1px;" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button> -->
             </div>
             <div class="col-md-6 text-right">
                 <button id='traceableResultButton14' type="button" class="btn" title="Beginning" [disabled]="isFromRiUIConfig || domain.currentRITraceableResultList.length==0 || domain.currentRITraceableResultIndex == 0" (click)="firstTraceRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -630,7 +631,8 @@
 </ng-template>
 
 <ri-traceability-modal [lang]="vari[0]" *ngIf="riTraceabilityModal.componentLoaded" (saveEvent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
-<ri-audit-trail-modal *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal>
+<!-- Old RiAuditTrail modal - Commented out as new generic tip-audit-trail component is now used via history icon -->
+<!-- <ri-audit-trail-modal *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal> -->
 <tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-location-find-form *ngIf="locationFindForm.componentLoaded" [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <ri-label-modal *ngIf="RiLabelModal.componentLoaded"></ri-label-modal>
