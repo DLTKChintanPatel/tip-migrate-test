@@ -7331,6 +7331,15 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getLocation())) {
             riRecord.setLocation(req.getLocation());
         }
+        if( StringUtils.isNotEmpty(req.getManufacturer())) {
+            riRecord.setManufacturer(req.getManufacturer());
+        }
+        if( StringUtils.isNotEmpty(req.getFactoryCode())) {
+            riRecord.setFactoryCode(req.getFactoryCode());
+        }
+        if( StringUtils.isNotEmpty(req.getProgramCode())) {
+            riRecord.setProgramCode(req.getProgramCode());
+        }
         Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
