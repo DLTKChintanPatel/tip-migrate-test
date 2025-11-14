@@ -551,13 +551,8 @@ public class ShopFloorService {
         // Register custom columns from client request before executing pagination query
         registerCustomDataColumns(req.getCustomDataFields());
 
-        // Use unified query CTE for both dashboard and regular queries
-        String workOrderCte = shopFloorDAO.getSfeWorkOrderListQuery(
-                qOptions, userInfo.getRestrictCustomer(), userInfo.getLoginId(), userInfo.getBusinessUnit(), req, "WO");
-        workOrderCte += " )"; // add the lacking closing brace
-
-        List<Object[]> queryResult = workOrderDAO.getWorkOrderOperationsForSfePagination(
-                workOrderCte, businessUnitList, req, qOptions, userInfo.getLoginId(), userInfo.getRestrictCustomer());
+        List<Object[]> queryResult = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+                req, qOptions, businessUnitList, userInfo.getLoginId(), userInfo.getRestrictCustomer());
 
         List<SFEWorkOrderDTO> operationList = convertOperationListRawQueryResult(queryResult);
 
@@ -577,8 +572,9 @@ public class ShopFloorService {
         // Populate custom data
         for(SFEWorkOrderDTO row : operationList) {
             String workOrderOp = row.getWorkOrder() + "@" + row.getOperationCode();
-            // The dataCapture property is already being set using G_UI_CUSTOM_RECORDS.ENABLE_CUSTOM_DATA_CAPTURE from the main query (position 68).
+            // The dataCapture property is already being set using G_UI_CUSTOM_RECORDS.ENABLE_CUSTOM_DATA_CAPTURE from the main query.
             if (Boolean.TRUE.equals(workOrderOperationMap.get(workOrderOp))) {
+//                TODO: integrate it in the main query
                 row.setDataCapture("T");
             }
 
@@ -1066,7 +1062,6 @@ public class ShopFloorService {
 
 
     public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) throws Throwable {
-        String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );
         if ( userInfo.getMasterBusinessUnit() != null ) {
@@ -1076,7 +1071,7 @@ public class ShopFloorService {
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
         Pair<Long, List<SFETraceableItemDTO>> result = shopFloorDAO.getSfeTraceableItemList(userInfo.getLoginId(), buList,
-                customer, qOptions, req.getLoadOptions(), req.getExportingData());
+                userInfo.getRestrictCustomer(), qOptions, req);
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
 
         response.setList(result.getRight());
@@ -4118,7 +4113,7 @@ public class ShopFloorService {
         request.setRouteRev(latestRouteRev);
         request.getWorkOrderOperationStep().setRouteRev(latestRouteRev);
         List<WorkOrderOperationsResponseDTO> operationStepInfoListForTheWo = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit(), userInfoBuList,
-                request.getRouteRev(), false, 0, "F", null, null);
+                request.getRouteRev(), false, 0, "F", null);
         if ("C".equals(request.getWorkOrderOperationStep().getOperationStatus())) {
             WorkOrderOperationsResponseDTO nextOp = operationStepInfoListForTheWo.stream().filter(operationStep -> Arrays.asList("S", "W").contains(operationStep.getOperationStatus())
                     && (!"P".equals(operationStep.getLaunchExternalType())) && (!operationStep.getOperationCode().equals(request.getWorkOrderOperationStep().getOperationCode())
@@ -4865,7 +4860,7 @@ public class ShopFloorService {
         List<String> businessUnitList = session != null ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit())
                 : businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> operationList = session != null ? workOrderDAO.getWorkOrderOperationsItems(session, request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
-                request.getRouteRev(), false, request.getStepOrder(), "F", null, null)
+                request.getRouteRev(), false, request.getStepOrder(), "F", null)
                 : workOrderDAO.getWorkOrderOperationsItems( request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList,
                 request.getRouteRev(), false, request.getStepOrder(), "F", null);
         return checkUpdateParentOperation(request, session, businessUnitList, operationList);

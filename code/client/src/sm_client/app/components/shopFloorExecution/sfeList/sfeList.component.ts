@@ -128,6 +128,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             });
         }
         this.conditionFormatComponent.setupConditionFormat();
+        if (this.stateParams.data) {
+            const params = this.stateParams.data.params;
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
+            this.qeQueryBegin(true, params);
+        }
     }
 
     cleanupIntervals() {
@@ -306,7 +311,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData) > 0;
         if (hasOriginalOperationSteps) {
             this.tipSharedService.uiRouter.stateService.go(sfeInstructionsState.name, params);
-        } else if (!this.domain.operationListModifiedNotApproved || this.domain.operationListModifiedNotApproved.length == 0) {
+        } else if (!this.domain.operationListModifiedNotApproved?.length) {
             super.noRoutingModal();
         }
     }
@@ -410,18 +415,21 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         
     async executeQuery(params: QueryBuilderQueryType): Promise<LoadResultObject> {
         try {
-            let queryType = this.domain.getQueryType();
+            if (!objectIsEmpty(this.customDataFields)) {
+                params.customDataFields = this.customDataFields;
+            }
+            const queryType = this.domain.getQueryType();
+            params.showRouteOperations = queryType == 'SFE_TI' 
+                                        ? false 
+                                        : (params.showRouteOperations ?? this.domain.current.showRouteOperations);
             this.domain.current.lastQuery = params;
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.lastQuery = params;
             } else if (queryType === 'SFE_WO_ROUTE') {
                 this.domain.infoWO.lastQuery = params;
             }
-
             this.setOriginalOperationGridData();
             super.subMenuDisableAll();
-            params.customDataFields = this.customDataFields;
-            params.showRouteOperations = (queryType == 'SFE_TI' ? false : (params.showRouteOperations ?? this.domain.current.showRouteOperations));
             if (params.showRouteOperations) {
                 this.domain.current.showRouteOperations = true;
             }
@@ -472,7 +480,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     addCustomSegmentInGrid(queryType: string): void {
         this.cleanupIntervals();
 
-        if (queryType !== 'SFE_WO' && queryType !== 'SFE_WO_ROUTE' || !this.customDataFields?.length) {
+        if (queryType == 'SFE_TI' || objectIsEmpty(this.customDataFields)) {
             return;
         }
 
@@ -492,7 +500,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
 
-        let columns = queryType === 'SFE_WO' ? this.sfeListService.getListGridColumnsWO(this.vari[0]) : this.sfeListService.getListGridColumnsWORoute(this.vari[0]);
+        let columns = queryType === 'SFE_WO' 
+                    ? this.sfeListService.getListGridColumnsWO(this.vari[0]) 
+                    : this.sfeListService.getListGridColumnsWORoute(this.vari[0]);
         //Add columns for custom elements
         for (const [key, fieldData] of Object.entries(this.customDataFields)) {
             const dataField = 'customDataSegments.' + fieldData.elementId + '.elementValue';
@@ -666,9 +676,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         Promise.all([this.domain.sfSessionVarsPromise, this.domain.clockStatePromise]).then(() => {
             let runDefault: TipBooleanType = 'F';
             if (this.stateParams.data) {
-                const params = this.stateParams.data.params;
-                this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
-                this.qeQueryBegin(true, params);
+                // do nothing, dashboard query is handled in ngAfterViewInit
             } else if (!objectIsEmpty(this.domain.current.lastQuery)) {
                 // Execute the last query
                 this.setupCustomStoreForQuery(this.domain.current.lastQuery);

@@ -90,7 +90,9 @@ public enum SfeWorkOrderRouteColumns {
     stepOrderSub(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_ORDER_SUB", "dataType", "number")),
     stepQty(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_QTY", "dataType", "number")),
     whoModifiedStep(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "WHO_MODIFIED_STEP", "dataType", "string")),
-    workCenter(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "WORK_CENTER", "dataType", "string"));
+    workCenter(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "WORK_CENTER", "dataType", "string")),
+    dataCapture(Map.of("dbName", "ucr", "columnName1", "ENABLE_CUSTOM_DATA_CAPTURE", "dataType", "string")),
+    batchNumber(Map.of("dbName", "sbr", "columnName1", "BATCH_NUMBER", "dataType", "string"));
 
     private final Map<String, String> columnMap;
 

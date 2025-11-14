@@ -21,8 +21,6 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Map;
 
-import static java.util.Objects.isNull;
-
 /**
  *
  * @author Dhaivat
@@ -133,7 +131,11 @@ public class WorkOrderOperationsResponseDTO {
 
     }
 
-    public WorkOrderOperationsResponseDTO ( Object[] element ) {
+    public WorkOrderOperationsResponseDTO(Object[] element) {
+        this(element, false);
+    }
+
+    public WorkOrderOperationsResponseDTO(Object[] element, boolean isFromPagination) {
         this.workOrder = (String) element[0];
         this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
         this.groupId = ( element[2] != null ) ? ( (BigDecimal) element[2] ).longValue() : 0;
@@ -202,20 +204,12 @@ public class WorkOrderOperationsResponseDTO {
         this.stepQty = (BigDecimal) element[65];
         this.totalAssignedQty = ( element[66] != null ) ? ((BigDecimal) element[66]).longValue() : 0L;
         this.nextWorkCenter = (String) element[67];
-        if (68 < element.length) {
+        if (isFromPagination) {
             this.availableQuantity = element[68] != null ? (BigDecimal) element[68] : BigDecimal.ZERO;
-        }
-        if (69 < element.length) {
             this.dataCapture = (String) element[69];
-        }
-        if (70 < element.length) {
             this.batchNumber = (String) element[70];
-        }
-        if (71 < element.length && !isNull(element[71])) {
-            this.GWorkOrderPk = ((Number) element[71]).longValue();
-        }
-        if (72 < element.length) {
-            this.dynamicKey = (String) element[72];
+            this.dynamicKey = (String) element[71];
+            this.GWorkOrderPk = element[72] != null ? ((Number) element[72]).longValue() : 0;
         }
     }
 

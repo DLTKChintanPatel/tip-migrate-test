@@ -43,25 +43,11 @@ public enum SfeTraceableItemRecodColumns {
     dateCode(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "DATE_CODE", "dataType", "string")),
     lotCode(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "LOT_CODE", "dataType", "string")),
     traceCode(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "TRACE_CODE", "dataType", "string")),
-    partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD", "dataType", "string")),
     partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC", "dataType", "string")),
-    workOrderNoteMtsn(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_ORDER_NOTE_MTSN", "dataType", "number")),
-    templateRoutingSeqIdUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTING_SEQ_ID_USED", "dataType", "number")),
-    routeRev(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTE_REV", "dataType", "number")),
-    rStatus(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "R_STATUS", "dataType", "string")),
-    woSerialCount(Map.of("dbName", "sc", "columnName1", "WO_SERIAL_COUNT", "dataType", "number")),
-    partFamily(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_FAMILY", "dataType", "string")),
-    commodityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM", "dataType", "string")),
-    partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE", "dataType", "string")),
-    moistureSensitivityLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL", "dataType", "string")),
-    unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE", "dataType", "string")),
     planNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLAN_NUMBER", "dataType", "number")),
     planRevision(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLAN_REVISION", "dataType", "number")),
-    businessUnit(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
-    routeNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ROUTE_NUMBER", "dataType", "number")),
     projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
-    nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER", "dataType", "string")),
-    GWorkOrderPk(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "G_WORK_ORDERS_PK", "dataType", "number"));
+    nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER", "dataType", "string"));
 
     private Map<String, String> traceableItemRecordListColumnIndicator;
 

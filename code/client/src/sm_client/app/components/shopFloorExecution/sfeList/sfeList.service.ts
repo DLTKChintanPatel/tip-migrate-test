@@ -1229,12 +1229,12 @@ export class SfeListService {
 
     getTimeDurationControlColumn(scope: SfeListComponent): TipGridColumn {
         return {
-            "alignment":    'center',
-            "dataField":    'timeDurationControl',
+            "alignment":      'center',
+            "dataField":      'timeDurationControl',
             "allowFiltering": false,
-            "allowSorting": false,
-            "allowGrouping": false,
-            "cellTemplate": (container, options) => {
+            "allowSorting":   false,
+            "allowGrouping":  false,
+            "cellTemplate":   (container, options) => {
                 if (options.data.operationStatus !== "C"
                     && options.data.customDataSegments?.startTime && !options.data.customDataSegments.startTime.elementValue) {
                     $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
