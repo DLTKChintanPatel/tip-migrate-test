@@ -229,38 +229,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'customermaster',
-            loadComponent: () => import('./customerMaster/customerMaster.component').then(m => m.CustomerMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'customermasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'customermasterquery',
-                    loadComponent: () => import('./customerMaster/customerMasterQuery/customerMasterQuery.component').then(m => m.CustomerMasterQuery)
-                },
-                {
-                    path: 'customermasterlist',
-                    loadComponent: () => import('./customerMaster/customerMasterList/customerMasterList.component').then(m => m.CustomerMasterList)
-                },
-                {
-                    path: 'customermastergeneral',
-                    loadComponent: () => import('./customerMaster/customerMasterGeneral/customerMasterGeneral.component').then(m => m.CustomerMasterGeneral)
-                },
-                {
-                    path: 'customermasteraddress',
-                    loadComponent: () => import('./customerMaster/customerMasterAddress/customerMasterAddress.component').then(m => m.CustomerMasterAddress)
-                },
-                {
-                    path: 'customermastercontact',
-                    loadComponent: () => import('./customerMaster/customerMasterContact/customerMasterContact.component').then(m => m.CustomerMasterContact)
-                },
-                {
-                    path: 'customermasterpartnumber',
-                    loadComponent: () => import('./customerMaster/customerMasterPartNumber/customerMasterPartNumber.component').then(m => m.CustomerMasterPartNumber)
-                }
-            ]
+            loadChildren: () => import('./customerMaster/customerMaster.routes').then(m => m.CustomerMasterRoutes)
         },
         {
             path: 'datasegment',
@@ -421,30 +390,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'repairorder',
-            loadComponent: () => import('./repairOrder/repairOrder.component').then(m => m.RepairOrder),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'repairorderquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'repairorderquery',
-                    loadComponent: () => import('./repairOrder/repairOrderQuery/repairOrderQuery.component').then(m => m.RepairOrderQuery)
-                },
-                {
-                    path: 'repairorderlist',
-                    loadComponent: () => import('./repairOrder/repairOrderList/repairOrderList.component').then(m => m.RepairOrderList)
-                },
-                {
-                    path: 'repairorderformview',
-                    loadComponent: () => import('./repairOrder/repairOrderFormView/repairOrderFormView.component').then(m => m.RepairOrderFormView)
-                },
-                {
-                    path: 'repairorderworkorders',
-                    loadComponent: () => import('./repairOrder/repairOrderWorkOrders/repairOrderWorkOrders.component').then(m => m.RepairOrderWorkOrders)
-                }
-            ]
+            loadChildren: () => import('./repairOrder/repairOrder.routes').then(m => m.RepairOrderRoutes)
         },
         {
             path: 'specificinstruction',
@@ -475,26 +421,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'standardtext',
-            loadComponent: () => import('./standardText/standardText.component').then(m => m.StandardText),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'standardtextquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'standardtextquery',
-                    loadComponent: () => import('./standardText/standardTextQuery/standardTextQuery.component').then(m => m.StandardTextQuery)
-                },
-                {
-                    path: 'standardtextlist',
-                    loadComponent: () => import('./standardText/standardTextList/standardTextList.component').then(m => m.StandardTextList)
-                },
-                {
-                    path: 'standardtextformview',
-                    loadComponent: () => import('./standardText/standardTextFormView/standardTextFormView.component').then(m => m.StandardTextFormView)
-                }
-            ]
+            loadChildren: () => import('./standardText/standardText.routes').then(m => m.StandardTextRoutes)
         },
         {
             path: 'standardclosure',

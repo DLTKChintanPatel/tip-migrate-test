@@ -14,6 +14,8 @@ import {CustomerMasterSaveAddressRequestDTO} from "src/sm_client/app/common/data
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-address',
@@ -21,14 +23,15 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     customerMasterAddressService: CustomerMasterAddressService;
-
     addressDataEdited: boolean;
     accessType: string;
     selectedAddressIndex: number;
@@ -37,6 +40,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     selectedAddressCopy: GCustomerSites;
     addressNewRecord: boolean;
     currentScreenViewOnly: boolean;
+
     constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("customerMasterAddress", customerMasterDomain, tipSharedService, router);
         this.customerMasterAddressService = customerMasterAddressService;
@@ -272,4 +276,4 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
         }
         return true;
     }
-}// Missing CommonModule export
+}
