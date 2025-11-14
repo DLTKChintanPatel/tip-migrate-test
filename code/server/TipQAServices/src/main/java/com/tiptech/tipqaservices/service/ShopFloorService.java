@@ -2089,7 +2089,7 @@ public class ShopFloorService {
             List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
             AcSecurityGroupDTO consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroupDTO.class);
 
-            if ("T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
+            if (!isNull(consolidatedSecurityGroup)&&"T".equals(consolidatedSecurityGroup.getPerformSkillOverride())) {
                 response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
             } else {
                 response.setMessage("USER_NOT_AUTH_TO_SUPERVISOR_OVERRIDE");
@@ -2097,7 +2097,6 @@ public class ShopFloorService {
         } else {
             response.setLoginId(acIds.getLoginid());
         }
-
         return;
     }
 
