@@ -11,6 +11,7 @@ import lodash from 'lodash';
 import { SnSpecInstructions } from '../../common/dataservice/domain/snSpecInstructions.model';
 import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
 import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
+import { MODULE_NAME } from '../common/enums-angular';
 
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
@@ -41,7 +42,15 @@ export interface WILockState {
     recordLockStatusMessage: string;
     pendingSaveCount: number;
     isStepOrderDirty: boolean;
-    isSpecificInstructionsDataDirty: boolean;
+    lastWorkOrder: string;
+    lockedWorkOrdersByOthers: string[];
+}
+
+export interface WISpecificInstructionLockState {
+    lockedSn: number;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    lastCheckedLockSn: number;
 }
 
 @Injectable({
@@ -101,9 +110,36 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         recordLockStatusMessage: '',
         pendingSaveCount: 0,
         isStepOrderDirty: false,
-        isSpecificInstructionsDataDirty: false
+        lastWorkOrder: '',
+        lockedWorkOrdersByOthers: []
     };
     topicSubscribers: any[] = [];
+
+    // Specific Instruction Lock (independent of work order lock)
+    wiSpecInstLockState: WISpecificInstructionLockState = {
+        lockedSn: 0,
+        lockedByOther: false,
+        recordLockStatusMessage: '',
+        lastCheckedLockSn: null
+    };
+    wiSpecInstTopicSubscribers: any[] = [];
+    readonly wiSpecInstLockModuleCode: string = MODULE_NAME.SN;
+
+    // Method required by lock infrastructure
+    setScreenReadOnlyForSpecInst(): void {}
+
+    /**
+     * Clear Specific Instruction lock state
+     * @param resetLastChecked - Optional: also reset lastCheckedLockSn (used on component destroy)
+     */
+    clearSpecificInstructionLockState(resetLastChecked: boolean = false): void {
+        this.wiSpecInstLockState.lockedSn = 0;
+        this.wiSpecInstLockState.lockedByOther = false;
+        this.wiSpecInstLockState.recordLockStatusMessage = '';
+        if (resetLastChecked) {
+            this.wiSpecInstLockState.lastCheckedLockSn = null;
+        }
+    }
 
     constructor () {
         super();

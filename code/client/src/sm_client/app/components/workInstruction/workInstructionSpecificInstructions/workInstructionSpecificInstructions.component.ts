@@ -68,24 +68,19 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
-
-        this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
-            this.domain.wiLockState.isSpecificInstructionsDataDirty = false;
-        });
     }
 
     ngOnDestroy(): void {
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        this.unlockSpecInstRecord(specInstSn);
+        this.unsubscribeSpecInstRecord(specInstSn);
+        this.domain.clearSpecificInstructionLockState(true);
+
         super.onDestroy();
     }
 
     updateSpecificInstructions(): void {
-        this.domain.workInstructions.recordEdited = true;
-        this.acquireLockAndMarkDirty(
-            'Specific Instructions',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-            this.domain.screenIsViewOnly
-        );
+        this.lockSpecInstRecord(this.domain.workInstructions.specificInstructions?.specInstSn);
     }
 
     onConstructor(): void {
@@ -141,7 +136,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     allowFirst() {
         let result = (this.domain.workInstructions.specificInstructionsIndex > 0 ? true : false);
-        if (this.domain.workInstructions.recordEdited == true) {
+        if (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther) {
             result = false;
         }
         return result;
@@ -149,7 +144,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     allowPrev() {
         let result = (this.domain.workInstructions.specificInstructionsIndex > 0 ? true : false);
-        if (this.domain.workInstructions.recordEdited == true) {
+        if (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther) {
             result = false;
         }
         return result;
@@ -160,7 +155,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if ( this.domain.workInstructions.specificInstructionList ) {
             result =  (this.domain.workInstructions.specificInstructionsIndex < (this.domain.workInstructions.specificInstructionList.length - 1) ? true : false);
         }
-        if (this.domain.workInstructions.recordEdited == true) {
+        if (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther) {
             result = false;
         }
         return result;
@@ -171,7 +166,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if ( this.domain.workInstructions.specificInstructionList ) {
             result =  (this.domain.workInstructions.specificInstructionsIndex < (this.domain.workInstructions.specificInstructionList.length - 1) ? true : false);
         }
-        if (this.domain.workInstructions.recordEdited == true) {
+        if (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther) {
             result = false;
         }
         return result;
@@ -181,21 +176,17 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
         this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
         this.getInstructionText();
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        this.checkAndSubscribeToLock(specInstSn);
         this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
     }
 
     cancelChanges() {
-        this.releaseLockAndMarkClean(
-            'Specific Instructions',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; }
-        );
+        this.unlockSpecInstRecord(this.domain.workInstructions.specificInstructions?.specInstSn);
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
             this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
-            this.domain.workInstructions.recordEdited = false;
-            this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
         });
@@ -214,14 +205,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
                     .subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
-                            this.domain.workInstructions.recordEdited = false;
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                             this.domain.workInstructions.specificInstructionsText = data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
                         }
                     });
             } else {
-                this.domain.workInstructions.recordEdited = false;
                 this.domain.workInstructions.specificInstructionsText = "";
                 this.domain.workInstructions.specificInstructionsHeaderText = "";
             }
@@ -229,12 +218,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     createSpecificInstruction() {
-        this.acquireLockAndMarkDirty(
-            'Specific Instructions',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-            this.domain.screenIsViewOnly
-        );
         this.displaySpecInstDetail = true;
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
@@ -263,8 +246,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         };
 
         this.domain.workInstructions.specificInstructionsHeader = params;
-        this.domain.workInstructions.recordEdited = true;
-        this.domain.workInstructions.textEdited = true;
 
         if (this.domain.workInstructions.queryType == 'routing') {
             params = {
@@ -346,7 +327,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
         return !this.domain.screenIsViewOnly
-        && !this.domain.wiLockState.lockedByOther
         && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
@@ -369,8 +349,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     isSpecificInstructionCreateDisabled() {
-        return this.domain.wiLockState.lockedByOther
-                 || this.domain.workInstructions.recordEdited
+        return this.domain.wiSpecInstLockState.lockedByOther
+                 || (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther)
                  || this.domain.accessType != 'E'
                  || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && this.domain.workInstructions.selectedOperationStep.operationStatus != null && this.domain.workInstructions.selectedOperationStep.operationStatus != 'A'))
                  || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
@@ -382,7 +362,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     isSpecificInstructionDeleteDisabled() {
-        return this.domain.workInstructions.recordEdited || this.domain.accessType != 'E' || !this.canEditOrDeleteSpecificInstruction() || this.hasChangeEventParent();
+        return (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther) || this.domain.accessType != 'E' || !this.canEditOrDeleteSpecificInstruction() || this.hasChangeEventParent();
     }
 
     concatenateAllSpecificInstructions() {
@@ -438,7 +418,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
             let params: any = {
                 "isSpecificInstructionDetailUpdated":  true,
-                "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true : false,
+                "isSpecificInstructionCommentUpdated": true,
                 "specificInstructionCommentText":      this.updateHtml5ToSave(),
                 "snSpecificInstruction":               this.domain.workInstructions.specificInstructionsHeader,
                 "attachmentGrpList":                   this.domain.attachmentGrpList,
@@ -472,14 +452,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         if (data.planApprovalStatus) {
                             this.setWorkOrderApprovalStatus(data.planApprovalStatus);
                         }
-                        console.log('PR- saveSpecificInstruction - isSpecificInstructionsDataDirty:',this.domain.wiLockState.isSpecificInstructionsDataDirty);
-                        this.releaseLockAndMarkClean(
-                            'Specific Instructions',
-                            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-                            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; }
-                        );
-                        this.domain.workInstructions.recordEdited = false;
-                        this.domain.workInstructions.textEdited = false;
+                        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+                        this.checkAndSubscribeToLock(specInstSn);
+                        this.unlockSpecInstRecord(specInstSn);
                         //this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
                         if (this.domain.workInstructions) {
                             this.saveOperationStepForChangeEvent();
@@ -548,9 +523,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                // Send notification to lock other users before delete
-                console.log('PR- Sending lock notification before delete');
-                this.sendWorkInstructionNotification(this.domain.workInstructions.selectedWo?.workOrder);
+                this.sendNotificationWithValue(this.domain.workInstructions.specificInstructions?.specInstSn, null, this.domain.wiSpecInstLockModuleCode);
                 this.requestServerToDeleteSpecificInstruction();
             }
         });
@@ -569,15 +542,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 } else {
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
                     this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
-
-                    // Send unlock notification to clear the lock for other users
-                    console.log('PR- Sending unlock notification after successful delete');
-                    this.unlockAndResetState(this.domain.workInstructions.selectedWo?.workOrder, false);
+                    this.unlockSpecInstRecord(this.domain.workInstructions.specificInstructions?.specInstSn);
                 }
             });
-
-        this.domain.workInstructions.recordEdited = false;
-        this.domain.workInstructions.textEdited = false;
     }
 
     openPartNumber() {
@@ -814,5 +781,179 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         }
         $(editorElementCopy).removeClass('specInstWithDataSegments');
         return editorElementCopy[0].innerHTML;
+    }
+
+    checkAndSubscribeToLock(specInstSn: number): void {
+        if (!specInstSn || specInstSn <= 0) {
+            return;
+        }
+
+        if (specInstSn !== this.domain.wiSpecInstLockState.lastCheckedLockSn) {
+            this.cleanupSpecInstSubscriptions();
+            this.lockStatusCheckForSpecInst(specInstSn);
+            this.domain.wiSpecInstLockState.lastCheckedLockSn = specInstSn;
+        } else if (this.domain.wiSpecInstLockState.lockedByOther) {
+            this.setScreenReadOnlyForSpecInst();
+        }
+    }
+
+    private lockStatusCheckForSpecInst(specInstSn: number): void {
+        const params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       specInstSn,
+            "moduleCode":   this.domain.wiSpecInstLockModuleCode
+        };
+
+        this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)).subscribe(
+            (data: any) => {
+                if (data) {
+                    let warningMessage = '';
+                    if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+                        this.domain.wiSpecInstLockState.lockedByOther = true;
+                        warningMessage = this.generateRecordLockInfoMessage(data);
+                        this.domain.wiSpecInstLockState.recordLockStatusMessage = warningMessage;
+
+                        this.setScreenReadOnlyForSpecInst();
+                        this.tipSharedService.messageDialogBoxService.show(
+                            this.domain.wiSpecInstLockState.recordLockStatusMessage,
+                            this.enums.MESSAGE_DIALOG_BOX.OK
+                        );
+                    } else if (!data.isLocked) {
+                        this.domain.clearSpecificInstructionLockState();
+                    }
+
+                    const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
+                    this.manageSubscriptionForSpecInst(topic);
+                }
+            }
+        );
+    }
+
+    private manageSubscriptionForSpecInst(topic: string): void {
+        if (!topic) {
+            return;
+        }
+
+        let index = this.domain.wiSpecInstTopicSubscribers.findIndex(item => item.topic === topic);
+        if (index != -1) {
+            this.notificationService.unsubscribe(this.domain.wiSpecInstTopicSubscribers[index].topic, this.domain.wiSpecInstTopicSubscribers[index].scope);
+            this.domain.wiSpecInstTopicSubscribers.splice(index, 1);
+        }
+        this.domain.wiSpecInstTopicSubscribers.push({ topic, scope: this });
+        this.notificationService.subscribe(topic, this);
+    }
+
+    private cleanupSpecInstSubscriptions(): void {
+        while (this.domain.wiSpecInstTopicSubscribers.length > 0) {
+            const sub = this.domain.wiSpecInstTopicSubscribers.pop();
+            this.notificationService.unsubscribe(sub.topic, sub.scope);
+        }
+    }
+
+    onNotificationArrived(data: any, topic?: string, domain?: any): void {
+        if (topic && topic.startsWith(this.domain.wiSpecInstLockModuleCode)) {
+
+            try {
+                if (data) {
+                    const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+
+                    let warningMessage = '';
+                    if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                        // OTHER user locked it - set lock state and show message
+                        this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+                        this.domain.wiSpecInstLockState.lockedByOther = true;
+                        warningMessage = this.generateRecordLockInfoMessage(data);
+                        this.domain.wiSpecInstLockState.recordLockStatusMessage = warningMessage;
+
+                        this.domain.setScreenReadOnlyForSpecInst();
+                        this.tipSharedService.messageDialogBoxService.show(
+                            warningMessage,
+                            this.enums.MESSAGE_DIALOG_BOX.OK
+                        );
+                    } else if (!data.isLocked) {
+                        this.domain.clearSpecificInstructionLockState();
+                    }
+                }
+            } catch (error) {
+            }
+        } else {
+            super.onNotificationArrived(data);
+        }
+    }
+
+    lockSpecInstRecord(specInstSn: number): void {
+        if (!specInstSn ||
+            specInstSn <= 0 ||
+            this.domain.wiSpecInstLockState.lockedSn === specInstSn ||
+            this.domain.wiSpecInstLockState.lockedByOther) {
+            return;
+        }
+
+        const requestBody = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: specInstSn,
+            moduleCode: this.domain.wiSpecInstLockModuleCode
+        };
+
+        this.angularDataService.lockRecord(requestBody).subscribe(
+            (response: any) => {
+                if (response && response.body) {
+                    this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+                }
+            }
+        );
+    }
+
+    /**
+     * Unlock specific instruction record
+     */
+    unlockSpecInstRecord(specInstSn: number): void {
+        if (!specInstSn ||
+            specInstSn <= 0 ||
+            this.domain.wiSpecInstLockState.lockedSn !== specInstSn) {
+            return;
+        }
+
+        const requestBody = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: specInstSn,
+            moduleCode: this.domain.wiSpecInstLockModuleCode
+        };
+
+        this.angularDataService.unLockRecord(requestBody, false).subscribe(
+            (response: any) => {
+                this.domain.clearSpecificInstructionLockState();
+            }
+        );
+    }
+
+    /**
+     * Unsubscribe from specific instruction notifications
+     */
+    unsubscribeSpecInstRecord(specInstSn: number): void {
+        if (!specInstSn || specInstSn <= 0) {
+            return;
+        }
+        const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
+        this.notificationService.unsubscribe(topic, this);
+        this.cleanupSpecInstSubscriptions();
+    }
+
+    /**
+     * Set screen to read-only when locked by other user
+     */
+    private setScreenReadOnlyForSpecInst(): void {
+        if (typeof this.domain.setScreenReadOnlyForSpecInst === 'function') {
+            this.domain.setScreenReadOnlyForSpecInst();
+        }
+    }
+
+    canLockAndEditSpecInst(): boolean {
+        return !this.domain.wiSpecInstLockState.lockedByOther &&
+               this.canEditOrDeleteSpecificInstruction();
     }
 }

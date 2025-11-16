@@ -259,7 +259,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
-        return !this.domain.screenIsViewOnly && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        return !this.domain.screenIsViewOnly && !this.domain.wiSpecInstLockState.lockedByOther && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (this.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
         || (this.domain.workInstructions.queryType == 'workOrder'
@@ -367,14 +367,43 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
     }
 
     editRecord() {
-        this.acquireLockAndMarkDirty(
-            'Specific Instructions - Text',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-            this.domain.screenIsViewOnly
+        this.lockSpecInstRecord(this.domain.workInstructions.specificInstructions?.specInstSn);
+    }
+
+    /**
+     * Lock specific instruction record when user starts editing
+     */
+    private lockSpecInstRecord(specInstSn: number): void {
+        // Don't lock if invalid, already locked by this user, or locked by other user
+        if (!specInstSn ||
+            specInstSn <= 0 ||
+            this.domain.wiSpecInstLockState.lockedSn === specInstSn ||
+            this.domain.wiSpecInstLockState.lockedByOther) {
+            return;
+        }
+
+        // Set lockedSn immediately to prevent race condition from multiple rapid calls
+        this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+
+        const requestBody = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: specInstSn,
+            moduleCode: this.domain.wiSpecInstLockModuleCode
+        };
+
+        this.angularDataService.lockRecord(requestBody).subscribe(
+            (response: any) => {
+                if (!response || !response.body) {
+                    // If lock failed, reset lockedSn
+                    this.domain.wiSpecInstLockState.lockedSn = 0;
+                }
+            },
+            (error) => {
+                // Reset lockedSn on error
+                this.domain.wiSpecInstLockState.lockedSn = 0;
+            }
         );
-        this.domain.workInstructions.recordEdited = true;
-        this.domain.workInstructions.textEdited = true;
     }
 
     async setSpecificInstructionData() {
@@ -391,7 +420,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 await this.loadElements();
                 let self = this;
                 setTimeout(() => {
-                    if (!this.checkEditOrDeleteSpecificInstruction(self)) {
+                    if (!this.checkEditOrDeleteSpecificInstruction(self) || this.domain.wiSpecInstLockState.lockedByOther) {
                         this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
                         this.tinyMceEditor.editor.nodeChanged();
                     } else {
@@ -1060,14 +1089,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
-            this.acquireLockAndMarkDirty(
-                'Specific Instructions - Custom Element',
-                () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-                (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-                this.domain.screenIsViewOnly
-            );
-            this.domain.workInstructions.recordEdited = true;
-            this.domain.workInstructions.textEdited = true;
+            const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+            if (specInstSn) {
+                this.lockSpecInstRecord(specInstSn);
+            }
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
@@ -1178,13 +1203,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
-        this.acquireLockAndMarkDirty(
-            'Specific Instructions - Attachment',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-            this.domain.screenIsViewOnly
-        );
-        this.domain.workInstructions.recordEdited = true;
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        if (specInstSn) {
+            this.lockSpecInstRecord(specInstSn);
+        }
     }
 
     saveVisibleAttachments(group) {
@@ -1195,13 +1217,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
-        this.acquireLockAndMarkDirty(
-            'Specific Instructions - Visible Attachment',
-            () => this.domain.wiLockState.isSpecificInstructionsDataDirty,
-            (value) => { this.domain.wiLockState.isSpecificInstructionsDataDirty = value; },
-            this.domain.screenIsViewOnly
-        );
-        this.domain.workInstructions.recordEdited = true;
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        if (specInstSn) {
+            this.lockSpecInstRecord(specInstSn);
+        }
     }
 
     openAuditTrailModal () {

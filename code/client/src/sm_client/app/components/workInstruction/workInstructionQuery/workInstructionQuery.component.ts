@@ -253,6 +253,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryRouting() {
+        this.clearLockedWorkOrdersCache();
+
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
@@ -410,6 +412,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryApply() {
+        this.clearLockedWorkOrdersCache();
+
         this.domain.workInstructions = {
             header: {},
             selectedWo:{},
