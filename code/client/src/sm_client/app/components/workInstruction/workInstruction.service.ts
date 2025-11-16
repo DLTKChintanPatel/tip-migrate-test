@@ -352,15 +352,4 @@ export class workInstructionService {
             map(res => res.body)
         );
     }
-    workInstructionLock(request: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
-        return this.angularDataService.workInstructionLock(request).pipe(map(result => result.body));
-    }
-
-    unlockWorkInstruction(request: RecordLockingRequestDTO, cleanUp?: boolean): Observable<RecordLockingResponseDTO> {
-        return this.angularDataService.unlockWorkInstruction(request, cleanUp).pipe(map(result => result.body));
-    }
-
-    workInstructionLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
-        return this.angularDataService.workInstructionLockStatus(request).pipe(map(result => result.body));
-    }
 }
