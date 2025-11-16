@@ -1042,7 +1042,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.recordEdited = false;
                 this.opNewRecord = false;
                 this.opRecordedEdited = false;
-                console.log('PR- cancelStepRelation() - Cleanup complete: recordEdited=false, opNewRecord=false, opRecordedEdited=false');
             }
         );
         this.opStepListGridData = [];
@@ -2057,7 +2056,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
                 this.getSpecificInstructionList(this.selectedStep);
-                this.sendWorkInstructionNotification(this.domain.workInstructions.selectedWo?.workOrder);
+                this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
             }
         });
     }

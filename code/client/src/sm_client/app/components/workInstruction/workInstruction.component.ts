@@ -453,7 +453,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.isChangeCommentsEdited = false;
                         this.unlockAndResetState();
-                        this.sendWorkInstructionNotification(this.domain.workInstructions.selectedWo?.workOrder);
+                        this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
                         this.getInstructionText().then(()=>{
                             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
                         });
@@ -511,7 +511,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
-                    this.sendWorkInstructionNotification(this.domain.workInstructions.selectedWo?.workOrder);
+                    this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
                     if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {
                         this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
                     } else {
@@ -868,7 +868,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
                     this.updateCurrentWorkOrderData(data.workOrder);
-                    this.sendWorkInstructionNotification(this.getCurrentWorkOrderCode());
+                    this.sendNotificationWithValue(0, this.getCurrentWorkOrderCode(), "WI");
                 }
             });
     }

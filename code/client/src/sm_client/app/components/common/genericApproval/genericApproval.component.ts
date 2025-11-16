@@ -404,7 +404,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 } else {
                     // Send notification after successful approval for Work Instructions
                     if (this.screenName === "workInstruction" && this.parentVm) {
-                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, "WI");
                     }
                     this.reload(data);
                 }
@@ -476,7 +476,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 } else {
                                     // Send notification after successful cancel approval for Work Instructions
                                     if (this.screenName === "workInstruction" && this.parentVm) {
-                                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, "WI");
                                     }
                                     this.reload(data1.workOrder);
                                 }
@@ -552,7 +552,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             } else {
                 // Send notification after successful add requirement for Work Instructions
                 if (this.screenName === "workInstruction" && this.parentVm) {
-                    this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, "WI");
                 }
                 this.loadGAApprovalsGrid();
             }
@@ -758,7 +758,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                     // Send notification after successful mark approval for Work Instructions
                     if (this.screenName === "workInstruction" && this.parentVm) {
-                        this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, "WI");
                     }
                     this.loadGAApprovalsGrid();
                 }
@@ -889,7 +889,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.notifyParentToUpdateData(refreshData);
                             // Send notification after successful save comments for Work Instructions
                             if (this.screenName === "workInstruction" && this.parentVm) {
-                                this.parentVm.sendWorkInstructionNotification(this.parentVm.domain.workInstructions.selectedWo?.workOrder);
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, "WI");
                             }
                             this.unlockGenericRecord();
                             this.updateDmWhereUsedList();

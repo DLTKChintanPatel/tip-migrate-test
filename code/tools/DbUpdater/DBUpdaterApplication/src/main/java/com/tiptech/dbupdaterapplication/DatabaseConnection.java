@@ -384,16 +384,12 @@ public class DatabaseConnection {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
             String[] splittedConnectionUrl = connectionUrl.split(":");
-            // Extract just the SID/service name to use as TNS alias
-            // Format: jdbc:oracle:thin:@localhost:1521:TIPQACDB -> TIPQACDB
+            serverName = "" + splittedConnectionUrl[3].substring(1);
+            if (splittedConnectionUrl.length >= 5) {
+                serverName += ":" + splittedConnectionUrl[4];
+            }
             if(splittedConnectionUrl.length == 6) {
-                serverName = splittedConnectionUrl[5];
-            } else {
-                // Fallback to host:port format if SID not present
-                serverName = "" + splittedConnectionUrl[3].substring(1);
-                if (splittedConnectionUrl.length >= 5) {
-                    serverName += ":" + splittedConnectionUrl[4];
-                }
+                serverName+= "/" + splittedConnectionUrl[5];
             }
         }
         return serverName;
@@ -437,21 +433,9 @@ public class DatabaseConnection {
                 }
                 //Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
             } else {
-                // Quote the entire connection string and escape inner quotes to handle special characters in password
-                // Format: sqlplus "username/\"password\"@tnsalias"
-                sqlCommand = "sqlplus -S \"" + connectionSettings.getUserName() + "/\\\"" + connectionSettings.getPassword() + "\\\"@" + serverName + "\"";
+                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
                 //Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
             }
-
-            // Log the actual command being executed (with password masked for security)
-            String maskedCommand = sqlCommand.replaceAll(connectionSettings.getPassword(), "****");
-            System.out.println("=== DBUpdater SQL*Plus Command ===");
-            System.out.println("Executing: " + maskedCommand);
-            System.out.println("TNS_ADMIN: " + System.getenv("TNS_ADMIN"));
-            System.out.println("Server Name: " + serverName);
-            System.out.println("==================================");
-            Log.appendLog("Executing SQL*Plus command for: " + file.getName());
-
             //Log.appendLog("About to establish DB connection");
             if(Settings.os.contains("win")) {
                 processBuilder.command("cmd.exe", "/c", sqlCommand);

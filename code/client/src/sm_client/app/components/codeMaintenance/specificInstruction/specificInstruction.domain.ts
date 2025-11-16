@@ -72,6 +72,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     lockedByOther: boolean;
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.SN;
+    lastCheckedLockSn: number;
 
     constructor() {
         super();

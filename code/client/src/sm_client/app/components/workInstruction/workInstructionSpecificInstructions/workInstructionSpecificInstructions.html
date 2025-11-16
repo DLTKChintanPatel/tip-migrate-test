@@ -6,7 +6,19 @@
         <div class="col-md-8">
             <div class="pull-right">
                 <button id='workInstructionSpecificInstructionsButton1' class="btn btn-md" [ngClass]="{'btn-default': displaySpecInstDetail == false, 'btn-primary': displaySpecInstDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
-                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary" [disabled]="domain.workInstructions.recordEdited == true || domain.accessType != 'E' || !canEditOrDeleteSpecificInstruction()"  (click)="copyHeaderSpecificInstruction()" >{{vari[0].COPY_HEADER}}</button> 
+                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary" [disabled]="(domain.wiSpecInstLockState.lockedSn > 0 && !domain.wiSpecInstLockState.lockedByOther) || domain.accessType != 'E' || !canEditOrDeleteSpecificInstruction()"  (click)="copyHeaderSpecificInstruction()" >{{vari[0].COPY_HEADER}}</button>
+                <button id='wiSpecInstLockBtn' class="btn btn-primary"
+                    *ngIf="domain.wiSpecInstLockState.lockedByOther || domain.wiSpecInstLockState.lockedSn > 0"
+                    [attr.title]="domain.wiSpecInstLockState.recordLockStatusMessage"
+                    [disabled]="!domain.workInstructions.specificInstructions">
+                    <i class="fa fa-lock fa-lg"></i>
+                </button>
+                <button id='wiSpecInstUnlockBtn' class="btn"
+                    [hidden]="domain.wiSpecInstLockState.lockedSn > 0 || domain.wiSpecInstLockState.lockedByOther"
+                    [attr.title]="vari[0].RECORD_IS_NOT_LOCKED || 'Record is not Locked'"
+                    [disabled]="!domain.workInstructions.specificInstructions">
+                    <i class="fa fa-unlock fa-lg"></i>
+                </button>
                 <button id='workInstructionSpecificInstructionsButton3' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -20,17 +32,17 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button id='workInstructionSpecificInstructionsButton7' class="btn" attr.title="{{vari[0].NEW}}"
-                 [disabled]="isSpecificInstructionCreateDisabled()  || domain.wiLockState.lockedByOther" 
+                 [disabled]="isSpecificInstructionCreateDisabled()"
                  (click)="createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton8' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isSpecificInstructionDeleteDisabled()  || domain.wiLockState.lockedByOther" (click)="deleteSpecificInstruction()">
+                <button id='workInstructionSpecificInstructionsButton8' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isSpecificInstructionDeleteDisabled() || domain.wiLockState.lockedByOther || domain.wiSpecInstLockState.lockedByOther" (click)="deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (click)="saveSpecificInstruction()">
+                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="(domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0 && domain.wiSpecInstLockState.lockedSn == 0) || domain.wiSpecInstLockState.lockedByOther || domain.accessType != 'E' " (click)="saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (mousedown)="cancelChanges()">
+                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="(domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0 && domain.wiSpecInstLockState.lockedSn == 0) || domain.wiSpecInstLockState.lockedByOther || domain.accessType != 'E' " (mousedown)="cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
