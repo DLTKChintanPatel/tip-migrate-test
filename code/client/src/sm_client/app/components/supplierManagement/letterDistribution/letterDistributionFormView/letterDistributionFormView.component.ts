@@ -19,6 +19,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { SupplierLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierLetterDistributionRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'letter-distribution-form-view',
@@ -27,8 +29,12 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
-    ],})
+        TipAttributeDirectivesModule,
+        TipDownloadFileComponent,
+        TipTrimSpaceModule,
+        SupplierFindFormComponent
+    ]
+})
 export class LetterDistributionFormViewComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

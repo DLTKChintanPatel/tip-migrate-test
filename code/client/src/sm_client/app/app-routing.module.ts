@@ -2582,6 +2582,14 @@ export const routes: Routes = [
         loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
         children: [
           {
+            path: 'bidcalculator',
+            loadComponent: () => import('./components/supplierManagement/bidCalculator/bidCalculator.component').then(m => m.BidCalculatorComponent)
+          },
+          {
+            path: 'letterdistribution',
+            loadChildren: () => import('./components/supplierManagement/letterDistribution/letterDistribution.routes').then(m => m.LetterDistributionRoute)
+          },
+          {
             path: 'purchasingdetail',
             loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
           }
@@ -3123,16 +3131,6 @@ export const routes: Routes = [
       {
         path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
-      },
-      {
-        path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
       },
       {
         path: 'suppliermaster',
