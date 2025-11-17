@@ -26,27 +26,29 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',
 	templateUrl: './riMaintainLocByInspectionQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    LocationFindFormComponent,
-    PartNumberFindFormComponent,
-    PoNumberFindFormComponent,
-    SupplierFindFormComponent,
-    WarehouseFindFormComponent,
-    FactoryFindFormComponent,
-    ReceiverFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        WarehouseFindFormComponent,
+        FactoryFindFormComponent,
+        ReceiverFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
     angularDataService: AngularDataService;
@@ -106,16 +108,16 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
         this.updateMRUs();
         let params : RiMaintainLocByInspListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "receiverNum":  this.domain.userData.receiverNum,
-            "poNumber":     this.domain.userData.poNumber,
-            "partNumber":   this.domain.userData.partNumber,
-            "supplier":     this.domain.userData.supplier,
-            "siteCode":     this.domain.userData.siteCode,
-            "location":     this.domain.userData.location,
-            "warehouse":    this.domain.userData.warehouse,
-            "factoryCode":  this.domain.userData.factoryCode,
-            "dateRecFrom":  dateToFrmtDate(this.domain.userData.dateRecFrom),
-            "dateRecTo":    dateToFrmtDate(this.domain.userData.dateRecTo)
+            "receiverNum":  this.domain.queryData.receiverNum,
+            "poNumber":     this.domain.queryData.poNumber,
+            "partNumber":   this.domain.queryData.partNumber,
+            "supplier":     this.domain.queryData.supplier,
+            "siteCode":     this.domain.queryData.siteCode,
+            "location":     this.domain.queryData.location,
+            "warehouse":    this.domain.queryData.warehouse,
+            "factoryCode":  this.domain.queryData.factoryCode,
+            "dateRecFrom":  dateToFrmtDate(this.domain.queryData.dateRecFrom),
+            "dateRecTo":    dateToFrmtDate(this.domain.queryData.dateRecTo)
         };
 
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params )
@@ -132,38 +134,38 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     }
 
     updateMRUs () {
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplier);
+        if (this.domain.queryData.supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
-        if (this.domain.userData.poNumber) {
-            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.userData.poNumber);
+        if (this.domain.queryData.poNumber) {
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
-        if (this.domain.userData.location) {
-            this.angularDataService.addMRUEntry('locationMRU', this.domain.userData.location);
+        if (this.domain.queryData.location) {
+            this.angularDataService.addMRUEntry('locationMRU', this.domain.queryData.location);
         }
-        if (this.domain.userData.warehouse) {
-            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.userData.warehouse);
+        if (this.domain.queryData.warehouse) {
+            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
         }
-        if (this.domain.userData.factoryCode) {
-            this.angularDataService.addMRUEntry('factoryCodeMRU', this.domain.userData.factoryCode);
+        if (this.domain.queryData.factoryCode) {
+            this.angularDataService.addMRUEntry('factoryCodeMRU', this.domain.queryData.factoryCode);
         }
-        if (this.domain.userData.receiverNum) {
-            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.userData.receiverNum);
+        if (this.domain.queryData.receiverNum) {
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
         }
     }
 
     updateSiteCode () {
         this.siteCodes = [ '' ];
         if (this.userData.restrictSupplier) {
-            let supplier = this.domain.userData.supplier;
+            let supplier = this.domain.queryData.supplier;
             for (let i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
-            if (this.siteCodes && this.domain.userData.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
-                this.domain.userData.siteCode = "";
+            if (this.siteCodes && this.domain.queryData.siteCode && this.siteCodes.indexOf(this.domain.queryData.siteCode) < 0) {
+                this.domain.queryData.siteCode = "";
             }
         } else {
             this.validateSupplierAndGetSiteCodes();
@@ -171,15 +173,15 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.userData && this.domain.userData.supplier) {
+        if (this.domain.queryData && this.domain.queryData.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier":     this.domain.queryData.supplier
             };
             this.riMaintainLocByInspectionQueryService.getSupplierName(params).subscribe(data => {
                 this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodes && this.domain?.userData?.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
-                    this.domain.userData.siteCode = "";
+                if (this.siteCodes && this.domain?.queryData?.siteCode && this.siteCodes.indexOf(this.domain.queryData.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
                 }
                 this.siteCodes.sort();
             });
@@ -216,32 +218,32 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
 
     /// click Ok methods
     receiverFindFormGridClickOK(rowData) {
-        this.domain.userData.receiverNum = rowData[0].receiverNum;
+        this.domain.queryData.receiverNum = rowData[0].receiverNum;
     }
 
     partNumberFindFormGridClickOK(rowData) {
-        this.domain.userData.partNumber = rowData[0].partNumber;
+        this.domain.queryData.partNumber = rowData[0].partNumber;
     }
 
     supplierFindFormGridClickOK(rowData) {
-        this.domain.userData.supplier = rowData[0].supplierNumber;
+        this.domain.queryData.supplier = rowData[0].supplierNumber;
         this.updateSiteCode();
     }
 
     wareHouseFindFormGridClickOK(rowData) {
-        this.domain.userData.warehouse = rowData[0].warehouse;
+        this.domain.queryData.warehouse = rowData[0].warehouse;
     }
 
     poNumberFindFormGridClickOK(rowData) {
-        this.domain.userData.poNumber = rowData[0].poNumber;
+        this.domain.queryData.poNumber = rowData[0].poNumber;
     }
 
     locationFindFormGridClickOK(rowData) {
-        this.domain.userData.location = rowData[0].locateCode;
+        this.domain.queryData.location = rowData[0].locateCode;
     }
 
     factoryFindFormGridClickOK(rowData){
-        this.domain.userData.factoryCode = rowData[0].factoryCode;
+        this.domain.queryData.factoryCode = rowData[0].factoryCode;
     }
 
 }

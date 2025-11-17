@@ -13,18 +13,16 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
-	selector: 'ri-priority-by-project',
+    selector: 'ri-priority-by-project',
     templateUrl: './riPriorityByProject.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByProjectService: RiPriorityByProjectService;
     angularDataService: AngularDataService;

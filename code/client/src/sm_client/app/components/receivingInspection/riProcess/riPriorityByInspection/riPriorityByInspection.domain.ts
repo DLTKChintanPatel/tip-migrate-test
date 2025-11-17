@@ -22,8 +22,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     currentSelectedRecord: RiPriorityByInspDTO;
     originalGridData: (RiPriorityByInspDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +35,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'RIfrmPriorityReceiver23';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riprioritybyinspection", "BY_INSPECTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/riprioritybyinspection", "BY_INSPECTION");
         this.clear();
     }
 
@@ -50,10 +49,6 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,10 +156,6 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

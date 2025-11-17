@@ -12,21 +12,25 @@ import {LocationFindFormComponent} from "src/sm_client/app/components/common/fin
 import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {RiRecordLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
     templateUrl: './riMaintainLocByInspectionFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-    LocationFindFormComponent,
-    WarehouseFindFormComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        LocationFindFormComponent,
+        WarehouseFindFormComponent,
+        CapitalizeDirective
+    ]
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;

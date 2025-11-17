@@ -2202,11 +2202,31 @@ export const routes: Routes = [
       },
       {
         path: 'receivinginspection',
-        loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
+        loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
         path: 'riinspectionleveltolotqty',
         loadChildren: () => import('./components/receivingInspection/inspectionLevelToLotQty/inspectionLevelToLotQty.route').then(m => m.InspectionLevelToLotQtyRoute)
+      },
+      {
+        path: 'rimaintainlocbyinspection',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.route').then(m => m.riMaintainLocByInspectionRoute)
+      },
+      {
+        path: 'riprioritybyinspection',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection.route').then(m => m.riPriorityByInspectionRoute)
+      },
+      {
+        path: 'riprioritybypartnumber',
+        loadChildren: () => import('./components/codeMaintenance/riPriorityByPartNumber/riPriorityByPartNumber.route').then(m => m.riPriorityByPartNumberRoute)
+      },
+      {
+        path: 'riprioritybypolinenumber',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber.route').then(m => m.riPriorityByPoLineNumberRoute)
+      },
+      {
+        path: 'riprioritybyproject',
+        loadChildren: () => import('./components/codeMaintenance/riPriorityByProject/riPriorityByProject.route').then(m => m.riPriorityByProjectRoute)
       },
       {
         path: 'rimaintenance',
@@ -2310,16 +2330,18 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
-      },
-      {
         path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
+        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
+        children: [
+          {
+            path: 'purchasingdetail',
+            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
+          }
+        ]
       },
       {
         path: 'suppliermaster',
@@ -2631,7 +2653,7 @@ export const routes: Routes = [
       },
       {
         path: 'receivinginspection',
-        loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
+        loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
         path: 'rimaintenance',
@@ -2856,7 +2878,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',
@@ -2864,7 +2886,13 @@ export const routes: Routes = [
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
+        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
+        children: [
+          {
+            path: 'purchasingdetail',
+            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
+          }
+        ]
       },
       {
         path: 'suppliermaster',

@@ -201,9 +201,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false, router);
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return '/' + stateName.replace(/\./g, '/');
-    }
 
     ngOnInit(): void {
     super.onInit();
@@ -311,11 +308,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     disabledInitiate(){
     return this.domain.isScreenReadOnly 
-        || this.domain.isIdentificationTabEdited 
-        || this.domain.readOnlyRiRecord 
-        || this.getInspStatus() != 'W' 
-        || this.domain.lockedByOther 
-        || this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist'
+        || this.domain.isIdentificationTabEdited
+        || this.domain.readOnlyRiRecord
+        || this.getInspStatus() != 'W'
+        || this.domain.lockedByOther
+        || this.tipSharedService.stateInfoService.getCurrentState() == '/app/receivinginspection/receivinginspectionlist'
         || this.domain.isInitiationStarted;
     }
 
@@ -833,7 +830,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.domain.clearRiInitiateFlags();
                     // this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
-                    // if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
+                    // if (this.$state.current.name == "/app/receivinginspection/receivinginspectioncriteria") {
                     //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                     // } else {
                     if(this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "S") {
@@ -841,7 +838,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')]); 
+                            this.navigate(['/app/receivinginspection/receivinginspectionidentification']);
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -860,12 +857,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.router.navigate([this.convertStateToRoute('app.receivinginspection.traceableresult')], { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.navigateWithReload('/app/receivinginspection/traceableresult', { 'reload': true });
             } else {
-                this.router.navigate([this.convertStateToRoute('app.receivinginspection.nontraceableresult')], { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.navigateWithReload('/app/receivinginspection/nontraceableresult', { 'reload': true });
             }
         } else {
-            this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectioncriteria')]).then(() => window.location.reload());
+            this.navigateWithReload('/app/receivinginspection/receivinginspectioncriteria', {});
         }
     }
 
@@ -996,8 +993,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
-                if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')], { queryParams: {} });
+                if (this.tipShardService.stateInfoService.stateInfo.currentState == "/app/receivinginspection/receivinginspectionidentification") {
+                    this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {});
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1130,10 +1127,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
-                    if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
+                    if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/receivinginspection/receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else if(!this.domain.isInitiationStarted) { 
-                        this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectioncriteria')]);
+                    } else if(!this.domain.isInitiationStarted) {
+                        this.navigate(['/app/receivinginspection/receivinginspectioncriteria']);
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
@@ -1909,7 +1906,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.router.navigate([this.convertStateToRoute(this.domain.stateToReturn)], { queryParams: {"sessionSn": this.domain.sessionSn} });
+            this.navigate([this.domain.stateToReturn], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.sessionSn = null;
         }
@@ -2102,7 +2099,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/receivinginspection/receivinginspectionlist';
     }
 
     navigationClicked(data): void {

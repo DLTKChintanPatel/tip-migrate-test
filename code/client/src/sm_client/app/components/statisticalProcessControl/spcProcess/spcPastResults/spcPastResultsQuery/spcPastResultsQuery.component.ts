@@ -21,6 +21,7 @@ import { SpcPastResultsQueryService } from './spcPastResultsQuery.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'spc-past-results-query',
@@ -36,8 +37,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ReceiverFindFormComponent,
         WorkCenterFindFormComponent,
         TipDateFieldModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsQueryService: SpcPastResultsQueryService;
@@ -128,7 +130,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
-                        this.router.navigate([this.convertStateToRoute('app.statisticalprocesscontrol.spcpastresults.spcpastresultslist')]);
+                        this.navigate(['/app/statisticalprocesscontrol/spcpastresults/spcpastresultslist'], {});
                     }
                 });
             }

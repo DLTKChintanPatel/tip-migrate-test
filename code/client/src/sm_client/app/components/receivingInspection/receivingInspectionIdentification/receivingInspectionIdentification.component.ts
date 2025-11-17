@@ -52,6 +52,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'receiving-inspection-identification',
@@ -84,7 +85,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipQaUiComponent,
         RiAuditTrail,
         RISerialNumber,
-        RITraceability
+        RITraceability,
+        TipValidationTypeInfoComponent
     ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

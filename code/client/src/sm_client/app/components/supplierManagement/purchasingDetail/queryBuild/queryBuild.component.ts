@@ -23,6 +23,8 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'query-build',
@@ -30,8 +32,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        
-        DxCheckBoxModule,        
+        TipDateFieldModule,
+        DxCheckBoxModule,
         FormsModule,
         PartNumberFindFormComponent,
         SupplierFindFormComponent,
@@ -39,9 +41,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartFamilyFindFormComponent,
         PartGroupFindFormComponent,
         PartCriticalityFindFormComponent,
-        RouteCodeFindFormComponent
-    ],})
-
+        RouteCodeFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{
     queryBuildService: QueryBuildService;
     angularDataService: AngularDataService;
@@ -130,7 +134,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         //     }
         // }
         this.supplierChanged();
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.suppliermanagement.purchasingdetail")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/suppliermanagement/purchasingdetail")) {
             this.purchasingDetailService.routeCodeList = [];
             this.purchasingDetailService.clauseList = [];
         }

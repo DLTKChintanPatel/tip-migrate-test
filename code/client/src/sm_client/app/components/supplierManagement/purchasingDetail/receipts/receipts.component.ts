@@ -23,8 +23,8 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
-
+    ]
+})
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     receiptsService: ReceiptsService;
     angularDataService: AngularDataService;
@@ -113,4 +113,4 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
             }
         });
     }
-}// Missing CommonModule export
+}
