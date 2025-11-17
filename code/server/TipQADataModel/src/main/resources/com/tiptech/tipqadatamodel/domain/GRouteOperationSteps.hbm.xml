@@ -161,7 +161,7 @@
     </property>
 
       <property name="startDate" type="timestamp">
-          <column name="START_DATE" length="7" not-null="true">
+          <column name="START_DATE" length="7">
               <comment>Date when operation step becomes effective</comment>
           </column>
       </property>
