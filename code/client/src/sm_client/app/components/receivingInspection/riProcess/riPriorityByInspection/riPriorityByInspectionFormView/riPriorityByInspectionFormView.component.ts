@@ -10,19 +10,23 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { RiRecordPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordPriorityUpdateRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+
 @Component({
     selector: 'ri-priority-by-inspection-form-view',
     templateUrl: './riPriorityByInspectionFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        ValidateNumber
+    ]
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController {
     riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;

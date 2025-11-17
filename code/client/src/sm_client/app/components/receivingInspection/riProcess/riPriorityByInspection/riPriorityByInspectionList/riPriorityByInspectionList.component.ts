@@ -15,12 +15,16 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import BaseComponentController from '../../../../baseComponent.controller';
 import { RiPriorityByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+
 @Component({
-	selector: 'ri-priority-by-inspection-list',
-	templateUrl: './riPriorityByInspectionList.html',
+    selector: 'ri-priority-by-inspection-list',
+    templateUrl: './riPriorityByInspectionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiPriorityByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByInspectionListService: RiPriorityByInspectionListService;
     domain: RiPriorityByInspectionDomain;

@@ -55,22 +55,22 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
         return [
             {
                 "name": "revisionHistoryTab",
-                "url": "app.statisticalprocesscontrol.spcparameters.spcparametersrevisionhistory",
+                "url": "/app/statisticalprocesscontrol/spcparameters/spcparametersrevisionhistory",
                 "title": "REVISION_HISTORY"
             },
             {
                 "name": "generalTab",
-                "url": "app.statisticalprocesscontrol.spcparameters.spcparametersgeneral",
+                "url": "/app/statisticalprocesscontrol/spcparameters/spcparametersgeneral",
                 "title": "GENERAL"
             },
             {
                 "name": "controlTab",
-                "url": "app.statisticalprocesscontrol.spcparameters.spcparameterscontrol",
+                "url": "/app/statisticalprocesscontrol/spcparameters/spcparameterscontrol",
                 "title": "CONTROL"
             },
             {
                 "name": "commentsTab",
-                "url": "app.statisticalprocesscontrol.spcparameters.spcparameterscomments",
+                "url": "/app/statisticalprocesscontrol/spcparameters/spcparameterscomments",
                 "title": "COMMENTS"
             }
         ]
