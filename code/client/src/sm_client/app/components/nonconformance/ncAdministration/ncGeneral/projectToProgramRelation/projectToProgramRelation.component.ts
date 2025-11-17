@@ -1,12 +1,11 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import {ProjectToProgramRelationService} from './projectToProgramRelation.service';
 import {ProjectToProgramRelationDomain} from './projectToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import BaseComponentController from "../../../../baseComponent.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
@@ -18,12 +17,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './projectToProgramRelation.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent
-  ],
-    
-  })
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{
     projectToProgramRelationService: ProjectToProgramRelationService;
     angularDataService: AngularDataService;
@@ -58,5 +56,4 @@ export class ProjectToProgramRelation extends ProjectToProgramRelationCommonCont
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 }

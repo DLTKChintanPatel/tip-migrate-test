@@ -20,6 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
 	selector: 'ri-master-relation-list',
 	templateUrl: './riMasterRelationList.html',
@@ -30,6 +31,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
+    ValidateNumber
   ]
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements AfterViewInit {
@@ -152,4 +154,4 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
             this.doFocus("skipChngReasonFld");
         }
     }
-}// Missing CommonModule export
+}

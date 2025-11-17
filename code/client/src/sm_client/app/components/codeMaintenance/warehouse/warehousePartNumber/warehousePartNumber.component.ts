@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -21,6 +21,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'warehouse-part-number',
@@ -28,10 +29,12 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        GridComponent,
-        FormsModule
-    ],})
-
+        FormsModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipTrimSpaceModule
+    ]
+})
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{
     warehousePartNumberService: WarehousePartNumberService;
     angularDataService: AngularDataService;
@@ -168,15 +171,12 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.warehousePartNumberData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
                 let lastSelectedRow = self.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
@@ -197,7 +197,6 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentWarehouseRelationGridResults = items;
                             if (!self.firstLoad) {
                                 self.domain.currentPartRelationRecordIndex = 0;

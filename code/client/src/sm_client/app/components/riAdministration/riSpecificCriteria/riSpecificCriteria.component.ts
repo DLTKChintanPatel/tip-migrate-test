@@ -37,6 +37,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
@@ -53,7 +57,11 @@ let inputElem = null;
         PartNumberFindFormComponent,
         CustomerFindFormComponent,
         SupplierFindFormComponent,
-        ManufacturerFindFormComponent
+        ManufacturerFindFormComponent,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        TipQaUiDropDownComponent,
+        ValidationSetupComponent
     ]
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
