@@ -22,6 +22,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'allocation-status-form-view',
     templateUrl: './allocationStatusFormView.html',
@@ -31,7 +32,8 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     FormsModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent
+    GridComponent,
+    TipAttributeDirectivesModule
   ]
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {

@@ -12,6 +12,7 @@ import {
     StockRoomFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'imsetup-activation',
@@ -21,8 +22,9 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
         CommonModule,
         FormsModule,
         StockRoomFindFormComponent,
-        ToolTypeFindFormComponent
-    ],    
+        ToolTypeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;
