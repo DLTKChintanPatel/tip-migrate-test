@@ -25,7 +25,6 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     originalGridData: (GRepairOrders) [];
     newRecord: boolean;
     queryData: RepairOrderQueryData;
-    userData: RepairOrderQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +45,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmRepairOrders953';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.codemaintenance.repairorder", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/codemaintenance/repairorder", this.customTabSettings);
         this.clear();
     }
 
@@ -209,11 +208,6 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            // customerNumber: this.userData.restrictCustomer
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             // customerNumber: this.userData.restrictCustomer

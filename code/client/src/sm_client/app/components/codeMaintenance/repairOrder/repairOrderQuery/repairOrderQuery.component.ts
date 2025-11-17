@@ -2,7 +2,6 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RepairOrderQueryService } from './repairOrderQuery.service';
 import {RepairOrderDomain} from '../repairOrder.domain';
@@ -21,23 +20,25 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'repair-order-query',
 	templateUrl: './repairOrderQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    PartNumberFindFormComponent,
-    CustomerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipAttributeDirectivesModule
-  ]
-  })
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDateFieldModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
@@ -55,13 +56,12 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
-        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = !(this.userData.menuAccessMap.MDfrmRepairOrders953 && this.userData.menuAccessMap.MDfrmRepairOrders953.accessType == 'E');
-        this.domain.userData.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
+        this.domain.queryData.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
     }
 
     ngOnInit(): void {
@@ -72,15 +72,14 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         super.onDestroy();
     }
 
-    queryData(){
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
-        if ( this.domain.userData.partNumber ) {
-            this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.userData.partNumber );
+    queryData() {
+        if ( this.domain.queryData.partNumber ) {
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
         }
-        if ( this.domain.userData.customerNumber ) {
-            this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.userData.customerNumber );
+        if ( this.domain.queryData.customerNumber ) {
+            this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.queryData.customerNumber );
         }
-        let queryDateCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDateCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDateCopy);
         let params: RepairOrderListRequestDTO = {
             "repairOrder": {
@@ -102,13 +101,12 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
                 "qtyShipped":           queryDateCopy.qtyShipped,
                 "qtyInWip":             queryDateCopy.qtyInWip,
             },
-            "rStatus":              this.domain.userData.active ? "A" : "I",
+            "rStatus":              this.domain.queryData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "queryLbu":             this.domain.queryData.usingChildren
         };
         this.repairOrderQueryService.getRepairOrderList(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getRepairOrderList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -130,7 +128,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     }
      
     customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
-        this.domain.userData.customerNumber = rows[0].customer;
+        this.domain.queryData.customerNumber = rows[0].customer;
     }
 
     openPartNumberFindForm() {
@@ -138,6 +136,6 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     }
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
-        this.domain.userData.partNumber = rows[0].partNumber;
+        this.domain.queryData.partNumber = rows[0].partNumber;
     }
 }

@@ -18,6 +18,8 @@ import {
 import {
     GetItemMasterQueryResponseObject
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 type tcmOverConsumptionValidationType = {
     id: string,
@@ -31,7 +33,11 @@ type tcmOverConsumptionValidationType = {
     imports: [
         CommonModule,
         FormsModule,
-        DesignAuthorityFindFormComponent
+        DesignAuthorityFindFormComponent,
+        CountryCodeFindFormComponent,
+        LocationFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
     ]
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {

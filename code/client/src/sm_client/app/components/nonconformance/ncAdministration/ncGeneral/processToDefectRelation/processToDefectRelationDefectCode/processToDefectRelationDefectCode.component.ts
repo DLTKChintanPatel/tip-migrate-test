@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,6 +22,7 @@ import { ProcessDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/datas
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { ProcessDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelSaveRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DxTextBoxModule } from 'devextreme-angular';
 interface DefectCodeToSave extends GDefectCodes {
     gprocessToDefectRelPk?: number
 };
@@ -32,10 +33,11 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         DefectCodeFindFormComponent
-    ],    
+    ]
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
@@ -129,7 +131,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -153,7 +154,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.processToDefectRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.processToDefectRelationGridData[this.selectedRelationIndex];
@@ -183,7 +183,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.processToDefectRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -225,7 +224,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
             "processCode":  this.domain.currentSelectedRecord.processCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.processToDefectRelationDefectCodeService.deleteProcessToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -345,7 +344,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.processToDefectRelationDefectCodeService.saveProcessToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
