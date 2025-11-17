@@ -1,31 +1,32 @@
-// LINT_TAG AUTO_GENERATED
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+
+// Apache Tika for document text extraction
+import org.apache.tika.Tika;
+import org.apache.tika.exception.TikaException;
 
 /**
  * DelaController
@@ -50,6 +51,21 @@ public class DelaController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private com.tiptech.dela.service.DelaDocumentIndexingService documentIndexingService;
+
+    @Autowired
+    private com.tiptech.dela.repository.DelaSQLiteRepository sqliteRepository;
+
+    @Autowired
+    private com.tiptech.dela.service.DelaVectorSearchService vectorSearchService;
+
+    @Autowired
+    private com.tiptech.dela.service.DGPTService dgptService;
+
+    // Apache Tika for extracting text from various document formats
+    private final Tika tika = new Tika();
 
     /**
      * Serves the Agent Card at /.well-known/agent.json
@@ -188,21 +204,146 @@ public class DelaController {
      */
     private ResponseEntity<?> handleMessageSend(Object params, Object id, HttpServletRequest request) {
         try {
-            // TODO: Implement actual AI service integration
-            // For now, return a mock response following A2A protocol format
+            // Extract user message
+            String userMessage = extractUserMessage(params);
+            logger.info("User message: {}", userMessage);
+
+            // Process document attachments and index them automatically
+            List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+
+            // Build response message
+            StringBuilder responseText = new StringBuilder();
+
+            if (!processedDocs.isEmpty()) {
+                // User uploaded documents
+                responseText.append("I've received and indexed your document(s):\n\n");
+
+                for (Map<String, Object> doc : processedDocs) {
+                    String fileName = (String) doc.get("fileName");
+                    Boolean indexed = (Boolean) doc.get("indexed");
+
+                    if (Boolean.TRUE.equals(indexed)) {
+                        Integer chunks = (Integer) doc.get("chunksIndexed");
+                        String dmsn = (String) doc.get("dmsn");
+                        responseText.append(String.format("✅ **%s**\n", fileName));
+                        responseText.append(String.format("   - Status: Successfully indexed\n"));
+                        responseText.append(String.format("   - Chunks: %d\n", chunks));
+                        responseText.append(String.format("   - DMSN: %s\n\n", dmsn));
+                    } else {
+                        String error = (String) doc.get("error");
+                        responseText.append(String.format("❌ **%s**\n", fileName));
+                        responseText.append(String.format("   - Status: Failed to index\n"));
+                        if (error != null) {
+                            responseText.append(String.format("   - Error: %s\n\n", error));
+                        }
+                    }
+                }
+
+                // Only show success message if at least one document was indexed
+                long successCount = processedDocs.stream()
+                    .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
+                    .count();
+
+                if (successCount > 0) {
+                    responseText.append("These documents are now part of my knowledge base and I can answer questions about them!\n\n");
+                } else {
+                    responseText.append("Please upload text files (.txt, .md, .json, .xml, .csv) for indexing.\n\n");
+                }
+
+                if (userMessage != null && !userMessage.trim().isEmpty()) {
+                    responseText.append("Regarding your message: \"").append(userMessage).append("\"\n\n");
+                    responseText.append("I'm currently in development mode. Full AI integration is coming soon!");
+                }
+            } else {
+                // No documents, just a message - use RAG to answer
+                if (userMessage != null && !userMessage.trim().isEmpty()) {
+                    try {
+                        // Step 1: Search for relevant document chunks
+                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocuments(
+                            userInfo.getLoginId(),
+                            userMessage,
+                            5, // top 5 results
+                            userInfo.getBusinessUnit()
+                        );
+
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            // Step 2: Build context from search results
+                            String context = vectorSearchService.buildContextFromResults(searchResults, 4000);
+
+                            // Step 3: Create RAG prompt with context
+                            String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                                "Answer the user's question based on the provided document context. " +
+                                "If the context doesn't contain relevant information, say so clearly. " +
+                                "Always cite the document names when providing information.";
+
+                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                                "User Question: " + userMessage + "\n\n" +
+                                "Please answer based on the context above and cite the document names.";
+
+                            // Step 4: Get completion from DGPT
+                            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
+                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
+
+                            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
+                                userInfo.getLoginId(),
+                                messages,
+                                java.util.UUID.randomUUID().toString(),
+                                1,
+                                "dela-rag-chat"
+                            );
+
+                            // Step 5: Extract answer from completion
+                            if (completionResponse != null && completionResponse.getCompletion() != null &&
+                                completionResponse.getCompletion().getChoices() != null &&
+                                !completionResponse.getCompletion().getChoices().isEmpty()) {
+
+                                String aiAnswer = completionResponse.getCompletion().getChoices().get(0)
+                                    .getMessage().getContent();
+
+                                responseText.append(aiAnswer);
+
+                                // Add source documents footer
+                                responseText.append("\n\n---\n**Sources:** ");
+                                for (int i = 0; i < searchResults.size() && i < 3; i++) {
+                                    if (i > 0) responseText.append(", ");
+                                    responseText.append(searchResults.get(i).getDocumentTitle());
+                                }
+                            } else {
+                                responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
+                            }
+
+                        } else {
+                            // No relevant documents found
+                            responseText.append("I couldn't find any documents in my knowledge base related to your question.\n\n");
+                            responseText.append("**Your question:** ").append(userMessage).append("\n\n");
+                            responseText.append("Please upload relevant documents first, and I'll be able to answer questions about them.");
+                        }
+
+                    } catch (Exception e) {
+                        logger.error("Error in RAG pipeline", e);
+                        responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
+                        responseText.append("Please try again or upload documents for me to search.");
+                    }
+                } else {
+                    responseText.append("Hello! I'm Dela, your AI assistant integrated with TIP. " +
+                            "I can answer questions about your uploaded documents. " +
+                            "How can I help you with your quality assurance tasks today?");
+                }
+            }
 
             // Create content object (must be an object with type and text fields)
             Map<String, Object> content = new HashMap<>();
             content.put("type", "text");
-            content.put("text", "Hello! I'm Dela, your AI assistant integrated with TIP. I'm currently in development mode. " +
-                    "The backend is working correctly! How can I help you with your quality assurance tasks today?");
+            content.put("text", responseText.toString());
 
             // Create the message result according to A2A protocol
             Map<String, Object> result = new HashMap<>();
             result.put("role", "assistant");
             result.put("content", content);
 
-            logger.info("Returning mock response for message/send to user: {}", userInfo.getLoginId());
+            logger.info("Returning response for message/send to user: {} (processed {} documents)",
+                    userInfo.getLoginId(), processedDocs.size());
 
             return ResponseEntity.ok(createSuccessResponse(result, id));
 
@@ -232,15 +373,138 @@ public class DelaController {
             // Get the writer
             PrintWriter writer = response.getWriter();
 
-            // TODO: Integrate with actual Dela AI service using DGPTService
-            // Extract user message and implement RAG pipeline here
-            String responseText = "Hello! I'm Dela, your AI assistant integrated with TIP. " +
-                    "I'm currently in development mode. How can I help you with your quality assurance tasks today?";
+            // Extract user message
+            String userMessage = extractUserMessage(params);
+            logger.info("User message (stream): {}", userMessage);
+
+            // Process document attachments and index them automatically
+            List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+
+            // Build response message
+            StringBuilder responseText = new StringBuilder();
+
+            if (!processedDocs.isEmpty()) {
+                // User uploaded documents
+                responseText.append("I've received and indexed your document(s):\n\n");
+
+                for (Map<String, Object> doc : processedDocs) {
+                    String fileName = (String) doc.get("fileName");
+                    Boolean indexed = (Boolean) doc.get("indexed");
+
+                    if (Boolean.TRUE.equals(indexed)) {
+                        Integer chunks = (Integer) doc.get("chunksIndexed");
+                        String dmsn = (String) doc.get("dmsn");
+                        responseText.append(String.format("✅ **%s**\n", fileName));
+                        responseText.append(String.format("   - Status: Successfully indexed\n"));
+                        responseText.append(String.format("   - Chunks: %d\n", chunks));
+                        responseText.append(String.format("   - DMSN: %s\n\n", dmsn));
+                    } else {
+                        String error = (String) doc.get("error");
+                        responseText.append(String.format("❌ **%s**\n", fileName));
+                        responseText.append(String.format("   - Status: Failed to index\n"));
+                        if (error != null) {
+                            responseText.append(String.format("   - Error: %s\n\n", error));
+                        }
+                    }
+                }
+
+                // Only show success message if at least one document was indexed
+                long successCount = processedDocs.stream()
+                    .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
+                    .count();
+
+                if (successCount > 0) {
+                    responseText.append("These documents are now part of my knowledge base and I can answer questions about them!\n\n");
+                } else {
+                    responseText.append("Please upload text files (.txt, .md, .json, .xml, .csv) for indexing.\n\n");
+                }
+
+                if (userMessage != null && !userMessage.trim().isEmpty()) {
+                    responseText.append("Regarding your message: \"").append(userMessage).append("\"\n\n");
+                    responseText.append("I'm currently in development mode. Full AI integration is coming soon!");
+                }
+            } else {
+                // No documents, just a message - use RAG to answer
+                if (userMessage != null && !userMessage.trim().isEmpty()) {
+                    try {
+                        // Step 1: Search for relevant document chunks
+                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocuments(
+                            userInfo.getLoginId(),
+                            userMessage,
+                            5, // top 5 results
+                            userInfo.getBusinessUnit()
+                        );
+
+                        if (searchResults != null && !searchResults.isEmpty()) {
+                            // Step 2: Build context from search results
+                            String context = vectorSearchService.buildContextFromResults(searchResults, 4000);
+
+                            // Step 3: Create RAG prompt with context
+                            String systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                                "Answer the user's question based on the provided document context. " +
+                                "If the context doesn't contain relevant information, say so clearly. " +
+                                "Always cite the document names when providing information.";
+
+                            String userPrompt = "Context from uploaded documents:\n\n" + context + "\n\n" +
+                                "User Question: " + userMessage + "\n\n" +
+                                "Please answer based on the context above and cite the document names.";
+
+                            // Step 4: Get completion from DGPT
+                            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
+                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
+
+                            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
+                                userInfo.getLoginId(),
+                                messages,
+                                java.util.UUID.randomUUID().toString(),
+                                1,
+                                "dela-rag-chat"
+                            );
+
+                            // Step 5: Extract answer from completion
+                            if (completionResponse != null && completionResponse.getCompletion() != null &&
+                                completionResponse.getCompletion().getChoices() != null &&
+                                !completionResponse.getCompletion().getChoices().isEmpty()) {
+
+                                String aiAnswer = completionResponse.getCompletion().getChoices().get(0)
+                                    .getMessage().getContent();
+
+                                responseText.append(aiAnswer);
+
+                                // Add source documents footer
+                                responseText.append("\n\n---\n**Sources:** ");
+                                for (int i = 0; i < searchResults.size() && i < 3; i++) {
+                                    if (i > 0) responseText.append(", ");
+                                    responseText.append(searchResults.get(i).getDocumentTitle());
+                                }
+                            } else {
+                                responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
+                            }
+
+                        } else {
+                            // No relevant documents found
+                            responseText.append("I couldn't find any documents in my knowledge base related to your question.\n\n");
+                            responseText.append("**Your question:** ").append(userMessage).append("\n\n");
+                            responseText.append("Please upload relevant documents first, and I'll be able to answer questions about them.");
+                        }
+
+                    } catch (Exception e) {
+                        logger.error("Error in RAG pipeline (stream)", e);
+                        responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
+                        responseText.append("Please try again or upload documents for me to search.");
+                    }
+                } else {
+                    responseText.append("Hello! I'm Dela, your AI assistant integrated with TIP. " +
+                            "I can answer questions about your uploaded documents. " +
+                            "How can I help you with your quality assurance tasks today?");
+                }
+            }
 
             // Create message parts for A2A status-update protocol
             Map<String, Object> textPart = new HashMap<>();
             textPart.put("kind", "text");
-            textPart.put("text", responseText);
+            textPart.put("text", responseText.toString());
 
             java.util.List<Map<String, Object>> parts = new java.util.ArrayList<>();
             parts.add(textPart);
@@ -277,8 +541,8 @@ public class DelaController {
             writer.write(sseData);
             writer.flush();
 
-            logger.info("SSE stream sent successfully to user: {} (length: {} bytes)",
-                    userInfo.getLoginId(), sseData.length());
+            logger.info("SSE stream sent successfully to user: {} (processed {} documents, length: {} bytes)",
+                    userInfo.getLoginId(), processedDocs.size(), sseData.length());
 
             // Close the writer to signal end of stream
             writer.close();
@@ -351,6 +615,144 @@ public class DelaController {
         }
     }
 
+    // ============================================================
+    // Admin Endpoints - Document Indexing
+    // ============================================================
+
+    /**
+     * Admin endpoint to index documents in batch
+     * POST /sm/dela/admin/index-documents
+     *
+     * Request body:
+     * {
+     *   "documents": [
+     *     {
+     *       "dmsn": "DOC-001",
+     *       "content": "Document text content...",
+     *       "metadata": {
+     *         "businessUnit": "BU001",
+     *         "fileName": "test.pdf",
+     *         "documentTitle": "Test Document"
+     *       }
+     *     }
+     *   ]
+     * }
+     */
+    @RequestMapping(value = "/sm/dela/admin/index-documents", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> indexDocuments(@RequestBody Map<String, Object> requestBody) {
+        try {
+            logger.info("Admin indexing request from user: {}", userInfo.getLoginId());
+
+            // Validate request
+            if (!requestBody.containsKey("documents")) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Missing 'documents' field"));
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> documents = (List<Map<String, Object>>) requestBody.get("documents");
+
+            if (documents == null || documents.isEmpty()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Documents list is empty"));
+            }
+
+            // Check if services are available
+            if (!documentIndexingService.isDGPTAvailable(userInfo.getLoginId())) {
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                        .body(Map.of("error", "DGPT service not available"));
+            }
+
+            if (!documentIndexingService.isVectorExtensionAvailable()) {
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                        .body(Map.of("error", "Vectorlite extension not loaded"));
+            }
+
+            // Process batch indexing
+            logger.info("Starting batch indexing for {} documents", documents.size());
+            Map<String, Object> result = documentIndexingService.indexDocumentsBatch(userInfo.getLoginId(), documents);
+
+            logger.info("Batch indexing complete: {}", result);
+
+            return ResponseEntity.ok(result);
+
+        } catch (Exception e) {
+            logger.error("Error in batch indexing", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Internal error: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Admin endpoint to get indexing statistics
+     * GET /sm/dela/admin/stats
+     */
+    @RequestMapping(value = "/sm/dela/admin/stats", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getIndexingStats() {
+        try {
+            logger.info("Indexing stats requested by user: {}", userInfo.getLoginId());
+
+            Map<String, Object> stats = documentIndexingService.getIndexingStats();
+
+            // Add service status
+            stats.put("dgptAvailable", documentIndexingService.isDGPTAvailable(userInfo.getLoginId()));
+            stats.put("vectorExtensionAvailable", documentIndexingService.isVectorExtensionAvailable());
+
+            return ResponseEntity.ok(stats);
+
+        } catch (Exception e) {
+            logger.error("Error getting indexing stats", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Internal error: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Admin endpoint to test vector search
+     * POST /sm/dela/admin/test-search
+     *
+     * Request body:
+     * {
+     *   "query": "search query text",
+     *   "limit": 10,
+     *   "threshold": 0.7
+     * }
+     */
+    @RequestMapping(value = "/sm/dela/admin/test-search", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> testVectorSearch(@RequestBody Map<String, Object> requestBody) {
+        try {
+            logger.info("Test search requested by user: {}", userInfo.getLoginId());
+
+            String query = (String) requestBody.getOrDefault("query", "");
+            int limit = (int) requestBody.getOrDefault("limit", 10);
+            double threshold = (double) requestBody.getOrDefault("threshold", 0.7);
+
+            if (query.isEmpty()) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Query text is required"));
+            }
+
+            // This endpoint will be implemented in Week 3 with hybrid search
+            // For now, return a placeholder
+            Map<String, Object> result = new HashMap<>();
+            result.put("message", "Vector search endpoint - to be implemented in Week 3");
+            result.put("query", query);
+            result.put("limit", limit);
+            result.put("threshold", threshold);
+
+            return ResponseEntity.ok(result);
+
+        } catch (Exception e) {
+            logger.error("Error in test search", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Internal error: " + e.getMessage()));
+        }
+    }
+
+    // ============================================================
+    // JSON-RPC Helper Methods (Tasks)
+    // ============================================================
+
     /**
      * Handle tasks/pushNotificationConfig/set JSON-RPC method
      * Sets push notification configuration for a task
@@ -380,6 +782,226 @@ public class DelaController {
         } catch (Exception e) {
             logger.error("Error in handleGetPushNotificationConfig", e);
             return ResponseEntity.ok(createErrorResponse(-32603, "Error getting push notification config: " + e.getMessage(), id));
+        }
+    }
+
+    /**
+     * Extract and process document attachments from A2A protocol message
+     * Automatically indexes uploaded documents into the vector database
+     *
+     * @param params The message params from the A2A protocol request
+     * @return List of processed document info (dmsn, filename, indexed status)
+     */
+    private List<Map<String, Object>> processDocumentAttachments(Object params) {
+        List<Map<String, Object>> processedDocs = new ArrayList<>();
+
+        try {
+            if (!(params instanceof Map)) {
+                return processedDocs;
+            }
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> paramsMap = (Map<String, Object>) params;
+
+            // Extract message object
+            Object messageObj = paramsMap.get("message");
+            if (!(messageObj instanceof Map)) {
+                return processedDocs;
+            }
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> message = (Map<String, Object>) messageObj;
+
+            // Extract parts array
+            Object partsObj = message.get("parts");
+            if (!(partsObj instanceof List)) {
+                return processedDocs;
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> parts = (List<Map<String, Object>>) partsObj;
+
+            // Process each part looking for file attachments
+            for (Map<String, Object> part : parts) {
+                String kind = (String) part.get("kind");
+
+                if ("file".equals(kind)) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> file = (Map<String, Object>) part.get("file");
+
+                    if (file != null) {
+                        String fileName = (String) file.get("name");
+                        String mimeType = (String) file.get("mimeType");
+                        String base64Content = (String) file.get("bytes");
+
+                        if (fileName != null && base64Content != null) {
+                            try {
+                                // Check file size limit (10MB max to prevent OOM)
+                                int base64Length = base64Content.length();
+                                int estimatedSizeBytes = (base64Length * 3) / 4; // Base64 to bytes conversion
+                                int maxSizeMB = 10;
+                                int maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+                                if (estimatedSizeBytes > maxSizeBytes) {
+                                    logger.warn("Document {} exceeds size limit: {} MB (max: {} MB)",
+                                        fileName, estimatedSizeBytes / (1024 * 1024), maxSizeMB);
+
+                                    Map<String, Object> docInfo = new HashMap<>();
+                                    docInfo.put("fileName", fileName);
+                                    docInfo.put("indexed", false);
+                                    docInfo.put("error", "File size exceeds " + maxSizeMB + "MB limit");
+                                    processedDocs.add(docInfo);
+                                    continue;
+                                }
+
+                                // Decode base64 content first
+                                byte[] decodedBytes = Base64.getDecoder().decode(base64Content);
+
+                                // Extract text using Apache Tika (supports PDF, Word, Excel, PPT, images, etc.)
+                                String textContent;
+                                try {
+                                    ByteArrayInputStream inputStream = new ByteArrayInputStream(decodedBytes);
+                                    textContent = tika.parseToString(inputStream);
+                                    logger.info("Successfully extracted text from {} ({} characters)", fileName, textContent.length());
+                                } catch (TikaException e) {
+                                    logger.error("Failed to extract text from {}: {}", fileName, e.getMessage());
+
+                                    Map<String, Object> docInfo = new HashMap<>();
+                                    docInfo.put("fileName", fileName);
+                                    docInfo.put("indexed", false);
+                                    docInfo.put("error", "Failed to extract text: " + e.getMessage());
+                                    processedDocs.add(docInfo);
+                                    continue;
+                                }
+
+                                // Check if extracted text is empty or too short
+                                if (textContent == null || textContent.trim().length() < 10) {
+                                    logger.warn("Document {} has no extractable text content", fileName);
+
+                                    Map<String, Object> docInfo = new HashMap<>();
+                                    docInfo.put("fileName", fileName);
+                                    docInfo.put("indexed", false);
+                                    docInfo.put("error", "Document contains no extractable text (may be image-only PDF or empty file)");
+                                    processedDocs.add(docInfo);
+                                    continue;
+                                }
+
+                                // Clear base64Content to free memory immediately
+                                base64Content = null;
+                                decodedBytes = null;
+
+                                // Generate DMSN for uploaded document
+                                String dmsn = "UPLOAD-" + UUID.randomUUID().toString();
+
+                                // Create metadata
+                                Map<String, Object> metadata = new HashMap<>();
+                                metadata.put("businessUnit", userInfo.getBusinessUnit());
+                                metadata.put("deptNumber", "UPLOAD");
+                                metadata.put("dm_status", "A"); // Approved
+                                metadata.put("fileName", fileName);
+                                metadata.put("fileType", extractFileType(fileName));
+                                metadata.put("documentTitle", fileName);
+                                metadata.put("revisionNumber", "1");
+                                metadata.put("documentPath", "/uploads/" + dmsn);
+                                metadata.put("contentType", mimeType != null ? mimeType : "application/octet-stream");
+                                metadata.put("uploadedBy", userInfo.getLoginId());
+                                metadata.put("uploadedDate", java.time.LocalDateTime.now().toString());
+
+                                // Index the document
+                                logger.info("Indexing uploaded document: {} (DMSN: {})", fileName, dmsn);
+                                int chunksIndexed = documentIndexingService.indexDocument(userInfo.getLoginId(), dmsn, textContent, metadata);
+
+                                // Track processed document
+                                Map<String, Object> docInfo = new HashMap<>();
+                                docInfo.put("dmsn", dmsn);
+                                docInfo.put("fileName", fileName);
+                                docInfo.put("chunksIndexed", chunksIndexed);
+                                docInfo.put("indexed", chunksIndexed > 0);
+                                processedDocs.add(docInfo);
+
+                                logger.info("Successfully indexed uploaded document: {} with {} chunks", fileName, chunksIndexed);
+
+                            } catch (Exception e) {
+                                logger.error("Failed to process attachment: {}", fileName, e);
+
+                                // Track failed document
+                                Map<String, Object> docInfo = new HashMap<>();
+                                docInfo.put("fileName", fileName);
+                                docInfo.put("indexed", false);
+                                docInfo.put("error", e.getMessage());
+                                processedDocs.add(docInfo);
+                            }
+                        }
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            logger.error("Error processing document attachments", e);
+        }
+
+        return processedDocs;
+    }
+
+    /**
+     * Extract file type from filename
+     */
+    private String extractFileType(String fileName) {
+        if (fileName == null || !fileName.contains(".")) {
+            return "unknown";
+        }
+        int lastDot = fileName.lastIndexOf('.');
+        return fileName.substring(lastDot + 1).toLowerCase();
+    }
+
+    /**
+     * Extract user message text from A2A protocol params
+     */
+    private String extractUserMessage(Object params) {
+        try {
+            if (!(params instanceof Map)) {
+                return "";
+            }
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> paramsMap = (Map<String, Object>) params;
+
+            Object messageObj = paramsMap.get("message");
+            if (!(messageObj instanceof Map)) {
+                return "";
+            }
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> message = (Map<String, Object>) messageObj;
+
+            Object partsObj = message.get("parts");
+            if (!(partsObj instanceof List)) {
+                return "";
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> parts = (List<Map<String, Object>>) partsObj;
+
+            // Extract text from all text parts
+            StringBuilder userMessage = new StringBuilder();
+            for (Map<String, Object> part : parts) {
+                String kind = (String) part.get("kind");
+                if ("text".equals(kind)) {
+                    String text = (String) part.get("text");
+                    if (text != null && !text.isEmpty()) {
+                        if (userMessage.length() > 0) {
+                            userMessage.append("\n");
+                        }
+                        userMessage.append(text);
+                    }
+                }
+            }
+
+            return userMessage.toString();
+
+        } catch (Exception e) {
+            logger.error("Error extracting user message", e);
+            return "";
         }
     }
 

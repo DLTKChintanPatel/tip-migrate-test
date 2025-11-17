@@ -64,11 +64,10 @@ public class DelaRAGOrchestrator {
             }
 
             // Step 3: Hybrid search (vector + full-text)
-            List<Document> relevantDocuments = vectorSearchService.hybridSearch(
-                query.getQuestion(),
-                userContext,
-                5 // top-K results
-            );
+            // TODO: Implement hybrid search in Phase 1 Week 3
+            // For now, return empty list to allow compilation
+            List<Document> relevantDocuments = new java.util.ArrayList<>();
+            logger.warn("Hybrid search not yet implemented, returning empty results");
 
             // Step 4: Permission filtering
             List<Document> authorizedDocuments = permissionFilterService.filterDocuments(

@@ -4,8 +4,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 /**
- * Request DTO for DGPT Embeddings API
- * Maps to the DGPT embeddings endpoint request structure
+ * DGPT Embeddings Request Model
+ *
+ * Request structure for DGPT embeddings API
+ *
+ * @author Ramesh
+ * @version 1.0.0
  */
 public class DGPTEmbeddingsRequest {
 
@@ -18,33 +22,38 @@ public class DGPTEmbeddingsRequest {
     @JsonProperty("request_tags")
     private List<RequestTag> requestTags;
 
-    public DGPTEmbeddingsRequest() {
+    // Getters and Setters
+
+    public EmbeddingsPayload getGptEmbeddingsPayload() {
+        return gptEmbeddingsPayload;
     }
 
-    public DGPTEmbeddingsRequest(EmbeddingsPayload gptEmbeddingsPayload,
-                                  List<String> preferredModelNames,
-                                  List<RequestTag> requestTags) {
+    public void setGptEmbeddingsPayload(EmbeddingsPayload gptEmbeddingsPayload) {
         this.gptEmbeddingsPayload = gptEmbeddingsPayload;
+    }
+
+    public List<String> getPreferredModelNames() {
+        return preferredModelNames;
+    }
+
+    public void setPreferredModelNames(List<String> preferredModelNames) {
         this.preferredModelNames = preferredModelNames;
+    }
+
+    public List<RequestTag> getRequestTags() {
+        return requestTags;
+    }
+
+    public void setRequestTags(List<RequestTag> requestTags) {
         this.requestTags = requestTags;
     }
 
-    // Nested class for embeddings payload
+    /**
+     * Embeddings payload containing the input text
+     */
     public static class EmbeddingsPayload {
         private String input;
         private String user;
-
-        @JsonProperty("encoding_format")
-        private String encodingFormat;
-
-        public EmbeddingsPayload() {
-        }
-
-        public EmbeddingsPayload(String input, String user, String encodingFormat) {
-            this.input = input;
-            this.user = user;
-            this.encodingFormat = encodingFormat;
-        }
 
         public String getInput() {
             return input;
@@ -61,19 +70,16 @@ public class DGPTEmbeddingsRequest {
         public void setUser(String user) {
             this.user = user;
         }
-
-        public String getEncodingFormat() {
-            return encodingFormat;
-        }
-
-        public void setEncodingFormat(String encodingFormat) {
-            this.encodingFormat = encodingFormat;
-        }
     }
 
-    // Nested class for request tags
+    /**
+     * Request tag for analytics and tracking
+     */
     public static class RequestTag {
+        @JsonProperty("key")
         private String key;
+
+        @JsonProperty("value")
         private String value;
 
         public RequestTag() {
@@ -99,30 +105,5 @@ public class DGPTEmbeddingsRequest {
         public void setValue(String value) {
             this.value = value;
         }
-    }
-
-    // Getters and setters for main class
-    public EmbeddingsPayload getGptEmbeddingsPayload() {
-        return gptEmbeddingsPayload;
-    }
-
-    public void setGptEmbeddingsPayload(EmbeddingsPayload gptEmbeddingsPayload) {
-        this.gptEmbeddingsPayload = gptEmbeddingsPayload;
-    }
-
-    public List<String> getPreferredModelNames() {
-        return preferredModelNames;
-    }
-
-    public void setPreferredModelNames(List<String> preferredModelNames) {
-        this.preferredModelNames = preferredModelNames;
-    }
-
-    public List<RequestTag> getRequestTags() {
-        return requestTags;
-    }
-
-    public void setRequestTags(List<RequestTag> requestTags) {
-        this.requestTags = requestTags;
     }
 }

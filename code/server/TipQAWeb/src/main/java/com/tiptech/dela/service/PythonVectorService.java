@@ -1,0 +1,491 @@
+package com.tiptech.dela.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.stereotype.Service;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Python Vector Service Bridge
+ *
+ * Handles vector operations by calling Python script that uses vectorlite.
+ * This bypasses the Java/JNI crash issue on Windows.
+ *
+ * @author Ramesh
+ * @version 1.0.0
+ */
+@Service
+public class PythonVectorService {
+
+    private static final Logger logger = LogManager.getLogger(PythonVectorService.class);
+    private static final ObjectMapper objectMapper = new ObjectMapper();
+
+    private String pythonExecutable;
+    private String vectorServiceScript;
+    private String databasePath;
+
+    public PythonVectorService() {
+        // Auto-detect Python executable
+        this.pythonExecutable = detectPythonExecutable();
+
+        // Resolve vector service script path (try system prop, env, classpath, webapp, cwd)
+        this.vectorServiceScript = resolveVectorServiceScript();
+
+        // Set database path (allow override via system property)
+        this.databasePath = System.getProperty("dela.database.path", "C:/TipGit/Tip_Data/dela/dela.db");
+
+        logger.info("Python Vector Service initialized");
+        logger.info("Python executable: " + pythonExecutable);
+        logger.info("Vector service script: " + vectorServiceScript);
+        logger.info("Database path: " + databasePath);
+    }
+
+    /**
+     * Detect Python executable on the system
+     */
+    private String detectPythonExecutable() {
+        // Try common Python locations
+        String[] pythonCandidates = {
+            "C:/Users/RameshKumarS/AppData/Local/Programs/Python/Python313/python.exe",
+            "python",
+            "python3",
+            "C:/Python313/python.exe",
+            "C:/Python312/python.exe",
+            "C:/Python311/python.exe"
+        };
+
+        for (String candidate : pythonCandidates) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(candidate, "--version");
+                Process process = pb.start();
+                if (process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0) {
+                    logger.info("Found Python: " + candidate);
+                    return candidate;
+                }
+            } catch (Exception e) {
+                // Try next candidate
+            }
+        }
+
+        logger.warn("Python not auto-detected, using 'python' as default");
+        return "python";
+    }
+
+    /**
+     * Resolve the path to vector_service.py using multiple strategies:
+     * 1) System property 'vector.service.script'
+     * 2) Environment variable 'VECTOR_SERVICE_SCRIPT'
+     * 3) Classpath resource 'vector_service.py' (will extract to temp file)
+     * 4) Current working directory
+     * 5) Tomcat webapps locations (if running inside Tomcat)
+     * Falls back to cwd + '/vector_service.py'.
+     */
+    private String resolveVectorServiceScript() {
+        // 1) System property
+        String prop = System.getProperty("vector.service.script");
+        if (prop != null && !prop.isBlank()) {
+            Path p = Paths.get(prop).toAbsolutePath().normalize();
+            logger.info("Using vector service script from system property: " + p);
+            return p.toString();
+        }
+
+        // 2) Environment variable
+        String env = System.getenv("VECTOR_SERVICE_SCRIPT");
+        if (env != null && !env.isBlank()) {
+            Path p = Paths.get(env).toAbsolutePath().normalize();
+            logger.info("Using vector service script from environment: " + p);
+            return p.toString();
+        }
+
+        // 3) Classpath resource
+        try (InputStream is = PythonVectorService.class.getClassLoader().getResourceAsStream("vector_service.py")) {
+            if (is != null) {
+                Path tmp = Files.createTempFile("vector_service", ".py");
+                Files.copy(is, tmp, StandardCopyOption.REPLACE_EXISTING);
+                tmp.toFile().deleteOnExit();
+                logger.info("Extracted vector_service.py from classpath to temp file: " + tmp);
+                return tmp.toAbsolutePath().toString();
+            }
+        } catch (IOException e) {
+            logger.warn("Failed to extract vector_service.py from classpath", e);
+        }
+
+        // 4) Current working directory
+        String cwdCandidate = Paths.get(System.getProperty("user.dir"), "vector_service.py").toAbsolutePath().toString();
+        if (Files.exists(Paths.get(cwdCandidate))) {
+            logger.info("Found vector_service.py in working directory: " + cwdCandidate);
+            return cwdCandidate;
+        }
+
+        // 5) Tomcat common locations (catalina.base/webapps/...)
+        String catalinaBase = System.getProperty("catalina.base");
+        if (catalinaBase != null && !catalinaBase.isBlank()) {
+            Path webappsTip = Paths.get(catalinaBase, "webapps", "TipQAWeb", "vector_service.py");
+            if (Files.exists(webappsTip)) {
+                logger.info("Found vector_service.py in catalina webapps/TipQAWeb: " + webappsTip);
+                return webappsTip.toAbsolutePath().toString();
+            }
+            Path webappsRoot = Paths.get(catalinaBase, "webapps", "ROOT", "vector_service.py");
+            if (Files.exists(webappsRoot)) {
+                logger.info("Found vector_service.py in catalina webapps/ROOT: " + webappsRoot);
+                return webappsRoot.toAbsolutePath().toString();
+            }
+            // Also check catalina.base/bin
+            Path catalinaBin = Paths.get(catalinaBase, "bin", "vector_service.py");
+            if (Files.exists(catalinaBin)) {
+                logger.info("Found vector_service.py in catalina bin: " + catalinaBin);
+                return catalinaBin.toAbsolutePath().toString();
+            }
+        }
+
+        // 6) Last-resort: user.dir + vector_service.py (original behavior)
+        String fallback = Paths.get(System.getProperty("user.dir"), "vector_service.py").toAbsolutePath().toString();
+        logger.warn("vector_service.py not found via configured locations; falling back to: " + fallback + " (ensure file exists there or set system property 'vector.service.script')");
+        return fallback;
+    }
+
+    /**
+     * Initialize vector database and tables
+     */
+    public boolean initializeDatabase() {
+        try {
+            logger.info("Initializing vector database via Python...");
+
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "init",
+                databasePath
+            );
+
+            JsonNode result = executePythonCommand(pb);
+
+            if (result.get("success").asBoolean()) {
+                logger.info("✓ Vector database initialized: " + result.get("message").asText());
+                return true;
+            } else {
+                logger.error("✗ Failed to initialize database: " + result.get("error").asText());
+                return false;
+            }
+
+        } catch (Exception e) {
+            logger.error("Failed to initialize vector database", e);
+            return false;
+        }
+    }
+
+    /**
+     * Insert embedding vector
+     *
+     * @param rowid The rowid for this embedding
+     * @param embedding List of 3072 double values
+     * @return The rowid of inserted embedding, or -1 on failure
+     */
+    public long insertEmbedding(long rowid, List<Double> embedding) {
+        try {
+            // Convert embedding to JSON string
+            String embeddingJson = objectMapper.writeValueAsString(embedding);
+
+            logger.info("Inserting embedding via Python (rowid=" + rowid + ", dims=" + embedding.size() + ")");
+
+            // Use STDIN to pass large embedding data (avoids Windows command-line length limit)
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "insert",
+                databasePath,
+                String.valueOf(rowid)
+                // embedding data will be passed via STDIN
+            );
+
+            JsonNode result = executePythonCommandWithStdin(pb, embeddingJson);
+
+            if (result.get("success").asBoolean()) {
+                long insertedRowid = result.get("rowid").asLong();
+                logger.info("✓ Embedding inserted successfully (rowid=" + insertedRowid + ")");
+                return insertedRowid;
+            } else {
+                logger.error("✗ Failed to insert embedding: " + result.get("error").asText());
+                return -1;
+            }
+
+        } catch (Exception e) {
+            logger.error("Failed to insert embedding", e);
+            return -1;
+        }
+    }
+
+    /**
+     * Search for similar vectors
+     *
+     * @param queryEmbedding Query vector (3072 dimensions)
+     * @param limit Maximum number of results
+     * @param similarityThreshold Minimum similarity score (0.0 to 1.0)
+     * @return List of search results with rowid, distance, and similarity
+     */
+    public List<Map<String, Object>> searchVectors(List<Double> queryEmbedding, int limit, double similarityThreshold) {
+        try {
+            // Convert query embedding to JSON string
+            String queryJson = objectMapper.writeValueAsString(queryEmbedding);
+
+            logger.info("Searching vectors via Python (limit=" + limit + ", threshold=" + similarityThreshold + ")");
+
+            // Use STDIN to pass large query data (avoids Windows command-line length limit)
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "search",
+                databasePath,
+                String.valueOf(limit),
+                String.valueOf(similarityThreshold)
+                // query embedding will be passed via STDIN
+            );
+
+            JsonNode result = executePythonCommandWithStdin(pb, queryJson);
+
+            if (result.get("success").asBoolean()) {
+                int count = result.get("count").asInt();
+                logger.info("✓ Search completed: found " + count + " results");
+
+                List<Map<String, Object>> results = new ArrayList<>();
+                JsonNode resultsArray = result.get("results");
+
+                for (JsonNode resultNode : resultsArray) {
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("rowid", resultNode.get("rowid").asLong());
+                    item.put("distance", resultNode.get("distance").asDouble());
+                    item.put("similarity", resultNode.get("similarity").asDouble());
+                    results.add(item);
+                }
+
+                return results;
+            } else {
+                logger.error("✗ Search failed: " + result.get("error").asText());
+                return new ArrayList<>();
+            }
+
+        } catch (Exception e) {
+            logger.error("Failed to search vectors", e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * Get next available rowid
+     */
+    public long getNextRowid() {
+        try {
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "next_rowid",
+                databasePath
+            );
+
+            JsonNode result = executePythonCommand(pb);
+
+            if (result.get("success").asBoolean()) {
+                return result.get("next_rowid").asLong();
+            } else {
+                logger.error("Failed to get next rowid: " + result.get("error").asText());
+                return 1; // Default to 1
+            }
+
+        } catch (Exception e) {
+            logger.error("Failed to get next rowid", e);
+            return 1;
+        }
+    }
+
+    /**
+     * Execute Python command and parse JSON result
+     */
+    private JsonNode executePythonCommand(ProcessBuilder pb) throws Exception {
+        pb.redirectErrorStream(true);
+
+        // Log full command for easier debugging
+        try {
+            logger.debug("Executing Python command: " + String.join(" ", pb.command()));
+        } catch (Exception ignored) {
+        }
+
+        // Validate that the python script exists (most commands use script as second arg)
+        try {
+            if (pb.command().size() >= 2) {
+                String scriptPathStr = pb.command().get(1);
+                Path scriptPath = Paths.get(scriptPathStr);
+                if (!Files.exists(scriptPath)) {
+                    String msg = "Python script not found at: " + scriptPath.toAbsolutePath() + ".\n" +
+                        "Please ensure 'vector_service.py' is present or set system property -Dvector.service.script=<path> or environment VARIABLE_SERVICE_SCRIPT.\n" +
+                        "Common fixes:\n" +
+                        " 1) Copy vector_service.py into Tomcat bin or webapps/TipQAWeb/ directory.\n" +
+                        " 2) Start Tomcat with: set CATALINA_OPTS=%CATALINA_OPTS% -Dvector.service.script=\"C:\\Path\\to\\vector_service.py\"\n" +
+                        " 3) Or set environment variable VECTOR_SERVICE_SCRIPT to the absolute path.\n" +
+                        "Note: The application log will show the resolved script path at startup.";
+                    logger.error(msg);
+                    throw new RuntimeException("Python script not found: " + scriptPath.toAbsolutePath());
+                }
+            }
+        } catch (RuntimeException re) {
+            throw re;
+        } catch (Exception ignored) {
+            // If anything goes wrong while checking, continue and let the spawn fail with full output
+        }
+
+        Process process = pb.start();
+
+        // Read output
+        StringBuilder output = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                output.append(line).append(System.lineSeparator());
+            }
+        }
+
+        // Wait for process to complete (30 second timeout)
+        if (!process.waitFor(30, TimeUnit.SECONDS)) {
+            process.destroyForcibly();
+            throw new RuntimeException("Python process timed out");
+        }
+
+        int exitCode = process.exitValue();
+        String jsonOutput = output.toString().trim();
+
+        if (exitCode != 0) {
+            // Include output in error message for diagnosis
+            throw new RuntimeException("Python process failed with exit code " + exitCode + ": " + jsonOutput);
+        }
+
+        // Parse JSON output
+        logger.debug("Python output: " + jsonOutput);
+
+        return objectMapper.readTree(jsonOutput);
+    }
+
+    /**
+     * Execute Python command with data passed via STDIN (avoids Windows command-line length limit)
+     */
+    private JsonNode executePythonCommandWithStdin(ProcessBuilder pb, String stdinData) throws Exception {
+        pb.redirectErrorStream(true);
+
+        // Log full command for easier debugging
+        try {
+            logger.debug("Executing Python command with STDIN: " + String.join(" ", pb.command()));
+        } catch (Exception ignored) {
+        }
+
+        // Validate that the python script exists
+        try {
+            if (pb.command().size() >= 2) {
+                String scriptPathStr = pb.command().get(1);
+                Path scriptPath = Paths.get(scriptPathStr);
+                if (!Files.exists(scriptPath)) {
+                    String msg = "Python script not found at: " + scriptPath.toAbsolutePath();
+                    logger.error(msg);
+                    throw new RuntimeException("Python script not found: " + scriptPath.toAbsolutePath());
+                }
+            }
+        } catch (RuntimeException re) {
+            throw re;
+        } catch (Exception ignored) {
+        }
+
+        Process process = pb.start();
+
+        // Write data to STDIN
+        try {
+            process.getOutputStream().write(stdinData.getBytes("UTF-8"));
+            process.getOutputStream().flush();
+            process.getOutputStream().close();
+        } catch (Exception e) {
+            logger.error("Failed to write to Python process STDIN", e);
+            process.destroyForcibly();
+            throw new RuntimeException("Failed to write to Python process STDIN: " + e.getMessage());
+        }
+
+        // Read output
+        StringBuilder output = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                output.append(line).append(System.lineSeparator());
+            }
+        }
+
+        // Wait for process to complete (30 second timeout)
+        if (!process.waitFor(30, TimeUnit.SECONDS)) {
+            process.destroyForcibly();
+            throw new RuntimeException("Python process timed out");
+        }
+
+        int exitCode = process.exitValue();
+        String jsonOutput = output.toString().trim();
+
+        if (exitCode != 0) {
+            throw new RuntimeException("Python process failed with exit code " + exitCode + ": " + jsonOutput);
+        }
+
+        // Parse JSON output
+        logger.debug("Python output: " + jsonOutput);
+
+        return objectMapper.readTree(jsonOutput);
+    }
+
+    /**
+     * Check if Python and vector service are available
+     */
+    public boolean isAvailable() {
+        try {
+            // Check if Python executable exists
+            ProcessBuilder pb = new ProcessBuilder(pythonExecutable, "--version");
+            Process process = pb.start();
+            if (!process.waitFor(5, TimeUnit.SECONDS) || process.exitValue() != 0) {
+                logger.error("Python executable not available: " + pythonExecutable);
+                return false;
+            }
+
+            // Check if vector service script exists
+            Path scriptPath = Paths.get(vectorServiceScript);
+            if (!Files.exists(scriptPath)) {
+                logger.error("Vector service script not found: " + vectorServiceScript);
+                return false;
+            }
+
+            logger.info("Python vector service is available");
+            return true;
+
+        } catch (Exception e) {
+            logger.error("Error checking Python vector service availability", e);
+            return false;
+        }
+    }
+
+    // Getters and setters
+    public void setPythonExecutable(String pythonExecutable) {
+        this.pythonExecutable = pythonExecutable;
+    }
+
+    public void setVectorServiceScript(String vectorServiceScript) {
+        this.vectorServiceScript = vectorServiceScript;
+    }
+
+    public void setDatabasePath(String databasePath) {
+        this.databasePath = databasePath;
+    }
+}

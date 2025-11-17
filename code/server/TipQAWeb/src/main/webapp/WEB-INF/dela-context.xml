@@ -63,7 +63,9 @@
     <!-- ============================================ -->
     <!-- SQLite Database Configuration                -->
     <!-- ============================================ -->
-    <bean id="delaSqliteDataSource" class="org.sqlite.SQLiteDataSource"
+
+    <!-- Custom SQLite DataSource with extension loading enabled on every connection -->
+    <bean id="delaSqliteDataSource" class="com.tiptech.dela.config.DelaSQLiteDataSource"
           lazy-init="true">
         <property name="url" value="jdbc:sqlite:${dela.sqlite.path}"/>
     </bean>
@@ -241,11 +243,10 @@
     <bean id="delaVectorSearchService"
           class="com.tiptech.dela.service.DelaVectorSearchService"
           lazy-init="true">
-        <!-- <property name="vectorStore" ref="delaVectorStore"/> -->
+        <property name="dgptService" ref="dgptService"/>
         <property name="sqliteRepository" ref="delaSQLiteRepository"/>
         <property name="topK" value="${dela.rag.top.k.results}"/>
         <property name="similarityThreshold" value="${dela.rag.similarity.threshold}"/>
-        <property name="hybridSearchEnabled" value="${dela.rag.enable.hybrid.search}"/>
     </bean>
 
     <!-- Document Extraction Service -->
@@ -263,9 +264,11 @@
     <bean id="delaDocumentIndexingService"
           class="com.tiptech.dela.service.DelaDocumentIndexingService"
           lazy-init="true">
-        <!-- <property name="vectorStore" ref="delaVectorStore"/> -->
-        <property name="extractionService" ref="delaDocumentExtractionService"/>
+        <property name="dgptService" ref="dgptService"/>
         <property name="sqliteRepository" ref="delaSQLiteRepository"/>
+        <property name="chunkSize" value="${dela.dgpt.chunk.size:1024}"/>
+        <property name="chunkOverlap" value="${dela.dgpt.chunk.overlap:256}"/>
+        <property name="batchSize" value="${dela.dgpt.indexing.batch.size:100}"/>
     </bean>
 
     <!-- RAG Orchestrator (Main Service) -->
