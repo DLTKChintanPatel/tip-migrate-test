@@ -1770,7 +1770,7 @@ export class NavigationService {
     // Suppliermanagement module
     'app.suppliermanagement': '/app/suppliermanagement',
     'app.suppliermanagement.bidcalculator': '/app/suppliermanagement/bidcalculator',
-    'app.suppliermanagement.letterdistribution': '/app/suppliermanagement/letter-distribution',
+    'app.suppliermanagement.letterdistribution': '/app/suppliermanagement/letterdistribution',
     'app.suppliermanagement.letterdistribution.letterdistributionformview': '/app/suppliermanagement/letterdistribution/letterdistributionformview',
     'app.suppliermanagement.letterdistribution.letterdistributionlist': '/app/suppliermanagement/letterdistribution/letterdistributionlist',
     'app.suppliermanagement.letterdistribution.letterdistributionquery': '/app/suppliermanagement/letterdistribution/letterdistributionquery',

@@ -12,14 +12,12 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LetterDistributionDomainEventTypes = DomainEventTypes;
-
 export interface LetterDistributionGridDataType extends SrLetterDistribution {
     supplierTypeDesc?: string,
     setupTypeObj?: SrVendorLetter,
     supplierTypeObj?: SrVendorType,
     srCategoryObj?: SrCategoryDTO;
 }
-
 @Injectable({
     providedIn: 'root',
 })
@@ -49,18 +47,6 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
         automateDistribution: boolean;
         usingChildren: boolean;
     };
-    userData: {
-        active: boolean;
-        distributionName: string;
-        description: string;
-        supplier: string;
-        supplierType: SrVendorType;
-        srCategory: SrCategoryDTO;
-        printGroup: string;
-        mrpStatus: string;
-        automateDistribution: boolean;
-        usingChildren: boolean;
-    };
     mrpStatusList: string[] = [ '', 'A', 'U', 'D' ];
     letterSetupTypeList: SrVendorLetter[];
     supplierTypeList: SrVendorType[];
@@ -71,7 +57,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
         this.clear();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSRMonthlyLetter35';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.suppliermanagement.letterdistribution", "LETTER_DISTRIBUTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/suppliermanagement/letterdistribution", "LETTER_DISTRIBUTION");
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -96,18 +82,6 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
 
     clearQueryData() {
         this.queryData = {
-            "active":               true,
-            "distributionName":     "",
-            "description":          "",
-            "supplier":             "",
-            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
-            "srCategory":           {},
-            "printGroup":           "",
-            "mrpStatus":            "",
-            "automateDistribution": undefined,
-            "usingChildren":        false
-        };
-        this.userData = {
             "active":               true,
             "distributionName":     "",
             "description":          "",
