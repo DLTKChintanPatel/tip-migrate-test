@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,17 +16,22 @@ import { FactoryToDefectRelationService } from '../factoryToDefectRelation.servi
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'factory-to-defect-relation-query',
 	templateUrl: './factoryToDefectRelationQuery.html',
     standalone: true,
     imports: [
         FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryComponent,
         FactoryFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ]    
-  })
+    ]
+})
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;
     angularDataService: AngularDataService;
@@ -60,8 +65,8 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     queryContract() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.userData.factoryCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "factoryCode":  this.domain.queryData.factoryCode,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.factoryToDefectRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
@@ -82,6 +87,6 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     }
 
     findFormOkClicked(rows: FactoryFindFormEvent) {
-        this.domain.userData.factoryCode = rows[0].factoryCode;
+        this.domain.queryData.factoryCode = rows[0].factoryCode;
     }
 }

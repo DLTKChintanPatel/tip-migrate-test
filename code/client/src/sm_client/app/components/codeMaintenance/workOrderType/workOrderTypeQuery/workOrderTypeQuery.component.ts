@@ -2,7 +2,7 @@
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +13,8 @@ import {WorkOrderTypeListRequestDTO} from "src/sm_client/app/common/dataservice/
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'work-order-type-query',
@@ -21,10 +23,11 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeQueryService: WorkOrderTypeQueryService
     angularDataService: AngularDataService;
@@ -32,6 +35,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
         super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
@@ -45,10 +49,6 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -56,8 +56,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""
@@ -70,20 +69,18 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : WorkOrderTypeListRequestDTO = {
-            "workOrderType":           this.domain.userData.workOrderType,
-            "workOrderTypeDesc":       this.domain.userData.workOrderTypeDesc,
-            "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.userData, "autoAssignSerialNumbers"),
-            "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.userData, "suppressAutoCreateTc"),
-            "updateUidOnReassign":     prepareCheckboxParams(this.domain.userData, "updateUidOnReassign"),
+            "workOrderType":           this.domain.queryData.workOrderType,
+            "workOrderTypeDesc":       this.domain.queryData.workOrderTypeDesc,
+            "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.queryData, "autoAssignSerialNumbers"),
+            "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.queryData, "suppressAutoCreateTc"),
+            "updateUidOnReassign":     prepareCheckboxParams(this.domain.queryData, "updateUidOnReassign"),
             "rStatus":                 this.domain.active == true ? "A" : "I",
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.userData.usingChildren
+            "queryLbu":                this.domain.queryData.usingChildren
         };
         this.workOrderTypeQueryService.getWorkOrderTypeList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getWorkOrderTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

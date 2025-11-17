@@ -2,7 +2,8 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "./locationToFactoryRelation.domain";
+import { Router } from '@angular/router';
+import { LocationToFactoryRelationDomain } from "./locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "./locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "./locationToFactoryRelationCommon.controller";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -35,4 +36,4 @@ export class LocationToFactoryRelationComponent extends LocationToFactoryRelatio
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}

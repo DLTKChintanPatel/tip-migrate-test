@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
+import { Router } from '@angular/router';
+import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
 import { LocationToWorkCenterRelationService } from "../locationToWorkCenterRelation.service";
 import { LocationToWorkCenterRelationCommonController } from "../locationToWorkCenterRelationCommon.component"; 
 import { LocationToWorkCenterRelationListService } from "./locationToWorkCenterRelationList.service";
@@ -13,8 +14,9 @@ import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLoc
     selector: 'location-to-work-center-relation-list',
     templateUrl: './locationToWorkCenterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
-    
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class LocationToWorkCenterRelationListComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -42,4 +44,4 @@ export class LocationToWorkCenterRelationListComponent extends LocationToWorkCen
             this.locationToWorkCenterRelationListService.getLocationCodeListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}// Missing CommonModule export
+}
