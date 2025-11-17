@@ -22,7 +22,6 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     originalGridData: (RiSkipLotTmpl) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRISkipLotTmpl70';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riskiplotgeneral", "SKIP_LOT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/riskiplotgeneral", "SKIP_LOT");
         this.clear();
     }
 
@@ -158,9 +157,6 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }
