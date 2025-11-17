@@ -1,9 +1,10 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import * as lodash from 'lodash';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
@@ -12,6 +13,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
 import { WorkCenterFormViewService } from './workCenterFormView.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'work-center-form-view',
@@ -19,8 +22,11 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterFormViewService: WorkCenterFormViewService;
     dataSerice: AngularDataService;
@@ -110,7 +116,6 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
 
         this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -155,4 +160,4 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         }
         return true;
     }
-}// Missing CommonModule export
+}

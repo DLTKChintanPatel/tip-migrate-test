@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DefectLocationToDefectRelationListService } from './defectLocationToDefectRelationList.service';
@@ -20,9 +20,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'defect-location-to-defect-relation-list',
 	templateUrl: './defectLocationToDefectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
     domain: DefectLocationToDefectRelationDomain;

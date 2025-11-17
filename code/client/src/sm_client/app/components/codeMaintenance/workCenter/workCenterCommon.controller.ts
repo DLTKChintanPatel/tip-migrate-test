@@ -1,10 +1,8 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
- import { WorkCenterDomain } from './workCenter.domain';
+import { WorkCenterDomain } from './workCenter.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class WorkCenterCommonController extends BaseComponentController {
@@ -14,10 +12,14 @@ export class WorkCenterCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/workcenter/workcenterlist']);
+        this.navigate(['/app/codemaintenance/workcenter/workcenterlist']);
+    }
+
+    navToQueryTab() {
+        this.navigate(['/app/codemaintenance/workcenter/workcenterquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/workcenter/workcenterformview']);
+        this.navigate(['/app/codemaintenance/workcenter/workcenterformview']);
     }
 }

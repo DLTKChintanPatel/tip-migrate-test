@@ -19,6 +19,7 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/a
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-contact',
@@ -26,8 +27,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        TipTrimSpaceModule
     ]
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

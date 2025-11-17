@@ -10,8 +10,8 @@ import {ItemMasterListService} from "./itemMasterList.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import {TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig, TipGridConfigPreparationParams} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import {TipPivotGridHelper} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import {TipPivotGridConfig} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
@@ -56,22 +56,26 @@ import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMast
 import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'item-master-list',
     templateUrl: './itemMasterList.html',
     standalone: true,
     imports: [
-    TipPivotGridComponent,
-    FormsModule,
-    CommonModule,
-    GridComponent,
-    CountryCodeFindFormComponent,
-    PartNumberFindFormComponent,
-    RouteCodeFindFormComponent,
-    PartFamilyFindFormComponent,
-    PartGroupFindFormComponent
-  ]
+        TipPivotGridComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        CountryCodeFindFormComponent,
+        PartNumberFindFormComponent,
+        RouteCodeFindFormComponent,
+        PartFamilyFindFormComponent,
+        PartGroupFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;
@@ -170,7 +174,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_LIST_GENERIC_NAME;
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
-        this.isActive = this.domain.userData.activeDeactive;
+        this.isActive = this.domain.queryData.activeDeactive;
         this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
@@ -226,8 +230,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
         const superOnContentReady = gridConfig.onContentReady;
 
-        gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');   
+        gridConfig.onContentReady = (e) => { 
             e.component.beginUpdate();
            // this.onLoadData(e);
             superOnContentReady(e);
@@ -277,7 +280,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     refreshData() {
-        if ( this.domain.userData ) {
+        if ( this.domain.queryData ) {
             if (this.dataGrid && this.dataGrid.getGridInstance()) {
                 this.dataGrid.getGridInstance().clearSelection();
             }           
@@ -326,10 +329,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     prepareParamsForQuery() {
         let params: GetItemMasterQueryRequestDTO = {
-            ...this.domain.userData
+            ...this.domain.queryData
         };
-        params.dateModifiedFrom = this.domain.userData.dateModifiedFrom ? dateToFrmtDate(this.domain.userData.dateModifiedFrom) : this.domain.userData.dateModifiedFrom;
-        params.dateModifiedTo = this.domain.userData.dateModifiedTo ? dateToFrmtDate(this.domain.userData.dateModifiedTo) : this.domain.userData.dateModifiedTo;
+        params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
+        params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
         this.convertCheckBoxToValues(params);
         return params;
     }
@@ -358,7 +361,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 								this.closeWarning()
 							);
 						} else {
-							this.domain.activeRecordsGrid = this.domain.userData.activeDeactive;
+							this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);
@@ -408,7 +411,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     navigateToDetailPage() : void {
-        this.navToTab('app.itemmaster.itemmasterpartnumber');
+        this.navToTab('/app/itemmaster/itemmasterpartnumber');
     }
 
     loadParentBuObject(record: BusinessUnitDTO): void {

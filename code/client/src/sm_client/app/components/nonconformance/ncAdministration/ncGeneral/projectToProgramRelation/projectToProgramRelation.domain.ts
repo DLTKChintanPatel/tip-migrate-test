@@ -24,7 +24,6 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
     queryData: QueryData;
-    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,7 +38,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmProjectToProgram953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.projecttoprogramrelation", "PROJECT_TO_PROGRAM_RELATION", "programcode");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/projecttoprogramrelation", "PROJECT_TO_PROGRAM_RELATION", "programcode");
 
         this.clear();
     }
@@ -53,18 +52,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            project: "",
-            projectDesc: ""
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            project: "",
-            projectDesc: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -167,14 +155,8 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            project: "",
-            projectDesc: ""
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             project: "",
