@@ -1,6 +1,6 @@
 'use strict';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +10,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -20,6 +19,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
@@ -29,7 +30,9 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {

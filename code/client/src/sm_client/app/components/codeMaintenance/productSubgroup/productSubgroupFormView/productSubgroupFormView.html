@@ -42,7 +42,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                <input id='productSubgroupFormView5' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                <input id='productSubgroupFormView5' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b7a92a23f0624854c207a183b724045cbeb147bafb49f41f827551ea6aed5548:4')" >
             </div>
         </div>

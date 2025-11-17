@@ -1,6 +1,6 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,7 +23,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeService: PartCriticalityCodeService;
     angularDataService: AngularDataService;
@@ -32,6 +31,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
     navigationService: NavigationService;
     vari: any[];
     accessType: String;
+
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         
@@ -41,15 +41,13 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
-        // if (!this.$state.previousState.includes("app.codemaintenance.partcriticalitycode")) {
-        //     this.domain.clear();
-        // }
         
         this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.accessType = lodash.get(this.userData.menuAccessMap.MDfrmPartCriticalityCode953, "accessType" , "N");
     }
 
@@ -102,7 +100,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
+                    this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodelist']);
                 }
             });
     }
@@ -129,7 +127,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
+                this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodelist']);
             }
         });
     }
@@ -154,7 +152,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
+        this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodeformview']);
     }
 
     cancelChanges() {
@@ -174,4 +172,4 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         return !(this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') ||
         (this.domain.recordEdited);
     }
-}// Missing CommonModule export
+}

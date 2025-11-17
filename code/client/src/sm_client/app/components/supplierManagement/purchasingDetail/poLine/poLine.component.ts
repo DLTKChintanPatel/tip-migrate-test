@@ -30,6 +30,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import { ClauseIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/clause/clauseCodeFindForm.component";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'po-line',
@@ -40,8 +41,12 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         GridComponent,
         FormsModule,
         ClauseIdFindFormComponent,
-        RouteCodeFindFormComponent
-    ],})
+        RouteCodeFindFormComponent,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent,
+        DxTextBoxModule
+    ]
+})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;
     angularDataService: AngularDataService;
@@ -194,7 +199,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-                this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())]);
+                this.navigate([this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 

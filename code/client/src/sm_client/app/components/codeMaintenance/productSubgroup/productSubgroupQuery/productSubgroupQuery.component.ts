@@ -2,7 +2,7 @@
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -12,6 +12,8 @@ import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupListRequestDTO} from "src/sm_client/app/common/dataservice/dto/productSubgroupListRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'product-subgroup-query',
@@ -20,10 +22,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {
     productSubgroupQueryService: ProductSubgroupQueryService;
     angularDataService: AngularDataService;
@@ -31,6 +34,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
@@ -46,10 +50,6 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -57,8 +57,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false,
             productSubgroup: "",
             productSubgroupDesc: ""
@@ -67,17 +66,15 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProductSubgroupListRequestDTO= {
-            "productSubgroup":     this.domain.userData.productSubgroup,
-            "productSubgroupDesc": this.domain.userData.productSubgroupDesc,
+            "productSubgroup":     this.domain.queryData.productSubgroup,
+            "productSubgroupDesc": this.domain.queryData.productSubgroupDesc,
             "rstatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.userData.usingChildren
+            "queryLbu":            this.domain.queryData.usingChildren
         };
         this.productSubgroupQueryService.getProductSubgroupList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productSubgroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

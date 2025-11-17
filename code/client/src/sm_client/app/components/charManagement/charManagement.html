@@ -6,8 +6,8 @@
                 <i class="fa fa-circle"></i>
             </li>
             <li>
-                <a *ngIf="fromModule == 'IP'" [routerLink]="['/ip-inspect/ip-inspect-list']">{{vari[0].IN_PROCESS_INSPECTION}}</a>
-                <a *ngIf="fromModule == 'RI'"  [routerLink]="['/receiving-inspection/receiving-inspection-list']">{{vari[0].RECEIVING_INSPECTION}}</a>
+                <a *ngIf="fromModule == 'IP'" [routerLink]="['/app/ipinspect/ipinspectlist']">{{vari[0].IN_PROCESS_INSPECTION}}</a>
+                <a *ngIf="fromModule == 'RI'"  [routerLink]="['/app/receivinginspection/receivinginspectionlist']">{{vari[0].RECEIVING_INSPECTION}}</a>
             </li>
         </ul>
     </div>

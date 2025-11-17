@@ -1,11 +1,8 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
@@ -13,6 +10,7 @@ import * as lodash from 'lodash';
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';
 import { ContractToProgramRelationService } from './contractToProgramRelation.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
  
 export class ContractToProgramRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,7 +34,7 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
     }
 
     fetchContractToProgramDataFromDb(contractData: NcGeneralContractDataDTO) {
-        if (this.objectIsEmpty(contractData)) {
+        if (objectIsEmpty(contractData)) {
             this.domain.contractProgramData = [];
             return Promise.resolve(false);
         } else {
@@ -44,11 +42,10 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     contractData.businessUnit : this.userData.businessUnit,
                 "contract":     contractData.contract,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params))
                 .then(data => {
-                    // TODO: Fix hlog usage - $log.info('contractProgramData: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return Promise.resolve(false);

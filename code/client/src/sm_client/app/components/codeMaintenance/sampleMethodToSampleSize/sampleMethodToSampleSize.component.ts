@@ -35,7 +35,7 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
     }
     ngOnInit(): void {
         super.onInit();
-        if(!this.tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.samplemethodtosamplesize')) {
+        if(!this.tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/samplemethodtosamplesize')) {
             this.domain.clear();
         }
 
