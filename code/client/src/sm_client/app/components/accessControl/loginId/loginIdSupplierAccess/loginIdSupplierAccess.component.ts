@@ -29,8 +29,9 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        SupplierFindFormComponent
+    ],
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 

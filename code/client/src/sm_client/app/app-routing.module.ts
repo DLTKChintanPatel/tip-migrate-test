@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, AuthChildGuard } from './services/auth.guard';
 import { ModuleAccessGuard } from './services/module-access.guard';
+import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 
 /**
  * Main Angular Router configuration - Angular 20 Optimized
@@ -3194,53 +3195,7 @@ export const routes: Routes = [
           },
           
           // Login ID Module - Expanded Implementation
-          {
-            path: 'loginid',
-            loadComponent: () => import('./components/accessControl/loginId/loginId.component').then(m => m.LoginIdComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'loginidquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'loginidquery',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdQuery/loginIdQuery.component').then(m => m.LoginIdQueryComponent)
-              },
-              {
-                path: 'loginidlist',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdList/loginIdList.component').then(m => m.LoginIdListComponent)
-              },
-              {
-                path: 'loginiddetails',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdDetails/loginIdDetails.component').then(m => m.LoginIdDetailsComponent)
-              },
-              {
-                path: 'currentbusinessunit',
-                loadComponent: () => import('./components/accessControl/loginId/currenBusinessUnit/currentBusinessUnit.component').then(m => m.CurrentBusinessUnitComponent)
-              },
-              {
-                path: 'exportlicenselist',
-                loadComponent: () => import('./components/accessControl/loginId/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseListComponent)
-              },
-              {
-                path: 'loginidprogramcodeaccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdProgramCodeAccess/loginIdProgramCodeAccess.component').then(m => m.LoginIdProgramCodeAccessComponent)
-              },
-              {
-                path: 'loginidprojectaccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdProjectAccess/loginIdProjectAccess.component').then(m => m.LoginIdProjectAccessComponent)
-              },
-              {
-                path: 'loginidsupplieraccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdSupplierAccess/loginIdSupplierAccess.component').then(m => m.loginIdSupplierAccessComponent)
-              },
-              {
-                path: 'loginidsecuritygrouplist',
-                loadComponent: () => import('./components/accessControl/loginId/securityGroupList/securityGroupList.component').then(m => m.SecurityGroupListComponent)
-              }
-            ]
-          },
+          ...LoginIdRoute,
 
           // Business Unit Setup - Critical Enterprise Module (Planned Implementation)
           {
@@ -3652,22 +3607,7 @@ export const routes: Routes = [
           // Menu Item Access - Security Critical
           {
             path: 'menuitemaccess',
-            loadComponent: () => import('./components/accessControl/menuItemAccess/menuItemAccess.component').then(m => m.MenuItemAccess),
-            children: [
-              {
-                path: '',
-                redirectTo: 'securitygrouplist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'menuitemaccessdetails',
-                loadComponent: () => import('./components/accessControl/menuItemAccess/menuItemAccessDetails/menuItemAccessDetails.component').then(m => m.MenuItemAccessDetails)
-              },
-              {
-                path: 'securitygrouplist',
-                loadComponent: () => import('./components/accessControl/menuItemAccess/securityGroupList/securityGroupList.component').then(m => m.SecurityGroupList)
-              }
-            ]
+            loadChildren: () => import('./components/accessControl/menuItemAccess/menuItemAccess.route').then(m => m.MenuItemAccessRoute)
           },
 
           // List route for Access Control - removed (component not found)
