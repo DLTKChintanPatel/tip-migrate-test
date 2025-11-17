@@ -812,53 +812,76 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         return deferred.promise;
     }
 
-    doSkipLot(params, useCashedParam = true) {
-        let params_: RiSkipLotRequestDTO = {
-            ...this.domain.initiationData
-        };
-        if (!useCashedParam) {
-            params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
-            params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
-            params.transactList = this.domain.modifiedRiIdentRec.transactList;
-            params.userAcceptedAllWarnings = false;
-            params_ = lodash.merge({}, params_, params);
-        } else {
-            params_ = this.domain.skipLotParamsCashed;
-            params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
-            params_ = lodash.merge({}, params_, params);
-        }
-        params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
-        params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
-        params_.sourceInspectionUsed = this.sourceInspectionUsed;
-        if(this.domain.modifiedRiIdentRec?.userAcceptedWarnings &&  this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0){
-            params_.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
-        }
-        this.domain.skipLotParamsCashed = params_;
-        this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
-            let data = result;
-            if (data.message) {
-                this.performNextStep = this.doSkipLot;
-                if (this.domain.isInitiationCompleting) {
-                    this.perFormNextStepOnSkipLotCancel = this.performTasksAfterInitiation;
-                }
-                this.handleValidationErrors(data.message);
+    doSkipLot(params, useCashedParam = true): Promise<any> {
+        return new Promise((resolve, reject) => {
+            let params_: RiSkipLotRequestDTO = {
+                ...this.domain.initiationData
+            };
+
+            if (!useCashedParam) {
+                params.risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+                params.businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+                params.transactList = this.domain.modifiedRiIdentRec.transactList;
+                params.userAcceptedAllWarnings = false;
+                params_ = lodash.merge({}, params_, params);
             } else {
+                params_ = this.domain.skipLotParamsCashed;
+                params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
+                params_ = lodash.merge({}, params_, params);
+            }
+
+            params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
+            params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
+            params_.sourceInspectionUsed = this.sourceInspectionUsed;
+
+            if (this.domain.modifiedRiIdentRec?.userAcceptedWarnings?.length > 0) {
+                params_.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
+            }
+
+            this.domain.skipLotParamsCashed = params_;
+
+            this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
+                let data = result;
+
+                //  If validation message → Reject
+                if (data.message) {
+                    this.performNextStep = this.doSkipLot;
+                    if (this.domain.isInitiationCompleting) {
+                        this.perFormNextStepOnSkipLotCancel = this.performTasksAfterInitiation;
+                    }
+                    this.handleValidationErrors(data.message);
+                    reject(data.message);   
+                    return;
+                }
+
+                
                 this.domain.riSkipLotModal.loadComponent().then((element)=> {
                     element.updateDmWhereUsedList();
                     element.hideModal();
                 });
+
                 this.hideRiInitiationModal();
                 this.domain.clearRiInitiateFlags();
+
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
-                if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.tipSharedService.uiRouter.stateService.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+
+                if (this.tipShardService.stateInfoService.stateInfo.currentState === "app.receivinginspection.receivinginspectionidentification") {
+                    this.tipSharedService.uiRouter.stateService.go(
+                        "app.receivinginspection.receivinginspectionidentification",
+                        {},
+                        { reload: "app.receivinginspection.receivinginspectionidentification" }
+                    );
                 }
-            }
-            this.unlockRecord(this.domain.currentSelectedRI.risn);
-        });
-    }
+
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
+
+                resolve(data);   
+            });
+    });
+}
+
 
     confirmModalClickYes() {
         var self = this;
