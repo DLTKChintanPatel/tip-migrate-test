@@ -29,8 +29,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxCheckBoxModule,        FormsModule
-    ],    
+        DxCheckBoxModule,
+        FormsModule,
+        CountryCodeFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        ProjectFindFormComponent,
+        SecurityGroupFindFormComponent,
+        SupplierFindFormComponent
+    ],
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
@@ -148,9 +155,9 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         if (this.domain.gridRefreshClicked) {
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.loginid.loginidlist')], { queryParams: {} });
+            this.navigate(['/app/accesscontrol/loginid/loginidlist'], {});
         } else {
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.loginid.loginidlist')]);
+            this.navigate(['/app/accesscontrol/loginid/loginidlist']);
         }
     }
 
