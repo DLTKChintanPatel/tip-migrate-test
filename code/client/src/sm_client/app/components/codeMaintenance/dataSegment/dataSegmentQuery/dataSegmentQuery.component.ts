@@ -14,6 +14,7 @@ import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'data-segment-query',
@@ -22,8 +23,10 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipTrimSpaceModule
+    ]
+})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;
     appliesToAPQ    : any;
@@ -80,7 +83,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.router.navigate([this.convertStateToRoute('app.datasegment.datasegmentdetail')], { queryParams: { 'initNew': true } });
+            this.navigate(['/app/datasegment/datasegmentdetail'], { 'initNew': true });
         });
 
         // this.domain.clear();

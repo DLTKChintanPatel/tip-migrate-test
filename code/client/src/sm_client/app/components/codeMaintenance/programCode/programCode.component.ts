@@ -1,12 +1,11 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
-// MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
+import { RouterModule, Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ProgramCodeCommonController} from "./programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -22,14 +21,15 @@ import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
         CommonModule,
         RouterModule,
         FormsModule
-    ],})
-
+    ]
+})
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeService: ProgramCodeService;
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
+
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -69,7 +69,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
         this.programCodeService.saveUpdateProgramCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
@@ -136,7 +135,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
         this.programCodeService.saveUpdateProgramCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
@@ -163,7 +161,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
                     this.programCodeService.saveUpdateProgramCode( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateProgramCode: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);
