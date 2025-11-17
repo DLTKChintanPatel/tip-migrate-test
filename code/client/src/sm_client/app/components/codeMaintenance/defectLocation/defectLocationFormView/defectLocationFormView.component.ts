@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,6 +12,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-location-form-view',
@@ -19,7 +21,9 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
@@ -37,7 +41,6 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
         super("defectLocationFormView", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
-        
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -18,19 +18,21 @@ import { Router } from '@angular/router';import { GenericCodeMaintenanceComponen
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'ri-priority-by-project-form-view',
     templateUrl: './riPriorityByProjectFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    ProjectFindFormComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        ProjectFindFormComponent,
+        CapitalizeDirective
+    ]
 })
 export class RiPriorityByProjectFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService;

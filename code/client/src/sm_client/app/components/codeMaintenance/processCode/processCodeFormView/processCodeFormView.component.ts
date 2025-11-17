@@ -1,7 +1,7 @@
 'use strict';
-import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,6 +12,8 @@ import {ProcessCodeDomain} from "../processCode.domain";
 import { ProcessCodeCommonController } from "../processCodeCommon.controller";
 import { ProcessCodeFormViewService } from "./processCodeFormView.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'process-code-form-view',
@@ -19,10 +21,11 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeFormViewService: ProcessCodeFormViewService;
     angularDataService: AngularDataService;
@@ -77,7 +80,6 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
 
         this.processCodeFormViewService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     if(warningMessage.includes("%1%")) {

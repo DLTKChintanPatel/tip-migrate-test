@@ -5,6 +5,7 @@ import DataSource from 'devextreme/data/data_source';
 import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import { isNull } from 'lodash';
 import { DomainInterface } from "../../../interfaces/domain.interface";
+
 export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
 
 @Injectable({
@@ -15,7 +16,6 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
-    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -111,10 +111,6 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     clear () {
         this.active = true;
         this.queryData = {
-            "active":        true,
-            "usingChildren": false
-        };
-        this.userData = {
             "active":        true,
             "usingChildren": false
         };

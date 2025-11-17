@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,9 +11,10 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import * as lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
-import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'factory-code-form-view',
@@ -21,10 +22,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeFormViewService: FactoryCodeFormViewService;
     angularDataService: AngularDataService;
@@ -34,6 +36,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     vari: any[];
     record: any;
     warningMessOkClickAction: any;
+
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
@@ -118,7 +121,6 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
         this.factoryCodeFormViewService.saveUpdateFactoryCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

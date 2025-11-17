@@ -2,7 +2,7 @@
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,8 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {ProductSubgroupFormViewService} from "./productSubgroupFormView.service";
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'product-subgroup-form-view',
@@ -18,10 +20,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{
     productSubgroupFormViewService: ProductSubgroupFormViewService;
     angularDataService: AngularDataService;
@@ -30,6 +33,7 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     navigationService: NavigationService;
     vari: any[];
     record: any;
+
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super('productSubgroupFormView', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);

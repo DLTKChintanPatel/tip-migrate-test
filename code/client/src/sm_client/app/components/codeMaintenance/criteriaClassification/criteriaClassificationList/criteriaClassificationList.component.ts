@@ -1,6 +1,6 @@
 'use strict';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -9,15 +9,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import * as lodash from 'lodash'
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-classification-list',
@@ -26,11 +26,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
-   
     criteriaClassificationListService: CriteriaClassificationListService;
     criteriaClassificationGridContainer: string;
     criteriaClassificationListGridGenericName: string;
@@ -43,16 +44,11 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
     firstLoad: boolean;
 
     constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-     
         super('criteriaClassificationList', angularDataService, navigationService, criteriaClassificationdomain, tipSharedService, router);
-     
         this.criteriaClassificationListService = criteriaClassificationListService;
-
         this.criteriaClassificationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_CLASSIFICATION_GRID_CONTAINER;
         this.criteriaClassificationListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME;
-    
         this.criteriaClassificationListGridData = [];
-
         this.domain.createMapSource();
     }
 
@@ -110,7 +106,6 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaClassificationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -127,7 +122,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]);
+                    this.navToFormView();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

@@ -1,6 +1,6 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class CorrectiveActionCode extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeService: CorrectiveActionCodeService;
     dataSerice: AngularDataService;
@@ -92,7 +93,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
         this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -119,7 +119,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
                     this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
                         .then( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                             if ( data.message ) {
                                 params.correctiveRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];
@@ -186,8 +185,4 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-
-    navToQueryTab() {
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.correctiveactioncode.correctiveactioncodequery')]);
-    }
-}// Missing CommonModule export
+}

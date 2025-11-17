@@ -1,11 +1,7 @@
 import { Router } from '@angular/router';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
@@ -44,15 +40,14 @@ export class CriteriaStatusCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatuslist']);
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatuslist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatusquery']);
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatusquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/criteriastatus/criteriastatusformview']);
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatusformview']);
     }
-    
 }
