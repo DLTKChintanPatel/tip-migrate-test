@@ -46,19 +46,19 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypelist']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypegeneral']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypeintroduction']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypebodyandclosing']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypebodyandclosing']);
     }
 
     loadRskProcessReportTypeMemoText(memoType, mtsn) {

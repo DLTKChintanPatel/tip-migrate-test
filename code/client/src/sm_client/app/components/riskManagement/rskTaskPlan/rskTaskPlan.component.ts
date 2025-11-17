@@ -1129,7 +1129,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.router.navigate(['/app/riskmanagement/rskprocessing']);
+        this.navigate(['/app/riskmanagement/rskprocessing']);
     }
 
     loadRskTaskPlanGrid(): Promise<any> {
