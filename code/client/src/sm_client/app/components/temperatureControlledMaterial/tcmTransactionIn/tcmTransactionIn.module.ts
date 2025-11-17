@@ -17,7 +17,6 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
 import { InventoryItemNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { TransactionInAndOutWarningModule } from "src/sm_client/app/components/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -32,7 +31,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         InventoryItemNumberFindFormModule,
         TransactionInAndOutWarningModule,
         TipDownloadFileModule,
-        TipAttributeDirectivesModule,
         TcmTransactionInComponent
     ],
 })

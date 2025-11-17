@@ -16,6 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'inventory-status-form-view',
     templateUrl: './inventoryStatusFormView.html',
@@ -25,6 +26,7 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
+    TipAttributeDirectivesModule
   ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {

@@ -11,14 +11,12 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { InventoryStatusFormView } from './inventoryStatusFormView.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
