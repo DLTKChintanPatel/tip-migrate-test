@@ -20,8 +20,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        ReassigneeFindFormComponent,
+        LoginIdFindFormComponent
+    ],
 })
 export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     

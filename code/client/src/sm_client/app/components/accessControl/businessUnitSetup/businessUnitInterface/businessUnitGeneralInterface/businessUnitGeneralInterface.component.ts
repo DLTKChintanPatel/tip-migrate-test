@@ -596,11 +596,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.router.navigate([this.convertStateToRoute('app.configurationinterface.agentlog')], { queryParams: {
+        this.navigate(['/app/configurationinterface/agentlog'], {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        }});
+        });
     }
 
     exportDclDml() {
