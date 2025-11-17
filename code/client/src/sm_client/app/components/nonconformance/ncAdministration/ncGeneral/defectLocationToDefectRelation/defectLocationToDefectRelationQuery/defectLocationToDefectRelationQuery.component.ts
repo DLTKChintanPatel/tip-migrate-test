@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,6 +18,9 @@ import { DefectLocationToDefectRelationCommonController } from '../defectLocatio
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'defect-location-to-defect-relation-query',
 	templateUrl: './defectLocationToDefectRelationQuery.html',
@@ -25,11 +28,13 @@ import { FormsModule } from '@angular/forms';
     imports: [
         GenericCodeMaintenanceComponent,
         FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryComponent,
         DefectLocationFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
-  })
+})
 export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationQueryService: DefectLocationToDefectRelationQueryService;
     angularDataService: AngularDataService;
@@ -65,13 +70,12 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     queryDefectLocationData() {
         let params: MdDefectLocationListRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
-            "defectLocation": lodash.toUpper(this.domain.userData.defectLocation),
-            "defectLocDesc":  this.domain.userData.defectLocDesc,
-            "queryLbu":       this.domain.userData.usingChildren
+            "defectLocation": lodash.toUpper(this.domain.queryData.defectLocation),
+            "defectLocDesc":  this.domain.queryData.defectLocDesc,
+            "queryLbu":       this.domain.queryData.usingChildren
         };
         this.defectLocationToDefectRelationQueryService.getDefectLocationList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('DefectLocationList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -88,7 +92,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     }
 
     defectLocationFindFormOkClicked(rows) {
-        this.domain.userData.defectLocation = rows[0].defectLocation;
-        this.domain.userData.defectLocDesc = rows[0].defectLocDesc;
+        this.domain.queryData.defectLocation = rows[0].defectLocation;
+        this.domain.queryData.defectLocDesc = rows[0].defectLocDesc;
     }
 }

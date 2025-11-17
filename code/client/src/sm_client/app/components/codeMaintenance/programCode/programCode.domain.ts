@@ -17,14 +17,9 @@ export type ProgramCodeDomainEventTypes =
 @Injectable({
     providedIn: 'root',
 })
-
 export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData: {
-        usingChildren: boolean,
-        [key: string]: any;
-    };
-    userData: {
         usingChildren: boolean,
         [key: string]: any;
     };
@@ -39,6 +34,7 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -72,9 +68,6 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren: false
-        };
-        this.userData = {
             usingChildren: false
         };
         this.recordEdited = false;

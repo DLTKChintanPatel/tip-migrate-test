@@ -15,7 +15,7 @@ import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelp
 import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipUiSortableComponent, TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {
     TipQaDropDownSelectOptions,
     TipQaUiElement,
@@ -81,6 +81,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 type keyValueType = {
     displayValue: string,
@@ -95,7 +96,18 @@ type keyValueType = {
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        RouteCodeFindFormComponent,
+        PartGroupFindFormComponent,
+        FactoryFindFormComponent,
+        CommodityFindFormComponent,
+        PartCriticalityFindFormComponent,
+        DataSegmentFindFormComponent
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -355,7 +367,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -460,7 +471,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -753,7 +763,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     updateViews() : void {
-        // TODO: Fix hlog usage - $log.info('updateViews');
         this.itemMasterRecordOrig = lodash.cloneDeep(this.itemMasterRecord);
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
@@ -767,8 +776,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     isElementValid(element) : void {
-        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
-
         if (element.isRequired &&
             ((element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) ||
                 (!element.isCustomElement && element.elementType !== 'number' && isNullOrEmpty(this.itemMasterRecord[element.id])) ||
@@ -825,7 +832,6 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.fleetManagementView, uiLayoutObj.adminDrawerView]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView]);
                         if (uiLayoutObj.generalView) {

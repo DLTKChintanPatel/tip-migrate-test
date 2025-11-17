@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -24,8 +24,8 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
-
+    ]
+})
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {
     warehouseListService: WarehouseListService;
     angularDataService: AngularDataService;
@@ -118,7 +118,6 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -150,4 +149,4 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
         };
         return gridConfig;
     }
-}// Missing CommonModule export
+}

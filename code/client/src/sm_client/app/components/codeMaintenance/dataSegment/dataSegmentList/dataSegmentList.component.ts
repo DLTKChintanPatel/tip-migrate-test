@@ -1,7 +1,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
 import * as lodash from 'lodash';
@@ -21,9 +20,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        FormsModule
-    ],})
+        GridComponent
+    ]
+})
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];
     dataSegmentGridHelper           : GridHelper;
@@ -60,7 +59,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.router.navigate([this.convertStateToRoute('app.datasegment.datasegmentdetail')], { queryParams: { 'initNew': true } });
+            this.navigate(['/app/datasegment/datasegmentdetail'], { 'initNew': true });
         });
     }
     ngOnDestroy(): void {
@@ -124,13 +123,10 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             if (this.domain && this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length>0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
-
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 let lastSelectedRow = this.domain.currentSelectedDataSegment;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -158,7 +154,6 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
                 let self_ = this;
                 if (filter || sortOptions) {
                     self_.mapSource.load().then(function (items) {
-                        // TODO: Fix hlog usage - $log.info('filtered datasource', items);
                         self_.domain.originalGridData = items;
                         if (!self_.domain.firstLoad) {
                             self_.domain.currentRecordIndex = 0;
@@ -173,12 +168,10 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance());
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToDetail();
@@ -197,12 +190,12 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
 
         return gridConfig;
     }
+
     setRecord(arg0?: any, parentScope?: any) {
         //throw new Error('Method not implemented.');
         /**
          *! this function was not implemented on dataSegment.controller.js
          */
-        // TODO: Fix hlog usage - $log.warn('setRecord');
     }
 
     changeSelectedRow() {

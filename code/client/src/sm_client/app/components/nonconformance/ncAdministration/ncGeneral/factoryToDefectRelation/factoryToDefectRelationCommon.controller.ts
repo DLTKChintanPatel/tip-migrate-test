@@ -1,6 +1,5 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -43,7 +42,7 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
             let params: FactoryListRequestDTO = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
                 "factoryCode":  factoryData.factoryCode,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params))
                 .then(data => {

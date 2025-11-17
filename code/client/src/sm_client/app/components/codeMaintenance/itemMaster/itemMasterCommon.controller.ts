@@ -3,10 +3,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {ItemMasterDomain} from "./itemMaster.domain";
 import {map} from "rxjs/operators";
-import {
-    TipQaUiElement,
-    TipQaUiElementId
-} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { AcItemMasterUiConfig } from "src/sm_client/app/common/dataservice/domain/acItemMasterUiConfig.model";
 import { GetItemMasterUiConfigRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
@@ -119,9 +116,9 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
+            this.navigateWithReload(this.convertStateToRoute(url), {reload:url});
         } else {
-            this.router.navigate([this.convertStateToRoute(url)]);
+            this.navigate([this.convertStateToRoute(url)]);
         }
 
     }
