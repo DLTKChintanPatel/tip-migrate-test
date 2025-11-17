@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,19 +10,23 @@ import { DefectToFactoryRelationQueryService } from './defectToFactoryRelationQu
 import {DefectToFactoryRelationDomain} from '../defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
-import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import * as lodash from 'lodash';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'defect-to-factory-relation-query',
 	templateUrl: './defectToFactoryRelationQuery.html',
     standalone: true,
     imports: [
-        FormsModule, 
-        GenericCodeMaintenanceQueryComponent, 
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
         DefectCodeFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
@@ -61,13 +65,12 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     queryData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "defectCode":   this.domain.userData.defectCode ? this.domain.userData.defectCode.toUpperCase() : "",
-            "defLongDesc":  this.domain.userData.defLongDesc ? this.domain.userData.defLongDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "defectCode":   this.domain.queryData.defectCode ? this.domain.queryData.defectCode.toUpperCase() : "",
+            "defLongDesc":  this.domain.queryData.defLongDesc ? this.domain.queryData.defLongDesc : "",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.defectToFactoryRelationQueryService.getDefectList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('DefectList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -81,12 +84,12 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     }
 
     openDefectCodeFindForm () {
-        this.defectCodeFindFormComponent.showFindForm();
+        this.defectCodeFindFormComponent.showFindForm(false, {moduleType : ""});
     }
 
     defectCodeFindFormGridClickOK ( selectedRow ) {
-        this.domain.userData.defectCode = selectedRow[0].defectCode;
-        this.domain.userData.defLongDesc = selectedRow[0].defLongDesc;
+        this.domain.queryData.defectCode = selectedRow[0].defectCode;
+        this.domain.queryData.defLongDesc = selectedRow[0].defLongDesc;
     }
 
 }

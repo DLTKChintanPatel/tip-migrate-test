@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -13,6 +13,7 @@ import { DayOfWeekService } from './dayOfWeek.service';
 import { DayOfWeekDomain } from './dayOfWeek.domain';
 import { DayOfWeekCommonController } from './dayOfWeekCommon.controller';
 import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'day-of-week',
@@ -20,10 +21,10 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
-
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
     dayOfWeekService: DayOfWeekService;
     angularDataService: AngularDataService;
@@ -54,6 +55,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     copyListOfDays: any;
     listOfDays: any;
     availableDays: any;
+
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
@@ -119,7 +121,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.getDayOfWeekData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -187,7 +188,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             };
             this.dayOfWeekService.saveDayData(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                     if (data?.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -210,7 +210,6 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.deleteDayData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -407,4 +406,4 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         this.dayOfWeekListData = lodash.cloneDeep(data.dayOfWeekList);
         this.getWeekOffDays();
     }
-}// Missing CommonModule export
+}

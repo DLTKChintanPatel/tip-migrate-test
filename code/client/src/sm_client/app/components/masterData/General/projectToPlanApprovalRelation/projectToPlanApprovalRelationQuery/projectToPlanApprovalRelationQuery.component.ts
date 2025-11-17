@@ -1,9 +1,10 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
+import { Router } from '@angular/router';
+import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
@@ -16,25 +17,27 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
 	templateUrl: './projectToPlanApprovalRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    GenericCodeMaintenanceQueryComponent,
-    ProjectFindFormComponent,
-    ContractFindFormComponent,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
     vari: any[];
@@ -73,7 +76,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     projectFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].project) {
-            this.domain.userData.project = rows[0].project;
+            this.domain.queryData.project = rows[0].project;
         }
     }
 
@@ -83,7 +86,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     contractFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].contract) {
-            this.domain.userData.contract = rows[0].contract;
+            this.domain.queryData.contract = rows[0].contract;
         }
     }
 
@@ -93,18 +96,18 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     loginIdFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].loginId) {
-            this.domain.userData.loginId = rows[0].loginId;
+            this.domain.queryData.loginId = rows[0].loginId;
         }
     }
 
     queryData(){
         let params: GetContractRequestDTO = {
-            "project":        this.domain.userData.project,
-            "contract":       this.domain.userData.contract,
-            "priorityRating": this.domain.userData.priorityRating,
-            "loginId":        this.domain.userData.loginId,
+            "project":        this.domain.queryData.project,
+            "contract":       this.domain.queryData.contract,
+            "priorityRating": this.domain.queryData.priorityRating,
+            "loginId":        this.domain.queryData.loginId,
             "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "queryLbu":       this.domain.queryData.usingChildren
         };
         this.projectToPlanApprovalRelationQueryService.getContractProjectList(params)
             .subscribe(data => {
