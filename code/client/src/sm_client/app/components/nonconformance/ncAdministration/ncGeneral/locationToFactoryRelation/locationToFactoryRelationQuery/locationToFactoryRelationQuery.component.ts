@@ -2,7 +2,8 @@ import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
+import { Router } from '@angular/router';
+import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationQueryService } from "./locationToFactoryRelationQuery.service";
@@ -13,19 +14,23 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
     selector: 'location-to-factory-relation-query',
     templateUrl: './locationToFactoryRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    GenericCodeMaintenanceQueryComponent,
-    LocationFindFormComponent
-  ],
-    
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryComponent,
+        LocationFindFormComponent
+    ]
 })
 export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy {
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -51,12 +56,11 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
     queryData(): void {
         let params: LocationCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.domain.userData.locateCode ? this.domain.userData.locateCode.toUpperCase() : "",
+            "locateCode":   this.domain.queryData.locateCode ? this.domain.queryData.locateCode.toUpperCase() : "",
             "rStatus":      "A",
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.locationToFactoryRelationQueryService.listLocationCodes(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('listLocationCodes: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -77,7 +81,7 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent): void {
         if (lodash.size(selectedRows)) {
-            this.domain.userData.locateCode = selectedRows[0].locateCode;
+            this.domain.queryData.locateCode = selectedRows[0].locateCode;
         }
     }
-}// Missing CommonModule export
+}

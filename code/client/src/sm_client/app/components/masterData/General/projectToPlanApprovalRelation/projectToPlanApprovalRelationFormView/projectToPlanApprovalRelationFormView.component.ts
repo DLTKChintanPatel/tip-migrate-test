@@ -1,9 +1,10 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
+import { Router } from '@angular/router';
+import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
 import { ProjectToPlanApprovalRelationDomain } from '../projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
@@ -20,8 +21,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',
@@ -29,8 +30,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
         FormsModule,
+        GridComponent,
+        DxTextBoxModule,
         GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
     ]
@@ -113,7 +115,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             let params: GdProjectToLoginListRequestDTO = {
                 "project":      this.domain.currentSelectedRecord.project,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.projectToPlanApprovalRelationFormViewService.getGdProjectToLoginList(params).subscribe(result => {
                 if (result.message) {
@@ -149,7 +151,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdApprovalGridData.length > 0) {
                 let dataGrid = this.dataGrid.getGridInstance();
@@ -180,7 +181,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationDataEdited == false && e.data) {
                 this.selectedRelation = e.data;
             }
@@ -196,7 +196,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let dataGrid = this.dataGrid.getGridInstance();
                 dataGrid.selectRows([this.selectedRelation], false);
@@ -204,7 +203,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
@@ -232,7 +230,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         let params: SaveUpdateGdProjectToLoginRequestDTO = {
             "gdProjectToLoginList": relationList,
             "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":             this.domain.userData.usingChildren
+            "queryLbu":             this.domain.queryData.usingChildren
         };
 
         return params;
@@ -284,7 +282,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 let params: SaveUpdateGdProjectToLoginRequestDTO = {
                     "gdProjectToLoginList": [ this.selectedRelation ],
                     "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                    "queryLbu":             this.domain.userData.usingChildren
+                    "queryLbu":             this.domain.queryData.usingChildren
                 };
                 this.saveRelations(params);
             } else {
@@ -326,7 +324,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         let params: DeleteGdProjectToLoginRequestDTO = {
             "gdProjectToLogin": this.selectedRelation,
             "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "queryLbu":         this.domain.queryData.usingChildren
         };
 
         this.projectToPlanApprovalRelationFormViewService.deleteGdProjectToLogin(params).subscribe(data => {

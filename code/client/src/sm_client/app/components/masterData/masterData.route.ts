@@ -19,6 +19,10 @@ export const MasterDataRoute: Routes = [{
         {
             path: 'planningtype',
             loadChildren: () => import('./General/planningType/planningType.route').then(m => m.PlanningTypeRoute)
-        }
+        },
+        {
+            path: 'projecttoplanapprovalrelation',
+            loadChildren: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.routes').then(m => m.ProjectToPlanApprovalRelationRoutes)
+        },
     ]
 }];

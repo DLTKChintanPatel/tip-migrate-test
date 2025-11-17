@@ -32,7 +32,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         FormsModule,
         TipInfoDrilldownComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        ManufacturerFindFormComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent
     ]
 })
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
@@ -147,7 +150,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                     this.domain.currentRecord = {};
                     this.domain.setSelectedListRow({});
                 }
-                this.router.navigate([this.convertStateToRoute('app.rifai.rifailist')]);
+                this.navigate(['/app/rifai/rifailist']);
             }
         } );
     }
