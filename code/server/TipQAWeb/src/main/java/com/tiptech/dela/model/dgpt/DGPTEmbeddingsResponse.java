@@ -1,32 +1,73 @@
 package com.tiptech.dela.model.dgpt;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 /**
- * Response DTO for DGPT Embeddings API
- * Maps to the DGPT embeddings endpoint response structure
+ * DGPT Embeddings Response Model
+ *
+ * Response structure from DGPT embeddings API
+ *
+ * @author Ramesh
+ * @version 1.0.0
  */
 public class DGPTEmbeddingsResponse {
 
     private Embeddings embeddings;
+    private String modelName;
+    private Usage usage;
+    private String requestId;
+    private List<String> warnings;
 
-    public DGPTEmbeddingsResponse() {
+    // Getters and Setters
+
+    public Embeddings getEmbeddings() {
+        return embeddings;
     }
 
-    public DGPTEmbeddingsResponse(Embeddings embeddings) {
+    public void setEmbeddings(Embeddings embeddings) {
         this.embeddings = embeddings;
     }
 
-    // Nested class for embeddings
+    public String getModelName() {
+        return modelName;
+    }
+
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
+
+    public Usage getUsage() {
+        return usage;
+    }
+
+    public void setUsage(Usage usage) {
+        this.usage = usage;
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
+
+    public List<String> getWarnings() {
+        return warnings;
+    }
+
+    public void setWarnings(List<String> warnings) {
+        this.warnings = warnings;
+    }
+
+    /**
+     * Embeddings data containing the generated vectors
+     */
     public static class Embeddings {
         private String object;
         private List<EmbeddingData> data;
         private String model;
         private Usage usage;
-
-        public Embeddings() {
-        }
 
         public String getObject() {
             return object;
@@ -61,14 +102,13 @@ public class DGPTEmbeddingsResponse {
         }
     }
 
-    // Nested class for embedding data
+    /**
+     * Individual embedding data with vector
+     */
     public static class EmbeddingData {
         private String object;
         private List<Double> embedding;
         private Integer index;
-
-        public EmbeddingData() {
-        }
 
         public String getObject() {
             return object;
@@ -95,16 +135,12 @@ public class DGPTEmbeddingsResponse {
         }
     }
 
-    // Nested class for usage
+    /**
+     * Token usage statistics
+     */
     public static class Usage {
-        @JsonProperty("prompt_tokens")
         private Integer promptTokens;
-
-        @JsonProperty("total_tokens")
         private Integer totalTokens;
-
-        public Usage() {
-        }
 
         public Integer getPromptTokens() {
             return promptTokens;
@@ -121,14 +157,5 @@ public class DGPTEmbeddingsResponse {
         public void setTotalTokens(Integer totalTokens) {
             this.totalTokens = totalTokens;
         }
-    }
-
-    // Getters and setters for main class
-    public Embeddings getEmbeddings() {
-        return embeddings;
-    }
-
-    public void setEmbeddings(Embeddings embeddings) {
-        this.embeddings = embeddings;
     }
 }

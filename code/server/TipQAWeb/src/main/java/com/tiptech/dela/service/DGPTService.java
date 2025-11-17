@@ -48,7 +48,7 @@ public class DGPTService {
 
     /**
      * Get JWT token for a user (with Redis caching)
-     * @param userEmail User email to authenticate
+     * @param userEmail User email to authenticate (currently hardcoded for development)
      * @return JWT token
      */
     @Retryable(
@@ -57,18 +57,26 @@ public class DGPTService {
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
     public String getUserJWT(String userEmail) {
-        String cacheKey = JWT_CACHE_KEY_PREFIX + userEmail;
+        // TODO: Make userEmail configurable from UI - currently hardcoded for development
+        String actualUserEmail = "rameshkumars@deltek.com";
 
-        // Check cache first
-        String cachedJWT = redisTemplate.opsForValue().get(cacheKey);
-        if (cachedJWT != null && !cachedJWT.isEmpty()) {
-            logger.debug("Retrieved cached JWT for user: {}", userEmail);
-            return cachedJWT;
+        String cacheKey = JWT_CACHE_KEY_PREFIX + actualUserEmail;
+
+        // Try to check cache first (with error handling for Redis unavailability)
+        try {
+            String cachedJWT = redisTemplate.opsForValue().get(cacheKey);
+            if (cachedJWT != null && !cachedJWT.isEmpty()) {
+                logger.debug("Retrieved cached JWT for user: {}", actualUserEmail);
+                return cachedJWT;
+            }
+        } catch (Exception redisError) {
+            logger.warn("Redis cache unavailable, proceeding without cache: {}", redisError.getMessage());
+            // Continue without cache - not a critical error
         }
 
         // If not in cache, fetch from DGPT auth endpoint
-        logger.info("Fetching new JWT for user: {}", userEmail);
-        String authUrl = config.getDgptAuthEndpoint() + "/" + userEmail;
+        logger.info("Fetching new JWT for user: {}", actualUserEmail);
+        String authUrl = config.getDgptAuthEndpoint() + "/" + actualUserEmail;
 
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(config.getDgptSystemBearerToken());
@@ -85,21 +93,26 @@ public class DGPTService {
             if (response.getStatusCode() == HttpStatus.OK && response.getBody() != null) {
                 String jwt = (String) response.getBody().get("token");
 
-                // Cache JWT with expiry (55 minutes - 5 minute buffer before actual 60 min expiry)
-                redisTemplate.opsForValue().set(
-                    cacheKey,
-                    jwt,
-                    Duration.ofMinutes(config.getDgptJwtCacheDurationMinutes())
-                );
+                // Try to cache JWT with expiry (55 minutes - 5 minute buffer before actual 60 min expiry)
+                try {
+                    redisTemplate.opsForValue().set(
+                        cacheKey,
+                        jwt,
+                        Duration.ofMinutes(config.getDgptJwtCacheDurationMinutes())
+                    );
+                    logger.info("Successfully obtained and cached JWT for user: {}", actualUserEmail);
+                } catch (Exception redisError) {
+                    logger.warn("Failed to cache JWT in Redis (continuing without cache): {}", redisError.getMessage());
+                    logger.info("Successfully obtained JWT for user: {} (not cached)", actualUserEmail);
+                }
 
-                logger.info("Successfully obtained and cached JWT for user: {}", userEmail);
                 return jwt;
             } else {
                 logger.error("Failed to get JWT token, status: {}", response.getStatusCode());
                 throw new RuntimeException("Failed to obtain JWT token from DGPT");
             }
         } catch (Exception e) {
-            logger.error("Error getting JWT for user {}: {}", userEmail, e.getMessage(), e);
+            logger.error("Error getting JWT for user {}: {}", actualUserEmail, e.getMessage(), e);
             throw new RuntimeException("Error obtaining JWT token", e);
         }
     }
@@ -277,11 +290,18 @@ public class DGPTService {
 
     /**
      * Invalidate cached JWT for a user (useful when token expires or user logs out)
-     * @param userEmail User email
+     * @param userEmail User email (currently hardcoded for development)
      */
     public void invalidateUserJWT(String userEmail) {
-        String cacheKey = JWT_CACHE_KEY_PREFIX + userEmail;
-        redisTemplate.delete(cacheKey);
-        logger.info("Invalidated cached JWT for user: {}", userEmail);
+        // TODO: Make userEmail configurable from UI - currently hardcoded for development
+        String actualUserEmail = "rameshkumars@deltek.com";
+
+        String cacheKey = JWT_CACHE_KEY_PREFIX + actualUserEmail;
+        try {
+            redisTemplate.delete(cacheKey);
+            logger.info("Invalidated cached JWT for user: {}", actualUserEmail);
+        } catch (Exception redisError) {
+            logger.warn("Failed to invalidate JWT cache in Redis (cache may not exist): {}", redisError.getMessage());
+        }
     }
 }

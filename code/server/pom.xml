@@ -27,14 +27,40 @@
         <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>
-        
+
         <!-- Testing Framework Versions -->
         <junit-version>5.10.1</junit-version>
         <mockito-version>5.8.0</mockito-version>
         <assertj-version>3.24.2</assertj-version>
         <testcontainers-version>1.19.3</testcontainers-version>
         <h2-version>2.2.224</h2-version>
+
+        <!-- PDF Processing Versions - Force compatibility -->
+        <pdfbox.version>2.0.27</pdfbox.version>
+        <tika.version>1.28.5</tika.version>
     </properties>
+
+    <!-- Dependency Management: Force PDFBox 2.0.27 to avoid conflicts -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>fontbox</artifactId>
+                <version>${pdfbox.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox-tools</artifactId>
+                <version>${pdfbox.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.jsoup</groupId>
@@ -242,6 +268,48 @@
             <artifactId>jakarta.transaction-api</artifactId>
             <version>2.0.1</version>
         </dependency>
+        <!-- Apache Tika for document text extraction (PDF, Word, Excel, etc.) -->
+        <!-- Using Tika 1.28.5 with PDFBox 2.0.27 for compatibility -->
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>${tika.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-parsers</artifactId>
+            <version>${tika.version}</version>
+            <exclusions>
+                <!-- Exclude PDFBox to use version from dependencyManagement -->
+                <exclusion>
+                    <groupId>org.apache.pdfbox</groupId>
+                    <artifactId>pdfbox</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.apache.pdfbox</groupId>
+                    <artifactId>pdfbox-tools</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.apache.pdfbox</groupId>
+                    <artifactId>fontbox</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- PDFBox 2.0.27 - Compatible with Tika 1.28.5 -->
+        <!-- Version controlled by dependencyManagement -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>fontbox</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox-tools</artifactId>
+        </dependency>
     </dependencies>
     <modules>
         <module>TipQAWeb</module>
@@ -423,6 +491,17 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <!-- Maven Surefire Plugin: Increase heap size for tests and builds -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M9</version>
+                <configuration>
+                    <argLine>-Xms512m -Xmx2048m -XX:MaxMetaspaceSize=512m</argLine>
+                    <forkCount>1</forkCount>
+                    <reuseForks>false</reuseForks>
+                </configuration>
             </plugin>
         </plugins>
     </build>

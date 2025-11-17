@@ -181,6 +181,9 @@
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
 
+        <!-- Dela AI Assistant endpoints -->
+        <security:intercept-url pattern="/sm/dela/**" access="permitAll"/>
+
         <!-- following urls are used by un authorized dmviewer user-->
         <security:intercept-url pattern="/getBuildVersionDetails" access="permitAll"/>
         <security:intercept-url pattern="/views/**" access="permitAll"/>

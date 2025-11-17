@@ -1,44 +1,82 @@
 package com.tiptech.dela.model.dgpt;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Response DTO for DGPT Completion API
- * Maps to the DGPT completion endpoint response structure
+ * DGPT Completion Response Model
+ *
+ * Response structure from DGPT chat completion API
+ *
+ * @author Ramesh
+ * @version 1.0.0
  */
 public class DGPTCompletionResponse {
 
     private Completion completion;
+    private String modelName;
+    private Usage usage;
+    private String requestId;
+    private List<String> warnings;
 
-    public DGPTCompletionResponse() {
+    // Getters and Setters
+
+    public Completion getCompletion() {
+        return completion;
     }
 
-    public DGPTCompletionResponse(Completion completion) {
+    public void setCompletion(Completion completion) {
         this.completion = completion;
     }
 
-    // Nested class for completion
+    public String getModelName() {
+        return modelName;
+    }
+
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
+
+    public Usage getUsage() {
+        return usage;
+    }
+
+    public void setUsage(Usage usage) {
+        this.usage = usage;
+    }
+
+    public String getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(String requestId) {
+        this.requestId = requestId;
+    }
+
+    public List<String> getWarnings() {
+        return warnings;
+    }
+
+    public void setWarnings(List<String> warnings) {
+        this.warnings = warnings;
+    }
+
+    /**
+     * Completion data containing the generated message
+     */
     public static class Completion {
-        private String id;
         private List<Choice> choices;
+        private String id;
+        private String object;
         private Long created;
         private String model;
-        private String object;
-
-        @JsonProperty("service_tier")
-        private String serviceTier;
-
-        @JsonProperty("system_fingerprint")
-        private String systemFingerprint;
-
         private Usage usage;
 
-        @JsonProperty("prompt_filter_results")
-        private List<Map<String, Object>> promptFilterResults;
+        public List<Choice> getChoices() {
+            return choices;
+        }
 
-        public Completion() {
+        public void setChoices(List<Choice> choices) {
+            this.choices = choices;
         }
 
         public String getId() {
@@ -49,12 +87,12 @@ public class DGPTCompletionResponse {
             this.id = id;
         }
 
-        public List<Choice> getChoices() {
-            return choices;
+        public String getObject() {
+            return object;
         }
 
-        public void setChoices(List<Choice> choices) {
-            this.choices = choices;
+        public void setObject(String object) {
+            this.object = object;
         }
 
         public Long getCreated() {
@@ -73,30 +111,6 @@ public class DGPTCompletionResponse {
             this.model = model;
         }
 
-        public String getObject() {
-            return object;
-        }
-
-        public void setObject(String object) {
-            this.object = object;
-        }
-
-        public String getServiceTier() {
-            return serviceTier;
-        }
-
-        public void setServiceTier(String serviceTier) {
-            this.serviceTier = serviceTier;
-        }
-
-        public String getSystemFingerprint() {
-            return systemFingerprint;
-        }
-
-        public void setSystemFingerprint(String systemFingerprint) {
-            this.systemFingerprint = systemFingerprint;
-        }
-
         public Usage getUsage() {
             return usage;
         }
@@ -104,38 +118,15 @@ public class DGPTCompletionResponse {
         public void setUsage(Usage usage) {
             this.usage = usage;
         }
-
-        public List<Map<String, Object>> getPromptFilterResults() {
-            return promptFilterResults;
-        }
-
-        public void setPromptFilterResults(List<Map<String, Object>> promptFilterResults) {
-            this.promptFilterResults = promptFilterResults;
-        }
     }
 
-    // Nested class for choice
+    /**
+     * Choice in the completion response
+     */
     public static class Choice {
-        @JsonProperty("finish_reason")
-        private String finishReason;
-
         private Integer index;
-        private Object logprobs;
         private Message message;
-
-        @JsonProperty("content_filter_results")
-        private Map<String, Object> contentFilterResults;
-
-        public Choice() {
-        }
-
-        public String getFinishReason() {
-            return finishReason;
-        }
-
-        public void setFinishReason(String finishReason) {
-            this.finishReason = finishReason;
-        }
+        private String finishReason;
 
         public Integer getIndex() {
             return index;
@@ -143,14 +134,6 @@ public class DGPTCompletionResponse {
 
         public void setIndex(Integer index) {
             this.index = index;
-        }
-
-        public Object getLogprobs() {
-            return logprobs;
-        }
-
-        public void setLogprobs(Object logprobs) {
-            this.logprobs = logprobs;
         }
 
         public Message getMessage() {
@@ -161,47 +144,21 @@ public class DGPTCompletionResponse {
             this.message = message;
         }
 
-        public Map<String, Object> getContentFilterResults() {
-            return contentFilterResults;
+        public String getFinishReason() {
+            return finishReason;
         }
 
-        public void setContentFilterResults(Map<String, Object> contentFilterResults) {
-            this.contentFilterResults = contentFilterResults;
+        public void setFinishReason(String finishReason) {
+            this.finishReason = finishReason;
         }
     }
 
-    // Nested class for message
+    /**
+     * Message in the completion response
+     */
     public static class Message {
-        private String content;
-        private String refusal;
         private String role;
-
-        @JsonProperty("function_call")
-        private Object functionCall;
-
-        @JsonProperty("tool_calls")
-        private Object toolCalls;
-
-        private List<Object> annotations;
-
-        public Message() {
-        }
-
-        public String getContent() {
-            return content;
-        }
-
-        public void setContent(String content) {
-            this.content = content;
-        }
-
-        public String getRefusal() {
-            return refusal;
-        }
-
-        public void setRefusal(String refusal) {
-            this.refusal = refusal;
-        }
+        private String content;
 
         public String getRole() {
             return role;
@@ -211,49 +168,29 @@ public class DGPTCompletionResponse {
             this.role = role;
         }
 
-        public Object getFunctionCall() {
-            return functionCall;
+        public String getContent() {
+            return content;
         }
 
-        public void setFunctionCall(Object functionCall) {
-            this.functionCall = functionCall;
-        }
-
-        public Object getToolCalls() {
-            return toolCalls;
-        }
-
-        public void setToolCalls(Object toolCalls) {
-            this.toolCalls = toolCalls;
-        }
-
-        public List<Object> getAnnotations() {
-            return annotations;
-        }
-
-        public void setAnnotations(List<Object> annotations) {
-            this.annotations = annotations;
+        public void setContent(String content) {
+            this.content = content;
         }
     }
 
-    // Nested class for usage
+    /**
+     * Token usage statistics
+     */
     public static class Usage {
-        @JsonProperty("completion_tokens")
-        private Integer completionTokens;
-
-        @JsonProperty("prompt_tokens")
         private Integer promptTokens;
-
-        @JsonProperty("total_tokens")
+        private Integer completionTokens;
         private Integer totalTokens;
 
-        @JsonProperty("completion_tokens_details")
-        private Map<String, Object> completionTokensDetails;
+        public Integer getPromptTokens() {
+            return promptTokens;
+        }
 
-        @JsonProperty("prompt_tokens_details")
-        private Map<String, Object> promptTokensDetails;
-
-        public Usage() {
+        public void setPromptTokens(Integer promptTokens) {
+            this.promptTokens = promptTokens;
         }
 
         public Integer getCompletionTokens() {
@@ -264,14 +201,6 @@ public class DGPTCompletionResponse {
             this.completionTokens = completionTokens;
         }
 
-        public Integer getPromptTokens() {
-            return promptTokens;
-        }
-
-        public void setPromptTokens(Integer promptTokens) {
-            this.promptTokens = promptTokens;
-        }
-
         public Integer getTotalTokens() {
             return totalTokens;
         }
@@ -279,30 +208,5 @@ public class DGPTCompletionResponse {
         public void setTotalTokens(Integer totalTokens) {
             this.totalTokens = totalTokens;
         }
-
-        public Map<String, Object> getCompletionTokensDetails() {
-            return completionTokensDetails;
-        }
-
-        public void setCompletionTokensDetails(Map<String, Object> completionTokensDetails) {
-            this.completionTokensDetails = completionTokensDetails;
-        }
-
-        public Map<String, Object> getPromptTokensDetails() {
-            return promptTokensDetails;
-        }
-
-        public void setPromptTokensDetails(Map<String, Object> promptTokensDetails) {
-            this.promptTokensDetails = promptTokensDetails;
-        }
-    }
-
-    // Getters and setters for main class
-    public Completion getCompletion() {
-        return completion;
-    }
-
-    public void setCompletion(Completion completion) {
-        this.completion = completion;
     }
 }

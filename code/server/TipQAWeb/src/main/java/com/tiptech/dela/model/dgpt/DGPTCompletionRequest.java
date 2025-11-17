@@ -2,11 +2,14 @@ package com.tiptech.dela.model.dgpt;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Request DTO for DGPT Completion API
- * Maps to the DGPT completion endpoint request structure
+ * DGPT Completion Request Model
+ *
+ * Request structure for DGPT chat completion API
+ *
+ * @author Ramesh
+ * @version 1.0.0
  */
 public class DGPTCompletionRequest {
 
@@ -25,24 +28,88 @@ public class DGPTCompletionRequest {
     @JsonProperty("request_tags")
     private List<RequestTag> requestTags;
 
-    public DGPTCompletionRequest() {
+    // Getters and Setters
+
+    public CompletionPayload getGptCompletionPayload() {
+        return gptCompletionPayload;
     }
 
-    public DGPTCompletionRequest(CompletionPayload gptCompletionPayload,
-                                  List<String> preferredModelNames,
-                                  String sessionUuid,
-                                  Integer completionIndex,
-                                  List<RequestTag> requestTags) {
+    public void setGptCompletionPayload(CompletionPayload gptCompletionPayload) {
         this.gptCompletionPayload = gptCompletionPayload;
+    }
+
+    public List<String> getPreferredModelNames() {
+        return preferredModelNames;
+    }
+
+    public void setPreferredModelNames(List<String> preferredModelNames) {
         this.preferredModelNames = preferredModelNames;
+    }
+
+    public String getSessionUuid() {
+        return sessionUuid;
+    }
+
+    public void setSessionUuid(String sessionUuid) {
         this.sessionUuid = sessionUuid;
+    }
+
+    public Integer getCompletionIndex() {
+        return completionIndex;
+    }
+
+    public void setCompletionIndex(Integer completionIndex) {
         this.completionIndex = completionIndex;
+    }
+
+    public List<RequestTag> getRequestTags() {
+        return requestTags;
+    }
+
+    public void setRequestTags(List<RequestTag> requestTags) {
         this.requestTags = requestTags;
     }
 
-    // Nested class for completion payload
+    /**
+     * Message in the conversation
+     */
+    public static class Message {
+        private String role; // "system", "user", "assistant"
+        private String content;
+
+        public Message() {
+        }
+
+        public Message(String role, String content) {
+            this.role = role;
+            this.content = content;
+        }
+
+        public String getRole() {
+            return role;
+        }
+
+        public void setRole(String role) {
+            this.role = role;
+        }
+
+        public String getContent() {
+            return content;
+        }
+
+        public void setContent(String content) {
+            this.content = content;
+        }
+    }
+
+    /**
+     * Completion payload containing the actual request parameters
+     */
     public static class CompletionPayload {
+        @JsonProperty("messages")
         private List<Message> messages;
+
+        @JsonProperty("timeout")
         private Integer timeout;
 
         @JsonProperty("max_tokens")
@@ -51,23 +118,8 @@ public class DGPTCompletionRequest {
         @JsonProperty("top_p")
         private Double topP;
 
+        @JsonProperty("temperature")
         private Double temperature;
-
-        @JsonProperty("response_format")
-        private Map<String, Object> responseFormat;
-
-        public CompletionPayload() {
-        }
-
-        public CompletionPayload(List<Message> messages, Integer timeout, Integer maxTokens,
-                                 Double topP, Double temperature, Map<String, Object> responseFormat) {
-            this.messages = messages;
-            this.timeout = timeout;
-            this.maxTokens = maxTokens;
-            this.topP = topP;
-            this.temperature = temperature;
-            this.responseFormat = responseFormat;
-        }
 
         public List<Message> getMessages() {
             return messages;
@@ -108,49 +160,16 @@ public class DGPTCompletionRequest {
         public void setTemperature(Double temperature) {
             this.temperature = temperature;
         }
-
-        public Map<String, Object> getResponseFormat() {
-            return responseFormat;
-        }
-
-        public void setResponseFormat(Map<String, Object> responseFormat) {
-            this.responseFormat = responseFormat;
-        }
     }
 
-    // Nested class for message
-    public static class Message {
-        private String role;
-        private String content;
-
-        public Message() {
-        }
-
-        public Message(String role, String content) {
-            this.role = role;
-            this.content = content;
-        }
-
-        public String getRole() {
-            return role;
-        }
-
-        public void setRole(String role) {
-            this.role = role;
-        }
-
-        public String getContent() {
-            return content;
-        }
-
-        public void setContent(String content) {
-            this.content = content;
-        }
-    }
-
-    // Nested class for request tags
+    /**
+     * Request tag for analytics and tracking
+     */
     public static class RequestTag {
+        @JsonProperty("key")
         private String key;
+
+        @JsonProperty("value")
         private String value;
 
         public RequestTag() {
@@ -176,46 +195,5 @@ public class DGPTCompletionRequest {
         public void setValue(String value) {
             this.value = value;
         }
-    }
-
-    // Getters and setters for main class
-    public CompletionPayload getGptCompletionPayload() {
-        return gptCompletionPayload;
-    }
-
-    public void setGptCompletionPayload(CompletionPayload gptCompletionPayload) {
-        this.gptCompletionPayload = gptCompletionPayload;
-    }
-
-    public List<String> getPreferredModelNames() {
-        return preferredModelNames;
-    }
-
-    public void setPreferredModelNames(List<String> preferredModelNames) {
-        this.preferredModelNames = preferredModelNames;
-    }
-
-    public String getSessionUuid() {
-        return sessionUuid;
-    }
-
-    public void setSessionUuid(String sessionUuid) {
-        this.sessionUuid = sessionUuid;
-    }
-
-    public Integer getCompletionIndex() {
-        return completionIndex;
-    }
-
-    public void setCompletionIndex(Integer completionIndex) {
-        this.completionIndex = completionIndex;
-    }
-
-    public List<RequestTag> getRequestTags() {
-        return requestTags;
-    }
-
-    public void setRequestTags(List<RequestTag> requestTags) {
-        this.requestTags = requestTags;
     }
 }
