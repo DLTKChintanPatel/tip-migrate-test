@@ -29,7 +29,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         DxCheckBoxModule,
         FormsModule,
-        CommonCriteriaFindFormComponent
+        CommonCriteriaFindFormComponent,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
+        CriteriaClassCodeFindFormComponent
     ]
 })
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {

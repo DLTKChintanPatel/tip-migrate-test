@@ -2449,6 +2449,30 @@ export const routes: Routes = [
         loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
+        path: 'riclausetocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/clauseToCommonCrit/clauseToCommonCrit.route').then(m => m.clauseToCommonCritRoute)
+      },
+      {
+        path: 'ricommoditytocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/commodityToCommonCrit/commodityToCommonCrit.route').then(m => m.commodityToCommonCritRoute)
+      },
+      {
+        path: 'ripartgrouptocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/partGroupToCommonCrit/partGroupToCommonCrit.route').then(m => m.partGroupToCommonCritRoute)
+      },
+      {
+        path: 'ricommoncriteria',
+        loadChildren: () => import('./components/riAdministration/riCommonCriteria/riCommonCriteria.route').then(m => m.riCommonCriteriaRoute)
+      },
+      {
+        path: 'ridefaultcriteria',
+        loadChildren: () => import('./components/riAdministration/riDefaultCriteria/riDefaultCriteria.route').then(m => m.riDefaultCriteriaRoute)
+      },
+      {
+        path: 'rifai',
+        loadChildren: () => import('./components/riAdministration/riFai/riFai.route').then(m => m.riFaiRoute)
+      },
+      {
         path: 'riinspectionleveltolotqty',
         loadChildren: () => import('./components/receivingInspection/inspectionLevelToLotQty/inspectionLevelToLotQty.route').then(m => m.InspectionLevelToLotQtyRoute)
       },
@@ -2473,8 +2497,20 @@ export const routes: Routes = [
         loadChildren: () => import('./components/codeMaintenance/riPriorityByProject/riPriorityByProject.route').then(m => m.riPriorityByProjectRoute)
       },
       {
+        path: 'rispecificcriteria',
+        loadChildren: () => import('./components/riAdministration/riSpecificCriteria/riSpecificCriteria.route').then(m => m.riSpecificCriteriaRoute)
+      },
+      {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
+      },
+      {
+        path: 'rimasterrelation',
+        loadChildren: () => import('./components/riAdministration/riMasterRelation/riMasterRelation.route').then(m => m.riMasterRelationRoute)
+      },
+      {
+        path: 'riskiplotgeneral',
+        loadChildren: () => import('./components/codeMaintenance/riSkipLotGeneral/riSkipLotGeneral.route').then(m => m.riSkipLotGeneralRoute)
       },
       {
         path: 'riskmanagement',
@@ -2897,7 +2933,7 @@ export const routes: Routes = [
       },
       {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
       },
       {
         path: 'riskmanagement',

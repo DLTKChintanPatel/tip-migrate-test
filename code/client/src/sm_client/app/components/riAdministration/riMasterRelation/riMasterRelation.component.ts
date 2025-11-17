@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-master-relation',
     templateUrl: './riMasterRelation.html',
@@ -44,7 +45,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     SupplierFindFormComponent,
     ManufacturerFindFormComponent,
     LanguageOptionsComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    CapitalizeDirective
   ]
   })
 export class RiMasterRelation extends RiMasterRelationCommonController {
@@ -99,9 +101,9 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: {
+                    this.navigate(['error'], {
                         "data": this.getVariMessage(data.message)
-                    } });
+                    });
                 } else {
                     this.domain.riPwAdmin = data.riPwAdmin;
                 }
@@ -126,17 +128,17 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
 
     executeNewRecordAction(): void {
         if (this.navigationService.getCurrentState()?.includes("rimasterrelationskiplot")) {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationskiplot";
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
         } else if (this.navigationService.getCurrentState()?.includes("rimasterrelationfirstreceipt")) {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationfirstreceipt";
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationfirstreceipt";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
         } else {
-            this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationsampling";
+            this.domain.newRecordNavigationState = "/app/rimasterrelation/rimasterrelationsampling";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.router.navigate([this.convertStateToRoute(this.domain.newRecordNavigationState)], { queryParams: { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
+        this.navigateWithReload(this.domain.newRecordNavigationState, { "reload": this.domain.newRecordNavigationState });
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
@@ -146,7 +148,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
         this.domain.manufacturerDisabled = ["S", "F"].includes(parameter);
         this.domain.partRevisionDisabled = this.domain.partNumberDisabled
             || this.domain.riSetup?.ignorePartRev == 'T'
-            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling";
+            || this.domain.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling";
     }
 
     reactivateSelectedRecord(): void {
@@ -233,9 +235,9 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     }
 
     getPartRevision(partRevision: string): string {
-        return this.domain.riSetup.ignorePartRev == "T" 
+        return this.domain.riSetup.ignorePartRev == "T"
             || !partRevision?.trim()
-            || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+            || this.domain.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling"
             ? this.domain.riSetup.substPartRev
             : partRevision;
     }
