@@ -396,11 +396,15 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             }
         }
 
-        if (this.domain.skipLotModalResolve) {
-            this.domain.skipLotModalResolve({ action: 'skip' });
-            this.domain.skipLotModalResolve = null;
-        }
-        this.parentScope.doSkipLot(params, false);
+        this.parentScope.doSkipLot(params, false)
+            .then(result => {
+                // Only resolve modal here
+                if (this.domain.skipLotModalResolve) {
+                    this.domain.skipLotModalResolve({ action: 'skip' });
+                    this.domain.skipLotModalResolve = null;
+                }
+            })
+
     }
 
     openRITraceabilityModal() {
