@@ -20,6 +20,7 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'rsk-process-report-type-introduction',
@@ -29,8 +30,9 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ],
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;

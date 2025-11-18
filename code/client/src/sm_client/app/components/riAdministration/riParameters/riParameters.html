@@ -84,13 +84,13 @@
             </a>
         </li>
         <li id="uiConfigTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/identification"
+            <a id="tab_3" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].UI_CONFIG}}
             </a>
         </li>
-        <li id="samplingTab" role="presentation" [ngClass]="{active: tipSharedService.stateInfoService.getCurrentState().includes('app.riparameters.sampling')}" >
-            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/sampling/general"
+        <li id="samplingTab" role="presentation" [ngClass]="{active: tipSharedService.stateInfoService.getCurrentState().includes('/app/riparameters/sampling')}" >
+            <a id="tab_3" attr.title="{{vari[0].SAMPLING}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/sampling"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].SAMPLING}}
             </a>
