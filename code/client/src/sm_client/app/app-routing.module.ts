@@ -3527,6 +3527,11 @@ export const routes: Routes = [
         path: 'rskvoid',
         loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
       },
+      // Mass Document Reassignment - Critical Business Process
+      {
+        path: 'massdocreassignment',
+        loadChildren: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.route').then(m => m.MassDocReassignmentRoute)
+      },
     ]
   },
   

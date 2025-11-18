@@ -109,9 +109,9 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     loginIdFindFormGridClickOK(data: FindFormLoginIdDTO[]) {
         if (data && data[0].loginId) {
-            if (this.domain.userData.queryBy == 'AUTHOR') {
+            if (this.domain.queryData.queryBy == 'AUTHOR') {
                 this.domain.newAuthor = data[0].loginId;
-            } else if (this.domain.userData.queryBy == 'SUPERVISOR') {
+            } else if (this.domain.queryData.queryBy == 'SUPERVISOR') {
                 this.domain.newSupervisor = data[0].loginId;
             }
         }
