@@ -24,8 +24,8 @@ import * as lodash from 'lodash';
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
-
+    ]
+})
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     shipmentsService: ShipmentsService;
     angularDataService: AngularDataService;

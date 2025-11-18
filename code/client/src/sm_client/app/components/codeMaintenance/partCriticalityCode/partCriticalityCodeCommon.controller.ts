@@ -1,10 +1,8 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
-
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 
 export class PartCriticalityCodeCommonController extends BaseComponentController {
@@ -12,7 +10,6 @@ export class PartCriticalityCodeCommonController extends BaseComponentController
     
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partCriticalityCodeDomain: PartCriticalityCodeDomain, tipSharedService: TipSharedService, router: Router) {
         super(name, angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
-        
         this.domain = partCriticalityCodeDomain;
     }
 

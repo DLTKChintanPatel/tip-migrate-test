@@ -6,9 +6,9 @@ import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
 import { ContractLocationRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 
 @Injectable({
@@ -21,8 +21,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     currentSelectedRecord: NcGeneralContractDataDTO;
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
-    userData: { active: boolean; usingChildren: boolean; contract: string;};
+    queryData: { active: boolean; usingChildren: boolean; contract: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,10 +34,8 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     constructor () {
         super();
         this.buIndependent = false;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'MDfrmContractToLocation953';
-        this.tabInfoList = this.getDefaultTabInfoList("app.contracttolocationrelation", "LOCATION_CODE_REL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/contracttolocationrelation", "LOCATION_CODE_REL", "locationcode");
         this.clear();
     }
 
@@ -51,22 +48,21 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            contract: ''
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            contract: ''
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.contractLocationData = [];
+    }
+
+    clearQueryData() {
+        this.queryData = {
+            active: true,
+            usingChildren : false,
+            contract: ''
+        };
     }
 
     getOriginalGridData() {
@@ -163,40 +159,4 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     isNewRecord() {
         return this.newRecord;
     }
-
-    clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren : false,
-            contract: ''
-        };
-        this.userData = {
-            active: true,
-            usingChildren : false,
-            contract: ''
-        };
-    }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "locationcode",
-                "title":    formViewTitle
-            }
-        ]
-    }
-
 }

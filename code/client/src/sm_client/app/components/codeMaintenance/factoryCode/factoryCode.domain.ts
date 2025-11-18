@@ -6,14 +6,11 @@ import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFacto
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
-const AP = new WeakMap();
-
 export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_FACTORY_CODE_CHANGES' | 'CANCEL_FACTORY_CODE_CHANGES' | 'CREATE_FACTORY_CODE_RECORD' | 'DELETE_FACTORY_CODE_RECORD';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
@@ -26,19 +23,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     currentRecordIndex: number;
     currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
-    
     queryData: {
-        factoryCode: string,
-        factoryDesc: string,
-        appliesToAm: string,
-        appliesToIp: string,
-        appliesToRi: string,
-        appliesToNc: string,
-        appliesToCa: string,
-        appliesToDm: string,
-        usingChildren: boolean
-    };
-    userData: {
         factoryCode: string,
         factoryDesc: string,
         appliesToAm: string,
@@ -51,6 +36,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     };
     businessUnit: string;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -82,7 +68,6 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.queryData = {
             factoryCode: "",
@@ -95,17 +80,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
             appliesToDm: null,
             usingChildren: false
         };
-        this.userData = {
-            factoryCode: "",
-            factoryDesc: "",
-            appliesToAm: null,
-            appliesToIp: null,
-            appliesToRi: null,
-            appliesToNc: null,
-            appliesToCa: null,
-            appliesToDm: null,
-            usingChildren: false
-        };
+        
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

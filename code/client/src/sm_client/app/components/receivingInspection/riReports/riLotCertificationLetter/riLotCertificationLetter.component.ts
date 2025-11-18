@@ -14,6 +14,7 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ri-lot-certification-letter',
@@ -22,7 +23,9 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        ReceiverFindFormComponent,
+        CapitalizeDirective
     ]})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
@@ -47,6 +50,9 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         this.riLotCertificationLetterService = riLotCertificationLetterService;
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
+
+        this.lotCertLetterReportParam = {};
+        this.receiverNumberMRUValues = [];
     }
 
     ngOnInit(): void {
@@ -106,7 +112,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
 
     getRiLotCertificationLetterReport() {
         if (this.lotCertLetterReportParam.receiverNumber) {
-            this.angularDataService.addMRUEntry('receiverNumberMRU', );
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.lotCertLetterReportParam.receiverNumber);
         }
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'ri/getRiLotCertificationLetterReport', fields: this.lotCertLetterReportParam});

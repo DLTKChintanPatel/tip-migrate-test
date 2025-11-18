@@ -32,7 +32,6 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     originalGridData: (RiMasterQueryResultRecordDTO) [];
     newRecord: boolean;
     queryData: RiMasterRelationQueryData;
-    userData: RiMasterRelationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -70,7 +69,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRiMaster70';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.rimasterrelation", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/rimasterrelation", this.customTabSettings);
         this.clear();
     }
 
@@ -190,7 +189,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             isFirstReceiptModified: false,
             isSamplingModified:     false,
             rstatus:                "A",
-            partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
+            partRevision:           this.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
                                         : null,
             partNumber:             "",
@@ -243,14 +242,6 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active:                     true,
-            usingChildren:              false,
-            recordUsedInFirstRcptChk:   undefined,
-            recordUsedInSkipLotChk:     undefined,
-            disContSampl:               undefined,
-            recordUsedInSampling:       undefined,
-        };
-        this.userData = {
             active:                     true,
             usingChildren:              false,
             recordUsedInFirstRcptChk:   undefined,

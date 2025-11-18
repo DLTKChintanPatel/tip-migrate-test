@@ -29,16 +29,12 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
         usingChildren: boolean,
         locateCode: string
     };
-    userData: {
-        usingChildren: boolean,
-        locateCode: string
-    };
     
     constructor() {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmLocationToFactoryCode953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.locationtofactoryrelation", "FACTORY_CODE_RELATION", "result");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/locationtofactoryrelation", "FACTORY_CODE_RELATION", "result");
         this.clear();
     }
 
@@ -153,12 +149,8 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
         return {};
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            usingChildren: false,
-            locateCode:    ''
-        };
-        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

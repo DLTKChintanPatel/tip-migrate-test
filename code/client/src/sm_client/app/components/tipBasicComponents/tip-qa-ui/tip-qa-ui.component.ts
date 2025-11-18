@@ -9,7 +9,7 @@ import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-
 import { DxDataGridComponent } from 'devextreme-angular';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
+import dxHtmlEditor from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
@@ -17,6 +17,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -32,7 +33,8 @@ import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-d
         TipAttributeDirectivesModule,
         TipQaUiLabelComponent,
         ValidationSetupComponent,
-        TipQaUiDropDownComponent
+        TipQaUiDropDownComponent,
+        TipQaUiCheckBoxComponent
     ]
 })
 

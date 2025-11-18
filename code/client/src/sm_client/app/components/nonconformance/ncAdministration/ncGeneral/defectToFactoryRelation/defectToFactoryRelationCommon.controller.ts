@@ -1,16 +1,12 @@
-import { Router } from '@angular/router';
 'use strict';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-
 import { DefectToFactoryRelationService } from './defectToFactoryRelation.service';
 import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
     defectToFactoryRelationService: DefectToFactoryRelationService;
@@ -29,14 +25,13 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        // Removed UI-Router reference - replaced with NavigationService
     }
 
     navigateToListTab() {
-        this.router.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationlist']);
+        this.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationlist']);
     }
 
     navigateToFactoryCodeRelTab() {
-        this.router.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationfactorycode']);
+        this.navigate(['/app/defecttofactoryrelation/defecttofactoryrelationfactorycode']);
     }
 }

@@ -1,13 +1,12 @@
 'use strict';
 import { RouterModule, Router } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { CriteriaClassificationService } from './criteriaClassification.service'
 import  { CriteriaClassificationDomain } from './criteriaClassification.domain'
@@ -23,9 +22,7 @@ import * as lodash from 'lodash'
         FormsModule
     ]
 })
-
-  export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
-
+export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
     domain: CriteriaClassificationDomain;
     angularDataService: AngularDataService;
     vari: any[];
@@ -34,11 +31,8 @@ import * as lodash from 'lodash'
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
-    router: Router;
-
     constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super('criteriaClassification', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
-        this.router = router;
         this.domain = criteriaClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -125,7 +119,7 @@ import * as lodash from 'lodash'
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]);
+        this.navToFormView();
     }
 
     cancelChanges() {
@@ -148,4 +142,4 @@ import * as lodash from 'lodash'
     isRecordInactive() {
         return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I' );
     }
-  }
+}

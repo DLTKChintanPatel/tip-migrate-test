@@ -18,6 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'commodity-to-common-crit-query',
 	templateUrl: './riCommodityQuery.html',
@@ -28,7 +29,8 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
     CommodityFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    CapitalizeDirective
   ]
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -68,14 +70,14 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     }
 
     queryData(){
-        if (this.domain.userData.commodityCode) {
-            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
+        if (this.domain.queryData.commodityCode) {
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
         }
         let params : ListCommCodeRequestDTO = {
-            "commDesc":     this.domain.userData.description,
-            "commRefNum":   this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : this.domain.userData.commodityCode,
+            "commDesc":     this.domain.queryData.description,
+            "commRefNum":   this.domain.queryData.commodityCode ? this.domain.queryData.commodityCode.toUpperCase() : this.domain.queryData.commodityCode,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.riCommodityQueryService.listCommodityCodes(params)
         .subscribe(data => {
@@ -101,7 +103,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     }
 
     commodityFindFormGridClickOK ( selectedRow : CommodityFindFormEvent) {
-        this.domain.userData.commodityCode = selectedRow[0].commRefNum;
+        this.domain.queryData.commodityCode = selectedRow[0].commRefNum;
     }
 
 }

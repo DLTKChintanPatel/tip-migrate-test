@@ -149,7 +149,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         if (ncsn) {
             ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
             setTimeout(() => {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true }});
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
         }
     }

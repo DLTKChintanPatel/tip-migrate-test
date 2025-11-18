@@ -53,6 +53,10 @@ export const routes: Routes = [
         loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.component').then(m => m.DayOfWeek)
       },
       {
+        path: 'datasegment',
+        loadChildren: () => import('./components/codeMaintenance/dataSegment/dataSegment.routes').then(m => m.DataSegmentRoutes)
+      },
+      {
         path: 'nonconformance',
         loadChildren: () => import('./components/nonconformance/nonconformance.route').then(m => m.nonconformanceRoute)
       },
@@ -1165,42 +1169,7 @@ export const routes: Routes = [
       },
       {
         path: 'operationcode',
-        loadComponent: () => import('./components/codeMaintenance/operationCode/operationCode.component').then(m => m.OperationCodeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'operationcodequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'operationcodequery',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeQuery/operationCodeQuery.component').then(m => m.OperationCodeQueryComponent)
-          },
-          {
-            path: 'operationcodelist',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeList/operationCodeList.component').then(m => m.OperationCodeListComponent)
-          },
-          {
-            path: 'operationcodedetails',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeDetails/operationCodeDetails.component').then(m => m.OperationCodeDetailsComponent)
-          },
-          {
-            path: 'operationcustomdatacapture',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component').then(m => m.OperationCustomDataCaptureComponent)
-          },
-          {
-            path: 'operationcodeskilllevelrelation',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component').then(m => m.OperationCodeSkillLevelRelationComponent)
-          },
-          {
-            path: 'operationcodedefectrelation',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component').then(m => m.OperationCodeDefectRelationComponent)
-          },
-          {
-            path: 'operationcodeapprovals',
-            loadComponent: () => import('./components/codeMaintenance/operationCode/operationCodeApprovals/operationCodeApprovals.component').then(m => m.OperationCodeApprovalsComponent)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/operationCode/operationCode.routes').then(m => m.OperationCodeRoutes)
       },
       {
         path: 'gttype',
@@ -2154,256 +2123,47 @@ export const routes: Routes = [
       },
       {
         path: 'contracttolocationrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.component').then(m => m.ContractToLocationRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttolocationrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttolocationrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationQuery/contractToLocationRelationQuery.component').then(m => m.ContractToLocationRelationQuery)
-          },
-          {
-            path: 'contracttolocationrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationList/contractToLocationRelationList.component').then(m => m.ContractToLocationRelationList)
-          },
-          {
-            path: 'contracttolocationrelationlocationcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.component').then(m => m.ContractToLocationRelationLocationCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.routes').then(m => m.ContractToLocationRelationRoutes)
       },
       {
         path: 'contracttoprogramrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.component').then(m => m.ContractToProgramRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'contracttoprogramrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'contracttoprogramrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationQuery/contractToProgramRelationQuery.component').then(m => m.ContractToProgramRelationQuery)
-          },
-          {
-            path: 'contracttoprogramrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationList/contractToProgramRelationList.component').then(m => m.ContractToProgramRelationList)
-          },
-          {
-            path: 'contracttoprogramrelationprogramcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.component').then(m => m.ContractToProgramRelationProgramCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelation.routes').then(m => m.ContractToProgramRelationRoutes)
       },
       {
         path: 'defectlocationtodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.component').then(m => m.DefectLocationToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'defectlocationtodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'defectlocationtodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationQuery/defectLocationToDefectRelationQuery.component').then(m => m.DefectLocationToDefectRelationQuery)
-          },
-          {
-            path: 'defectlocationtodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationList/defectLocationToDefectRelationList.component').then(m => m.DefectLocationToDefectRelationList)
-          },
-          {
-            path: 'defectlocationtodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelationDefectCode/defectLocationToDefectRelationDefectCode.component').then(m => m.DefectLocationToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation.routes').then(m => m.DefectLocationToDefectRelationRoutes)
       },
       {
         path: 'defecttofactoryrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.component').then(m => m.DefectToFactoryRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'defecttofactoryrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'defecttofactoryrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationQuery/defectToFactoryRelationQuery.component').then(m => m.DefectToFactoryRelationQuery)
-          },
-          {
-            path: 'defecttofactoryrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationList/defectToFactoryRelationList.component').then(m => m.DefectToFactoryRelationList)
-          },
-          {
-            path: 'defecttofactoryrelationfactorycode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationFactoryCode/defectToFactoryRelationFactoryCode.component').then(m => m.DefectToFactoryRelationFactoryCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation.routes').then(m => m.DefectToFactoryRelationRoutes)
       },
       {
         path: 'factorytodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.component').then(m => m.FactoryToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'factorytodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'factorytodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationQuery/factoryToDefectRelationQuery.component').then(m => m.FactoryToDefectRelationQuery)
-          },
-          {
-            path: 'factorytodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationList/factoryToDefectRelationList.component').then(m => m.FactoryToDefectRelationList)
-          },
-          {
-            path: 'factorytodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationDefectCode/factoryToDefectRelationDefectCode.component').then(m => m.FactoryToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelation.routes').then(m => m.FactoryToDefectRelationRoutes)
       },
       {
         path: 'factorytooperationrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation.component').then(m => m.FactoryToOperationRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'factorytooperationrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'factorytooperationrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationQuery/factoryToOperationRelationQuery.component').then(m => m.FactoryToOperationRelationQuery)
-          },
-          {
-            path: 'factorytooperationrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationList/factoryToOperationRelationList.component').then(m => m.FactoryToOperationRelationList)
-          },
-          {
-            path: 'factorytooperationrelationoperationcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelationOperationCode/factoryToOperationRelationOperationCode.component').then(m => m.FactoryToOperationRelationOperationCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation.routes').then(m => m.FactoryToOperationRelationRoutes)
       },
       {
         path: 'locationtofactoryrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.component').then(m => m.LocationToFactoryRelationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'locationtofactoryrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'locationtofactoryrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationQuery/locationToFactoryRelationQuery.component').then(m => m.LocationToFactoryRelationQueryComponent)
-          },
-          {
-            path: 'locationtofactoryrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationList/locationToFactoryRelationList.component').then(m => m.LocationToFactoryRelationListComponent)
-          },
-          {
-            path: 'locationtofactoryrelationresult',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelationResult/locationToFactoryRelationResult.component').then(m => m.LocationToFactoryRelationResultComponent)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.routes').then(m => m.LocationToFactoryRelationRoutes)
       },
       {
         path: 'locationtoworkcenterrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.component').then(m => m.LocationToWorkCenterRelationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'locationtoworkcenterrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'locationtoworkcenterrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationQuery/locationToWorkCenterRelationQuery.component').then(m => m.LocationToWorkCenterRelationQueryComponent)
-          },
-          {
-            path: 'locationtoworkcenterrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationList/locationToWorkCenterRelationList.component').then(m => m.LocationToWorkCenterRelationListComponent)
-          },
-          {
-            path: 'locationtoworkcenterrelationresult',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationResult/locationToWorkCenterRelationResult.component').then(m => m.LocationToWorkCenterRelationResultComponent)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.routes').then(m => m.LocationToWorkCenterRelationRoutes)
       },
       {
         path: 'processtodefectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.component').then(m => m.ProcessToDefectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'processtodefectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'processtodefectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationQuery/processToDefectRelationQuery.component').then(m => m.ProcessToDefectRelationQuery)
-          },
-          {
-            path: 'processtodefectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationList/processToDefectRelationList.component').then(m => m.ProcessToDefectRelationList)
-          },
-          {
-            path: 'processtodefectrelationdefectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelationDefectCode/processToDefectRelationDefectCode.component').then(m => m.ProcessToDefectRelationDefectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.routes').then(m => m.ProcessToDefectRelationRoutes)
       },
       {
         path: 'programtoprojectrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.component').then(m => m.ProgramToProjectRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'programtoprojectrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'programtoprojectrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationQuery/programToProjectRelationQuery.component').then(m => m.ProgramToProjectRelationQuery)
-          },
-          {
-            path: 'programtoprojectrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationList/programToProjectRelationList.component').then(m => m.ProgramToProjectRelationList)
-          },
-          {
-            path: 'programtoprojectrelationprojectcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationProjectCode/programToProjectRelationProjectCode.component').then(m => m.ProgramToProjectRelationProjectCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.routes').then(m => m.ProgramToProjectRelationRoutes)
       },
       {
         path: 'projecttoprogramrelation',
-        loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.component').then(m => m.ProjectToProgramRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'projecttoprogramrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'projecttoprogramrelationquery',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationQuery/projectToProgramRelationQuery.component').then(m => m.ProjectToProgramRelationQuery)
-          },
-          {
-            path: 'projecttoprogramrelationlist',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationList/projectToProgramRelationList.component').then(m => m.ProjectToProgramRelationList)
-          },
-          {
-            path: 'projecttoprogramrelationprogramcode',
-            loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationProgramCode/projectToProgramRelationProgramCode.component').then(m => m.ProjectToProgramRelationProgramCode)
-          }
-        ]
+        loadChildren: () => import('./components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation.routes').then(m => m.ProjectToProgramRelationRoutes)
       },
       {
         path: 'operationcommonrelation',
@@ -2434,84 +2194,99 @@ export const routes: Routes = [
       },
       {
         path: 'planningapprovaltype',
-        loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'planningapprovaltypequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'planningapprovaltypequery',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeQuery/planningApprovalTypeQuery.component').then(m => m.PlanningApprovalTypeQueryComponent)
-          },
-          {
-            path: 'planningapprovaltypelist',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeList/planningApprovalTypeList.component').then(m => m.PlanningApprovalTypeListComponent)
-          },
-          {
-            path: 'planningapprovaltypeformview',
-            loadComponent: () => import('./components/masterData/General/planningApprovalType/planningApprovalTypeFormView/planningApprovalTypeFormView.component').then(m => m.PlanningApprovalTypeFormViewComponent)
-          }
-        ]
+        loadChildren: () => import('./components/masterData/General/planningApprovalType/planningApprovalType.routes').then(m => m.PlanningApprovalTypeRoutes)
       },
       {
         path: 'programtoplanapprovalrelation',
-        loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelation.component').then(m => m.ProgramToPlanApprovalRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'programtoplanapprovalrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'programtoplanapprovalrelationquery',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationQuery/programToPlanApprovalRelationQuery.component').then(m => m.ProgramToPlanApprovalRelationQuery)
-          },
-          {
-            path: 'programtoplanapprovalrelationlist',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationList/programToPlanApprovalRelationList.component').then(m => m.ProgramToPlanApprovalRelationList)
-          },
-          {
-            path: 'programtoplanapprovalrelationformview',
-            loadComponent: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelationFormView/programToPlanApprovalRelationFormView.component').then(m => m.ProgramToPlanApprovalRelationFormView)
-          }
-        ]
-      },
-      {
-        path: 'projecttoplanapprovalrelation',
-        loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'projecttoplanapprovalrelationquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'projecttoplanapprovalrelationquery',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationQuery/projectToPlanApprovalRelationQuery.component').then(m => m.ProjectToPlanApprovalRelationQuery)
-          },
-          {
-            path: 'projecttoplanapprovalrelationlist',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationList/projectToPlanApprovalRelationList.component').then(m => m.ProjectToPlanApprovalRelationList)
-          },
-          {
-            path: 'projecttoplanapprovalrelationformview',
-            loadComponent: () => import('./components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelationFormView/projectToPlanApprovalRelationFormView.component').then(m => m.ProjectToPlanApprovalRelationFormView)
-          }
-        ]
+        loadChildren: () => import('./components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelation.routes').then(m => m.ProgramToPlanApprovalRelationRoutes)
       },
       {
         path: 'receivinginspection',
-        loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
+        loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
+      },
+      {
+        path: 'riclause',
+        loadChildren: () => import('./components/riAdministration/riClause/riClause.route').then(m => m.riClauseRoute)
+      },
+      {
+        path: 'riclausetocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/clauseToCommonCrit/clauseToCommonCrit.route').then(m => m.clauseToCommonCritRoute)
+      },
+      {
+        path: 'ricommoditytocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/commodityToCommonCrit/commodityToCommonCrit.route').then(m => m.commodityToCommonCritRoute)
+      },
+      {
+        path: 'ripartgrouptocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/partGroupToCommonCrit/partGroupToCommonCrit.route').then(m => m.partGroupToCommonCritRoute)
+      },
+      {
+        path: 'ricommoncriteria',
+        loadChildren: () => import('./components/riAdministration/riCommonCriteria/riCommonCriteria.route').then(m => m.riCommonCriteriaRoute)
+      },
+      {
+        path: 'ridefaultcriteria',
+        loadChildren: () => import('./components/riAdministration/riDefaultCriteria/riDefaultCriteria.route').then(m => m.riDefaultCriteriaRoute)
+      },
+      {
+        path: 'rifai',
+        loadChildren: () => import('./components/riAdministration/riFai/riFai.route').then(m => m.riFaiRoute)
+      },
+      {
+        path: 'rifaireport',
+        loadChildren: () => import('./components/receivingInspection/riReports/riFaiReport/riFaiReport.route').then(m => m.riFaiReportRoute)
       },
       {
         path: 'riinspectionleveltolotqty',
         loadChildren: () => import('./components/receivingInspection/inspectionLevelToLotQty/inspectionLevelToLotQty.route').then(m => m.InspectionLevelToLotQtyRoute)
       },
       {
+        path: 'rilotcertificationletter',
+        loadChildren: () => import('./components/receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter.route').then(m => m.riLotCertificationLetterRoute)
+      },
+      {
+        path: 'rimaintainlocbyinspection',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.route').then(m => m.riMaintainLocByInspectionRoute)
+      },
+      {
+        path: 'riprioritybyinspection',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riPriorityByInspection/riPriorityByInspection.route').then(m => m.riPriorityByInspectionRoute)
+      },
+      {
+        path: 'riprioritybypartnumber',
+        loadChildren: () => import('./components/codeMaintenance/riPriorityByPartNumber/riPriorityByPartNumber.route').then(m => m.riPriorityByPartNumberRoute)
+      },
+      {
+        path: 'riprioritybypolinenumber',
+        loadChildren: () => import('./components/receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber.route').then(m => m.riPriorityByPoLineNumberRoute)
+      },
+      {
+        path: 'riprioritybyproject',
+        loadChildren: () => import('./components/codeMaintenance/riPriorityByProject/riPriorityByProject.route').then(m => m.riPriorityByProjectRoute)
+      },
+      {
+        path: 'rispecificcriteria',
+        loadChildren: () => import('./components/riAdministration/riSpecificCriteria/riSpecificCriteria.route').then(m => m.riSpecificCriteriaRoute)
+      },
+      {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
+      },
+      {
+        path: 'rimasterrelation',
+        loadChildren: () => import('./components/riAdministration/riMasterRelation/riMasterRelation.route').then(m => m.riMasterRelationRoute)
+      },
+      {
+        path: 'riskiplotgeneral',
+        loadChildren: () => import('./components/codeMaintenance/riSkipLotGeneral/riSkipLotGeneral.route').then(m => m.riSkipLotGeneralRoute)
+      },
+      {
+        path: 'riparameters',
+        loadChildren: () => import('./components/riAdministration/riParameters/riParameters.route').then(m => m.riParametersRoute)
+      },
+      {
+        path: 'riwarning',
+        loadChildren: () => import('./components/receivingInspection/riReports/riWarning/riWarning.route').then(m => m.riWarningRoute)
       },
       {
         path: 'riskmanagement',
@@ -2611,16 +2386,18 @@ export const routes: Routes = [
         ]
       },
       {
-        path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
-      },
-      {
         path: 'suppliercategory',
         loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
+        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
+        children: [
+          {
+            path: 'purchasingdetail',
+            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
+          }
+        ]
       },
       {
         path: 'suppliermaster',
@@ -2854,6 +2631,10 @@ export const routes: Routes = [
         loadChildren: () => import('./components/ipInspectAdministration/ipSkipLot/ipSkipLot.route').then(m => m.ipSkipLotRoute)
       },
       {
+        path: 'itemmaster',
+        loadChildren: () => import('./components/codeMaintenance/itemMaster/itemmaster.routes').then(m => m.ItemMasterRoutes)
+      },
+      {
         path: 'ipmain',
         loadChildren: () => import('./components/ipInspectAdministration/ipMain/ipMain.route').then(m => m.ipMainRoute)
       },
@@ -2959,12 +2740,8 @@ export const routes: Routes = [
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
       },
       {
-        path: 'receivinginspection',
-        loadComponent: () => import('./components/receivingInspection/receivingInspection.component').then(m => m.ReceivingInspection)
-      },
-      {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
       },
       {
         path: 'riskmanagement',
@@ -3185,7 +2962,7 @@ export const routes: Routes = [
       },
       {
         path: 'statisticalprocesscontrol',
-        loadComponent: () => import('./components/statisticalProcessControl/statisticalProcessControl.component').then(m => m.StatisticalProcessControlComponent)
+        loadChildren: () => import('./components/statisticalProcessControl/statisticalProcessControl.route').then(m => m.StatisticalProcessControlRoute)
       },
       {
         path: 'suppliercategory',
@@ -3193,7 +2970,13 @@ export const routes: Routes = [
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent)
+        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
+        children: [
+          {
+            path: 'purchasingdetail',
+            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
+          }
+        ]
       },
       {
         path: 'suppliermaster',

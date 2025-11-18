@@ -29,27 +29,27 @@ export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDo
         return [
             {
                 title:'QUERY',
-                url:'app.suppliermanagement.purchasingdetail.querybuild',
+                url:'/app/suppliermanagement/purchasingdetail/querybuild',
                 name:'tabQuery'
             },
             {
                 title:'LIST',
-                url:'app.suppliermanagement.purchasingdetail.gridview',
+                url:'/app/suppliermanagement/purchasingdetail/gridview',
                 name:'tabGridView',
             },
             {
                 title:'PO_LINE',
-                url:'app.suppliermanagement.purchasingdetail.poline',
+                url:'/app/suppliermanagement/purchasingdetail/poline',
                 name:'tabPOLine',
             },
             {
                 title:'SHIPMENTS',
-                url:'app.suppliermanagement.purchasingdetail.shipments',
+                url:'/app/suppliermanagement/purchasingdetail/shipments',
                 name:'tabShipments',
             },
             {
                 title:'RECEIPTS',
-                url:'app.suppliermanagement.purchasingdetail.receipts',
+                url:'/app/suppliermanagement/purchasingdetail/receipts',
                 name:'tabReceipts',
             }]
     }

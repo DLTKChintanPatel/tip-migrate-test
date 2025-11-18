@@ -50,6 +50,10 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
@@ -71,7 +75,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         PartNumberFindFormComponent,
         TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        TipQaUiDropDownComponent,
+        ValidationSetupComponent
     ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

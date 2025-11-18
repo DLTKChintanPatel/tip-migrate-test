@@ -1,7 +1,7 @@
 'use strict';
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,6 +12,8 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {ProgramCodeFormViewService} from "./programCodeFormView.service";
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'program-code-form-view',
@@ -19,9 +21,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
-
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeFormViewService: ProgramCodeFormViewService;
     angularDataService: AngularDataService;
@@ -29,6 +33,7 @@ export class ProgramCodeFormView extends ProgramCodeCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     record: any;
+
     constructor(programCodeFormViewService : ProgramCodeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("programCodeFormView", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
