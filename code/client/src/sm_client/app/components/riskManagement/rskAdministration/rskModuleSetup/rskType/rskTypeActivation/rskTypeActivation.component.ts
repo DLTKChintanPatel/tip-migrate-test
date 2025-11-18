@@ -8,6 +8,7 @@ import { RskTypeDomain } from '../rskType.domain';
 import { RskTypeService } from '../rskType.svc';
 import { RskTypeCommonController } from '../rskTypeCommon.controller';
 import { RskTypeActivationService } from './rskTypeActivation.svc';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-type-activation',
@@ -15,8 +16,9 @@ import { RskTypeActivationService } from './rskTypeActivation.svc';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class RskTypeActivationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];
