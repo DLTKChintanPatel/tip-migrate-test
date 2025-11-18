@@ -71,7 +71,46 @@ public class RecordLockingService {
 
     @Autowired
     private HttpSession session;
-    
+
+    /**
+     * Creates a RecordLockStatusDTO from lock response data, handling null responses gracefully.
+     * Bug #2535705 fix: Provides minimal lock status when lock details cannot be retrieved.
+     *
+     * @param lockedResponse The response from determineRecordLock, may be null
+     * @param lockSN The lock serial number
+     * @param moduleCode The module code (e.g., "CA", "IP", "RI")
+     * @param loginId The login ID of the user
+     * @param businessUnit The business unit
+     * @param lockValue Optional lock value (pass null if not using lock value)
+     * @return RecordLockStatusDTO with either full details or minimal fallback data
+     */
+    private RecordLockStatusDTO createLockStatus(Object[] lockedResponse, long lockSN, String moduleCode,
+                                                   String loginId, String businessUnit, String lockValue) {
+        if (lockedResponse == null) {
+            // Lock was created but couldn't retrieve full details - Bug #2535705 fix
+            if (lockValue != null) {
+                logger.warn("Lock created for SN={}, moduleCode={}, lockValue={}, businessUnit={} but couldn't retrieve lock details from database",
+                    lockSN, moduleCode, lockValue, businessUnit);
+            } else {
+                logger.warn("Lock created for SN={}, moduleCode={}, businessUnit={} but couldn't retrieve lock details from database",
+                    lockSN, moduleCode, businessUnit);
+            }
+            // Create minimal lock status with known values to prevent NullPointerException
+            if (lockValue != null) {
+                return new RecordLockStatusDTO(lockSN, moduleCode, loginId, dateUtils.getCurrentUTCDate(), "", true, lockValue);
+            } else {
+                return new RecordLockStatusDTO(lockSN, moduleCode, loginId, dateUtils.getCurrentUTCDate(), "", true);
+            }
+        } else {
+            // Normal case: full lock details available
+            if (lockValue != null) {
+                return new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true, lockValue);
+            } else {
+                return new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true);
+            }
+        }
+    }
+
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, boolean isActivateTimeTrac) throws Exception{
          Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
@@ -104,16 +143,9 @@ public class RecordLockingService {
             if(lockedResponse == null) {
                 lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
             }
-            RecordLockStatusDTO lockStatus;
+            RecordLockStatusDTO lockStatus = createLockStatus(lockedResponse, lockSN, moduleCode, loginId, businessUnit, null);
             if (lockedResponse == null) {
-                // Lock was created but couldn't retrieve full details
-                logger.warn("Lock created for SN={}, moduleCode={}, businessUnit={} but couldn't retrieve lock details from database",
-                    lockSN, moduleCode, businessUnit);
                 recordLockingResponse.setMessage("Record locked successfully, but lock details unavailable.");
-                // Create minimal lock status with known values to prevent NullPointerException
-                lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, dateUtils.getCurrentUTCDate(), "", true);
-            } else {
-                lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true);
             }
             recordLockingResponse.setLockStatus(lockStatus);
             //Init Time Tracking
@@ -192,16 +224,9 @@ public class RecordLockingService {
             if(lockedResponse == null) {
                 lockedResponse = recordLockingDAO.determineRecordLockWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit);
             }
-            RecordLockStatusDTO lockStatus;
+            RecordLockStatusDTO lockStatus = createLockStatus(lockedResponse, lockSN, moduleCode, loginId, businessUnit, lockValue);
             if (lockedResponse == null) {
-                // Lock was created but couldn't retrieve full details
-                logger.warn("Lock created for SN={}, moduleCode={}, lockValue={}, businessUnit={} but couldn't retrieve lock details from database",
-                    lockSN, moduleCode, lockValue, businessUnit);
                 recordLockingResponse.setMessage("Record locked successfully, but lock details unavailable.");
-                // Create minimal lock status with known values to prevent NullPointerException
-                lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, dateUtils.getCurrentUTCDate(), "", true, lockValue);
-            } else {
-                lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true, lockValue);
             }
             recordLockingResponse.setLockStatus(lockStatus);
             //Init Time Tracking
