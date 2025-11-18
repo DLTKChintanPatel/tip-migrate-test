@@ -1371,7 +1371,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			'app/complainthandling/chclosure': 'app/complainthandling/chclosure',
 			'app/nonconformance/ncidentification': 'app/nonconformance/ncidentification',
 			'app/dashboard': 'app/dashboard',
-			'app/riskmanagement/rskList': 'app/riskmanagement/rskList'
+			'app/riskmanagement/rsklist': 'app/riskmanagement/rsklist'
 		};
 		
 		return mappings[route] || ('/' + route.replace(/_/g, '-'));

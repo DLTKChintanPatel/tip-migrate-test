@@ -34,7 +34,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'RSKfrmRskPotentialAreasOfImpact1119';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.potentialareasofimpact", "POTENTIAL_AREAS_OF_IMPACT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/potentialareasofimpact", "POTENTIAL_AREAS_OF_IMPACT");
         this.clear();
     }
 
