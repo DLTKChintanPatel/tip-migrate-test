@@ -3,6 +3,8 @@ import { AuthGuard, AuthChildGuard } from './services/auth.guard';
 import { ModuleAccessGuard } from './services/module-access.guard';
 import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
+import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
+import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
 
 /**
  * Main Angular Router configuration - Angular 20 Optimized
@@ -3374,50 +3376,7 @@ export const routes: Routes = [
           },
 
           // Logged In Users - System Monitoring
-          {
-            path: 'loggedinusers',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.component').then(m => m.LoggedInUsersComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'loggedinuserslist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'loggedinuserslist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsersList/loggedInUsersList.component').then(m => m.LoggedInUsersListComponent)
-              },
-              {
-                path: 'loggedinuserschart',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsersChart/loggedInUsersChart.component').then(m => m.LoggedInUsersChartComponent)
-              }
-            ]
-          },
-          
-          // Mass Document Reassignment - Critical Business Process
-          {
-            path: 'massdocreassignment',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.component').then(m => m.MassDocReassignment),
-            children: [
-              {
-                path: '',
-                redirectTo: 'massdocreassignmentquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'massdocreassignmentquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentQuery/massDocReassignmentQuery.component').then(m => m.MassDocReassignmentQuery)
-              },
-              {
-                path: 'massdocreassignmentlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentList/massDocReassignmentList.component').then(m => m.MassDocReassignmentList)
-              },
-              {
-                path: 'massdocreassignmentformview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentFormView/massDocReassignmentFormView.component').then(m => m.MassDocReassignmentFormView)
-              }
-            ]
-          },
+          ...LoggedInUsersRoute,
           
           // Message of the Day - System Communication
           {

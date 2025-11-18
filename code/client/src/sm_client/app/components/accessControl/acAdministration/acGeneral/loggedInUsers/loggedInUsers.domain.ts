@@ -44,7 +44,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmLoggedInUser326';
         this.customTabInfoListSettings = this.getCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.loggedinusers", this.customTabInfoListSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/accesscontrol/loggedinusers", this.customTabInfoListSettings);
         
         this.clear();
         this.showAllBu = true;
