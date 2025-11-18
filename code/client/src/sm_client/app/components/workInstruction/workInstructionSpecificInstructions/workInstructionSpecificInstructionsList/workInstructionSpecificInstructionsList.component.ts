@@ -108,6 +108,11 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            if(self.specificListGridData.length === 0){
+                this.domain.wiSpecInstLockState.lockedSn = 0;
+                this.domain.wiSpecInstLockState.lockedByOther = false;
+                this.domain.wiSpecInstLockState.recordLockStatusMessage = '';
+            }
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -125,9 +130,10 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                 self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
                 self.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(self.domain.workInstructions.specificInstructions);
-                self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
+                //self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
                 self.getInstructionText();
             }
+            self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -261,18 +267,13 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
      */
     private checkAndSubscribeToLock(specInstSn: number): void {
         if (!specInstSn || specInstSn <= 0) {
+            this.domain.wiSpecInstLockState.lastCheckedLockSn = specInstSn;
             return;
         }
 
-        // Prevent duplicate checks
         if (specInstSn !== this.domain.wiSpecInstLockState.lastCheckedLockSn) {
-            // Clean up existing subscriptions
             this.cleanupSpecInstSubscriptions();
-
-            // Check lock status
             this.lockStatusCheckForSpecInst(specInstSn);
-
-            // Track to prevent duplicate checks
             this.domain.wiSpecInstLockState.lastCheckedLockSn = specInstSn;
         }
     }
@@ -288,12 +289,19 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             "moduleCode":   this.domain.wiSpecInstLockModuleCode
         };
 
+        const isInLockedCache = this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers.includes(specInstSn+'');
+        if(isInLockedCache){
+            this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+            this.domain.wiSpecInstLockState.lockedByOther = true;
+            const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
+            this.manageSubscriptionForSpecInst(topic);
+            return;
+        }
         this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)).subscribe(
             (data: any) => {
                 if (data) {
                     let warningMessage = '';
                     if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        // OTHER user locked it - set lock state and show message
                         this.domain.wiSpecInstLockState.lockedSn = specInstSn;
                         this.domain.wiSpecInstLockState.lockedByOther = true;
                         warningMessage = this.generateRecordLockInfoMessage(data);
@@ -303,14 +311,13 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                             warningMessage,
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
+                        if (!this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers.includes(specInstSn+'')) {
+                            this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers.push(specInstSn+'');
+                        }
                     } else if (!data.isLocked) {
-                        // Record is not locked - clear lock state
                         this.domain.clearSpecificInstructionLockState();
                     }
-                    // else: data.isLocked && data.lockedBy == this.userData.loginId
-                    // Same user locked it - ignore (user already has control)
 
-                    // Subscribe to WebSocket notifications
                     const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
                     this.manageSubscriptionForSpecInst(topic);
                 }
@@ -358,25 +365,24 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
                     let warningMessage = '';
                     if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        // OTHER user locked it - set lock state and show message
                         this.domain.wiSpecInstLockState.lockedSn = specInstSn;
                         this.domain.wiSpecInstLockState.lockedByOther = true;
                         warningMessage = this.generateRecordLockInfoMessage(data);
                         this.domain.wiSpecInstLockState.recordLockStatusMessage = warningMessage;
+
+                        if (!this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers.includes(specInstSn+'')) {
+                            this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers.push(specInstSn+'');
+                        }
 
                         this.domain.setScreenReadOnlyForSpecInst();
                         this.tipSharedService.messageDialogBoxService.show(
                             warningMessage,
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
-                    } else if (!data.isLocked) {
-                        // Record unlocked
-                        this.domain.clearSpecificInstructionLockState();
                     }
-                    // else: data.isLocked && data.lockedBy == this.userData.loginId
-                    // Same user locked it - ignore (user already has control)
                 }
             } catch (error) {
+                console.error('Error handling SI notification:', error);
             }
         } else {
             // Call base class for work order notifications

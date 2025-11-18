@@ -72,11 +72,21 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     ngOnDestroy(): void {
         const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
-        this.unlockSpecInstRecord(specInstSn);
+        this.unlockSpecInstRecordOnExit(specInstSn);
         this.unsubscribeSpecInstRecord(specInstSn);
         this.domain.clearSpecificInstructionLockState(true);
 
         super.onDestroy();
+    }
+
+    override hasUnsavedChanges(): boolean {
+        return this.domain.wiSpecInstLockState.lockedSn > 0 &&
+               !this.domain.wiSpecInstLockState.lockedByOther;
+    }
+
+    override unlockRecordsOnExit(): void {
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        this.unlockSpecInstRecordOnExit(specInstSn);
     }
 
     updateSpecificInstructions(): void {
@@ -454,7 +464,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         }
                         const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
                         this.checkAndSubscribeToLock(specInstSn);
-                        this.unlockSpecInstRecord(specInstSn);
+                        if (this.domain.wiSpecInstLockState.lockedSn === specInstSn) {
+                            this.unlockSpecInstRecord(specInstSn);
+                        }
                         //this.domain.dispatchEvent('SPECIFIC_INSTRUCTION_CHANGED');
                         if (this.domain.workInstructions) {
                             this.saveOperationStepForChangeEvent();
@@ -872,11 +884,10 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             warningMessage,
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
-                    } else if (!data.isLocked) {
-                        this.domain.clearSpecificInstructionLockState();
                     }
                 }
             } catch (error) {
+                console.error('Error handling SI notification:', error);
             }
         } else {
             super.onNotificationArrived(data);
@@ -927,6 +938,33 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.angularDataService.unLockRecord(requestBody, false).subscribe(
             (response: any) => {
                 this.domain.clearSpecificInstructionLockState();
+            },
+            (error) => {
+                console.error('Failed to unlock SI record:', specInstSn, error);
+            }
+        );
+    }
+
+    unlockSpecInstRecordOnExit(specInstSn: number): void {
+        if (!specInstSn ||
+            specInstSn <= 0 ||
+            this.domain.wiSpecInstLockState.lockedSn !== specInstSn) {
+            return;
+        }
+
+        const requestBody = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: specInstSn,
+            moduleCode: this.domain.wiSpecInstLockModuleCode
+        };
+
+        this.angularDataService.unLockRecord(requestBody, true).subscribe(
+            (response: any) => {
+                this.domain.clearSpecificInstructionLockState(true);
+            },
+            (error) => {
+                console.error('Failed to unlock SI record on exit:', specInstSn, error);
             }
         );
     }
