@@ -14,6 +14,9 @@ interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
+    isRequired: any;
+    isVisible: any;
+    drawRedBorder: any;
 }
 
 @Component({
@@ -37,11 +40,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
-    private previousState: TipQaUiState = {
-        elementValue: null,
-        readOnlyState: null,
-        attachmentLen: null
-    };
+    private previousState: TipQaUiState | null = null;
     
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
@@ -176,7 +175,10 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            isRequired: this.element?.isRequired,
+            isVisible: this.element?.isVisible,
+            drawRedBorder: this.element?.drawRedBorder
         };
     }
 
@@ -185,8 +187,9 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     private hasStateChanged(currentState: TipQaUiState): boolean {
-        return currentState.elementValue !== this.previousState.elementValue ||
-               currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen;
+        if (!this.previousState) return true;
+        return (Object.keys(currentState) as (keyof TipQaUiState)[]).some(
+            key => currentState[key] !== this.previousState![key]
+        );
     }
 }
