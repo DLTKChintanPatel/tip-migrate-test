@@ -2205,6 +2205,10 @@ export const routes: Routes = [
         loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
+        path: 'riclause',
+        loadChildren: () => import('./components/riAdministration/riClause/riClause.route').then(m => m.riClauseRoute)
+      },
+      {
         path: 'riclausetocommonrelation',
         loadChildren: () => import('./components/receivingInspection/clauseToCommonCrit/clauseToCommonCrit.route').then(m => m.clauseToCommonCritRoute)
       },
@@ -2229,8 +2233,16 @@ export const routes: Routes = [
         loadChildren: () => import('./components/riAdministration/riFai/riFai.route').then(m => m.riFaiRoute)
       },
       {
+        path: 'rifaireport',
+        loadChildren: () => import('./components/receivingInspection/riReports/riFaiReport/riFaiReport.route').then(m => m.riFaiReportRoute)
+      },
+      {
         path: 'riinspectionleveltolotqty',
         loadChildren: () => import('./components/receivingInspection/inspectionLevelToLotQty/inspectionLevelToLotQty.route').then(m => m.InspectionLevelToLotQtyRoute)
+      },
+      {
+        path: 'rilotcertificationletter',
+        loadChildren: () => import('./components/receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter.route').then(m => m.riLotCertificationLetterRoute)
       },
       {
         path: 'rimaintainlocbyinspection',
@@ -2267,6 +2279,14 @@ export const routes: Routes = [
       {
         path: 'riskiplotgeneral',
         loadChildren: () => import('./components/codeMaintenance/riSkipLotGeneral/riSkipLotGeneral.route').then(m => m.riSkipLotGeneralRoute)
+      },
+      {
+        path: 'riparameters',
+        loadChildren: () => import('./components/riAdministration/riParameters/riParameters.route').then(m => m.riParametersRoute)
+      },
+      {
+        path: 'riwarning',
+        loadChildren: () => import('./components/receivingInspection/riReports/riWarning/riWarning.route').then(m => m.riWarningRoute)
       },
       {
         path: 'riskmanagement',
@@ -2686,10 +2706,6 @@ export const routes: Routes = [
       {
         path: 'operationcommonrelation',
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
-      },
-      {
-        path: 'receivinginspection',
-        loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
         path: 'rimaintenance',

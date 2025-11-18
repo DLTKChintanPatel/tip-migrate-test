@@ -12,14 +12,18 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiParametersService } from '../../riParameters.service';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
     templateUrl: './automaticSampling.html',
     standalone: true,
     imports: [
+        FormsModule,
+        TipTrimSpaceModule,
         CommonModule,
-        FormsModule
+        TipAttributeDirectivesModule
     ]
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {

@@ -14,6 +14,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RiParametersService } from '../riParameters.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-parameters-report-setup',
@@ -21,9 +22,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipTrueFalseValueDirective,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule
     ]
 })
 export class ReportSetup extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {

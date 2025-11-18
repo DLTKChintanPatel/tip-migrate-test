@@ -18,14 +18,43 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { RITraceability } from '../RITraceability/RITraceability.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ToLowerCaseDirective } from 'src/sm_client/app/common/tipAttributeDirectives/toLowerCase/toLowerCase.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttributeDirectives/makeValidFloatingPointData/makeValidFloatingPointData.directive';
+import { NgInitDirective } from 'src/sm_client/app/common/tipAttributeDirectives/ngInit/ngInit.directive';
+import { AlphabetOnlyDirective } from 'src/sm_client/app/common/tipAttributeDirectives/alphabetOnly/alphabetOnly.directive';
+import { TrimCommaSeparatedDirective } from 'src/sm_client/app/common/tipAttributeDirectives/trimCommaSeparatedString/trimCommaSeparatedString.directive';
+
 @Component({
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html',
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        TipTrimSpaceDirective,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        RITraceability,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        ToLowerCaseDirective,
+        ValidateNumber,
+        MakeValidFloatingPointData,
+        NgInitDirective,
+        AlphabetOnlyDirective,
+        TrimCommaSeparatedDirective
     ]
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
