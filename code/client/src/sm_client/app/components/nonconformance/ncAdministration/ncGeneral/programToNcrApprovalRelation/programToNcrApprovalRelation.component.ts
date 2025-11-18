@@ -6,11 +6,15 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'program-to-ncr-approval-relation',
     templateUrl: './programToNcrApprovalRelation.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent

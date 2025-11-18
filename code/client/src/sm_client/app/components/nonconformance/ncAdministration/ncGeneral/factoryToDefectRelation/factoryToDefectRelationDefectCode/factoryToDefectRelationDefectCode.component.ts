@@ -141,7 +141,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.selectedRelation = e.data;
@@ -170,7 +169,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -211,7 +209,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren,
+            "queryLbu":        this.domain.queryData.usingChildren,
         };
         this.factoryToDefectRelationDefectCodeService.deleteFactoryToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -316,7 +314,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.factoryToDefectRelationDefectCodeService.saveFactoryToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

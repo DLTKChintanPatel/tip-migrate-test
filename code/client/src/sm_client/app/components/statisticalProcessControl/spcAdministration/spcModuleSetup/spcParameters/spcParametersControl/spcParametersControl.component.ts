@@ -10,6 +10,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import {
     LoginIdFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'spc-parameters-control',
@@ -17,8 +18,10 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
     domain: SpcParametersDomain;

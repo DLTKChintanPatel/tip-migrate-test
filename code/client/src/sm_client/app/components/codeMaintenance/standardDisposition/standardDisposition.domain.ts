@@ -21,7 +21,6 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
     originalGridData: (GStandardDisp) [];
     newRecord: boolean;
     queryData: StandardDispositionQueryData;
-    userData: StandardDispositionQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcDispCmnts188';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.standarddisposition", "STANDARD_DISPOSITION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/standarddisposition", "STANDARD_DISPOSITION");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -159,9 +155,6 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

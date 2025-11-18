@@ -48,6 +48,8 @@ import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/f
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'non-traceable-result',
@@ -69,7 +71,11 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
         TipLinkedNcCreationPromptComponent,
         MemoTextFindFormComponent,
         TipUiSortableComponent,
-        TipQaUiLabelComponent
+        TipQaUiLabelComponent,
+        TipAdminUiDrawerComponent,
+        TipValidationTypeInfoComponent,
+        RiNcHistory,
+        RiLabel
     ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
@@ -267,7 +273,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
         if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().ncsn > 0 
-        && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadNonTraceableResultGridData();
                 this.loadData();
@@ -295,7 +301,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         }
 
         if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance") 
             && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
@@ -432,7 +438,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState().name  }});
+                        this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState().name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -450,7 +456,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (row.ncnumber) {
             let ncsn = getSnFromNumber(row.ncnumber);
             if (ncsn) {
-                this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState().name }});
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
             }
         }
     }
@@ -1243,9 +1249,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "accessType":     "E"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.router.navigate([this.convertStateToRoute('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')], { queryParams: params  });
+                        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
                     } else {
-                        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')], { queryParams: params  });
+                        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
                     }
                 } else {
                     this.createTc();

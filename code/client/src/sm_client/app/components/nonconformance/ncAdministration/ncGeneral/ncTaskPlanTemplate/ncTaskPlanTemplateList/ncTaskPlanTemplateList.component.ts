@@ -13,11 +13,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NcTaskPlanTemplateDomain, NcTaskPlanTemplateDomainEventTypes } from '../ncTaskPlanTemplate.domain';
 import { NcTaskPlanTemplateListService } from './ncTaskPlanTemplateList.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-task-plan-template-list',
 	templateUrl: './ncTaskPlanTemplateList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [CommonModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class NcTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

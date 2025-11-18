@@ -7,7 +7,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
 import { CustomElementDTOExtendedType, DataSegmentDomain, SfeSpcDataEntryUpdateRequestDTOExtendedType } from '../dataSegment.domain';
 import { CleanUpEvents } from '../../../baseComponent.controller';
@@ -35,8 +34,11 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'data-segment-detail',
@@ -44,14 +46,18 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,
-        GridComponent,
         FormsModule,
+        DxCheckBoxModule,
+        DxTextBoxModule,
+        GridComponent,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
         InventoryItemNumberFindFormComponent,
-        TipAttributeDirectivesModule
-    ],})
+        TipQaUiComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;
     customDataCalcGridInstance: dxDataGrid<any, any>;
@@ -170,9 +176,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.inventoryItemNumberFindFormComponent.componentSetter(element);
     }
 
-    constructor(dataSegmentDetailService: DataSegmentDetailService, dataSegmentDomain: DataSegmentDomain, dataSegmentService: DataSegmentService, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(dataSegmentDetailService: DataSegmentDetailService, dataSegmentDomain: DataSegmentDomain, dataSegmentService: DataSegmentService, tipSharedService: TipSharedService, router: Router) {
         super('dataSegmentDetail', tipSharedService, dataSegmentDomain, router);
-        super.activate(); //! in dataSegmentDetail.controller.js, this was called in between variable initialization. could this cause any issue?
+        super.activate();
 
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.dataSegmentService = dataSegmentService;
@@ -307,7 +313,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 break;
             }
             case "tip:logout":
-                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 super.cleanup();
                 this.addCustomElement();
                 doLogout = false;
@@ -895,7 +900,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
-                        this.router.navigate([this.convertStateToRoute(this.redirectToState)]);
+                        this.navigate([this.convertStateToRoute(this.redirectToState)]);
                     }
                 }
             });
@@ -917,7 +922,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.isTimeLapseRowInsertEditing = false;
         var indexToRemove = this.timeLapseRowLookUp.findIndex(x => x.guiElementsPk == -1); //! previously it was find
         if (indexToRemove > -1) {
-            // TODO: Fix hlog usage - $log.info(this.timeLapseRowLookUp[indexToRemove]);
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
@@ -949,10 +953,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = { "mode": 'infinite' };
         gridConfig.height = 200;
-        // gridConfig.onRowClick = (e) => { };
 
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -967,7 +969,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
         };
 
@@ -1230,7 +1231,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.router.navigate([this.convertStateToRoute(this.redirectToState)]);
+                    this.navigate([this.convertStateToRoute(this.redirectToState)]);
                 }
             }
         });
@@ -1326,7 +1327,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.router.navigate([this.convertStateToRoute(this.redirectToState)]);
+                    this.navigate([this.convertStateToRoute(this.redirectToState)]);
                 }
             }
         });
@@ -1459,7 +1460,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCM == true)
         || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
-        // TODO: Fix hlog usage - $log.info("datasegmentdetail - 1433 ", this.segmentRecord);
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             showModal('#warningModal');
@@ -1509,7 +1509,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         gridConfig.allowColumnReordering = false;
         gridConfig.editing = {
             "mode":          'row',
-            'allowUpdating': !this.domain.viewOnly //! this was vm.domain.viewOnly, could it be a problem?
+            'allowUpdating': !this.domain.viewOnly
         };
         gridConfig.headerFilter =  {
             "visible":     false,
@@ -1526,7 +1526,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = !e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1535,7 +1534,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1544,7 +1542,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 e.editorOptions.readOnly = e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.isTimeLapseRowInsertEditing = true;
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
@@ -1556,14 +1553,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
         var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
             onContentReadySuper(e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.selectedTimeLapseIndex = this.timeLapseEventListData.indexOf(e.selectedRowsData[0]);
             }
@@ -1629,7 +1624,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.timeLapseEventListData.length > 0) {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && !this.selectedTimeLapseIndex) {
-                // TODO: Fix hlog usage - $log.info("Selecting First Row");
                 this.selectedTimeLapseIndex = 0;
             }
             this.selectTimeLapseGridEditingIndex(dataGrid);
@@ -1637,7 +1631,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addTimeLapseEvent() {
-        // TODO: Fix hlog usage - $log.info("clickAddTimeLapseEvent");
         var self = this;
 
         if (!this.isTimeLapseRowInsertEditing) {
@@ -1692,7 +1685,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     deleteTimeLapseEvent() {
-        // TODO: Fix hlog usage - $log.info("deleteTimeLapseEvent");
         let dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
         var selectRowData = dataGrid.getSelectedRowsData()[0];
         if (selectRowData.isFirstRow) {
@@ -1962,7 +1954,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     lodash.forEach(rowKeys, (row, key) => {
-                        // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                         let index = self.domain.customDataCalcGridData.indexOf(row);
                         if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
                             self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -2258,7 +2249,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         this.domain.recordAssetGroupsGridData[idx].groupName = args.value;
-                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         this.updateCorrespondingRecordAssetGroupsGridRows("groupName", idx);
                     };
                 }

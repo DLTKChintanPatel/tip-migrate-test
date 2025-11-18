@@ -8,6 +8,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { FmeTypeUiConfigFmeIdentificationModule } from './fmeTypeUiConfigFmeIdentification/fmeTypeUiConfigFmeIdentification.module';
+import { FmeTypeUiConfigFmeClosureModule } from './fmeTypeUiConfigFmeClosure/fmeTypeUiConfigFmeClosure.module';
+import { FmeTypeUiConfigFmeProcessingModule } from './fmeTypeUiConfigFmeProcessing/fmeTypeUiConfigFmeProcessing.module';
 
 @Component({
 	selector: 'fme-type-ui-config',
@@ -17,7 +20,10 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         RouterModule,
         FormsModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        FmeTypeUiConfigFmeIdentificationModule,
+        FmeTypeUiConfigFmeClosureModule,
+        FmeTypeUiConfigFmeProcessingModule,
     ]
 })
 

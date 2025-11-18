@@ -73,7 +73,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('NOT_AUTHORIZED') } });
+            this.navigate(['error'], { data: this.getVariMessage('NOT_AUTHORIZED') });
         }
     }
 
@@ -565,25 +565,25 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage = null): void {
-        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.failuremodeeffects.fmeidentification')) {
+        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('/app/failuremodeeffects/fmeidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.router.navigate(['/app/failuremodeeffects/fmeidentification'], { queryParams: stateParams });
+            this.navigate(['/app/failuremodeeffects/fmeidentification'], stateParams);
         }
     }
 
     navigateToProcessing(): void {
-        this.router.navigate(['/app/failuremodeeffects/fmeprocessing']);
+        this.navigate(['/app/failuremodeeffects/fmeprocessing']);
     }
 
     navigateToApproval(): void {
-        this.router.navigate(['/app/failuremodeeffects/fmeapprovals']);
+        this.navigate(['/app/failuremodeeffects/fmeapprovals']);
     }
 
     navigateToClosure(): void {
-        this.router.navigate(['/app/failuremodeeffects/fmeclosure']);
+        this.navigate(['/app/failuremodeeffects/fmeclosure']);
     }
 
     validateRequiredCustomFields(viewList: string[] = []): boolean {
@@ -1148,7 +1148,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     isGoingToIdentificationToCreate(transitionInfo: StateTransitionInfo): boolean {
-        return transitionInfo.goingToState.includes( "app.failuremodeeffects.fmeidentification") && this.domain.isFmeCreating;
+        return transitionInfo.goingToState.includes( "/app/failuremodeeffects/fmeidentification") && this.domain.isFmeCreating;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -1166,7 +1166,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
-                if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "app.failuremodeeffects" ) || transitionInfo.goingToState.includes( "app.failuremodeeffects.fmelist" ) )
+                if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "/app/failuremodeeffects" ) || transitionInfo.goingToState.includes( "/app/failuremodeeffects/fmelist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockFme( this.getRecordLockedInCurrentSession() );
                 }

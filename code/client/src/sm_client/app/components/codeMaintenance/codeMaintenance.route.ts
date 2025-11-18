@@ -201,26 +201,11 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'defectcode',
-            loadComponent: () => import('./defectCode/defectCode.component').then(m => m.DefectCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'defectcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'defectcodequery',
-                    loadComponent: () => import('./defectCode/defectCodeQuery/defectCodeQuery.component').then(m => m.DefectCodeQuery)
-                },
-                {
-                    path: 'defectcodelist',
-                    loadComponent: () => import('./defectCode/defectCodeList/defectCodeList.component').then(m => m.DefectCodeList)
-                },
-                {
-                    path: 'defectcodeformview',
-                    loadComponent: () => import('./defectCode/defectCodeFormView/defectCodeFormView.component').then(m => m.DefectCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./defectCode/defectCode.routes').then(m => m.DefectCodeRoutes)
+        },
+        {
+            path: 'dispositioncode',
+            loadChildren: () => import('./dispositionCode/dispositionCode.route').then(m => m.dispositionCodeRoute)
         },
         {
             path: 'causecode',
@@ -236,319 +221,47 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'criteriaclassification',
-            loadComponent: () => import('./criteriaClassification/criteriaClassification.component').then(m => m.CriteriaClassification),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'criteriaclassificationquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'criteriaclassificationquery',
-                    loadComponent: () => import('./criteriaClassification/criteriaClassificationQuery/criteriaClassificationQuery.component').then(m => m.CriteriaClassificationQuery)
-                },
-                {
-                    path: 'criteriaclassificationlist',
-                    loadComponent: () => import('./criteriaClassification/criteriaClassificationList/criteriaClassificationList.component').then(m => m.CriteriaClassificationList)
-                },
-                {
-                    path: 'criteriaclassificationformview',
-                    loadComponent: () => import('./criteriaClassification/criteriaClassificationFormView/criteriaClassificationFormView.component').then(m => m.CriteriaClassificationFormView)
-                }
-            ]
+            loadChildren: () => import('./criteriaClassification/criteriaClassification.routes').then(m => m.CriteriaClassificationRoutes)
         },
         {
             path: 'criteriastatus',
-            loadComponent: () => import('./criteriaStatus/criteriaStatus.component').then(m => m.CriteriaStatus),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'criteriastatusquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'criteriastatusquery',
-                    loadComponent: () => import('./criteriaStatus/criteriaStatusQuery/criteriaStatusQuery.component').then(m => m.CriteriaStatusQuery)
-                },
-                {
-                    path: 'criteriastatuslist',
-                    loadComponent: () => import('./criteriaStatus/criteriaStatusList/criteriaStatusList.component').then(m => m.CriteriaStatusList)
-                },
-                {
-                    path: 'criteriastatusformview',
-                    loadComponent: () => import('./criteriaStatus/criteriaStatusFormView/criteriaStatusFormView.component').then(m => m.CriteriaStatusFormView)
-                }
-            ]
+            loadChildren: () => import('./criteriaStatus/criteriaStatus.routes').then(m => m.CriteriaStatusRoutes)
         },
         {
             path: 'customermaster',
-            loadComponent: () => import('./customerMaster/customerMaster.component').then(m => m.CustomerMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'customermasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'customermasterquery',
-                    loadComponent: () => import('./customerMaster/customerMasterQuery/customerMasterQuery.component').then(m => m.CustomerMasterQuery)
-                },
-                {
-                    path: 'customermasterlist',
-                    loadComponent: () => import('./customerMaster/customerMasterList/customerMasterList.component').then(m => m.CustomerMasterList)
-                },
-                {
-                    path: 'customermastergeneral',
-                    loadComponent: () => import('./customerMaster/customerMasterGeneral/customerMasterGeneral.component').then(m => m.CustomerMasterGeneral)
-                },
-                {
-                    path: 'customermasteraddress',
-                    loadComponent: () => import('./customerMaster/customerMasterAddress/customerMasterAddress.component').then(m => m.CustomerMasterAddress)
-                },
-                {
-                    path: 'customermastercontact',
-                    loadComponent: () => import('./customerMaster/customerMasterContact/customerMasterContact.component').then(m => m.CustomerMasterContact)
-                },
-                {
-                    path: 'customermasterpartnumber',
-                    loadComponent: () => import('./customerMaster/customerMasterPartNumber/customerMasterPartNumber.component').then(m => m.CustomerMasterPartNumber)
-                }
-            ]
-        },
-        {
-            path: 'datasegment',
-            loadComponent: () => import('./dataSegment/dataSegment.component').then(m => m.DataSegment),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'datasegmentquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'datasegmentquery',
-                    loadComponent: () => import('./dataSegment/dataSegmentQuery/dataSegmentQuery.component').then(m => m.DataSegmentQuery)
-                },
-                {
-                    path: 'datasegmentlist',
-                    loadComponent: () => import('./dataSegment/dataSegmentList/dataSegmentList.component').then(m => m.DataSegmentList)
-                },
-                {
-                    path: 'datasegmentdetail',
-                    loadComponent: () => import('./dataSegment/dataSegmentDetail/dataSegmentDetail.component').then(m => m.DataSegmentDetail)
-                }
-            ]
+            loadChildren: () => import('./customerMaster/customerMaster.routes').then(m => m.CustomerMasterRoutes)
         },
         {
             path: 'defectlocation',
-            loadComponent: () => import('./defectLocation/defectLocation.component').then(m => m.DefectLocation),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'defectlocationquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'defectlocationquery',
-                    loadComponent: () => import('./defectLocation/defectLocationQuery/defectLocationQuery.component').then(m => m.DefectLocationQuery)
-                },
-                {
-                    path: 'defectlocationlist',
-                    loadComponent: () => import('./defectLocation/defectLocationList/defectLocationList.component').then(m => m.DefectLocationList)
-                },
-                {
-                    path: 'defectlocationformview',
-                    loadComponent: () => import('./defectLocation/defectLocationFormView/defectLocationFormView.component').then(m => m.DefectLocationFormView)
-                }
-            ]
+            loadChildren: () => import('./defectLocation/defectLocation.routes').then(m => m.DefectLocationRoutes)
         },
         {
             path: 'designauthority',
-            loadComponent: () => import('./designAuthority/designAuthority.component').then(m => m.DesignAuthority),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'designauthorityquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'designauthorityquery',
-                    loadComponent: () => import('./designAuthority/designAuthorityQuery/designAuthorityQuery.component').then(m => m.DesignAuthorityQuery)
-                },
-                {
-                    path: 'designauthoritylist',
-                    loadComponent: () => import('./designAuthority/designAuthorityList/designAuthorityList.component').then(m => m.DesignAuthorityList)
-                },
-                {
-                    path: 'designauthorityformview',
-                    loadComponent: () => import('./designAuthority/designAuthorityFormView/designAuthorityFormView.component').then(m => m.DesignAuthorityFormView)
-                }
-            ]
+            loadChildren: () => import('./designAuthority/designAuthority.routes').then(m => m.DesignAuthorityRoutes)
         },
         {
             path: 'endusepartmodel',
-            loadComponent: () => import('./endUsePartModel/endUsePartModel.component').then(m => m.EndUsePartModel),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'endusepartmodelquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'endusepartmodelquery',
-                    loadComponent: () => import('./endUsePartModel/endUsePartModelQuery/endUsePartModelQuery.component').then(m => m.EndUsePartModelQuery)
-                },
-                {
-                    path: 'endusepartmodellist',
-                    loadComponent: () => import('./endUsePartModel/endUsePartModelList/endUsePartModelList.component').then(m => m.EndUsePartModelList)
-                },
-                {
-                    path: 'endusepartmodelformview',
-                    loadComponent: () => import('./endUsePartModel/endUsePartModelFormView/endUsePartModelFormView.component').then(m => m.EndUsePartModelFormView)
-                }
-            ]
+            loadChildren: () => import('./endUsePartModel/endUsePartModel.routes').then(m => m.EndUsePartModelRoutes)
         },
         {
             path: 'factorycode',
-            loadComponent: () => import('./factoryCode/factoryCode.component').then(m => m.FactoryCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'factorycodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'factorycodequery',
-                    loadComponent: () => import('./factoryCode/factoryCodeQuery/factoryCodeQuery.component').then(m => m.FactoryCodeQuery)
-                },
-                {
-                    path: 'factorycodelist',
-                    loadComponent: () => import('./factoryCode/factoryCodeList/factoryCodeList.component').then(m => m.FactoryCodeList)
-                },
-                {
-                    path: 'factorycodeformview',
-                    loadComponent: () => import('./factoryCode/factoryCodeFormView/factoryCodeFormView.component').then(m => m.FactoryCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./factoryCode/factoryCode.routes').then(m => m.FactoryCodeRoutes)
         },
         {
             path: 'findingcode',
-            loadComponent: () => import('./findingCode/findingCode.component').then(m => m.FindingCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'findingcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'findingcodequery',
-                    loadComponent: () => import('./findingCode/findingCodeQuery/findingCodeQuery.component').then(m => m.FindingCodeQuery)
-                },
-                {
-                    path: 'findingcodelist',
-                    loadComponent: () => import('./findingCode/findingCodeList/findingCodeList.component').then(m => m.FindingCodeList)
-                },
-                {
-                    path: 'findingcodeformview',
-                    loadComponent: () => import('./findingCode/findingCodeFormView/findingCodeFormView.component').then(m => m.FindingCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./findingCode/findingCode.routes').then(m => m.FindingCodeRoutes)
         },
         {
-            path: 'fracasidentifier',
-            loadComponent: () => import('./fracas/fracas.component').then(m => m.Fracas),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'fracasidentifierquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'fracasidentifierquery',
-                    loadComponent: () => import('./fracas/fracasQuery/fracasQuery.component').then(m => m.FracasQuery)
-                },
-                {
-                    path: 'fracasidentifierlist',
-                    loadComponent: () => import('./fracas/fracasList/fracasList.component').then(m => m.FracasList)
-                },
-                {
-                    path: 'fracasidentifierformview',
-                    loadComponent: () => import('./fracas/fracasFormView/fracasFormView.component').then(m => m.FracasFormView)
-                }
-            ]
+            path: 'fracas',
+            loadChildren: () => import('./fracas/fracas.routes').then(m => m.FracasRoutes)
         },
         {
             path: 'inspectionlevel',
             loadChildren: () => import('./inspectionLevel/inspectionLevel.route').then(m => m.InspectionLevelRoute)
         },
         {
-            path: 'itemmaster',
-            loadComponent: () => import('./itemMaster/itemMaster.component').then(m => m.ItemMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'itemmasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'itemmasterquery',
-                    loadComponent: () => import('./itemMaster/itemMasterQuery/itemMasterQuery.component').then(m => m.ItemMasterQuery)
-                },
-                {
-                    path: 'itemmasterlist',
-                    loadComponent: () => import('./itemMaster/itemMasterList/itemMasterList.component').then(m => m.ItemMasterList)
-                },
-                {
-                    path: 'itemmasterpartnumber',
-                    loadComponent: () => import('./itemMaster/itemMasterPartNumber/itemMasterPartNumber.component').then(m => m.ItemMasterPartNumber)
-                },
-                {
-                    path: 'itemmastercontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterControl/itemMasterControl.component').then(m => m.ItemMasterControl)
-                },
-                {
-                    path: 'itemmasteralternateparts',
-                    loadComponent: () => import('./itemMaster/itemMasterAlternateParts/itemMasterAlternateParts.component').then(m => m.ItemMasterAlternateParts)
-                },
-                {
-                    path: 'itemmasterintegration',
-                    loadComponent: () => import('./itemMaster/itemMasterIntegration/itemMasterIntegration.component').then(m => m.ItemMasterIntegration)
-                },
-                {
-                    path: 'itemmasteropportunitycount',
-                    loadComponent: () => import('./itemMaster/itemMasterOpportunityCount/itemMasterOpportunityCount.component').then(m => m.ItemMasterOpportunityCount)
-                },
-                {
-                    path: 'itemmasterrelatedsegments',
-                    loadComponent: () => import('./itemMaster/itemMasterRelatedSegments/itemMasterRelatedSegments.component').then(m => m.ItemMasterRelatedSegments)
-                },
-                {
-                    path: 'itemmastersncontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterSnControl/itemMasterSnControl.component').then(m => m.ItemMasterSnControl)
-                }
-            ]
-        },
-        {
             path: 'machinecode',
-            loadComponent: () => import('./machineCode/machineCode.component').then(m => m.MachineCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'machinecodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'machinecodequery',
-                    loadComponent: () => import('./machineCode/machineCodeQuery/machineCodeQuery.component').then(m => m.MachineCodeQuery)
-                },
-                {
-                    path: 'machinecodelist',
-                    loadComponent: () => import('./machineCode/machineCodeList/machineCodeList.component').then(m => m.MachineCodeList)
-                },
-                {
-                    path: 'machinecodeformview',
-                    loadComponent: () => import('./machineCode/machineCodeFormView/machineCodeFormView.component').then(m => m.MachineCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./machineCode/machineCode.routes').then(m => m.MachineCodeRoutes)
         },
         {
             path: 'manufacturer',
@@ -556,118 +269,23 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'partcriticalitycode',
-            loadComponent: () => import('./partCriticalityCode/partCriticalityCode.component').then(m => m.PartCriticalityCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'partcriticalitycodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'partcriticalitycodequery',
-                    loadComponent: () => import('./partCriticalityCode/partCriticalityCodeQuery/partCriticalityCodeQuery.component').then(m => m.PartCriticalityCodeQuery)
-                },
-                {
-                    path: 'partcriticalitycodelist',
-                    loadComponent: () => import('./partCriticalityCode/partCriticalityCodeList/partCriticalityCodeList.component').then(m => m.PartCriticalityCodeList)
-                },
-                {
-                    path: 'partcriticalitycodeformview',
-                    loadComponent: () => import('./partCriticalityCode/partCriticalityCodeFormView/partCriticalityCodeFormView.component').then(m => m.PartCriticalityCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./partCriticalityCode/partCriticalityCode.routes').then(m => m.PartCriticalityCodeRoutes)
         },
         {
             path: 'partgroup',
-            loadComponent: () => import('./partGroup/partGroup.component').then(m => m.PartGroup),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'partgroupquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'partgroupquery',
-                    loadComponent: () => import('./partGroup/partGroupQuery/partGroupQuery.component').then(m => m.PartGroupQuery)
-                },
-                {
-                    path: 'partgrouplist',
-                    loadComponent: () => import('./partGroup/partGroupList/partGroupList.component').then(m => m.PartGroupList)
-                },
-                {
-                    path: 'partgroupformview',
-                    loadComponent: () => import('./partGroup/partGroupFormView/partGroupFormView.component').then(m => m.PartGroupFormView)
-                }
-            ]
+            loadChildren: () => import('./partGroup/partGroup.routes').then(m => m.PartGroupRoutes)
         },
         {
             path: 'processcode',
-            loadComponent: () => import('./processCode/processCode.component').then(m => m.ProcessCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'processcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'processcodequery',
-                    loadComponent: () => import('./processCode/processCodeQuery/processCodeQuery.component').then(m => m.ProcessCodeQuery)
-                },
-                {
-                    path: 'processCodeList',
-                    loadComponent: () => import('./processCode/processCodeList/processCodeList.component').then(m => m.ProcessCodeList)
-                },
-                {
-                    path: 'processcodeformview',
-                    loadComponent: () => import('./processCode/processCodeFormView/processCodeFormView.component').then(m => m.ProcessCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./processCode/processCode.routes').then(m => m.ProcessCodeRoutes)
         },
         {
             path: 'productgroup',
-            loadComponent: () => import('./productGroup/productGroup.component').then(m => m.ProductGroup),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'productgroupquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'productgroupquery',
-                    loadComponent: () => import('./productGroup/productGroupQuery/productGroupQuery.component').then(m => m.ProductGroupQuery)
-                },
-                {
-                    path: 'productgrouplist',
-                    loadComponent: () => import('./productGroup/productGroupList/productGroupList.component').then(m => m.ProductGroupList)
-                },
-                {
-                    path: 'productgroupformview',
-                    loadComponent: () => import('./productGroup/productGroupFormView/productGroupFormView.component').then(m => m.ProductGroupFormView)
-                }
-            ]
+            loadChildren: () => import('./productGroup/productGroup.routes').then(m => m.ProductGroupRoutes)
         },
         {
             path: 'productsubgroup',
-            loadComponent: () => import('./productSubGroup/productSubgroup.component').then(m => m.ProductSubgroup),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'productsubgroupquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'productsubgroupquery',
-                    loadComponent: () => import('./productSubGroup/productSubgroupQuery/productSubgroupQuery.component').then(m => m.ProductSubgroupQuery)
-                },
-                {
-                    path: 'productsubgrouplist',
-                    loadComponent: () => import('./productSubGroup/productSubgroupList/productSubgroupList.component').then(m => m.ProductSubgroupList)
-                },
-                {
-                    path: 'productsubgroupformview',
-                    loadComponent: () => import('./productSubGroup/productSubgroupFormView/productSubgroupFormView.component').then(m => m.ProductSubgroupFormView)
-                }
-            ]
+            loadChildren: () => import('./productSubGroup/productSubgroup.routes').then(m => m.ProductSubgroupRoutes)
         },
         {
             path: 'project',
@@ -675,26 +293,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'programcode',
-            loadComponent: () => import('./programCode/programCode.component').then(m => m.ProgramCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'programcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'programcodequery',
-                    loadComponent: () => import('./programCode/programCodeQuery/programCodeQuery.component').then(m => m.ProgramCodeQuery)
-                },
-                {
-                    path: 'programcodelist',
-                    loadComponent: () => import('./programCode/programCodeList/programCodeList.component').then(m => m.ProgramCodeList)
-                },
-                {
-                    path: 'programcodeformview',
-                    loadComponent: () => import('./programCode/programCodeFormView/programCodeFormView.component').then(m => m.ProgramCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
             path: 'recordlock',
@@ -721,30 +320,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'repairorder',
-            loadComponent: () => import('./repairOrder/repairOrder.component').then(m => m.RepairOrder),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'repairorderquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'repairorderquery',
-                    loadComponent: () => import('./repairOrder/repairOrderQuery/repairOrderQuery.component').then(m => m.RepairOrderQuery)
-                },
-                {
-                    path: 'repairorderlist',
-                    loadComponent: () => import('./repairOrder/repairOrderList/repairOrderList.component').then(m => m.RepairOrderList)
-                },
-                {
-                    path: 'repairorderformview',
-                    loadComponent: () => import('./repairOrder/repairOrderFormView/repairOrderFormView.component').then(m => m.RepairOrderFormView)
-                },
-                {
-                    path: 'repairorderworkorders',
-                    loadComponent: () => import('./repairOrder/repairOrderWorkOrders/repairOrderWorkOrders.component').then(m => m.RepairOrderWorkOrders)
-                }
-            ]
+            loadChildren: () => import('./repairOrder/repairOrder.routes').then(m => m.RepairOrderRoutes)
         },
         {
             path: 'specificinstruction',
@@ -775,49 +351,19 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'standardtext',
-            loadComponent: () => import('./standardText/standardText.component').then(m => m.StandardText),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'standardtextquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'standardtextquery',
-                    loadComponent: () => import('./standardText/standardTextQuery/standardTextQuery.component').then(m => m.StandardTextQuery)
-                },
-                {
-                    path: 'standardtextlist',
-                    loadComponent: () => import('./standardText/standardTextList/standardTextList.component').then(m => m.StandardTextList)
-                },
-                {
-                    path: 'standardtextformview',
-                    loadComponent: () => import('./standardText/standardTextFormView/standardTextFormView.component').then(m => m.StandardTextFormView)
-                }
-            ]
+            loadChildren: () => import('./standardText/standardText.routes').then(m => m.StandardTextRoutes)
+        },
+        {
+            path: 'standardclosure',
+            loadChildren: () => import('./standardClosure/standardClosure.route').then(m => m.standardClosureRoute)
+        },
+        {
+            path: 'standarddisposition',
+            loadChildren: () => import('./standardDisposition/standardDisposition.route').then(m => m.standardDispositionRoute)
         },
         {
             path: 'correctiveactioncode',
-            loadComponent: () => import('./correctiveActionCode/correctiveActionCode.component').then(m => m.CorrectiveActionCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'correctiveactioncodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'correctiveactioncodequery',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeQuery/correctiveActionCodeQuery.component').then(m => m.CorrectiveActionCodeQuery)
-                },
-                {
-                    path: 'correctiveactioncodelist',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeList/correctiveActionCodeList.component').then(m => m.CorrectiveActionCodeList)
-                },
-                {
-                    path: 'correctiveactioncodeformview',
-                    loadComponent: () => import('./correctiveActionCode/correctiveActionCodeFormView/correctiveActionCodeFormView.component').then(m => m.CorrectiveActionCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./correctiveActionCode/correctiveActionCode.routes').then(m => m.CorrectiveActionCodeRoutes)
         },
         {
             path: 'intervaltype',
@@ -844,26 +390,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'locationcode',
-            loadComponent: () => import('./locationCode/locationCode.component').then(m => m.LocationCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'locationcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'locationcodequery',
-                    loadComponent: () => import('./locationCode/locationCodeQuery/locationCodeQuery.component').then(m => m.LocationCodeQuery)
-                },
-                {
-                    path: 'locationcodelist',
-                    loadComponent: () => import('./locationCode/locationCodeList/locationCodeList.component').then(m => m.LocationCodeList)
-                },
-                {
-                    path: 'locationcodeformview',
-                    loadComponent: () => import('./locationCode/locationCodeFormView/locationCodeFormView.component').then(m => m.LocationCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./locationCode/locationCode.routes').then(m => m.LocationCodeRoutes)
         },
         {
             path: 'mdcategorycode',
@@ -1121,76 +648,15 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'workordertype',
-            loadComponent: () => import('./workOrderType/workOrderType.component').then(m => m.WorkOrderType),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workordertypequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workordertypequery',
-                    loadComponent: () => import('./workOrderType/workOrderTypeQuery/workOrderTypeQuery.component').then(m => m.WorkOrderTypeQuery)
-                },
-                {
-                    path: 'workordertypelist',
-                    loadComponent: () => import('./workOrderType/workOrderTypeList/workOrderTypeList.component').then(m => m.WorkOrderTypeList)
-                },
-                {
-                    path: 'workordertypeformview',
-                    loadComponent: () => import('./workOrderType/workOrderTypeFormView/workOrderTypeFormView.component').then(m => m.WorkOrderTypeFormView)
-                }
-            ]
+            loadChildren: () => import('./workOrderType/workOrderType.routes').then(m => m.WorkOrderTypeRoutes)
         },
         {
             path: 'warehouse',
-            loadComponent: () => import('./warehouse/warehouse.component').then(m => m.Warehouse),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'warehousequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'warehousequery',
-                    loadComponent: () => import('./warehouse/warehouseQuery/warehouseQuery.component').then(m => m.WarehouseQuery)
-                },
-                {
-                    path: 'warehouselist',
-                    loadComponent: () => import('./warehouse/warehouseList/warehouseList.component').then(m => m.WarehouseList)
-                },
-                {
-                    path: 'warehouseformview',
-                    loadComponent: () => import('./warehouse/warehouseFormView/warehouseFormView.component').then(m => m.WarehouseFormView)
-                },
-                {
-                    path: 'warehousepartnumber',
-                    loadComponent: () => import('./warehouse/warehousePartNumber/warehousePartNumber.component').then(m => m.WarehousePartNumber)
-                }
-            ]
+            loadChildren: () => import('./warehouse/warehouse.routes').then(m => m.WarehouseRoutes)
         },
         {
             path: 'workcenter',
-            loadComponent: () => import('./workCenter/workCenter.component').then(m => m.WorkCenter),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workcenterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workcenterquery',
-                    loadComponent: () => import('./workCenter/workCenterQuery/workCenterQuery.component').then(m => m.WorkCenterQuery)
-                },
-                {
-                    path: 'workcenterlist',
-                    loadComponent: () => import('./workCenter/workCenterList/workCenterList.component').then(m => m.WorkCenterList)
-                },
-                {
-                    path: 'workcenterformview',
-                    loadComponent: () => import('./workCenter/workCenterFormView/workCenterFormView.component').then(m => m.WorkCenterFormView)
-                }
-            ]
+            loadChildren: () => import('./workCenter/workCenter.routes').then(m => m.WorkCenterRoutes)
         },
         {
             path: 'workshift',

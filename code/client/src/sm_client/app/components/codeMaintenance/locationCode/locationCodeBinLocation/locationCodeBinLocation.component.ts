@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,9 @@ import { LocCodeBinRelSaveRequestDTO } from 'src/sm_client/app/common/dataservic
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LocCodeBinRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'location-code-bin-location',
@@ -28,9 +31,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
         FormsModule,
-        BinLocationFindFormComponent
+        DxTextBoxModule,
+        GridComponent,
+        BinLocationFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
@@ -120,7 +126,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -164,7 +169,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             let index = this.locationCodeBinLocationListData.indexOf( e.data );
             if (this.relationDataEdited == true && index != this.locationCodeBinLocationListData.indexOf( this.selectedRelation )) {
                 e.cancel = true;
@@ -172,7 +176,6 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (!this.relationDataEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelation = key;

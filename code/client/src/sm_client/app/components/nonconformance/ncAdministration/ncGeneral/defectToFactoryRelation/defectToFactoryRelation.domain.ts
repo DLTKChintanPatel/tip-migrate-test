@@ -4,12 +4,11 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type DefectToFactoryRelationDomainEventTypes = DomainEventTypes | "DEFECT_CODE_CHANGED";
 
@@ -23,8 +22,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
-    userData: defectToFactoryRelationQuery;
+    queryData: defectToFactoryRelationQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -45,7 +43,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.defecttofactoryrelation", "FACTORY_CODE_REL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/defecttofactoryrelation", "FACTORY_CODE_REL", "factorycode");
         this.clear();
     }
 
@@ -58,18 +56,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            defectCode: null,
-            defLongDesc: null
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            defectCode: null,
-            defLongDesc: null
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -172,7 +159,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,
@@ -180,29 +167,6 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
             defLongDesc: null
         };
     }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "factorycode",
-                "title":    formViewTitle
-            }
-        ]
-    }
-
 }
 
 type defectToFactoryRelationQuery = {

@@ -27,7 +27,7 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.riwarning', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/riwarning', this.customTabSettings);
 
     }
 

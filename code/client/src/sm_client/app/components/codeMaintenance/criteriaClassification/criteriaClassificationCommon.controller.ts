@@ -1,16 +1,12 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { CriteriaClassificationDomain } from './criteriaClassification.domain'
-import { isNull } from 'lodash';
 
 export class CriteriaClassificationCommonController extends BaseComponentController {
-   
     domain: CriteriaClassificationDomain;
     criticalityCodeList: string[];
 
@@ -77,5 +73,11 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
         this.domain.newRecord = false;
     }
 
-}
+    navToList() {
+        this.navigate(["/app/codemaintenance/criteriaclassification/criteriaclassificationlist"]);
+    }
 
+    navToFormView() {
+        this.navigate(["/app/codemaintenance/criteriaclassification/criteriaclassificationformview"]);
+    }
+}

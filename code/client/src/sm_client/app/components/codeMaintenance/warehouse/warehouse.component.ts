@@ -1,8 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -24,7 +23,6 @@ import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types"
         FormsModule
     ]
 })
-
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseService: WarehouseService;
     angularDataService: AngularDataService;
@@ -203,4 +201,4 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
         }
         return true;
     }
-}// Missing CommonModule export
+}

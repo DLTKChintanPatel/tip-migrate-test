@@ -46,19 +46,19 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypelist']);
+        this.navigate(['/app/ncprocessreporttype/ncprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypegeneral']);
+        this.navigate(['/app/ncprocessreporttype/ncprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypeintroduction']);
+        this.navigate(['/app/ncprocessreporttype/ncprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/ncprocessreporttype/ncprocessreporttypebodyandclosing']);
+        this.navigate(['/app/ncprocessreporttype/ncprocessreporttypebodyandclosing']);
     }
 
     loadNcProcessReportTypeMemoText(memoType, mtsn) {
@@ -133,9 +133,9 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.ncprocessreporttype.ncprocessreporttypeintroduction',
-            'app.ncprocessreporttype.ncprocessreporttypegeneral',
-            'app.ncprocessreporttype.ncprocessreporttypebodyandclosing'
+            '/app/ncprocessreporttype/ncprocessreporttypeintroduction',
+            '/app/ncprocessreporttype/ncprocessreporttypegeneral',
+            '/app/ncprocessreporttype/ncprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

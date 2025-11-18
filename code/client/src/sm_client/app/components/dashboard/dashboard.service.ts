@@ -29,24 +29,7 @@ export class DashboardService {
     dashboardGridData: any[];
     enums: Enums;
     router: Router;
-    
-    protected convertStateToRoute(state: string): string {
-        if (!state) {
-            return '/app/dashboard'; // Default fallback
-        }
-        
-        // Convert common dashboard states
-        const stateMap: { [key: string]: string } = {
-            'app.dashboard': '/app/dashboard',
-            'app.dashboard.worklist': '/app/dashboard/worklist',
-            'app.dashboard.trends': '/app/dashboard/trends',
-            'app.dashboard.supplier': '/app/dashboard/supplier'
-        };
-        
-        // Return mapped route or convert dots to slashes as fallback
-        return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
-    }
-    
+
     constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, router: Router) {
         this.enums = new Enums();
         this.router = router;
@@ -162,7 +145,7 @@ export class DashboardService {
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: { "data": { "params": params } } });
+            self.navigate([navigateToState], { "data": { "params": params } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             // angular.element('#warningMess').modal('show');
@@ -228,7 +211,7 @@ export class DashboardService {
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
                             .on("click", () => {
-                                let navigateToState = 'app.workinstruction.workinstructionquery';
+                                let navigateToState = '/app/workinstruction/workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
                                 // self.onWorkOrderClick(options.data);
@@ -273,7 +256,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -316,7 +299,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -360,7 +343,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -404,7 +387,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -447,7 +430,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -491,7 +474,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -535,7 +518,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.complainthandling.chlist';
+                                let navigateToState = '/app/complainthandling/chlist';
                                 params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -578,7 +561,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.complainthandling.chlist';
+                                let navigateToState = '/app/complainthandling/chlist';
                                 params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -617,7 +600,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.auditprocess.auditlist';
+                                let navigateToState = '/app/auditprocess/auditlist';
                                 params["menuAccessMap"] = 'AMfrmAMAudit384';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -657,7 +640,7 @@ export class DashboardService {
                                 };
                                 params["conditions"] = JSON.stringify(cond);
                                 params["isFromDashboard"] = true;
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -700,7 +683,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -744,7 +727,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -767,7 +750,7 @@ export class DashboardService {
                                 let params = {
                                     "queryType": "dashboard"
                                 };
-                                let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
+                                let navigateToState = '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -810,7 +793,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -853,7 +836,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -900,7 +883,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 params["taskPlanQuery"] = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
@@ -944,7 +927,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -986,7 +969,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1033,7 +1016,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1076,7 +1059,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1118,7 +1101,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1165,7 +1148,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1208,7 +1191,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1251,7 +1234,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1298,7 +1281,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1323,7 +1306,7 @@ export class DashboardService {
                                     "isFromDashboard":   true,
                                     "QEChoice":          "NO_COND"
                                 };
-                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                let navigateToState = '/app/shopfloorexecution/sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1370,7 +1353,7 @@ export class DashboardService {
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
                             .on("click", () => {
-                                let navigateToState = 'app.workinstruction.workinstructionquery';
+                                let navigateToState = '/app/workinstruction/workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
                                 // self.onWorkOrderClick(options.data);
@@ -1415,7 +1398,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1458,7 +1441,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1502,7 +1485,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.nonconformance.nclist';
+                                let navigateToState = '/app/nonconformance/nclist';
                                 params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1546,7 +1529,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1589,7 +1572,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1633,7 +1616,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.correctiveaction.calist';
+                                let navigateToState = '/app/correctiveaction/calist';
                                 params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1677,7 +1660,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.complainthandling.chlist';
+                                let navigateToState = '/app/complainthandling/chlist';
                                 params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1720,7 +1703,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.complainthandling.chlist';
+                                let navigateToState = '/app/complainthandling/chlist';
                                 params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1759,7 +1742,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.auditprocess.auditlist';
+                                let navigateToState = '/app/auditprocess/auditlist';
                                 params["menuAccessMap"] = 'AMfrmAMAudit384';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1798,7 +1781,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1841,7 +1824,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1885,7 +1868,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1928,7 +1911,7 @@ export class DashboardService {
                                 let params = {
                                     "queryType": "dashboard"
                                 };
-                                let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
+                                let navigateToState = '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -1971,7 +1954,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2013,7 +1996,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2056,7 +2039,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.advproductquality.apqlist';
+                                let navigateToState = '/app/advproductquality/apqlist';
                                 params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 params["taskPlanQuery"] = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
@@ -2100,7 +2083,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2142,7 +2125,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2189,7 +2172,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.riskmanagement.rsklist';
+                                let navigateToState = '/app/riskmanagement/rsklist';
                                 params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2233,7 +2216,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2276,7 +2259,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2324,7 +2307,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                let navigateToState = '/app/failuremodeeffects/fmelist';
                                 params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2368,7 +2351,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2411,7 +2394,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2455,7 +2438,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
-                                let navigateToState = 'app.changemanagement.cmlist';
+                                let navigateToState = '/app/changemanagement/cmlist';
                                 params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2481,7 +2464,7 @@ export class DashboardService {
                                     "isFromDashboard": true,
                                     "QEChoice":        "NO_COND"
                                 };
-                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                let navigateToState = '/app/shopfloorexecution/sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -2509,7 +2492,7 @@ export class DashboardService {
                                     "isFromDashboard":                   true,
                                     "QEChoice":                          "NO_COND"
                                 };
-                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                let navigateToState = '/app/shopfloorexecution/sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -3554,7 +3537,7 @@ export class DashboardService {
                                     "isFromDashboard":   true,
                                     "QEChoice":          "NO_COND"
                                 };
-                                let navigateToState = 'app.shopfloorexecution.sfelist';
+                                let navigateToState = '/app/shopfloorexecution/sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
@@ -3596,7 +3579,7 @@ export class DashboardService {
                     "id":              115,
                     "displayKey":      "NC_NUMBER",
                     "queryType":       "NC",
-                    "stateToNavigate": "app.nonconformance.nclist",
+                    "stateToNavigate": "/app/nonconformance/nclist",
                     "menuAccessMap":   "NCfrmNcProcess65",
                     "operationValue":  1
                 };
@@ -3605,7 +3588,7 @@ export class DashboardService {
                     "id":              21,
                     "displayKey":      "SEQUENCE_NUMBER",
                     "queryType":       "AM",
-                    "stateToNavigate": "app.auditprocess.auditlist",
+                    "stateToNavigate": "/app/auditprocess/auditlist",
                     "menuAccessMap":   "AMfrmAMAudit384",
                     "operationValue":  51
                 };
@@ -3614,7 +3597,7 @@ export class DashboardService {
                     "id":              53,
                     "displayKey":      "CA_NUMBER",
                     "queryType":       "CA",
-                    "stateToNavigate": "app.correctiveaction.calist",
+                    "stateToNavigate": "/app/correctiveaction/calist",
                     "menuAccessMap":   "CAfrmCaProcess1",
                     "operationValue":  1
                 };
@@ -3623,7 +3606,7 @@ export class DashboardService {
                     "id":              532,
                     "displayKey":      "SEQUENCE_NUMBER",
                     "queryType":       "IP",
-                    "stateToNavigate": "app.ipinspect.ipinspectlist",
+                    "stateToNavigate": "/app/ipinspect/ipinspectlist",
                     "menuAccessMap":   "IPfrmIpInspect4",
                     "operationValue":  51
                 };
@@ -3632,7 +3615,7 @@ export class DashboardService {
                     "id":              356,
                     "displayKey":      "SEQUENCE_NUMBER",
                     "queryType":       "RI",
-                    "stateToNavigate": "app.receivinginspection.receivinginspectionlist",
+                    "stateToNavigate": "/app/receivinginspection/receivinginspectionlist",
                     "menuAccessMap":   "RIfrmRIInspect2",
                     "operationValue":  51
                 };
