@@ -2205,8 +2205,44 @@ export const routes: Routes = [
         loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
       },
       {
+        path: 'riclause',
+        loadChildren: () => import('./components/riAdministration/riClause/riClause.route').then(m => m.riClauseRoute)
+      },
+      {
+        path: 'riclausetocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/clauseToCommonCrit/clauseToCommonCrit.route').then(m => m.clauseToCommonCritRoute)
+      },
+      {
+        path: 'ricommoditytocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/commodityToCommonCrit/commodityToCommonCrit.route').then(m => m.commodityToCommonCritRoute)
+      },
+      {
+        path: 'ripartgrouptocommonrelation',
+        loadChildren: () => import('./components/receivingInspection/partGroupToCommonCrit/partGroupToCommonCrit.route').then(m => m.partGroupToCommonCritRoute)
+      },
+      {
+        path: 'ricommoncriteria',
+        loadChildren: () => import('./components/riAdministration/riCommonCriteria/riCommonCriteria.route').then(m => m.riCommonCriteriaRoute)
+      },
+      {
+        path: 'ridefaultcriteria',
+        loadChildren: () => import('./components/riAdministration/riDefaultCriteria/riDefaultCriteria.route').then(m => m.riDefaultCriteriaRoute)
+      },
+      {
+        path: 'rifai',
+        loadChildren: () => import('./components/riAdministration/riFai/riFai.route').then(m => m.riFaiRoute)
+      },
+      {
+        path: 'rifaireport',
+        loadChildren: () => import('./components/receivingInspection/riReports/riFaiReport/riFaiReport.route').then(m => m.riFaiReportRoute)
+      },
+      {
         path: 'riinspectionleveltolotqty',
         loadChildren: () => import('./components/receivingInspection/inspectionLevelToLotQty/inspectionLevelToLotQty.route').then(m => m.InspectionLevelToLotQtyRoute)
+      },
+      {
+        path: 'rilotcertificationletter',
+        loadChildren: () => import('./components/receivingInspection/riReports/riLotCertificationLetter/riLotCertificationLetter.route').then(m => m.riLotCertificationLetterRoute)
       },
       {
         path: 'rimaintainlocbyinspection',
@@ -2229,12 +2265,32 @@ export const routes: Routes = [
         loadChildren: () => import('./components/codeMaintenance/riPriorityByProject/riPriorityByProject.route').then(m => m.riPriorityByProjectRoute)
       },
       {
+        path: 'rispecificcriteria',
+        loadChildren: () => import('./components/riAdministration/riSpecificCriteria/riSpecificCriteria.route').then(m => m.riSpecificCriteriaRoute)
+      },
+      {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
+      },
+      {
+        path: 'rimasterrelation',
+        loadChildren: () => import('./components/riAdministration/riMasterRelation/riMasterRelation.route').then(m => m.riMasterRelationRoute)
+      },
+      {
+        path: 'riskiplotgeneral',
+        loadChildren: () => import('./components/codeMaintenance/riSkipLotGeneral/riSkipLotGeneral.route').then(m => m.riSkipLotGeneralRoute)
+      },
+      {
+        path: 'riparameters',
+        loadChildren: () => import('./components/riAdministration/riParameters/riParameters.route').then(m => m.riParametersRoute)
+      },
+      {
+        path: 'riwarning',
+        loadChildren: () => import('./components/receivingInspection/riReports/riWarning/riWarning.route').then(m => m.riWarningRoute)
       },
       {
         path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
+        loadChildren: () => import('./components/riskManagement/riskManagement.route').then(m => m.RiskManagementRoute)
       },
       {
         path: 'serialassign',
@@ -2652,16 +2708,8 @@ export const routes: Routes = [
         loadComponent: () => import('./components/operationToCommonRelation/operationToCommonRelation.component').then(m => m.OperationToCommonRelation)
       },
       {
-        path: 'receivinginspection',
-        loadChildren: () => import('./components/receivingInspection/receivingInspection.route').then(m => m.receivingInspectionRoute)
-      },
-      {
         path: 'rimaintenance',
-        loadComponent: () => import('./components/riMaintenance/riMaintenance.component').then(m => m.RiMaintenanceComponent)
-      },
-      {
-        path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
+        loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
       },
       {
         path: 'serialassign',
@@ -3811,7 +3859,35 @@ export const routes: Routes = [
             loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionFormView/assetTransactionFormView.component').then(m => m.AssetTransactionFormViewComponent)
           }
         ]
-      }
+      }, 
+      // RSK Escalation routes
+      {
+        path: 'rskescalation',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation.route').then(m => m.RskEscalationRoute)
+      },
+      // RSK Type routes
+      {
+        path: 'rsktype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.route').then(m => m.RskTypeRoute)
+      },
+      // RSK Process Report Type routes
+      {
+        path: 'rskprocessreporttype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.route').then(m => m.RskProcessReportTypeRoute)
+      },
+      // RSK Notification Template route
+      {
+        path: 'rsknotificationtemplate',
+        loadComponent: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.component').then(m => m.RskNotificationTemplateComponent)
+      },
+      {
+        path: 'rskreports',
+        loadChildren: () => import('./components/riskManagement/rskReports/rskReports.route').then(m => m.RskReportsRoute)
+      },
+      {
+        path: 'rskvoid',
+        loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
+      },
     ]
   },
   

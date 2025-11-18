@@ -23,7 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
+        GridComponent,
         FormsModule
     ]
 })
@@ -141,7 +141,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.riparameters.activation')]);
+                    this.navigate(['/app/riparameters/activation']);
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;

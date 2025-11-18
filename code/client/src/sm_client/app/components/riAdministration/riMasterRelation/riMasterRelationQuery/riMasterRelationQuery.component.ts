@@ -23,12 +23,13 @@ import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'ri-master-relation-query',
@@ -36,8 +37,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule,
+        TipDateFieldComponent,
         FormsModule,
         CommonModule,
         DxCheckBoxModule,
@@ -48,7 +48,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         PartNumberFindFormComponent,
         PartFamilyFindFormComponent,
         SupplierFindFormComponent,
-        ManufacturerFindFormComponent
+        ManufacturerFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
     ]
 })
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
@@ -94,13 +96,13 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     queryData(){
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplier);
+        if (this.domain.queryData.supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: RiMasterQueryRequestDTO = {
             "businessUnit":             this.userData.businessUnit,
@@ -152,15 +154,15 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.userData && this.domain.userData.supplier) {
+        if (this.domain.queryData && this.domain.queryData.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier":     this.domain.queryData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
                 this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [];
-                if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.userData.siteCode) == -1) {
-                    this.domain.userData.siteCode = '';
+                if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.queryData.siteCode) == -1) {
+                    this.domain.queryData.siteCode = '';
                 }
                 this.domain.siteCodeArrayForQuery.sort();
             });
@@ -173,8 +175,8 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     partNumberFindFormOkClick(rows: PartNumberFindFormEvent) {
         if (rows && rows[0].partNumber) {
-            this.domain.userData.partNumber = rows[0].partNumber;
-            this.domain.userData.partCriticalityCode = rows[0].partCriticalityCode;
+            this.domain.queryData.partNumber = rows[0].partNumber;
+            this.domain.queryData.partCriticalityCode = rows[0].partCriticalityCode;
         }
     }
 
@@ -183,7 +185,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     partFamilyFindFormOkClick(rows: PartFamilyFindFormEvent) {
-        this.domain.userData.partFamily = rows[0].partFamily;
+        this.domain.queryData.partFamily = rows[0].partFamily;
     }
 
     openSupplierFindForm() {
@@ -194,7 +196,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     supplierFindFormOkClick(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].supplierNumber) {
-            this.domain.userData.supplier = rows[0].supplierNumber;
+            this.domain.queryData.supplier = rows[0].supplierNumber;
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -204,7 +206,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     manufacturerFindFormOkClick(rows: ManufacturerFindFormEvent) {
-        this.domain.userData.manufacturer = rows[0].manufacturer;
+        this.domain.queryData.manufacturer = rows[0].manufacturer;
     }
 
     openPartCriticalityFindForm() {
@@ -213,7 +215,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     partCriticalityFindFormOkClick(rows: PartCriticalityFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].partCriticalityCode) {
-            this.domain.userData.partCriticalityCode = rows[0].partCriticalityCode;
+            this.domain.queryData.partCriticalityCode = rows[0].partCriticalityCode;
         }
     }
 
@@ -223,7 +225,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     loginIdFindFormOkClick(rows: LoginIdFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].loginId) {
-            this.domain.userData.revisedBy = rows[0].loginId;
+            this.domain.queryData.revisedBy = rows[0].loginId;
         }
     }
 }

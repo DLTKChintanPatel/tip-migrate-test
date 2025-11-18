@@ -12,6 +12,7 @@ import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/obje
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -72,9 +73,13 @@ type AqlType = {
         TipDateFieldModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        TipInfoDrilldownComponent
     ]})
 export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
 	gdtPrimaryList: string[];

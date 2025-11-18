@@ -46,7 +46,7 @@ import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicCompo
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-// TipNavigationBarModule import removed - invalid reference
+
 
 @NgModule({
     imports: [

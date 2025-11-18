@@ -25,7 +25,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        SupplierFindFormComponent
     ]
 })
 

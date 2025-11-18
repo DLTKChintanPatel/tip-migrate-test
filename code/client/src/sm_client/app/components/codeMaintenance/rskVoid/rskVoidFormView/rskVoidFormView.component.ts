@@ -21,16 +21,18 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'rsk-void-form-view',
     templateUrl: './rskVoidFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    TipQaUiComponent,
-    TipAttachmentBarComponent,
-    DxHtmlEditorModule
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        TipQaUiComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        TipTrimSpaceModule
   ]
 })
 export class RskVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -360,11 +362,11 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.rskvoid.' + pageName;
+        let pagePath = `/app/rskvoid/${pageName}`;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigate([pagePath], params);
         }
     }
 

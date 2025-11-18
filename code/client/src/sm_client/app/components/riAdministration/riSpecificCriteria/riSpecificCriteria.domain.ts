@@ -73,7 +73,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRICriteria70';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.rispecificcriteria", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/rispecificcriteria", this.customTabSettings);
         this.clear();
     }
 
@@ -262,10 +262,6 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
         };
