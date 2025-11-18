@@ -271,6 +271,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     refresh ( type ) {
+        if (this.domain.wiLockState.lockedWorkOrder !== '' || this.domain.wiLockState.lockedByOther ||
+            this.domain.wiSpecInstLockState.lockedSn > 0 || this.domain.wiSpecInstLockState.lockedByOther) {
+            this.tipSharedService.messageDialogBoxService.show(
+                'Cannot refresh while record is locked.',
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
+            return;
+        }
+
         let header = {
             "routeCode":         lodash.cloneDeep( this.domain.workInstructions.header.routeCode ),
             "workOrder":         lodash.cloneDeep( this.domain.workInstructions.header.workOrder ),
@@ -453,7 +462,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.isChangeCommentsEdited = false;
                         this.unlockAndResetState();
-                        this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
+                        this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
                         this.getInstructionText().then(()=>{
                             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
                         });
@@ -511,7 +520,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
-                    this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
+                    this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
                     if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {
                         this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
                     } else {
@@ -868,7 +877,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
                     this.updateCurrentWorkOrderData(data.workOrder);
-                    this.sendNotificationWithValue(0, this.getCurrentWorkOrderCode(), "WI");
+                    this.sendNotificationWithValue(0, this.getCurrentWorkOrderCode(), this.domain.wiLockModuleCode);
                 }
             });
     }

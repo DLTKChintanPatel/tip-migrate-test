@@ -1464,7 +1464,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     
     showFindFormEllipses(options: any): boolean {
-        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
+        return options.data.businessUnit == this.userData.businessUnit
+            && !this.domain.screenIsViewOnly
+            && !this.domain.wiLockState.lockedByOther
     }
 
     openOperationFindForm(index) {
@@ -2056,7 +2058,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                 }
                 this.getSpecificInstructionList(this.selectedStep);
-                this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, "WI");
+                this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
             }
         });
     }

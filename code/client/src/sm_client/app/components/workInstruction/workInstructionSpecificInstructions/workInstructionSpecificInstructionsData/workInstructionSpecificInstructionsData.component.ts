@@ -119,7 +119,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends WorkInstru
         //this.$scope = $scope;
         //this.$compile = $compile;
         this.customDataCaptureView = [];
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, true);
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;

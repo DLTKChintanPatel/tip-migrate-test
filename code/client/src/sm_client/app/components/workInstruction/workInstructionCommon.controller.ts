@@ -429,6 +429,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         if (isRecordChanged) {
             this.setHeader();
             this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+            this.performSINavigationLockSequence();
             if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.workInstructions.selectedWo?.workOrder) {
                 this.performNavigationLockSequence(this.domain.workInstructions.selectedWo.workOrder);
             }
@@ -494,10 +495,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       this.domain.wiLockState.recordLockStatusMessage = this.generateRecordLockInfoMessage(lockStatusData);
       this.setLockState(workOrder, lockedByOther);
 
-      // Get the actual work order from domain (the WO we're currently viewing)
       const woForCache = this.domain.workInstructions.selectedWo?.workOrder;
 
-      // Add to locked-by-others cache if locked by another user
       if (lockedByOther && woForCache && !this.domain.wiLockState.lockedWorkOrdersByOthers.includes(woForCache)) {
           this.domain.wiLockState.lockedWorkOrdersByOthers.push(woForCache);
       }
@@ -511,6 +510,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
   clearLockedWorkOrdersCache(): void {
       this.domain.wiLockState.lockedWorkOrdersByOthers = [];
+      this.domain.wiSpecInstLockState.lockedWorkOrdersByOthers = [];
   }
 
   private buildLockParams(workOrder: string): any {
@@ -519,7 +519,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
           "loginId": this.userData.loginId,
           "lockSN": 0,
           "lockValue": workOrder,
-          "moduleCode": "WI"
+          "moduleCode": this.domain.wiLockModuleCode
       };
       return params;
   }
@@ -529,6 +529,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       if (previousWO && previousWO !== newWorkOrder) {
           this.unlockAndResetState(previousWO);
       }
+
+      this.unsubscribeFromTopic(this.domain.wiLockModuleCode + previousWO + this.userData.businessUnit);
       this.clearLockState();
 
       if (newWorkOrder) {
@@ -539,7 +541,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
               this.domain.wiLockState.lockedByOther = true;
               this.domain.wiLockState.recordLockStatusMessage = 'This record is locked by another user.';
               if (this.notificationService) {
-                  const topic = "WI" + newWorkOrder + this.userData.businessUnit;
+                  const topic = this.domain.wiLockModuleCode + newWorkOrder + this.userData.businessUnit;
                   this.manageSubscription(topic, this, this.domain.topicSubscribers, this.notificationService);
               }
           } else {
@@ -549,8 +551,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       this.domain.wiLockState.lastWorkOrder = newWorkOrder;
   }
 
-  private fetchWorkInstructionLockStatus(workOrder: string): Promise<any> {
-      return this.angularDataService.recordLockStatus(this.buildLockParams(workOrder)).toPromise();
+  private async fetchWorkInstructionLockStatus(workOrder: string): Promise<any> {
+      const response = await this.angularDataService.recordLockStatusWithValue(this.buildLockParams(workOrder)).toPromise();
+      return response?.body;
   }
 
   acquireLockAndMarkDirty(
@@ -658,17 +661,47 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
           this.domain.dispatchEvent("RESET_ALL_DIRTY_FLAGS");
 
-          this.angularDataService.unLockRecord(this.buildLockParams(woToUnlock), cleanup).subscribe();
+          this.angularDataService.unLockRecord(this.buildLockParams(woToUnlock), cleanup).subscribe(
+              () => {},
+              (error) => {
+                  console.error('Failed to unlock WI record:', woToUnlock, error);
+              }
+          );
           if (!this.domain.wiLockState.lockedByOther) {
               this.clearLockState();
           }
 
           if (this.currentSubscribedWorkOrder === woToUnlock) {
-              const topic = "WI" + woToUnlock + this.userData.businessUnit;
+              const topic = this.domain.wiLockModuleCode + woToUnlock + this.userData.businessUnit;
               this.unsubscribeFromTopic(topic);
               this.currentSubscribedWorkOrder = undefined;
           }
 
+  }
+
+  private performSINavigationLockSequence(): void {
+      const previousSI = this.domain.wiSpecInstLockState.lastCheckedLockSn;
+
+      if (previousSI && previousSI > 0) {
+          this.unsubscribeFromSpecInstTopic(previousSI);
+
+          const requestBody = {
+              businessUnit: this.userData.businessUnit,
+              loginId: this.userData.loginId,
+              lockSN: previousSI,
+              moduleCode: this.domain.wiSpecInstLockModuleCode
+          };
+
+          this.angularDataService.unLockRecord(requestBody, false).subscribe(
+              () => {},
+              (error) => {
+                  console.error('Failed to unlock SI record during navigation:', previousSI, error);
+              }
+          );
+      }
+
+      this.domain.clearSpecificInstructionLockState(true);
+      this.domain.wiSpecInstLockState.lastCheckedLockSn = this.domain.wiSpecInstLockState.lockedSn;
   }
 
   sendNotificationWithValue(lockSN: number, lockValue: string, moduleCode: string): void {
@@ -683,27 +716,33 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       this.angularDataService.recordNotify(params).subscribe();
   }
 
-  private unsubscribeFromTopic(topic: string): void {
+  private cleanupSubscription(topic: string, subscribersArray: any[]): void {
       if (this.notificationService) {
-
-          const index = this.domain.topicSubscribers.findIndex(item =>item.topic === topic);
-          
+          const index = subscribersArray.findIndex(item => item.topic === topic);
           if (index !== -1) {
-              const subscriber = this.domain.topicSubscribers[index];
-
+              const subscriber = subscribersArray[index];
               this.notificationService.unsubscribe(topic, subscriber.scope);
-
-              this.domain.topicSubscribers.splice(index, 1);
+              subscribersArray.splice(index, 1);
           }
       }
   }
 
+  private unsubscribeFromTopic(topic: string): void {
+      this.cleanupSubscription(topic, this.domain.topicSubscribers);
+  }
+
+  private unsubscribeFromSpecInstTopic(specInstSn: number): void {
+      if (specInstSn > 0) {
+          const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
+          this.cleanupSubscription(topic, this.domain.wiSpecInstTopicSubscribers);
+      }
+  }
+
   async checkWorkInstructionLockStatus(workOrder: string): Promise<void> {
-      
     if(!workOrder || workOrder == ''){return;}
 
       if (this.currentSubscribedWorkOrder && this.currentSubscribedWorkOrder !== workOrder) {
-          const oldTopic = "WI" + this.currentSubscribedWorkOrder + this.userData.businessUnit;
+          const oldTopic = this.domain.wiLockModuleCode + this.currentSubscribedWorkOrder + this.userData.businessUnit;
           this.unsubscribeFromTopic(oldTopic);
       }
       this.currentSubscribedWorkOrder = workOrder;
@@ -711,14 +750,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       try {
           const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
 
-          if (lockStatus && lockStatus.isLocked) {
+          if (lockStatus && lockStatus.isLocked && lockStatus.lockValue === workOrder) {
               const lockedByOther = lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T';
               const woToSet = (lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') ? workOrder : '';
               this.setLockStateWithMessage(lockStatus, woToSet, lockedByOther);
           }
 
           if (this.notificationService) {
-              const topic = "WI" + workOrder + this.userData.businessUnit;
+              const topic = this.domain.wiLockModuleCode + workOrder + this.userData.businessUnit;
 
               this.manageSubscription(
                   topic,
@@ -755,7 +794,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       }
       try {
           const lockStatus = await this.fetchWorkInstructionLockStatus(workOrder);
-          if (lockStatus && lockStatus.isLocked) {
+          if (lockStatus && lockStatus.isLocked && lockStatus.lockValue === workOrder) {
               if (lockStatus.lockedBy !== this.userData.loginId || lockStatus.lockedInOtherSession === 'T') {
                   let message = this.generateRecordLockInfoMessage(lockStatus);
                   this.tipSharedService.messageDialogBoxService.show(
@@ -798,7 +837,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
       } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
 
-          this.handleRecordLockForSameUserOnNotificationArrived(data, "WI", {
+          this.handleRecordLockForSameUserOnNotificationArrived(data, this.domain.wiLockModuleCode, {
               "showPromptIfLockedInOtherSession": true,
               "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
               "handleLockInOtherSession": () => {
@@ -807,15 +846,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
               "onClickOkInPrompt": () => {
               }
           }, true);
-      } else if (!data.isLocked) {
-        this.clearLockState();
-
-        const woToRemove = data.lockValue || currentWorkOrder;
-        const index = this.domain.wiLockState.lockedWorkOrdersByOthers.indexOf(woToRemove);
-        if (index > -1) {
-            this.domain.wiLockState.lockedWorkOrdersByOthers.splice(index, 1);
-        }
-    }
+      }
 
   }
 }

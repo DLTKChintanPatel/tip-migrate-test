@@ -51,6 +51,7 @@ export interface WISpecificInstructionLockState {
     lockedByOther: boolean;
     recordLockStatusMessage: string;
     lastCheckedLockSn: number;
+    lockedWorkOrdersByOthers: string[];
 }
 
 @Injectable({
@@ -120,10 +121,12 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         lockedSn: 0,
         lockedByOther: false,
         recordLockStatusMessage: '',
-        lastCheckedLockSn: null
+        lastCheckedLockSn: null,
+        lockedWorkOrdersByOthers: []
     };
     wiSpecInstTopicSubscribers: any[] = [];
     readonly wiSpecInstLockModuleCode: string = MODULE_NAME.SN;
+    readonly wiLockModuleCode: string = MODULE_NAME.WO;
 
     // Method required by lock infrastructure
     setScreenReadOnlyForSpecInst(): void {}
