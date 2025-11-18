@@ -36,7 +36,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
         this.isAttachmentAvailable = true;
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmGClauseCode92';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riclause", "CLAUSE_ID");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/riclause", "CLAUSE_ID");
         this.clear();
     }
 

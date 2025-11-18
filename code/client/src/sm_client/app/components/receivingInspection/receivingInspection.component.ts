@@ -52,6 +52,7 @@ import { AgentsInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html',
@@ -75,7 +76,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         PartFamilyFindFormComponent,
         DataSegmentFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        TipEmailReportComponent
+        TipEmailReportComponent,
+        RIInitiation,
+        RISerialNumber,
+        RITraceability,
+        RISkipLot,
+        RiNcHistory,
+        RIInventoryMaster,
+        RiSelectSI,
+        RiTraceableElementSelect,
+        TipNavigationBarComponent
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

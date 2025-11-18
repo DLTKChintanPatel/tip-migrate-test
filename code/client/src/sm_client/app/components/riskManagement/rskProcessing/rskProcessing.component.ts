@@ -17,7 +17,8 @@ import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasic
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
@@ -52,8 +53,10 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent
-    ],    
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
+    ],
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
@@ -678,7 +681,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.convertStateToRoute('app.riskmanagement.rsktaskplan')]);
+        this.navigate(['/app/riskmanagement/rsktaskplan']);
     }
 
     disableTaskPlanButton(): boolean {

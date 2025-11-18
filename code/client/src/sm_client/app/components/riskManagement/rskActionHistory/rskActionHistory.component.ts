@@ -32,9 +32,11 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
-    ],    
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipInfoDrilldownComponent
+    ],
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
