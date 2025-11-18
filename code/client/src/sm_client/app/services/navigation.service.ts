@@ -1214,10 +1214,10 @@ export class NavigationService {
     'app.loggedinusers.loggedinuserschart': '/app/accesscontrol/loggedinusers/loggedinuserschart',
 
     // Massdocreassignment module
-    'app.massdocreassignment': '/app/accesscontrol/massdocreassignment',
-    'app.massdocreassignment.massdocreassignmentformview': '/app/accesscontrol/massdocreassignment/massdocreassignmentformview',
-    'app.massdocreassignment.massdocreassignmentlist': '/app/accesscontrol/massdocreassignment/massdocreassignmentlist',
-    'app.massdocreassignment.massdocreassignmentquery': '/app/accesscontrol/massdocreassignment/massdocreassignmentquery',
+    'app.massdocreassignment': '/app/massdocreassignment',
+    'app.massdocreassignment.massdocreassignmentformview': '/app/massdocreassignment/massdocreassignmentformview',
+    'app.massdocreassignment.massdocreassignmentlist': '/app/massdocreassignment/massdocreassignmentlist',
+    'app.massdocreassignment.massdocreassignmentquery': '/app/massdocreassignment/massdocreassignmentquery',
     
     // Masterdata module
     'app.masterdata': '/app/masterdata',
