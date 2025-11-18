@@ -296,27 +296,8 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
-            path: 'recordlock',
-            loadComponent: () => import('./recordlock/recordLock.component').then(m => m.RecordLock),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'recordlockquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'recordlockquery',
-                    loadComponent: () => import('./recordlock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
-                },
-                {
-                    path: 'recordlocklist',
-                    loadComponent: () => import('./recordlock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
-                },
-                {
-                    path: 'recordlockformview',
-                    loadComponent: () => import('./recordlock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
-                }
-            ]
+            path: "recordlock",
+            loadChildren: () => import("./recordLock/recordLock.route").then(m => m.RecordLockRoute)
         },
         {
             path: 'repairorder',
