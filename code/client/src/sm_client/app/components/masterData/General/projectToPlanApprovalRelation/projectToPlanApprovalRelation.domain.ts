@@ -1,7 +1,6 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceDomainInterface} from "../../../../interfaces/codeMaintenanceDomain.interface";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TempEmptyModel} from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
@@ -9,6 +8,7 @@ import {DomainEventTypes, TabInfo} from "src/sm_client/app/components/codeMainte
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
@@ -23,7 +23,6 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     originalGridData: (GProject) [];
     newRecord: boolean;
     queryData: QueryData;
-    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         this.buIndependent = false;
 
         this.menuAccessKey = 'MDfrmProjectToPlanApprovalRelation953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.masterdata.projecttoplanapprovalrelation", "PROJECT_APPROVAL_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/masterdata/projecttoplanapprovalrelation", "PROJECT_APPROVAL_RELATION");
         this.clear();
     }
 
@@ -50,22 +49,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            project: "",
-            contract: "",
-            priorityRating: "",
-            loginId: ""
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            project: "",
-            contract: "",
-            priorityRating: "",
-            loginId: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -168,16 +152,8 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            project: "",
-            contract: "",
-            priorityRating: "",
-            loginId: ""
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             project: "",

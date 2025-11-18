@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProgramToProjectRelationListService } from './programToProjectRelationList.service';
@@ -17,9 +17,10 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 	selector: 'program-to-project-relation-list',
 	templateUrl: './programToProjectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToProjectRelationListService: ProgramToProjectRelationListService;
     domain: ProgramToProjectRelationDomain;

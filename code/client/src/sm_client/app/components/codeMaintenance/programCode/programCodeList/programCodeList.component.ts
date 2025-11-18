@@ -1,6 +1,6 @@
 'use strict';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,21 +24,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
-
+    ]
+})
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     programCodeListService: ProgramCodeListService;
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     programCodeGridHelper: GridHelper;
     programCodeGridDataSource: TipGridDataSource<any>;
+
     constructor(programCodeListService : ProgramCodeListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("programCodeList", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
@@ -108,7 +108,6 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.programCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -122,14 +121,12 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
             this.programCodeGridDataSource.storeState(e.component, this.domain.setProgramCodeGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();
@@ -144,4 +141,4 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
         gridConfig.toolbar = this.programCodeGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}// Missing CommonModule export
+}

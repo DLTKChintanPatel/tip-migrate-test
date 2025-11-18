@@ -47,7 +47,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.getRiPwadmin();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.riparameters")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/riparameters")) {
             this.domain.clear();
         }
         super.activate();

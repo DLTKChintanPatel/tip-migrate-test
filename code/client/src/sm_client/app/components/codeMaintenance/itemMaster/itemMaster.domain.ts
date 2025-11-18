@@ -11,7 +11,6 @@ import {AcItemMasterUiConfig} from "src/sm_client/app/common/dataservice/domain/
 import {TipAttachmentBarComponent} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SnSetupDTO} from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
@@ -48,7 +47,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     originalGridData: (GetItemMasterQueryResponseObject) [];
     newRecord: boolean;
     queryData: { [key: string]: any; };
-    userData: { [key: string]: any; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -56,7 +54,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-
     newQueryExecuted: boolean;
     saveDataDisable: boolean;
     createNewDisable: boolean;
@@ -66,14 +63,12 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     activeRecordsGrid?: boolean;
     buObject: BusinessUnitDTO;
     parentBuObject: BusinessUnitDTO;
-
     uiConfig: AcItemMasterUiConfig;
     uiConfigObject: AcItemMasterUiConfig;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     snSetupObj: SnSetupDTO;
     headerData: HeaderDataType;
     headerDisable: boolean;
-
     updateTcBomLowerList: SnLowerLevelByPnDTO[];
     isTraceByRecordChanged: boolean;
     updateTcBomListGridDataResult: SnLowerLevelByPnDTO[];
@@ -81,7 +76,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     currentSelectedUpdateTcBomRecordIndex: number;
     currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
     disableItemControlFields: boolean;
-
     intervalControlListGridData: GItemMasterIntControl[];
     intervalControlRecord: GItemMasterIntControl;
     intervalControlRecordIndex: number;
@@ -89,7 +83,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     intervalControlListGridGenericName: string;
     intervalControlDataFail: any;
     intervalControlDataGrid: GridComponent;
-
 	previousState: string;
 	isPivotGridUpdated: boolean;
 
@@ -97,23 +90,18 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmItemMaster953';
-
         this.uiConfig = {};
         this.newQueryExecuted = false;
-
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
-
         this.currentRecordIndex = -1;
         this.currentGridResults = [];
         this.gridSettings = {};
         this.headerDisable = false;
         this.intervalControlListGridData = [];
-
         this.modifiedItemMasterRecord = null;
-
         this.headerData = {};
         this.snSetupObj = null;   
         this.accessType = "";
@@ -315,10 +303,6 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
 
     clearQueryData() : void {
         this.queryData = {
-            activeDeactive: true,
-            usingChildren: false
-        };
-        this.userData = {
             activeDeactive: true,
             usingChildren: false
         };

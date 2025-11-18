@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +10,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
 import { WorkCenterQueryService } from './workCenterQuery.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'work-center-query',
@@ -18,8 +20,11 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;
     dataSerice: AngularDataService;
@@ -42,9 +47,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
  
     ngOnDestroy(): void {
@@ -52,8 +54,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false,
             workCenter: null,
             wcDesc: null,
@@ -62,20 +63,18 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
-        if (this.domain.userData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
+        if (this.domain.queryData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         let params = {
-            "workCenter":   this.domain.userData.workCenter,
-            "description":  this.domain.userData.wcDesc,
+            "workCenter":   this.domain.queryData.workCenter,
+            "description":  this.domain.queryData.wcDesc,
             "businessUnit": this.userData.businessUnit,
             "rStatus":      this.domain.active == true ? "A" : "I",
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.workCenterQueryService.findWorkCenterList( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'getWorkCenterList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -87,4 +86,4 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
                 }
             } );
     }
-}// Missing CommonModule export
+}

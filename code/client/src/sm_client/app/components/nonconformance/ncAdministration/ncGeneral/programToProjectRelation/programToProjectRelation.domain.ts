@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 
 export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
 
@@ -22,8 +23,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
-    userData: ProgramToProjectRelationQuery;
+    queryData: ProgramToProjectRelationQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,37 +37,10 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'MDfrmProgramToProject953';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.programtoprojectrelation", "PROJECT_CODE_REL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/programtoprojectrelation", "PROJECT_CODE_REL", "projectcode");
         this.clear();
-    }
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "projectcode",
-                "title":    formViewTitle
-            }
-        ]
     }
 
     onBusinessUnitUpdated(queryData: any) {
@@ -80,11 +53,6 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
 
     clear () {
         this.clearQueryData();
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            programCode: null
-        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];

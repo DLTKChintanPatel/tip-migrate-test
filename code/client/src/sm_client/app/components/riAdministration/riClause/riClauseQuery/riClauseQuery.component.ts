@@ -14,15 +14,19 @@ import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-clause-query',
 	templateUrl: './riClauseQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
     ]
 })
 export class RiClauseQuery extends BaseComponentController {
@@ -33,6 +37,7 @@ export class RiClauseQuery extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    
     constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("riClauseQuery", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
@@ -41,24 +46,42 @@ export class RiClauseQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = riClauseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: ClauseCodeListRequestDTO = {
-            businessUnit: this.userData.businessUnit
-        };
+    
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
 
-        this.riClauseQueryService.listClauseCodes(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : ClauseCodeListRequestDTO = {
+            "clauseCode":   this.domain.queryData.clauseCode,
+            "clauseDesc":   this.domain.queryData.clauseDesc,
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.riClauseQueryService.listClauseCodes( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.clauseCodeList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.originalGridData = data.clauseCodeList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
+
+
+
+
 }
