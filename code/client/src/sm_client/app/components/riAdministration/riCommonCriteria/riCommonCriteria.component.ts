@@ -150,7 +150,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.domain.isReactivatingRecord = false;
-        this.router.navigate([this.convertStateToRoute('app.ricommoncriteria.ricommoncriteriadetail')], { queryParams: {} });
+        this.navigate(['/app/ricommoncriteria/ricommoncriteriadetail'], {});
     }
 
     deleteWarning(): void {

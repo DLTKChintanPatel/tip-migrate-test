@@ -21,6 +21,8 @@ import { FmeTypeService } from './../../fmeType.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DevExtremeModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-type-rel-approval-group',
@@ -29,7 +31,11 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DxTextBoxModule,
+        ReassigneeFindFormComponent,
+        LocationFindFormComponent,
+        DevExtremeModule
     ]
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

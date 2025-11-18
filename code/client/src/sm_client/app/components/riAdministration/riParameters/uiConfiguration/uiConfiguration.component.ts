@@ -17,9 +17,9 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
         FormsModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        RouterModule
     ]})
 export class UiConfiguration extends RiParametersCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

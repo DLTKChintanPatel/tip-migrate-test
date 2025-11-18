@@ -21,7 +21,6 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
     originalGridData: (GStandardClosure) [];
     newRecord: boolean;
     queryData: StandardClosureQueryData;
-    userData: StandardClosureQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +33,7 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcCloseCmnts188';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.standardclosure", "STANDARD_CLOSURE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/standardclosure", "STANDARD_CLOSURE");
         this.clear();
     }
 
@@ -48,9 +47,6 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -159,9 +155,6 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }

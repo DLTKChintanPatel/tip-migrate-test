@@ -11,6 +11,7 @@ import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 @Component({
     selector: 'ri-select-si-modal',
@@ -18,8 +19,9 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        TipTrimSpaceDirective
     ]
 })
 

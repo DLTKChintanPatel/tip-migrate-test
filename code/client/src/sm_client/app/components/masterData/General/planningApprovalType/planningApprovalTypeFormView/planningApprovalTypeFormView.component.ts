@@ -1,17 +1,15 @@
 'use strict';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
-import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { GPlanningApprovalType } from 'src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model';
-import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GPlanApprTypeApprGrp } from 'src/sm_client/app/common/dataservice/domain/gPlanApprTypeApprGrp.model';
@@ -25,20 +23,29 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 interface DisabledState {
-	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean; 
+	dateModified: boolean; approvalType: boolean; approvalDesc: boolean; businessUnit: boolean; revisedBy: boolean; dateRevised: boolean;
 }
 
 @Component({
 	selector: "planning-approval-type",
 	templateUrl: "./planningApprovalTypeFormView.html",
     standalone: true,
-    imports: [CommonModule,
+    imports: [
+		CommonModule,
         FormsModule,
+		DxCheckBoxModule,
         GridComponent,
         ReassigneeFindFormComponent,
-        NotificationTemplateFindFormComponent],})
+        NotificationTemplateFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+	]
+})
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	readOnly: boolean;
@@ -71,12 +78,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
-		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-		navigationService: NavigationService, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService, router: Router) {
+	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+		tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
 		super("planningApprovalTypeFormView", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService, router);
-
 		this.readOnly = this.domain.screenIsViewOnly;
         this.angularDataService = tipSharedService.angularDataService;
 		this.setDefaultPlanApproval();
@@ -111,6 +116,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
+
 	ngAfterViewInit(): void {
 		this.gridConfig = this.getListGridConfig()
 	}
@@ -345,7 +351,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			}
 			if (e.dataField == "asmntOrder") {
 				e.editorOptions.onValueChanged = (args) => {
-					// TODO: Fix hlog usage - $log.info('onValueChanged', args);
 					e.row.data.asmntOrder = args.value;
 					this.gridValueChanged('asmntOrder', args.value);
 				};
@@ -398,7 +403,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		gridConfig.onContentReady = (e) => {
 			superOnContentReady(e);
 			//On Editing mode, disable the filter/sort/grouping
-			// TODO: Fix hlog usage - $log.info('onContentReady', e);
 			let grid = e.component;
 			let visibleItems = grid.getDataSource().items();
 			this.visibleItems = visibleItems;

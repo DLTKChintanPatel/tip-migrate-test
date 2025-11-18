@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'spc-parameters-general',
@@ -12,8 +13,9 @@ import {SpcParametersCommonController} from "../spcParametersCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class SpcParametersGeneral extends SpcParametersCommonController implements OnInit, OnDestroy {
 

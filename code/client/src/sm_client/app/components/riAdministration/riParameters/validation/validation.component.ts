@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-parameters-validation',
@@ -17,7 +18,8 @@ import { RiParametersService } from '../riParameters.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {

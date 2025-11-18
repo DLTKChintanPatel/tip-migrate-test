@@ -21,18 +21,19 @@ import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto
 import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'defect-to-factory-relation-factory-code',
     templateUrl: './defectToFactoryRelationFactoryCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    DxTextBoxModule,
-    GridComponent,
-    FactoryFindFormComponent
-  ],
-    
+        CommonModule,
+        DxTextBoxModule,
+        GenericCodeMaintenanceFormViewComponent,
+        GridComponent,
+        FactoryFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService;
@@ -145,11 +146,10 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         let params :DefectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
             "defectCode":   this.domain.currentSelectedRecord.defectCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('defectFactoryData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -195,7 +195,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "defectCode":      this.domain.currentSelectedRecord.defectCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren,
+            "queryLbu":        this.domain.queryData.usingChildren,
         };
         this.defectToFactoryRelationFactoryCodeService.deleteDefectToFactoryCode(params).subscribe(data => {
             if (data.message) {
@@ -265,7 +265,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.defectToFactoryRelationGridData || this.defectToFactoryRelationGridData.length == 0) {
@@ -288,7 +287,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.recordEdited == false) {
                 this.selectedRelationIndex = this.defectToFactoryRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.defectToFactoryRelationGridData[this.selectedRelationIndex];
@@ -300,9 +298,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             } else {
                 this.disableDeleteButton = false;
             }
-        };
-        gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -320,7 +315,6 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.defectToFactoryRelationGridData.indexOf(e.data);
             if (this.domain.recordEdited == true) {
                 if(index != this.selectedRelationIndex){
@@ -382,7 +376,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.defectToFactoryRelationFactoryCodeService.saveDefectToFactoryCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_FACTORY_CODE") {

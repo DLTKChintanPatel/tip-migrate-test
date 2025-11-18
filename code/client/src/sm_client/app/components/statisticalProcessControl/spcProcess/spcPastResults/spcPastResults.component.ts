@@ -56,7 +56,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.statisticalprocesscontrol.spcpastresults")) {
+        if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/statisticalprocesscontrol/spcpastresults")) {
             this.domain.clear();
         }
         super.activate();
@@ -392,7 +392,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //               this.angularDataService.setCaData(data);
                     // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
-                        this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { "caParams": data, "caReturnState": this.navigationService.getCurrentState().name}});
+                        this.navigate(['/app/correctiveaction/caidentification'], { "caParams": data, "caReturnState": this.navigationService.getCurrentState().name});
                     });
                 });
             }
@@ -431,20 +431,20 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.router.navigate([this.convertStateToRoute('app.ipinspect.ipinspectident')], { queryParams: { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/ipinspect/ipinspectident'], {
+                        "ipsn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                 });
+                 );
                 break;
             case "RI":
-                this.router.navigate([this.convertStateToRoute('app.receivinginspection.receivinginspectionidentification')], { queryParams: { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {
+                        "risn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                 });
+                 );
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)

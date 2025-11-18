@@ -83,9 +83,11 @@ export class PurchasingDetailService {
     newRouteCode: any;
     newPlanningStatus: any;
     poLineNoteAttachment: TipAttachmentBarComponent; 
+    navigationService: NavigationService;
   
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, protected router: Router, private activatedRoute: ActivatedRoute) {
-           this.angularDataService = angularDataService;
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
+        this.angularDataService = angularDataService;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         // MIGRATION: Using Angular Router instead of UI-Router
@@ -181,7 +183,7 @@ export class PurchasingDetailService {
                         
                         let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         // MIGRATION: UI-Router stateService replaced with Angular Router
-                    this.router.navigate(['/error'], { queryParams: { data: message } });
+                    this.navigationService.navigate(['/error'], { data: message });
                     } else {
                         this.riPwAdmin = data.riPwAdmin;
                     }
@@ -200,7 +202,7 @@ export class PurchasingDetailService {
                 // TODO: Fix hlog usage - $log.info('Received: ', result);
                 if (result.message) {
                     // MIGRATION: UI-Router stateService replaced with Angular Router
-                    this.router.navigate(['/error'], { queryParams: { data: result.message } });
+                    this.navigationService.navigate(['/error'], { data: result.message });
                 } else {
                     this.riSetupData = result.riSetup;
                 }
@@ -726,7 +728,7 @@ export class PurchasingDetailService {
 
     navigateToGridView() {
         // MIGRATION: UI-Router stateService replaced with Angular Router
-        this.router.navigate(['/app/suppliermanagement/purchasingdetail/gridview']);
+        this.navigationService.navigate(['/app/suppliermanagement/purchasingdetail/gridview']);
     }
 
     getPoAuditTrailListGridColumns(lang) {

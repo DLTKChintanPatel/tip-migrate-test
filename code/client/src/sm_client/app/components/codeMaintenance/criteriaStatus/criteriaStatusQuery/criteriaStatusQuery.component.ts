@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +14,8 @@ import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-status-query',
@@ -22,8 +24,11 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
     angularDataService: AngularDataService;
@@ -51,8 +56,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             "active":        true,
             "usingChildren": false
         };
@@ -77,18 +81,16 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
-        this.convertDataForQuery(this.domain.userData);
-        let criteriaStatus = new GOperationStatus(this.domain.userData);
+        this.convertDataForQuery(this.domain.queryData);
+        let criteriaStatus = new GOperationStatus(this.domain.queryData);
         let params: CriteriaStatusListRequestDTO = {
             "criteriaStatus": criteriaStatus,
-            "rStatus":        this.domain.userData.active == true ? "A" : "I",
+            "rStatus":        this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "queryLbu":       this.domain.queryData.usingChildren
         };
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'criteriaStatusList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

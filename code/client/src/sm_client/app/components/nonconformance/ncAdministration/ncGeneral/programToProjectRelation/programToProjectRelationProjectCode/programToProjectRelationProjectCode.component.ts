@@ -1,11 +1,11 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
+import { Router } from '@angular/router';
+import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
 import { ProgramToProjectRelationDomain } from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -14,7 +14,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import * as lodash from 'lodash';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,13 +27,12 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './programToProjectRelationProjectCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    DxTextBoxModule,
-    GridComponent,
-    ProjectFindFormComponent
-  ],
-    
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        ProjectFindFormComponent
+    ]
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;
@@ -145,7 +143,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
         this.programToProjectRelationProjectCodeService.getProgramProjectData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('programProjectData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -261,7 +258,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.programToProjectRelationGridData || this.programToProjectRelationGridData.length == 0) {
                 this.selectedRelation = null;
@@ -281,7 +277,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.programToProjectRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.programToProjectRelationGridData[this.selectedRelationIndex];
@@ -293,9 +288,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             } else {
                 this.disableDeleteButton = false;
             }
-        };
-        gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -317,7 +309,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.programToProjectRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;

@@ -22,22 +22,29 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @Component({
     selector: 'repair-order-form-view',
     templateUrl: './repairOrderFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    PartNumberFindFormComponent,
-    CustomerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipAttributeDirectivesModule
-  ]
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        TipAttachmentBarModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        TipTrimSpaceDirective
+    ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -172,7 +179,6 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 
         this.repairOrderFormViewService.saveUpdateRepairOrder(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -36,7 +36,7 @@ export class FactoryToDispositionRelationCommonController extends BaseComponentC
             let params: FactoryListRequestDTO = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
                 "factoryCode":  factoryData.factoryCode,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.factoryToDispositionRelationService.getFactoryDispCommentsData(params))
                 .then(data => {

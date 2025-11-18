@@ -22,6 +22,7 @@ import { ContractLocationRelDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 interface LocationCodeToSave extends GLocationCodes {
     gcontractLocationRelPk?: number
@@ -35,7 +36,8 @@ interface LocationCodeToSave extends GLocationCodes {
         CommonModule,
         GridComponent,
         FormsModule,
-        LocationFindFormComponent
+        LocationFindFormComponent,
+        DxTextBoxModule
     ]  
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
@@ -130,7 +132,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
@@ -149,7 +150,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.contractToLocationRelationGridData.indexOf(e.selectedRowsData[0]);
@@ -173,7 +173,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -204,7 +203,6 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -248,7 +246,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
             "contract":               this.domain.currentSelectedRecord.contract,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "queryLbu":               this.domain.queryData.usingChildren
         };
         this.contractToLocationRelationLocationCodeService.deleteContractToLocationCode(params).subscribe(data => {
             if (data.message) {
@@ -372,7 +370,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.contractToLocationRelationLocationCodeService.saveContractToLocationCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_LOCATION_CODE") {

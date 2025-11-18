@@ -2,7 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
-import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {
     fracasListService: FracasListService;
     angularDataService: AngularDataService;
@@ -44,7 +43,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
 
     constructor(fracasListService: FracasListService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("fracasList", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 
@@ -110,7 +109,6 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.fracasGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -124,14 +122,12 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
             this.fracasGridDataSource.storeState(e.component, this.domain.setFracasGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

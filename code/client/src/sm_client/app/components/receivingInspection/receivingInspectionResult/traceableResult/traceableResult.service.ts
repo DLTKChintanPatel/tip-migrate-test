@@ -11,7 +11,9 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+})
 export  class TraceableResultService {
     constructor ( public angularDataService: AngularDataService) {}
 
