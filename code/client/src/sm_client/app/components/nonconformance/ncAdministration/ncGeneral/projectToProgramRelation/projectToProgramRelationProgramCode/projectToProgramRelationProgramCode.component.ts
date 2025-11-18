@@ -23,6 +23,7 @@ import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/p
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { ProjectProgramRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 interface ProgramCodeToSave extends GProgramCode {
     gprojectProgramRelPk?: number
@@ -34,8 +35,9 @@ interface ProgramCodeToSave extends GProgramCode {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
         FormsModule,
+        GridComponent,
+        DxTextBoxModule,
         ProgramFindFormComponent
     ]   
 })
@@ -136,7 +138,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -160,7 +161,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -194,7 +194,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -256,7 +255,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
             "project":              this.domain.currentSelectedRecord.project,
             "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.userData.usingChildren,
+            "queryLbu":              this.domain.queryData.usingChildren,
         };
         this.projectToProgramRelationProgramCodeService.deleteProjectToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -290,7 +289,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.projectToProgramRelationProgramCodeService.saveProjectToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {

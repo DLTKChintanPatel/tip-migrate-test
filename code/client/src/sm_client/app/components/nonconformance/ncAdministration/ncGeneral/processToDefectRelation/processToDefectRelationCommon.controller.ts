@@ -1,6 +1,5 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -40,11 +39,10 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                 processData.businessUnit : this.userData.businessUnit,
             "processCode":  processData.processCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params))
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('ProcessDefectData: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     return false;

@@ -7,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 
-import {riPartGroupToCommonRelationState} from "./riPartGroupToCommonRelationState";
+
 import {PartGroupToCommonRelation} from "./riPartGroupToCommonRelation.component";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {GenericCodeMaintenanceQueryModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";

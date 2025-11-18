@@ -10,6 +10,7 @@ import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { RskTypeEscalationService } from './rskTypeEscalation.svc';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-type-notifications-escalation',
@@ -17,8 +18,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
+    ],
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

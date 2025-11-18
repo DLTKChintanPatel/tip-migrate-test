@@ -1,37 +1,25 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ItemMasterDomain} from './itemMaster.domain';
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import {ItemMasterCommonController} from "./itemMasterCommon.controller";
 import {ItemMasterService} from './itemMaster.service';
 import {GetTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/getTcBomRecordsRequestDTO.model";
-import {
-    CreateOrUpdateItemMasterHoldRequestDTO
-} from "src/sm_client/app/common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
-import {
-    dateToFrmtDate,
-    dateToFrmtDateDetailed,
-    dateToFrmtDateDetailedWithoutAmPm,
-    frmtDateToDate
-} from "../../../utils/dateUtils";
+import { CreateOrUpdateItemMasterHoldRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../../utils/dateUtils";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
 import * as lodash from 'lodash';
 import {showModal} from "../../../utils/htmlComponentUtils";
 import {UpdateTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import {
-    TipAttachmentBarComponent,
-    TipAttachmentSettings
-} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
@@ -40,9 +28,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
-import {
-    GPlanningApprovalTypeListRequestDTO
-} from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
 import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -51,6 +37,7 @@ import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 import { Subscription } from 'rxjs';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'item-master',
@@ -64,7 +51,8 @@ import { Subscription } from 'rxjs';
         FormsModule,
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
-        TipAuditTrailComponent
+        TipAuditTrailComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
@@ -72,7 +60,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     domain: ItemMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     updateTcBomGridContainer: string;
     updateTcBomGridGenericName: string;
     gridHelper: GridHelper;
@@ -83,11 +70,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     currentHoldRecord: any;
     itemHoldControlAttachSettings: TipAttachmentSettings;
     reasonForHoldCurrentRecord: string;
-
     dateModified: string;
     dateHeld: string;
     dateReleased: string;
-
     stateInfoService: StateInfoService;
     isSubscribed: boolean = false;
 
@@ -229,7 +214,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.router.navigate([this.convertStateToRoute('app.itemmaster.itemmasterlist')]);
+                    this.navToTab('/app/itemmaster/itemmasterlist');
                 }
             });
         }
@@ -253,7 +238,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     createNewRecord(): void {
         this.domain.recordCreationInProcess = true;
-        this.navToTab('app.itemmaster.itemmasterpartnumber', true);
+        this.navToTab('/app/itemmaster/itemmasterpartnumber', true);
     }
 
     showHoldButton() : boolean {
@@ -297,7 +282,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     saveDataToDb(): void {
-        // TODO: Fix hlog usage - $log.info("saveDataToDb");
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord) && !this.validateSnScreenFields(this.domain.modifiedItemMasterRecord) && this.intervalControlValidation()) {
             TipAttachmentBarComponent.saveAttachmentBars([this.itemHoldAttachment, ...this.domain.allAttachmentBarComponents]).then(() => {
                 this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
@@ -317,7 +301,6 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     "isActivate": false,
                 };
                 this.itemMasterService.createOrUpdateItemMaster(params).subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info("createOrUpdateItemMaster result: ", data);
                     if (data.message) {
                         if (data.message == "ITEM_MASTER_RECORD_NOT_FOUND") {
                             this.showWarningMessage(this.vari[0][data.message]);
@@ -934,7 +917,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.itemmaster.itemmasterquery'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/itemmaster/itemmasterlist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/itemmaster/itemmasterquery'){
             return true;
         }else{
             return false;

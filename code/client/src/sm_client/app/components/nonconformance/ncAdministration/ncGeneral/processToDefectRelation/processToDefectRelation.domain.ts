@@ -5,7 +5,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
@@ -22,8 +22,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     currentSelectedRecord: NcGeneralProcessDataDTO;
     originalGridData: (NcGeneralProcessDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
-    userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
+    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         super();
         this.buIndependent = false;        
         this.menuAccessKey = 'MDfrmProcessToDefect953';
-        this.tabInfoList = this.getDefaultTabInfoList("app.processtodefectrelation", "DEFECT_CODE_REL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/processtodefectrelation", "DEFECT_CODE_REL", "defectcode");
         this.clear();
     }
 
@@ -50,18 +49,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            processCode: null,
-            processDesc: null,
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            processCode: null,
-            processDesc: null,
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -165,40 +153,12 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,
             processCode: null,
             processDesc: null
         };
-        this.userData = {
-            active: true,
-            usingChildren : false,
-            processCode: null,
-            processDesc: null
-        };
-    }
-    
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
-            }
-        ];
     }
 }

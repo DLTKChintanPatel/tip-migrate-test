@@ -6,7 +6,6 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WorkCenterDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_DATA' | 'DELETE_DATA';
-const AP = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
@@ -18,7 +17,6 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
-    userData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     viewOnly: boolean;
     originalGridData: GWorkCenter [];
     gridSettings: {};
@@ -59,14 +57,8 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            workCenter: null,
-            wcDesc: null,
-        };
-        this.userData = {
             usingChildren: false,
             workCenter: null,
             wcDesc: null,

@@ -8,14 +8,18 @@ import { GeneralService } from './general.service';
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
 import { RiParametersService } from '../../riParameters.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ri-parameters-general',
     templateUrl: './general.html',
     standalone: true,
     imports: [
+        FormsModule,
+        TipTrimSpaceModule,
         CommonModule,
-        FormsModule
+        TipAttributeDirectivesModule,
     ]
 })
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {

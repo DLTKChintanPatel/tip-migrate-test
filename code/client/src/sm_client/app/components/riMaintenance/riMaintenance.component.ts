@@ -7,6 +7,7 @@ import { RiMaintenanceDomain } from './riMaintenance.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -35,6 +36,7 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
         CommonModule,
         RouterModule,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
@@ -45,7 +47,8 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
         CustomerFindFormComponent,
-        PartFamilyFindFormComponent
+        PartFamilyFindFormComponent,
+        SourceCreateComponent
     ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
@@ -256,9 +259,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.riMaintenanceService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.router.navigate(['error'], { queryParams: {
+                    this.navigate(['error'], {
                         "data": result.message
-                    } });
+                    });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                 }
@@ -275,9 +278,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: {
+                    this.navigate(['error'], {
                         "data": data.message
-                    } });
+                    });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
@@ -354,7 +357,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.router.navigate([this.convertStateToRoute('app.rimaintenance.rimaintenanceidentification')], { queryParams: params });
+            this.navigate(['/app/rimaintenance/rimaintenanceidentification'], params);
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -370,7 +373,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.router.navigate([this.convertStateToRoute('app.rimaintenance.rimaintenanceidentification')]);
+            this.navigate(['/app/rimaintenance/rimaintenanceidentification']);
         });
     }
 

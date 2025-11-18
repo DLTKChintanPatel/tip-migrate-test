@@ -22,8 +22,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,7 +38,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmFactoryToOperation953';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.factorytooperationrelation", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/factorytooperationrelation", this.customTabSettings);
         this.clear();
     }
 
@@ -72,14 +71,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -182,12 +174,8 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

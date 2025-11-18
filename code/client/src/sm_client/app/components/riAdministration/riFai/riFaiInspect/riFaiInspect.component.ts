@@ -27,6 +27,7 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'ri-fai-inspect',
@@ -35,9 +36,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxHtmlEditorModule,        GridComponent,
+        DxHtmlEditorModule,
+        GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipTrueFalseValueDirective
     ]
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -521,7 +524,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.currentModified = false;
         this.domain.dispatchEvent('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
-            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
