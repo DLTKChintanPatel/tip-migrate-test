@@ -13,14 +13,12 @@ import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 import { RouterModule } from "@angular/router";
 import {Validation} from './validation.component';
-import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
 @NgModule({
     imports: [
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,
