@@ -23,6 +23,7 @@ export class CaTypeListService {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'type',
+            "cssClass":  "uppercase",
             "caption":   lang.CA_TYPE
         },
         {
