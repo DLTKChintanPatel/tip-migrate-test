@@ -15,12 +15,17 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/RiSkipLotTmpl.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'ri-skip-lot-general-list',
 	templateUrl: './riSkipLotGeneralList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiSkipLotGeneralList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riSkipLotGeneralListService: RiSkipLotGeneralListService;
     domain: RiSkipLotGeneralDomain;

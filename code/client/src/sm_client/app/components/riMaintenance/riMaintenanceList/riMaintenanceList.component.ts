@@ -2,6 +2,7 @@
 
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +29,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
     templateUrl: './riMaintenanceList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
+    imports: [CommonModule, QueryBuilderComponent, DxCheckBoxModule, GridComponent],
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -232,7 +233,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.router.navigate([this.convertStateToRoute('app.rimaintenance.rimaintenanceidentification')]);
+                        this.navigate(['/app/rimaintenance/rimaintenanceidentification']);
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

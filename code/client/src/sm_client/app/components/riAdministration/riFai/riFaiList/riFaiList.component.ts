@@ -107,7 +107,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.rifai.rifaiinspect')]);
+                    this.navigate(['/app/rifai/rifaiinspect']);
                 }
             }
         };

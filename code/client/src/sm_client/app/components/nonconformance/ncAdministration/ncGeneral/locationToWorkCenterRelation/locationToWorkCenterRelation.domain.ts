@@ -29,16 +29,12 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
         usingChildren: boolean,
         locateCode: string
     };
-    userData: {
-        usingChildren: boolean,
-        locateCode: string
-    };
     
     constructor() {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmLocationToWorkCenter953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.locationtoworkCenterrelation", "WORK_CENTER_RELATION", "result");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/locationtoworkcenterrelation", "WORK_CENTER_RELATION", "result");
         this.clear();
     }
 
@@ -155,10 +151,6 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            locateCode:    ''
-        };
-        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

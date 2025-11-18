@@ -17,7 +17,6 @@ export type WorkOrderTypeEventTypes =
 @Injectable({
     providedIn: 'root',
 })
-
 export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTypes, any> implements DomainInterface {
     currentRecordIndex: number;
     gridDataResults: (GWorkOrderType) [];
@@ -31,17 +30,13 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
         [key: string]: any;
 
     };
-    userData: {
-        usingChildren: boolean;
-        [key: string]: any;
-
-    };
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
     active: boolean;
     workOrderTypeGridState: any;
     viewOnly: boolean;
+
     constructor () {
         super();
         this.clear();
@@ -75,11 +70,6 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            workOrderType: "",
-            workOrderTypeDesc: ""
-        };
-        this.userData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""

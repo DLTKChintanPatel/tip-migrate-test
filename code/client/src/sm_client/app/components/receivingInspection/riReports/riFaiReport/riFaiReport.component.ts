@@ -22,7 +22,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ri-fai-report',
@@ -30,9 +31,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDateFieldComponent,
+        TipDownloadFileComponent,
+        CapitalizeDirective,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        PartNumberFindFormComponent
     ]})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;

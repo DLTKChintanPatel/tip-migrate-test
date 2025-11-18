@@ -82,7 +82,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
-                    <input id='programCodeFormView8' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                    <input id='programCodeFormView8' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'DATE_REVISED', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:7')" >
                 </div>
             </div>

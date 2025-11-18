@@ -12,19 +12,19 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
 
 export interface ExtendedRiCommCrit extends RiCommCrit {
-operationCode?: any;
-partRevision?: any;
-partNumber?: any;
-rework?: string;
-forceCompReplacementCount?: number;
-requireRevision?: string;
-prvntIfPriorCritIncmp?: string;
-periodType?: string;
-dateExpires?: string | Date;
-isVisibleAttachmentRevised?: string;
-isDmAttachmentRevised?: string;
-isInstAttachmentRevised?: string;
-isActiveRecord?: boolean;
+    operationCode?: any;
+    partRevision?: any;
+    partNumber?: any;
+    rework?: string;
+    forceCompReplacementCount?: number;
+    requireRevision?: string;
+    prvntIfPriorCritIncmp?: string;
+    periodType?: string;
+    dateExpires?: string | Date;
+    isVisibleAttachmentRevised?: string;
+    isDmAttachmentRevised?: string;
+    isInstAttachmentRevised?: string;
+    isActiveRecord?: boolean;
 }
 
 export interface CustomElementDTOExt extends CustomElementDTO {

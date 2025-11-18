@@ -23,6 +23,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
@@ -31,8 +32,11 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
     imports: [
         CommonModule,
         FormsModule,
+        TipQaUiComponent,
         TipAttachmentBarComponent,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipInfoDrilldownComponent,
+        RITraceability
     ]
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

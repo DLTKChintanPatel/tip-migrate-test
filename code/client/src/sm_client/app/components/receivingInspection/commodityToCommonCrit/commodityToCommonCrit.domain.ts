@@ -22,8 +22,7 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     currentSelectedRecord:  GCommCode;
     originalGridData: ( GCommCode) [];
     newRecord: boolean;
-    queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData
-    userData: RiCommodityQuery;
+    queryData: RiCommodityQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,28 +43,28 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.ricommoditytocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/ricommoditytocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.ricommoditytocommonrelation.ricommodityquery",
+                "url":      "/app/ricommoditytocommonrelation/ricommodityquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.ricommoditytocommonrelation.ricommoditycodelist",
+                "url":      "/app/ricommoditytocommonrelation/ricommoditycodelist",
                 "title":    "COMMODITY_CODE_LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.ricommoditytocommonrelation.ricommoditytocommoncrit",
+                "url":      "/app/ricommoditytocommonrelation/ricommoditytocommoncrit",
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
@@ -186,12 +185,6 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            commodityCode: null,
-            description: null
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             commodityCode: null,
