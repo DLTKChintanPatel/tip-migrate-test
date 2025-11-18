@@ -8,6 +8,7 @@ import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from '../rskTypeCommon.controller';
 import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionReassignment.svc";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-type-void-revision-reassignment',
@@ -15,8 +16,9 @@ import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionRea
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     

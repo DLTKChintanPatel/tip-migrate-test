@@ -2290,7 +2290,7 @@ export const routes: Routes = [
       },
       {
         path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
+        loadChildren: () => import('./components/riskManagement/riskManagement.route').then(m => m.RiskManagementRoute)
       },
       {
         path: 'serialassign',
@@ -2710,10 +2710,6 @@ export const routes: Routes = [
       {
         path: 'rimaintenance',
         loadChildren: () => import('./components/riMaintenance/riMaintenance.route').then(m => m.riMaintenanceRoute)
-      },
-      {
-        path: 'riskmanagement',
-        loadComponent: () => import('./components/riskManagement/riskManagement.component').then(m => m.RiskManagementComponent)
       },
       {
         path: 'serialassign',
@@ -3868,6 +3864,25 @@ export const routes: Routes = [
       {
         path: 'rskescalation',
         loadChildren: () => import('./components/riskManagement/rskAdministration/rskGeneral/rskEscalation/rskEscalation.route').then(m => m.RskEscalationRoute)
+      },
+      // RSK Type routes
+      {
+        path: 'rsktype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.route').then(m => m.RskTypeRoute)
+      },
+      // RSK Process Report Type routes
+      {
+        path: 'rskprocessreporttype',
+        loadChildren: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.route').then(m => m.RskProcessReportTypeRoute)
+      },
+      // RSK Notification Template route
+      {
+        path: 'rsknotificationtemplate',
+        loadComponent: () => import('./components/riskManagement/rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.component').then(m => m.RskNotificationTemplateComponent)
+      },
+      {
+        path: 'rskreports',
+        loadChildren: () => import('./components/riskManagement/rskReports/rskReports.route').then(m => m.RskReportsRoute)
       },
       {
         path: 'rskvoid',
