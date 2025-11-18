@@ -12,17 +12,19 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector:    'factory-to-disposition-relation-query',
 	templateUrl: './factoryToDispositionRelationQuery.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         FactoryFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ]    
+    ]
 })
 
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {
@@ -48,9 +50,9 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     queryFactory() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
-            "factoryDesc":  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "factoryCode":  this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode.toUpperCase() : "",
+            "factoryDesc":  this.domain.queryData.factoryDesc ? this.domain.queryData.factoryDesc : "",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.factoryToDispositionRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
@@ -72,6 +74,6 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     }
 
     findFormOkClicked(selectedRows: FactoryFindFormEvent) {
-        this.domain.userData.factoryCode = selectedRows[0].factoryCode;
+        this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
     }
 }// Missing CommonModule export

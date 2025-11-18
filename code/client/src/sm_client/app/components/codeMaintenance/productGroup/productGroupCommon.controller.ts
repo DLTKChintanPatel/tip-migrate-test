@@ -1,14 +1,11 @@
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { ProductGroupDomain } from './productGroup.domain'
 
 export class ProductGroupCommonController extends BaseComponentController {
-
     domain: ProductGroupDomain;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService, router: Router) {
@@ -60,18 +57,14 @@ export class ProductGroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/productgroup/productgrouplist'], { queryParams: {
-            "reload": 'app.codemaintenance.productgroup.productgrouplist'
-        } });
+        this.navigate(['/app/codemaintenance/productgroup/productgrouplist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/productgroup/productgroupquery'], { queryParams: {
-            "reload": 'app.codemaintenance.productgroup.productgroupquery'
-        } });
+        this.navigate(['/app/codemaintenance/productgroup/productgroupquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/productgroup/productgroupformview'], { queryParams: { "reload": 'app.codemaintenance.action.actionformview' } });
+        this.navigate(['/app/codemaintenance/productgroup/productgroupformview']);
     }
 }

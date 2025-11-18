@@ -2,7 +2,7 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
@@ -12,6 +12,8 @@ import * as lodash from 'lodash';
 import {WorkOrderTypeFormViewService} from "./workOrderTypeFormView.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'work-order-type-form-view',
@@ -19,10 +21,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeFormViewService: WorkOrderTypeFormViewService;
     angularDataService: AngularDataService;
@@ -31,8 +34,9 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
     navigationService: NavigationService;
     vari: any[];
     record: any;
+
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("workOrderTypeFormView", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router)
 
         this.workOrderTypeFormViewService = workOrderTypeFormViewService;

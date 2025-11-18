@@ -1,6 +1,6 @@
 'use strict';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
@@ -9,10 +9,12 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 @Component({
 	selector: 'product-group-form-view',
@@ -20,12 +22,13 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxCheckBoxModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
-
     productGroupFormViewService: ProductGroupFormViewService;
     domain: ProductGroupDomain;
     record: ChProductGroup;
@@ -44,7 +47,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             this.record = lodash.cloneDeep(this.getNewProductGroupRecord());
             this.isViewOnly();
         }
-
     }
 
     ngOnInit(): void {
@@ -78,7 +80,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             this.record = lodash.clone(this.domain.currentSelectedRecord);
             this.isViewOnly();
         });
-
     }
 
     ngOnDestroy(): void {
@@ -113,7 +114,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
         this.productGroupFormViewService.saveUpdateProductGroup( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);

@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -32,12 +31,12 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
+        DxHtmlEditorModule,
+        GridComponent
     ]
 })
-
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
     partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
     angularDataService: AngularDataService;
@@ -184,7 +183,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.partGroupClauseCodeRelationDataGrid.getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -235,7 +233,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
                 e.editorOptions.maxLength = 20;
                 $(e.editorElement).addClass("uppercase");
@@ -253,9 +250,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             }
         };
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
-            let index = this.partGroupClauseCodeRelationListData.indexOf(e.data);
-            console.log(`domain.recordEdited: ${JSON.stringify(this.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey)}`);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) || this.selectedRelationKey.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
@@ -269,11 +263,9 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             this.clauseCode = e.newData.clauseCode;
         };
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowKeys.length > 0) {
                 if (!this.domain.recordEdited) {
                     this.selectedRelationKey = e.selectedRowKeys[0];
@@ -449,10 +441,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             let dataGrid = this.partGroupClauseCodeRelationDataGrid.getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             if (selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
-                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach( rowKeys, ( row, key ) => {
-                    // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                     let rIndex = GridHelper.gridGetRowIndexByKey( dataGrid, row );
                     dataGrid.deleteRow(rIndex);
                 } );
@@ -566,4 +556,4 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         }
         return true;
     }
-}// Missing CommonModule export
+}

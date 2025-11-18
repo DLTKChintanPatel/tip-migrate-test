@@ -17,6 +17,7 @@ import Globalize from "jquery/globalize";
 import * as lodash from 'lodash';
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 import { Observable } from "rxjs";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'chart-wizard',
@@ -25,7 +26,8 @@ import { Observable } from "rxjs";
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -203,7 +205,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadChartWizardGrid Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data[0].message } });
+                    this.navigate(['error'], { "data": data[0].message });
                 } else {
                     this.chartWizardGridData = data;
                   
@@ -320,7 +322,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+        this.navigate(['/app/dashboard'], {});
     }
 
 }

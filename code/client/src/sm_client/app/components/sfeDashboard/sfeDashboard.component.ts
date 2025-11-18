@@ -26,7 +26,6 @@ import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/fi
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'sfe-dashboard',
@@ -35,7 +34,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        SkillPersonnelFindFormComponent,
+        TipInfoDrilldownComponent,
+        LoginIdFindFormComponent
     ]
 })
 
@@ -704,7 +706,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let params: any = {
             "queryType":           "NC",
             "isEnabledDoneButton": true,
-            "stateToReturn":       'app.dashboard'
+            "stateToReturn":       '/app/dashboard'
         };
         let cond = {
             "relation": "AND",
@@ -727,7 +729,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.router.navigate([this.convertStateToRoute(navigateToState)], { queryParams: { "data": { "params": params } } });
+            this.navigate([navigateToState], { "data": { "params": params } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

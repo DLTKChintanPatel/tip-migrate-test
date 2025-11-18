@@ -13,6 +13,8 @@ import { ReassigneeFindFormComponent} from 'src/sm_client/app/components/common/
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { RiParametersService } from '../riParameters.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-parameters-criteria',
@@ -20,7 +22,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceDirective,
+        TipTrueFalseValueDirective,
+        ReassigneeFindFormComponent
     ]
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {

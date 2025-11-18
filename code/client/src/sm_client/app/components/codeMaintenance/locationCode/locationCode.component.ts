@@ -1,9 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {LocationCodeService} from './locationCode.service';
 import {LocationCodeDomain} from './locationCode.domain';
@@ -24,7 +22,7 @@ import { Router } from '@angular/router';
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;
     angularDataService: AngularDataService;
@@ -87,7 +85,6 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
 
         this.locationCodeService.saveUpdateLocationCode( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

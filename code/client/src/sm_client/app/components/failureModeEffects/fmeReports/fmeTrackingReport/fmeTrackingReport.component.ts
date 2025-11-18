@@ -36,6 +36,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 @Component({
 	selector: 'fme-tracking-report',
@@ -45,7 +46,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipTrimSpaceDirective,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        PoNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        ModelNumberFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProductGroupFindFormComponent,
+        ReassigneeFindFormComponent
     ]
 })
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{

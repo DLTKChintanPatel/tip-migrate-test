@@ -14,11 +14,16 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import BaseComponentController from '../../baseComponent.controller';
 import { NcVoidDTO } from 'src/sm_client/app/common/dataservice/dto/ncVoidDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-void-list',
 	templateUrl: './ncVoidList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceListComponent
+  ],
     
   })
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

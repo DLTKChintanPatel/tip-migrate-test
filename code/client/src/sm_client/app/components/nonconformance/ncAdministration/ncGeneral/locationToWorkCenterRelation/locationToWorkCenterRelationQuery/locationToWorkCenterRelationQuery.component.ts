@@ -2,7 +2,8 @@ import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
+import { Router } from '@angular/router';
+import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component';
 import { LocationToWorkCenterRelationQueryService } from './locationToWorkCenterRelationQuery.service';
@@ -12,6 +13,9 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
     selector: 'location-to-work-center-relation-query',
     templateUrl: './locationToWorkCenterRelationQuery.html',
@@ -19,11 +23,12 @@ import { CommonModule } from '@angular/common';
     imports: [
         FormsModule,
         CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryComponent,
         LocationFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],
-    
+    ]
 })
 export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy {
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -49,12 +54,11 @@ export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCe
     queryData(): void {
         let params: LocationCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.domain.userData.locateCode ? this.domain.userData.locateCode.toUpperCase() : "",
+            "locateCode":   this.domain.queryData.locateCode ? this.domain.queryData.locateCode.toUpperCase() : "",
             "rStatus":      "A",
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.locationToWorkCenterRelationQueryService.listLocationCodes(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('listLocationCodes: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -75,7 +79,7 @@ export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCe
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent): void {
         if (lodash.size(selectedRows)) {
-            this.domain.userData.locateCode = selectedRows[0].locateCode;
+            this.domain.queryData.locateCode = selectedRows[0].locateCode;
         }
     }
-}// Missing CommonModule export
+}

@@ -41,7 +41,7 @@
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                        <input id='partGroupFormView4' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                        <input id='partGroupFormView4' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '53b110505719b2a4dc628c66a517be9663e2210d48d1a618fc789aea1a9f5631:4')" >
                     </div>
                 </div>

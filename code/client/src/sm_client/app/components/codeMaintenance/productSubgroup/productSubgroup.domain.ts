@@ -25,11 +25,6 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         productSubgroup: string,
         productSubgroupDesc: string
     };
-    userData: {
-        usingChildren: boolean,
-        productSubgroup: string,
-        productSubgroupDesc: string
-    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -41,6 +36,7 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -74,11 +70,6 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren: false,
-            productSubgroup: "",
-            productSubgroupDesc: ""
-        };
-        this.userData = {
             usingChildren: false,
             productSubgroup: "",
             productSubgroupDesc: ""

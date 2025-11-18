@@ -76,7 +76,12 @@ let inputElem = null;
         GridComponent,
         FormsModule,
         MemoTextFindFormComponent,
-        TipSkillLevelOverrideComponent
+        TipSkillLevelOverrideComponent,
+        CommonCriteriaFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipSkillValidationComponent,
+        AssetNumberFindFormComponent,
+        TipCritRecMeasurementPopUpComponent
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

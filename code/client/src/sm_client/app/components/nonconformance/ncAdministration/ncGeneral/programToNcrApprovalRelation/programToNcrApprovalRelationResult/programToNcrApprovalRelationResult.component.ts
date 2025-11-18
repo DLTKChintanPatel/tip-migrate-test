@@ -25,7 +25,6 @@ import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/pro
 import { NcProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/ncProgramToLogin.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
@@ -36,7 +35,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
     GridComponent,
@@ -135,7 +133,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
@@ -189,7 +187,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramNcrApprovalRelDeleteRequestDTO = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
             "programCode":        this.domain.currentSelectedRecord.programCode,
-            "queryLbu":           this.domain.userData.usingChildren,
+            "queryLbu":           this.domain.queryData.usingChildren,
             "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
 
         };
@@ -425,7 +423,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.programToNcrApprovalRelationResultService.saveProgramToNcrApprovalCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
@@ -495,7 +493,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
             "programCode":  programData.programCode,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {

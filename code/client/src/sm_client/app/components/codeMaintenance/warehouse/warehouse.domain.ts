@@ -9,12 +9,9 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "RECORD_CREATED" | "RECORD_SAVED" | "CANCEL_CHANGES";
 
-const AP = new WeakMap();
-
 @Injectable({
     providedIn: 'root',
 })
-
 export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
@@ -26,7 +23,6 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     includeChild: boolean;
     active: boolean;
     queryData: QueryDataType;
-    userData: QueryDataType;
     originalGridData: GWarehouse[];
     currentWarehouseGridResults: GWarehouse[];
     currentRecordIndex: number;
@@ -48,7 +44,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.warehouse', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/codemaintenance/warehouse', this.customTabSettings);
     }
 
     getTabSettings() {
@@ -141,8 +137,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
         this.saveDataDisable = true;
     }
 
-    clear () {  
-        AP.set(this, {});
+    clear () {
         this.active = true;
         this.includeChild = false;
         this.queryData = { active: true, usingChildren: false };

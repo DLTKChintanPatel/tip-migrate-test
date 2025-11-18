@@ -1,13 +1,11 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component,  OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import {CriteriaStatusService} from './criteriaStatus.service';
@@ -23,7 +21,8 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/co
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
     angularDataService: AngularDataService;
@@ -46,7 +45,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.criteriastatus")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/criteriastatus")) {
             this.domain.clear();
         }
     }

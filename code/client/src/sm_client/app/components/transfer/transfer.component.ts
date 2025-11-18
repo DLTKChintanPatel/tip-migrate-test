@@ -400,7 +400,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
-                            this.router.navigate(['/app/receiving-inspection/identification'], { queryParams: paramsToRI, skipLocationChange: false });
+                            this.router.navigate(['/app/receivinginspection/receivinginspectionidentification'], { queryParams: paramsToRI, skipLocationChange: false });
                             return;
                         }
                     }

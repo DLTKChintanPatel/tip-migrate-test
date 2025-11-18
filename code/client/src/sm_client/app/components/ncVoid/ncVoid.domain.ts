@@ -22,7 +22,6 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     currentSelectedRecord: NcVoidDTO;
     originalGridData: (NcVoidDTO) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
     queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -38,7 +37,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
         this.buIndependent = true;
         this.menuAccessKey = 'NCfrmNcVoid199';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.ncvoid", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/ncvoid", this.customTabSettings);
         this.clear();
     }
 
@@ -55,8 +54,8 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
                 "title":    "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      "formview",
                 "title":    "VOID_NONCONFORMANCE"
             }
         ]
@@ -71,10 +70,6 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     }
 
     clear () {
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
         this.queryData = {
             active: true,
             usingChildren: false
@@ -182,10 +177,6 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.userData = {
-            active: true,
-            usingChildren : false,
-        };
         this.queryData = {
             active: true,
             usingChildren : false,

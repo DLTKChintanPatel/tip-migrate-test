@@ -746,8 +746,8 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 "templateName":            this.record.templateName,
                 "templateDesc":            this.record.templateDesc,
                 "businessUnit":            this.userData.businessUnit,
-                "LastQueriedTemplateName": this.domain.userData.templateName,
-                "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
+                "LastQueriedTemplateName": this.domain.queryData.templateName,
+                "LastQueriedTemplateDesc": this.domain.queryData.templateDesc,
             };
             this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params)
                 .subscribe(data => {

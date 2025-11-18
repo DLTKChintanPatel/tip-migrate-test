@@ -23,7 +23,6 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
     originalGridData: (RiPriorityWithNamesDTO) [];
     newRecord: boolean;
     queryData:  QueryType;
-    userData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRiPriorityPart23';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riprioritybypartnumber");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/riprioritybypartnumber");
         this.clear();
     }
 
@@ -51,7 +50,6 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
 
     clear () {
         this.queryData = {};
-        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -159,7 +157,6 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
 
     clearQueryData(){
         this.queryData = {};
-        this.userData = {};
     }
 
 }

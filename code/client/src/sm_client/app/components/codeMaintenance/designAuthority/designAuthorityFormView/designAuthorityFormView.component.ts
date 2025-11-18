@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,12 +10,13 @@ import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import * as lodash from 'lodash';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'design-authority-form-view',
@@ -23,7 +24,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
@@ -106,7 +109,6 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
         this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -157,4 +159,4 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         }
         return true;
     }
-}// Missing CommonModule export
+}

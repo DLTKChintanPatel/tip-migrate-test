@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,11 +7,9 @@ import { ProductGroupCommonController } from './productGroupCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { ProductGroupService } from './productGroup.service'
-import  { ProductGroupDomain } from './productGroup.domain'
-import * as lodash from 'lodash';
+import  { ProductGroupDomain } from './productGroup.domain';
 
 @Component({
 	selector: 'product-group',
@@ -24,7 +22,6 @@ import * as lodash from 'lodash';
     ]
 })
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
-    
     domain: ProductGroupDomain;
     angularDataService: AngularDataService;
     vari: any[];
@@ -48,7 +45,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-
     }
 
     ngOnInit(): void {
@@ -104,7 +100,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
         this.productGroupService.deleteOrReactivateProductGroup( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -132,7 +127,6 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
 
                     this.productGroupService.deleteOrReactivateProductGroup( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU

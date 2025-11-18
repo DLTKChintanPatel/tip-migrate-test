@@ -37,7 +37,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcEscalation199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ncescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/ncescalation", "RESULT");
         this.clear();
     }
 

@@ -13,6 +13,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DefaultDashboardNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/defaultDashboardNotificationTemplateDTO.model";
@@ -29,6 +30,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { QuerySetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'data-manager',
@@ -36,8 +38,11 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipQaUiComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
@@ -444,7 +449,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataSources Received: ', data);
                 if (data && data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.dataSourcesData = data && data.queryTypes ? data.queryTypes : [];
                 }
@@ -611,7 +616,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataManagerGrid Received: ', data);
                 if (data && data[0].message) { // to do
-                    this.router.navigate(['error'], { queryParams: { "data": data[0].message } });
+                    this.navigate(['error'], { "data": data[0].message });
                 } else {
                     this.dataManagerGridData = data;
                     // this.gridData = data.data;
@@ -1474,7 +1479,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard() {
-        this.router.navigate([this.convertStateToRoute('app.dashboard')]);
+        this.navigate(['/app/dashboard'], {});
     }
 
     testDefinedQuery() {

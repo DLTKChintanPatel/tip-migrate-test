@@ -7,7 +7,6 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
-
 @Component({
     selector: 'fme-type-notifications',
     templateUrl: './fmeTypeNotifications.html' ,
@@ -15,8 +14,7 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
-    ]
+        FormsModule]
 })
 export class FmeTypeNotificationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

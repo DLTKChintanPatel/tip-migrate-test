@@ -1,7 +1,7 @@
 'use strict';
 
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +27,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     partCriticalityCodeListService: PartCriticalityCodeListService;
     angularDataService: AngularDataService;
@@ -121,7 +120,6 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.partCriticalityGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -138,10 +136,10 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]);
+                    this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
-                    this.setAccess(); 
+                    this.setAccess();
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                     this.changeSelectedRow();
                 }

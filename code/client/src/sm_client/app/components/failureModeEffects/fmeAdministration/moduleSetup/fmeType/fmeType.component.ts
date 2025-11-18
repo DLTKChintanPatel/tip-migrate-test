@@ -39,7 +39,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.fmetype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/fmetype")) {
             this.domain.clear();
         }
         this.setScreenReadOnly();
@@ -94,7 +94,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.router.navigate([this.convertStateToRoute('app.fmetype.fmetypeactivation')]);
+        this.navigate(['/app/fmetype/fmetypeactivation']);
     }
 
     openDeleteConfirmModal() {
