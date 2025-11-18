@@ -420,8 +420,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
         if ( selectedRows.length > 0 ) {
             let caType = selectedRows[0];
-            this.domain.clearDomainData();
-            this.domain.setCaData( {} );
 
             let params = {
                 "casn":         0,
@@ -434,7 +432,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.getCaData( params )
                 .then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
-                        this.domain.setCaData( data );
+                        this.domain.clearDomainData();
+                        this.domain.setCaData( {} );
                         newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
                         this.domain.setCaRecord( newCaRecord );
                         this.domain.setIsCaCreating( true );
