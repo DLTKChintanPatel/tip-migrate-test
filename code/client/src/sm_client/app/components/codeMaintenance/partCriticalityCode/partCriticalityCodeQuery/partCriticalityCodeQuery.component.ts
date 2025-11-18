@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +14,8 @@ import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'part-criticality-code-query',
@@ -22,10 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
     angularDataService: AngularDataService;
@@ -33,6 +36,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         
@@ -89,7 +93,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]);
+                    this.navigate(['/app/codemaintenance/partcriticalitycode/partcriticalitycodelist']);
                 }
             });
     }

@@ -103,7 +103,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -742,9 +742,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         this.receivingInspectionService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.router.navigate(['error'], { queryParams: {
-                        "data": result.message
-                    } });
+                    this.navigate(['error'], { "data": result.message });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                     this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
@@ -762,9 +760,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: {
-                        "data": this.getVariMessage(data.message)
-                    }});
+                    this.navigate(['error'], { "data": this.getVariMessage(data.message) });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');

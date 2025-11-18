@@ -22,8 +22,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
-    userData: RiClauseCodeToCommCritQueryData;
+    queryData: RiClauseCodeToCommCritQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,28 +43,28 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.riclausetocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/riclausetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.riclausetocommonrelation.riclausetocritclausequery",
+                "url":      "/app/riclausetocommonrelation/riclausetocritclausequery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.riclausetocommonrelation.riclauseidlist",
+                "url":      "/app/riclausetocommonrelation/riclauseidlist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.riclausetocommonrelation.riclausetocommoncrit",
+                "url":      "/app/riclausetocommonrelation/riclausetocommoncrit",
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
@@ -186,12 +185,6 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            clauseCode: null,
-            clauseDesc: null
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             clauseCode: null,

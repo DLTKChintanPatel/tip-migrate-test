@@ -1,6 +1,6 @@
 'use strict';
 import {FracasCommonController} from "../fracasCommon.controller";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,8 @@ import {FracasFormViewService} from "./fracasFormView.service";
 import {FracasDomain} from "../fracas.domain";
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'fracas-form-view',
@@ -18,10 +20,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {
     fracasFormViewService: FracasFormViewService;
     angularDataService: AngularDataService;
@@ -33,7 +36,7 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("fracasFormView", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasFormViewService = fracasFormViewService;
         this.domain = fracasDomain;
 

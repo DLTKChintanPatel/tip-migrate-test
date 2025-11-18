@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,6 +11,8 @@ import { MachineCodeFormViewService } from './machineCodeFormView.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'machine-code-form-view',
@@ -18,10 +20,11 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
-
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeFormViewService: MachineCodeFormViewService;
     angularDataService: AngularDataService;
@@ -30,6 +33,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     navigationService: NavigationService;
     record: any = {};
     vari: any[];
+
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

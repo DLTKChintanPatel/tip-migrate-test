@@ -26,7 +26,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         CommonModule,
         GridComponent,
         FormsModule
-    ],  })
+    ]
+})
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;
     gridListContainer: string;
@@ -42,8 +43,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService,
-        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
+    constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService, defectCodeDomain: DefectCodeDomain, 
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("defectCodeList", angularDataService, navigationService, defectCodeDomain, tipSharedService, router);
         
@@ -123,7 +123,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.defectCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -141,7 +140,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         gridConfig.toolbar = this.defectCodeGridHelper.getToolBarConfig(gridConfig.columns);
         
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);

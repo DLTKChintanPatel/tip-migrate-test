@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,6 +11,8 @@ import { CorrectiveActionCodeQueryService } from './correctiveActionCodeQuery.se
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'corrective-action-code-query',
@@ -19,7 +21,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
     ]
 })
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
@@ -42,9 +46,6 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -52,8 +53,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false,
             correctCode: null,
             correctLongDesc: null,
@@ -66,22 +66,20 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "correctCode":     this.domain.userData.correctCode,
-            "correctLongDesc": this.domain.userData.correctLongDesc,
-            "ncTrace":         prepareCheckboxParams(this.domain.userData, "ncTrace"),
-            "caTrace":         prepareCheckboxParams(this.domain.userData, "caTrace"),
-            "chTrace":         prepareCheckboxParams(this.domain.userData, "chTrace"),
-            "appliesToFracas": prepareCheckboxParams(this.domain.userData, "appliesToFracas"),
+            "correctCode":     this.domain.queryData.correctCode,
+            "correctLongDesc": this.domain.queryData.correctLongDesc,
+            "ncTrace":         prepareCheckboxParams(this.domain.queryData, "ncTrace"),
+            "caTrace":         prepareCheckboxParams(this.domain.queryData, "caTrace"),
+            "chTrace":         prepareCheckboxParams(this.domain.queryData, "chTrace"),
+            "appliesToFracas": prepareCheckboxParams(this.domain.queryData, "appliesToFracas"),
             "appliesToSpr":    null,
             "rStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "queryLbu":        this.domain.queryData.usingChildren
         };
         this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise()
             .then( data => {
-                // TODO: Fix hlog usage - $log.info( 'getCorrectiveActionCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -97,4 +95,4 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-}// Missing CommonModule export
+}

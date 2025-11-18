@@ -1,7 +1,7 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;
     angularDataService: AngularDataService;
@@ -29,6 +30,7 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
+
     constructor(findingCodeService: FindingCodeService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -40,9 +42,11 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
         this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);

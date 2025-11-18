@@ -19,6 +19,7 @@ import {RowDraggingReorderEvent} from "devextreme/ui/data_grid";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'ri-part-group-to-common-crit',
@@ -28,7 +29,9 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         GridComponent,
         FormsModule,
-        CommonCriteriaFindFormComponent
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent,
+        DxTextBoxModule
     ]
 })
 

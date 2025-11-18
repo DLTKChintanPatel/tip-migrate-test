@@ -22,7 +22,6 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     originalGridData: (GLocationCodes) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmLocation953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.locationcode", "LOCATION_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/locationcode", "LOCATION_CODE");
         this.tabInfoList.push(this.getAdditionalTabInfo());
         this.clear();
     }
@@ -43,7 +42,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     getAdditionalTabInfo() {
          return {
             "name":   "LocationToBinLocation",
-            "url":    "app.codemaintenance.locationcode.locationcodebinlocation",
+            "url":    "/app/codemaintenance/locationcode/locationcodebinlocation",
             "title":  "LOCATION_TO_BIN_LOCATION"
         }
     }
@@ -57,14 +56,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -182,12 +174,8 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

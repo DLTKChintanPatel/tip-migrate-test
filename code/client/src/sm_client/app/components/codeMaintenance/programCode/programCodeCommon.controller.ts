@@ -1,10 +1,8 @@
-import { Router } from '@angular/router';
 'use strict';
 
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -15,7 +13,6 @@ export class ProgramCodeCommonController extends BaseComponentController {
     domain: ProgramCodeDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {
         super(name, angularDataService, navigationService, programCodeDomain, tipSharedService, router);
-        // Removed UI-Router reference - replaced with NavigationService
         this.domain = programCodeDomain;
     }
 
@@ -25,15 +22,15 @@ export class ProgramCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/programcode/programcodelist']);
+        this.navigate(['/app/codemaintenance/programcode/programcodelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/programcode/programcodequery']);
+        this.navigate(['/app/codemaintenance/programcode/programcodequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/programcode/programcodeformview']);
+        this.navigate(['/app/codemaintenance/programcode/programcodeformview']);
     }
 
 }

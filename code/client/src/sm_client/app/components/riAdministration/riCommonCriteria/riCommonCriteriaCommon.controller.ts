@@ -250,7 +250,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                         if (this.domain.criteriaGridData.length == 0) {
                             this.domain.selectedListRow = null;
                             this.domain.originalRecord = null;
-                            this.router.navigate(['/app/ricommoncriteria/ricommoncriteriaquery']);
+                            this.navigate(['/app/ricommoncriteria/ricommoncriteriaquery']);
                         }
 
                         this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
@@ -356,6 +356,6 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     navigateToListTab(): void {
-        this.router.navigate(['/app/ricommoncriteria/ricommoncriterialist']);
+        this.navigate(['/app/ricommoncriteria/ricommoncriterialist']);
     }
 }

@@ -19,6 +19,10 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'ri-traceable-element-select-modal',
@@ -27,7 +31,12 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        RISerialNumber
     ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

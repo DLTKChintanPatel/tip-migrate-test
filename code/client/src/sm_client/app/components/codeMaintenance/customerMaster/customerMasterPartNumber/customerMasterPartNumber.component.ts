@@ -7,7 +7,7 @@ import {CustomerMasterCommonController} from "../customerMasterCommon.controller
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.service";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-import lodash, {isEqual} from 'lodash';
+import lodash from 'lodash';
 import {hideModal, showModal} from "../../../../utils/htmlComponentUtils";
 import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import {CustomerMasterSavePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
@@ -24,6 +24,8 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ItemMasterDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-part-number-relation',
@@ -31,8 +33,12 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        PartNumberFindFormComponent,
+        PartFamilyFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ]
 })
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -51,7 +57,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     currentScreenViewOnly: boolean;
     cancelling: boolean;
     relationNewRecord: boolean;
-
     gridListContainer: string;
     gridListGenericName: string;
     gridHelper: GridHelper;
@@ -69,6 +74,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     @ViewChild('custPartSerialForm', { static: false }) custPartInfoElement: ElementRef;
+
     constructor(customerMasterPartNumberService: CustomerMasterPartNumberService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("customerMasterPartNumber", customerMasterDomain, tipSharedService, router);
         this.customerMasterPartNumberService = customerMasterPartNumberService;
@@ -218,7 +224,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     checkPartFamily() : void {
-        // TODO: Fix hlog usage - $log.info("curFamily: ", this.curFamily);
         if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params : ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -226,7 +231,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             };
             let promise = this.getPart(params);
             promise.subscribe( data => {
-                // TODO: Fix hlog usage - $log.info("checkPartFamily: ", data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
@@ -272,7 +276,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             "partNumberRel": this.dispData
         };
         this.customerMasterPartNumberService.saveUpdateCustomerPartRel(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info("saveUpdateCustomerPartRel result: ", data);
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -330,7 +333,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
 	}
 
     custPartSerialClickSave(): void {
-        // TODO: Fix hlog usage - $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
             let message = this.vari[0].PART_NUMBER_REQUIRED;
@@ -383,7 +385,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 // not part family, do other validations
                 if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && this.curPart.allowSnSpecialChars != 'T' ) {
                     // check against forbidden characters
-                    // TODO: Fix hlog usage - $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
                     let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
                     if ( regExp.test( this.dispData.patternNumber ) ) {
                         let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
@@ -545,7 +546,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let lastSelectedRow = this.selectedPartNumber;
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
@@ -555,11 +555,9 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.dispCustPartInfo(e.data);
@@ -638,7 +636,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     partNumberFindFormGridClickOK(rows) {
-        // TODO: Fix hlog usage - $log.info("partNumberFindFormGridClickOK: ", rows);
         this.curPart = rows[0];
         this.setCurrentPartNumber();
     }
