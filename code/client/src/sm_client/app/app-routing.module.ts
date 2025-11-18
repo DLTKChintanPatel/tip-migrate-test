@@ -2510,38 +2510,6 @@ export const routes: Routes = [
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
       },
       {
-        path: 'imsetup',
-        loadChildren: () => import('./components/temperatureControlledMaterial/imSetup/imSetup.route').then(m => m.ImSetupRoute)
-      },
-      {
-        path: 'inventorymaster',
-        loadChildren: () => import('./components/temperatureControlledMaterial/inventoryMaster/inventoryMaster.route').then(m => m.InventoryMasterRoute)
-      },
-      {
-        path: 'materialallocation',
-        loadChildren: () => import('./components/temperatureControlledMaterial/imProcess/imProcess.route').then(m => m.ImProcessRoute)
-      },
-      {
-        path: 'tcmhostinventory',
-        loadChildren: () => import('./components/temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.route').then(m => m.TcmHostInventoryRoute)
-      },
-      {
-        path: 'tcmworkorderrelation',
-        loadChildren: () => import('./components/temperatureControlledMaterial/tcmWorkOrderRelation/tcmWorkOrderRelation.route').then(m => m.TcmWorkOrderRelationRoute)
-      },
-      {
-        path: 'viewallocations',
-        loadChildren: () => import('./components/temperatureControlledMaterial/viewAllocations/viewAllocations.route').then(m => m.ViewAllocationsRoute)
-      },
-      {
-        path: 'viewtransactions',
-        loadChildren: () => import('./components/temperatureControlledMaterial/viewTransactions/viewTransactions.route').then(m => m.ViewTransactionsRoute)
-      },
-      {
-        path: 'tcmnotificationtemplate',
-        loadComponent: () => import('./components/temperatureControlledMaterial/tcmNotificationTemplate/tcmNotificationTemplate.component').then(m => m.TcmNotificationTemplate)
-      },
-      {
         path: 'transfer',
         loadComponent: () => import('./components/transfer/transfer.component').then(m => m.TransferComponent)
       },
