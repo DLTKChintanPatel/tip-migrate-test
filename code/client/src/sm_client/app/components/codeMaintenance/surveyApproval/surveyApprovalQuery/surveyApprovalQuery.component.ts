@@ -2,27 +2,30 @@
 import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { SurveyApprovalQueryService } from './surveyApprovalQuery.service';
 import {SurveyApprovalDomain} from '../surveyApproval.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'survey-approval-query',
 	templateUrl: './surveyApprovalQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
+        CommonModule,
+        FormsModule,
         GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent]
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class SurveyApprovalQuery extends BaseComponentController {
     surveyApprovalQueryService: SurveyApprovalQueryService;
@@ -30,8 +33,8 @@ export class SurveyApprovalQuery extends BaseComponentController {
     vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
     constructor(surveyApprovalQueryService: SurveyApprovalQueryService, angularDataService: AngularDataService, 
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("surveyApprovalQuery", angularDataService, navigationService, surveyApprovalDomain, tipSharedService, router);

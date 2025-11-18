@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SurveyApprovalFormViewService } from './surveyApprovalFormView.service';
@@ -11,20 +11,29 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model";
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
     selector: 'survey-approval-form-view',
     templateUrl: './surveyApprovalFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalFormViewService: SurveyApprovalFormViewService;
     angularDataService: AngularDataService;
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     newSurveyApprovalRecord: any;
     record: any;
     vari: any[];
@@ -81,7 +90,6 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
         this.surveyApprovalFormViewService.createSurveyApprovalClass( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateSurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
@@ -105,7 +113,6 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
         this.surveyApprovalFormViewService.updateSurveyApprovalClass( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdatesurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);

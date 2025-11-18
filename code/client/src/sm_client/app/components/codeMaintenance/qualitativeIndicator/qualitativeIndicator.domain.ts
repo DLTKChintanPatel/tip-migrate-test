@@ -35,7 +35,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
         
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmQualitativeIndicator467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.qualitativeindicator", "QUALITATIVE_INDICATOR");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/qualitativeindicator", "QUALITATIVE_INDICATOR");
         this.clear();
     }
 

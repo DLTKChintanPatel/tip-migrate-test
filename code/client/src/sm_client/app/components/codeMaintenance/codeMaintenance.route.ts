@@ -296,6 +296,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
+            path: 'qualitativeindicator',
+            loadChildren: () => import('./qualitativeIndicator/qualitativeIndicator.routes').then(m => m.QualitativeIndicatorRoute)
+        },
+        {
             path: 'recordlock',
             loadComponent: () => import('./recordlock/recordLock.component').then(m => m.RecordLock),
             children: [
@@ -491,6 +495,18 @@ export const CodeMaintenanceRoute: Routes = [{
                     loadComponent: () => import('./stockRoomLocation/stockRoomLocationFormView/stockRoomLocationFormView.component').then(m => m.StockRoomLocationFormView)
                 }
             ]
+        },
+        {
+            path: 'supplierstatus',
+            loadChildren: () => import('./supplierStatus/supplierStatus.routes').then(m => m.SupplierStatusRoute)
+        },
+        {
+            path: 'suppliertype',
+            loadChildren: () => import('./supplierType/supplierType.routes').then(m => m.SupplierTypeRoute)
+        },
+        {
+            path: 'surveyapproval',
+            loadChildren: () => import('./surveyApproval/surveyApproval.routes').then(m => m.SurveyApprovalRoute)
         },
         {
             path: 'taskcode',
