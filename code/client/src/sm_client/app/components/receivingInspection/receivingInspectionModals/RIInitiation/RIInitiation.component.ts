@@ -1202,12 +1202,17 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup,
             }
         } else {
-            // Field validation parameters for Initialization Modal (only include minimal validations)
+            // Field validation parameters for Inspection Parameters Modal
             return {
                 "supplier":             riRecord.supplier,
                 "siteCode":             riRecord.siteCode,
+                "manufacturer":         this.domain.initiationData?.manufacturer,
+                "location":             this.domain.initiationData?.location,
+                "factoryCode":          this.domain.initiationData?.factoryCode,
+                "programCode":          this.domain.initiationData?.programCode,
+                "wdsProject":           this.domain.initiationData?.wdsProject,
+                "partRevision":         this.domain.initiationData?.partRevision,
                 "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
-                // Removed all other field validations from the initialization modal
             }
         }
     }
