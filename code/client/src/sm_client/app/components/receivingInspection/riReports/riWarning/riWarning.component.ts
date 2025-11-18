@@ -1,4 +1,5 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +13,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     selector: 'ri-warning',
     templateUrl: './riWarning.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceTabsComponent]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
     riWarningService: RiWarningService;
@@ -20,7 +24,7 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 
+    constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain,
             messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
             super('riwarning', navigationService, riWarningDomain, tipSharedService, router);
         this.riWarningService = riWarningService;
@@ -36,4 +40,4 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}
