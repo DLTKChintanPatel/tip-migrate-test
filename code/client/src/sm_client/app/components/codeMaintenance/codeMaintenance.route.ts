@@ -127,6 +127,10 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'allocationstatus',
+            loadChildren: () => import('./allocationStatus/allocationStatus.route').then(m => m.AllocationStatusRoute)
+        },
+        {
             path: 'assetcriticalitycode',
             loadComponent: () => import('./assetCriticalitycode/assetCriticalityCode.component').then(m => m.AssetCriticalityCode),
             children: [
@@ -258,6 +262,57 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'inspectionlevel',
             loadChildren: () => import('./inspectionLevel/inspectionLevel.route').then(m => m.InspectionLevelRoute)
+        },
+        {
+            path: 'inventorystatus',
+            loadChildren: () => import('./inventoryStatus/inventoryStatus.route').then(m => m.InventoryStatusRoute)
+        },
+        {
+            path: 'itemmaster',
+            loadComponent: () => import('./itemMaster/itemMaster.component').then(m => m.ItemMaster),
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'itemmasterquery',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'itemmasterquery',
+                    loadComponent: () => import('./itemMaster/itemMasterQuery/itemMasterQuery.component').then(m => m.ItemMasterQuery)
+                },
+                {
+                    path: 'itemmasterlist',
+                    loadComponent: () => import('./itemMaster/itemMasterList/itemMasterList.component').then(m => m.ItemMasterList)
+                },
+                {
+                    path: 'itemmasterpartnumber',
+                    loadComponent: () => import('./itemMaster/itemMasterPartNumber/itemMasterPartNumber.component').then(m => m.ItemMasterPartNumber)
+                },
+                {
+                    path: 'itemmastercontrol',
+                    loadComponent: () => import('./itemMaster/itemMasterControl/itemMasterControl.component').then(m => m.ItemMasterControl)
+                },
+                {
+                    path: 'itemmasteralternateparts',
+                    loadComponent: () => import('./itemMaster/itemMasterAlternateParts/itemMasterAlternateParts.component').then(m => m.ItemMasterAlternateParts)
+                },
+                {
+                    path: 'itemmasterintegration',
+                    loadComponent: () => import('./itemMaster/itemMasterIntegration/itemMasterIntegration.component').then(m => m.ItemMasterIntegration)
+                },
+                {
+                    path: 'itemmasteropportunitycount',
+                    loadComponent: () => import('./itemMaster/itemMasterOpportunityCount/itemMasterOpportunityCount.component').then(m => m.ItemMasterOpportunityCount)
+                },
+                {
+                    path: 'itemmasterrelatedsegments',
+                    loadComponent: () => import('./itemMaster/itemMasterRelatedSegments/itemMasterRelatedSegments.component').then(m => m.ItemMasterRelatedSegments)
+                },
+                {
+                    path: 'itemmastersncontrol',
+                    loadComponent: () => import('./itemMaster/itemMasterSnControl/itemMasterSnControl.component').then(m => m.ItemMasterSnControl)
+                }
+            ]
         },
         {
             path: 'machinecode',
