@@ -12,18 +12,25 @@ import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSki
 import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'ri-skip-lot-general-form-view',
     templateUrl: './riSkipLotGeneralFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    PartGroupFindFormComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        PartGroupFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;

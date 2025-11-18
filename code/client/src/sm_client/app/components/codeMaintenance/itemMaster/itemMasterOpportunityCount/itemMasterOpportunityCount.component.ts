@@ -30,7 +30,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'item-master-opportunity-count',
@@ -38,8 +38,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        DxTextBoxModule,
         GridComponent,
-        FormsModule
+        OperationFindFormComponent,
+        ProcessFindFormComponent,
+        LoginIdFindFormComponent
     ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -206,7 +210,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -219,7 +222,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'opportunityCount') {
                 this.columnValueChanged(e, "opportunityCount");
             }
@@ -240,7 +242,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.opportunityCountList.indexOf(e.data);
             if ((this.isDataModified == true && index != this.selectedRelationIndex) || this.itemMasterRecord.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
@@ -262,7 +263,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.isDataModified == false) {
                 let data = e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
@@ -283,7 +283,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
             let defer = $.Deferred();
             this.deleteRow(e.data, defer, e);
         };
@@ -310,7 +309,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     columnValueChanged(e, fieldName) : void {
         e.editorOptions.onValueChanged = (args) => {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isModified = true;
             this.dataChanged();
@@ -360,7 +358,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         if (selectedRows) {
             let rowKeys = dataGrid.getSelectedRowKeys();
             rowKeys.forEach((row) => {
-                // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                 let rIndex = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rIndex);
             });
@@ -396,7 +393,6 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 "partNumber": this.itemMasterRecord.partNumber
             };
             this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount(params).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;

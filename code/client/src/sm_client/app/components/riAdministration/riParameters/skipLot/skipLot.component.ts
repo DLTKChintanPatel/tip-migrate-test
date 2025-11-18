@@ -13,16 +13,20 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiParametersService } from '../riParameters.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 @Component({
     selector: 'ri-parameters-skip-lot',
     templateUrl: './skipLot.html',
     standalone: true,
     imports: [
+        FormsModule,
         CommonModule,
-        TipDateFieldModule,
-        FormsModule
+        TipTrueFalseValueDirective,
+        TipTrimSpaceDirective,
+        TipDateFieldComponent,
+        LoginIdFindFormComponent
     ]
 })
 export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {

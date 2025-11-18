@@ -27,6 +27,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'ri-master-relation-sampling',
     templateUrl: './riMasterRelationSampling.html',
@@ -35,8 +36,9 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-        GridComponent
+        GenericCodeMaintenanceFormViewComponent,
+        GridComponent,
+        ValidateNumber
     ]
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

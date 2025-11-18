@@ -23,23 +23,28 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+
 @Component({
-	selector: 'ri-priority-by-inspection-query',
-	templateUrl: './riPriorityByInspectionQuery.html',
+    selector: 'ri-priority-by-inspection-query',
+    templateUrl: './riPriorityByInspectionQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    SupplierFindFormComponent,
-    PartNumberFindFormComponent,
-    PoNumberFindFormComponent,
-    ReceiverFindFormComponent,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        LoginIdFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;
@@ -94,7 +99,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     }
 
     receiverFindFormClickOk(data) {
-        this.domain.userData.receiverNum = data[0].receiverNum;
+        this.domain.queryData.receiverNum = data[0].receiverNum;
     }
 
     openPoNumberFindForm() {
@@ -102,7 +107,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     }
 
     poNumberFindFormClickOk(data) {
-        this.domain.userData.poNumber = data[0].poNumber;
+        this.domain.queryData.poNumber = data[0].poNumber;
     }
 
     openPartFind() {
@@ -110,7 +115,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     }
 
     partFindFormGridClickOk(data) {
-        this.domain.userData.partNumber = data[0].partNumber;
+        this.domain.queryData.partNumber = data[0].partNumber;
     }
 
     openSupplierFindForm() {
@@ -118,34 +123,34 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     }
 
     supplierFindFormGridClickOk(data) {
-        this.domain.userData.supplier = data[0].supplierNumber;
+        this.domain.queryData.supplier = data[0].supplierNumber;
         this.updateSiteCode();
     }
 
     queryData(){
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplier);
+        if (this.domain.queryData.supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
-        if (this.domain.userData.poNumber) {
-            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.userData.poNumber);
+        if (this.domain.queryData.poNumber) {
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
-        if (this.domain.userData.receiverNum) {
-            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.userData.receiverNum);
+        if (this.domain.queryData.receiverNum) {
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
         }
 
         let params : RiPriorityByInspListRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            receiverNum:  this.domain.userData.receiverNum,
-            poNumber:     this.domain.userData.poNumber,
-            lineNumber:   this.domain.userData.lineNumber,
-            partNumber:   this.domain.userData.partNumber,
-            supplier:     this.domain.userData.supplier,
-            siteCode:     this.domain.userData.siteCode,
-            inspPriority: this.domain.userData.inspPriority,
-            inspStatus:   this.domain.userData.inspStatus
+            receiverNum:  this.domain.queryData.receiverNum,
+            poNumber:     this.domain.queryData.poNumber,
+            lineNumber:   this.domain.queryData.lineNumber,
+            partNumber:   this.domain.queryData.partNumber,
+            supplier:     this.domain.queryData.supplier,
+            siteCode:     this.domain.queryData.siteCode,
+            inspPriority: this.domain.queryData.inspPriority,
+            inspStatus:   this.domain.queryData.inspStatus
         };
         this.riPriorityByInspectionQueryService.getRiPriorityByInspList(params).subscribe(data =>{
             if (data.message) {
@@ -163,12 +168,12 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     updateSiteCode () {
         this.siteCodes = [ '' ];
         if (this.userData.restrictSupplier) {
-            let supplier = this.domain.userData.supplier;
+            let supplier = this.domain.queryData.supplier;
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
-            if (this.siteCodes && this.domain.userData.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
-                this.domain.userData.siteCode = "";
+            if (this.siteCodes && this.domain.queryData.siteCode && this.siteCodes.indexOf(this.domain.queryData.siteCode) < 0) {
+                this.domain.queryData.siteCode = "";
             }
         } else {
             this.validateSupplierAndGetSiteCodes();
@@ -176,15 +181,15 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.userData && this.domain.userData.supplier) {
+        if (this.domain.queryData && this.domain.queryData.supplier) {
             let params : SupplierNameRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                supplier:     this.domain.userData.supplier
+                supplier:     this.domain.queryData.supplier
             };
             this.riPriorityByInspectionQueryService.getSupplierName(params).subscribe(data => {
                 this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodes && this.domain.userData.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
-                    this.domain.userData.siteCode = "";
+                if (this.siteCodes && this.domain.queryData.siteCode && this.siteCodes.indexOf(this.domain.queryData.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
                 }
                 this.siteCodes.sort();
             });

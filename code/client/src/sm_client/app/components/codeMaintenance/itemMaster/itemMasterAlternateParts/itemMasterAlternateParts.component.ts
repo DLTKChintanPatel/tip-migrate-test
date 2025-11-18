@@ -126,7 +126,6 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.alternatePartsDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();

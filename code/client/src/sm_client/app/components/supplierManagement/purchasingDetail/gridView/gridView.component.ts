@@ -28,8 +28,10 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],})
+        FormsModule,
+        RouteCodeFindFormComponent
+    ]
+})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     gridViewService: GridViewService;
     angularDataService: AngularDataService;
@@ -203,7 +205,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.getPurchaseLineData(e.data);
-                    this.router.navigate([this.convertStateToRoute('app.suppliermanagement.purchasingdetail.poline')]);
+                    this.navigate(['/app/suppliermanagement/purchasingdetail/poline']);
                 } else {
                     setTimeout(() => {
                         this.getPurchaseLineData(e.data);
@@ -231,7 +233,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     refreshData() {
         // TODO: Fix hlog usage - $log.info('refresh Data');
-        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
+        if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("/app/suppliermanagement/purchasingdetail") ) {
             // TODO: Fix hlog usage - $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
         } else {

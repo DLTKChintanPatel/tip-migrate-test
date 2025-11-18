@@ -2,7 +2,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -13,6 +13,8 @@ import {FracasCommonController} from "../fracasCommon.controller";
 import {FracasIdentifierListRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListRequestDTO.model";
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'fracas-query',
@@ -21,7 +23,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
@@ -31,19 +35,16 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("fracasQuery", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasQueryService = fracasQueryService;
         this.domain = fracasDomain;
     }
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -51,8 +52,7 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     }
 
     clearQuery() {
-        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             fracasIdentifier: "",
             description: "",
             usingChildren: false
@@ -61,17 +61,15 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : FracasIdentifierListRequestDTO= {
-            "fracasIdentifier": this.domain.userData.fracasIdentifier,
-            "description":      this.domain.userData.description,
+            "fracasIdentifier": this.domain.queryData.fracasIdentifier,
+            "description":      this.domain.queryData.description,
             "rStatus":          this.domain.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "queryLbu":         this.domain.queryData.usingChildren
         };
         this.fracasQueryService.getFracasIdentifierList( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'getFracasList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

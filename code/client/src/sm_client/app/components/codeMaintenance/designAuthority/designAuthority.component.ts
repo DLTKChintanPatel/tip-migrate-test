@@ -1,6 +1,6 @@
 'use strict';
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,7 +10,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/designAuthorityUpdateRequestDTO.model';
 
 @Component({
@@ -199,10 +198,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.designauthority.designauthoritylist')]);
+        this.navigate(['/app/codemaintenance/designauthority/designauthoritylist']);
     }
 
     navToQueryTab() {
-        this.router.navigate([this.convertStateToRoute('app.codemaintenance.designauthority.designauthorityquery')]);
+        this.navigate(['/app/codemaintenance/designauthority/designauthorityquery']);
     }
-}// Missing CommonModule export
+}

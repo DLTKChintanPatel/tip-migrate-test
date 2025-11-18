@@ -126,7 +126,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     }
 
     changeState() {
-        this.router.navigate([this.convertStateToRoute('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit')]);
+        this.router.navigate(['/app/ripartgrouptocommonrelation/ripartgrouptocommoncrit']);
     }
 
     updateHeaderInfo(data) {

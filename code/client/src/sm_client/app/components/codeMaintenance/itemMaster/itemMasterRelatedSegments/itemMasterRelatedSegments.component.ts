@@ -28,6 +28,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'item-master-related-segments',
@@ -35,8 +36,10 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        DxTextBoxModule,
         GridComponent,
-        FormsModule
+        DataSegmentFindFormComponent
     ]
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -266,7 +269,6 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();

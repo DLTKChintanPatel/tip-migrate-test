@@ -31,6 +31,8 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'item-master-control',
@@ -41,7 +43,10 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        TipInfoDrilldownComponent
     ]
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
@@ -242,7 +247,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.itemMasterControlDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -258,7 +262,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.loadMemoText(e.currentSelectedRowKeys);
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
                 this.currentRecord = e.currentSelectedRowKeys[0];
@@ -269,12 +272,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e) && this.userData.businessUnit == this.itemMasterRecord.businessUnit) {
                 this.openCurrentRecordModal(e.data, this.isScreenReadOnly);
             }
-        };
-        gridConfig.onRowRemoved = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
-        };
-        gridConfig.onInitNewRow = (e) => {
-            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getItemMasterControlGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -324,7 +321,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.auditTrailDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -333,7 +329,6 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.loadAuditMemoText(e.currentSelectedRowKeys);
             this.currentAuditRecord = {};
             if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {

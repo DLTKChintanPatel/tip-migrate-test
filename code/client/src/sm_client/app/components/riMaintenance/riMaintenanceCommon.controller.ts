@@ -475,7 +475,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.router.navigate(['/app/rimaintenance/rimaintenanceidentification'], { queryParams: { "focusId": id } });
+            this.navigate(['/app/rimaintenance/rimaintenanceidentification'], { "focusId": id });
         }
     }
 
@@ -485,7 +485,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.router.navigate(['/app/rimaintenance/rimaintenancedatedetail'], { queryParams: { "focusId": id } });
+            this.navigate(['/app/rimaintenance/rimaintenancedatedetail'], { "focusId": id });
         }
     }
 
@@ -666,7 +666,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.rimaintenance.rimaintenancecriteria") {
                         this.domain.dispatchEvent('RELOAD_CRITERIA_TAB');
                     } else {
-                        this.router.navigate(['/app/rimaintenance/rimaintenancecriteria']);
+                        this.navigate(['/app/rimaintenance/rimaintenancecriteria']);
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;

@@ -202,10 +202,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
 
-        // MIGRATION: Replace UI-Router params with Angular Router
-        if (this.activatedRoute.snapshot.queryParams['data']) {
-            const data = JSON.parse(this.activatedRoute.snapshot.queryParams['data']);
-            this.passedQuery = data.params;
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
 

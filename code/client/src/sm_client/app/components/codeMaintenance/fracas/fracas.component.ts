@@ -1,11 +1,11 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "./fracas.domain";
 import {FracasService} from "./fracas.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {FracasCommonController} from "./fracasCommon.controller";
@@ -23,7 +23,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ]
 })
-
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
     fracasService: FracasService;
     angularDataService: AngularDataService;
@@ -31,9 +30,10 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("fracas", angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = fracasDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -76,7 +76,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier(params)
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -144,7 +143,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -172,7 +170,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
                     this.fracasService.saveUpdateFracasIdentifier( params )
                         .subscribe( data => {
-                            // TODO: Fix hlog usage - $log.info( 'saveFracasIdentifier: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.getVariMessage(data.message);
@@ -240,4 +237,4 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
-}// Missing CommonModule export
+}

@@ -23,6 +23,7 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/domain/gLocationWorkCenterRel.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'location-to-work-center-relation-result',
@@ -30,8 +31,10 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        DxTextBoxModule,
         GridComponent,
-        FormsModule
+        WorkCenterFindFormComponent
     ],    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -89,7 +92,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 "locateCode":   this.domain.currentSelectedRecord.locateCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                                 this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
@@ -111,7 +114,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (lodash.size(this.relationGridData)) {
@@ -126,7 +128,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         };
 
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
@@ -157,7 +158,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         };
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -228,7 +228,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
             "locationWorkCenterRelList": relList,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                                       this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "queryLbu":               this.domain.queryData.usingChildren
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -386,4 +386,4 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         }
         return true;
     }
-}// Missing CommonModule export
+}

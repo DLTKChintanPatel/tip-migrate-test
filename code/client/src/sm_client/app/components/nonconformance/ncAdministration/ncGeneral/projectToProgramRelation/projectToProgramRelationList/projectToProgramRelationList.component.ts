@@ -1,16 +1,14 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToProgramRelationListService } from './projectToProgramRelationList.service';
 import {ProjectToProgramRelationDomain, ProjectToProgramRelationDomainEventTypes} from '../projectToProgramRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-import BaseComponentController from "../../../../../baseComponent.controller";
 import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceGridInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {TempEmptyModel} from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
@@ -21,9 +19,10 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 	selector: 'project-to-program-relation-list',
 	templateUrl: './projectToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     projectToProgramRelationListService: ProjectToProgramRelationListService;
     domain: ProjectToProgramRelationDomain;

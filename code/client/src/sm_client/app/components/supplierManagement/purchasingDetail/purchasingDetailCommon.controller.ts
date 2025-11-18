@@ -23,7 +23,7 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 
@@ -81,6 +81,6 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     navigateToListTab() {
-        this.router.navigate(['/app/suppliermanagement/purchasingdetail/gridview'], { queryParams: { "reload": 'app.suppliermanagement.purchasingdetail.gridview' } });
+        this.navigateWithReload('/app/suppliermanagement/purchasingdetail/gridview', { "reload": '/app/suppliermanagement/purchasingdetail/gridview' });
     }
 }

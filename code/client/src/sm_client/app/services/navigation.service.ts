@@ -646,6 +646,16 @@ export class NavigationService {
     'app.codemaintenance.exportlicense.exportlicenseloginidrel': '/app/codemaintenance/exportlicense/exportlicenseloginidrel',
     'app.codemaintenance.exportlicense.exportlicensepartnumberrel': '/app/codemaintenance/exportlicense/exportlicensepartnumberrel',
     'app.codemaintenance.exportlicense.exportlicensequery': '/app/codemaintenance/exportlicense/exportlicensequery',
+    'app.itemmaster': '/app/itemmaster',
+    'app.itemmaster.itemmasterquery': '/app/itemmaster/itemmasterquery',
+    'app.itemmaster.itemmasterlist': '/app/itemmaster/itemmasterlist',
+    'app.itemmaster.itemmasterpartnumber': '/app/itemmaster/itemmasterpartnumber',
+    'app.itemmaster.itemmastercontrol': '/app/itemmaster/itemmastercontrol',
+    'app.itemmaster.itemmasteralternateparts': '/app/itemmaster/itemmasteralternateparts',
+    'app.itemmaster.itemmasterintegration': '/app/itemmaster/itemmasterintegration',
+    'app.itemmaster.itemmasteropportunitycount': '/app/itemmaster/itemmasteropportunitycount',
+    'app.itemmaster.itemmasterrelatedsegments': '/app/itemmaster/itemmasterrelatedsegments',
+    'app.itemmaster.itemmastersncontrol': '/app/itemmaster/itemmastersncontrol',
     'app.codemaintenance.cmlist': '/app/codemaintenance/cmlist',
     'app.codemaintenance.project.projectquery': '/app/codemaintenance/project/projectquery',
     'app.codemaintenance.potentialareasofimpact': '/app/codemaintenance/potentialareasofimpact',
@@ -897,7 +907,13 @@ export class NavigationService {
     
     // DashboarddataManager module
     'app.dashboarddataManager': '/app/dashboarddatamanager',
-    
+
+    // DataSegment module
+    'app.datasegment': '/app/datasegment',
+    'app.datasegment.datasegmentquery': '/app/datasegment/datasegmentquery',
+    'app.datasegment.datasegmentlist': '/app/datasegment/datasegmentlist',
+    'app.datasegment.datasegmentdetail': '/app/datasegment/datasegmentdetail',
+
     // Datasegmentexport module
     'app.datasegmentexport': '/app/datasegmentexport',
     'app.datasegmentexport.datasegmentexportlist': '/app/datasegmentexport/datasegmentexportlist',

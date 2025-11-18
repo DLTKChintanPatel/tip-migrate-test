@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -34,10 +35,11 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         FormsModule,
         GridComponent,
         StandardDispositionFindFormComponent
-    ],    
+    ],
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;
@@ -164,7 +166,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         let params: FactoryDispCommentlRelDeleteRequestDTO = {
             "ncStdDspToFctPk": this.selectedRelation.ncStdDspToFctPk,
             "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
-            "queryLbu":        this.domain.userData.usingChildren,
+            "queryLbu":        this.domain.queryData.usingChildren,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
         };
         this.factoryToDispositionRelationResultService.deleteFactoryToDispositionComment(params).subscribe(data => {
@@ -400,7 +402,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.factoryToDispositionRelationResultService.saveFactoryToDispComment(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_DISP_COMMENT") {

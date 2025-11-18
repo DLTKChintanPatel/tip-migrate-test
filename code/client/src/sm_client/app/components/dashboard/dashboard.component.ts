@@ -22,6 +22,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { DxCircularGaugeModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -41,6 +43,8 @@ import {
 import { DashboardService } from "./dashboard.service";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { SfeDashboard } from "src/sm_client/app/components/sfeDashboard/sfeDashboard.component";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
@@ -69,9 +73,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        DxChartModule,        
-        GridComponent,        
-        FormsModule
+        DxChartModule,
+        DxCircularGaugeModule,
+        GridComponent,
+        FormsModule,
+        TipUiSortableComponent,
+        SfeDashboard,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class DashboardComponent
@@ -347,8 +356,8 @@ export class DashboardComponent
         this.getAllCharts();
         this.fetchDashboardPreferences(this.currentUserType).then(() => {
             if (
-                this.previousStateName.includes("app.dashboarddataManager") ||
-                this.previousStateName.includes("app.dashboardchartWizard")
+                this.previousStateName.includes("/app/dashboarddatamanager") ||
+                this.previousStateName.includes("/app/dashboardchartwizard")
             ) {
                 let element: HTMLElement = document.getElementById(
                     "dashboardChartingTab"
@@ -423,8 +432,7 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.router.navigate([this.convertStateToRoute('app.workinstruction.workinstructionquery')], { queryParams: { data: data }
-         });
+        this.navigate(['/app/workinstruction/workinstructionquery'], { data: data });
     }
     getDashBoardMappingValue() {
         //map module and screenName to column datafiled.
@@ -802,8 +810,7 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: params
-         });
+        this.navigate(['/app/nonconformance/ncidentification'], params);
     }
 
     getAllCharts() {
@@ -1327,14 +1334,14 @@ export class DashboardComponent
             case "AM":
                 {
                     (params.amsn = uniqueSn.SEQUENCE_NUMBER),
-                        (stateToGo = "app.auditprocess.auditidentification");
+                        (stateToGo = "/app/auditprocess/auditidentification");
                 }
                 break;
             case "NC": {
                 {
                     let ncsn = uniqueSn.NC_NUMBER.substring(2);
                     (params.ncsn = parseInt(ncsn)),
-                        (stateToGo = "app.nonconformance.ncidentification");
+                        (stateToGo = "/app/nonconformance/ncidentification");
                 }
                 break;
             }
@@ -1342,7 +1349,7 @@ export class DashboardComponent
                 {
                     let casn = uniqueSn.CA_NUMBER.substring(2);
                     (params.casn = parseInt(casn)),
-                        (stateToGo = "app.correctiveaction.caidentification");
+                        (stateToGo = "/app/correctiveaction/caidentification");
                 }
                 break;
             }
@@ -1356,7 +1363,7 @@ export class DashboardComponent
         }
 
         hideModal(this.drillDownModal.nativeElement);
-        this.router.navigate([this.convertStateToRoute(stateToGo)], { queryParams: params });
+        this.navigate([stateToGo], params);
     }
 
     sortDrillDownTable(index) {
@@ -1719,13 +1726,11 @@ export class DashboardComponent
     } */
 
     navToDataManager() {
-        let params = {};
-        this.router.navigate([this.convertStateToRoute('app.dashboarddataManager')], { queryParams: params });
+        this.navigate(['/app/dashboarddatamanager'], {});
     }
 
     navToChartWizard() {
-        let params = {};
-        this.router.navigate([this.convertStateToRoute('app.dashboardchartWizard')], { queryParams: params });
+        this.navigate(['/app/dashboardchartwizard'], {});
     }
 
     showDataForCurrentUser() {
@@ -2354,14 +2359,4 @@ export class DashboardComponent
         });
     }
 
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
 }
