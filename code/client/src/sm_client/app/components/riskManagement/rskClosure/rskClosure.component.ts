@@ -9,7 +9,8 @@ import { Router } from '@angular/router';import { uiLayoutUtils } from "src/sm_c
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { RiskManagementDomain, ExtendedRskRecord } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
@@ -43,7 +44,9 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
     ]
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

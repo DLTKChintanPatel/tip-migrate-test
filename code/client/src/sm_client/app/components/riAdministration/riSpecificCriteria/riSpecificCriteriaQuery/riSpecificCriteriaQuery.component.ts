@@ -28,6 +28,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
 
 @Component({
 	selector: 'specific-criteria-query',
@@ -46,7 +50,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CustomerFindFormComponent,
         ManufacturerFindFormComponent,
         LoginIdFindFormComponent,
-        SkillLevelFindFormComponent
+        SkillLevelFindFormComponent,
+        TipQaUiComponent,
+        TipQaUiLabelComponent,
+        TipQaUiDropDownComponent,
+        ValidationSetupComponent
     ]
 })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
@@ -110,16 +118,16 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     }
 
     queryData(){
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
+        if (this.domain.queryData.customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
         }
-        if (this.domain.userData.supplierNumber) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.supplierNumber);
+        if (this.domain.queryData.supplierNumber) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.supplierNumber);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: RiSpecCritQueryRequestDTO = {
             "rStatus":               queryDataCopy.active ? 'A' : 'I',
@@ -161,7 +169,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     }
 
     updateSiteCode () {
-        if (this.domain.userData.supplierNumber) {
+        if (this.domain.queryData.supplierNumber) {
             this.siteCodeList = [];
             if (this.userData.activateSupplierBySiteCode) {
                 this.validateSupplierAndGetSiteCodes();
@@ -170,15 +178,15 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     }
 
     validateSupplierAndGetSiteCodes () { 
-        if (this.domain.userData.supplierNumber) {
+        if (this.domain.queryData.supplierNumber) {
             let params: SupplierNameRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                supplier:     this.domain.userData.supplierNumber
+                supplier:     this.domain.queryData.supplierNumber
             };
             this.riSpecificCriteriaQueryService.getSupplierName(params).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeList && this.domain.userData.siteCode && this.siteCodeList.indexOf(this.domain.userData.siteCode) < 0) {
-                    this.domain.userData.siteCode = "";
+                if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
                 }
                 this.siteCodeList.sort();
             });
@@ -193,7 +201,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].supplierNumber) {
-            this.domain.userData.supplierNumber = rows[0].supplierNumber;
+            this.domain.queryData.supplierNumber = rows[0].supplierNumber;
             this.updateSiteCode();
         }
     }
@@ -206,7 +214,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
-            this.domain.userData.partNumber = rows[0].partNumber;
+            this.domain.queryData.partNumber = rows[0].partNumber;
         }
     }
 
@@ -217,7 +225,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     }
 
     customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
-        this.domain.userData.customer = rows[0].customer;
+        this.domain.queryData.customer = rows[0].customer;
     }
 
     openLoginIdFindForm () {
@@ -228,7 +236,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
 
     loginIdFindFormGridClickOK (rows: LoginIdFindFormEvent) {
         if (rows && rows[0].loginId) {
-            this.domain.userData.revisedBy = rows[0].loginId;
+            this.domain.queryData.revisedBy = rows[0].loginId;
         }
     }
 
@@ -240,7 +248,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
 
     manufacturerFindFormGridClickOK (rows: ManufacturerFindFormEvent) {
         if (rows && rows[0].manufacturer) {
-            this.domain.userData.manufacturer = rows[0].manufacturer;
+            this.domain.queryData.manufacturer = rows[0].manufacturer;
         }
     }
 
@@ -252,7 +260,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].skillLevel) {
-            this.domain.userData.skillLevel = rows[0].skillLevel;
+            this.domain.queryData.skillLevel = rows[0].skillLevel;
         }
     }
 

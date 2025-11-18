@@ -2,7 +2,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
+import { Router } from '@angular/router';
+import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
 import {ProgramToPlanApprovalRelationDomain} from '../programToPlanApprovalRelation.domain';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -17,21 +18,25 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-query',
 	templateUrl: './programToPlanApprovalRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    GenericCodeMaintenanceQueryComponent,
-    ProgramFindFormComponent,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        LoginIdFindFormModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
+        ProgramFindFormComponent,
+        LoginIdFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
     vari: any[];
@@ -63,12 +68,12 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
 
     getQueryData() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.userData.programCode,
-            "programDesc":  this.domain.userData.programDesc,
+            "programCode":  this.domain.queryData.programCode,
+            "programDesc":  this.domain.queryData.programDesc,
             "rStatus":      'A',
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.domain.userData.loginId,
-            "queryLbu":     this.domain.userData.usingChildren
+            "loginId":      this.domain.queryData.loginId,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.programToPlanApprovalRelationQueryService.getProgramCodeList(params)
             .subscribe(data => {
@@ -89,7 +94,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     }
 
     programFindFormOkClicked(rows: ProgramFindFormEvent) {
-        this.domain.userData.programCode = rows[0].programCode;
+        this.domain.queryData.programCode = rows[0].programCode;
     }
 
     openLoginIdForm() {
@@ -97,6 +102,6 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     }
 
     loginIdFindFormOkClicked(rows: LoginIdFindFormEvent) {
-        this.domain.userData.loginId = rows[0].loginId;
+        this.domain.queryData.loginId = rows[0].loginId;
     }
 }

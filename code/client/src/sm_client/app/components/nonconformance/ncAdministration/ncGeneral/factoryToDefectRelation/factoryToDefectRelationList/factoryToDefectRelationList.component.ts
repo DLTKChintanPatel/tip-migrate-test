@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,9 +18,10 @@ import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dt
 	selector: 'factory-to-defect-relation-list',
 	templateUrl: './factoryToDefectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     factoryToDefectRelationListService: FactoryToDefectRelationListService;
     domain: FactoryToDefectRelationDomain;

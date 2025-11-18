@@ -14,12 +14,11 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import {RskPotAreaOfImpact} from "src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'potential-areas-of-impact-list',
 	templateUrl: './potentialAreasOfImpactList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     potentialAreasOfImpactListService: PotentialAreasOfImpactListService;

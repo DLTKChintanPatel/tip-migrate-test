@@ -43,6 +43,8 @@ import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html',
@@ -50,6 +52,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         FormsModule,
+        TipQaUiComponent,
+        TipValidationTypeInfoComponent,
         PoNumberFindFormComponent,
         TipZoomMemoFormComponent,
         AlternatePartFindFormComponent,

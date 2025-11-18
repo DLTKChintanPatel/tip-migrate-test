@@ -21,8 +21,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     currentSelectedRecord: GProgramCode;
     originalGridData: (GProgramCode) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
-    userData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string};
+    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         this.buIndependent = false;
         
         this.menuAccessKey = 'MDfrmProgramToPlanAprovalRelation953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtoplanapprovalrelation", "PLAN_APPROVAL_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/programtoplanapprovalrelation", "PLAN_APPROVAL_RELATION");
         this.clear();
     }
 
@@ -154,14 +153,8 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            usingChildren: false,
-            programCode: '',
-            programDesc: '',
-            loginId: '',
-        };
-        this.userData = {
             usingChildren: false,
             programCode: '',
             programDesc: '',

@@ -229,61 +229,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'customermaster',
-            loadComponent: () => import('./customerMaster/customerMaster.component').then(m => m.CustomerMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'customermasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'customermasterquery',
-                    loadComponent: () => import('./customerMaster/customerMasterQuery/customerMasterQuery.component').then(m => m.CustomerMasterQuery)
-                },
-                {
-                    path: 'customermasterlist',
-                    loadComponent: () => import('./customerMaster/customerMasterList/customerMasterList.component').then(m => m.CustomerMasterList)
-                },
-                {
-                    path: 'customermastergeneral',
-                    loadComponent: () => import('./customerMaster/customerMasterGeneral/customerMasterGeneral.component').then(m => m.CustomerMasterGeneral)
-                },
-                {
-                    path: 'customermasteraddress',
-                    loadComponent: () => import('./customerMaster/customerMasterAddress/customerMasterAddress.component').then(m => m.CustomerMasterAddress)
-                },
-                {
-                    path: 'customermastercontact',
-                    loadComponent: () => import('./customerMaster/customerMasterContact/customerMasterContact.component').then(m => m.CustomerMasterContact)
-                },
-                {
-                    path: 'customermasterpartnumber',
-                    loadComponent: () => import('./customerMaster/customerMasterPartNumber/customerMasterPartNumber.component').then(m => m.CustomerMasterPartNumber)
-                }
-            ]
-        },
-        {
-            path: 'datasegment',
-            loadComponent: () => import('./dataSegment/dataSegment.component').then(m => m.DataSegment),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'datasegmentquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'datasegmentquery',
-                    loadComponent: () => import('./dataSegment/dataSegmentQuery/dataSegmentQuery.component').then(m => m.DataSegmentQuery)
-                },
-                {
-                    path: 'datasegmentlist',
-                    loadComponent: () => import('./dataSegment/dataSegmentList/dataSegmentList.component').then(m => m.DataSegmentList)
-                },
-                {
-                    path: 'datasegmentdetail',
-                    loadComponent: () => import('./dataSegment/dataSegmentDetail/dataSegmentDetail.component').then(m => m.DataSegmentDetail)
-                }
-            ]
+            loadChildren: () => import('./customerMaster/customerMaster.routes').then(m => m.CustomerMasterRoutes)
         },
         {
             path: 'defectlocation',
@@ -312,53 +258,6 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'inspectionlevel',
             loadChildren: () => import('./inspectionLevel/inspectionLevel.route').then(m => m.InspectionLevelRoute)
-        },
-        {
-            path: 'itemmaster',
-            loadComponent: () => import('./itemMaster/itemMaster.component').then(m => m.ItemMaster),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'itemmasterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'itemmasterquery',
-                    loadComponent: () => import('./itemMaster/itemMasterQuery/itemMasterQuery.component').then(m => m.ItemMasterQuery)
-                },
-                {
-                    path: 'itemmasterlist',
-                    loadComponent: () => import('./itemMaster/itemMasterList/itemMasterList.component').then(m => m.ItemMasterList)
-                },
-                {
-                    path: 'itemmasterpartnumber',
-                    loadComponent: () => import('./itemMaster/itemMasterPartNumber/itemMasterPartNumber.component').then(m => m.ItemMasterPartNumber)
-                },
-                {
-                    path: 'itemmastercontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterControl/itemMasterControl.component').then(m => m.ItemMasterControl)
-                },
-                {
-                    path: 'itemmasteralternateparts',
-                    loadComponent: () => import('./itemMaster/itemMasterAlternateParts/itemMasterAlternateParts.component').then(m => m.ItemMasterAlternateParts)
-                },
-                {
-                    path: 'itemmasterintegration',
-                    loadComponent: () => import('./itemMaster/itemMasterIntegration/itemMasterIntegration.component').then(m => m.ItemMasterIntegration)
-                },
-                {
-                    path: 'itemmasteropportunitycount',
-                    loadComponent: () => import('./itemMaster/itemMasterOpportunityCount/itemMasterOpportunityCount.component').then(m => m.ItemMasterOpportunityCount)
-                },
-                {
-                    path: 'itemmasterrelatedsegments',
-                    loadComponent: () => import('./itemMaster/itemMasterRelatedSegments/itemMasterRelatedSegments.component').then(m => m.ItemMasterRelatedSegments)
-                },
-                {
-                    path: 'itemmastersncontrol',
-                    loadComponent: () => import('./itemMaster/itemMasterSnControl/itemMasterSnControl.component').then(m => m.ItemMasterSnControl)
-                }
-            ]
         },
         {
             path: 'machinecode',
@@ -394,26 +293,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'programcode',
-            loadComponent: () => import('./programCode/programCode.component').then(m => m.ProgramCode),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'programcodequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'programcodequery',
-                    loadComponent: () => import('./programCode/programCodeQuery/programCodeQuery.component').then(m => m.ProgramCodeQuery)
-                },
-                {
-                    path: 'programcodelist',
-                    loadComponent: () => import('./programCode/programCodeList/programCodeList.component').then(m => m.ProgramCodeList)
-                },
-                {
-                    path: 'programcodeformview',
-                    loadComponent: () => import('./programCode/programCodeFormView/programCodeFormView.component').then(m => m.ProgramCodeFormView)
-                }
-            ]
+            loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
             path: 'recordlock',
@@ -440,30 +320,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'repairorder',
-            loadComponent: () => import('./repairOrder/repairOrder.component').then(m => m.RepairOrder),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'repairorderquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'repairorderquery',
-                    loadComponent: () => import('./repairOrder/repairOrderQuery/repairOrderQuery.component').then(m => m.RepairOrderQuery)
-                },
-                {
-                    path: 'repairorderlist',
-                    loadComponent: () => import('./repairOrder/repairOrderList/repairOrderList.component').then(m => m.RepairOrderList)
-                },
-                {
-                    path: 'repairorderformview',
-                    loadComponent: () => import('./repairOrder/repairOrderFormView/repairOrderFormView.component').then(m => m.RepairOrderFormView)
-                },
-                {
-                    path: 'repairorderworkorders',
-                    loadComponent: () => import('./repairOrder/repairOrderWorkOrders/repairOrderWorkOrders.component').then(m => m.RepairOrderWorkOrders)
-                }
-            ]
+            loadChildren: () => import('./repairOrder/repairOrder.routes').then(m => m.RepairOrderRoutes)
         },
         {
             path: 'specificinstruction',
@@ -494,26 +351,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'standardtext',
-            loadComponent: () => import('./standardText/standardText.component').then(m => m.StandardText),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'standardtextquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'standardtextquery',
-                    loadComponent: () => import('./standardText/standardTextQuery/standardTextQuery.component').then(m => m.StandardTextQuery)
-                },
-                {
-                    path: 'standardtextlist',
-                    loadComponent: () => import('./standardText/standardTextList/standardTextList.component').then(m => m.StandardTextList)
-                },
-                {
-                    path: 'standardtextformview',
-                    loadComponent: () => import('./standardText/standardTextFormView/standardTextFormView.component').then(m => m.StandardTextFormView)
-                }
-            ]
+            loadChildren: () => import('./standardText/standardText.routes').then(m => m.StandardTextRoutes)
         },
         {
             path: 'standardclosure',
@@ -810,76 +648,15 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'workordertype',
-            loadComponent: () => import('./workOrderType/workOrderType.component').then(m => m.WorkOrderType),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workordertypequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workordertypequery',
-                    loadComponent: () => import('./workOrderType/workOrderTypeQuery/workOrderTypeQuery.component').then(m => m.WorkOrderTypeQuery)
-                },
-                {
-                    path: 'workordertypelist',
-                    loadComponent: () => import('./workOrderType/workOrderTypeList/workOrderTypeList.component').then(m => m.WorkOrderTypeList)
-                },
-                {
-                    path: 'workordertypeformview',
-                    loadComponent: () => import('./workOrderType/workOrderTypeFormView/workOrderTypeFormView.component').then(m => m.WorkOrderTypeFormView)
-                }
-            ]
+            loadChildren: () => import('./workOrderType/workOrderType.routes').then(m => m.WorkOrderTypeRoutes)
         },
         {
             path: 'warehouse',
-            loadComponent: () => import('./warehouse/warehouse.component').then(m => m.Warehouse),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'warehousequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'warehousequery',
-                    loadComponent: () => import('./warehouse/warehouseQuery/warehouseQuery.component').then(m => m.WarehouseQuery)
-                },
-                {
-                    path: 'warehouselist',
-                    loadComponent: () => import('./warehouse/warehouseList/warehouseList.component').then(m => m.WarehouseList)
-                },
-                {
-                    path: 'warehouseformview',
-                    loadComponent: () => import('./warehouse/warehouseFormView/warehouseFormView.component').then(m => m.WarehouseFormView)
-                },
-                {
-                    path: 'warehousepartnumber',
-                    loadComponent: () => import('./warehouse/warehousePartNumber/warehousePartNumber.component').then(m => m.WarehousePartNumber)
-                }
-            ]
+            loadChildren: () => import('./warehouse/warehouse.routes').then(m => m.WarehouseRoutes)
         },
         {
             path: 'workcenter',
-            loadComponent: () => import('./workCenter/workCenter.component').then(m => m.WorkCenter),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workcenterquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workcenterquery',
-                    loadComponent: () => import('./workCenter/workCenterQuery/workCenterQuery.component').then(m => m.WorkCenterQuery)
-                },
-                {
-                    path: 'workcenterlist',
-                    loadComponent: () => import('./workCenter/workCenterList/workCenterList.component').then(m => m.WorkCenterList)
-                },
-                {
-                    path: 'workcenterformview',
-                    loadComponent: () => import('./workCenter/workCenterFormView/workCenterFormView.component').then(m => m.WorkCenterFormView)
-                }
-            ]
+            loadChildren: () => import('./workCenter/workCenter.routes').then(m => m.WorkCenterRoutes)
         },
         {
             path: 'workshift',
@@ -1127,6 +904,10 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: "popupcodesetup",
             loadComponent: () => import("./popupCodeSetup/popupCodeSetup.component").then(m => m.PopupCodeSetup)
+        },
+        {
+            path: "potentialareasofimpact",
+            loadChildren: () => import("./potentialAreasOfImpact/potentialAreasOfImpact.route").then(m => m.potentialAreasOfImpactRoute)
         }
     ]
 }];
