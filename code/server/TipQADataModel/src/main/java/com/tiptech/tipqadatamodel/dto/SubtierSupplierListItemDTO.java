@@ -31,7 +31,8 @@ public class SubtierSupplierListItemDTO {
     private String issuingAgencyCode;
     private String enterpriseIdentifier;
     private long gVendorPk;
-    
+    private String siteCode;
+
     public SubtierSupplierListItemDTO() {};
     
     public SubtierSupplierListItemDTO(Object[] queryResult, String level) {
@@ -52,6 +53,7 @@ public class SubtierSupplierListItemDTO {
         if (!isNull(queryResult[13])) {
             this.gVendorPk = ((BigDecimal)queryResult[13]).longValue();
         }
+        this.siteCode = (String)queryResult[14];
     };
 
     @Override
@@ -229,6 +231,14 @@ public class SubtierSupplierListItemDTO {
     public void setgVendorPk(long gVendorPk) {
         this.gVendorPk = gVendorPk;
     }
-    
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
 
 }

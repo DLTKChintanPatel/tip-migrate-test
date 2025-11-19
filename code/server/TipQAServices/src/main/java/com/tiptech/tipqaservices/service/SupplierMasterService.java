@@ -988,20 +988,61 @@ public class SupplierMasterService {
             response.setMessage( "INVALID_SUBTIER_SUPPLIER" );
             return response;
         }
-        
+
+        // Validate subtier's site code if provided
+        if ( req.getNewSubtierSiteCode() != null && !req.getNewSubtierSiteCode().isEmpty() ) {
+            GVendorSites subtierSiteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getNewSubtierSiteCode(), req.getNewSubtierNumber() );
+            if ( subtierSiteInfo == null ) {
+                logger.log( Level.DEBUG, "addSubtierSupplier: subtier site code not found for supplier" );
+                response.setMessage( "INVALID_SUBTIER_SITE_CODE" );
+                return response;
+            }
+            logger.log( Level.DEBUG, "addSubtierSupplier: validated subtier site code: " + req.getNewSubtierSiteCode() );
+        }
+
+        // Check for existing link - same supplier and site code combination
         SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
-        for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
-            if(temp.getgVendorPk() == subvend.getGVendorPk()){
-                return currentList;
+        if ( req.getNewSubtierSiteCode() != null && !req.getNewSubtierSiteCode().isEmpty() ) {
+            // Check if this specific site code already exists
+            for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+                if(temp.getgVendorPk() == subvend.getGVendorPk()
+                   && temp.getSiteCode() != null
+                   && temp.getSiteCode().equals(req.getNewSubtierSiteCode())){
+                    logger.log( Level.DEBUG, "addSubtierSupplier: subtier with this site code already exists" );
+                    return currentList;
+                }
+            }
+        } else {
+            // No site code provided, check if supplier already exists
+            for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+                if(temp.getgVendorPk() == subvend.getGVendorPk()){
+                    logger.log( Level.DEBUG, "addSubtierSupplier: subtier already exists" );
+                    return currentList;
+                }
             }
         }
-        
-        // get site pk
+
+        // get parent site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(siteInfo.getVNumber(), siteInfo.getBusinessUnit());
-        // insert site xref
-        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
+
+        // insert site xref - wrap in try-catch to handle duplicate key constraint violations
+        GVendorSubtiers link = null;
+        try {
+            link = gVendorSubtierDAO.CreateSubtierLink( siteInfo.getGVendorSitesPk(), subvend.getGVendorPk(), latestSupplierRevision );
+        } catch (Exception e) {
+            // Check if it's a duplicate key constraint violation
+            if (e.getMessage() != null && e.getMessage().contains("duplicate key")) {
+                logger.log( Level.DEBUG, "addSubtierSupplier: duplicate key constraint - subtier already exists" );
+                response.setMessage( "SUBTIER_ALREADY_EXISTS" );
+                return response;
+            }
+            // For other exceptions, log and return generic error
+            logger.log( Level.ERROR, "addSubtierSupplier: error creating subtier link", e );
+            response.setMessage( "SUBTIER_CREATE_FAILED" );
+            return response;
+        }
 
         if ( link == null ) {
             response.setMessage( "SUBTIER_CREATE_FAILED" );
