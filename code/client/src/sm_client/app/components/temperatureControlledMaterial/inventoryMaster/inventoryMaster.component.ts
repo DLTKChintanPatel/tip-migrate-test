@@ -73,6 +73,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     // Update amount properties for toggle functionality
     mechanicalLifeUpdateAmount: number = 0;
+    handlingLifeUpdateAmount: number = 0; // TFS-2331817: Corresponding HTML field implemented in this ticket (requirement unknown). Binding added to enable clearing when modal opens as per reported failure.
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
     @ViewChild("inventoryMasterMemoContainer") inventoryMasterMemoContainerComponent: DxHtmlEditorComponent;
@@ -126,6 +127,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         // Subscribe to enhanced modal events from list component (JMW-0001.06)
         this.subscribeToEventQueueService(this.domain, 'OPEN_ENHANCED_MASS_UPDATE_MODAL', (data: any) => {
 
+            // Reset modal data
+            this.mechanicalLifeUpdateAmount = 0;
+            this.handlingLifeUpdateAmount = 0;
             // Set modal state for mass update launch
             this.modalMode = data.mode || 'update';
             this.isModalReadOnly = false;
@@ -453,13 +457,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         if (this.mechanicalLifeUpdateValue > 0 && this.mechanicalLifeUpdateAmount > 0) {
             if (this.mechanicalLifeActionType === 'decrease') {
                 // Decrease: New Remaining = Current Remaining - Update Amount
-                const newRemaining = Math.max(0, this.newRemainingMechanicalLifeMinutes - this.mechanicalLifeUpdateAmount);
+                const newRemaining = Math.max(0, this.mechanicalLifeUpdateValue - this.mechanicalLifeUpdateAmount);
                 // New Accumulated Time = New Mechanical Life Minutes - New Remaining
                 this.newAccumulatedTime = this.mechanicalLifeUpdateValue - newRemaining;
                 this.newRemainingMechanicalLifeMinutes = newRemaining;
             } else if (this.mechanicalLifeActionType === 'increase') {
                 // Increase: New Remaining = Current Remaining + Update Amount
-                const newRemaining = this.newRemainingMechanicalLifeMinutes + this.mechanicalLifeUpdateAmount;
+                const newRemaining = this.mechanicalLifeUpdateValue + this.mechanicalLifeUpdateAmount;
                 // New Accumulated Time = New Mechanical Life Minutes - New Remaining
                 this.newAccumulatedTime = Math.max(0, this.mechanicalLifeUpdateValue - newRemaining);
                 this.newRemainingMechanicalLifeMinutes = newRemaining;
@@ -1789,6 +1793,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.newStagingLifeMinutes = 0;
         this.newLifeLimitExpDate = '';
         this.currentDateOfReceiptCompletion = '';
+        this.mechanicalLifeUpdateAmount = 0;
+        this.handlingLifeUpdateAmount = 0;
     }
 
     /**
