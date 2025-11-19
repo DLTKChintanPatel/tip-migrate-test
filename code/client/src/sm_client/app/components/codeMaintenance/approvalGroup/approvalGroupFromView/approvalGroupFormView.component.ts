@@ -136,7 +136,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 this.loadData();
                 if (this.domain.isNew) {
                     this.domain.isNew = false;
-                    this.navigateWithReload(['/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation'], {});
+                    this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation', {});
                 }
                 this.setUserAccess();
             });
@@ -157,7 +157,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         this.domain.saveDataDisable = true;
         if (this.domain.isNew) {
             this.domain.isNew = false;
-            this.navigateWithReload(['/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation'], {});
+            this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation', {});
         }
     }
 
