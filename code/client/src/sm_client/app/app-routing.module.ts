@@ -4,6 +4,7 @@ import { ModuleAccessGuard } from './services/module-access.guard';
 import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
+import { GlobalProductParametersRoute } from './components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.route';
 import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
 import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
@@ -3019,41 +3020,7 @@ export const routes: Routes = [
           ...AcWorkDayRoute,
 
           // Global Product Parameters Module
-          {
-            path: 'globalproductparameters',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.component').then(m => m.GlobalProductParametersComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'globalproductparametersactivation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'globalproductparametersactivation',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersActivation/globalProductParametersActivation.component').then(m => m.GlobalProductParametersActivationComponent)
-              },
-              {
-                path: 'globalproductparameterscomment',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersComment/globalProductParametersComment.component').then(m => m.GlobalProductParametersCommentComponent)
-              },
-              {
-                path: 'globalproductparameterscompanysetup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersCompanySetup/globalProductParametersCompanySetup.component').then(m => m.GlobalProductParametersCompanySetupComponent)
-              },
-              {
-                path: 'globalproductparametersdmviewerlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersDmViewerList/globalProductParametersDmViewerList.component').then(m => m.GlobalProductParametersDmViewerListComponent)
-              },
-              {
-                path: 'globalproductparametershistory',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersHistory/globalProductParametersHistory.component').then(m => m.GlobalProductParametersHistoryComponent)
-              },
-              {
-                path: 'globalproductparameterspasswordrequirements',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.component').then(m => m.GlobalProductParametersPasswordRequirementsComponent)
-              }
-            ]
-          },
+          ...GlobalProductParametersRoute,
 
           // Menu Item Access - Security Critical
           {
