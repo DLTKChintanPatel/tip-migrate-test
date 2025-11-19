@@ -12435,4 +12435,5 @@ HOST_MANAGED_ROUTING_PROMPT=Do you wish to make this routing a Host Managed Rout
 MRP_TYPE=MRP Type
 HOST_MANAGED=Host Managed
 PREVENT_UM_0005=Please enter a Host Organization
-PREVENT-UM-0006=Please enter a Routing Revision
+PREVENT_UM_0006=Please enter a Routing Revision
+DELETE_HOST_STEP_CONFIRM=Do you wish to continue to delete the Host Step?
