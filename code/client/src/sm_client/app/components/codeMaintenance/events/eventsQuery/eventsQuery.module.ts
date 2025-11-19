@@ -15,6 +15,9 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module';
 
+// MIGRATION: EventsQueryComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -28,8 +31,14 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
   {
     path: '',
   }
-]),
+])
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsQueryModule { }
 

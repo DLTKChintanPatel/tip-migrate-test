@@ -22,20 +22,22 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'log-events-query',
     templateUrl: './logEventsQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
     CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
     PartNumberFindFormComponent,
     WorkOrderFindFormComponent,
     DataSegmentFindFormComponent,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    LoginIdFindFormComponent
   ]
 })
 

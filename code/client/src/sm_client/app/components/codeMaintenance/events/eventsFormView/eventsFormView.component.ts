@@ -20,6 +20,8 @@ import {SnEventHist} from "src/sm_client/app/common/dataservice/domain/snEventHi
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import * as lodash from 'lodash';
 import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 
 @Component({
     selector: 'events-form-view',
@@ -27,9 +29,13 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        GridComponent
+    ]
+})
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;
     domain: EventsDomain;

@@ -17,16 +17,19 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'traceable-element-transactions',
     templateUrl: './traceableElementTransactions.html',
     standalone: true,
     imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
         GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
         TipAttachmentBarComponent
     ]
   })
@@ -48,6 +51,11 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
         this.vari = this.angularDataService.returnLanguage();
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
         // Removed UI-Router reference - replaced with NavigationService
     }
 

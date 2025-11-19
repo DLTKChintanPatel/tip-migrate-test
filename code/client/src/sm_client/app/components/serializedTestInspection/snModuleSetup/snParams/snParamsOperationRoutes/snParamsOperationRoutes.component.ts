@@ -10,6 +10,8 @@ import { SnParamsOperationRoutesService } from './snParamsOperationRoutes.servic
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-operation-routes',
@@ -17,7 +19,10 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        OperationFindFormComponent
     ]
 })
 export class SnParamsOperationRoutes extends SnParamsCommonController implements OnInit, OnDestroy  {

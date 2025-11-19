@@ -271,6 +271,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
         this.sfeDomain = sfeDomain;
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngAfterViewInit(): void {
@@ -409,7 +414,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             }
         });
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-        if (this.stateParams.ncsn && this.stateParams.ncsn > 0 && this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.nonconformance")) {
+        if (this.stateParams.ncsn && this.stateParams.ncsn > 0 && this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/nonconformance")) {
             self.loadData();
             this.updateRecordAndSave(this.stateParams.ncsn);
         }

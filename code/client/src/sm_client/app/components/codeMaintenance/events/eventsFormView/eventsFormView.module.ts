@@ -15,6 +15,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
+// MIGRATION: EventsFormViewComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         FormsModule,
@@ -23,9 +26,16 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule,
-        EventsFormViewComponent
+        GridModule
+        // MIGRATION: EventsFormViewComponent is now standalone and loaded via routes
+        // EventsFormViewComponent removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsFormViewModule { }
 

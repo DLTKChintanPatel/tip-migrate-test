@@ -1,6 +1,8 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog'
 // MIGRATION: UI-Router removed
@@ -23,11 +25,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './traceElementStatus.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-  ]
-  })
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        GenericCodeMaintenanceQueryComponent
+    ]
+})
 export class TraceElementStatus extends BaseComponentController {
     traceElementStatusService: TraceElementStatusService;
     angularDataService: AngularDataService;
@@ -119,7 +125,7 @@ export class TraceElementStatus extends BaseComponentController {
         this.domain.currentSelectedRecord.addPageFooter = "F";
         this.domain.currentSelectedRecord.pageFooterMtsn = 0;
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
-        this.router.navigate([this.convertStateToRoute('app.traceelementstatus.traceelementstatusformview')], { queryParams: {} });
+        this.navigate(['/app/traceelementstatus/traceelementstatusformview'], {});
     }
 
     cancelEdit() {

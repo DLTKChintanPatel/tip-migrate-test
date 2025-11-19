@@ -753,6 +753,10 @@ export const routes: Routes = [
         loadChildren: () => import("./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.route").then(m => m.TraceableBomRoute)
       },
       {
+        path: 'tcsessionvariables',
+        loadChildren: () => import('./components/traceableConfiguration/tcSessionVariables/tcSessionVariables.route').then(m => m.tcSessionVariablesRoute)
+      },
+      {
         path: 'traceableconfiguration',
         loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration),
         children: [
@@ -2007,6 +2011,10 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'viewdpmresults',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.route').then(m => m.viewDpmResultsRoute)
+      },
+      {
         path: 'commoncalibration',
         loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibration.component').then(m => m.CommonCalibrationComponent),
         children: [
@@ -2046,7 +2054,7 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processmonthlyresults',
@@ -2301,10 +2309,6 @@ export const routes: Routes = [
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
-      },
-      {
         path: 'shop-floor-execution',
         children: [
           {
@@ -2315,7 +2319,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2549,6 +2553,10 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'internalcustserialnumrel',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.route').then(m => m.internalCustSerialNumRelRoute)
+      },
+      {
         path: 'ipinspect',
         loadComponent: () => import('./components/ipInspect/ipInspect.component').then(m => m.IpInspectComponent),
         children: [
@@ -2693,7 +2701,7 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processmonthlyresults',
@@ -2720,12 +2728,24 @@ export const routes: Routes = [
         loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
       },
       {
+        path: 'snnotificationtemplate',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.route').then(m => m.snNotificationTemplateRoute)
+      },
+      {
+        path: 'snprocreporttype',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.route').then(m => m.snProcessReportTypeRoute)
+      },
+      {
+        path: 'snparams',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snParams/snParams.route').then(m => m.snParamsRoute)
+      },
+      {
         path: 'sfedashboard',
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
+        path: 'serialnumassignments',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.route').then(m => m.serialNumAssignmentsRoute)
       },
       {
         path: 'shop-floor-execution',
@@ -2912,7 +2932,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2956,36 +2976,15 @@ export const routes: Routes = [
       },
       {
         path: 'testinspect',
-        children: [
-          {
-            path: 'testinspectcreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate',
-            pathMatch: 'full'
-          },
-          {
-            path: 'testinspectnccreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate',
-            pathMatch: 'full'
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/TestInspect/testInspect.route').then(m => m.testInspectRoute)
+      },
+      {
+        path: 'traceelementstatus',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.route').then(m => m.traceElementStatusRoute)
       },
       {
         path: 'traceableelementtransactions',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
-        children: [
-          {
-            path: 'traceableelementtransactionsformview',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component').then(m => m.TraceableElementTransactionsFormView)
-          },
-          {
-            path: 'traceableelementtransactionslist',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component').then(m => m.TraceableElementTransactionsList)
-          },
-          {
-            path: 'traceableelementtransactionsquery',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsQuery/traceableElementTransactionsQuery.component').then(m => m.TraceableElementTransactionsQuery)
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.route').then(m => m.traceableElementTransactionsRoute)
       },
       {
         path: 'workordertraveller',

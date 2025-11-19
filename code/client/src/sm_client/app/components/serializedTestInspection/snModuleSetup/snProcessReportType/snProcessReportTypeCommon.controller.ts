@@ -46,15 +46,15 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['/app/snprocreporttype/snprocreporttypelist']);
+        this.navigate(['/app/snprocreporttype/snprocreporttypelist'], {});
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/snprocreporttype/snprocreporttypegeneral']);
+        this.navigate(['/app/snprocreporttype/snprocreporttypegeneral'], {});
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/snprocreporttype/snprocreporttypebody']);
+        this.navigate(['/app/snprocreporttype/snprocreporttypebody'], {});
     }
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {
@@ -117,8 +117,8 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.snprocreporttype.snprocreporttypegeneral',
-            'app.snprocreporttype.snprocreporttypebody'
+            '/app/snprocreporttype/snprocreporttypegeneral',
+            '/app/snprocreporttype/snprocreporttypebody'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

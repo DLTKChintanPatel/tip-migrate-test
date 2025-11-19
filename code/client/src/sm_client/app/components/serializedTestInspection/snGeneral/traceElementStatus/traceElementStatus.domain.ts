@@ -36,7 +36,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'SNfrmSnItemStatus214';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceelementstatus");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceelementstatus");
         this.clear();
         this.clearQueryData();
     }

@@ -9,6 +9,7 @@ import { SnParamsValidationService } from './snParamsValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SnParamsService } from '../snParams.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-validation',
@@ -16,7 +17,8 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]})
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
@@ -111,4 +113,4 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
         }
         return doLogout;
     }
-}// Missing CommonModule export
+}
