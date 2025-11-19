@@ -50,7 +50,7 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             "personnelClass": '',
             "personnelClassDesc":''
         }
@@ -61,8 +61,8 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "personnelClass":     this.domain.userData.personnelClass,
-            "personnelClassDesc": this.domain.userData.personnelClassDesc,
+            "personnelClass":     this.domain.queryData.personnelClass,
+            "personnelClassDesc": this.domain.queryData.personnelClassDesc,
             "rStatus":            this.domain.active == true ? "A" : "I",
             "businessUnit":       this.userData.businessUnit,
             "queryLbu":           this.domain.usingChildren
