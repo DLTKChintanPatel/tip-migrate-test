@@ -7,11 +7,11 @@ export const BusinessUnitSetupRoute: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'list',
+        redirectTo: 'businessunitlist',
         pathMatch: 'full'
       },
       {
-        path: 'list',
+        path: 'businessunitlist',
         loadComponent: () => import('./businessUnitList/businessUnitList.component').then(m => m.BusinessUnitListComponent)
       },
       {

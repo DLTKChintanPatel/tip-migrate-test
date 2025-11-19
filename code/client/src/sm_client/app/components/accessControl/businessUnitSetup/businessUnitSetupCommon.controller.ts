@@ -173,7 +173,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.currentBuRecord = {};
                 }
-                this.router.navigate(['/app/access-control/business-unit-setup/list']).then(() => window.location.reload());
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
             }
         });
     }
@@ -348,11 +348,9 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         });
     }
 
-    createBusinessUnit() {  
-        this.router.navigate(['/app/access-control/business-unit-setup/businessunitactivation']).then(()=>{
-            this.domain.createNewRecord(this.addBusinessUnit);  
-        });
-       
+    createBusinessUnit() {
+        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation'], {});
+        this.domain.createNewRecord(this.addBusinessUnit);
     }
 
     getGtGridConfigs () {
@@ -410,7 +408,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.businessUnitList = [];
                 }
-                this.router.navigate(['/app/access-control/business-unit-setup/list']).then(() => window.location.reload());
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
             }
         });
     }
@@ -427,7 +425,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.businessUnitList = [];
 
                 }
-                this.router.navigate(['/app/access-control/business-unit-setup/list']).then(() => window.location.reload());
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
             }
         });
     }
