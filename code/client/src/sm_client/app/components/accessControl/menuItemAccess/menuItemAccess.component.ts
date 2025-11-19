@@ -41,7 +41,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccess")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/accesscontrol/menuitemaccess")) {
             this.domain.clear();
         }
         this.activate();
@@ -116,13 +116,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.router.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.securitygrouplist')]);
+                this.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.securitygrouplist')]);
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.router.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.menuitemaccessdetails')]);
+                this.navigate([this.convertStateToRoute('app.accesscontrol.menuitemaccess.menuitemaccessdetails')]);
             }
         }
     }
@@ -217,10 +217,10 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             //     doLogout = false;
             //     break;
             case "stateChange":
-                if (transitionInfo.goingToState.includes("menuitemaccessdetails") && !this.domain.currentSelectedModule) {
+                if (transitionInfo.goingToState.includes("/menuitemaccessdetails") && !this.domain.currentSelectedModule) {
                     return false;
                 }
-                if (transitionInfo.goingToState.includes("securitygrouplist") && this.domain.accessTypeChanged) {
+                if (transitionInfo.goingToState.includes("/securitygrouplist") && this.domain.accessTypeChanged) {
                     return false;
                 }
                 super.cleanup();
