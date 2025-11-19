@@ -84,4 +84,4 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
         delete gridConfig['columnChooser'];
         return gridConfig;
     }
-}// Missing CommonModule export
+}

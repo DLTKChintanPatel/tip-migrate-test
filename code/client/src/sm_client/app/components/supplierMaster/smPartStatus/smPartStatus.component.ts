@@ -27,7 +27,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
 import { SrSetup } from 'src/sm_client/app/common/dataservice/domain/srSetup.model';
 import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveResponseDTO.model';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -100,13 +100,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        // TODO: Fix hlog usage - $log.info("tsPartStatus7: " + this.domain.accessMap.tsPartStatus7);
 
         this.isSmPartStatusViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartStatusViewOnly;
@@ -125,7 +124,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.loadSMPartStatusGrid();
@@ -144,7 +143,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.loadSMPartStatusGrid();
@@ -203,7 +202,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
         
         this.smPartStatusService.getPartStatusList(partStatusRequestDTO).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -223,7 +221,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "businessUnit": this.domain.supplierBusinessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getGVendor(gVendorRequestDto));
-        // TODO: Fix hlog usage - $log.info("loadGVendor received: " + data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -241,7 +238,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "RStatus":        'A'
         };
         const data = await firstValueFrom(this.smPartStatusService.getSupplierStatusList(codeRequestDTO));
-        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -257,7 +253,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getHostOrganizationList(codeRequestDTO));
-        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -295,7 +290,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: PartStatusResponseDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -304,15 +298,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onCellClick = (e: CellClickEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.column && (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo")) {
                 e.component.selectRows([e.key], false);
             }
         };
 
         gridConfig.onInitNewRow = (e: InitNewRowEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
-            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.whoModified = this.userData.loginId;
             e.data.supplierNumber = this.domain.currentSupplierNumber;
@@ -327,20 +318,17 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onRowInserting = (e: RowInsertingEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             let defer = $.Deferred();
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
         };
 
         gridConfig.onRowInserted = (e: RowInsertedEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             e.component.columnOption("partNumber", "allowEditing", false);
             this.dataModified();
         };
 
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             e.cancel = true;
             if ((e.oldData.partNumber != e.newData.partNumber) && e.newData.partNumber) {
                 let params: ValidatePartNumberRequestDTO = {
@@ -366,7 +354,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
         };
 
@@ -537,7 +524,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     deleteRows(rowKeys: PartStatusResponseDTO[]): void {
         rowKeys.forEach(row => {
-            // TODO: Fix hlog usage - $log.info('clickDelete row', row);
             let index: number = this.smPartStatusGridData.indexOf(row);
             this.smPartStatusGridData.splice(index, 1);
             this.deleteRow(row);
@@ -575,7 +561,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     clickAdd(): void {
-        // TODO: Fix hlog usage - $log.info('clickAdd');
         this.smPartStatusGrid.getGridInstance().addRow();
     }
 

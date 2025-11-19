@@ -31,4 +31,4 @@ export class SixMonth extends ProcessMonthlyResultsCommonController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}

@@ -67,4 +67,4 @@ export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController i
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}// Missing CommonModule export
+}
