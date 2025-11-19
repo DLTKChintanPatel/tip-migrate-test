@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +8,6 @@ import { EndUsePartModelCommonController } from './endUsePartModelCommon.control
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
 import * as lodash from 'lodash';
@@ -23,7 +22,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         CommonModule,
         RouterModule,
         FormsModule
-    ],  })
+    ]
+})
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelService: EndUsePartModelService;
     angularDataService: AngularDataService;
@@ -169,7 +169,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
+                    this.navigate(['/app/codemaintenance/endusepartmodel/endusepartmodellist']);
                 }
             }
         });

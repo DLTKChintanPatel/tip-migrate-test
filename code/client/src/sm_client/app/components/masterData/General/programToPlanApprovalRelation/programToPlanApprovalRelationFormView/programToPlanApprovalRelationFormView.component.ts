@@ -4,9 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-// MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -24,8 +24,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'program-to-plan-approval-relation-form-view',
@@ -33,11 +33,13 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
         FormsModule,
+        DxTextBoxModule,
+        GridComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
-    ],})
+    ]
+})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
     domain: ProgramToPlanApprovalRelationDomain;
@@ -139,7 +141,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.selectedRelation = e.data;
@@ -168,7 +169,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -209,7 +209,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         let params: DeleteGdProgramToLoginRequestDTO = {
             "gdProgramToLogin": this.selectedRelation,
             "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren,
+            "queryLbu":         this.domain.queryData.usingChildren,
         };
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).subscribe(data => {
             if (data.message) {
@@ -316,7 +316,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -346,7 +346,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             let params: GdProgramToLoginListRequestDTO = {
                 "programCode":  programCodeData.programCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params))
                 .then(data => {

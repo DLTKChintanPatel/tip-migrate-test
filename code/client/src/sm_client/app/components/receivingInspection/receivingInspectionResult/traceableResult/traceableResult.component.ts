@@ -56,6 +56,10 @@ import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetail
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'traceable-result',
@@ -68,7 +72,20 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipQaUiLabelComponent
+        TipQaUiLabelComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipValidationTypeInfoComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        MemoTextFindFormComponent,
+        TipUidFormComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipLinkedNcCreationPromptComponent,
+        RiNcHistory,
+        RiLabel
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
@@ -288,7 +305,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.setLanguageFromUiConfiguration();
         }
         this.getRIResultAttachmentSettings();
-        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadGridDataLocal();
                 this.loadData();
@@ -327,7 +344,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.RiResultControllerFunctionalities();
 
         if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
+            && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance") 
             && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
@@ -533,7 +550,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            this.router.navigate([this.convertStateToRoute('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() } });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }
     }
 
@@ -1141,7 +1158,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "snPwadmin":      this.snPwadmin,
             "accessType":     "E"
         };
-        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tcdetail')], { queryParams: params });
+        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
     }
 
     clickConfiguration(): void {

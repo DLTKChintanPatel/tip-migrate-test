@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,20 +15,22 @@ import { ProjectToProgramRelationCommonController } from '../projectToProgramRel
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import * as lodash from 'lodash';
-import $log from 'hlog'
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'project-to-program-relation-query',
 	templateUrl: './projectToProgramRelationQuery.html',
     standalone: true,
     imports: [
         FormsModule,
+        TipTrimSpaceModule,
         GenericCodeMaintenanceQueryComponent,
         ProjectFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ]    
-  })
+    ]
+})
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;
     angularDataService: AngularDataService;
@@ -65,19 +67,18 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
     }
 
     projectFindFormOkClicked(rows) {
-        this.domain.userData.project = rows[0].project;
+        this.domain.queryData.project = rows[0].project;
     }
 
     queryData(){
         let params: ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "project":      this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
-            "projectDesc":  this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "project":      this.domain.queryData.project ? lodash.toUpper(this.domain.queryData.project) : "",
+            "projectDesc":  this.domain.queryData.projectDesc ? this.domain.queryData.projectDesc : "",
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.projectToProgramRelationQueryService.getNCProjectList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('ProjectList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

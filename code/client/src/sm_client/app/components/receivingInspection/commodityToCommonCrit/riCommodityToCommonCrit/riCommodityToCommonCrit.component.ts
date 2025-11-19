@@ -128,7 +128,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             let params : GetRiCommodityToCommonCritListRequestDTO = {
                 "commRefNum":   currentCommodityCode.commRefNum,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentCommodityCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.riCommodityToCommonCritService.getRiCommodityToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {

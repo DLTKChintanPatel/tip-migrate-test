@@ -46,9 +46,12 @@ interface RskApprovalsData extends RskData {
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
-        DxHtmlEditorModule,        GridComponent,
-        FormsModule
-    ],    
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
+    ],
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskData: RskApprovalsData;

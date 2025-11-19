@@ -26,11 +26,6 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         usingChildren : boolean;
         [key: string]: any;
     };
-    userData: {
-        active: boolean;
-        usingChildren : boolean;
-        [key: string]: any;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -65,10 +60,6 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
-            "active":        true,
-            "usingChildren": false
-        };
-        this.userData = {
             "active":        true,
             "usingChildren": false
         };

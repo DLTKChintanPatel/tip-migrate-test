@@ -38,7 +38,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.rsktype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/rsktype")) {
             this.domain.clear();
         }
         this.useHistory = null;

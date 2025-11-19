@@ -6,8 +6,9 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { DefectFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+
 export type FactoryToDefectRelationDomainEventTypes = DomainEventTypes | "FACTORY_CHANGED";
 
 @Injectable({
@@ -20,8 +21,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData
-    userData: { usingChildren: boolean, factoryCode: string;};
+    queryData: { usingChildren: boolean, factoryCode: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -31,12 +31,11 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     viewOnly: boolean;
     currentDefectCodeData: DefectFactoryRelDTO[];
 
-    constructor () {
+    constructor() {
         super();
         this.buIndependent = false;
-        
         this.menuAccessKey = 'MDfrmFactoryToDefect953';
-        this.tabInfoList = this.getDefaultTabInfoList("app.factorytodefectrelation", "DEFECT_CODE_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/factorytodefectrelation", "DEFECT_CODE_RELATION", "defectcode");
         this.clear();
     }
 
@@ -153,36 +152,10 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             usingChildren: false,
             factoryCode: ''
         };
-        this.userData = {
-            usingChildren: false,
-            factoryCode: ''
-        };
-    }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
-            }
-        ];
     }
 }

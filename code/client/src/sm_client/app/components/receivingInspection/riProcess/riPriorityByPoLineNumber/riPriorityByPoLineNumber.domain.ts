@@ -21,8 +21,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
     currentSelectedRecord: RiPriorityWithNamesDTO;
     originalGridData: (RiPriorityWithNamesDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +35,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'RIfrmRiPriorityPo23';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.riprioritybypolinenumber", "BY_PO_LINE_NUMBER");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/riprioritybypolinenumber", "BY_PO_LINE_NUMBER");
         this.clear();
     }
 
@@ -50,10 +49,6 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

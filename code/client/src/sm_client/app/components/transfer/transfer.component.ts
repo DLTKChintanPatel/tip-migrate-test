@@ -400,7 +400,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
-                            this.router.navigate(['/app/receiving-inspection/identification'], { queryParams: paramsToRI, skipLocationChange: false });
+                            this.router.navigate(['/app/receivinginspection/receivinginspectionidentification'], { queryParams: paramsToRI, skipLocationChange: false });
                             return;
                         }
                     }
@@ -1371,7 +1371,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			'app/complainthandling/chclosure': 'app/complainthandling/chclosure',
 			'app/nonconformance/ncidentification': 'app/nonconformance/ncidentification',
 			'app/dashboard': 'app/dashboard',
-			'app/riskmanagement/rskList': 'app/riskmanagement/rskList'
+			'app/riskmanagement/rsklist': 'app/riskmanagement/rsklist'
 		};
 		
 		return mappings[route] || ('/' + route.replace(/_/g, '-'));
