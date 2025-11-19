@@ -219,6 +219,9 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.domain.currentSelectedRecord.allowSupervisorOverride = "T";
         this.commentsText = "";
         this.initAttachmentBars();
+
+        // Fix: Mark as unsaved so navigation warning appears
+        this.domain.saveDataDisable = false;
     }
 
 

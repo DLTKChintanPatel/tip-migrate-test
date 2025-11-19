@@ -948,18 +948,19 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.inspectionComplete();
     }
 
-    viewAuditTrail() {
-        if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
-            };
-            this.riAuditTrail.loadComponent().then(element => {
-                element.openRiAuditTrailModal(params);
-            })
-        }
-    }
+    // Old viewAuditTrail method - Commented out as new generic tip-audit-trail component is now used via history icon
+    // viewAuditTrail() {
+    //     if (this.domain.modifiedRiIdentRec.riRecord) {
+    //         let params: RiAuditTrailModalParams = {
+    //             "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
+    //             "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+    //             "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
+    //         };
+    //         this.riAuditTrail.loadComponent().then(element => {
+    //             element.openRiAuditTrailModal(params);
+    //         })
+    //     }
+    // }
 
     openRIAssociatedSubTierModal() {
         let prevAssociatedSubtiersRequestDTO = {
@@ -1226,7 +1227,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         "snSetup":        this.snSetup,
                         "snPwadmin":      this.snPwadmin,
-                        "accessType":     "E"
+                        "accessType":     "E",
+                        "stateToReturn":  "app.receivinginspection.nontraceableresult"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
                         this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );

@@ -27,7 +27,7 @@ public class SFEWitnessTransSaveRequestDTO {
     private Long attachmentGroup;
     private String operationStatus;
     private String partNumber;
-    private long routeRev;
+    private long auditTrailRevision;
     private String whoModifiedStep;
 
     public String getWorkOrder() {
@@ -134,12 +134,12 @@ public class SFEWitnessTransSaveRequestDTO {
         this.partNumber = partNumber;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getWhoModifiedStep() {

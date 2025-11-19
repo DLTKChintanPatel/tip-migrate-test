@@ -28,7 +28,7 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
     private String deptCode;
     private String workCenter;
     private String priorityOverrideType;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String alternate;
     private Long alternateGrp;
 
@@ -73,7 +73,7 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
         this.deptCode = (String) element[i++];
         this.workCenter = (String) element[i++];
         this.priorityOverrideType = (String) element[i++];
-        this.mrpRouteRev = (String) element[i++];
+        this.routingRevision = (String) element[i++];
         this.alternate = (String) element[i++];
         this.preventIfPriorIncomplete = (String) element[i++];
         this.alternateGrp = element[i] == null ? null : ((Number) element[i]).longValue();
@@ -257,12 +257,12 @@ public class GRouteOperationStepsDetailsDTO implements Comparable<GRouteOperatio
         this.priorityOverrideType = priorityOverrideType;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

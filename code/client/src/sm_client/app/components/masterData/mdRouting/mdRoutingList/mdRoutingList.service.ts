@@ -30,7 +30,7 @@ export class MdRoutingListService {
   }
 
   // ✅ ADD THIS METHOD - Same as ItemMaster grid columns
-  getListGridColumns(lang: Map<string, string>) {
+  getListGridColumns(lang: Map<string, string>, isBUOracleERPIntegrated?: boolean) {
       let columns: Array<TipGridColumn> = [
           {
               "alignment": 'center',
@@ -44,8 +44,8 @@ export class MdRoutingListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'routeRev',
-              "caption": lang["ROUTING_REVISION"]
+              "dataField": 'auditTrailRevision',
+              "caption": lang["AUDIT_TRAIL_REVISION"]
           },
           {
               "alignment": 'center',
@@ -54,8 +54,8 @@ export class MdRoutingListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'mrpRouteRev',
-              "caption": lang["MRP_REVISION"]
+              "dataField": 'routingRevision',
+              "caption": lang["ROUTING_REVISION"]
           },
           {
               "alignment": 'center',
@@ -115,6 +115,14 @@ export class MdRoutingListService {
               "caption": lang["PLAN_REVISION"]
           }
       ];
+      // Add Route Released column for non-Oracle ERP integrated systems
+      if (!isBUOracleERPIntegrated) {
+          columns.push({
+              "alignment": 'center',
+              "dataField": 'routeReleased',
+              "caption": lang["ROUTING_RELEASED"]
+          });
+      }
       return columns;
   }
     

@@ -6,11 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.GtCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillLevelValidationRequestDTO;
@@ -31,6 +34,8 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -66,6 +71,9 @@ public class SkillValidationService {
     private UtilDAO utilDAO;
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private GInspSkillLevelDAO inspSkillLevelDAO;
     
     public SkillLevelValidationResponseDTO getSkillLevelValidation(SkillLevelValidationRequestDTO req) throws SQLException{
         SkillLevelValidationResponseDTO response = new SkillLevelValidationResponseDTO();
@@ -135,4 +143,20 @@ public class SkillValidationService {
         }
         return resp;
     }
+
+    public boolean checkSkillLevelActive(String skillLevel, String businessUnit) {
+        try {
+            List<String> businessUnitList=new ArrayList<>();
+            businessUnitList.add(businessUnit);
+            GInspSkillLevel inspSkillLevel =inspSkillLevelDAO.checkActiveSkillLevel(skillLevel,businessUnitList);
+            boolean isActive=false;
+            if(!isNull(inspSkillLevel)) {
+                isActive=true;
+            }
+            return isActive;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 }

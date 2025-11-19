@@ -174,10 +174,10 @@ public class InspectionUtilService {
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
-                    if(gWorkOrders.getRouteRev() == null) {
-                        gWorkOrders.setRouteRev(0L);
+                    if(gWorkOrders.getAuditTrailRevision() == null) {
+                        gWorkOrders.setAuditTrailRevision(0L);
                     }
-                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setAuditTrailRevision(gWorkOrders.getAuditTrailRevision() + 1);
                     gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
                     gWorkOrders.setWhoModifiedRouting(whoModified);
                     gWorkOrders.setDateModifiedRouting(modifiedDate);
@@ -298,7 +298,7 @@ public class InspectionUtilService {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
             wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
-                    wo.getRouteRev(),
+                    wo.getAuditTrailRevision(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());
             if(workOrderCompleteResponse.isChangeOperationStatusToS()) {
@@ -392,10 +392,10 @@ public class InspectionUtilService {
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
-                    if(gWorkOrders.getRouteRev() == null) {
-                        gWorkOrders.setRouteRev(0L);
+                    if(gWorkOrders.getAuditTrailRevision() == null) {
+                        gWorkOrders.setAuditTrailRevision(0L);
                     }
-                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setAuditTrailRevision(gWorkOrders.getAuditTrailRevision() + 1);
                     gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
                     gWorkOrders.setWhoModifiedRouting(whoModified);
                     gWorkOrders.setDateModifiedRouting(modifiedDate);

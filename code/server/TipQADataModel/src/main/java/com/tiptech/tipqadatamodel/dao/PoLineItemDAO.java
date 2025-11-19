@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.enums.PoNumberFindFormColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -64,6 +65,7 @@ public class PoLineItemDAO extends BaseDAO{
         Long takeRows = 0L;
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         String currentDate = "";
         
@@ -84,7 +86,9 @@ public class PoLineItemDAO extends BaseDAO{
             // Handle filtering
             if (req.getLoadOptions().containsKey("filter")) {
                 Map<String, Map<String, String>> result = PoNumberFindFormColumns.toMap();
-                filterString = paginationUtilDAO.getFilterString(req.getLoadOptions().get("filter"), result);
+                ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(req.getLoadOptions().get("filter"), result);
+                filterString = filterCriteria.getFilterString();
+                filterParams = filterCriteria.getParameters();
                 filterString = filterString.replace("#compositeKey", getCompositeKeyExpression());
                 // Do not replace table names here as they are referenced directly in the CTE
             }
@@ -310,7 +314,11 @@ public class PoLineItemDAO extends BaseDAO{
                 query.setParameter("siteCode", req.getSiteCode());
             }
         }
-        
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
         // Process query results
         List<Object[]> queryResponse = query.list();
         Long totalCount = 0L;
@@ -457,7 +465,7 @@ public class PoLineItemDAO extends BaseDAO{
          if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
              query.setParameter("siteCode", req.getSiteCode());
          }
-         
+
          List<Object[]> queryResponse = query.list();
          
          for (Object item[] : queryResponse) {

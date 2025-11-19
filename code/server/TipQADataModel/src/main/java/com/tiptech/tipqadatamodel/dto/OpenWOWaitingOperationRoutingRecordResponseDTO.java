@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 public class OpenWOWaitingOperationRoutingRecordResponseDTO {
     private String workOrder;
     private String partNumber;
-    private Long routeRev;
+    private Long auditTrailRevision; //  // TFS-2506375
     private long stepOrder;
     private String stepOrderDesc;
     private long stepOrderSub;
@@ -37,7 +37,7 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
     public OpenWOWaitingOperationRoutingRecordResponseDTO(Object[] element) {
         this.workOrder = (String) element[0];
         this.partNumber = (String) element[1];
-        this.routeRev = (element[2] != null)?((BigDecimal)element[2]).longValueExact() : 0;
+        this.auditTrailRevision = (element[2] != null)?((BigDecimal)element[2]).longValueExact() : 0;
         this.workOrderRevision = (element[3] != null)?((Number)element[3]).longValue() : 1L;
         this.stepOrder = (element[4] != null)?((BigDecimal)element[4]).longValueExact() : 0;
         this.stepOrderDesc = (String)element[5];
@@ -70,12 +70,12 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
         this.partNumber = partNumber;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public long getStepOrder() {
