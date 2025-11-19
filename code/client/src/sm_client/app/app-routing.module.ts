@@ -5,6 +5,7 @@ import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
 import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
+import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
 /**
  * Main Angular Router configuration - Angular 20 Optimized
@@ -3015,25 +3016,7 @@ export const routes: Routes = [
           ...AcSecurityGroupRoute,
 
           // AC Work Day Module
-          {
-            path: 'acworkday',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.component').then(m => m.AcWorkDay),
-            children: [
-              {
-                path: '',
-                redirectTo: 'acworkdaylist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'acworkdaylist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayList/acWorkDayList.component').then(m => m.AcWorkDayList)
-              },
-              {
-                path: 'acworkdayformview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayFormView/acWorkDayFormView.component').then(m => m.AcWorkDayFormView)
-              }
-            ]
-          },
+          ...AcWorkDayRoute,
 
           // Global Product Parameters Module
           {
