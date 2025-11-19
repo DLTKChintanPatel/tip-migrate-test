@@ -48,7 +48,7 @@ BEGIN
                                         AND gmu.BUSINESS_UNIT = gwoos.BUSINESS_UNIT
                                         WHERE gmu.MODULE = 'SN'
                                         AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' AND gwoos.OPERATION_STATUS IN ('W', 'S') 
-                                        AND gwoos.ROUTE_REV = (SELECT MAX(gwoos1.ROUTE_REV)
+                                        AND gwoos.AUDIT_TRAIL_REVISION = (SELECT MAX(gwoos1.AUDIT_TRAIL_REVISION)
                                                                 FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
                                                                 WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
                                                                 AND gwoos1.OPERATION_CODE = gwoos.OPERATION_CODE
@@ -66,7 +66,7 @@ BEGIN
                                             AND GT_MASTER_USAGE.MODULE = 'SN'
                                             AND gwoos.LAUNCH_EXTERNAL_TYPE = 'N' 
                                             AND gwoos.OPERATION_STATUS IN ('W', 'S') 
-                                            AND gwoos.ROUTE_REV = (SELECT MAX(gwoos1.ROUTE_REV)
+                                            AND gwoos.AUDIT_TRAIL_REVISION = (SELECT MAX(gwoos1.AUDIT_TRAIL_REVISION)
                                                                     FROM G_WORK_ORDER_OPERATION_STEPS gwoos1
                                                                     WHERE gwoos1.WORK_ORDER = gwoos.WORK_ORDER
                                                                     AND gwoos1.OPERATION_CODE = gwoos.OPERATION_CODE
