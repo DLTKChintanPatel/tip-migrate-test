@@ -254,11 +254,11 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.router.navigate(["/app/access-control/login-id/details"]);
+        this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.accesscontrol.loginid.loginiddetails")
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/accesscontrol/loginid/loginiddetails")
         {
             this.triggerDisablePersonnelId();
         }
@@ -317,7 +317,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.router.navigate(["/app/access-control/login-id/details"]);
+                this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
             }
         });
     }
@@ -508,7 +508,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.router.navigate([this.convertStateToRoute("app.accesscontrol.loginid." + erroneousTab)]);
+                        this.navigate([this.convertStateToRoute("app.accesscontrol.loginid." + erroneousTab)]);
                     }
                 } else {
                     if (data.acIds) {
@@ -651,7 +651,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.router.navigate(['/app/access-control/login-id/list']);
+                    this.navigate(['/app/accesscontrol/loginid/loginidlist']);
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -981,12 +981,12 @@ export class LoginIdCommonController extends BaseComponentController {
 
     checkShouldPreventStateChange (transitionInfo: StateTransitionInfo) {
 
-        let goingToState = transitionInfo.goingToState; 
+        let goingToState = transitionInfo.goingToState;
         let leavingState = transitionInfo.leavingState;
-        const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails", "app.accesscontrol.loginid.loginidsecuritygrouplist" ];
+        const freeSwitchableStates = [ "/app/accesscontrol/loginid/currentbusinessunit", "/app/accesscontrol/loginid/loginiddetails", "/app/accesscontrol/loginid/loginidsecuritygrouplist" ];
 
-        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState) 
-                && leavingState !== "app.accesscontrol.loginid.loginidsecuritygrouplist");
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState)
+                && leavingState !== "/app/accesscontrol/loginid/loginidsecuritygrouplist");
     }
 
     personnelIdValidate() {
@@ -1094,13 +1094,13 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     return false;
                 }
-                 else if (transitionInfo.leavingState == 'app.accesscontrol.loginid.loginiddetails') {
+                 else if (transitionInfo.leavingState == '/app/accesscontrol/loginid/loginiddetails') {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams);
                         });
                     } 
                 }
@@ -1117,7 +1117,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
     
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidlist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.accesscontrol.loginid.loginidquery'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/accesscontrol/loginid/loginidlist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/accesscontrol/loginid/loginidquery'){
             return true;
         }else{
             return false;
@@ -1130,7 +1130,7 @@ export class LoginIdCommonController extends BaseComponentController {
         if (data.index > -1) {
             this.domain.currentRecordIndex = data.index;
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('loginIdList')) {
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/loginidlist')) {
                 this.domain.dispatchEvent("LOGIN_ID_RECORD_CHANGED");
             }
         }
