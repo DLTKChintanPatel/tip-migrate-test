@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GHostRouteCode;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -67,7 +68,7 @@ public class GHostRouteCodeDAO extends BaseDAO {
                         "transtat IN ('A', 'D', 'U', 'E', 'C') " +
                         "ORDER BY gHostRouteCodePk DESC";
 
-            org.hibernate.query.Query<GHostRouteCode> query =
+            Query<GHostRouteCode> query =
                 session.createQuery(hql, GHostRouteCode.class);
             query.setParameter("businessUnit", businessUnit);
             query.setParameter("routeCode", routeCode);
