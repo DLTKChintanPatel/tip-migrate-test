@@ -4170,9 +4170,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	onLinkedDocumentNumberChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
 		let errorMessage: string = null;
-		if (!e.value || e.value === null || e.value === undefined) {
+		const value = e.value;
+		if (value == null || value === '') {
 			return;
 		}
+
 		if (isNaN(e.value)) {
 			errorMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
 		}
