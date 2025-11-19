@@ -16,6 +16,8 @@ import { CaReportsDomain } from '../caReports.domain';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-to-am-relation',
@@ -26,7 +28,9 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
         FormsModule,
         TipDownloadFileComponent,
         LocationFindFormComponent,
-        PartNumberFindFormComponent
+        PartNumberFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
