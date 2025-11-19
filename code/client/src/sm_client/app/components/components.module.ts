@@ -34,7 +34,6 @@ import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministratio
 import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
-import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
@@ -70,7 +69,6 @@ import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.mod
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
-import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
 import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
@@ -194,7 +192,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiMaintainLocByInspectionModule,
     AmAuditTypeToCommonRelationModule,
     ProjectToPlanApprovalRelationModule,
-    DmCategoryModule,
     ApqTypeModule,
     CorrectiveActionModule,
     CareportsactionpendingModule,
@@ -228,9 +225,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
-    DmDepartmentToApprovalRelationModule,
     ProcessToCommonRelationModule,
-    DmDepartmentToApprovalRelationModule,
     SupplierManagementModule,
     CommodityToCommonRelationModule,
     IpCommonCriteriaModule,

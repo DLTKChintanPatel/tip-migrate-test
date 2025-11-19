@@ -49,6 +49,26 @@ export const routes: Routes = [
         loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
+        path: 'dmcategory',
+        loadChildren: () => import('./components/codeMaintenance/dmCategory/dmCategory.route').then(m => m.DmCategoryRoute)
+      },
+      {
+        path: 'dmdepartmenttoapprovalrelation',
+        loadChildren: () => import('./components/codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.route').then(m => m.DmDepartmentToApprovalRelationRoute)
+      },
+      {
+        path: 'dmescalation',
+        loadChildren: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.route').then(m => m.DmEscalationRoute)
+      },
+      {
+        path: 'dmvoiddocument',
+        loadChildren: () => import('./components/codeMaintenance/dmVoidDocument/dmVoidDocument.route').then(m => m.DmVoidDocumentRoute)
+      },
+      {
+        path: 'keyword',
+        loadChildren: () => import('./components/codeMaintenance/keyWord/keyWord.route').then(m => m.KeyWordRoute)
+      },
+      {
         path: 'dayofweek',
         loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.component').then(m => m.DayOfWeek)
       },

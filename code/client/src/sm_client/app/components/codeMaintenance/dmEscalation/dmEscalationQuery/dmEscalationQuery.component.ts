@@ -74,9 +74,9 @@ export class DmEscalationQuery extends BaseComponentController {
     }
 
     queryData(){
-        if (this.domain.userData.selectedStatus && this.domain.userData.selectedStatus.length) {
-            let nextEscDateFrom = lodash.cloneDeep(this.domain.userData.nextEscDateFrom);
-            let nextEscDateTo = lodash.cloneDeep(this.domain.userData.nextEscDateTo);
+        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
+            let nextEscDateFrom = lodash.cloneDeep(this.domain.queryData.nextEscDateFrom);
+            let nextEscDateTo = lodash.cloneDeep(this.domain.queryData.nextEscDateTo);
 
             if (nextEscDateFrom && !nextEscDateTo) {
                 nextEscDateTo = nextEscDateFrom;
@@ -86,16 +86,16 @@ export class DmEscalationQuery extends BaseComponentController {
 
             nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
-            if (this.domain.userData.dmsn) {
-                this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.userData.dmsn, this.angularDataService);
+            if (this.domain.queryData.dmsn) {
+                this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn, this.angularDataService);
             }
             let params = {
-                "dmTypeCode":          this.domain.userData.dmTypeCode ? this.domain.userData.dmTypeCode : null,
-                "dmsn":                this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
+                "dmTypeCode":          this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,
+                "dmsn":                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
                 "nextEscDateFrom":     nextEscDateFrom,
                 "nextEscDateTo":       nextEscDateTo,
                 "businessUnit":        this.userData.businessUnit,
-                "dmStatusList":        this.domain.userData.selectedStatus,
+                "dmStatusList":        this.domain.queryData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.dmEscalationQueryService.getDmEscalationList(params)
@@ -118,25 +118,25 @@ export class DmEscalationQuery extends BaseComponentController {
 
     selectAllOpenStatus() {
         if (this.domain.toggleBtn == 1) {
-            this.domain.userData.selectedStatus = [ "WE", "WA", "WR", "REL" ];
+            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR", "REL" ];
             this.domain.toggleBtn = 0;
         } else {
-            this.domain.userData.selectedStatus = [];
+            this.domain.queryData.selectedStatus = [];
             this.domain.toggleBtn = 1;
         }
     }
 
     dateChanged(dateField) {
-        if (this.domain.userData.nextEscDateFrom && this.domain.userData.nextEscDateTo && this.domain.userData.nextEscDateFrom > this.domain.userData.nextEscDateTo) {
+        if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.domain.userData[dateField] = null;
+                this.domain.queryData[dateField] = null;
             });
         }
     }
 
     clearQueryData() {
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.domain.toggleBtn = 1;
     }
 
@@ -145,7 +145,7 @@ export class DmEscalationQuery extends BaseComponentController {
     }
 
     dmNumberFindFormGridClickOK(rows) {
-        this.domain.userData.dmsn = rows[0].dmsn;
+        this.domain.queryData.dmsn = rows[0].dmsn;
     }
 
     openDmTypeFindForm() {
@@ -153,7 +153,7 @@ export class DmEscalationQuery extends BaseComponentController {
     }
 
     dmTypeFindFormGridClickOK(rows) {
-        this.domain.userData.dmTypeCode = rows[0].dmTypeCode;
+        this.domain.queryData.dmTypeCode = rows[0].dmTypeCode;
     }
 
 }

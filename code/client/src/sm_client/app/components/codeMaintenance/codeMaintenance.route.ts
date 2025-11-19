@@ -268,6 +268,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import("./manufacturer/manufacturer.route").then(m => m.ManufacturerRoute)
         },
         {
+            path: 'mdtaskcode',
+            loadChildren: () => import('./mdTaskCode/mdTaskCode.route').then(m => m.MdTaskCodeRoute)
+        },
+        {
             path: 'partcriticalitycode',
             loadChildren: () => import('./partCriticalityCode/partCriticalityCode.routes').then(m => m.PartCriticalityCodeRoutes)
         },
