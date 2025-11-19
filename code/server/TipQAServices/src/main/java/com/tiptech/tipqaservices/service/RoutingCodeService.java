@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GHostRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GHostRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -88,10 +90,10 @@ public class RoutingCodeService {
 
     // TFS-2093935-JMW-0007.13: DAOs for outbound routing records
     @Autowired
-    private com.tiptech.tipqadatamodel.dao.GHostRouteCodeDAO gHostRouteCodeDAO;
+    private GHostRouteCodeDAO gHostRouteCodeDAO;
 
     @Autowired
-    private com.tiptech.tipqadatamodel.dao.GHostRouteOperationStepsDAO gHostRouteOperationStepsDAO;
+    private GHostRouteOperationStepsDAO gHostRouteOperationStepsDAO;
 
     // TFS-2093935-JMW-0007.21: DAO for deleting source operation steps with transtat='D'
     @Autowired
