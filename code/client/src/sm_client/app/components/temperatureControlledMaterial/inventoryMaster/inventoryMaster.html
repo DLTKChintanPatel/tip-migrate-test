@@ -829,7 +829,8 @@
                                     <div class="col-md-12">
                                         <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
                                         <div style="display: flex; align-items: center; gap: 10px;">
-                                            <input type="text" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;">
+                                            <input type="text" validate-number class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;"
+                                                   [(ngModel)]="handlingLifeUpdateAmount">
                                             <div style="display: flex; flex-direction: column; gap: 3px;">
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{vari[0].INCREASE}}</span>
