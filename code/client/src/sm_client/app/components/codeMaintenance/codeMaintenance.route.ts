@@ -18,6 +18,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./apprReject/apprReject.route').then(m => m.ApprRejectRoute)
         },
         {
+            path: 'approvalgroup',
+            loadChildren: () => import('./approvalGroup/approvalGroup.route').then(m => m.ApprovalGroupRoute)
+        },
+        {
             path: 'assetfamily',
             loadComponent: () => import('./assetFamily/assetFamily.component').then(m => m.AssetFamily),
             children: [
@@ -557,26 +561,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'department',
-            loadComponent: () => import('./department/department.component').then(m => m.Department),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'departmentquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'departmentquery',
-                    loadComponent: () => import('./department/departmentQuery/departmentQuery.component').then(m => m.DepartmentQuery)
-                },
-                {
-                    path: 'departmentlist',
-                    loadComponent: () => import('./department/departmentList/departmentList.component').then(m => m.DepartmentList)
-                },
-                {
-                    path: 'departmentformview',
-                    loadComponent: () => import('./department/departmentFormView/departmentFormView.component').then(m => m.DepartmentFormView)
-                }
-            ]
+            loadChildren: () => import('./department/department.route').then(m => m.departmentRoute)
         },
         {
             path: 'exportclassification',
