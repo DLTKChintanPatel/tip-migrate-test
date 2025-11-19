@@ -22,7 +22,6 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
     originalGridData: (GSkillsToEmp) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmTmEscalation598';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.tmescalation", "ESCALATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/tmescalation", "ESCALATION");
         this.clear();
     }
 
@@ -49,10 +48,6 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -162,10 +157,6 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };
