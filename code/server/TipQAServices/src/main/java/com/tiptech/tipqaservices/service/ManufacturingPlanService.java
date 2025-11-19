@@ -5191,7 +5191,7 @@ public class ManufacturingPlanService {
                 workOrder.getBusinessUnit(),
                 workOrder.getRouteRev());
         List<GWorkOrderOperationSteps> allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
-                businessUnitList, workOrder.getRouteRev(), false);
+                businessUnitList, workOrder.getRouteRev());
 
         Date now = dateUtils.getCurrentUTCDate();
 
