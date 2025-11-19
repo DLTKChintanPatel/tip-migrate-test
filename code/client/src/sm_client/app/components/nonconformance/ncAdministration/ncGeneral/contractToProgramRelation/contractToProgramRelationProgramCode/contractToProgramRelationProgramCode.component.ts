@@ -21,6 +21,7 @@ import { ContractProgramRelSaveRequestDTO } from 'src/sm_client/app/common/datas
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 interface ProgramCodeToSave extends GProgramCode {
     gcontractProgramRelPk?: number
@@ -34,7 +35,8 @@ interface ProgramCodeToSave extends GProgramCode {
         CommonModule,
         GridComponent,
         FormsModule,
-        ProgramFindFormComponent
+        ProgramFindFormComponent,
+        DxTextBoxModule
     ]    
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
@@ -122,7 +124,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -146,7 +147,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -180,7 +180,6 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -242,7 +241,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
             "contract":              this.domain.currentSelectedRecord.contract,
             "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.userData.usingChildren,
+            "queryLbu":              this.domain.queryData.usingChildren,
         };
         this.contractToProgramRelationProgramCodeService.deleteContractToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -276,7 +275,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.contractToProgramRelationProgramCodeService.saveContractToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {

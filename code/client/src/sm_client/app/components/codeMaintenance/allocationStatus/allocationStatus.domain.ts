@@ -22,7 +22,6 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     originalGridData: (TCMAllocationStatus) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,7 +41,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.allocationstatus", "ALLOCATION_STATUS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/allocationstatus", "ALLOCATION_STATUS");
         this.tabInfoList.shift();
         this.clear();
     }
@@ -164,10 +163,6 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

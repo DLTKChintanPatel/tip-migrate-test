@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'specific-criteria-review',
     templateUrl: './riSpecificCriteriaReview.html',
@@ -24,7 +25,8 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GridComponent,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent
+        GenericCodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule
     ]
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

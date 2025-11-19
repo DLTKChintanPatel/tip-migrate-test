@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,7 +12,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -20,7 +21,9 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
     ]
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {

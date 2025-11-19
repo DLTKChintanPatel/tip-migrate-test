@@ -9,6 +9,8 @@ import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer
 import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
 import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CustomerMasterQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerMasterQueryRequestDTO.model';
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";
 
@@ -22,8 +24,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     currentSelectedRecord: GCustomer;
     originalGridData: (GCustomer) [];
     newRecord: boolean;
-    queryData: { [key: string]: any; };
-    userData: { [key: string]: any; };
+    queryData: CustomerMasterQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -31,7 +32,6 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-
     selectedCustomerSiteData: GCustomerSites[];
     selectedCustomerPartRel: CustomerPartNumberRelDTO[];
     agencyCodeList: {id: string}[];
@@ -40,7 +40,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmCustomerMaster953';
-        this.tabInfoList = this.getCustomTabInfoList();
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/codemaintenance/customermaster", this.getCustomTabInfoList());
         this.agencyCodeList = this.getAgencyCodeList();
         this.clear();
     }
@@ -54,14 +54,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -73,32 +66,32 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
         return [
             {
                 "name": "queryTab",
-                "url": "app.codemaintenance.customermaster.customermasterquery",
+                "url": "query",
                 "title": "QUERY"
             },
             {
                 "name": "listTab",
-                "url": "app.codemaintenance.customermaster.customermasterlist",
+                "url": "list",
                 "title": "LIST"
             },
             {
                 "name": "generalTab",
-                "url": "app.codemaintenance.customermaster.customermastergeneral",
+                "url": "general",
                 "title": "GENERAL"
             },
             {
                 "name": "addressTab",
-                "url": "app.codemaintenance.customermaster.customermasteraddress",
+                "url": "address",
                 "title": "ADDRESS"
             },
             {
                 "name": "contactTab",
-                "url": "app.codemaintenance.customermaster.customermastercontact",
+                "url": "contact",
                 "title": "CONTACT"
             },
             {
                 "name": "partNumberRelationTab",
-                "url": "app.codemaintenance.customermaster.customermasterpartnumber",
+                "url": "partnumber",
                 "title": "PART_NUMBER_RELATION"
             }
         ]
@@ -199,12 +192,8 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };
@@ -228,5 +217,10 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
             { "id": "9" }
         ];
     }
+}
 
+export interface CustomerMasterQuery extends Omit<CustomerMasterQueryRequestDTO, "appliesToFracas"> {
+    active?: boolean;
+    usingChildren?: boolean;
+    appliesToFracas?: boolean;
 }

@@ -139,7 +139,7 @@
                         <label>{{vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input id='criteriaStatusFormView19' type="text" class="form-control" value="{{record.dateModified | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none" autocomplete="off"
+                        <input id='criteriaStatusFormView19' type="text" class="form-control" value="{{record.dateModified | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '3bebf68074627e06b5a421272ce23a1011b6f083db4166e9a0510375dc2aa9a1:18')" />
                     </div>
                 </div>

@@ -17,19 +17,22 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
-	selector: 'ri-priority-by-part-number-query',
-	templateUrl: './riPriorityByPartNumberQuery.html',
+    selector: 'ri-priority-by-part-number-query',
+    templateUrl: './riPriorityByPartNumberQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryComponent,
-    PartNumberFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        PartNumberFindFormComponent,
+        CapitalizeDirective
+    ]
+})
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;
     angularDataService: AngularDataService;
@@ -69,16 +72,16 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     }
 
     updateMRUs () {
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
     }
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "partNumber":         this.domain.userData.partNumber,
-            "inspPriority":       this.domain.userData.inspPriority,
+            "partNumber":         this.domain.queryData.partNumber,
+            "inspPriority":       this.domain.queryData.inspPriority,
             "businessUnit":       this.userData.businessUnit,
             "onlyWithPartNumber": true
         };
@@ -106,7 +109,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
 
     partNumberFindFormGridClickOK ( rows ) {
 
-        this.domain.userData.partNumber = rows[0].partNumber;
+        this.domain.queryData.partNumber = rows[0].partNumber;
     }
 
     openPartNumberFindForm() {

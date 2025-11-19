@@ -1,9 +1,7 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
-
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -44,7 +42,7 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     contractData.businessUnit : this.userData.businessUnit,
                 "contract":     contractData.contract,
-                "queryLbu":     this.domain.userData.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params))
                 .then(data => {

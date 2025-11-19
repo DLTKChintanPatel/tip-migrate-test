@@ -23,6 +23,7 @@ import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskT
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'rsk-type-rel-approval-group',
@@ -31,7 +32,9 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DxTextBoxModule,
+        ReassigneeFindFormComponent
     ],    
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

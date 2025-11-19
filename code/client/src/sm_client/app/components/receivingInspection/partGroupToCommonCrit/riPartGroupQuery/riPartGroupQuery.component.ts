@@ -13,6 +13,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiPartGroupQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPartGroupQueryRequestDTO.model';
 import { MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'ri-part-group-query',
     templateUrl: './riPartGroupQuery.html',
@@ -20,7 +21,8 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective
     ]
 })
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -62,7 +64,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.router.navigate([this.convertStateToRoute('app.ripartgrouptocommonrelation.ripartgrouplist')]);
+                this.router.navigate(['/app/ripartgrouptocommonrelation/ripartgrouplist']);
             }
         });
     }

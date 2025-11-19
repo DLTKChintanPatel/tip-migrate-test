@@ -10,6 +10,8 @@ import { IntegrationService } from './integration.service';
 import {RiParametersDomain} from '../riParameters.domain';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 @Component({
 	selector: 'ri-parameters-integration',
@@ -17,7 +19,9 @@ import { RiParametersService } from '../riParameters.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective,
+        TipTrimSpaceDirective
     ]
 })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {

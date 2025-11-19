@@ -15,6 +15,8 @@ import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angu
 import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-general',
@@ -22,15 +24,17 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
+        CustomerFindFormComponent,
         TipDateFieldModule,
-        FormsModule
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     customerMasterGeneralService: CustomerMasterGeneralService
-
     copyGeneralData: GCustomer;
     generalDataObj: GCustomer;
     accessType: string;
@@ -41,6 +45,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(e);
     }
+
     constructor(customerMasterGeneralService: CustomerMasterGeneralService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
         super("customerMasterGeneral", customerMasterDomain, tipSharedService, router);
         this.domain = customerMasterDomain;

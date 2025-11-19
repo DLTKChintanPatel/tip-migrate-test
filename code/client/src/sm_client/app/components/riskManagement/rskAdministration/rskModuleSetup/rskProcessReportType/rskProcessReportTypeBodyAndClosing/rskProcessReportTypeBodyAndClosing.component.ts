@@ -17,6 +17,7 @@ import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'rsk-process-report-type-body-and-closing',
@@ -26,8 +27,9 @@ import {
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;

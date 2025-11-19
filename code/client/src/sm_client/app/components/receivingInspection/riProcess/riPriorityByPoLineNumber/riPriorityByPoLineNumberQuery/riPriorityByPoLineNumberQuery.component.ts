@@ -17,17 +17,21 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
 	selector: 'ri-priority-by-po-line-number-query',
 	templateUrl: './riPriorityByPoLineNumberQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
-        FormsModule,
         CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        PoNumberFindFormComponent
+        PoNumberFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
     ]
 })
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -71,18 +75,18 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     }
 
     poNumberFindFormClickOk(data) {
-        this.domain.userData.poNumber = data[0].poNumber;
+        this.domain.queryData.poNumber = data[0].poNumber;
     }
 
     queryData(){
-        if (this.domain.userData.poNumber) {
-            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.userData.poNumber);
+        if (this.domain.queryData.poNumber) {
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
 
         let params : RiPriorityListRequestDTO = {
-            poNumber:             this.domain.userData.poNumber,
-            lineNumber:           this.domain.userData.lineNumber,
-            inspPriority:         this.domain.userData.inspPriority,
+            poNumber:             this.domain.queryData.poNumber,
+            lineNumber:           this.domain.queryData.lineNumber,
+            inspPriority:         this.domain.queryData.inspPriority,
             businessUnit:         this.userData.businessUnit,
             onlyWithPoLineNumber: true
         };

@@ -32,6 +32,17 @@ import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/r
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ToLowerCaseDirective } from 'src/sm_client/app/common/tipAttributeDirectives/toLowerCase/toLowerCase.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttributeDirectives/makeValidFloatingPointData/makeValidFloatingPointData.directive';
+import { NgInitDirective } from 'src/sm_client/app/common/tipAttributeDirectives/ngInit/ngInit.directive';
+import { AlphabetOnlyDirective } from 'src/sm_client/app/common/tipAttributeDirectives/alphabetOnly/alphabetOnly.directive';
+import { TrimCommaSeparatedDirective } from 'src/sm_client/app/common/tipAttributeDirectives/trimCommaSeparatedString/trimCommaSeparatedString.directive';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -39,7 +50,26 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ManufacturerFindFormComponent,
+        TipInfoDrilldownComponent,
+        RiAssociatedSubTierSuppliersListing,
+        RISerialNumber,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        ToLowerCaseDirective,
+        ValidateNumber,
+        MakeValidFloatingPointData,
+        NgInitDirective,
+        AlphabetOnlyDirective,
+        TrimCommaSeparatedDirective
     ]
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

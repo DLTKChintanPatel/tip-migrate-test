@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -36,7 +35,6 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
         TipInfoDrilldownModule,
-        TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipDownloadFileModule,
