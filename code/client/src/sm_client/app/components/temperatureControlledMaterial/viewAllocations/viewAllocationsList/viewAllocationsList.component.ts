@@ -38,6 +38,7 @@ import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -51,9 +52,10 @@ import { FormsModule } from '@angular/forms';
         DxHtmlEditorModule,
         GridComponent,
         TipAttachmentBarComponent,
-        TipConditionFormatComponent
+        TipConditionFormatComponent,
+        TipAttributeDirectivesModule
     ],
-    
+
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
     viewAllocationsListService: ViewAllocationsListService;

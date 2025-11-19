@@ -35,15 +35,15 @@ export class TmJobTypeCommonController extends BaseComponentController {
         }
     }
     navToListTab() {
-        this.router.navigate(['/app/training-management/tmjobtype/tmjobtypelist']);
+        this.navigate(['/app/trainingmanagement/tmjobtype/tmjobtypelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/training-management/tmjobtype/tmjobtypequery']);
+        this.navigate(['/app/trainingmanagement/tmjobtype/tmjobtypequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/training-management/tmjobtype/tmjobtypeformview']);
+        this.navigate(['/app/trainingmanagement/tmjobtype/tmjobtypeformview']);
     }
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
