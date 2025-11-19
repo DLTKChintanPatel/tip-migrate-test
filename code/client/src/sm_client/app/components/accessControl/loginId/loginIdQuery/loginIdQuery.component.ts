@@ -83,7 +83,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     ngOnInit(): void {
         super.onInit();
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.loginid")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/loginid")) {
             this.initializeVariables();
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
