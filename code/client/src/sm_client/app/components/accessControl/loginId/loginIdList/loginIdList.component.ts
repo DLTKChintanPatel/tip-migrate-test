@@ -326,15 +326,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
     }
     navigateToDetailPage() : void {
-        this.navToTab('app.accesscontrol.loginid.loginiddetails');
-    }
-    navToTab(url: string, reload?: boolean): void {
-        if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
-        } else {
-            this.router.navigate([this.convertStateToRoute(url)]);
-        }
-
+        this.navigate(['/app/accesscontrol/loginid/loginiddetails']);
     }
         showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
