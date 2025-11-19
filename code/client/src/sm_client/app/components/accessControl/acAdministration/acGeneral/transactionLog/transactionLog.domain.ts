@@ -23,7 +23,6 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -38,7 +37,7 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmTransactionLog326';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.transactionlog", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/accesscontrol/transactionlog", this.customTabSettings);
         this.clear();
     }
 
@@ -67,10 +66,6 @@ export class TransactionLogDomain extends EventQueueService<TransactionLogDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

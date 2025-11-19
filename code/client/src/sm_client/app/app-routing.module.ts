@@ -5,6 +5,7 @@ import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
 import { GlobalProductParametersRoute } from './components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.route';
+import { TransactionLogRoute } from './components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.route';
 import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
 import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
@@ -3031,25 +3032,7 @@ export const routes: Routes = [
           // List route for Access Control - removed (component not found)
 
           // Transaction Log - Audit Critical
-          {
-            path: 'transactionlog',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.component').then(m => m.TransactionLog),
-            children: [
-              {
-                path: '',
-                redirectTo: 'transactionlogquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'transactionlogquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogQuery/transactionLogQuery.component').then(m => m.TransactionLogQuery)
-              },
-              {
-                path: 'transactionloglist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogList/transactionLogList.component').then(m => m.TransactionLogList)
-              }
-            ]
-          },
+          ...TransactionLogRoute,
 
           // Logged In Users - System Monitoring
           ...LoggedInUsersRoute,
