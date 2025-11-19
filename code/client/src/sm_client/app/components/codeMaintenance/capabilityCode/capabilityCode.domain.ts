@@ -22,7 +22,6 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     originalGridData: (SrPCodeStatus) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
-    userData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSrPCodeStatus467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.capabilitycode", "CAPABILITY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/capabilitycode", "CAPABILITY_CODE");
         this.clear();
     }
 
@@ -48,18 +47,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            statusDesc: ""
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            statusDesc: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -162,14 +150,8 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            statusCode: "",
-            statusDesc: ""
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             statusCode: "",

@@ -1,27 +1,29 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CapabilityCodeListService } from './capabilityCodeList.service';
 import {CapabilityCodeDomain, CapabilityCodeDomainEventTypes} from '../capabilityCode.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/SrPCodeStatus.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+
 @Component({
 	selector: 'capability-code-list',
 	templateUrl: './capabilityCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CapabilityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     capabilityCodeListService: CapabilityCodeListService;
     domain: CapabilityCodeDomain;

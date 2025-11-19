@@ -8,6 +8,7 @@ import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'supplier-comm-admin-body-text',
@@ -16,8 +17,10 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class Bodytext extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 

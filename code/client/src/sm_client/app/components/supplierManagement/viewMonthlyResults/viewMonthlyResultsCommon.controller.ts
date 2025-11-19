@@ -22,7 +22,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 
@@ -30,7 +30,6 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
         this.viewMonthlyResultsService.resultsFilters.supplierHeader = rowData.supplier;
         this.viewMonthlyResultsService.resultsFilters.supplierNameHeader = rowData.supplierName;
         //this.service.resultsFilters.businessUnitHeader = rowData.businessUnit;
-        // TODO: Fix hlog usage - $log.info('rowData', rowData);
         this.viewMonthlyResultsService.getSelectedSupplierMonthlyResults(rowData.supplier);
     }
 }

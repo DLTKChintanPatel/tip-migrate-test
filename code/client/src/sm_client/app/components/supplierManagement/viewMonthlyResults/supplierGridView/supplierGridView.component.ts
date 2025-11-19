@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -24,13 +24,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ]
+})
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     supplierGridViewService: SupplierGridViewService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-
-    navigationService: NavigationService;
     vari: any[];
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -46,12 +45,10 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         this.supplierGridViewService = supplierGridViewService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
-        // TODO: Fix hlog usage - $log.info("previous state: " + this.fromName);
         this.gridContainer = "supplierGridViewGridView";
     }
 
@@ -59,15 +56,12 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         super.onInit();
         this.supplierViewMonthListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
 
-        // TODO: Fix hlog usage - $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
-
         this.mapSource = new DataSource({
             "store":    this.viewMonthlyResultsService.monthlyResultList,
             "paginate": false
         });
 
         if ( !this.viewMonthlyResultsService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
-            // TODO: Fix hlog usage - $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
             let suppliers = [...this.angularDataService.getUser().getUserData().suppliers];
             this.viewMonthlyResultsService.getDefaultResultsData(suppliers);
         }
@@ -112,7 +106,6 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             "pageSize": 16
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length) {
                 this.viewMonthlyResultsService.resultsFilters.supplierHeader = e.selectedRowsData[0].supplier;
                 this.viewMonthlyResultsService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;
@@ -122,10 +115,8 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             "mode": 'standard'
         };
         gridConfig['onContentReady'] = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let self1 = this;
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -155,7 +146,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
                 this.viewMonthlyResultsService.supplierIndex = e.rowIndex;
                 this.selectPOLine(e.data);
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.suppliermanagement.viewmonthlyresults.bysupplier')]);
+                    this.navigate(['/app/suppliermanagement/viewmonthlyresults/bysupplier']);
                 }
             }
         };
@@ -169,4 +160,4 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         dataGrid.selectRows([this.viewMonthlyResultsService.currentlySelectedSupplierRow], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.viewMonthlyResultsService.currentlySelectedSupplierRow);
     }
-}// Missing CommonModule export
+}
