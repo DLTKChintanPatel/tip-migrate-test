@@ -38,7 +38,7 @@ export class TmSetupCommonController extends BaseComponentController {
     }
 
     navToValidationTab() {
-        this.router.navigate(['/app/trainingmanagement/tmsetup/tmsetupvalidation']);
+        this.navigate(['/app/trainingmanagement/tmsetup/tmsetupvalidation']);
     }
 
     dataChanged() {

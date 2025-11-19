@@ -491,7 +491,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     disableCopyRecordBtn() {
-        return this.tipSharedService.stateInfoService.getCurrentState() != "app.inventorymaster.inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
+        return this.tipSharedService.stateInfoService.getCurrentState() != "/app/inventorymaster/inventory" || this.domain.recordEdited || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || !this.domain.currentSelectedIM.tcmInventoryPk || this.domain.pwAdmin.limitChangeInventoryStatusOnly  === 'T';
     }
     saveChanges() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettingsComponent).then(() => {

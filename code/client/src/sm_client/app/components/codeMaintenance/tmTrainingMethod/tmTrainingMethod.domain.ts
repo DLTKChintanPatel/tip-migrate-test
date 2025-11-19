@@ -22,7 +22,6 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     originalGridData: (TmTrainingMethod) [];
     newRecord: boolean;
     queryData: QueryType; //Add properties, or create a separate type for queryData
-    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmTMTrainingMethod575';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmtrainingmethod", "TRAINING_METHOD");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/tmtrainingmethod", "TRAINING_METHOD");
         this.clear();
     }
 
@@ -49,10 +48,6 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,10 +156,6 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };

@@ -46,19 +46,19 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypelist']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypegeneral']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypeintroduction']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/rskprocessreporttype/rskprocessreporttypebodyandclosing']);
+        this.navigate(['/app/rskprocessreporttype/rskprocessreporttypebodyandclosing']);
     }
 
     loadRskProcessReportTypeMemoText(memoType, mtsn) {
@@ -133,9 +133,9 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.rskprocessreporttype.rskprocessreporttypeintroduction',
-            'app.rskprocessreporttype.rskprocessreporttypegeneral',
-            'app.rskprocessreporttype.rskprocessreporttypebodyandclosing'
+            '/app/rskprocessreporttype/rskprocessreporttypeintroduction',
+            '/app/rskprocessreporttype/rskprocessreporttypegeneral',
+            '/app/rskprocessreporttype/rskprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

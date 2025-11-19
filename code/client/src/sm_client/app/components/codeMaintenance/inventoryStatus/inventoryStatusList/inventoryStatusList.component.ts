@@ -23,7 +23,7 @@ import { Router } from '@angular/router';
 	selector: 'inventory-status-list',
 	templateUrl: './inventoryStatusList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;
@@ -56,11 +56,14 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.inventoryStatusListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.queryData().then(()=> {
+            // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
+                this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+                this.inventoryStatusListService.getListGridColumns(this.vari[0]), 
+                this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        });
+
     }
 
     ngOnDestroy(): void {

@@ -140,7 +140,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-        this.router.navigate(['/app/inventorymaster/inventory']);
+        this.navigate(['/app/inventorymaster/inventory']);
         if (this.qrImage) {
             this.qrImage.src = "";
         }

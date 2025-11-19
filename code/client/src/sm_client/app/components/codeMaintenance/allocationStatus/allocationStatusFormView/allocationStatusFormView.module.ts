@@ -8,7 +8,6 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { AllocationStatusFormView } from './allocationStatusFormView.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from 'devextreme-angular';
@@ -17,7 +16,6 @@ import { DxTextBoxModule } from 'devextreme-angular';
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         GridModule,
         DxTextBoxModule,

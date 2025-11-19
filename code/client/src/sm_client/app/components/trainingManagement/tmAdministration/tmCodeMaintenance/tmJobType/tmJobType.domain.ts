@@ -19,7 +19,6 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
-    userData: Query;
     originalGridData: (TmJobCode) [];
     currentGridResults: (TmJobCode) [];
     booleanFields: (string)[];
@@ -106,7 +105,6 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
     clear () {
         this.active = true;
         this.queryData = {};
-        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
