@@ -1921,9 +1921,9 @@ public class NonconformanceService {
         GWorkOrders gWorkOrders = (GWorkOrders) workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = new ArrayList<>();
         if (!isNull(gWorkOrders)) {
-            Long routeRev = gWorkOrders.getRouteRev();
+            Long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
             gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationStepsWithoutFilteringAltOperation(request.getWorkOrder(),
-                    request.getBusinessUnit(), routeRev);
+                    request.getBusinessUnit(), auditTrailRevision);
         }
         if (!isNull(gWorkOrderOperationStepsList) && !gWorkOrderOperationStepsList.isEmpty()){
             if (!isNullorEmpty(request.getHoldOperationCode())) {
@@ -8413,7 +8413,7 @@ public class NonconformanceService {
                         serialMaster.setSn(item);
                         serialMasterList.add(serialMaster);
                     }
-                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty);
+                    nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty, aRequest.getWorkOrder());
                 }
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
@@ -8425,6 +8425,7 @@ public class NonconformanceService {
                 }
                 BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAddOrRemove());
                 nonconform.setNcQtyNc(newNcCount);
+                nonconform.setWorkOrder(aRequest.getWorkOrder());
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
         }

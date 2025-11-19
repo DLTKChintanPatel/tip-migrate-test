@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
@@ -487,11 +488,14 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         }
 
         // Add filter from loadOptions if present
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             try {
                 String filterOptions = loadOptions.get("filter");
                 Map<String, Map<String, String>> columnMapping = LoginIdListColumns.toMap();
-                filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
+                ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, columnMapping);
+                filterString = filterCriteria.getFilterString();
+                filterParams = filterCriteria.getParameters();
                 filterString = filterString.replace("#compositeKey", compositeKeyExpression);
                 if (!isNullorEmpty(filterString)) {
                     sql.append(" AND (").append(filterString).append(")");
@@ -549,7 +553,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
             NativeQuery countQuery = session.createNativeQuery(countSql);
 
             // Set all the parameters for the count query
-            setQueryParameters(countQuery, request);
+            setQueryParameters(countQuery, request, filterParams);
             totalCount = ((Number) countQuery.uniqueResult()).longValue();
         }
 
@@ -568,7 +572,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         }
         // Create and execute the final query
         NativeQuery query = session.createNativeQuery(sql.toString());
-        setQueryParameters(query, request);
+        setQueryParameters(query, request, filterParams);
 
         List<Object[]> queryResult = query.list();
         for (Object[] element : queryResult) {
@@ -657,7 +661,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
     }
 
     // Helper method to set all query parameters
-    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request) {
+    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request, Map<String, Object> filterParams) {
         if (!isNullorEmpty(request.getrStatus())) {
             query.setParameter("rStatus", request.getrStatus());
         }
@@ -676,6 +680,10 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
 
         if (!isNullorEmpty(request.getProject())) {
             query.setParameter("project", request.getProject());
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         if (!isNullorEmpty(request.getSupplier())) {

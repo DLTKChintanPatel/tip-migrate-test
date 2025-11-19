@@ -304,7 +304,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
                 this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 
-               
+                this.loadGtProcessData();
                 this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 if (this.isInit) {
                     this.isInit = false;

@@ -41,6 +41,7 @@ import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.m
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component"; // BUG 2489548
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
     siteCodeList?: string[],
@@ -128,9 +129,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
     @ViewChild("attachmentGrpForCm") attachmentGrpForCm: TipAttachmentBarComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent; // BUG 2489548: Enable expand functionality
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    
+
     isOwnerValid: boolean;
     loadedPartNumber: string;
 
@@ -1927,8 +1929,6 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getCmType()?.poNumberValidate));
-            } else {
-                this.updateSupplierAndSiteCodeField();
             }
         }
     }

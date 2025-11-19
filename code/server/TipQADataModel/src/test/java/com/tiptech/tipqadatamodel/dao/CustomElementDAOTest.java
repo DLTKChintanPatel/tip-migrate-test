@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.enums.DataSegmentColumns;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -75,7 +76,7 @@ class CustomElementDAOTest extends BaseDAOTest {
         
         // Setup pagination util mocks
         lenient().when(paginationUtilDAO.getSortOptions(anyString())).thenReturn(new ArrayList<>());
-        lenient().when(paginationUtilDAO.getFilterString(anyString(), any())).thenReturn("");
+        lenient().when(paginationUtilDAO.getFilterStringWithParameters(anyString(), any())).thenReturn(new ParameterizedFilter("", new HashMap<>()));
         lenient().when(paginationUtilDAO.getPaginatedResultsQueryString(anyString(), anyString())).thenReturn("SELECT * FROM CTE ");
         lenient().when(paginationUtilDAO.getSortQueryString(any(), anyString(), anyString(), anyBoolean())).thenReturn("ORDER BY ");
         lenient().doNothing().when(paginationUtilDAO).getSkipAndTakeRowQueryString(any(), any());
@@ -190,9 +191,11 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = new HashMap<>();
             loadOptions.put("filter", "elementType:TEXT");
-            
-            when(paginationUtilDAO.getFilterString("elementType:TEXT", DataSegmentColumns.toMap()))
-                    .thenReturn("A.ELEMENT_TYPE = 'TEXT'");
+
+            Map<String, Object> filterParams = new HashMap<>();
+            filterParams.put("filterParam0", "TEXT");
+            when(paginationUtilDAO.getFilterStringWithParameters("elementType:TEXT", DataSegmentColumns.toMap()))
+                    .thenReturn(new ParameterizedFilter("A.ELEMENT_TYPE = :filterParam0", filterParams));
             
             List<GUiElements> mockElements = createMockGUiElements();
 
@@ -216,8 +219,8 @@ class CustomElementDAOTest extends BaseDAOTest {
                 assertThat(result).isNotNull();
                 assertThat(result).hasSize(1);
                 assertThat(result.keySet().iterator().next()).isEqualTo(50L);
-                
-                verify(paginationUtilDAO, times(1)).getFilterString("elementType:TEXT", DataSegmentColumns.toMap());
+
+                verify(paginationUtilDAO, times(1)).getFilterStringWithParameters("elementType:TEXT", DataSegmentColumns.toMap());
             });
         }
 

@@ -34,6 +34,7 @@ public class FindPartNumberRequestDTO extends  PaginationRequestDTO{
     private String intervalControlledItem;
     private String availableForMtbf;
     Map<String, Set<String>> supplierSiteCodeMap;
+    private String customerNumber; // Added for customer-based part number filtering
 
     public FindPartNumberRequestDTO() {}
 
@@ -187,6 +188,14 @@ public class FindPartNumberRequestDTO extends  PaginationRequestDTO{
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
     }
 
     public boolean validate() throws Exception {

@@ -46,16 +46,7 @@
         <div class="row">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria.attachment">
-                <div style="height:400px;">
-                    <button id='ipInspectInspectButton14' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
-                    <button id='ipInspectInspectButton15' class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]="inspectionImage == transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
-                    <!--image-->
-                     <div #ipImageDiv id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
-                        <div #ipInspectionImageDiv id='ipInspectionImageDiv'  style='display:inline-block;width:100%; height:inherit' >
-                            <img [src]="image" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
-                        </div>
-                    </div>
-                </div>
+                <tip-zoom-zoom-image [fieldName]="domain.selectedCriteria.pk" [visibleImage]="inspectionImage" [lang]="vari[0]"></tip-zoom-zoom-image>
             </div>
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria.attachment }">

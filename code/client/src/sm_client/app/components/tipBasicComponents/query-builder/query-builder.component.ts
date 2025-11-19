@@ -687,7 +687,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.getSavedQueries().then((data) => {
                     if (data) {
                         if ( this.queryBuilderConfig.autoLoad ) {
-                            if (this.defaultQuery) {
+                            if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                                 this.runQuery(this.defaultQuery, 'QB');
                                 if(this.firstLoad) {
                                     this.moveToQueryBuilder();
@@ -977,8 +977,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     runQuery(query: QueryRecord, querySource: QuerySourceType): void {
-        query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
-        this.loadData(this.prepareQueryParamsForRun(query), querySource);
+        if (query && query.details && query.details.conditions) {
+            query.details.conditions = this.checkForSupplierNameColumnIds(query.details.conditions);
+            this.loadData(this.prepareQueryParamsForRun(query), querySource);
+        } else {
+            $log.error("runQuery called with invalid query object", query);
+        }
     }
 
     updateParamsWithAdditionalColumnValues(params: QueryBuilderQueryType): void {
@@ -1686,7 +1690,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
                     if (data) {
-                        if (this.defaultQuery) {
+                        if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                             this.runQuery(this.defaultQuery, 'QB');
                         }
                     }

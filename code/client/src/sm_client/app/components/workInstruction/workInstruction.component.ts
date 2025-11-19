@@ -284,8 +284,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.populateHeaderForWorkOrderType();
             this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
             this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         } else if (this.domain.workInstructions.selectedRouting) {
             this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
         }
@@ -432,8 +432,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -494,8 +494,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
-                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
@@ -542,8 +542,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     if (data.workOrder) {
                         this.domain.workInstructions.selectedWo = data.workOrder;
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -746,7 +746,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
-        params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
+        params.workOrderTemplateUsed = this.domain.workInstructions.selectedWo.workOrderTemplateUsed ? this.domain.workInstructions.selectedWo.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
         params.allStepCount = this.opGridData.length;
@@ -851,7 +851,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
         if (targetWorkOrderObj && sourceWorkOrderObj) {
-            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "auditTrailRevision", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
             let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
             keysToUpdate
                 .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
@@ -1094,10 +1094,10 @@ export type DataObject = {
     mdPartStandardCost?: number
     mdActualCost?: number
     mdTotalIncurCost?: number
-    mdRoutingTemplateUsed?: string
+    mdTemplateRouteCodeUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
-    mdMRPRev?: string
+    mdRoutingRev?: string  // TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION
     mdWOTemplateUsed?: string
     mdWOTemplateRev?: number
     mdRoutingType?: string

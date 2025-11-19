@@ -5,7 +5,7 @@ public class WorkOrderAssociatedPlanRequestDTO extends BaseRequestDTO {
     private String partNumber;
     private String partRevision;
     private String alternate;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private long routeNumber;
 
     public String getPartNumber() {
@@ -32,12 +32,13 @@ public class WorkOrderAssociatedPlanRequestDTO extends BaseRequestDTO {
         this.alternate = alternate;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public long getRouteNumber() {
