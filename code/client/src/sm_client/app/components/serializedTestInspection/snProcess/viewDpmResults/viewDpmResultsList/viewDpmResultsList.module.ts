@@ -8,10 +8,15 @@ import { NgModule  } from "@angular/core";
 import { ViewDpmResultsList } from './viewDpmResultsList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
+// MIGRATION: ViewDpmResultsList component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
-        ViewDpmResultsList],
+        // MIGRATION: ViewDpmResultsList is now standalone and loaded via routes
+        // ViewDpmResultsList removed from imports
+    ],
 })
 class ViewDpmResultsListModule { }
 

@@ -21,6 +21,7 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_clien
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'serial-num-assignments',
@@ -33,7 +34,8 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
         FormsModule,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent,
-        WorkOrderFindFormComponent
+        WorkOrderFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
@@ -209,7 +211,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.router.navigate([this.convertStateToRoute('app.serialnumassignments.serialnumassignmentsformview')], { queryParams: {} });
+        this.navigate(['/app/serialnumassignments/serialnumassignmentsformview'], {});
         this.domain.dataChanged = true;
     }
 

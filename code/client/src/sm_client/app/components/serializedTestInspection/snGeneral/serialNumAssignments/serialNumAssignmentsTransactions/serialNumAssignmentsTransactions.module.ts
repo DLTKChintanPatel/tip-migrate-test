@@ -12,15 +12,25 @@ import { SerialNumAssignmentsTransactions }  from './serialNumAssignmentsTransac
 import { FormsModule } from "@angular/forms";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
+// MIGRATION: SerialNumAssignmentsTransactions component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
+        // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FormsModule,
-        GridModule,
-        SerialNumAssignmentsTransactions
+        GridModule
+        // MIGRATION: SerialNumAssignmentsTransactions is now standalone and loaded via routes
+        // SerialNumAssignmentsTransactions removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SerialNumAssignmentsTransactionsModule { }
 

@@ -21,11 +21,10 @@ export class EventsCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
+            this.navigateWithReload(url, {});
         } else {
-            this.router.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url], {});
         }
-
     }
 
     isFieldReadOnly(): boolean {

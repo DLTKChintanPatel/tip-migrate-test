@@ -752,6 +752,10 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'events',
+            loadChildren: () => import('./events/events.route').then(m => m.eventsRoute)
+        },
+        {
             path: 'eventlocation',
             loadComponent: () => import('./eventLocation/eventLocation.component').then(m => m.EventLocation),
             children: [

@@ -151,4 +151,4 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
         }
         return true;
     }
-}// Missing CommonModule export
+}

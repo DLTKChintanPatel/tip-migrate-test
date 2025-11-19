@@ -16,6 +16,9 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 
+// MIGRATION: TraceElementStatus component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -31,9 +34,16 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
     path: '',
     children: []
   }
-]),
-        TraceElementStatus
+])
+        // MIGRATION: TraceElementStatus is now standalone and loaded via routes
+        // TraceElementStatus removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class TraceElementStatusModule { }
 

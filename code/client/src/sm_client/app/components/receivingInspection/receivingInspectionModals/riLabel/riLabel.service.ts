@@ -6,7 +6,9 @@ import { SaveLabelDataRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { Injectable } from "@angular/core";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+  })
 export class RiLabelService {
     
     constructor(public angularDataService: AngularDataService) {}

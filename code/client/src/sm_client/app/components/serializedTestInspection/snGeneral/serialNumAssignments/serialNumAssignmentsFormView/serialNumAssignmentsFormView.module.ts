@@ -22,9 +22,14 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
+// MIGRATION: SerialNumAssignmentsFormView component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
+    imports: [
+        TipTrimSpaceModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FormsModule,
         TipAttributeDirectivesModule,
@@ -36,7 +41,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipUidFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        GridModule, SerialNumAssignmentsFormView],
+        GridModule
+        // MIGRATION: SerialNumAssignmentsFormView is now standalone and loaded via routes
+        // SerialNumAssignmentsFormView removed from imports
+    ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SerialNumAssignmentsFormViewModule { }
 

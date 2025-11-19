@@ -26,6 +26,7 @@ import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCom
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'serial-num-assignments-query',
@@ -34,7 +35,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule
+        FormsModule,
+        LoginIdFindFormComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        ModelNumberFindFormComponent,
+        SerialAssignFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
@@ -173,7 +183,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.router.navigate([this.convertStateToRoute('app.serialnumassignments.serialnumassignmentslist')]);
+                this.navigate(['/app/serialnumassignments/serialnumassignmentslist'], {});
             }
         });
     }

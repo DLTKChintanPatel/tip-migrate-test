@@ -8,6 +8,9 @@ import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
+// MIGRATION: ViewDpmResultsIpRecord component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,

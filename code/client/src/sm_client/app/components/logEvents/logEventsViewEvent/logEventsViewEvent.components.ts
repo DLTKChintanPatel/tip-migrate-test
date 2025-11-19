@@ -53,6 +53,11 @@ import {AttachmentModuleName} from "../../baseComponent.controller";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 interface LooseObject {
     [key: string]: any
@@ -65,11 +70,16 @@ interface LooseObject {
     imports: [
         CommonModule,
         FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
         LoginIdFindFormComponent,
         DataSegmentFindFormComponent,
         PartNumberFindFormComponent,
-        TipAdminUiDrawerComponent,
-        TipAttachmentBarComponent,
         WorkOrderFindFormComponent,
         SerialAssignFindFormComponent
     ]
@@ -152,6 +162,14 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.eventsDomain = eventsDomain;
+
+        // MIGRATION: Initialize objects to prevent undefined errors in template
+        this.eventRecord = {};
+        this.customElementData = {};
+        this.record = {};
+        this.generalView = [];
+        this.adminDrawerView = [];
+        this.allAttachmentBarSettings = [];
     }
 
     ngOnInit(): void {

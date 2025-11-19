@@ -28,6 +28,9 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../../utils/observableUtils";
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'internal-cust-serial-num-rel-form-view',
@@ -38,6 +41,9 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
+        TipTrimSpaceDirective,
+        CapitalizeDirective,
+        ValidateNumber,
         TipAttachmentBarComponent,
         LocationFindFormComponent,
         ProjectFindFormComponent,

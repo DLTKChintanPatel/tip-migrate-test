@@ -16,14 +16,19 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import * as lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'serial-num-assignments-list',
     templateUrl: './serialNumAssignmentsList.html',
     standalone: true,
-    imports: [CommonModule,
+    imports: [
+        CommonModule,
         FormsModule,
-        GridComponent],    })
+        GridComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -171,7 +176,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.convertStateToRoute('app.serialnumassignments.serialnumassignmentsformview')]);
+        this.navigate(['/app/serialnumassignments/serialnumassignmentsformview'], {});
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
