@@ -23,7 +23,6 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     originalGridData: (RskVoidDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,12 +41,12 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.rskvoid", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rskvoid", "FORM_VIEW");
         this.tabInfoList = this.tabInfoList.map(obj => {
             if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: 'app.rskvoid.rskvoidform'};
+              return {...obj, url: '/app/rskvoid/rskvoidform'};
             }
-          
+
             return obj;
           });
         this.clear();
@@ -170,10 +169,5 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
             active: true,
             usingChildren : false
         };
-        this.userData = {
-            active: true,
-            usingChildren : false
-        };
     }
-
 }

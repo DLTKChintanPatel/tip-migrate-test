@@ -2,6 +2,7 @@
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -53,10 +54,15 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        
-        GridComponent,        
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        TipLinkedCaCreationPromptComponent,
+        TipTaskPlanCommonComponent
     ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -1123,7 +1129,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.router.navigate([this.convertStateToRoute('app.riskmanagement.rskprocessing')]);
+        this.navigate(['/app/riskmanagement/rskprocessing']);
     }
 
     loadRskTaskPlanGrid(): Promise<any> {
