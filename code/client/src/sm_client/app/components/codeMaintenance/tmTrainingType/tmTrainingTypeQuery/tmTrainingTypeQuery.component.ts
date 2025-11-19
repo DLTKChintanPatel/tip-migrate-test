@@ -39,8 +39,24 @@ export class TmTrainingTypeQuery extends BaseComponentController {
     }
 
     queryData(): void {
-        if (this.queryComponent && this.queryComponent.performQuery) {
-            this.queryComponent.performQuery();
-        }
+        let params = {
+            "trainingType":     this.domain.queryData.trainingType,
+            "trainingTypeDesc": this.domain.queryData.trainingTypeDesc,
+            "rStatus":          this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
+            "queryLbu":         this.domain.queryData.usingChildren
+        };
+        this.tmTrainingTypeQueryService.getTmTrainingTypeList( params )
+            .subscribe( data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.setOriginalGridData(data.trainingTypeList);
+                    this.domain.setCurrentGridResults(data.trainingTypeList);
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            } );
     }
 }
