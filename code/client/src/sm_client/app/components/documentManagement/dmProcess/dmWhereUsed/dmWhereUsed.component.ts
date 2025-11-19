@@ -45,7 +45,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
         this.dmWhereUsedGridData = [];
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload('/app/documentmanagement/dmprocess/dmwhereused', { "reload": this.stateName });
         });
         super.recordLockCheck();
     }

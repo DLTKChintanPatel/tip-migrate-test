@@ -91,7 +91,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]); 
+            this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]); 
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
@@ -100,11 +100,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 } );
             }
            this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                this.navigateWithReload('/app/documentmanagement/dmprocess/dmactionhistory', { "reload": this.stateName });
             });
         }
        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload('/app/documentmanagement/dmprocess/dmactionhistory', { "reload": this.stateName });
         });
     }
 
@@ -125,7 +125,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             }
             this.loadData();
         } else {
-            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
+            this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]);
         }
         this.setEditorConfig();
     }
@@ -231,7 +231,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.currentActionHistoryComments = data.text;
                 }
@@ -289,7 +289,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -298,7 +298,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument(false);
                 }
                 break;
