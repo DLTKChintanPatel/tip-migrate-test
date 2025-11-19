@@ -16,6 +16,8 @@ import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToNCRelationRequestDTO.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-to-nc-relation',
@@ -26,7 +28,9 @@ import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
         FormsModule,
         TipDownloadFileComponent,
         LocationFindFormComponent,
-        PartNumberFindFormComponent
+        PartNumberFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
