@@ -19,7 +19,8 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DmTypeFindFormComponent
     ],  })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {

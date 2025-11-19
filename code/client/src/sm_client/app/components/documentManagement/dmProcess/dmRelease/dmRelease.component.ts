@@ -86,10 +86,6 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationService = notificationService;
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return stateName.replace(/\./g, '/');
-    }
-
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.navigationService.getCurrentState().name;;
@@ -105,7 +101,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload('/app/documentmanagement/dmprocess/dmrelease', { "reload": this.stateName });
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -125,8 +121,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload('/app/documentmanagement/dmprocess/dmrelease', { "reload": this.stateName });
         });
 	}
 	
@@ -282,7 +278,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmprocess.dmtaskplan')]);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
     }
 
     process(): void {
@@ -295,7 +291,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
@@ -311,11 +307,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.domain.selectedListRow = currentGridResult[index];
                     }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmapprovals')]);
+                        this.navigate(['/app/documentmanagement/dmprocess/dmapprovals']);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.convertStateToRoute('app.documentmanagement.dmrelease')]);
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
                     }
                 }
             });
@@ -717,7 +713,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 										this.domain.saveDataDisable = true;
 										this.notificationEdited = false;
 										this.domain.resetDmData();
-										this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+										this.navigate([this.goingToStateWithoutSaving]);
                                     });
                                 }
                             });
@@ -726,7 +722,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument(false);
                 }
                 break;

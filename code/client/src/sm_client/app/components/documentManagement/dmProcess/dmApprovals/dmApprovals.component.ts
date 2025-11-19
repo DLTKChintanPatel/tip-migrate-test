@@ -99,7 +99,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload('/app/documentmanagement/dmprocess/dmapprovals', { "reload": this.stateName });
         });
 
 		config({
@@ -723,7 +723,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     });
                                 }
                             });
@@ -732,7 +732,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument(false);
                 }
                 break;
@@ -780,7 +780,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.dmData.approvals = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.domain.dmData.approvals);
