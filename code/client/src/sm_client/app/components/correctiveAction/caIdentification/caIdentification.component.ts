@@ -3541,6 +3541,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openLinkedDocumentFindForm (rowIndex: number): void {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+		if (!row.modLinkFrom) {
+			this.tipSharedService.messageDialogBoxService.show(this.vari[0].CA_LINKED_DOC_MODULE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return;
+		}
         if ((row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
             (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
@@ -4165,6 +4169,20 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	onLinkedDocumentNumberChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+		let errorMessage: string = null;
+		if (!e.value || e.value === null || e.value === undefined) {
+			return;
+		}
+		if (isNaN(e.value)) {
+			errorMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+		}
+		else if (e.value < 0) {
+			errorMessage = this.vari[0].DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
+		}
+		if (errorMessage) {
+			this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return;
+		}
 		let sequenceNumber: number = parseInt(e.value);
         let rowIndex: number = options.rowIndex;
         this.setLinkedDocumentSequenceNumber(sequenceNumber, rowIndex);
