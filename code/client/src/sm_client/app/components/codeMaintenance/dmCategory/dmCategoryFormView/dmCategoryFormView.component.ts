@@ -359,7 +359,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

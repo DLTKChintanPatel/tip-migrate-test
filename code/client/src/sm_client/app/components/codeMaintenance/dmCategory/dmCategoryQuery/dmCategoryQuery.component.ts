@@ -46,11 +46,11 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
     }
     getQueryData() {
         let params: DMCategoryRequestDTO = {
-            "dmCategory":     this.domain.userData.dmCategory,
-            "dmCategoryDesc": this.domain.userData.dmCategoryDesc,
-            "rstatus":        this.domain.userData.active == true ? "A" : "I",
+            "dmCategory":     this.domain.queryData.dmCategory,
+            "dmCategoryDesc": this.domain.queryData.dmCategoryDesc,
+            "rstatus":        this.domain.queryData.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "queryLbu":       this.domain.queryData.usingChildren
         };
         this.dmCategoryQueryService.getDmCategoryList(params)
             .subscribe(data => {

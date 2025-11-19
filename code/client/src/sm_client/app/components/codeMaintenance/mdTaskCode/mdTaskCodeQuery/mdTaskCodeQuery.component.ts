@@ -66,19 +66,19 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : GTaskCodeRequestDTO = {
-            taskCode:                 this.domain.userData.taskCode,
-            taskDesc:                 this.domain.userData.taskDesc,
-            appliesToDM:              this.domain.userData.appliesToDM ? this.domain.userData.appliesToDM === true ? "T" : "F" : this.domain.userData.appliesToDM === false ? "F" : undefined,
-            rstatus:                  this.domain.userData.active == true ? "A" : "I",
+            taskCode:                 this.domain.queryData.taskCode,
+            taskDesc:                 this.domain.queryData.taskDesc,
+            appliesToDM:              this.domain.queryData.appliesToDM ? this.domain.queryData.appliesToDM === true ? "T" : "F" : this.domain.queryData.appliesToDM === false ? "F" : undefined,
+            rstatus:                  this.domain.queryData.active == true ? "A" : "I",
             businessUnit:             this.userData.businessUnit,
-            taskPlanCompletion:       this.domain.userData.exportType,
-            appliesToAPQ:             this.domain.userData.appliesToAPQ ? this.domain.userData.appliesToAPQ === true ? "T" : "F" : this.domain.userData.appliesToAPQ === false ? "F" : undefined,
-            appliesToCM:              this.domain.userData.appliesToCM ? this.domain.userData.appliesToCM === true ? "T" : "F" : this.domain.userData.appliesToCM === false ? "F" : undefined,
-            header:                   this.domain.userData.header ? this.domain.userData.header === true ? "T" : "F" : this.domain.userData.header === false ? "F" : undefined,
-            riskAssesmentRequired:    this.domain.userData.riskAssesmentRequired ? this.domain.userData.riskAssesmentRequired === true ? "T" : "F" : this.domain.userData.riskAssesmentRequired === false ? "F" : undefined,
-            alwScheduleStatImpactApq: this.domain.userData.alwScheduleStatImpactApq ? this.domain.userData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.userData.alwScheduleStatImpactApq === false ? "F" : undefined,
-            queryLbu:                 this.domain.userData.usingChildren,
-            taskApprovalRequired:     this.domain.userData.taskApprovalRequired ? this.domain.userData.taskApprovalRequired === true ? "T" : "F" : this.domain.userData.taskApprovalRequired === false ? "F" : undefined,
+            taskPlanCompletion:       this.domain.queryData.exportType,
+            appliesToAPQ:             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : undefined,
+            appliesToCM:              this.domain.queryData.appliesToCM ? this.domain.queryData.appliesToCM === true ? "T" : "F" : this.domain.queryData.appliesToCM === false ? "F" : undefined,
+            header:                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : undefined,
+            riskAssesmentRequired:    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : undefined,
+            alwScheduleStatImpactApq: this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : undefined,
+            queryLbu:                 this.domain.queryData.usingChildren,
+            taskApprovalRequired:     this.domain.queryData.taskApprovalRequired ? this.domain.queryData.taskApprovalRequired === true ? "T" : "F" : this.domain.queryData.taskApprovalRequired === false ? "F" : undefined,
         };
         this.mdTaskCodeQueryService.getMDTaskCode( params )
             .subscribe( data => {

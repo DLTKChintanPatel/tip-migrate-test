@@ -817,9 +817,29 @@ export class NavigationService {
     // APQ Administration Code Maintenance mappings (under code-maintenance parent)
     'app.codemaintenance.mdcategorycode': '/app/codemaintenance/mdcategorycode',
     'app.codemaintenance.mdcategorycode.mdcategorycodequery': '/app/codemaintenance/mdcategorycode/mdcategorycodequery',
-    'app.codemaintenance.mdtaskcode': '/app/codemaintenance/taskcode',
-    'app.codemaintenance.mdtaskcode.mdtaskcodequery': '/app/codemaintenance/taskcode/taskcodequery',
-    
+    'app.codemaintenance.mdtaskcode': '/app/codemaintenance/mdtaskcode',
+    'app.codemaintenance.mdtaskcode.mdtaskcodequery': '/app/codemaintenance/mdtaskcode/mdtaskcodequery',
+    'app.codemaintenance.mdtaskcode.mdtaskcodelist': '/app/codemaintenance/mdtaskcode/mdtaskcodelist',
+    'app.codemaintenance.mdtaskcode.mdtaskcodeformview': '/app/codemaintenance/mdtaskcode/mdtaskcodeformview',
+
+    // DM Department To Approval Relation (root level)
+    'app.dmdepartmenttoapprovalrelation': '/app/dmdepartmenttoapprovalrelation',
+    'app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationquery': '/app/dmdepartmenttoapprovalrelation/dmdepartmenttoapprovalrelationquery',
+    'app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationlist': '/app/dmdepartmenttoapprovalrelation/dmdepartmenttoapprovalrelationlist',
+    'app.dmdepartmenttoapprovalrelation.dmdepartmenttoapprovalrelationformview': '/app/dmdepartmenttoapprovalrelation/dmdepartmenttoapprovalrelationformview',
+
+    // DM Escalation (root level)
+    'app.dmescalation': '/app/dmescalation',
+    'app.dmescalation.dmescalationquery': '/app/dmescalation/dmescalationquery',
+    'app.dmescalation.dmescalationlist': '/app/dmescalation/dmescalationlist',
+    'app.dmescalation.dmescalationformview': '/app/dmescalation/dmescalationformview',
+
+    // DM Void Document (root level)
+    'app.dmvoiddocument': '/app/dmvoiddocument',
+    'app.dmvoiddocument.dmvoiddocumentquery': '/app/dmvoiddocument/dmvoiddocumentquery',
+    'app.dmvoiddocument.dmvoiddocumentlist': '/app/dmvoiddocument/dmvoiddocumentlist',
+    'app.dmvoiddocument.dmvoiddocumentform': '/app/dmvoiddocument/dmvoiddocumentform',
+
     // APQ Administration Task Plan Template (root level)
     'app.dmtaskplantemplate': '/app/dmtaskplantemplate',
     'app.dmtaskplantemplate.dmtaskplantemplatequery': '/app/dmtaskplantemplate/dmtaskplantemplatequery',

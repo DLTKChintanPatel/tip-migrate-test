@@ -49,7 +49,7 @@ export class KeyWordQuery extends BaseComponentController {
 
     queryData() {
         let params: KeywordRequestDTO = {
-            keyword: this.domain.userData.keyword,
+            keyword: this.domain.queryData.keyword,
             businessUnit: this.userData.businessUnit
         };
 

@@ -22,6 +22,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { Router } from '@angular/router';
 @Component({
@@ -31,6 +32,7 @@ import { Router } from '@angular/router';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
     CommonModule,
     DxTextBoxModule,
     GridComponent,
