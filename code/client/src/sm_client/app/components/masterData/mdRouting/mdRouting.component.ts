@@ -39,6 +39,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     copyRoute: any;
     newRouteCodeDesc: any;
     routingRevision: string;
+    showRoutingRevisionRedBorder: boolean = false;
+    focusId: string;
     historyRouteCodeGridData: any[];
     historyRouteCodeGridContainer: string;
     historyRouteCodeGenericName: string;
@@ -288,6 +290,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
         } else if (!this.newRouteCodeNumber) {
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
+        } else if (this.showRoutingRevisionRedBorder && (!this.routingRevision || !this.routingRevision.trim())) {
+            // TFS-2093935-JMW-0012.03: If old routing has hostOrganization, require new routingRevision
+            warningMessage = this.vari[0].PREVENT_UM_0006;
+            // TFS-2093935-JMW-0012.04: Set focus to return to routingRevision field
+            this.focusId = "mdRouting17";
         }
         if (warningMessage) {
             this.warningMessage = warningMessage;
@@ -295,6 +302,20 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             return false;
         }
         return true;
+    }
+
+    // TFS-2093935-JMW-0012.04: Set focus to field after warning
+    doFocus() {
+        if (this.focusId) {
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
+    // TFS-2093935-JMW-0012.04: Close warning modal and return focus
+    genWarnOK() {
+        hideModal("#generalRoutingWarningModal");
+        this.doFocus();
     }
 
     copyRouting() {
@@ -328,6 +349,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
         this.copyRoute.planNumber = null;
         this.copyRoute.planRevision = null;
+
+        // TFS-2093935-JMW-0012.01: If hostOrganization is NOT populated, do NOT show red border
+        // TFS-2093935-JMW-0012.02: If hostOrganization IS populated, show red border
+        const hostOrg = this.domain.routingData.routeCode.hostOrganization;
+        this.showRoutingRevisionRedBorder = (hostOrg != null && hostOrg.trim() !== "");
+
         showModal("#copyRouteCodeModal");
        // angular.element('#copyRouteCodeModal').modal('show');
     }
@@ -335,9 +362,18 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     saveCopy () {
         let copyOperationSteps = lodash.cloneDeep(this.domain.routingData.operationSteps);
         if (copyOperationSteps != null && copyOperationSteps.length > 0) {
+            // Check if new routing is Host Managed
+            const isHostManaged = this.copyRoute.hostManaged === 'T';
+
             copyOperationSteps.forEach(item => {
                 item.planNumber = null;
                 item.planRevision = null;
+
+                // TFS-2093935-JMW-0012.08: Set fromHost to match new routing's hostManaged status
+                item.fromHost = isHostManaged ? 'T' : 'F';
+
+                // TFS-2093935-JMW-0012.09: Set transtat='A' for host-managed routings (new records)
+                item.transtat = isHostManaged ? 'A' : null;
             });
         }
         let params = {
@@ -364,9 +400,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     this.domain.routingData = data;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
+                    // TFS-2093935-JMW-0012.05: Keep Apply button enabled after copy
+                    this.domain.applyOrCancelShow = true;
                     hideModal("#copyRouteCodeModal");
-                    const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-                    this.uiRouter.stateService.go(currentState, {}, {"reload": currentState});
+                    // TFS-2093935-JMW-0012.05: Navigate to Operation Step Relation tab after copy
+                    // preserve domain state (applyOrCancelShow and routingData)
+                    this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
                 }
             } );
     }

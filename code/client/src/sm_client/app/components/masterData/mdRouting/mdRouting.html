@@ -162,7 +162,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" (click)="genWarnOK()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -317,7 +317,7 @@
                         <label>{{ vari[0].NEW_ROUTING_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="routingRevision" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="routingRevision" capitalize="true" maxlength="6" name="none" autocomplete="off" [style.border-color]="showRoutingRevisionRedBorder ? 'red' : ''">
                     </div>
                 </div>
             </div>

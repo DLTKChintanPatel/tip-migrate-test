@@ -259,10 +259,12 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
     loadOrganizationsByMrpType(mrpType: string) {
         // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
+        $log.info('loadOrganizationsByMrpType called with mrpType:', mrpType);
         this.hostOrganizationList = [];
 
         if (!mrpType || (mrpType !== 'ORACLE' && mrpType !== 'DELTEK')) {
             // For non-ORACLE and non-DELTEK MRP types, list remains empty
+            $log.warn('MRP Type is not ORACLE or DELTEK, returning empty list. mrpType:', mrpType);
             return;
         }
 
@@ -271,24 +273,36 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             businessUnit: this.userData.businessUnit,
             serviceType: mrpType
         };
+        $log.info('Calling getAgentsInfo with params:', params);
 
         this.angularDataService.getAgentsInfo(params).pipe(
             map(response => response.body)
         ).subscribe(data => {
+            $log.info('getAgentsInfo response:', data);
+
             if (!data.message && data.agentInfoList && data.agentInfoList.length > 0) {
+                $log.info('agentInfoList:', data.agentInfoList);
+
                 // Find the inbound agent (TOQA) which contains organization configuration
                 const agent = data.agentInfoList.find(agent => agent.interfaceType && agent.interfaceType.includes('TOQA'));
+                $log.info('Found TOQA agent:', agent);
 
                 if (agent && agent.interfaceOptions) {
                     // interfaceOptions is already parsed as an object, no need to JSON.parse
                     const interfaceOptions = agent.interfaceOptions;
+                    $log.info('interfaceOptions:', interfaceOptions);
+                    $log.info('interfaceOptions keys:', Object.keys(interfaceOptions));
 
                     if (mrpType === 'ORACLE') {
                         // TFS-2093935-JMW-0005.13: Oracle EBS Organization Code
                         // Oracle stores organizations as semicolon-separated string in OrganizationID field
-                        const optionsKey = 'TOracleToQAOptions.Data';
-                        if (interfaceOptions[optionsKey] && interfaceOptions[optionsKey].OrganizationID) {
-                            const organizationIdString = interfaceOptions[optionsKey].OrganizationID;
+                        // The key is literally 'TOracleToQAOptions.Data' (with dot in the key name)
+                        const dataOptions = interfaceOptions['TOracleToQAOptions.Data'];
+                        $log.info('dataOptions:', dataOptions);
+
+                        if (dataOptions && dataOptions.OrganizationID) {
+                            const organizationIdString = dataOptions.OrganizationID;
+                            $log.info('OrganizationID string:', organizationIdString);
                             // Split by semicolon and filter out empty strings
                             const orgCodes = organizationIdString.split(';')
                                 .map(org => org.trim())
@@ -296,22 +310,38 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
                             // Map to dropdown format
                             this.hostOrganizationList = orgCodes.map(org => ({ "name": org }));
+                            $log.info('Populated hostOrganizationList:', this.hostOrganizationList);
+                        } else {
+                            $log.warn('OrganizationID not found in TOracleToQAOptions.Data or data is null');
+                            $log.warn('Please configure the Oracle TOQA agent with OrganizationID data in System > Interface Agent Setup.');
                         }
                     } else if (mrpType === 'DELTEK') {
                         // TFS-2093935-JMW-0005.14: Deltek Organization ID
                         // Deltek stores organizations as array of objects
-                        const optionsKey = 'TDeltekToQAOptions.Data';
-                        if (interfaceOptions[optionsKey] && interfaceOptions[optionsKey].Organizations) {
-                            const organizations = interfaceOptions[optionsKey].Organizations;
+                        // The key is literally 'TDeltekToQAOptions.Data' (with dot in the key name)
+                        const dataOptions = interfaceOptions['TDeltekToQAOptions.Data'];
+                        $log.info('dataOptions:', dataOptions);
+
+                        if (dataOptions && dataOptions.Organizations) {
+                            const organizations = dataOptions.Organizations;
+                            $log.info('Organizations array:', organizations);
 
                             // Filter active organizations (RSTATUS != 'I') with non-empty FilterField
                             // and map to dropdown format
                             this.hostOrganizationList = organizations
                                 .filter(org => org.RSTATUS !== 'I' && org.FilterField && org.FilterField.trim())
                                 .map(org => ({ "name": org.FilterField.trim() }));
+                            $log.info('Populated hostOrganizationList:', this.hostOrganizationList);
+                        } else {
+                            $log.warn('Organizations not found in TDeltekToQAOptions.Data or data is null. The interfaceOptions for TDeltekToQAOptions.Data must be configured in the Interface Agent setup.');
+                            $log.warn('Please configure the Deltek TOQA agent with organization data in System > Interface Agent Setup.');
                         }
                     }
+                } else {
+                    $log.warn('No TOQA agent found or interfaceOptions missing');
                 }
+            } else {
+                $log.warn('No agentInfoList found in response or error message:', data.message);
             }
         });
     }
@@ -324,6 +354,14 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     validateRecord () {
         // TFS-2093935-JMW-0005.18: Validate and navigate to Operation Step Relation tab
         // Do NOT save to database - Apply function on OpStep tab will save header first
+
+        // TFS-2093935-JMW-0005.19: If already on Operation Step Relation tab, skip validation
+        // The OpStep tab's ROUTING_SAVE listener will handle the operation steps check and show PREVENT-UM-0001 warning
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        if (currentState === 'app.masterdata.mdrouting.mdroutingopstep') {
+            $log.info('TFS-2093935-JMW-0005.19: Already on OpStep tab, skipping validateRecord() to let OpStep listener handle save');
+            return; // Let OpStep tab's ROUTING_SAVE listener handle the save and validation
+        }
 
         // Validate Route Code
         if ( !this.routeCode.routeCode ) {
@@ -368,8 +406,12 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.domain['allowNavigationWithUnsavedChanges'] = true;
         this.domain.applyOrCancelShow = true;
 
+        // TFS-2093935-JMW-0005.24: Mark header as modified for correct save behavior
+        // This ensures when Apply is clicked, only header is saved if operation steps weren't modified
+        this.domain['headerModified'] = true;
+
         // Navigate to Operation Step Relation tab
-        $log.info('TFS-2093935-JMW-0005.18: Routing header validated. Navigating to Operation Step Relation tab. Save button will remain enabled.');
+        $log.info('TFS-2093935-JMW-0005.24: Routing header validated and marked as modified. Navigating to Operation Step Relation tab.');
         this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
     }
 
@@ -466,9 +508,16 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     $log.info('TFS-2093935-JMW-0005.18: Navigation allowed via Save button with unsaved changes');
                     // Continue with navigation - don't block
                 } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
+                    // Allow navigation to Operation Step Relation tab even with unsaved changes
+                    // User needs to add operation steps before they can save
+                    if (transitionInfo.goingToState === 'app.masterdata.mdrouting.mdroutingopstep') {
+                        $log.info('Allowing navigation to Operation Step Relation tab with unsaved routing header changes');
+                        // Continue with navigation - don't block
+                    } else {
+                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    }
                 }
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
