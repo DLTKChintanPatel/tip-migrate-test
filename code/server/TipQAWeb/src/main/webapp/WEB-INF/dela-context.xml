@@ -271,6 +271,13 @@
         <property name="batchSize" value="${dela.dgpt.indexing.batch.size:100}"/>
     </bean>
 
+    <!-- Conversation History Service -->
+    <bean id="delaConversationService"
+          class="com.tiptech.dela.service.DelaConversationService"
+          lazy-init="true">
+        <constructor-arg ref="delaSQLiteRepository"/>
+    </bean>
+
     <!-- RAG Orchestrator (Main Service) -->
     <bean id="delaRAGOrchestrator"
           class="com.tiptech.dela.service.DelaRAGOrchestrator"

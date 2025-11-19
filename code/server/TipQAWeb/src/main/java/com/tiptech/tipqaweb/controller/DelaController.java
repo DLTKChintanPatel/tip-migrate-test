@@ -64,6 +64,9 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DGPTService dgptService;
 
+    @Autowired
+    private com.tiptech.dela.service.DelaConversationService conversationService;
+
     // Apache Tika for extracting text from various document formats
     private final Tika tika = new Tika();
 
@@ -204,9 +207,25 @@ public class DelaController {
      */
     private ResponseEntity<?> handleMessageSend(Object params, Object id, HttpServletRequest request) {
         try {
+            // Extract conversation ID (or create new conversation)
+            String conversationIdFromClient = extractConversationId(params);
+            String conversationId = conversationService.getOrCreateConversation(
+                userInfo.getLoginId(), conversationIdFromClient);
+            logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
+
             // Extract user message
             String userMessage = extractUserMessage(params);
             logger.info("User message: {}", userMessage);
+
+            // Save user message to conversation history
+            if (userMessage != null && !userMessage.trim().isEmpty()) {
+                conversationService.saveUserMessage(conversationId, userInfo.getLoginId(), userMessage);
+            }
+
+            // Auto-generate conversation title from first message if not set
+            if (conversationIdFromClient == null && userMessage != null && !userMessage.trim().isEmpty()) {
+                conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
+            }
 
             // Process document attachments and index them automatically
             List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
@@ -280,15 +299,31 @@ public class DelaController {
                                 "User Question: " + userMessage + "\n\n" +
                                 "Please answer based on the context above and cite the document names.";
 
-                            // Step 4: Get completion from DGPT
+                            // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+
+                            // Load conversation history (last 10 messages for context)
+                            List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
+                                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+
+                            // Add historical messages (already in chronological order)
+                            for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
+                                // Skip system messages from history (we already added system prompt)
+                                if (!"system".equals(msg.getRole())) {
+                                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                                        msg.getRole(), msg.getContent()));
+                                }
+                            }
+
+                            // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
 
+                            // Get completion from DGPT with conversation context
                             com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
                                 userInfo.getLoginId(),
                                 messages,
-                                java.util.UUID.randomUUID().toString(),
+                                conversationId,  // Use conversation ID as session UUID
                                 1,
                                 "dela-rag-chat"
                             );
@@ -332,18 +367,23 @@ public class DelaController {
                 }
             }
 
+            // Save assistant response to conversation history
+            String assistantResponse = responseText.toString();
+            conversationService.saveAssistantMessage(conversationId, userInfo.getLoginId(), assistantResponse, null);
+
             // Create content object (must be an object with type and text fields)
             Map<String, Object> content = new HashMap<>();
             content.put("type", "text");
-            content.put("text", responseText.toString());
+            content.put("text", assistantResponse);
 
             // Create the message result according to A2A protocol
             Map<String, Object> result = new HashMap<>();
             result.put("role", "assistant");
             result.put("content", content);
+            result.put("conversationId", conversationId);  // Include conversation ID in response
 
-            logger.info("Returning response for message/send to user: {} (processed {} documents)",
-                    userInfo.getLoginId(), processedDocs.size());
+            logger.info("Returning response for message/send to user: {} (conversation: {}, processed {} documents)",
+                    userInfo.getLoginId(), conversationId, processedDocs.size());
 
             return ResponseEntity.ok(createSuccessResponse(result, id));
 
@@ -359,8 +399,15 @@ public class DelaController {
      * Note: This method writes directly to the response and returns void
      */
     private void handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
+        String conversationId = null;
         try {
             logger.info("message/stream called for user: {}, implementing SSE streaming", userInfo.getLoginId());
+
+            // Extract conversation ID (or create new conversation)
+            String conversationIdFromClient = extractConversationId(params);
+            conversationId = conversationService.getOrCreateConversation(
+                userInfo.getLoginId(), conversationIdFromClient);
+            logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
 
             // Set SSE headers
             response.setContentType("text/event-stream");
@@ -376,6 +423,16 @@ public class DelaController {
             // Extract user message
             String userMessage = extractUserMessage(params);
             logger.info("User message (stream): {}", userMessage);
+
+            // Save user message to conversation history
+            if (userMessage != null && !userMessage.trim().isEmpty()) {
+                conversationService.saveUserMessage(conversationId, userInfo.getLoginId(), userMessage);
+            }
+
+            // Auto-generate conversation title from first message if not set
+            if (conversationIdFromClient == null && userMessage != null && !userMessage.trim().isEmpty()) {
+                conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
+            }
 
             // Process document attachments and index them automatically
             List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
@@ -449,15 +506,31 @@ public class DelaController {
                                 "User Question: " + userMessage + "\n\n" +
                                 "Please answer based on the context above and cite the document names.";
 
-                            // Step 4: Get completion from DGPT
+                            // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+
+                            // Load conversation history (last 10 messages for context)
+                            List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
+                                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+
+                            // Add historical messages (already in chronological order)
+                            for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
+                                // Skip system messages from history (we already added system prompt)
+                                if (!"system".equals(msg.getRole())) {
+                                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                                        msg.getRole(), msg.getContent()));
+                                }
+                            }
+
+                            // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
 
+                            // Get completion from DGPT with conversation context
                             com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
                                 userInfo.getLoginId(),
                                 messages,
-                                java.util.UUID.randomUUID().toString(),
+                                conversationId,  // Use conversation ID as session UUID
                                 1,
                                 "dela-rag-chat"
                             );
@@ -501,10 +574,14 @@ public class DelaController {
                 }
             }
 
+            // Save assistant response to conversation history
+            String assistantResponse = responseText.toString();
+            conversationService.saveAssistantMessage(conversationId, userInfo.getLoginId(), assistantResponse, null);
+
             // Create message parts for A2A status-update protocol
             Map<String, Object> textPart = new HashMap<>();
             textPart.put("kind", "text");
-            textPart.put("text", responseText.toString());
+            textPart.put("text", assistantResponse);
 
             java.util.List<Map<String, Object>> parts = new java.util.ArrayList<>();
             parts.add(textPart);
@@ -525,6 +602,7 @@ public class DelaController {
             result.put("kind", "status-update");
             result.put("status", status);
             result.put("final", true);
+            result.put("conversationId", conversationId);  // Include conversation ID in response
 
             // Create the full JSON-RPC response
             Map<String, Object> jsonRpcResponse = createSuccessResponse(result, id);
@@ -952,6 +1030,49 @@ public class DelaController {
         }
         int lastDot = fileName.lastIndexOf('.');
         return fileName.substring(lastDot + 1).toLowerCase();
+    }
+
+    /**
+     * Extract conversationId from A2A protocol params
+     * Returns null if not provided (will create new conversation)
+     */
+    private String extractConversationId(Object params) {
+        try {
+            if (!(params instanceof Map)) {
+                return null;
+            }
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> paramsMap = (Map<String, Object>) params;
+
+            // Check for conversationId at top level
+            Object convId = paramsMap.get("conversationId");
+            if (convId instanceof String) {
+                return (String) convId;
+            }
+
+            // Also check in message metadata (if client sends it there)
+            Object messageObj = paramsMap.get("message");
+            if (messageObj instanceof Map) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> message = (Map<String, Object>) messageObj;
+                Object metadataObj = message.get("metadata");
+                if (metadataObj instanceof Map) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> metadata = (Map<String, Object>) metadataObj;
+                    Object metaConvId = metadata.get("conversationId");
+                    if (metaConvId instanceof String) {
+                        return (String) metaConvId;
+                    }
+                }
+            }
+
+            return null;
+
+        } catch (Exception e) {
+            logger.warn("Error extracting conversationId", e);
+            return null;
+        }
     }
 
     /**

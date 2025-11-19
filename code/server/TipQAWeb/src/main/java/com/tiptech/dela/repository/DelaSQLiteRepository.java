@@ -5,6 +5,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
 
 import javax.sql.DataSource;
 import java.nio.ByteBuffer;
@@ -14,15 +16,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Timestamp;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * DelaSQLiteRepository - SQLite Database Operations for Dela
- *
  * Handles all SQLite database operations including:
  * - Document metadata storage
  * - Full-text search (FTS5)
@@ -152,6 +151,40 @@ public class DelaSQLiteRepository {
                 "INSERT OR IGNORE INTO dela_embedding_sequence (id, next_rowid) VALUES (1, 1)"
             );
             System.out.println("✓ Embedding sequence table initialized");
+
+            // Create conversation history tables
+            jdbcTemplate.execute(
+                "CREATE TABLE IF NOT EXISTS dela_conversations (" +
+                "  conversation_id TEXT PRIMARY KEY," +
+                "  user_login_id TEXT NOT NULL," +
+                "  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                "  last_message_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                "  title TEXT," +
+                "  is_active INTEGER DEFAULT 1" +
+                ")"
+            );
+
+            jdbcTemplate.execute(
+                "CREATE TABLE IF NOT EXISTS dela_messages (" +
+                "  message_id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "  conversation_id TEXT NOT NULL," +
+                "  user_login_id TEXT NOT NULL," +
+                "  role TEXT NOT NULL," +
+                "  content TEXT NOT NULL," +
+                "  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                "  token_count INTEGER," +
+                "  metadata TEXT," +
+                "  FOREIGN KEY (conversation_id) REFERENCES dela_conversations(conversation_id) ON DELETE CASCADE," +
+                "  CHECK (role IN ('system', 'user', 'assistant'))" +
+                ")"
+            );
+
+            // Create indexes for conversation history
+            jdbcTemplate.execute("CREATE INDEX IF NOT EXISTS idx_dela_conv_user ON dela_conversations(user_login_id, last_message_at DESC)");
+            jdbcTemplate.execute("CREATE INDEX IF NOT EXISTS idx_dela_messages_conv ON dela_messages(conversation_id, created_at ASC)");
+            jdbcTemplate.execute("CREATE INDEX IF NOT EXISTS idx_dela_messages_user ON dela_messages(user_login_id)");
+
+            System.out.println("✓ Conversation history tables initialized");
 
             // Create vector tables if extension loaded successfully
             if (vectorExtensionLoaded) {
@@ -941,6 +974,178 @@ public class DelaSQLiteRepository {
      */
     public boolean isVectorExtensionLoaded() {
         return vectorExtensionLoaded;
+    }
+
+    // ========================================================================
+    // CONVERSATION HISTORY METHODS
+    // ========================================================================
+
+    /**
+     * Create a new conversation for a user
+     *
+     * @param conversationId UUID for the conversation
+     * @param userLoginId User who owns this conversation
+     * @param title Optional conversation title (can be null)
+     */
+    public void createConversation(String conversationId, String userLoginId, String title) {
+        String sql = "INSERT INTO dela_conversations (conversation_id, user_login_id, title, created_at, last_message_at) " +
+                     "VALUES (?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)";
+
+        jdbcTemplate.update(sql, conversationId, userLoginId, title);
+        logger.debug("Created conversation {} for user {}", conversationId, userLoginId);
+    }
+
+    /**
+     * Check if conversation exists and belongs to user (SECURITY CHECK)
+     *
+     * @param conversationId Conversation ID
+     * @param userLoginId User login ID
+     * @return true if conversation exists and belongs to user
+     */
+    public boolean conversationBelongsToUser(String conversationId, String userLoginId) {
+        String sql = "SELECT COUNT(*) FROM dela_conversations WHERE conversation_id = ? AND user_login_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, conversationId, userLoginId);
+        return count != null && count > 0;
+    }
+
+    /**
+     * Get conversation history for a user (newest first)
+     * SECURITY: Only returns messages if conversation belongs to user
+     *
+     * @param conversationId Conversation ID
+     * @param userLoginId User login ID (for security check)
+     * @param maxMessages Maximum number of messages to return
+     * @return List of messages (newest first)
+     */
+    public List<Map<String, Object>> getConversationHistory(String conversationId, String userLoginId, int maxMessages) {
+        // SECURITY: Verify conversation belongs to user
+        if (!conversationBelongsToUser(conversationId, userLoginId)) {
+            logger.warn("User {} attempted to access conversation {} they don't own", userLoginId, conversationId);
+            throw new SecurityException("Unauthorized access to conversation");
+        }
+
+        String sql = "SELECT message_id, role, content, created_at, token_count, metadata " +
+                     "FROM dela_messages " +
+                     "WHERE conversation_id = ? AND user_login_id = ? " +
+                     "ORDER BY created_at DESC " +
+                     "LIMIT ?";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Map<String, Object> message = new HashMap<>();
+            message.put("messageId", rs.getLong("message_id"));
+            message.put("role", rs.getString("role"));
+            message.put("content", rs.getString("content"));
+            message.put("createdAt", rs.getTimestamp("created_at"));
+            message.put("tokenCount", rs.getInt("token_count"));
+            message.put("metadata", rs.getString("metadata"));
+            return message;
+        }, conversationId, userLoginId, maxMessages);
+    }
+
+    /**
+     * Save a message to conversation history
+     * SECURITY: Only allows saving if conversation belongs to user
+     *
+     * @param conversationId Conversation ID
+     * @param userLoginId User login ID (for security check)
+     * @param role Message role (system, user, assistant)
+     * @param content Message content
+     * @param metadata Optional JSON metadata
+     * @return message_id of inserted message
+     */
+    public long saveMessage(String conversationId, String userLoginId, String role, String content, String metadata) {
+        // SECURITY: Verify conversation belongs to user
+        if (!conversationBelongsToUser(conversationId, userLoginId)) {
+            logger.warn("User {} attempted to save message to conversation {} they don't own", userLoginId, conversationId);
+            throw new SecurityException("Unauthorized access to conversation");
+        }
+
+        String sql = "INSERT INTO dela_messages (conversation_id, user_login_id, role, content, metadata, created_at) " +
+                     "VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)";
+
+        KeyHolder keyHolder = new org.springframework.jdbc.support.GeneratedKeyHolder();
+        jdbcTemplate.update(connection -> {
+            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, conversationId);
+            ps.setString(2, userLoginId);
+            ps.setString(3, role);
+            ps.setString(4, content);
+            ps.setString(5, metadata);
+            return ps;
+        }, keyHolder);
+
+        // Update conversation last_message_at
+        updateConversationTimestamp(conversationId, userLoginId);
+
+        Number key = keyHolder.getKey();
+        return key != null ? key.longValue() : -1;
+    }
+
+    /**
+     * Update conversation's last_message_at timestamp
+     */
+    private void updateConversationTimestamp(String conversationId, String userLoginId) {
+        String sql = "UPDATE dela_conversations SET last_message_at = CURRENT_TIMESTAMP " +
+                     "WHERE conversation_id = ? AND user_login_id = ?";
+        jdbcTemplate.update(sql, conversationId, userLoginId);
+    }
+
+    /**
+     * Get all conversations for a user (sorted by most recent)
+     *
+     * @param userLoginId User login ID
+     * @return List of conversation summaries
+     */
+    public List<Map<String, Object>> getUserConversations(String userLoginId) {
+        String sql = "SELECT c.conversation_id, c.title, c.created_at, c.last_message_at, " +
+                     "       (SELECT COUNT(*) FROM dela_messages WHERE conversation_id = c.conversation_id) as message_count " +
+                     "FROM dela_conversations c " +
+                     "WHERE c.user_login_id = ? AND c.is_active = 1 " +
+                     "ORDER BY c.last_message_at DESC";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Map<String, Object> conv = new HashMap<>();
+            conv.put("conversationId", rs.getString("conversation_id"));
+            conv.put("title", rs.getString("title"));
+            conv.put("createdAt", rs.getTimestamp("created_at"));
+            conv.put("lastMessageAt", rs.getTimestamp("last_message_at"));
+            conv.put("messageCount", rs.getInt("message_count"));
+            return conv;
+        }, userLoginId);
+    }
+
+    /**
+     * Update conversation title
+     *
+     * @param conversationId Conversation ID
+     * @param userLoginId User login ID (for security check)
+     * @param title New title
+     */
+    public void updateConversationTitle(String conversationId, String userLoginId, String title) {
+        // SECURITY: Verify conversation belongs to user
+        if (!conversationBelongsToUser(conversationId, userLoginId)) {
+            throw new SecurityException("Unauthorized access to conversation");
+        }
+
+        String sql = "UPDATE dela_conversations SET title = ? WHERE conversation_id = ? AND user_login_id = ?";
+        jdbcTemplate.update(sql, title, conversationId, userLoginId);
+    }
+
+    /**
+     * Soft delete conversation
+     *
+     * @param conversationId Conversation ID
+     * @param userLoginId User login ID (for security check)
+     */
+    public void deleteConversation(String conversationId, String userLoginId) {
+        // SECURITY: Verify conversation belongs to user
+        if (!conversationBelongsToUser(conversationId, userLoginId)) {
+            throw new SecurityException("Unauthorized access to conversation");
+        }
+
+        String sql = "UPDATE dela_conversations SET is_active = 0 WHERE conversation_id = ? AND user_login_id = ?";
+        jdbcTemplate.update(sql, conversationId, userLoginId);
+        logger.info("Deleted conversation {} for user {}", conversationId, userLoginId);
     }
 
     /**
