@@ -23,7 +23,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     originalGridData: (TmJobCode) [];
     newRecord: boolean;
     queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData
-    userData: TmJobToSkillQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -47,7 +46,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmjobtoskill", "SKILL_RELATION",'relation');
+        this.tabInfoList = this.getDefaultTabInfoList("/app/trainingmanagement/tmjobtoskill", "SKILL_RELATION",'relation');
         this.clear();
     }
 
@@ -60,23 +59,22 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
+                "url":      baseUrl + "/" + baseScreenName + "query",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + "/" + baseScreenName + "list",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + formViewUrl,
+                "url":      baseUrl + "/" + baseScreenName + formViewUrl,
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
@@ -189,12 +187,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            jobCode: null,
-            jobCodeDesc: null
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             jobCode: null,

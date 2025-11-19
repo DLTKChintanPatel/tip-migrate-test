@@ -38,7 +38,6 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
@@ -52,9 +51,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         FormsModule,
         SkillLevelFindFormComponent,
-        PersonnelIdFindFormModule,
+        CourseTemplateFindFormComponent,
+        PersonnelIdFindFormComponent,
+        TipInfoDrilldownComponent,
         TipAttributeDirectivesModule
-    ],    
+    ],
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     record: TmTrainingClassRecord;
