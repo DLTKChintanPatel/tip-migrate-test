@@ -259,12 +259,10 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
     loadOrganizationsByMrpType(mrpType: string) {
         // TFS-2093935-JMW-0005.13 & 0005.14: Load organizations based on MRP Type
-        $log.info('loadOrganizationsByMrpType called with mrpType:', mrpType);
         this.hostOrganizationList = [];
 
         if (!mrpType || (mrpType !== 'ORACLE' && mrpType !== 'DELTEK')) {
             // For non-ORACLE and non-DELTEK MRP types, list remains empty
-            $log.warn('MRP Type is not ORACLE or DELTEK, returning empty list. mrpType:', mrpType);
             return;
         }
 
@@ -273,36 +271,28 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             businessUnit: this.userData.businessUnit,
             serviceType: mrpType
         };
-        $log.info('Calling getAgentsInfo with params:', params);
 
         this.angularDataService.getAgentsInfo(params).pipe(
             map(response => response.body)
         ).subscribe(data => {
-            $log.info('getAgentsInfo response:', data);
 
             if (!data.message && data.agentInfoList && data.agentInfoList.length > 0) {
-                $log.info('agentInfoList:', data.agentInfoList);
 
                 // Find the inbound agent (TOQA) which contains organization configuration
                 const agent = data.agentInfoList.find(agent => agent.interfaceType && agent.interfaceType.includes('TOQA'));
-                $log.info('Found TOQA agent:', agent);
 
                 if (agent && agent.interfaceOptions) {
                     // interfaceOptions is already parsed as an object, no need to JSON.parse
                     const interfaceOptions = agent.interfaceOptions;
-                    $log.info('interfaceOptions:', interfaceOptions);
-                    $log.info('interfaceOptions keys:', Object.keys(interfaceOptions));
 
                     if (mrpType === 'ORACLE') {
                         // TFS-2093935-JMW-0005.13: Oracle EBS Organization Code
                         // Oracle stores organizations as semicolon-separated string in OrganizationID field
                         // The key is literally 'TOracleToQAOptions.Data' (with dot in the key name)
                         const dataOptions = interfaceOptions['TOracleToQAOptions.Data'];
-                        $log.info('dataOptions:', dataOptions);
 
                         if (dataOptions && dataOptions.OrganizationID) {
                             const organizationIdString = dataOptions.OrganizationID;
-                            $log.info('OrganizationID string:', organizationIdString);
                             // Split by semicolon and filter out empty strings
                             const orgCodes = organizationIdString.split(';')
                                 .map(org => org.trim())
@@ -310,7 +300,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
                             // Map to dropdown format
                             this.hostOrganizationList = orgCodes.map(org => ({ "name": org }));
-                            $log.info('Populated hostOrganizationList:', this.hostOrganizationList);
                         } else {
                             $log.warn('OrganizationID not found in TOracleToQAOptions.Data or data is null');
                             $log.warn('Please configure the Oracle TOQA agent with OrganizationID data in System > Interface Agent Setup.');
