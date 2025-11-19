@@ -40,6 +40,7 @@ import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface InventoryRecordForTransactionOutResponse extends GetInventoryRecordForTransactionOutResponseDTO {
     inventoryItemNumber?: string;
@@ -81,8 +82,9 @@ type CurrentRecordType = {
         WorkOrderFindFormComponent,
         InventoryItemNumberFindFormComponent,
         AssetNumberFindFormComponent,
-        TransactionInAndOutWarningComponent
-    ],    
+        TransactionInAndOutWarningComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
     visibleItems: IMInventoryTransactionRecord[];

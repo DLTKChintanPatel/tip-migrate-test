@@ -128,7 +128,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
                             if (this.domain.originalGridData.length == 0) {
                                 this.setRecord(null);
-                                this.navToTab("app.trainingmanagement.tmskilllevel.tmskilllevelquery");
+                                this.navigate(['/app/trainingmanagement/tmskilllevel/tmskilllevelquery']);
                             }
 
                             return;
@@ -263,7 +263,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                 this.domain.retryDeletionAfterValidationFailure = true;
                 this.domain.currentSelectedRecord.rstatus = 'A';
                 this.domain.setRecordEdited(true);
-                this.navToTab("app.trainingmanagement.tmskilllevel.tmskillleveltraining");
+                this.navigate(['/app/trainingmanagement/tmskilllevel/tmskillleveltraining']);
             }
         }
         return isValid;
@@ -277,10 +277,6 @@ export class TmSkillLevelCommonController extends BaseComponentController {
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
-    }
-
-    navToTab(url: string): void {
-        this.router.navigate([this.convertStateToRoute(url)]);
     }
 
     checkIfUnsavedDataAvailable(): boolean {

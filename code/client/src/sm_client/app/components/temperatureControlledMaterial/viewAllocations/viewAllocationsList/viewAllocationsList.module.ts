@@ -20,7 +20,6 @@ import { FormsModule } from "@angular/forms";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -30,7 +29,6 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttachmentBarModule,
         TipDateFieldModule,
-        TipAttributeDirectivesModule,
         FormsModule,
         TipTrimSpaceModule,
         TipDownloadFileModule,
