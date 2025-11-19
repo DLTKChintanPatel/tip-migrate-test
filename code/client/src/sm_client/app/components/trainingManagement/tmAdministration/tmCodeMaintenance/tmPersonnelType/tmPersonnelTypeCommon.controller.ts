@@ -68,15 +68,15 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/training-management/tmpersonneltype/tmpersonneltypelist']);
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypelist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/training-management/tmpersonneltype/tmpersonneltypequery']);
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypequery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/training-management/tmpersonneltype/tmpersonneltypeformview']);
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypeformview']);
     }
 
 }

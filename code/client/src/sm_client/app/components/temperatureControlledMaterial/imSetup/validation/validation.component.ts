@@ -17,6 +17,7 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'imsetup-validation',
@@ -28,8 +29,9 @@ import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
         GridComponent,
         FormsModule,
         LocationFindFormComponent,
-        NotificationTemplateFindFormComponent
-    ],    
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;

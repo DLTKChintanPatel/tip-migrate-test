@@ -43,7 +43,7 @@ export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDoma
         
         this.menuAccessKey = 'TCMfrmViewAllocations998';
         this.queryArg = null;
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewallocations", "VIEW_ALLOCATIONS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/viewallocations", "VIEW_ALLOCATIONS");
         this.clear();
     }
 

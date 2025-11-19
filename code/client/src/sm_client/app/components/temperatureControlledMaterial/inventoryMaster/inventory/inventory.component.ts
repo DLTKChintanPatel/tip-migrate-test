@@ -51,6 +51,7 @@ import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataser
 import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -70,8 +71,11 @@ interface TcmInventoryExtenedType extends TcmInventory {
         DxHtmlEditorModule,
         FormsModule,
         PoNumberFindFormComponent,
-        TipInfoDrilldownComponent
-    ],    
+        TipInfoDrilldownComponent,
+        AssetNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoEdited: boolean;
