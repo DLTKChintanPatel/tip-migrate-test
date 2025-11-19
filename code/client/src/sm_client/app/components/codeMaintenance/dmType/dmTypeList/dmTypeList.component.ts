@@ -76,7 +76,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 	}
 
     getDMTypeList(): void {
-        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.dmtype")) {
+        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/dmtype")) {
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
@@ -84,7 +84,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+						this.navigate(['error'], { "data": data.message });
                     } else {
                         if (data.dmTypeList.length > 0) {
                             this.dmTypeListGridData = lodash.cloneDeep(data.dmTypeList);
@@ -149,7 +149,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.dmtype.dmtypeactivation')]);
+                    this.navigate(['/app/dmtype/dmtypeactivation']);
                 }
             }
         };
