@@ -201,7 +201,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
                                 this.setRecord({});
                             }
                             this.domain.saveCancel();
-                            this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], { queryParams: {} });
+                            this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatelist'], {} );
                         }
                     });
                 }
