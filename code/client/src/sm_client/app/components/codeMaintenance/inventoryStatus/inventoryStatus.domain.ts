@@ -22,7 +22,7 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,7 +42,7 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.inventorystatus", "INVENTORY_STATUS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/inventorystatus", "INVENTORY_STATUS");
         this.tabInfoList.shift();
         this.clear();
     }
@@ -161,10 +161,6 @@ export class InventoryStatusDomain extends EventQueueService<InventoryStatusDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-        this.userData = {
             active: true,
             usingChildren : false
         };
