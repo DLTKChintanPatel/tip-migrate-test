@@ -6,6 +6,7 @@ import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitS
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
 import { GlobalProductParametersRoute } from './components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.route';
 import { TransactionLogRoute } from './components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.route';
+import { ServerLogMaintenanceRoute } from './components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.route';
 import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
 import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
@@ -2988,48 +2989,15 @@ export const routes: Routes = [
 
           // Logged In Users - System Monitoring
           ...LoggedInUsersRoute,
-          
-          // Message of the Day - System Communication
-          {
-            path: 'motd',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.component').then(m => m.Motd),
-            children: [
-              {
-                path: '',
-                redirectTo: 'motdquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'motdquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdQuery/motdQuery.component').then(m => m.MotdQuery)
-              },
-              {
-                path: 'motdlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.component').then(m => m.MotdList)
-              },
-              {
-                path: 'motddetail',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component').then(m => m.MotdDetail)
-              },
-              {
-                path: 'motdpopup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
-              }
-            ]
-          },
 
-          // Additional Critical Routes
-          {
-            path: 'serverlogmaintenance',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.component').then(m => m.ServerLogMaintenance)
-          },
+          // Server Log Maintenance - System Monitoring
+          ...ServerLogMaintenanceRoute,
           {
             path: 'importexportbusettings',
             loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.component').then(m => m.ImportExportBuSettingsComponent)
           }
         ]
-      },
-      
+      },      
       // CM Reports - Change Management Reports
       {
         path: 'cmreports/cmtrackingreport',
