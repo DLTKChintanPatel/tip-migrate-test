@@ -50,7 +50,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
         this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
-        if (!this.navigationService.getCurrentState().name.includes('app.dmheaderpage')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/dmheaderpage')) {
             this.domain.clear();
         }
     }
@@ -122,7 +122,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.router.navigate([this.convertStateToRoute('app.dmheaderpage.dmheaderpagegeneral')]);
+        this.navigate(['/app/dmheaderpage/dmheaderpagegeneral']);
     }
 
     getNewDmHeaderPage() {
@@ -248,8 +248,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         ];
         if (dmHeaderPageTabList.indexOf(this.name) != -1) {
             let allowedState = [
-                'app.dmheaderpage.dmheaderpagegeneral',
-                'app.dmheaderpage.dmheaderpagebody'
+                '/app/dmheaderpage/dmheaderpagegeneral',
+                '/app/dmheaderpage/dmheaderpagebody'
             ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }

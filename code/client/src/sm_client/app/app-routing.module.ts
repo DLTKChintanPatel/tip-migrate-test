@@ -61,8 +61,16 @@ export const routes: Routes = [
         loadChildren: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.route').then(m => m.DmEscalationRoute)
       },
       {
+        path: 'dmheaderpage',
+        loadChildren: () => import('./components/codeMaintenance/dmHeaderPage/dmHeaderPage.route').then(m => m.DmHeaderPageRoute)
+      },
+      {
         path: 'dmvoiddocument',
         loadChildren: () => import('./components/codeMaintenance/dmVoidDocument/dmVoidDocument.route').then(m => m.DmVoidDocumentRoute)
+      },
+      {
+        path: 'dmtype',
+        loadChildren: () => import('./components/codeMaintenance/dmType/dmType.route').then(m => m.DmTypeRoute)
       },
       {
         path: 'keyword',
