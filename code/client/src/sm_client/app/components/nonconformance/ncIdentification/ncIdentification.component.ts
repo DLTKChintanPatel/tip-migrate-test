@@ -5366,7 +5366,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "lotCode":           lotCode ? lotCode : null,
             "quantity":          quantity ? quantity : 1,
             "modLinkTransactSn": null,
-            "modLinkFrom":       null
+            "modLinkFrom":       null,
+            "isSerialNumberTraceable": !isNullOrEmptyString(serialNumber) ? true : false
         };
         if (!this.serialMasterList || this.serialMasterList == null) {
             this.serialMasterList = [];
@@ -8043,7 +8044,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     workOrderMatchedWithNCTraceability(workOrderIsSerialized: boolean): boolean {
-        if (this.serialMasterList && this.serialMasterList.length > 0) {
+        if (this.serialMasterList && this.serialMasterList.length > 0 && this.serialMasterList.some(item => item.isSerialNumberTraceable)) {
             return workOrderIsSerialized ? true : false;
         } 
         return workOrderIsSerialized ? false : true;
