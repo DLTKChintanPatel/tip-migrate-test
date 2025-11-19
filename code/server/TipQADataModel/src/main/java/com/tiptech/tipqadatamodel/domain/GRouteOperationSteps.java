@@ -67,6 +67,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private String cloneAssociatedSpecInst;
     private String origBusinessUnit;
     private  String preventIfPriorIncomplete;
+    // TFS-2093935-JMW-0007.13: non-db field for outbound transtat tracking
+    private String transtat;
 
     public Long getGOperationHistPk() {
         return GOperationHistPk;
@@ -402,6 +404,15 @@ public class GRouteOperationSteps  extends DomainBase {
 
     public Date getEndDate() { return endDate; }
     public void setEndDate(Date endDate) { this.endDate = endDate;}
+
+    // TFS-2093935-JMW-0007.13: Getter/Setter for transtat
+    public String getTranstat() {
+        return transtat;
+    }
+
+    public void setTranstat(String transtat) {
+        this.transtat = transtat;
+    }
 
     @Override
     public String toString() {
