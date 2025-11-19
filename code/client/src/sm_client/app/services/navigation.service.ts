@@ -1278,10 +1278,10 @@ export class NavigationService {
     'app.mdriskassessmentlevel.mdriskassessmentlevelquery': '/app/mdriskassessmentlevel/mdriskassessmentlevelquery',
     
     // Motd module
-    'app.motd': '/app/accesscontrol/motd',
-    'app.motd.motddetail': '/app/accesscontrol/motd/motddetail',
-    'app.motd.motdlist': '/app/accesscontrol/motd/motdlist',
-    'app.motd.motdquery': '/app/accesscontrol/motd/motdquery',
+    'app.motd': '/app/motd',
+    'app.motd.motddetail': '/app/motd/motddetail',
+    'app.motd.motdlist': '/app/motd/motdlist',
+    'app.motd.motdquery': '/app/motd/motdquery',
     
     // Ncescalation module
     'app.ncescalation': '/app/ncescalation',
