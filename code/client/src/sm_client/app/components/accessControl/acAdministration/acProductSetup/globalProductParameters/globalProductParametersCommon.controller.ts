@@ -21,9 +21,9 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: params, skipLocationChange: false });
+            this.navigate([url], { queryParams: params, skipLocationChange: false });
         } else {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: params });
+            this.navigate([url], { queryParams: params });
         }
 
     }
@@ -70,7 +70,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
+                let shouldPreventStateChange = !transitionInfo.goingToState.includes('/app/accesscontrol/globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
