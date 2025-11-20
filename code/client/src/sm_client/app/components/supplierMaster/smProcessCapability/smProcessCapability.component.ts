@@ -43,7 +43,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         GridComponent,
         TipAttachmentBarComponent,
         TipTrimSpaceModule
-    ],    
+    ]
 })
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -75,12 +75,6 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     
     constructor(public smProcessCapabilityService: SmProcessCapabilityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smProcessCapability", domain, tipSharedService, notificationService, supplierMasterService, router);
-    }
-
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        // app.suppliermaster.smprocesscapability -> /app/suppliermaster/smprocesscapability
-        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
     }
 
     ngOnInit(): void {

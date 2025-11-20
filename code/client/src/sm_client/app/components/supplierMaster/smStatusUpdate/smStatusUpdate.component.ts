@@ -329,7 +329,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.domain.fromSn = this.navigationService.getCurrentParams().data.params.amsn;
             this.domain.doneReturn = this.navigationService.getCurrentParams().data.params.returnDest;
             
-            if (this.domain.doneReturn == "app.auditprocess.auditresult") {
+            if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
                 this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));
             }
 
