@@ -58,9 +58,9 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
 
     queryData(){
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.userData.partGroupDesc,
-            "partGroup":     this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
-            "usingChildren": this.domain.userData.usingChildren
+            "description":   this.domain.queryData.partGroupDesc,
+            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
+            "usingChildren": this.domain.queryData.usingChildren
         };
         this.partGroupToCommonCritQueryService.getPartGroupListForPartGroupToCommonRel(params).subscribe(data =>{
             if (data.message) {

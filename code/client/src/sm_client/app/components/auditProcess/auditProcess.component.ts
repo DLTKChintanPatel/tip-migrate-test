@@ -27,8 +27,6 @@ import { AmReverseAuditRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { AmTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { copyLinkToClipboard } from '../../utils/clipboardUtils';
-// MIGRATION: State import disabled - converted to Angular Router
-// import { auditIdentificationState } from './auditIdentification/auditIdentification.state';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { AuditListComponent } from './auditList/auditList.component';
@@ -195,7 +193,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
+                    this.navigate(['/app/auditprocess/auditlist']);
                 }
             });
     }
@@ -216,10 +214,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.navigationService.getCurrentState().name == 'app.auditprocess.auditresult' || 
+        if (this.navigationService.getCurrentState().name == '/app/auditprocess/auditresult' || 
             (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly  && this.canEditThisRecord) { //TWJ-9568
-                if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+                if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
                     } else {
@@ -250,7 +248,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditlist'){
             return true;
         }else{
             return false;
@@ -299,10 +297,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: {'data': data.message} });
+                    this.navigate(['error'], {'data': data.message});
                 } else {
                     this.reloadList(data);
-                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
+                    this.navigate(['/app/auditprocess/auditlist']);
                 }
             });
     }
@@ -466,7 +464,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.router.navigate([this.convertStateToRoute('app.auditprocess.auditidentification')], { queryParams: newAuditParams });
+        this.navigate(['/app/auditprocess.auditidentification'], newAuditParams );
     }
 
     //unlockAudit
@@ -489,7 +487,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewInitializeButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() != '/app/auditprocess/auditidentification') {
             return canView;
         }
         if (
@@ -513,17 +511,17 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewReassignButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditlist') {
             //
         }
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditidentification') {
             if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
             }
         }
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
             //
         }
         return canView;
@@ -535,7 +533,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewGenerateCAButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && this.domain.caRequired) {
             canView = true;
         }
         return canView;
@@ -551,7 +549,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewOfflineButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
             canView = true;
         }
         return canView;
@@ -563,7 +561,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewCompleteButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration) {
             canView = true;
         }
         return canView;
@@ -583,7 +581,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewReverseButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
             return canView;
         }
         if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
@@ -619,7 +617,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], {"data": data.message});
                 } else {
                     let auditList = this.domain.getAuditList();
                     auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
@@ -641,7 +639,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             } else {
                 this.clearRecordChanged();
                 this.clearHeaderInfo();
-                this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
+                this.navigate(['/app/auditprocess/auditlist']);
             }
         });
     }
@@ -766,7 +764,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo = this.domain.stateToReturn;
-            this.router.navigate([this.convertStateToRoute(stateToGo)], { queryParams: params });
+            this.navigate([stateToGo], params);
             this.domain.stateToReturn = null;
         }
     }
@@ -784,7 +782,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     copyToClipboard(): void {
         const amRecord: AuditListResultDTO = this.domain.getSelectedListRow();
         const params: ClipboardLinkParamsType = {
-            "state"        : "app.auditprocess.auditidentification", // MIGRATION: Replaced UI-Router state with Angular route
+            "state"        : "/app/auditprocess/auditidentification",
             "snKey"        : "amsn",
             "snValue"      : amRecord.amsn.toString(),
             "businessUnit" : amRecord.businessUnit

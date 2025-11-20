@@ -148,7 +148,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "activatedCriterias": !this.queryInactiveCriterias,
                 "getAllRecords":      true,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":           this.domain.userData.usingChildren,
+                "queryLbu":           this.domain.queryData.usingChildren,
             };
             this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {

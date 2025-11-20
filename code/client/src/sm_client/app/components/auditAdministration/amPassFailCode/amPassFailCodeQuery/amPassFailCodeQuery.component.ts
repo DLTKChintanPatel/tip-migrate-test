@@ -52,12 +52,12 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     queryData(){
         let params: AmPassFailCodesRequestDTO = {
-            pfCode : this.domain.userData.pfCodeQuery,
-            rStatus: this.domain.userData.active == true ? "A" : "I",
-            pfCodeDesc : this.domain.userData.pfCodeDescQuery,
-            pfCodeStatus:this.domain.userData.pfCodeStatQuery,
+            pfCode : this.domain.queryData.pfCodeQuery,
+            rStatus: this.domain.queryData.active == true ? "A" : "I",
+            pfCodeDesc : this.domain.queryData.pfCodeDescQuery,
+            pfCodeStatus:this.domain.queryData.pfCodeStatQuery,
             businessUnit: this.userData.businessUnit,
-            queryLbu: this.domain.userData.usingChildren
+            queryLbu: this.domain.queryData.usingChildren
         };
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getAmPassFailCodes results: ", data);
@@ -77,14 +77,14 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
                     let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
-                this.router.navigate([this.convertStateToRoute('app.ampassfailcode.ampassfailcodelist')]);
+                this.navigate(['/app/ampassfailcode/ampassfailcodelist']);
             }
         });
     }
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false
         };
     }

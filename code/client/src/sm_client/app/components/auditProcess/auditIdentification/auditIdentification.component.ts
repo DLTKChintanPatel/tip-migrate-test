@@ -109,7 +109,6 @@ type SetParamsType = {
         TipAdminUiDrawerComponent
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
     auditParams: any;
     auditamsn: string;
@@ -1563,7 +1562,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataChanged = false;
         hideModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
-            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -1577,10 +1576,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
-                            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+                            this.navigate(['error'], { "data": this.warningMessage });
                         });
                     } else {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     }
                 } else {
                     this.domain.auditResults = [];
@@ -2732,7 +2731,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditresult')]);
+                    this.navigate(['/app/auditprocess/auditresult']);
                 }
             }
         });

@@ -1,6 +1,4 @@
 import { NgModule } from "@angular/core";
-// MIGRATION: UI-Router removed
-
 import { CommonModule } from "@angular/common";
 import { AmPassFailCodeModule } from "./amPassFailCode/amPassFailCode.module";
 import { AuditObjectiveCommentsModule } from "./auditObjectiveComments/auditObjectiveComments.module";
@@ -10,10 +8,6 @@ import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport
 import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
 import { AmTypeModule } from "./amType/amType.module";
 import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCommodityToCommonRelation.module";
-// MIGRATION: Replacing UI-Router with Angular Router
-// // MIGRATION: State files will be converted to Angular Router routes
-// 
-// MIGRATION: State import disabled
 import { AuditAdministrationComponent  } from './auditAdministration.component';
 
 @NgModule({

@@ -23,7 +23,6 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     originalGridData: (AmType) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
-    userData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmAuditToCrit389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
@@ -51,12 +50,6 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            auditTypeCode: null,
-            description: null
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             auditTypeCode: null,
@@ -167,12 +160,6 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            auditTypeCode: null,
-            description: null,
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             auditTypeCode: null,
