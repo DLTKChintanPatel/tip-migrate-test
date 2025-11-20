@@ -55,6 +55,7 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     @JsonSerialize( using = UTCDateSerializer.class )
     @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date manufactureDateToCalculateShelfExpDate;
+    private Long newStagingLifeMinutes;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -230,5 +231,13 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setManufactureDateToCalculateShelfExpDate(Date manufactureDateToCalculateShelfExpDate) {
         this.manufactureDateToCalculateShelfExpDate = manufactureDateToCalculateShelfExpDate;
+    }
+
+    public Long getNewStagingLifeMinutes() {
+        return newStagingLifeMinutes;
+    }
+
+    public void setNewStagingLifeMinutes(Long newStagingLifeMinutes) {
+        this.newStagingLifeMinutes = newStagingLifeMinutes;
     }
 }
