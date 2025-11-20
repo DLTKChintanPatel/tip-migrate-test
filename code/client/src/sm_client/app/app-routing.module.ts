@@ -2331,7 +2331,7 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'suppliermanagement',
@@ -2872,7 +2872,7 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'temperaturecontrolledmaterial',

@@ -143,7 +143,8 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
-import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+// MIGRATION: SupplierMasterModule removed - migrated to standalone components
+// import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
@@ -300,7 +301,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
-    SupplierMasterModule,
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
