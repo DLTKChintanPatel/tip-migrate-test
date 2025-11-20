@@ -22,7 +22,6 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
     originalGridData: (DmCategory) [];
     newRecord: boolean;
     queryData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData
-    userData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -38,7 +37,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
         this.buIndependent = false;
         
         this.menuAccessKey = 'DMfrmDmCategoryCode649';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmcategory", "DM_CATEGORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/dmcategory", "DM_CATEGORY");
         this.clear();
     }
 
@@ -160,12 +159,6 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            dmCategory: '',
-            dmCategoryDesc: '',
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             dmCategory: '',

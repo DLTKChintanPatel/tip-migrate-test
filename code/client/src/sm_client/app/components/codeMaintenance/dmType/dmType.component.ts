@@ -32,8 +32,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
-        TipAttachmentBarComponent
+        FormsModule
     ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -84,7 +83,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/dmtype/dmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -236,8 +235,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
         this.showWarningMessage(message).then(() => {
-            if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeactivation')) {
-                this.router.navigate([this.convertStateToRoute('app.dmtype.dmtypeactivation')]).then(() => {
+            if (!this.navigationService.getCurrentState().name.includes('/app/dmtype/dmtypeactivation')) {
+                this.navigate(['/app/dmtype/dmtypeactivation']).then(() => {
                     setTimeout(() => {
                         $("#autoAssignDocOwner").trigger("focus");
                     }, 0);
@@ -269,7 +268,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate([this.convertStateToRoute('app.dmtype.dmtypeactivation')], { queryParams: { "focus": "dmTypeCode" } });
+        this.navigate(['/app/dmtype/dmtypeactivation'], { "focus": "dmTypeCode" });
     }
 
     isDeleteDisabled(): boolean {
@@ -415,8 +414,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let shouldPreventStateChange = false;
         let leavingState = transitionInfo.leavingState;
         let goingToState = transitionInfo.goingToState;
-        let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.dmtype.dmtypeuiconfig'));
+        let allowedState = [ '/app/dmtype/dmtypeactivation', '/app/dmtype/dmtypecodeusage', '/app/dmtype/dmtypecomments', '/app/dmtype/dmtypeescalation', '/app/dmtype/dmtypeintegration', '/app/dmtype/dmtypevalidation', '/app/dmtype/dmtypevoidrevreassign' ];
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/dmtype/dmtypeuiconfig'));
         return shouldPreventStateChange;
     }
 
@@ -438,7 +437,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
-                    if (!transitionInfo.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
+                    if (!transitionInfo.leavingState.startsWith('/app/dmtype/dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
                         this.showWarningMessage("SAVE_DATA_WARNING").then(() => {
                             this.domain.saveDataWarningModalActive = false

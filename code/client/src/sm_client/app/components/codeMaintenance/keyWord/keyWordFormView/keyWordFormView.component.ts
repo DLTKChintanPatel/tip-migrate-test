@@ -15,11 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'key-word-form-view',
     templateUrl: './keyWordFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, TipAttributeDirectivesModule]
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
     keyWordFormViewService: KeyWordFormViewService;

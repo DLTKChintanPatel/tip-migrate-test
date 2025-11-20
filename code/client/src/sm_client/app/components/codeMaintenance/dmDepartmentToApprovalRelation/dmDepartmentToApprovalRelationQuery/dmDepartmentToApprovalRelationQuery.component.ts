@@ -16,11 +16,12 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'dm-department-to-approval-relation-query',
 	templateUrl: './dmDepartmentToApprovalRelationQuery.html',
     standalone: true,
-    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent, TipAttributeDirectivesModule]
 })
 export class DmDepartmentToApprovalRelationQuery extends BaseComponentController {
     dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService;
@@ -43,7 +44,9 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
 
     queryData() {
         let params: GDepartmentsRequestDTO = {
-            businessUnit: this.userData.businessUnit
+            "deptNumber":   this.domain.queryData.deptNumber,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
 
         this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params)
@@ -51,7 +54,7 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.departmentList || [];
+                    this.domain.originalGridData = data.gdepartmentsList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
