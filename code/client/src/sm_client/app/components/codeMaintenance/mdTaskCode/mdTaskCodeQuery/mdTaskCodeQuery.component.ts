@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'md-task-code-query',
 	templateUrl: './mdTaskCodeQuery.html',
@@ -28,7 +29,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
   ]
   })
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {

@@ -24,6 +24,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-void-document-query',
@@ -40,7 +41,8 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormComponent,
     DepartmentFindFormComponent,
     DmNumberFindFormComponent,
-    DmCategoryFindFormComponent
+    DmCategoryFindFormComponent,
+    TipAttributeDirectivesModule
   ]
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {

@@ -21,6 +21,7 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-escalation-query',
@@ -35,7 +36,8 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     DmNumberFindFormComponent,
     DmTypeFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
   ]
   })
 export class DmEscalationQuery extends BaseComponentController {

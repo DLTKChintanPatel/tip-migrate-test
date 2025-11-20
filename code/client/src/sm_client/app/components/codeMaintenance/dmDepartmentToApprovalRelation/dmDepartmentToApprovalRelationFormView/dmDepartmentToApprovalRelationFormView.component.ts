@@ -25,6 +25,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
     templateUrl: './dmDepartmentToApprovalRelationFormView.html',
@@ -36,7 +37,8 @@ import { Router } from '@angular/router';
     CommonModule,
     DxTextBoxModule,
     GridComponent,
-    ReassigneeFindFormComponent
+    ReassigneeFindFormComponent,
+    TipAttributeDirectivesModule
   ]
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
