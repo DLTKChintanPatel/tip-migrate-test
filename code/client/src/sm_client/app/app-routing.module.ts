@@ -1842,7 +1842,7 @@ export const routes: Routes = [
       },
       {
         path: 'configurationinterface',
-        loadComponent: () => import('./components/configurationInterface/configurationInterface.component').then(m => m.ConfigurationInterfaceComponent)
+        loadChildren: () => import('./components/configurationInterface/configurationInterface.route').then(m => m.configurationInterfaceRoute)
       },
       {
         path: 'datasegmentexport',

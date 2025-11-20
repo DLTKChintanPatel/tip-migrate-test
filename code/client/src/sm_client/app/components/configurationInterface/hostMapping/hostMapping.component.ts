@@ -17,6 +17,7 @@ import { HostMappingService } from "./hostMapping.service";
 import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain/warehouseFilterItem.model";
 import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'host-mapping',
@@ -25,7 +26,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -338,7 +340,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.router.navigate([this.convertStateToRoute('app.configurationinterface.agentlog')]);
+        this.navigate(['/app/configurationinterface/agentlog']);
     }
 
 }

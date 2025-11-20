@@ -7,6 +7,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import * as lodash from 'lodash';
 
 @Component({
@@ -16,7 +17,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],})
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -26,7 +28,7 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
         
     }
     ngOnInit(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/configurationinterface") && this.name == 'configurationInterface') {
             this.domain.clear();
         } 
         if (this.tipSharedService.navigationService.getCurrentParams().listData) {
