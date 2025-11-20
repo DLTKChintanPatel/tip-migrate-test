@@ -988,5 +988,17 @@ export const CodeMaintenanceRoute: Routes = [{
             path: 'tmtrainingtype',
             loadChildren: () => import('./tmTrainingType/tmTrainingType.route').then(m => m.TmTrainingTypeRoutes)
         },
+        {
+            path: 'detectioncontrol',
+            loadChildren: () => import('./detectionControl/detectionControl.route').then(m => m.detectionControlRoute)
+        },
+        {
+            path: 'failuremode',
+            loadChildren: () => import('./failureMode/failureMode.route').then(m => m.failureModeRoute)
+        },
+        {
+            path: 'preventioncontrol',
+            loadChildren: () => import('./preventionControl/preventionControl.route').then(m => m.preventionControlRoute)
+        },
     ]
 }];
