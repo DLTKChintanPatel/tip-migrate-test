@@ -165,7 +165,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
             this.passedQuery = null;
-        } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.correctiveaction") && !this.passedQuery &&
+        } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/correctiveaction") && !this.passedQuery &&
             this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length != 1) {
             this.refreshData();
         } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
@@ -229,7 +229,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         } else {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['error'], { "data": this.warningMessage });
         }
     }
 
@@ -528,7 +528,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.getCA(source).then(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data?.message && data.messageType === 'ERROR') {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 if (data) {
                     this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(source);

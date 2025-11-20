@@ -44,7 +44,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipAttachmentBarComponent,
     GridComponent,
     Popup5WhyComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipPopupComponent
   ],
     
   })

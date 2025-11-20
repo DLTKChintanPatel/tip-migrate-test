@@ -15,6 +15,8 @@ import { CaReportsDomain } from '../caReports.domain';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { CaReportsToChRelationService } from './caReportsToChRelation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-to-ch-relation',
@@ -24,7 +26,9 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
         CommonModule,
         FormsModule,
         TipDownloadFileComponent,
-        LocationFindFormComponent
+        LocationFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{

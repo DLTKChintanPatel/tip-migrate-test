@@ -34,6 +34,9 @@ import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from 'src/sm_clien
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipPopupUiElements } from '../tip-popup-ui-elements/tip-popup-ui-elements.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'tip-popup',
@@ -50,7 +53,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         DefectCodeFindFormComponent,
         CauseCodeFindFormComponent,
         PartNumberFindFormComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipPopupUiElements,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule
     ],})
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

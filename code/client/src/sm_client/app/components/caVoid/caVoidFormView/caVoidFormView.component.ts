@@ -19,6 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'ca-void-form-view',
@@ -28,6 +29,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
+    FormsModule,
     TipQaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule

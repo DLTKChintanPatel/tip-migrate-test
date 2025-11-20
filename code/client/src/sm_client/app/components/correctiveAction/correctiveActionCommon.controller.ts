@@ -1480,7 +1480,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentification () {
-        this.router.navigate(['/app/correctiveaction/caidentification']);
+        this.navigate(['/app/correctiveaction/caidentification'], {});
     }
 
     navigateToIdentificationTab ( caRecord ) {
@@ -1493,15 +1493,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentificationCreate () {
-        if (this.navigationService.getCurrentState().name.includes('app.correctiveaction.caidentification')) {
+        if (this.navigationService.getCurrentState().name.includes('/app/correctiveaction/caidentification')) {
 			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
         } else {
-            this.router.navigate(['/app/correctiveaction/caidentification']);
+            this.navigate(['/app/correctiveaction/caidentification'], {});
         }
     }
 
     isGoingToIdentificationToCreate(goingToState) {
-        return goingToState.includes("app.correctiveaction.caidentification") && this.domain.getIsCaCreating();
+        return goingToState.includes("/app/correctiveaction/caidentification") && this.domain.getIsCaCreating();
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
@@ -1632,12 +1632,12 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let destination = this.domain.getCaReturnState();
         if (destination) {
             this.angularDataService.setCaReturning(true);
-            if (destination == "app.correctiveaction.caidentification") {
-                this.router.navigate([this.convertStateToRoute(destination)], { queryParams: { "casn": this.domain.caReturnStateCasn } }).then(() => window.location.reload());
+            if (destination == "/app/correctiveaction/caidentification") {
+                this.navigateWithReload(destination, { "casn": this.domain.caReturnStateCasn });
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.router.navigate([this.convertStateToRoute(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent()}});
+                this.navigate([destination], {"stateToReturn": this.domain.getStateToReturnFromParent()});
             } else {
-                this.router.navigate([this.convertStateToRoute(destination)]);
+                this.navigate([destination], {});
             }
             this.domain.setCaReturnState(null);
         }
@@ -1648,7 +1648,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             let params = {
                 "amIdentificationParams": this.domain.amIdentificationParams
             };
-            this.router.navigate(['/app/auditprocess/auditresult'], { queryParams: params });
+            this.navigate(['/app/auditprocess/auditresult'], params);
         }
         this.domain.clearPreviousStateData();
     }

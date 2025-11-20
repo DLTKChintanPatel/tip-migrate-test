@@ -1,5 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CaEscalationListService } from './caEscalationList.service';
 import {CaEscalationDomain, CaEscalationDomainEventTypes} from '../caEscalation.domain';
@@ -18,9 +20,13 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ca-escalation-list',
 	templateUrl: './caEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caEscalationListService: CaEscalationListService;
     domain: CaEscalationDomain;
