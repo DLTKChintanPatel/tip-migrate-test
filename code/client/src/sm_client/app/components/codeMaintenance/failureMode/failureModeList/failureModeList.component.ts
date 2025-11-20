@@ -16,11 +16,12 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'failure-mode-list',
 	templateUrl: './failureModeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FailureModeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     failureModeListService: FailureModeListService;

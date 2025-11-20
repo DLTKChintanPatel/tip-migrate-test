@@ -26,11 +26,6 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         active: boolean,
         [key: string]: any;
     };
-    userData: {
-        usingChildren: boolean,
-        active: boolean,
-        [key: string]: any;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +38,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'FMEfrmFmeDetectionControl1103';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.detectioncontrol", "DETECTION_CONTROL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/detectioncontrol", "DETECTION_CONTROL");
         this.clear();
     }
 
@@ -57,11 +52,6 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
-            detectionControl: null
-        };
-        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null
@@ -171,11 +161,6 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true,
-            detectionControl: null
-        };
-        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null

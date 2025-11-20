@@ -14,12 +14,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'failure-mode-query',
 	templateUrl: './failureModeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [CommonModule, FormsModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class FailureModeQuery extends BaseComponentController {
     failureModeQueryService: FailureModeQueryService;
@@ -40,22 +41,37 @@ export class FailureModeQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: FailureModeListRequestDTO = {
-            failureMode: this.domain.userData.failureMode,
-            businessUnit: this.userData.businessUnit
-        };
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
 
-        this.failureModeQueryService.getFailureModeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        if (this.domain.queryData.failureMode) {
+            this.angularDataService.addMRUEntry('failureModeMRU', this.domain.queryData.failureMode);
+        }
+        let params = {
+            "failureMode":  this.domain.queryData.failureMode,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.failureModeQueryService.getFailureModeList( params )
+            .subscribe( data => {
+                if ( data?.message ) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.failureModeList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.queryData.activeQuery = this.domain.queryData.active;
+                    this.domain.originalGridData = data?.failureModeList;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            });
+            } );
     }
+
+
 }
