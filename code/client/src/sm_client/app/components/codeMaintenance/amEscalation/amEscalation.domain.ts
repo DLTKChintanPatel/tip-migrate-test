@@ -36,13 +36,13 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmEscalation389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amescalation", "FORM");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/amescalation", "FORM");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
