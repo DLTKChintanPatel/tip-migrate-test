@@ -22,6 +22,7 @@ import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils'
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -31,6 +32,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         CommonModule,
         GridComponent,
         FormsModule,
+        TipAttributeDirectivesModule,
         CommonCriteriaFindFormComponent,
         DxTextBoxModule,
     ]

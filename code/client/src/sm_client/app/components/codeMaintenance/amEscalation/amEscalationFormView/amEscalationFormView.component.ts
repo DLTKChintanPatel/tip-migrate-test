@@ -17,6 +17,8 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'am-escalation-form-view',
@@ -28,6 +30,8 @@ import { FormsModule } from '@angular/forms';
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     LoginIdFindFormComponent
   ]
 })
