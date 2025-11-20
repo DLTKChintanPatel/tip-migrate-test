@@ -12,6 +12,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeIntegrationService } from './amTypeIntegration.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-integration',
@@ -19,7 +21,9 @@ import { AmTypeIntegrationService } from './amTypeIntegration.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
