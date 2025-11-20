@@ -25,11 +25,6 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         deptCode: string,
         deptName: string
     };
-    userData: {
-        deptNumber: string,
-        deptCode: string,
-        deptName: string
-    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -76,11 +71,6 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            deptNumber: "",
-            deptCode: "",
-            deptName: ""
-        };
-        this.userData = {
             deptNumber: "",
             deptCode: "",
             deptName: ""

@@ -57,7 +57,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
 
     clearQuery(){
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             deptNumber: "",
             deptCode: "",
             deptName: ""
@@ -69,9 +69,9 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : CodeMaintenanceDepartmentListRequestDTO = {
-            deptCode: this.domain.userData.deptCode,
-            deptNumber: this.domain.userData.deptNumber,
-            deptName: this.domain.userData.deptName,
+            deptCode: this.domain.queryData.deptCode,
+            deptNumber: this.domain.queryData.deptNumber,
+            deptName: this.domain.queryData.deptName,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.includeChild

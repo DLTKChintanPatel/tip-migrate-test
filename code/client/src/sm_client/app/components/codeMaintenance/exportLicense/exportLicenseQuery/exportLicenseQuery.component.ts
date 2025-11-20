@@ -16,6 +16,7 @@ import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
@@ -23,6 +24,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	templateUrl: './exportLicenseQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
@@ -60,7 +62,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
             "exportLicense":          queryDataCopy.exportLicense,
