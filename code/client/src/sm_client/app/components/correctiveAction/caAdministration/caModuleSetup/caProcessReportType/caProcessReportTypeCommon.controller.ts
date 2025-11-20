@@ -46,19 +46,19 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.router.navigate(['/app/caprocessreporttype/caprocessreporttypelist']);
+        this.navigate(['/app/caprocessreporttype/caprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.router.navigate(['/app/caprocessreporttype/caprocessreporttypegeneral']);
+        this.navigate(['/app/caprocessreporttype/caprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.router.navigate(['/app/caprocessreporttype/caprocessreporttypeintroduction']);
+        this.navigate(['/app/caprocessreporttype/caprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.router.navigate(['/app/caprocessreporttype/caprocessreporttypebodyandclosing']);
+        this.navigate(['/app/caprocessreporttype/caprocessreporttypebodyandclosing']);
     }
 
     loadCaProcessReportTypeMemoText(memoType, mtsn) {

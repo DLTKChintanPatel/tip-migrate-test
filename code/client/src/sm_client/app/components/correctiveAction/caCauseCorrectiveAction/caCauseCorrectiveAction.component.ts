@@ -2566,7 +2566,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                const routePath = this.convertStateToRoute(this.goingToStateWithoutSaving);
+                const routePath = this.goingToStateWithoutSaving;
                 this.navigate([routePath], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
@@ -2662,12 +2662,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				super.cleanup();
 				// TODO: Fix hlog usage - $log.info("goingtostate=", event.goingToState);
 				// this.saveData();
-				if ((!event.goingToState.includes("app.correctiveaction") || event.goingToState.includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
+				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord.casn > 0) {
 					super.unlockCa(this.caRecord.casn);
 				} else {
 					this.updateMemosTextForLetter();
 				}
-				if (!event.goingToState.includes("app.correctiveaction")) {
+				if (!event.goingToState.includes("/app/correctiveaction")) {
 					this.domain.setCaReturnState(null);
 					this.domain.clearPreviousStateData();
 				}

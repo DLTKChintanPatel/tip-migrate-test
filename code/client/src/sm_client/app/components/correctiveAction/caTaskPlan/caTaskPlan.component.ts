@@ -919,9 +919,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	changeStateOnCloseOrCancel() {
-		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
+		if (this.fromState == "/app/correctiveaction/cacausecorrectiveaction") {
 			this.navigate(['/app/correctiveaction/cacausecorrectiveaction'], { "caTaskPlanSaved": this.caTaskPlanSaved });
-		} else if (this.fromState == "app.correctiveaction.cafollowup") {
+		} else if (this.fromState == "/app/correctiveaction/cafollowup") {
 			this.navigate(['/app/correctiveaction/cafollowup'], {});
 		}
 	}

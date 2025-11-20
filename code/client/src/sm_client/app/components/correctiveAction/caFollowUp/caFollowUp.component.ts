@@ -1779,12 +1779,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if ( ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) || transitionInfo.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }

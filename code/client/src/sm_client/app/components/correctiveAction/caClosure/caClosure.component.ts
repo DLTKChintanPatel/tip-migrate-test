@@ -1533,12 +1533,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", event.goingToState );
                 // this.saveData();
-                if ( ( !event?.goingToState.includes( "app.correctiveaction" ) || event.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if ( ( !event?.goingToState.includes( "/app/correctiveaction" ) || event.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                if ( !event?.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !event?.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
