@@ -1,5 +1,6 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router removed
 import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -17,12 +18,13 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './caEscalation.html',
     standalone: true,
     imports: [
+    CommonModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
-    
-  })
+  ]
+})
+
 export class CaEscalation extends BaseComponentController {
     vari: any[];
     domain: CaEscalationDomain;
@@ -36,10 +38,10 @@ export class CaEscalation extends BaseComponentController {
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     onInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
     }
-}// Missing CommonModule export
+}

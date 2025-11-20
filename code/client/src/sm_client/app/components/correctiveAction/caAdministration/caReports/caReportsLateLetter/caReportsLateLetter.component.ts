@@ -24,6 +24,8 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { CaLateLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caLateLetterRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-late-letter',
@@ -40,7 +42,9 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
         ProjectFindFormComponent,
         ContractFindFormComponent,
         SupplierFindFormComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsLateLetter extends CaReportsCommonController implements OnInit, OnDestroy{

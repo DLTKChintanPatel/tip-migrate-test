@@ -38,11 +38,13 @@ export class CaTaskPlanTemplate extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
+
+        // Initialize domain in constructor to prevent data clearing issues
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -54,7 +56,7 @@ export class CaTaskPlanTemplate extends BaseComponentController {
             "caTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.caTaskPlanTemplateUppPk,
             "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.userData.usingChildren,
+            "queryLbu":                this.domain.queryData.usingChildren,
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params)
             .subscribe(() => {

@@ -212,6 +212,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./dispositionCode/dispositionCode.route').then(m => m.dispositionCodeRoute)
         },
         {
+            path: 'cahumanfactorycategory',
+            loadChildren: () => import('./cahumanfactorycategory/cahumanfactorycategory.route').then(m => m.cahumanfactorycategoryRoute)
+        },
+        {
             path: 'causecode',
             loadChildren: () => import('./causeCode/causeCode.route').then(m => m.CauseCodeRoute)
         },
