@@ -1,14 +1,6 @@
 import { CommonModule } from "@angular/common";
-// MIGRATION: UI-Router removed
-
 import { NgModule  } from "@angular/core";
-// MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
-// // 
 import { RouterModule } from "@angular/router";
-// MIGRATION: State files will be converted to Angular Router routes
-// 
-// MIGRATION: State import disabled
 import { AuditIdentificationComponent } from "./auditIdentification.component";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
@@ -39,7 +31,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipAdminUiDrawerModule, TipUiSortableModule,
         GridModule,

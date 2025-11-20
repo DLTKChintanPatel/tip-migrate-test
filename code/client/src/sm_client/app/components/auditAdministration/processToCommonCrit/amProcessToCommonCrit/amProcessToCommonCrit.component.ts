@@ -232,7 +232,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
                 "getAllRecords":          true,
-                "queryLbu":               this.domain.userData.usingChildren,
+                "queryLbu":               this.domain.queryData.usingChildren,
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
                 .subscribe(data => {

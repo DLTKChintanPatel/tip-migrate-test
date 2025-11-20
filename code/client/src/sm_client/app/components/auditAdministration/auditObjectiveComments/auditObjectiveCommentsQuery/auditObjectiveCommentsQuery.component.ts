@@ -54,9 +54,9 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
     queryData() {
         let params: AmObjectiveCommentsRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
-        params.description = this.domain.userData.descQuery;
-        params.rStatus = this.domain.userData.active == true ? "A" : "I",
-            params.queryLbu = this.domain.userData.usingChildren;
+        params.description = this.domain.queryData.descQuery;
+        params.rStatus = this.domain.queryData.active == true ? "A" : "I",
+            params.queryLbu = this.domain.queryData.usingChildren;
 
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getObjectiveComments results: ", data);

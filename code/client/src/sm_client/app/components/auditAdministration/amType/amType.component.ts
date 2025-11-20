@@ -37,7 +37,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.amtype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/amtype")) {
             this.domain.clear();
         }
         this.setScreenAccess();
@@ -232,7 +232,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.router.navigate([this.convertStateToRoute('app.amtype.amtypelist')]);
+                    this.navigate(['/app/amtype/amtypelist']);
                 }
             });
     }
@@ -326,7 +326,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.router.navigate([this.convertStateToRoute('app.amtype.amtypeactivation')])
+        this.navigate(['/app/amtype/amtypeactivation'])
         this.domain.isScreenReadOnly = false;
     }
 
@@ -348,7 +348,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 const goingToState = transitionInfo.goingToState; 
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
-                    (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
+                    (!goingToState.startsWith('/app/amtype') || goingToState === '/app/amtype/amtypelist');
                 if ( shouldPreventStateChange ) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
