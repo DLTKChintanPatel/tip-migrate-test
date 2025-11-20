@@ -3544,7 +3544,7 @@ public class NotificationTemplateService {
                                       TEmailOptions emailOptions) {
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-                String recordLink = " <baseUrl>?state=app/auditprocess/auditidentification" +
+                String recordLink = " <baseUrl>?state=/app/auditprocess/auditidentification" +
                         "&amsn=<amsn>&businessUnit=<businessUnit> ";
 
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
