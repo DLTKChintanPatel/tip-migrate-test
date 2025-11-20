@@ -489,7 +489,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	loadDataBasedOnPreviousState(): void {
-		if (this.tipSharedService.stateInfoService.getPreviousState() == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
+		if (this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
 			console.log("Generated Ca Info:", this.stateParams);
 			super.updateDomainData(this.stateParams.caParams);
 			this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);
@@ -1283,23 +1283,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									$('#cancelEditedAssociatedDocumentBtn').trigger('focus');
 								} else if (message) {
 									this.handleValidationErrors(message);
-									// if ( message.indexOf( "exception" ) >= 0 ) {
-									//     this.warningMessage = message;
-									// } else {
-									//     this.warningMessage = this.vari[0][message];
-									// }
-									// angular.element( '#warningMessCaIdent' ).modal( 'show' );
 								} else {
-									// if (this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
-									//     this.domain.isCAFromAM = false;
-									//     this.domain.setIsCaCreating(false);
-									//     this.domain.setIsCaUpdating(false);
-									//     this.router.navigate([this.convertStateToRoute('app.auditprocess.auditresult')], { queryParams: this.stateParams });
-									// }
-
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
-									if (this.caRecord.casn && ((this.tipSharedService.stateInfoService.getPreviousState() as any).name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
+									if (this.caRecord.casn && ((this.tipSharedService.stateInfoService.getPreviousState() as any).name != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
 										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
 										this.domain.setHeaderInfo(this.caRecord);
 										this.caRecord.siteCodeList = lodash.clone(siteCodeList);
@@ -1369,7 +1356,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 										this.unlockCa(this.domain.getCaRecord().casn);
 									}
-									if (coRecordParams.isCaCreating || (this.tipSharedService.stateInfoService.getPreviousState() as any).name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
+									if (coRecordParams.isCaCreating || (this.tipSharedService.stateInfoService.getPreviousState() as any).name == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
 										this.domain.isCAFromAM = false;
 										if (this.stateParams.isCreateFromOtherMod) {
 											this.handleCreatedCaRecordFromNC(this.caRecord);
@@ -4390,7 +4377,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: { "chsn": chsn, "stateToReturn": this.router.url } });
             } else if (row.modLinkFrom == 'AM') {
                 let amsn = row.modLinkSn;
-                this.router.navigate(['/app/auditprocess/auditidentification'], { queryParams: { "amsn": amsn, "stateToReturn": this.router.url } });
+                this.navigate(['/app/auditprocess/auditidentification'], { "amsn": amsn, "stateToReturn": this.router.url });
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
                 this.router.navigate(['/app/changemanagement/cmidentification'], { queryParams: { "cmsn": cmsn, "stateToReturn": this.router.url } });
