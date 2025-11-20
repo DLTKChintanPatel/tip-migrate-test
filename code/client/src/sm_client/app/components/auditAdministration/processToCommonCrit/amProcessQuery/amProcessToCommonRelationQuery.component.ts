@@ -13,19 +13,21 @@ import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular
 import {GetAmProccessCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAmProccessCodeListRequestDTO.model";
 import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import BaseComponentController from "../../../baseComponent.controller";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'process-to-common-relation-query',
 	templateUrl: './amProcessToCommonRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent

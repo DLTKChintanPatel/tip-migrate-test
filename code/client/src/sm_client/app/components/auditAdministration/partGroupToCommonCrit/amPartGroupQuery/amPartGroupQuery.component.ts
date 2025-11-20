@@ -17,11 +17,19 @@ import * as lodash from 'lodash';
 import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'part-group-to-common-crit-query',
 	templateUrl: './amPartGroupQuery.html',
     standalone: true,
-    imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        FormsModule, 
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
