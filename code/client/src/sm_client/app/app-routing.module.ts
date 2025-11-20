@@ -1210,43 +1210,6 @@ export const routes: Routes = [
         path: 'codemaintenance',
         loadChildren: () => import("./components/codeMaintenance/codeMaintenance.route").then(m => m.CodeMaintenanceRoute)
       },
-
-      // Export License - Standalone route accessed via /app/exportlicense/
-      {
-        path: 'exportlicense',
-        loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicense.component').then(m => m.ExportLicense),
-        children: [
-          {
-            path: '',
-            redirectTo: 'exportlicensequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'exportlicensequery',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
-          },
-          {
-            path: 'exportlicenselist',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
-          },
-          {
-            path: 'exportlicenseformview',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
-          },
-          {
-            path: 'exportlicensepartnumberrel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
-          },
-          {
-            path: 'exportlicenseloginidrel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
-          },
-          {
-            path: 'exportlicensecountrycoderel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
-          }
-        ]
-      },
       {
         path: 'dmtaskplantemplate',
         loadChildren: () => import("./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.route").then(m => m.DmTaskPlanTemplateRoute)
