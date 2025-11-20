@@ -1965,12 +1965,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "newAccumulatedTime": this.newAccumulatedTime || 0,
             "newStagingLifeMinutes": this.newStagingLifeMinutes || 0,
             "newLifeLimitExpDate": this.newLifeLimitExpDate ? dateToFrmtDate(this.newLifeLimitExpDate) : null,
-            "newRemainingMechanicalLifeMinutes": this.newRemainingMechanicalLifeMinutes,
             "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes,
             "newShelfLifeExpirationDate": this.domain.newShelfLifeExpirationDate ? dateToFrmtDate(this.domain.newShelfLifeExpirationDate) : null,
             "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate) : null,
             "newStorageLifeExpirationDate": this.domain.newStorageLifeExpirationDate ? dateToFrmtDate(this.domain.newStorageLifeExpirationDate) : null,
-            "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes || 0,
+            "newRemainingRoomMinutes": this.newRemainingMechanicalLifeMinutes || 0,
             "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null,
             "massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty
         };
