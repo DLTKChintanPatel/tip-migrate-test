@@ -21,7 +21,7 @@ import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeReq
 import { SrCommodityStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
 import { SrCommodityStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusRequestDTO.model';
 import { SrCommodityStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusResponseDTO.model';
-import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
@@ -31,7 +31,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipInfoDrilldownComponent
     ],    
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -60,12 +61,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         super("smCommodity", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        // Convert UI-Router state format to Angular Router paths
-        // app.suppliermaster.smcommodity -> /app/suppliermaster/smcommodity
-        return stateName ? '/' + stateName.replace(/\./g, '/') : '';
-    }
-
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -75,7 +70,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsCommCodeStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -98,7 +93,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -109,7 +104,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
                 }
             }
             this.loadSMCommodityGrid();
@@ -120,7 +115,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -131,7 +126,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: {}, skipLocationChange: false }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
                 }
             }
             this.loadSMCommodityGrid();
@@ -142,7 +137,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
-            // TODO: Fix hlog usage - $log.info("cancel");
             this.clickCancel();
         });
     }
@@ -194,7 +188,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         };
         
         this.smCommodityService.getCommodityStatusList(commodityRequestDTO).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -203,7 +196,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 });
             } else {
                 this.smCommodityGridData = data.commodityStatusResponseDTO;
-                // TODO: Fix hlog usage - $log.info("smCommodityGridData len = " + this.smCommodityGridData.length);
                 this.originalCommodityGridData = lodash.cloneDeep(this.smCommodityGridData);
             }
         });
@@ -218,7 +210,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "RStatus":            'A'
         };
         const data = await firstValueFrom(this.smCommodityService.getSupplierStatusList(baseSupplierRequestDTO));
-         // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -233,9 +224,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smCommodityService.getCommCodeList(codeRequestDTO));
-        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
-            this.router.navigate(['error'], { queryParams: { "data": data.message } });
+            this.navigate(['/error'], { "data": data.message });
         } else {
             this.commodityCodeList = data.commCodeList;
             this.commodityCodeList.sort((a, b) => (a.commRefNum > b.commRefNum) ? 1 : -1);
@@ -256,7 +246,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: SrCommodityStatusResponseDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -264,31 +253,26 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             }
         };
         gridConfig.onCellClick = (e: CellClickEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.column) {
                 e.component.selectRows([e.key], false);
             }
         };
         gridConfig.onInitNewRow = (e: InitNewRowEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.whoModified = this.userData.loginId;
             e.data.supplierNumber = this.domain.currentSupplierNumber;
             e.data.siteCode = this.domain.currentSiteCode;
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             let defer: any = $.Deferred();
             this.validateNewCommodity(e.data, defer);
             e.cancel = defer.promise();
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             this.domain.dataEdited = true;
             this.saveCommodityStatus(e.data);
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating: ', e);
             e.cancel = true;
             if (e.newData && e.newData.commRefNum) {
                 let isPartNumExist: boolean = false;
@@ -314,7 +298,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             }
         };
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
             this.saveCommodityStatus(e.data);
         };
@@ -324,7 +307,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     checkDupCommCode = (options) => {
-        // TODO: Fix hlog usage - $log.info("checkDupCommCode: " + options.value);
         if (!options.value) {
             return true;
         }
@@ -355,7 +337,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     clickAdd(): void {
-        // TODO: Fix hlog usage - $log.info('clickAdd');
         let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.addRow();
         this.domain.dataEdited = true;
@@ -368,7 +349,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     rowKeys.forEach(row => {
-                        // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                         let index: number = this.smCommodityGridData.indexOf(row);
                         this.smCommodityGridData.splice(index, 1);
                         let orignalIndex: number = this.originalCommodityGridData.indexOf(row);
@@ -387,9 +367,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "siteCode":       rowToDelete.siteCode,
             "supplierNumber": rowToDelete.supplierNumber
         };
-        this.smCommodityService.deleteCommodityStatus(commodityDeleteRequestDTO).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
-        });
+        this.smCommodityService.deleteCommodityStatus(commodityDeleteRequestDTO).subscribe(data => {});
     }
 
     clickCancel(): void {
@@ -400,7 +378,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     saveCommodityStatus(rowData: SrCommodityStatusResponseDTO): void {
-        // TODO: Fix hlog usage - $log.info("saveCommodityStatus->rowData:" + rowData);
         let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
             if (rowData) {
@@ -418,7 +395,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     "isSmCreating":             'F'
                 };
                 return this.smCommodityService.saveCommodityStatus(request).subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {

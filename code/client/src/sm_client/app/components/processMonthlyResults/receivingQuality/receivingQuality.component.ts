@@ -11,6 +11,7 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/supplierRIQuality.model";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'pmr-receiving-quality',
@@ -18,8 +19,9 @@ import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/sup
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        TipAttributeDirectivesModule
     ]
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -67,4 +69,4 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}// Missing CommonModule export
+}

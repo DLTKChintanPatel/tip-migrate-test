@@ -27,8 +27,8 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'supplier-recovery',
@@ -43,8 +43,10 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
         CorrectiveActionFindFormComponent,
-        SupplierFindFormComponent
-    ],})
+        SupplierFindFormComponent,
+        TipTrimSpaceModule
+    ]
+})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;
     supplierMasterDomain: SupplierMasterDomainNew;
@@ -76,7 +78,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     currentRecordIndex: number;
     currentSelectedRecord: any;
     mapSource: DataSource<any, any>;
-    navigationService: NavigationService;
     gridListHelper: GridHelper;
     menuAccessKey: string;
     @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
@@ -88,7 +89,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew, protected router: Router, private activatedRoute: ActivatedRoute){
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain,
+        navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService,
+        supplierMasterDomain: SupplierMasterDomainNew, router: Router, activatedRoute: ActivatedRoute) {
+
         super("supplierRecovery", angularDataService, navigationService, supplierRecoveryDomain,  tipSharedService, router);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
@@ -96,7 +100,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
@@ -118,7 +121,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
         this.menuAccessKey = "SRfrmSrSupplierRecovery3";
-        const routeParams = this.activatedRoute.snapshot.params;
+        const routeParams = activatedRoute.snapshot.params;
         if (lodash.size(routeParams.menuAccessKey)) {
             this.menuAccessKey = routeParams.menuAccessKey;
         }
@@ -126,20 +129,19 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         if (!this.userData?.menuAccessMap || !this.userData.menuAccessMap[this.menuAccessKey]) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
-            this.router.navigate(['/error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap[this.menuAccessKey].accessType == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        // TODO: Fix hlog usage - $log.info(this.menuAccessKey + ": " + this.userData.menuAccessMap[this.menuAccessKey].accessType);
 
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if (this.router.url === "/app/suppliermaster/smsupplierrecovery") {
+        if (this.tipSharedService.stateInfoService.getCurrentState() === "/app/suppliermaster/smsupplierrecovery") {
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
             // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
@@ -154,9 +156,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                 "businessUnit": this.userData.businessUnit
             };
             this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.router.navigate(['/error'], { queryParams: { "data": data[0].message } });
+                    this.navigate(['/error'], { "data": data[0].message });
                 }
                 this.availableDocTypes.push("");
                 for (var i = 0; i < data.length; i++) {
@@ -258,7 +259,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             if (self.originalGridData.length > 0) {
@@ -286,7 +286,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                     self.mapSourceGridData = self.mapSource.store()._array.slice();
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.mapSourceGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -299,7 +298,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.currentSelectedRecord = e.selectedRowsData[0];
                 self.currentRecordIndex = self.mapSourceGridData.indexOf(e.selectedRowsData[0]);
@@ -310,7 +308,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.currentSelectedRecord = e.data;
                 self.currentRecordIndex = self.mapSourceGridData.indexOf(e.data);
@@ -351,12 +348,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.lineRemarks = '';
         this.supplierRecoveryService.getSpecificRemarks(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.lineRemarks = data.text;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.lineRemarks);
             });
     }
 
@@ -379,9 +374,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/error'], { "data": data.message });
                 } else {
                     this.sqmData = data.supplierRecovery;
                     this.originalGridData = data.supplierRecovery;
@@ -397,12 +391,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let params = this.getParamBase();
         let haveSupplier = false;
         let bu = this.supplierMasterDomain.getSupplierBusinessUnit();
-        // TODO: Fix hlog usage - $log.info("createParamsAndLoadData-bu: " + bu);
         if ( bu ) {
             params.businessUnit = bu;
         }
         let supplier = this.supplierMasterDomain.getCurrentSupplierNumber();
-        // TODO: Fix hlog usage - $log.info("createParamsAndLoadData-supplier: " + supplier);
         let smRecord = this.supplierMasterDomain.getSmRecord();
         if ( supplier ) {
             params.supplierList = [ supplier ];
@@ -428,15 +420,14 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     loadData(params) {
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
                     this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.router.navigate(['/app/suppliermaster/smaddress']);
+                        this.navigate(['/app/suppliermaster/smaddress']);
                     });
                 }
                 if (data.message) {
-                    this.router.navigate(['/error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.sqmData = data.supplierRecovery;
                 this.originalGridData = data.supplierRecovery;

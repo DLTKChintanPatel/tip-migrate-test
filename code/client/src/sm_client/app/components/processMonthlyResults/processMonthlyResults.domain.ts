@@ -119,52 +119,52 @@ export class ProcessMonthlyResultsDomain implements DomainInterface {
         return [
             {
                 "name": "receivingDelivery",
-                "url": "app.processmonthlyresults.receivingdelivery",
+                "url": "/app/processmonthlyresults/receivingdelivery",
                 "title": "RECEIVING_DELIVERY"
             },
             {
                 "name": "receivingQuality",
-                "url": "app.processmonthlyresults.receivingquality",
+                "url": "/app/processmonthlyresults/receivingquality",
                 "title": "RECEIVING_QUALITY"
             },
             {
                 "name": "poDelivery",
-                "url": "app.processmonthlyresults.podelivery",
+                "url": "/app/processmonthlyresults/podelivery",
                 "title": "PO_DELIVERY"
             },
             {
                 "name": "correctiveAction",
-                "url": "app.processmonthlyresults.pmrcorrectiveaction",
+                "url": "/app/processmonthlyresults/pmrcorrectiveaction",
                 "title": "CORRECTIVE_ACTION"
             },
             {
                 "name": "nonconformance",
-                "url": "app.processmonthlyresults.pmrnonconformance",
+                "url": "/app/processmonthlyresults/pmrnonconformance",
                 "title": "NONCONFORMANCE"
             },
             {
                 "name": "qualitative",
-                "url": "app.processmonthlyresults.qualitative",
+                "url": "/app/processmonthlyresults/qualitative",
                 "title": "QUALITATIVE"
             },
             {
                 "name": "oneMonth",
-                "url": "app.processmonthlyresults.onemonth",
+                "url": "/app/processmonthlyresults/onemonth",
                 "title": "ONE_MONTH"
             },
             {
                 "name": "threeMonth",
-                "url": "app.processmonthlyresults.threemonth",
+                "url": "/app/processmonthlyresults/threemonth",
                 "title": "THREE_MONTH"
             },
             {
                 "name": "sixMonth",
-                "url": "app.processmonthlyresults.sixmonth",
+                "url": "/app/processmonthlyresults/sixmonth",
                 "title": "SIX_MONTH"
             },
             {
                 "name": "twelveMonth",
-                "url": "app.processmonthlyresults.twelvemonth",
+                "url": "/app/processmonthlyresults/twelvemonth",
                 "title": "TWELVE_MONTH"
             }
         ]

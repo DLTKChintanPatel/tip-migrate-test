@@ -10,20 +10,22 @@ import { LetterDistributionCommonController } from './letterDistributionCommon.c
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'letter-distribution',
     templateUrl: './letterDistribution.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 export class LetterDistributionComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     letterDistributionService: LetterDistributionService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService, protected router: Router) {
+
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService, router: Router) {
         super("letterdistribution", letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionService = letterDistributionService;
     }
@@ -44,41 +46,35 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
         let params = this.getParamBase();
         this.letterDistributionService.getLetterSetupTypes(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.letterSetupTypeList = data.letterSetupList;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.letterSetupTypeList);
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
 
         this.letterDistributionService.getSupplierTypeList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.supplierTypeList = data.srVendorTypeList;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.supplierTypeList);
 
                 let blankSupplierType = this.domain.supplierTypeList.find(item => item.vendorType == "" && item.vendorTypeDesc == "");
-                if (this.objectIsEmpty(blankSupplierType)) {
+                if (objectIsEmpty(blankSupplierType)) {
                     this.domain.supplierTypeList.push({ "vendorType": "", "vendorTypeDesc": "" });
                 }
 
                 this.domain.supplierTypeList.sort((a, b) => (a.vendorTypeDesc > b.vendorTypeDesc) ? 1 : -1);
-                this.domain.userData.supplierType = this.domain.supplierTypeList[0];
+                this.domain.queryData.supplierType = this.domain.supplierTypeList[0];
             });
 
         this.letterDistributionService.getsrCategoryList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/app/error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.srCategoryList = data.srCategoryList;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.srCategoryList);
                 this.domain.srCategoryList.push({ "srCategory": "" });
                 this.domain.srCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });

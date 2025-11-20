@@ -36,7 +36,6 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent
     ]
 })
@@ -187,7 +186,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -584,11 +583,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
-                // TODO: Fix hlog usage - $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.ratingSummary, uiLayoutObj.ratingGoals, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.ratingSummary, this.ratingGoals, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -681,7 +678,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -719,7 +715,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         this.currentRating = {};
         this.smCurrentRatingService.getCurrentRating(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
@@ -820,7 +815,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
             this.smCurrentRatingService.saveSmGeneral(smRecordParms)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     let message = data.message;
                     if (message) {
                         if (data.validationFailed) {
@@ -903,7 +897,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
                                             this.cancelClick();
-                                            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                            this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }
@@ -913,7 +907,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     }
                 }
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
                 break;
             case "unloadHandler": {

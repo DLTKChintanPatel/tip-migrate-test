@@ -11,22 +11,23 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'letter-distribution-list',
     templateUrl: './letterDistributionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class LetterDistributionListComponent extends LetterDistributionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridInfo: CodeMaintenanceGridInfo<LetterDistributionGridDataType> = {};
     letterDistributionListService: LetterDistributionListService;
-    
+
     constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionListService: LetterDistributionListService, tipSharedService: TipSharedService, router: Router) {
         super("letterdistributionlist", letterDistributionDomain, letterDistributionService, tipSharedService, router);
-        this.letterDistributionListService = letterDistributionListService
+        this.letterDistributionListService = letterDistributionListService;
     }
 
     ngOnInit(): void {

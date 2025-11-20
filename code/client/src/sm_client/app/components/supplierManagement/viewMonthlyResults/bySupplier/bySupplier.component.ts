@@ -2,8 +2,7 @@ import { NavigationService } from "../../../../services/navigation.service";
 import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
-// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -14,6 +13,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'by-supplier',
@@ -22,19 +22,19 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     bySupplierService: BySupplierService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    navigationService: NavigationService;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
     gridContainer: string;
     viewMonthBySupGenericName: string;
     gridConfig: TipGridConfig<SupplierRating>;
-
     displayMonth: number;
     displayYear: number;
     gridHelper: GridHelper;
@@ -46,7 +46,6 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         this.bySupplierService = bySupplierService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "bySupplierGridView";
@@ -94,12 +93,10 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);  
             e.component.selectRowsByIndexes([0])
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+        gridConfig['onSelectionChanged'] = (e) => {
             if(e.selectedRowsData.length){
                 this.displayYear = e.selectedRowsData[0].ratingYear; 
                 this.displayMonth = e.selectedRowsData[0].ratingMonth; 
@@ -111,4 +108,4 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
 
         return gridConfig;
     }
-}// Missing CommonModule export
+}

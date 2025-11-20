@@ -17,6 +17,8 @@ import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { ViewMonthlyResults } from "../viewMonthlyResults.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'vmr-query-build',
@@ -24,14 +26,18 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        SupplierFindFormComponent,
+        SurveyApprovalFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     vari: any[];
     partNumber: any;
     supplierCategoryList: SrCategoryDTO[];
@@ -56,7 +62,6 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
@@ -90,24 +95,20 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         let params1: SrCategoryListRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierList(params1)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.supplierCategoryList = data.srCategoryList;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierCategoryList);
                 this.supplierCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
         
         let params2: CodeRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierTypeList(params2)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.supplierTypeList = data.srVendorTypeList;
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierTypeList);
                 this.supplierTypeList.sort((a, b) => (a.vendorType > b.vendorType) ? 1 : -1);
             });
     }
