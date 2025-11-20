@@ -3,7 +3,6 @@ import { CommonModule } from "@angular/common";
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
-import { AuditAdministrationModule } from "./auditAdministration/auditAdministration.module";
 import { GtConsumablesModule } from "./gageAndTool/gtConsumable/gtConsumables.module";
 import { ReceivingInspectionModule } from "./receivingInspection/receivingInspection.module";
 import { RskAdministrationModule } from "./riskManagement/rskAdministration/rskAdministration.module";
@@ -13,7 +12,6 @@ import { ApqVoidModule } from "./codeMaintenance/apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./codeMaintenance/fmeVoid/fmeVoid.module";
 import { RskVoidModule } from "./codeMaintenance/rskVoid/rskVoid.module";
 import { FmeEscalationModule } from "./codeMaintenance/fmeEscalation/fmeEscalation.module";
-import { AmEscalationModule } from "./codeMaintenance/amEscalation/amEscalation.module";
 import { ApqEscalationModule } from "./codeMaintenance/apqEscalation/apqEscalation.module";
 import { CaEscalationModule } from "./correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation.module";
 import { ContractToLocationRelationModule } from "./nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelation.module";
@@ -28,19 +26,14 @@ import { ProjectToProgramRelationModule } from "./nonconformance/ncAdministratio
 import { ProcessToDefectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation.module";
 import { ProgramToProjectRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelation.module";
 import { ProjectToPlanApprovalRelationModule } from "./masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module";
-import { PartGroupToCommonCritModule } from "./auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.module";
 import { AccessControlModule } from "./accessControl/accessControl.module";
 import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqProcessReportType/apqProcessReportType.module";
-import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
-import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
 
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
-import { AmSpecificCriteriaModule } from "./auditAdministration/amSpecificCriteria/amSpecificCriteria.module";
-import { AmCommonCriteriaModule } from "./codeMaintenance/amCommonCriteria/amCommonCriteria.module";
 import { FmeProcessReportTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeProcessReportType/fmeProcessReportType.module";
 import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType.module";
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
@@ -48,7 +41,6 @@ import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSe
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
 import { ComplaintHandlingModule } from "./complaintHandling/complaintHandling.module";
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
-import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
 import { CanotificationtemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
@@ -99,7 +91,6 @@ import { RiParametersModule } from "./riAdministration/riParameters/riParameters
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
-import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
@@ -158,7 +149,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     AccessControlModule,
     NonconformanceModule,
     ChLetterTypeModule,
-    AuditAdministrationModule,
     GtConsumablesModule,
     ReceivingInspectionModule,
     RskAdministrationModule,
@@ -169,7 +159,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     FmeVoidModule,
     RskVoidModule,
     FmeEscalationModule,
-    AmEscalationModule,
     ApqEscalationModule,
     CaEscalationModule,
     ContractToLocationRelationModule,
@@ -182,18 +171,13 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ProjectToProgramRelationModule,
     ProcessToDefectRelationModule,
     ProgramToProjectRelationModule,
-    PartGroupToCommonCritModule,
     ApqProcessReportTypeModule,
-    AmProcessToCommonRelationModule,
     RiMaintainLocByInspectionModule,
-    AmAuditTypeToCommonRelationModule,
     ProjectToPlanApprovalRelationModule,
     ApqTypeModule,
     CorrectiveActionModule,
     CareportsactionpendingModule,
     TrainingManagementModule,
-    AmSpecificCriteriaModule,
-    AmCommonCriteriaModule,
     FmeProcessReportTypeModule,
     FmeTypeModule,
     RskProcessReportTypeModule,
@@ -201,7 +185,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ChProcessReportTypeModule,
     ComplaintHandlingModule,
     ChNotificationTemplateModule,
-    AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
     CanotificationtemplateModule,
     NcNotificationTemplateModule,
@@ -251,7 +234,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CmTypeModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
-    AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
     CharManagementModule,
