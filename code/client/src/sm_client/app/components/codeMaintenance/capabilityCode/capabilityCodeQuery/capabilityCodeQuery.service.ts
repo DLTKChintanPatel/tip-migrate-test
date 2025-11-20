@@ -1,9 +1,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import {ChangePriorityListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changePriorityListRequestDTO.model";
 import {map} from "rxjs/operators";
 import {CapabilityCodesListRequestDTO} from "src/sm_client/app/common/dataservice/dto/capabilityCodesListRequestDTO.model";
+import { Observable } from 'rxjs';
+import { CapabilityCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/capabilityCodesListResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,8 +17,7 @@ export class CapabilityCodeQueryService {
     this.angularDataService = angularDataService;
   }
 
-  getCapabilityCodeList(params: CapabilityCodesListRequestDTO) {
-    return this.angularDataService.getCapabilityCodeList(params)
-        .pipe(map(response => response.body));
+  getCapabilityCodeList(params: CapabilityCodesListRequestDTO): Observable<CapabilityCodesListResponseDTO> {
+    return this.angularDataService.getCapabilityCodeList(params).pipe(map(response => response.body));
   }
 }
