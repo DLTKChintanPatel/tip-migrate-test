@@ -103,7 +103,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
             let agentOptionsString = JSON.stringify(agentOptionsJson);
             let params: UpdateAgentStatusViewRequestDTO = {
-                "agentStatusPk":  this.userData.agentStatusPk,
+                "agentStatusPk":  this.queryData.agentStatusPk,
                 "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
                 "agentOptions":   agentOptionsString,
                 "updateSchedule": true,
@@ -116,7 +116,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                         this.showWarningMessage(data.message);
                     } else {
                         this.recordEdited = false;
-                        this.userData = lodash.cloneDeep(data.agentInfo);
+                        this.queryData = lodash.cloneDeep(data.agentInfo);
                         this.agentInfoListEmail = lodash.cloneDeep(data.agentInfo);
                         this.TEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
                         this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
@@ -130,7 +130,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     cancelSaving() {
         this.recordEdited = false;
         this.TEmailOptions = lodash.cloneDeep(this.OriginalTEmailOptions);
-        this.agentInfoListEmail = lodash.cloneDeep(this.userData);
+        this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
     }
@@ -156,7 +156,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             let p = 1;
             if (data.agentInfoList && data.agentInfoList.length > 0) {
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
-                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.TEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);

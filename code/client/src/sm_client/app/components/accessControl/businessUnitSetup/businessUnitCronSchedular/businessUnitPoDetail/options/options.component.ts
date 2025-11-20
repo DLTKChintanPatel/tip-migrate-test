@@ -41,7 +41,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     ngOnInit(): void {
         super.onInit();
 
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
 
         if (!objectIsEmpty(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}))) {
@@ -74,16 +74,16 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
         //  }
         this.checkBoxValueChangeAfterNavigation = this.prevValue != optionsData.ReprocessRouteCode ? true : false;
         this.interfaceAgentOptionsData = optionsData;
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
     }
 
     saveScheduleData() {
-        let agentOptionsString = this.userData.agentOptionsString;
+        let agentOptionsString = this.queryData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
@@ -97,7 +97,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }
