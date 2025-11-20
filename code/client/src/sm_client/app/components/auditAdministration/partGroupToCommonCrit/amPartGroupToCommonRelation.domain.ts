@@ -46,7 +46,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     }
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = "ampartgroup";
-        baseUrl = baseUrl + "." + baseScreenName;
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,

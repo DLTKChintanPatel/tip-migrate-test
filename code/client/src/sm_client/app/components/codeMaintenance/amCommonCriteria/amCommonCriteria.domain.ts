@@ -48,8 +48,8 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmCommCrit389';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.amcommoncriteria", "COMMON_CRITERIA");
-        this.tabInfoList[2].url = "app.amcommoncriteria.amcommoncriteriadetail";
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/amcommoncriteria", "COMMON_CRITERIA");
+        this.tabInfoList[2].url = "/app/amcommoncriteria/amcommoncriteriadetail";
         this.clear();
     }
 

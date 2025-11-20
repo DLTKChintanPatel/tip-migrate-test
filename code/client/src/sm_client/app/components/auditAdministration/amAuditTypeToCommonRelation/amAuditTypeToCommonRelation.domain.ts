@@ -171,17 +171,17 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".amaudittypequery",
+                "url":      baseUrl + "/amaudittypequery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".amaudittypelist",
+                "url":      baseUrl + "/amaudittypelist",
                 "title":    "AUDIT_TYPE"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.amaudittypetocommoncrit',
+                "url":      baseUrl + '/amaudittypetocommoncrit',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
