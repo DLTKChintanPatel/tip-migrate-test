@@ -15,11 +15,20 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'am-pass-fail-code-query',
 	templateUrl: './amPassFailCodeQuery.html',
     standalone: true,
-    imports: [FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        FormsModule, 
+        CommonModule, 
+        TipTrimSpaceModule, 
+        TipAttributeDirectivesModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
