@@ -3174,7 +3174,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkNcQuantity(): void {
-        if (this.workOrder && this.stepQty > 0 && listNullOrEmpty(this.associatedWoListGridData)) {
+        // Bug 2522419 Fix: Handle multiple associated work orders
+        if (!listNullOrEmpty(this.associatedWoListGridData)) {
+            // Calculate total lot qty from all associated work orders
+            let totalLotQty = 0;
+            this.associatedWoListGridData.forEach(wo => {
+                if (wo.addedWoQty && wo.addedWoQty > 0) {
+                    totalLotQty += wo.addedWoQty;
+                }
+            });
+
+            // Preserve the calculated total lot qty (allow user to manually increase if needed)
+            // Bug 2509100: Don't force lot qty to match total - allow it to be greater
+            if (totalLotQty > 0 && (!this.ncRecord.ncLotQty || this.ncRecord.ncLotQty < totalLotQty)) {
+                this.ncRecord.ncLotQty = totalLotQty;
+            }
+        } else if (this.workOrder && this.stepQty > 0) {
+            // Original logic for single work order
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.stepQty;
@@ -3185,16 +3201,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.ncRecord.ncRecNum == "1") {
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
-            // keep from being bigger than WO OrderQty
-            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
-                this.ncRecord.ncLotQty = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
-                this.ncRecord.ncQtyInsp = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
-                this.ncRecord.ncQtyNc = this.stepQty;
-            }
+            // Bug 2509100 Fix: Remove validation that prevents lot qty from exceeding WO qty
+            // Customers need ability to set lot qty higher than work order qty (as in v10.18)
+            // Commented out the following validations:
+            // if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
+            //     this.ncRecord.ncLotQty = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
+            //     this.ncRecord.ncQtyInsp = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
+            //     this.ncRecord.ncQtyNc = this.stepQty;
+            // }
         }
 
         this.setPartExtendedCost();
