@@ -13,8 +13,6 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmProcessCommonController } from '../../dmProcessCommon.controller';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -28,15 +26,18 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'dm-associated-customers',
     templateUrl: './dmAssociatedCustomers.html',
     standalone: true,
     imports: [
+        DxTextBoxModule,
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        CustomerFindFormComponent
     ],})
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {
@@ -87,7 +88,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         super.recordLockCheck();
@@ -383,7 +384,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -392,7 +393,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;

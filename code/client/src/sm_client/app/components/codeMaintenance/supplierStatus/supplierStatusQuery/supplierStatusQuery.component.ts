@@ -1,36 +1,38 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { SupplierStatusQueryService } from './supplierStatusQuery.service';
+import { Router } from '@angular/router';
+import { SupplierStatusQueryService } from './supplierStatusQuery.service';
 import {SupplierStatusDomain} from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'supplier-status-query',
 	templateUrl: './supplierStatusQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
-  ]
-  })
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;
     angularDataService: AngularDataService;
@@ -62,17 +64,17 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
         super.onDestroy();
     }
 
-    queryData(){
+    queryData() {
         let params : CodeRequestDTO = {
-            "code":               this.domain.userData.supplierStatus,
-            "codeDesc":           this.domain.userData.statusDesc,
-            "mrp":                this.domain.userData.statusCode,
-            "RStatus":            this.domain.userData.active == true ? "A" : "I",
-            "appliesToSupplier":  prepareCheckboxParams(this.domain.userData, "appliesToSupplier"),
-            "appliesToPart":      prepareCheckboxParams(this.domain.userData, "appliesToPart"),
-            "appliesToCommodity": prepareCheckboxParams(this.domain.userData, "appliesToCommodity"),
+            "code":               this.domain.queryData.supplierStatus,
+            "codeDesc":           this.domain.queryData.statusDesc,
+            "mrp":                this.domain.queryData.statusCode,
+            "RStatus":            this.domain.queryData.active == true ? "A" : "I",
+            "appliesToSupplier":  prepareCheckboxParams(this.domain.queryData, "appliesToSupplier"),
+            "appliesToPart":      prepareCheckboxParams(this.domain.queryData, "appliesToPart"),
+            "appliesToCommodity": prepareCheckboxParams(this.domain.queryData, "appliesToCommodity"),
             "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.userData.usingChildren
+            "queryLbu":           this.domain.queryData.usingChildren
         };
         this.supplierStatusQueryService.getSupplierStatusList( params )
             .subscribe( data => {

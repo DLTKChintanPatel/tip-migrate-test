@@ -1,9 +1,7 @@
 import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
-import {
-    TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ProcessMonthlyResultsDomain} from "./processMonthlyResults.domain";
 import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
@@ -58,7 +56,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     navToTab(tabName: string) : void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 

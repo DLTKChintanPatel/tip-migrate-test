@@ -8,22 +8,22 @@ import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.contr
 import {SupplierCommunicationSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
 import {SupplierCommunicationDuplicateCheckRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'supplier-comm-admin',
     templateUrl: './supplierCommAdmin.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CommonModule,
-    RouterModule,
-  ]
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;

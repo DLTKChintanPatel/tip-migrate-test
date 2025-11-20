@@ -54,32 +54,32 @@ export class SupplierCommAdminDomain implements DomainInterface {
         return [
             {
                 "name": "letterlist",
-                "url": "app.suppliermanagement.suppliercommadmin.letterlist",
+                "url": "/app/suppliermanagement/suppliercommadmin/letterlist",
                 "title": "LETTER_LIST"
             },
             {
                 "name": "header",
-                "url": "app.suppliermanagement.suppliercommadmin.header",
+                "url": "/app/suppliermanagement/suppliercommadmin/header",
                 "title": "HEADER"
             },
             {
                 "name": "introduction",
-                "url": "app.suppliermanagement.suppliercommadmin.introduction",
+                "url": "/app/suppliermanagement/suppliercommadmin/introduction",
                 "title": "INTRODUCTION"
             },
             {
                 "name": "bodytext",
-                "url": "app.suppliermanagement.suppliercommadmin.bodytext",
+                "url": "/app/suppliermanagement/suppliercommadmin/bodytext",
                 "title": "BODY"
             },
             {
                 "name": "chart",
-                "url": "app.suppliermanagement.suppliercommadmin.chart",
+                "url": "/app/suppliermanagement/suppliercommadmin/chart",
                 "title": "CHART"
             },
             {
                 "name": "closing",
-                "url": "app.suppliermanagement.suppliercommadmin.closing",
+                "url": "/app/suppliermanagement/suppliercommadmin/closing",
                 "title": "CLOSING"
             }
         ]

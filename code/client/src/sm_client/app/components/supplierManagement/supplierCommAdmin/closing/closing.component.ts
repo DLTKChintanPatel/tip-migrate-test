@@ -7,6 +7,8 @@ import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'supplier-comm-admin-closing',
@@ -15,8 +17,11 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 
