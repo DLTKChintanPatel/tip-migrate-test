@@ -58,20 +58,22 @@ export class SupplierTypeQuery extends BaseComponentController implements OnInit
     }
 
     queryData() {
-        let params: CodeRequestDTO = {
-            businessUnit: this.userData.businessUnit
+        let params : CodeRequestDTO = {
+            "code":         this.domain.queryData.vendorType,
+            "codeDesc":     this.domain.queryData.vendorTypeDesc,
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
-
-        this.supplierTypeQueryService.getSupplierTypeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.supplierTypeList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
+        this.supplierTypeQueryService.getSupplierTypeList(params).subscribe( data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.srVendorTypeList || [];
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }

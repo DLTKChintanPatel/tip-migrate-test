@@ -51,21 +51,21 @@ export class CapabilityCodeQuery extends BaseComponentController {
 
     queryData() {
         let params: CapabilityCodesListRequestDTO = {
-            statusCode: this.domain.queryData.statusCode,
-            statusDesc: this.domain.queryData.statusDesc,
-            businessUnit: this.userData.businessUnit
+            "statusCode":   this.domain.queryData.statusCode,
+            "statusDesc":   this.domain.queryData.statusDesc,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
-
-        this.capabilityCodeQueryService.getCapabilityCodeList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.capabilityCodeList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
+        this.capabilityCodeQueryService.getCapabilityCodeList(params).subscribe( data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.capabilityCodes || [];
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }

@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import {map} from "rxjs/operators";
+import { Observable } from 'rxjs';
+import { SurveyApprovalListingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/surveyApprovalListingResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,8 +17,7 @@ export class SurveyApprovalQueryService {
     this.angularDataService = angularDataService;
   }
 
-  getSurveyApprovalClass(params: CodeRequestDTO) {
-    return this.angularDataService.getSurveyApprovalClass(params)
-        .pipe(map(response => response.body));
+  getSurveyApprovalClass(params: CodeRequestDTO): Observable<SurveyApprovalListingResponseDTO> {
+    return this.angularDataService.getSurveyApprovalClass(params).pipe(map(response => response.body));
   }
 }

@@ -13,6 +13,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'survey-approval-query',
@@ -46,9 +48,23 @@ export class SurveyApprovalQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData(): void {
-        if (this.queryComponent && this.queryComponent.performQuery) {
-            this.queryComponent.performQuery();
-        }
+    queryData() {
+        let params: CodeRequestDTO = {
+            "code":         this.domain.queryData.appClass,
+            "codeDesc":     this.domain.queryData.appDescription,
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.surveyApprovalQueryService.getSurveyApprovalClass(params).subscribe( data => {
+            if(data.message ) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.gAppClass || [];
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }

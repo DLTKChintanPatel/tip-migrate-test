@@ -46,20 +46,22 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
     }
 
     queryData() {
-        let params: CodeRequestDTO = {
-            businessUnit: this.userData.businessUnit
+        let params : CodeRequestDTO = {
+            "code":         this.domain.queryData.qicCode,
+            "codeDesc":     this.domain.queryData.qicDesc,
+            "RStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
-
-        this.qualitativeIndicatorQueryService.getQICCodesList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.qualitativeIndicatorList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
+        this.qualitativeIndicatorQueryService.getQICCodesList(params).subscribe( data => {
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.srQICCodeList || [];
+                this.domain.currentRecordIndex = -1;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
     }
 }
