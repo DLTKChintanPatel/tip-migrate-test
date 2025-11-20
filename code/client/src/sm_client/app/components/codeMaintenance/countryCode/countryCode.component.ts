@@ -47,7 +47,7 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.countrycode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/countrycode")) {
             this.domain.clear();
         }
     }

@@ -1210,47 +1210,7 @@ export const routes: Routes = [
         path: 'codemaintenance',
         loadChildren: () => import("./components/codeMaintenance/codeMaintenance.route").then(m => m.CodeMaintenanceRoute)
       },
-      
-      // Approval Group - Standalone route accessed via /app/approvalgroup/
-      {
-        path: 'approvalgroup',
-        loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroup.component').then(m => m.ApprovalGroupComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'approvalgroupquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'approvalgroupquery',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupQuery/approvalGroupQuery.component').then(m => m.ApprovalGroupQueryComponent)
-          },
-          {
-            path: 'approvalgrouplist',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupList/approvalGroupList.component').then(m => m.ApprovalGroupListComponent)
-          },
-          {
-            path: 'approvalgroupformview',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/approvalGroupFormView.component').then(m => m.ApprovalGroupFormViewComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'amloginidrelation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'amloginidrelation',
-                loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/amLoginIdRelation/amLoginIdRelation.component').then(m => m.AmLoginIdRelationComponent)
-              }
-            ]
-          },
-          {
-            path: 'approvalgroupsupplieraccess',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupSupplierAccess/approvalGroupSupplierAccess.component').then(m => m.ApprovalGroupSupplierAccessComponent)
-          }
-        ]
-      },
-      
+
       // Export License - Standalone route accessed via /app/exportlicense/
       {
         path: 'exportlicense',
