@@ -12,6 +12,8 @@ import { DocumentManagementController } from "../documentManagement.controller";
 import { SessionVariablesService } from "./sessionVariables.service";
 import { DmProcessDomain } from "../dmProcess/dmProcess.domain";
 import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
 	selector: 'session-variables',
@@ -20,7 +22,9 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         FormsModule,
-        DmTypeFindFormComponent
+        DmTypeFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ],  })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {

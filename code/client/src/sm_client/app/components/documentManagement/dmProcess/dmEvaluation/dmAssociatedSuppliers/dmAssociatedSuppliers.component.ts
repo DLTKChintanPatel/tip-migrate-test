@@ -25,12 +25,14 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'dm-associated-suppliers',
     templateUrl: './dmAssociatedSuppliers.html',
     standalone: true,
     imports: [
+        DxTextBoxModule,
         CommonModule,
         GridComponent,
         FormsModule,

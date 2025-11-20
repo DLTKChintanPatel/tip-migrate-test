@@ -466,7 +466,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
-                            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], { queryParams: params, skipLocationChange: false });
+                            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], params);
                             return;
                         }
                     } else {

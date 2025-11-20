@@ -30,6 +30,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
@@ -37,6 +38,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     templateUrl: './dmAssociatedPartNumbers.html',
     standalone: true,
     imports: [
+        DxTextBoxModule,
         CommonModule,
         GridComponent,
         FormsModule,

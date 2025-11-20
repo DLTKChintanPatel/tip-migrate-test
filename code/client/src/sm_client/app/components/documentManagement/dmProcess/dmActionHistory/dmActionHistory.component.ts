@@ -19,11 +19,9 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmAging } from 'src/sm_client/app/common/dataservice/domain/dmAging.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-// import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'dm-action-history',
@@ -34,7 +32,6 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         FormsModule,
         DxHtmlEditorModule,
         GridComponent,
-        TipQaUiComponent,
         TipInfoDrilldownComponent,
         TipAttachmentBarComponent
     ]

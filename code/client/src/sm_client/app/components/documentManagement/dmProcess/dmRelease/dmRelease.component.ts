@@ -31,6 +31,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-release',
@@ -45,7 +47,9 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
         CustomerFindFormComponent,
         SupplierFindFormComponent,
         TipAuditTrailComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
