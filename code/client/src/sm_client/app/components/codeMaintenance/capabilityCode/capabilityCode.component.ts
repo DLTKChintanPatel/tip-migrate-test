@@ -1,9 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import {CapabilityCodeService} from './capabilityCode.service';
@@ -15,23 +13,24 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import { CodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'capability-code',
     templateUrl: './capabilityCode.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
     capabilityCodeService: CapabilityCodeService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(capabilityCodeService: CapabilityCodeService, angularDataService: AngularDataService,
@@ -45,7 +44,6 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.capabilityCodeService = capabilityCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

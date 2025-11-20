@@ -34,7 +34,6 @@ import { ApqProcessReportTypeModule } from "./advProductQuality/apqAdministratio
 import { AmProcessToCommonRelationModule } from "./auditAdministration/processToCommonCrit/amProcessToCommonRelation.module";
 import { RiMaintainLocByInspectionModule } from "./receivingInspection/riProcess/riMaintainLocByInspection/riMaintainLocByInspection.module";
 import { AmAuditTypeToCommonRelationModule } from "./auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.module";
-import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module";
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CareportsactionpendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
@@ -52,16 +51,12 @@ import { ChNotificationTemplateModule } from "./complaintHandling/chNotification
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
 import { CanotificationtemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
-import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
-// MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
-// import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
 import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
 import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
-import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
 import { TcsessionvariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
@@ -70,7 +65,6 @@ import { RepairOrderModule } from "./codeMaintenance/repairOrder/repairOrder.mod
 import { NcReportsModule } from "./nonconformance/ncAdministration/ncReports/ncReports.module";
 import { RiskManagementModule } from "./riskManagement/riskManagement.module";
 import { SnReportsModule } from "./snReports/snReports.module";
-import { DmDepartmentToApprovalRelationModule } from "./codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.module";
 import { ProcessToCommonRelationModule } from "./processToCommonRelation/processToCommonRelation.module";
 import { SupplierManagementModule } from "./supplierManagement/supplierManagement.module";
 import { CommodityToCommonRelationModule } from "./ipCommidityToCommonRelation/commodityToCommonRelation.module";
@@ -104,7 +98,6 @@ import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGro
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
-import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
@@ -143,7 +136,8 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
-import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+// MIGRATION: SupplierMasterModule removed - migrated to standalone components
+// import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
@@ -194,7 +188,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiMaintainLocByInspectionModule,
     AmAuditTypeToCommonRelationModule,
     ProjectToPlanApprovalRelationModule,
-    DmCategoryModule,
     ApqTypeModule,
     CorrectiveActionModule,
     CareportsactionpendingModule,
@@ -211,15 +204,11 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
     CanotificationtemplateModule,
-    DmNotificationTemplateModule,
     NcNotificationTemplateModule,
-    // MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
-    // DmTaskPlanTemplateModule,
     NcProcessReportTypeModule,
     CaTaskPlanTemplateModule,
     SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
-    DocumentManagementModule,
     ErrorModule,
     TcsessionvariablesModule,
     FailureModeEffectsModule,
@@ -228,9 +217,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     RiskManagementModule,
     NcReportsModule,
     SnReportsModule,
-    DmDepartmentToApprovalRelationModule,
     ProcessToCommonRelationModule,
-    DmDepartmentToApprovalRelationModule,
     SupplierManagementModule,
     CommodityToCommonRelationModule,
     IpCommonCriteriaModule,
@@ -264,7 +251,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CmTypeModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
-    DmProcessModule,
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
@@ -300,7 +286,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
-    SupplierMasterModule,
     TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,

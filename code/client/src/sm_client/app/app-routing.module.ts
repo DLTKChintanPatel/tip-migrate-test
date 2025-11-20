@@ -49,6 +49,34 @@ export const routes: Routes = [
         loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
+        path: 'dmcategory',
+        loadChildren: () => import('./components/codeMaintenance/dmCategory/dmCategory.route').then(m => m.DmCategoryRoute)
+      },
+      {
+        path: 'dmdepartmenttoapprovalrelation',
+        loadChildren: () => import('./components/codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.route').then(m => m.DmDepartmentToApprovalRelationRoute)
+      },
+      {
+        path: 'dmescalation',
+        loadChildren: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.route').then(m => m.DmEscalationRoute)
+      },
+      {
+        path: 'dmheaderpage',
+        loadChildren: () => import('./components/codeMaintenance/dmHeaderPage/dmHeaderPage.route').then(m => m.DmHeaderPageRoute)
+      },
+      {
+        path: 'dmvoiddocument',
+        loadChildren: () => import('./components/codeMaintenance/dmVoidDocument/dmVoidDocument.route').then(m => m.DmVoidDocumentRoute)
+      },
+      {
+        path: 'dmtype',
+        loadChildren: () => import('./components/codeMaintenance/dmType/dmType.route').then(m => m.DmTypeRoute)
+      },
+      {
+        path: 'keyword',
+        loadChildren: () => import('./components/codeMaintenance/keyWord/keyWord.route').then(m => m.KeyWordRoute)
+      },
+      {
         path: 'dayofweek',
         loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.component').then(m => m.DayOfWeek)
       },
@@ -737,8 +765,27 @@ export const routes: Routes = [
         loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
+        path: 'dmnotificationtemplate',
+        loadComponent: () => import('./components/documentManagement/dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
+      },
+      {
         path: 'documentmanagement',
-        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement)
+        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement),
+        children: [
+          {
+            path: '',
+            redirectTo: 'dmprocess',
+            pathMatch: 'full'
+          },
+          {
+            path: 'dmprocess',
+            loadChildren: () => import('./components/documentManagement/dmProcess/dmProcess.route').then(m => m.dmProcessRoute)
+          },
+          {
+            path: 'sessionvariables',
+            loadComponent: () => import('./components/documentManagement/sessionVariables/sessionVariables.component').then(m => m.SessionVariables)
+          }
+        ]
       },
       {
         path: 'masterdata',
@@ -1707,7 +1754,7 @@ export const routes: Routes = [
       },
       {
         path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
+        loadChildren: () => import('./components/processMonthlyResults/processMonthlyResults.routes').then(m => m.ProcessMonthlyResultsRoute)
       },
       {
         path: 'processtocommonrelation',
@@ -2040,21 +2087,15 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
+        loadChildren: () => import('./components/supplierManagement/supplierManagement.route').then(m => m.SupplierManagementRoute)
       },
       {
         path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierMaster/supplierMaster.routes').then(m => m.SupplierMasterRoute)
       },
       // ===== Training Management MODULE =====
       {
@@ -2263,10 +2304,6 @@ export const routes: Routes = [
       {
         path: 'logevents',
         loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
-      },
-      {
-        path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
         path: 'processcommonrelation',
@@ -2511,21 +2548,7 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
-      },
-      {
-        path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
-      },
-      {
-        path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'temperaturecontrolledmaterial',

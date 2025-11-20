@@ -15,6 +15,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-header-page-general',
@@ -24,7 +25,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 

@@ -19,8 +19,7 @@ import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicCompone
 import { firstValueFrom } from "../../utils/observableUtils";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
-// MIGRATION: State import disabled - converted to Angular Router
-// import { 'app.suppliermaster.supplierquery' } from "./supplierQuery/supplierQuery.state";
+import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -43,7 +42,8 @@ enum reportOptionEnum {
         CommonModule,
         RouterModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        SupplierMasterAuditTrailComponent
     ],    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -56,7 +56,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     processReport: ProcessReportOption;
     smListForReport: SupplierListResultDTO[];
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: SupplierMasterService, router: Router) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService,
+        public changeManagementService: SupplierMasterService, router: Router) {
         super('suppliermaster', domain, tipSharedService, notificationService, changeManagementService, router);
             this.domain.setUserData(this.userData);
         }
@@ -100,10 +101,10 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             this.supplierMasterService.reactivateSupplier(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+                    this.navigate(['/error'], { "data": this.warningMessage });
                 } else {
                     this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                    this.router.navigate([this.convertStateToRoute('app.suppliermaster.supplierquery')], { queryParams: {} });
+                    this.navigate(['/app/suppliermaster/supplierquery']);
                 }
             });
         } else {
@@ -119,9 +120,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
         this.supplierMasterService.getDmPwAdmin( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.navigate(['/error'], { "data": data.message });
                 } else {
                     this.domain.setDmPwadmin( data.dmPwadmin );
                     this.domain.dmPwadmin = data.dmPwadmin;
@@ -162,7 +162,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (this.navigationService.getCurrentState().name.includes('smgeneral')) {
             this.domain.dispatchEvent('SR_RECORD_CREATE');
         } else {
-            this.router.navigate([this.convertStateToRoute('app.suppliermaster.smgeneral')]);
+            this.navigate(['/app/suppliermaster/smgeneral']);
         }
 
         if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
@@ -171,7 +171,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.suppliermaster.supplierquery";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/suppliermaster/supplierquery";
 	}
     
     setDataOnNavigation(data: TipNavigationEvent): void {
@@ -195,13 +195,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             "businessUnit":   this.domain.currentSupplier.businessUnit
         };
         this.supplierMasterService.deleteSmRecord(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.domain.dispatchEvent("SET_WARNING_MESS", data.message);
                 showModal('#warningMess');
             } else {
                 this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                this.router.navigate([this.convertStateToRoute('app.suppliermaster.supplierquery')], { queryParams: {} });
+                this.navigate(['/app/suppliermaster/supplierquery']);
             }
         });
     }

@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierTypeFormViewService } from './supplierTypeFormView.service';
@@ -11,20 +11,28 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model";
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'supplier-type-form-view',
     templateUrl: './supplierTypeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class SupplierTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeFormViewService: SupplierTypeFormViewService;
     angularDataService: AngularDataService;
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     newSupplierTypeRecord: any;
     record: any;
     vari: any[];
@@ -81,7 +89,6 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
         this.supplierTypeFormViewService.createSupplierType( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
@@ -105,7 +112,6 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
         this.supplierTypeFormViewService.updateSupplierType( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierType: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);

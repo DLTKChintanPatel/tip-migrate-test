@@ -30,7 +30,8 @@ import { DmTypeService } from '../dmType.service';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ReassigneeFindFormComponent
     ]
 })
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -28,6 +28,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-category-form-view',
     templateUrl: './dmCategoryFormView.html',
@@ -39,7 +40,8 @@ import { Router } from '@angular/router';
     CommonModule,
     DxTextBoxModule,
     GridComponent,
-    ReassigneeFindFormComponent
+    ReassigneeFindFormComponent,
+    TipAttributeDirectivesModule
   ]
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -359,7 +361,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.userData.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

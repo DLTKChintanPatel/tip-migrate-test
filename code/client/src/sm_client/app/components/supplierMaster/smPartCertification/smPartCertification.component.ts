@@ -35,6 +35,7 @@ import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, In
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'sm-part-certification',
@@ -46,7 +47,8 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule
     ],    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -93,10 +95,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
-    protected convertStateToRoute(stateName: string): string {
-        return '/' + stateName.replace(/\./g, '/');
-    }
-
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -106,7 +104,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPnCertifications7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -128,7 +126,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -139,7 +137,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
 
@@ -155,7 +153,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -166,7 +164,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
 
@@ -244,7 +242,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
         
         this.smPartCertificationService.getSMPartCertificationData(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -274,9 +271,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         
         this.smPartCertificationService.getPnCertParams(request).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
+                this.navigate(['/error'], { "data": this.getVariMessage(data.message) });
             } else {
                 this.pnCertParams = data;
                 this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T') ? true : false;
@@ -291,9 +287,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartCertificationService.getHostOrganizationList(codeRequestDTO));
-        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
-            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
+            this.navigate(['/error'], { "data": this.getVariMessage(data.message) });
         } else {
             this.buRecord = data.buRecord;
             if (this.buRecord.hostOrganizationAslDefault) {
@@ -328,7 +323,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
             if (!this.isSkipLotEnabled) {
@@ -343,7 +337,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
                 if (e.dataField == "partNumber" || e.dataField == "hostOrganization") {
                     e.editorOptions.disabled = !e.row.isNewRow;
@@ -360,7 +353,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onCellClick = (e: CellClickEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
             let selectionMode: any = e.component.option('selection.mode');
             if (selectionMode != 'multiple') {
                 e.component.selectRows([e.key], false);
@@ -401,7 +393,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onInitNewRow = (e: InitNewRowEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.loginId = this.userData.loginId;
             e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
@@ -414,14 +405,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             let defer: any = $.Deferred();
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
         };
 
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             e.cancel = true;
             if ((e.oldData.mfgPartNumber != e.newData.mfgPartNumber)) {
                 let params: PartValidateRequestDTO = {
@@ -443,7 +432,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
         };
 
@@ -515,7 +503,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.onContentReady = (e: EventInfo<dxHtmlEditor>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -557,7 +544,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     async savePartCertification(hideLoadPanel?: boolean): Promise<void> {
-        // TODO: Fix hlog usage - $log.info('savePartCertification');
         let request: SupplierPartCertificationListDTO = {
             "loginId":                     this.userData.loginId,
             "businessUnit":                this.userData.businessUnit,
@@ -573,7 +559,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "overrideDays":                this.pnCertParams.overrideDays
         };
         const data = await firstValueFrom(this.smPartCertificationService.savePartCertification(request, hideLoadPanel));
-        // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             if (data.messageType == 'INFO' && data.refreshGrid) {
@@ -597,7 +582,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     rowKeys.forEach(row => {
-                        // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                         let index: number = this.smPartCertificationGridData.indexOf(row);
                         this.smPartCertificationGridData.splice(index, 1);
                     });
@@ -608,7 +592,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     clickCancel(): void {
-        this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+        this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
     }
 
     insertRow(): void {
@@ -712,7 +696,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                             TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

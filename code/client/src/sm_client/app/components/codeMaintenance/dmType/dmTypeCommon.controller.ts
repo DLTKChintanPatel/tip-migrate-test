@@ -51,7 +51,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.router.navigate(['/app/dmtype/dmtypelist'], { queryParams: {"reload": 'app.dmtype.dmtypelist'} });
+                    this.navigateWithReload('/app/dmtype/dmtypelist', {"reload": '/app/dmtype/dmtypelist'});
                 }
             }
         });
@@ -59,7 +59,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
         let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.dmtype")) {
+        if (!goingToState.includes("/app/dmtype")) {
             return true;
         }
         return false;
