@@ -685,7 +685,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     copyToClipboard(): void {
         const caRecord: ExtendedCaRecord = this.domain.getCaRecord();
         const params: ClipboardLinkParamsType = {
-            "state"        : "app.correctiveaction.caidentification",
+            "state"        : "/app/correctiveaction/caidentification",
             "snKey"        : "casn",
             "snValue"      : caRecord.casn.toString(),
             "businessUnit" : caRecord.businessUnit

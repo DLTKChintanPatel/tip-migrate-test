@@ -224,26 +224,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'cahumanfactorycategory',
-            loadComponent: () => import('./caHumanFactoryCategory/caHumanFactoryCategory.component').then(m => m.CaHumanFactoryCategory),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'cahumanfactorycategoryquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'cahumanfactorycategoryquery',
-                    loadComponent: () => import('./caHumanFactoryCategory/caHumanFactoryCategoryQuery/caHumanFactoryCategoryQuery.component').then(m => m.CaHumanFactoryCategoryQuery)
-                },
-                {
-                    path: 'cahumanfactorycategorylist',
-                    loadComponent: () => import('./caHumanFactoryCategory/caHumanFactoryCategoryList/caHumanFactoryCategoryList.component').then(m => m.CaHumanFactoryCategoryList)
-                },
-                {
-                    path: 'cahumanfactorycategoryformview',
-                    loadComponent: () => import('./caHumanFactoryCategory/caHumanFactoryCategoryFormView/caHumanFactoryCategoryFormView.component').then(m => m.CaHumanFactoryCategoryFormView)
-                }
-            ]
+            loadChildren: () => import('./cahumanfactorycategory/cahumanfactorycategory.route').then(m => m.cahumanfactorycategoryRoute)
         },
         {
             path: 'causecode',

@@ -152,7 +152,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.getHistory();
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], {});
+			this.navigate([this.tipSharedService.stateInfoService.getCurrentState()], {});
 			this.activate();
 		});
 
@@ -166,7 +166,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], {});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			this.activate();
         });
 
@@ -491,7 +491,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caData.caResults = data.caRecord;
 				this.domain.setHeaderInfo(this.caData.caResults);
 				super.unlockCa(this.caRecord.casn);
-				this.navigate([this.convertStateToRoute('app.correctiveaction.caapprovals')], {});
+				this.navigate(['/app/correctiveaction/caapprovals'], {});
 			}
 		});
 	}
@@ -581,10 +581,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
-							this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], {});
+							this.navigate([this.tipSharedService.stateInfoService.getCurrentState()], {});
 						} else {
 							this.domain.canLoadFollowUpCommentData = true;
-							this.navigate([this.convertStateToRoute('app.correctiveaction.cafollowup')], params);
+							this.navigate(['/app/correctiveaction/cafollowup'], params);
 						}
 					}
 				});
@@ -688,7 +688,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.navigateWithReload(this.convertStateToRoute('app.correctiveaction.caapprovals'), { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' });
+					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
 			});
 	}
@@ -885,7 +885,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.navigateWithReload(this.convertStateToRoute('app.correctiveaction.caapprovals'), { 'canAutoProcess': true, "reload": 'app.correctiveaction.caapprovals' });
+					this.navigateWithReload('/app/correctiveaction/caapprovals', { 'canAutoProcess': true, "reload": '/app/correctiveaction/caapprovals' });
 				}
 			});
 	}
@@ -931,7 +931,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.navigateWithReload(this.convertStateToRoute('app.correctiveaction.caapprovals'), {});
+					this.navigateWithReload('/app/correctiveaction/caapprovals', {});
 				}
 			});
 	}
@@ -1301,11 +1301,11 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if ( ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) || transitionInfo.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                     //this.domain.lockedByOther = false;
                 }
-                if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }

@@ -421,7 +421,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.continueWithoutSaving = true;
-			this.navigate(['/app/correctiveaction/caidentification'], {});
+			this.navigateWithReload('/app/correctiveaction/caidentification', {});
         });
 
 	}
@@ -520,15 +520,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	loadDataBasedOnPreviousState(): void {
-		if (this.tipSharedService.stateInfoService.getPreviousState() == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
+		if (this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
 			console.log("Generated Ca Info:", this.stateParams);
 			super.updateDomainData(this.stateParams.caParams);
 			this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);
 			this.domain.isCAFromAM = true;
-		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
+		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/statisticalprocesscontrol') && this.stateParams.caParams) {
 			this.domain.setCaReturnState(this.stateParams.caReturnState);
 			super.updateDomainData(this.stateParams.caParams);
-		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance') && this.stateParams.caParams) {
+		} else if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance') && this.stateParams.caParams) {
 			this.domain.setCaReturnState(this.stateParams.caReturnState);
 			super.updateDomainData(this.stateParams.caParams);
 		}
@@ -1330,7 +1330,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
-									if (this.caRecord.casn && ((this.tipSharedService.stateInfoService.getPreviousState() as any).name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
+									if (this.caRecord.casn && ((this.tipSharedService.stateInfoService.getPreviousState() as any).name != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
 										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
 										this.domain.setHeaderInfo(this.caRecord);
 										this.caRecord.siteCodeList = lodash.clone(siteCodeList);
@@ -1400,7 +1400,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 										this.unlockCa(this.domain.getCaRecord().casn);
 									}
-									if (coRecordParams.isCaCreating || (this.tipSharedService.stateInfoService.getPreviousState() as any).name == "app.auditprocess.auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy") {
+									if (coRecordParams.isCaCreating || (this.tipSharedService.stateInfoService.getPreviousState() as any).name == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "/app/correctiveaction/cadiscrepancy") {
 										this.domain.isCAFromAM = false;
 										if (this.stateParams.isCreateFromOtherMod) {
 											this.handleCreatedCaRecordFromNC(this.caRecord);
@@ -5308,12 +5308,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
-                if ((!transitionInfo.goingToState.includes("app.correctiveaction") || transitionInfo.goingToState.includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
+                if ((!transitionInfo.goingToState.includes("/app/correctiveaction") || transitionInfo.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord.casn > 0) {
                     this.domain.previousLock = this.domain.lockedByOther;
 					super.unlockCa(this.caRecord.casn);
                 }
 
-                if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
