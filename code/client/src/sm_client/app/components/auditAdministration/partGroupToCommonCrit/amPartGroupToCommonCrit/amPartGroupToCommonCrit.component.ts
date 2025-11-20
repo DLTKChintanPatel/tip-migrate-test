@@ -24,6 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'part-group-to-common-crit-form-view',
     templateUrl: './amPartGroupToCommonCrit.html',
@@ -32,6 +33,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
+    TipAttributeDirectivesModule,
     GridComponent,
     CommonCriteriaFindFormComponent
   ]

@@ -16,14 +16,16 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'audit-objective-comments-query',
     templateUrl: './auditObjectiveCommentsQuery.html',
     standalone: true,
     imports: [
-        FormsModule, 
+        FormsModule,
         TipTrimSpaceModule,
-        GenericCodeMaintenanceQueryComponent, 
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })

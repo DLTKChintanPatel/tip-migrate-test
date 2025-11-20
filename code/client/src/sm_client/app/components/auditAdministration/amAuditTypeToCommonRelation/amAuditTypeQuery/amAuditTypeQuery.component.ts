@@ -15,12 +15,14 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import * as lodash from 'lodash';
 import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'am-audit-type-query',
 	templateUrl: './amAuditTypeQuery.html',
     standalone: true,
     imports: [
         FormsModule,
+        TipTrimSpaceModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
