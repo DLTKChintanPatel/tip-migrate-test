@@ -99,12 +99,9 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
             }
-           this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.navigateWithReload('/app/documentmanagement/dmprocess/dmactionhistory', { "reload": this.stateName });
-            });
         }
-       this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigateWithReload('/app/documentmanagement/dmprocess/dmactionhistory', { "reload": this.stateName });
+        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
     }
 

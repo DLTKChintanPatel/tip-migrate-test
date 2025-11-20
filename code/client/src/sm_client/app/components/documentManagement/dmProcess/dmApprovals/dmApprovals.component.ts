@@ -99,7 +99,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigateWithReload('/app/documentmanagement/dmprocess/dmapprovals', { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
 		config({
