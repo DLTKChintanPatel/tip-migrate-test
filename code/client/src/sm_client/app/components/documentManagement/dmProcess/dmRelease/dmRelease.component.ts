@@ -101,7 +101,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigateWithReload('/app/documentmanagement/dmprocess/dmrelease', { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -122,7 +122,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
-            this.navigateWithReload('/app/documentmanagement/dmprocess/dmrelease', { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 	}
 	
