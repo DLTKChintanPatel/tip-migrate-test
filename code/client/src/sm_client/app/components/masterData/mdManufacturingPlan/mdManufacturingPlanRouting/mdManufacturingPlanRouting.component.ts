@@ -155,7 +155,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 });
             }
             if (this.domain.fromRemoveRouting) {
-                this.domain.routingData = {};
+                this.domain.routingData = {
+                    gRouteCode: {},
+                    operationSteps: []
+                };
                 this.domain.fromRemoveRouting = false;
             }
         }); 
@@ -879,7 +882,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
-                        "gRouteCode": data.routeCode
+                        "gRouteCode": data.routeCode || {},
+                        "operationSteps": []
                     };
 
                     // TFS-2506384: Update plan header fields after removing routing

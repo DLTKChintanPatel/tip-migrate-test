@@ -20,7 +20,7 @@
             <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
                 {{vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
-            <span style="margin-left: 10px; white-space: nowrap;" *ngIf="domain.routingData.gRouteCode">
+            <span style="margin-left: 10px; white-space: nowrap;">
                 <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
                 disabled
                 [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
