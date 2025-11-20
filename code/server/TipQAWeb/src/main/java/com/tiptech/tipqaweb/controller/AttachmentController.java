@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -347,12 +348,9 @@ public class AttachmentController {
                         if (fileSizeBytes > maxSizeBytes) {
                             response = new AttachmentResponseDTO();
                             long fileSizeMB = (long) Math.ceil((double) fileSizeBytes / 1048576L);
-                            // Using the exact same message format as client-side validation (tip-attachment-bar.service.ts:305-312)
-                            // Message key: FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE
-                            // Format: "The file size %1% MB of the file being saved is greater than the Maximum Attachment file size of %2% MB."
-                            String message = "The file size " + fileSizeMB +
-                                " MB of the file being saved is greater than the Maximum Attachment file size of " +
-                                gSetup.getMaxAttachmentSize() + " MB.";
+                            String message = PropertyUtil.getString("FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE")
+                                .replace("%1%", String.valueOf(fileSizeMB))
+                                .replace("%2%", String.valueOf(gSetup.getMaxAttachmentSize()));
                             response.setMessage(message);
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             return response;
