@@ -12,6 +12,7 @@ import { AmTypePopUpService } from './amTypePopUp.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-pop-up',
@@ -19,7 +20,8 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class AmTypePopUpComponent extends AmTypeCommonController implements OnInit, OnDestroy {

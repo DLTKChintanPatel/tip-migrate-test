@@ -22,6 +22,9 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 @Component({
 	selector: 'am-specific-criteria-query',
 	templateUrl: './amSpecificCriteriaQuery.html',
@@ -29,6 +32,9 @@ import { CommonModule } from '@angular/common';
     imports: [
     FormsModule,
     CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     PartNumberFindFormComponent,
