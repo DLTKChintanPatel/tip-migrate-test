@@ -1205,14 +1205,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
                                     } else {
                                         this.updateDmWhereUsedList();
-                                        this.domain.setIsCaCreating( false );
-                                        this.domain.setIsCaUpdating( false );
                                         this.caRecord = this.caData.caResults = lodash.clone( data.caRecord );
                                         this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
                                         this.domain.setCaRecord( this.caRecord );
-                                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                                            this.unlockCa(this.domain.getCaRecord().casn);
-                                        }
+                                        this.caDataWasSaved();
                                         this.domain.setHeaderInfo( this.caRecord);
                                         this.updateViews();
                                         return Promise.resolve();

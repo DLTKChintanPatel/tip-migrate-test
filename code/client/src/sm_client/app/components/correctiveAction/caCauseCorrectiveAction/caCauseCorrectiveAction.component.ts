@@ -2015,21 +2015,16 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
                             this.updateDmWhereUsedList();
-							this.domain.setIsCaCreating(false);
-							this.domain.setIsCaUpdating(false);
+							this.caDataWasSaved();
 							this.caData.calineCaCo = data.calineCaCoList;
 							this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 							if (!stopViewUpdate) {
 								this.updateViews();
 							}
-							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-								this.unlockCa(this.domain.getCaRecord().casn);
-							}
 							if (this.deleteTaskplanData) {
 								this.deleteAllTaskPlanData();
 								this.deleteTaskplanData = false;
 							}
-                            this.caDataCopy = lodash.cloneDeep(this.caData);
 							// this.formatDate();
                             if(shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup(this, 'WCA', this.caType.frcDsplyCaPop);

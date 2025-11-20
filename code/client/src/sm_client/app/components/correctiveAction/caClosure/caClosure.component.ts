@@ -1003,20 +1003,15 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 								this.warningMessage = this.vari[0][message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						} else {							
+						} else {
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
-							this.domain.setIsCaCreating(false);
-							this.domain.setIsCaUpdating(false);
-							if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-								this.unlockCa(this.domain.getCaRecord().casn);
-							}
-							
+							this.caDataWasSaved();
+
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
 							this.updateDmWhereUsedList();
-							this.caDataCopy = lodash.cloneDeep(this.caData);
 							Promise.resolve([]);
 						}
 					});
@@ -1050,14 +1045,10 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					}
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.domain.setIsCaCreating( false );
-					this.domain.setIsCaUpdating( false );
 					this.caRecord = this.caData.caResults = lodash.clone( data?.caRecord );
 					this.formatDatesUX(this.caRecord);
 					this.domain.setCaRecord( this.caRecord );
-					if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-						this.unlockCa(this.domain.getCaRecord().casn);
-					}
+					this.caDataWasSaved();
 					if (this.updateHeader) {
 						this.domain.setHeaderInfo( this.caRecord);
 						this.updateViews();
@@ -1197,11 +1188,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 this.caData.caResults = data?.caRecord;
                 this.caRecord = data?.caRecord;
                 this.setScreenViewOnly();
-                this.domain.setIsCaCreating(false);
-                this.domain.setIsCaUpdating(false);
-                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                    this.unlockCa(this.domain.getCaRecord().casn);
-                }
+                this.caDataWasSaved();
                 this.domain.setHeaderInfo( this.caData.caResults);
             }
         } );

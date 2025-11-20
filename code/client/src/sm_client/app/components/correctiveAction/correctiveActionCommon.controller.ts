@@ -220,7 +220,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.formatDatesUX(caData.caResults);
         // this.domain.setDomainData( data, scope );
         this.domain.setCaData(caData);
-        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+        // Initialize data copy in domain so all controller instances share it
+        this.domain.setCaDataCopy(lodash.cloneDeep(this.domain.getCaData()));
         this.domain.setHeaderInfo(caData.caResults);
     }
 
@@ -297,7 +298,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     saveAndCleanup(request: any, cleanup: boolean): void {
-        this.caDataWasSaved();
+        this.caDataWasSaved()
         this.tipSharedService.angularDataService.saveAndCleanupCa(request, cleanup);
     }
 
@@ -306,6 +307,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (this.domain.caData?.caResults?.casn) {
             this.unlockCa(this.domain.caData.caResults.casn);
         }
+        this.domain.setCaDataCopy(lodash.cloneDeep(this.domain.getCaData()));
     }
 
     /**Load custom element in screen */
@@ -1936,15 +1938,34 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
 
         // Check if form data has been modified by comparing with original copy
-        if (this.domain.caData && this.caDataCopy) {
-            const hasDataChanges = !lodash.isEqual(this.domain.caData, this.caDataCopy);
+        // Use domain's shared caDataCopy so all controller instances see the same copy
+        const caDataCopy = this.domain.getCaDataCopy();
+        $log.info("CA data check - caData exists:", !!this.domain.caData, "caDataCopy exists:", !!caDataCopy);
+
+        if (this.domain.caData && caDataCopy) {
+            // Exclude auto-modified properties: dates (formatting changes) and UI-helper lists
+            const excludedResultsProps = [
+                'supplierList', 'factoryList', 'fracasIdentifierList', 'partCriticalityList',
+                'siteCodeList', 'locationCodeList',
+                'caDateCreat', 'dateModified', 'flwDateModified'
+            ];
+
+            // Create comparison copies without excluded properties
+            const currentData = lodash.cloneDeep(this.domain.caData);
+            const copyData = lodash.cloneDeep(caDataCopy);
+            if (currentData.caResults) {
+                currentData.caResults = lodash.omit(currentData.caResults, excludedResultsProps);
+            }
+            if (copyData.caResults) {
+                copyData.caResults = lodash.omit(copyData.caResults, excludedResultsProps);
+            }
+
+            const hasDataChanges = !lodash.isEqual(currentData, copyData);
             $log.info("CA data comparison - hasDataChanges:", hasDataChanges);
             if (hasDataChanges) {
                 $log.info("CA form has unsaved changes detected via data comparison");
                 return true;
             }
-        } else {
-            $log.info("CA data or caDataCopy is null - caData:", !!this.domain.caData, "caDataCopy:", !!this.caDataCopy);
         }
 
         return false;
