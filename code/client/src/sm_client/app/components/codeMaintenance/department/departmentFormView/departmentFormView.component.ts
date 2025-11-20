@@ -11,13 +11,17 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {DepartmentFormViewService} from "./departmentFormView.service";
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'department-form-view',
     templateUrl: './departmentFormView.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective
     ]
 })
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{

@@ -26,7 +26,6 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     originalGridData: (AcExportLicense) [];
     newRecord: boolean;
     queryData: ExportLicenseQueryData;
-    userData: ExportLicenseQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -52,7 +51,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
         this.buIndependent = false;
         this.menuAccessKey = 'ACfrmExportLicense330';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.exportlicense", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/codemaintenance/exportlicense", this.customTabSettings);
         this.clear();
     }
 
@@ -222,11 +221,6 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active:         true,
-            usingChildren:  false,
-            exportType:     "A",
-        };
-        this.userData = {
             active:         true,
             usingChildren:  false,
             exportType:     "A",

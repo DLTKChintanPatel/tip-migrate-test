@@ -22,7 +22,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     originalGridData: (GCountryCode) [];
     newRecord: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
-    userData: { active: boolean; countryName: string; countryCode: string; rstatus?: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmAcCountryCode330';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.countrycode", "COUNTRY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/countrycode", "COUNTRY_CODE");
         this.clear();
     }
 
@@ -49,11 +48,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            countryName: null,
-            countryCode: null
-        };
-        this.userData = {
             active: true,
             countryName: null,
             countryCode: null
@@ -161,11 +155,6 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            countryName: null,
-            countryCode: null
-        };
-        this.userData = {
             active: true,
             countryName: null,
             countryCode: null
