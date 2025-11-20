@@ -121,7 +121,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.motd', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/motd', this.customTabSettings);
 
     }
     

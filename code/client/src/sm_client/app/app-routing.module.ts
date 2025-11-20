@@ -4,7 +4,11 @@ import { ModuleAccessGuard } from './services/module-access.guard';
 import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
+import { GlobalProductParametersRoute } from './components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.route';
+import { TransactionLogRoute } from './components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.route';
+import { ServerLogMaintenanceRoute } from './components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.route';
 import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
+import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
 /**
  * Main Angular Router configuration - Angular 20 Optimized
@@ -2967,62 +2971,10 @@ export const routes: Routes = [
           ...AcSecurityGroupRoute,
 
           // AC Work Day Module
-          {
-            path: 'acworkday',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.component').then(m => m.AcWorkDay),
-            children: [
-              {
-                path: '',
-                redirectTo: 'acworkdaylist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'acworkdaylist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayList/acWorkDayList.component').then(m => m.AcWorkDayList)
-              },
-              {
-                path: 'acworkdayformview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayFormView/acWorkDayFormView.component').then(m => m.AcWorkDayFormView)
-              }
-            ]
-          },
+          ...AcWorkDayRoute,
 
           // Global Product Parameters Module
-          {
-            path: 'globalproductparameters',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.component').then(m => m.GlobalProductParametersComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'globalproductparametersactivation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'globalproductparametersactivation',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersActivation/globalProductParametersActivation.component').then(m => m.GlobalProductParametersActivationComponent)
-              },
-              {
-                path: 'globalproductparameterscomment',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersComment/globalProductParametersComment.component').then(m => m.GlobalProductParametersCommentComponent)
-              },
-              {
-                path: 'globalproductparameterscompanysetup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersCompanySetup/globalProductParametersCompanySetup.component').then(m => m.GlobalProductParametersCompanySetupComponent)
-              },
-              {
-                path: 'globalproductparametersdmviewerlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersDmViewerList/globalProductParametersDmViewerList.component').then(m => m.GlobalProductParametersDmViewerListComponent)
-              },
-              {
-                path: 'globalproductparametershistory',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersHistory/globalProductParametersHistory.component').then(m => m.GlobalProductParametersHistoryComponent)
-              },
-              {
-                path: 'globalproductparameterspasswordrequirements',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.component').then(m => m.GlobalProductParametersPasswordRequirementsComponent)
-              }
-            ]
-          },
+          ...GlobalProductParametersRoute,
 
           // Menu Item Access - Security Critical
           {
@@ -3033,70 +2985,48 @@ export const routes: Routes = [
           // List route for Access Control - removed (component not found)
 
           // Transaction Log - Audit Critical
-          {
-            path: 'transactionlog',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.component').then(m => m.TransactionLog),
-            children: [
-              {
-                path: '',
-                redirectTo: 'transactionlogquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'transactionlogquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogQuery/transactionLogQuery.component').then(m => m.TransactionLogQuery)
-              },
-              {
-                path: 'transactionloglist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogList/transactionLogList.component').then(m => m.TransactionLogList)
-              }
-            ]
-          },
+          ...TransactionLogRoute,
 
           // Logged In Users - System Monitoring
           ...LoggedInUsersRoute,
-          
-          // Message of the Day - System Communication
-          {
-            path: 'motd',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.component').then(m => m.Motd),
-            children: [
-              {
-                path: '',
-                redirectTo: 'motdquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'motdquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdQuery/motdQuery.component').then(m => m.MotdQuery)
-              },
-              {
-                path: 'motdlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.component').then(m => m.MotdList)
-              },
-              {
-                path: 'motddetail',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component').then(m => m.MotdDetail)
-              },
-              {
-                path: 'motdpopup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
-              }
-            ]
-          },
 
-          // Additional Critical Routes
-          {
-            path: 'serverlogmaintenance',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.component').then(m => m.ServerLogMaintenance)
-          },
+          // Server Log Maintenance - System Monitoring
+          ...ServerLogMaintenanceRoute,
           {
             path: 'importexportbusettings',
             loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.component').then(m => m.ImportExportBuSettingsComponent)
           }
         ]
-      },
-      
+      },      
+      // Message of the Day
+      {
+          path: 'motd',
+          loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.component').then(m => m.Motd),
+          children: [
+            {
+              path: '',
+              redirectTo: 'motdquery',
+              pathMatch: 'full'
+            },
+            {
+              path: 'motdquery',
+              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdQuery/motdQuery.component').then(m => m.MotdQuery)
+            },
+            {
+              path: 'motdlist',
+              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.component').then(m => m.MotdList)
+            },
+            {
+              path: 'motddetail',
+              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component').then(m => m.MotdDetail)
+            },
+            {
+              path: 'motdpopup',
+              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
+            }
+          ]
+        },
+
       // CM Reports - Change Management Reports
       {
         path: 'cmreports/cmtrackingreport',
