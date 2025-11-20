@@ -54,11 +54,11 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     onConstructor() {
        
         this.userData = this.angularDataService.getUser().getUserData();
-        this.userData = {};
+        this.queryData = {};
         this.gridAgentOverwriteSettingsContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER;
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
-            this.userData = stateParams.agentData;
+            this.queryData = stateParams.agentData;
         } 
       
         this.overwriteSettings = [];
@@ -68,12 +68,12 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     }
 
     getOverWriteSettings() {
-        if (this.userData.interfaceType) {
+        if (this.queryData.interfaceType) {
             let params: GetAgentOverwriteSettingsRequestDTO = {
-                "interfaceType": this.userData.interfaceType,
-                "agentType":     this.userData.agentType,
-                "businessUnit":  this.userData.businessUnit,
-                "mrpType":       this.userData.mrpType
+                "interfaceType": this.queryData.interfaceType,
+                "agentType":     this.queryData.agentType,
+                "businessUnit":  this.queryData.businessUnit,
+                "mrpType":       this.queryData.mrpType
             };
             this.overwriteSettingsService.getAgentOverwriteSettings(params)
                 .subscribe(data => {
@@ -109,10 +109,10 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
        
         let params: GetAgentOverwriteSettingsResponseDTO = {
             "overwriteSettings": this.overwriteSettings,
-            "interfaceType":     this.userData.interfaceType,
-            "agentType":         this.userData.agentType,
-            "businessUnit":      this.userData.businessUnit,
-            "mrpType":           this.userData.mrpType
+            "interfaceType":     this.queryData.interfaceType,
+            "agentType":         this.queryData.agentType,
+            "businessUnit":      this.queryData.businessUnit,
+            "mrpType":           this.queryData.mrpType
         };
         return this.overwriteSettingsService.saveAgentOverwriteSettings(params)
             .subscribe(data => {
