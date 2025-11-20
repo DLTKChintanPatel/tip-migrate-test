@@ -22,7 +22,6 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     originalGridData: (Correct) [];
     newRecord: boolean;
     queryData: CaEscalationQueryData;
-    userData: CaEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -38,7 +37,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CAfrmCaEscalation160';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.caescalation", "RESULT");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/caescalation", "RESULT");
         this.dateFields = ['nextEscDate', 'caFlwActionDue', 'caDateReq', 'caExtension', 'customerDueDate'];
         this.clear();
     }
@@ -53,7 +52,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
 
     clear () {
         this.queryData = {};
-        this.userData = {};
+
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -158,7 +157,6 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {};
-        this.userData = {};
         this.allOpenStatusSelected = false;
     }
 

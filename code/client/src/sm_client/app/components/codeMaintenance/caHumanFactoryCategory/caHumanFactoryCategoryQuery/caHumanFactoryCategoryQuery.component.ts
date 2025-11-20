@@ -13,13 +13,22 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CaHumanFactoryCategoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caHumanFactoryCategoryListRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'ca-human-factory-category-query',
 	templateUrl: './caHumanFactoryCategoryQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CaHumanFactoryCategoryQuery extends BaseComponentController {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;
@@ -42,8 +51,11 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
 
     queryData() {
         let params: CaHumanFactoryCategoryListRequestDTO = {
-            humanFactorCategory: this.domain.userData.humanFactorCategory,
-            businessUnit: this.userData.businessUnit
+            "humanFactorCategory":     this.domain.queryData.humanFactorCategory,
+            "humanFactorCategoryDesc": this.domain.queryData.humanFactorCategoryDesc,
+            "businessUnit":            this.userData.businessUnit,
+            "RStatus":                 this.domain.queryData.active == true ? "A" : "I",
+            "queryLbu":                this.domain.queryData.usingChildren
         };
 
         this.caHumanFactoryCategoryQueryService.getCaHumanFactoryCategoryListByQuery(params)

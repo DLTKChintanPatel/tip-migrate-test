@@ -60,7 +60,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 
 	activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.catype.catypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/catype/catypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -144,7 +144,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         }
-        this.router.navigate([this.convertStateToRoute('app.catype.activation')]);
+        this.navigate(['/app/catype/activation'], {});
     }
 
     openDeleteConfirmModal() {

@@ -26,7 +26,8 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+		CategoryCodeFindFormComponent
     ],    
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

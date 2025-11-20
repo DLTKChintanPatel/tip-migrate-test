@@ -32,6 +32,7 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 import * as lodash from 'lodash';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-aging',
@@ -53,7 +54,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         CustomerFindFormComponent,
         WorkCenterFindFormComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
   })
 export class CaReportsAging extends CaReportsCommonController implements OnInit, OnDestroy{

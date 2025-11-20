@@ -15,12 +15,21 @@ import { CaTemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'ca-task-plan-template-query',
 	templateUrl: './caTaskPlanTemplateQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]    
+    imports: [
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
@@ -53,9 +62,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: CaTemplateNameListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "templateName": this.domain.userData.templateName,
-            "templateDesc": this.domain.userData.templateDesc,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "templateName": this.domain.queryData.templateName,
+            "templateDesc": this.domain.queryData.templateDesc,
+            "queryLbu":     this.domain.queryData.usingChildren,
         };
         this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
             .subscribe(data => {
