@@ -16,16 +16,18 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'key-word-query',
 	templateUrl: './keyWordQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
-        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        CountryCodeFindFormComponent
+        CountryCodeFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class KeyWordQuery extends BaseComponentController {
@@ -49,8 +51,10 @@ export class KeyWordQuery extends BaseComponentController {
 
     queryData() {
         let params: KeywordRequestDTO = {
-            keyword: this.domain.queryData.keyword,
-            businessUnit: this.userData.businessUnit
+            "keyword":      this.domain.queryData.keyword,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
         };
 
         this.keyWordQueryService.getKeywordList(params)
