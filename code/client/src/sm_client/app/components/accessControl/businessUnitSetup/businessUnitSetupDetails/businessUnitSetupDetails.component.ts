@@ -10,6 +10,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
@@ -28,8 +29,9 @@ var inputElem = null;
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
-        TipAttachmentBarComponent
-    ],    
+        TipAttachmentBarComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

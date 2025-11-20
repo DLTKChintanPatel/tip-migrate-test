@@ -7,6 +7,7 @@ import { TSRLetterDistributionOptions } from "src/sm_client/app/common/dataservi
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -26,8 +27,10 @@ const NAN_VALUE = NaN;
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class ScheduleComponent extends BusinessUnitLetterDistributionCommonController implements  OnInit, OnDestroy {
 

@@ -17,7 +17,6 @@ import { HostMappingService } from "./hostMapping.service";
 import { WarehouseFilterItem } from "src/sm_client/app/common/dataservice/domain/warehouseFilterItem.model";
 import { OrganizationFilterItem } from "src/sm_client/app/common/dataservice/domain/organizationFilterItem.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'host-mapping',
@@ -26,9 +25,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
-        TipAttributeDirectivesModule
-    ],})
+        FormsModule
+    ],
+})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     hostOrganization: string;

@@ -15,8 +15,7 @@ import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { Router } from '@angular/router';
 
 @Component({
@@ -26,9 +25,10 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         FormsModule,
-        LoginIdFindFormModule,
-        TipAttributeDirectivesModule
-    ],})
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
+})
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     scheduledTypes: string[];

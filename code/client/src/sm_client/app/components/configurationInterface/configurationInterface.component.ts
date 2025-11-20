@@ -3,11 +3,11 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import * as lodash from 'lodash';
 
 @Component({
@@ -18,8 +18,9 @@ import * as lodash from 'lodash';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttributeDirectivesModule
-    ],})
+        TipTrueFalseValueDirective
+    ],
+})
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,

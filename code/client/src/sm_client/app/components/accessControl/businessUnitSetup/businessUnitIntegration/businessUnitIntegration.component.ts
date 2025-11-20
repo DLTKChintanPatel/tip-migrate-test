@@ -14,6 +14,8 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitIntegrationService } from "./businessUnitIntegration.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'business-unit-integration',
@@ -22,8 +24,10 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         FormsModule,
+        TipTrimSpaceModule,
         LoginIdFindFormModule,
-        SkillLevelFindFormModule
+        SkillLevelFindFormModule,
+        TipAttributeDirectivesModule
     ],    
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
