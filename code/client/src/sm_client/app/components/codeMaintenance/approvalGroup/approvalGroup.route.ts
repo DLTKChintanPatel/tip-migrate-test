@@ -24,7 +24,7 @@ export const ApprovalGroupRoute: Routes = [
         children: [
           {
             path: '',
-            redirectTo: 'apprgrprelationoverview',
+            redirectTo: 'amloginidrelation',
             pathMatch: 'full'
           },
           {
