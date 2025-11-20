@@ -6202,7 +6202,6 @@ public class InterfaceToTipQaDataService {
                             // TFS-2093935-JMW-0015.01: Transfer date effectiveness fields (agnostic for all interfaces
                             if(stgRouting.getStartDate() != null) op.setStartDate(stgRouting.getStartDate());
                             else {
-                                op.setStartDate(new Date());
                                 logger.warn("START_DATE is NULL in staging for route: {}", stgRouting.getRouteCode());
                             }op.setEndDate(stgRouting.getEndDate()); // NULL is valid for END_DATE
                             try {
