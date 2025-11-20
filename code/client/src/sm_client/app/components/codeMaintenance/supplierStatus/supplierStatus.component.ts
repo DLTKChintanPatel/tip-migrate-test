@@ -1,9 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {SupplierStatusService} from './supplierStatus.service';
 import {SupplierStatusDomain} from './supplierStatus.domain';
@@ -15,6 +13,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+
 @Component({
 	selector: 'supplier-status',
     templateUrl: './supplierStatus.html',
@@ -24,8 +23,8 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-  ]
-  })
+    ]
+})
 export class SupplierStatus extends BaseComponentController implements OnInit, OnDestroy{
     supplierStatusService: SupplierStatusService;
     angularDataService: AngularDataService;

@@ -2105,7 +2105,7 @@ export const routes: Routes = [
       },
       {
         path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
+        loadChildren: () => import('./components/processMonthlyResults/processMonthlyResults.routes').then(m => m.ProcessMonthlyResultsRoute)
       },
       {
         path: 'processtocommonrelation',
@@ -2438,21 +2438,15 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
+        loadChildren: () => import('./components/supplierManagement/supplierManagement.route').then(m => m.SupplierManagementRoute)
       },
       {
         path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierMaster/supplierMaster.routes').then(m => m.SupplierMasterRoute)
       },
       // ===== Training Management MODULE =====
       {
@@ -2661,10 +2655,6 @@ export const routes: Routes = [
       {
         path: 'logevents',
         loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
-      },
-      {
-        path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
       },
       {
         path: 'processcommonrelation',
@@ -2909,21 +2899,7 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
-      },
-      {
-        path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
-      },
-      {
-        path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'temperaturecontrolledmaterial',

@@ -35,7 +35,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
 
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmGApprClass467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.surveyapproval", "SURVEY_APPROVAL_CLASS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/surveyapproval", "SURVEY_APPROVAL_CLASS");
         this.clear();
     }
 

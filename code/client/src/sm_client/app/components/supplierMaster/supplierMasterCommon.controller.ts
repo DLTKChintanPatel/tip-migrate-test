@@ -12,7 +12,6 @@ import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCatego
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
-import { SupplierSiteCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierSiteCodeRequestDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
@@ -59,7 +58,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.angularDataService = tipSharedService.angularDataService;
-        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
@@ -95,7 +93,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let sn = this.domain.fromSn;
         let to = this.domain.doneReturn;
         this.clearDone();
-        this.router.navigate([this.convertStateToRoute(to)], { queryParams: { "sn": sn } });
+        this.navigate([to], { "sn": sn });
     }
 
     clearDone(): void {
@@ -131,15 +129,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
-            this.router.navigate(['/app/suppliermaster/smgeneral'], { queryParams: params });
+            this.navigate(['/app/suppliermaster/smgeneral'], params);
         } else if (this.domain.accessMap.tsAddress7 ) {
-            this.router.navigate(['/app/suppliermaster/smaddress'], { queryParams: params });
+            this.navigate(['/app/suppliermaster/smaddress'], params);
         } else if (this.domain.accessMap.tsRatingHistory7 ) {
-            this.router.navigate(['/app/suppliermaster/smratinghistory'], { queryParams: params });
+            this.navigate(['/app/suppliermaster/smratinghistory'], params);
         } else if (this.domain.accessMap.tsSurveyResults7 ) {
-            this.router.navigate(['/app/suppliermaster/smsurveyresults'], { queryParams: params });
+            this.navigate(['/app/suppliermaster/smsurveyresults'], params);
         } else {
-            this.router.navigate(['/app/suppliermaster/smqualitativeanalysis'], { queryParams: params });
+            this.navigate(['/app/suppliermaster/smqualitativeanalysis'], params);
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
@@ -170,7 +168,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             if (this.domain.supplierSelected) {
                 this.domain.dispatchEvent('SR_RECORD_CANCEL');
             } else {
-                this.router.navigate(['/app/suppliermaster/supplierquery']);
+                this.navigate(['/app/suppliermaster/supplierquery']);
             }
         });
     }
@@ -730,7 +728,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
-        this.router.navigate(['/app/suppliermaster/smaddress']);
+        this.navigate(['/app/suppliermaster/smaddress']);
     }
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {

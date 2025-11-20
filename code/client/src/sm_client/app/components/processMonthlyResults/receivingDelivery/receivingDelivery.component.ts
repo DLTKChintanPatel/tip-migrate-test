@@ -7,7 +7,6 @@ import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {ReceivingDeliveryService} from "./receivingDelivery.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -27,16 +26,13 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
 export class ReceivingDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;
     receivingDeliveryService: ReceivingDeliveryService;
-
     gridListContainer: string;
     gridListGenericName: string;
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<SupplierRIDelivery>;
-
     gridContainerEarlyLate: string;
     gridGenericNameEarlyLate: string;
     gridConfigEarlyLate: TipGridConfig<SrBaseScale>;
-
     fromState: string;
     stateParams: any;
 
@@ -56,7 +52,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         this.gridGenericNameEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_DELIVERY_EARLY_LATE_GENERIC_NAME;
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.stateParams = this.navigationService.getCurrentParams();
-        if(this.fromState == "app.suppliermaster.smratinghistory" && this.stateParams){
+        if(this.fromState == "/app/suppliermaster/smratinghistory" && this.stateParams){
             this.domain.ratingMonth = parseInt(this.stateParams.ratingMonth);
             this.domain.ratingYear = parseInt(this.stateParams.ratingYear);
             this.setToFromDates();
@@ -96,4 +92,4 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
         delete gridConfig['columnChooser'];
         return gridConfig;
     }
-}// Missing CommonModule export
+}

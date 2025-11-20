@@ -12,20 +12,22 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/
 import { SrLetterDistributionListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srLetterDistributionListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'letter-distribution-query',
     templateUrl: './letterDistributionQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
-        FormsModule,
         CommonModule,
+        FormsModule,
         DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         SupplierFindFormComponent
@@ -54,26 +56,24 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     queryData() {
-        // TODO: Fix hlog usage - $log.info('queryData');
         let params: SrLetterDistributionListRequestDTO = {
-            "rStatus":              this.domain.userData.active ? "A" : "I",
+            "rStatus":              this.domain.queryData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "distributionName":     this.domain.userData.distributionName,
-            "distributionDesc":     this.domain.userData.description,
-            "supplier":             this.domain.userData.supplier,
-            "supplierType":         this.domain.userData.supplierType.vendorType ? this.domain.userData.supplierType.vendorType : "",
-            "srCategory":           this.domain.userData.srCategory.srCategory ? this.domain.userData.srCategory.srCategory : "",
-            "printGroup":           this.domain.userData.printGroup,
-            "mrpStatus":            this.domain.userData.mrpStatus,
-            "automateDistribution": (this.domain.userData.automateDistribution == true || this.domain.userData.automateDistribution == false)
-                                    ? ((this.domain.userData.automateDistribution == true) ? "T" : "F")
+            "distributionName":     this.domain.queryData.distributionName,
+            "distributionDesc":     this.domain.queryData.description,
+            "supplier":             this.domain.queryData.supplier,
+            "supplierType":         this.domain.queryData.supplierType.vendorType ? this.domain.queryData.supplierType.vendorType : "",
+            "srCategory":           this.domain.queryData.srCategory.srCategory ? this.domain.queryData.srCategory.srCategory : "",
+            "printGroup":           this.domain.queryData.printGroup,
+            "mrpStatus":            this.domain.queryData.mrpStatus,
+            "automateDistribution": (this.domain.queryData.automateDistribution == true || this.domain.queryData.automateDistribution == false)
+                                    ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F")
                                     : undefined,
             "allowMaxRecordsLimit": true,
-            "queryLbu":             this.domain.userData.usingChildren,
+            "queryLbu":             this.domain.queryData.usingChildren,
         };
         this.letterDistributionQueryService.getLetterDistributionList(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('letterDistributionList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -93,7 +93,7 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
-        this.domain.userData.supplier = supplierRowData[0].supplierNumber;
+        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
     }
 
     checkBoxToggled(event: any): void {
