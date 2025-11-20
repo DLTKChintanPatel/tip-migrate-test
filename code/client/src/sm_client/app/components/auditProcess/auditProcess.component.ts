@@ -60,7 +60,8 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         TipEmailReportComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipPopupComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;

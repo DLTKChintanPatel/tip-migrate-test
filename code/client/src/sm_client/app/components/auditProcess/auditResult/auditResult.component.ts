@@ -3,6 +3,9 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxNumberBoxModule } from 'devextreme-angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
@@ -106,6 +109,9 @@ type CriteriaMemoType = {
         TipDateFieldModule,
         GridComponent,
         FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxNumberBoxModule,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
         TipAttachmentBarComponent,

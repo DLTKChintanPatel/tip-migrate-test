@@ -71,6 +71,8 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 type SetParamsType = {
     supplier?: string,
@@ -106,7 +108,9 @@ type SetParamsType = {
         ReassigneeFindFormComponent,
         SupplierFindFormComponent,
         MemoTextFindFormComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateParams: any;
