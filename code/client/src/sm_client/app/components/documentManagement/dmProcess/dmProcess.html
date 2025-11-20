@@ -85,9 +85,10 @@
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="dmEvaluation" role="presentation" routerLinkActive="active" *ngIf="userData.menuAccessMap.DMtsEvaluation659">
-                <a id="tab_2" [attr.title]="vari[0].EVALUATION" class="inner_tab wrap-lablel" [routerLink]="['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']"
-                    aria-controls="tab_disposition" role="tab">
+            <li id="dmEvaluation" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}"
+                *ngIf="userData.menuAccessMap.DMtsEvaluation659" >
+                <a id="tab_2" [attr.title]="vari[0].EVALUATION" class="inner_tab wrap-lablel" 
+                    [routerLink]="['/app/documentmanagement/dmprocess/dmevaluation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].EVALUATION}}
                 </a>
             </li>
