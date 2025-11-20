@@ -57,8 +57,12 @@ public class GCommCodeDAO extends BaseDAO {
         List<GCommCode> commCodes = queryList(GCommCode.class, conditions, session);
         return commCodes;
     }
-     
+
     public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList){
+        return getCommodityCodeList(commodityCode, description, businessUnitList, false);
+    }
+
+    public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList, boolean includeInactive){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         if(!isNullorEmpty(commodityCode)){
@@ -81,7 +85,9 @@ public class GCommCodeDAO extends BaseDAO {
         }
 
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (!includeInactive) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
         List<OrderCondition> orders = new ArrayList<>();
 		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "commRefNum"));
 

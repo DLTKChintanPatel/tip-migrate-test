@@ -6,4 +6,5 @@ export interface GVendorRequestDTO {
     includeRatingHistory?: boolean;
     includeAllInOneReport?: boolean;
     smListJson?: string;
+    siteCode?: string;
 }

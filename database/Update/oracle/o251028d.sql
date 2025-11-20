@@ -34,21 +34,13 @@ BEGIN
         v_row_count := SQL%ROWCOUNT;
         dbms_output.put_line('Updated ' || v_row_count || ' records in SUBJECT column');
 
-        -- Update BODY_TEXT column: <MRP Revision> to <Routing Revision>
+        -- Update CONTENT column: <MRP Revision> to <Routing Revision>
         UPDATE G_NOTIFICATION_TEMPLATE
-        SET BODY_TEXT = REPLACE(BODY_TEXT, '<MRP Revision>', '<Routing Revision>')
-        WHERE BODY_TEXT LIKE '%<MRP Revision>%';
+        SET CONTENT = REPLACE(CONTENT, '<MRP Revision>', '<Routing Revision>')
+        WHERE CONTENT LIKE '%<MRP Revision>%';
 
         v_row_count := SQL%ROWCOUNT;
-        dbms_output.put_line('Updated ' || v_row_count || ' records in BODY_TEXT column');
-
-        -- Update BODY_HTML column: &lt;MRP Revision&gt; to &lt;Routing Revision&gt;
-        UPDATE G_NOTIFICATION_TEMPLATE
-        SET BODY_HTML = REPLACE(BODY_HTML, '&lt;MRP Revision&gt;', '&lt;Routing Revision&gt;')
-        WHERE BODY_HTML LIKE '%&lt;MRP Revision&gt;%';
-
-        v_row_count := SQL%ROWCOUNT;
-        dbms_output.put_line('Updated ' || v_row_count || ' records in BODY_HTML column');
+        dbms_output.put_line('Updated ' || v_row_count || ' records in CONTENT column');
 
         dbms_output.put_line('Successfully updated notification template placeholders from <MRP Revision> to <Routing Revision>');
 

@@ -19,13 +19,13 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="151" splitType="Immediate">
+		<band height="47" splitType="Immediate">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="210" height="23" backcolor="#CCCCCC" uuid="7066df54-7f62-46ef-b28a-eadcfe9337f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Tool Type: " + $F{gType}]]></textFieldExpression>
 			</textField>
@@ -34,7 +34,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room: " + $F{stockRoom}]]></textFieldExpression>
 			</textField>
@@ -43,7 +43,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location: " + ($F{groupBy} == null ? " " : $F{groupBy})]]></textFieldExpression>
 			</textField>
@@ -52,17 +52,19 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{groupByDesc} == null ? " " : $F{groupByDesc}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="76" splitType="Immediate">
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="94" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="51" width="752" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{pmScheduleObj})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["gtPmScheduleObjreport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement x="706" y="44" width="46" height="42" uuid="7b60e0a7-4250-47b7-a037-41a6cbd1d2cd">
+				<reportElement x="706" y="1" width="46" height="42" uuid="7b60e0a7-4250-47b7-a037-41a6cbd1d2cd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -75,7 +77,7 @@
 				<text><![CDATA[Login ID]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="661" y="44" width="45" height="42" uuid="9e828db4-a858-4f6b-8078-af6cc7a170f4">
+				<reportElement x="661" y="1" width="45" height="42" uuid="9e828db4-a858-4f6b-8078-af6cc7a170f4">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -89,7 +91,7 @@
 				<text><![CDATA[Asset Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="606" y="44" width="55" height="42" uuid="58b2fadf-1f7e-4799-b5c3-98ef446ac971">
+				<reportElement x="606" y="1" width="55" height="42" uuid="58b2fadf-1f7e-4799-b5c3-98ef446ac971">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -103,7 +105,7 @@
 				<text><![CDATA[Line PM Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="551" y="44" width="55" height="42" uuid="5dd1858f-f3e2-493b-96d6-a2ca6e298420">
+				<reportElement x="551" y="1" width="55" height="42" uuid="5dd1858f-f3e2-493b-96d6-a2ca6e298420">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -117,7 +119,7 @@
 				<text><![CDATA[Master PM Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="490" y="44" width="60" height="42" uuid="5d12c671-399a-4dd7-bcc7-efefd4a56a53">
+				<reportElement x="490" y="1" width="60" height="42" uuid="5d12c671-399a-4dd7-bcc7-efefd4a56a53">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -131,7 +133,7 @@
 				<text><![CDATA[Calibrate   (I)nternal  (E)xternal]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="388" y="44" width="102" height="42" uuid="0d9d3fa0-8c4f-4f8d-89cd-37a96becea05">
+				<reportElement x="388" y="1" width="102" height="42" uuid="0d9d3fa0-8c4f-4f8d-89cd-37a96becea05">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -145,7 +147,7 @@
 				<text><![CDATA[Date Next Maintenace]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="44" width="106" height="42" uuid="73c3736e-de7f-4a9a-b1b7-ef00e7ffc8cc">
+				<reportElement x="0" y="1" width="106" height="42" uuid="73c3736e-de7f-4a9a-b1b7-ef00e7ffc8cc">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -158,7 +160,7 @@
 				<text><![CDATA[Asset Number / Location / Location Comments]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="106" y="44" width="74" height="42" uuid="fc289219-9196-4f0a-ac4c-876bb7137fa2">
+				<reportElement x="106" y="1" width="74" height="42" uuid="fc289219-9196-4f0a-ac4c-876bb7137fa2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -171,7 +173,7 @@
 				<text><![CDATA[Description]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="180" y="44" width="68" height="42" uuid="0796a230-29ac-48ef-aaca-7179ef990f05">
+				<reportElement x="180" y="1" width="68" height="42" uuid="0796a230-29ac-48ef-aaca-7179ef990f05">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -184,7 +186,7 @@
 				<text><![CDATA[PM Type / Frequency]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="250" y="44" width="75" height="42" uuid="af78e2d9-667d-4097-b0fa-a8ed9b9a9d4f">
+				<reportElement x="250" y="1" width="75" height="42" uuid="af78e2d9-667d-4097-b0fa-a8ed9b9a9d4f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -197,7 +199,7 @@
 				<text><![CDATA[Procedure Code / Interval]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="328" y="44" width="60" height="42" uuid="69cb3656-9d4c-4711-acc8-383368f42908">
+				<reportElement x="328" y="1" width="60" height="42" uuid="69cb3656-9d4c-4711-acc8-383368f42908">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -209,8 +211,10 @@
 				</textElement>
 				<text><![CDATA[Category Code]]></text>
 			</staticText>
+		</band>
+		<band height="22" splitType="Immediate">
 			<textField>
-				<reportElement positionType="Float" x="0" y="130" width="100" height="21" uuid="7ae2f1d1-1f89-43f2-9628-e6aa7314c32f"/>
+				<reportElement positionType="Float" x="0" y="1" width="100" height="21" uuid="7ae2f1d1-1f89-43f2-9628-e6aa7314c32f"/>
 				<textElement>
 					<font size="11"/>
 				</textElement>

@@ -18,6 +18,7 @@ import {DxHtmlEditorModule} from "devextreme-angular";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
 import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
 import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
+import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
 
 
 
@@ -42,7 +43,8 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule,
-        CritAssetUsageEntryModule
+        CritAssetUsageEntryModule,
+        TipZoomZoomImageModule
     ],
     providers: [IpInspectInspectService],
     declarations: [IpInspectInspect]

@@ -271,16 +271,25 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (hasTransactData) {
             // Save serials with full error handling, then proceed if successful
             this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
-                // Only proceed if save was successful (or warnings accepted)
-                this.loadCriteriaBeforeInitiation();
+                return this.checkAndShowSkipLotModal();
+            }).then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
             }).catch(() => {
                 // If save failed or warnings rejected, stay in modal
                 console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
                 // Don't call loadCriteriaBeforeInitiation() - user stays in modal
             });
         } else {
-            // No serials to save, proceed directly
-            this.loadCriteriaBeforeInitiation();
+            // No serials to save, check skip lot then proceed directly
+            this.checkAndShowSkipLotModal().then((result) => {
+                if (result.action === 'none' || result.action === 'continue') {
+                    return this.loadCriteriaBeforeInitiation();
+                }
+            }).catch(() => {
+                console.log("[Initiation] Criteria loading failed, staying in modal");
+            });
         }
     }
 
@@ -671,6 +680,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "faiIncomplete": 'F',
                 "programCode":   this.domain.currentSelectedRI.programCode,
                 "wdsProject":    this.domain.currentSelectedRI.wdsProject,
+                "partGroup":     this.domain.currentSelectedRI.partGroup,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -1208,7 +1218,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             return {
                 "supplier":             riRecord.supplier,
                 "siteCode":             riRecord.siteCode,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
                 // Removed all other field validations from the initialization modal
             }
         }

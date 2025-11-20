@@ -28,7 +28,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup) throws Exception{
+    public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup, boolean includeInactive) throws Exception{
         if (businessUnit == null){
             return null;//Malformed input.
         }
@@ -41,7 +41,9 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append("WHERE (AB.LOGINID = AC.LOGINID) \n");
         sql.append("AND (AC.LOGINID IS NOT NULL) \n");
         sql.append("AND (AB.ALLOW_BU_ACCESS='T') \n");
-        sql.append("AND (AC.R_STATUS='A') \n");
+        if (!includeInactive) {
+            sql.append("AND (AC.R_STATUS='A') \n");
+        }
         sql.append("AND (AB.BUSINESS_UNIT = :businessUnit) \n");
         if (loginId != null){
             if (loginId.contains("%")) {
@@ -79,7 +81,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
         if (approvalGroup != null){
-            sql.append("AND AC.LOGINID IN (SELECT DISTINCT LOGINID FROM AC_ID_SECGRP_REL WHERE (BUSINESS_UNIT = :businessUnit) AND LOGINID IN (SELECT LOGINID FROM AC_IDS WHERE R_STATUS = 'A' AND SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM G_SEC_TO_APPR_GRP WHERE APPROVAL_GROUP = :approvalGroup AND BUSINESS_UNIT = :businessUnit)))");
+            if (!includeInactive) {
+                sql.append("AND AC.LOGINID IN (SELECT DISTINCT LOGINID FROM AC_ID_SECGRP_REL WHERE (BUSINESS_UNIT = :businessUnit) AND LOGINID IN (SELECT LOGINID FROM AC_IDS WHERE R_STATUS = 'A' AND SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM G_SEC_TO_APPR_GRP WHERE APPROVAL_GROUP = :approvalGroup AND BUSINESS_UNIT = :businessUnit)))");
+            } else {
+                sql.append("AND AC.LOGINID IN (SELECT DISTINCT LOGINID FROM AC_ID_SECGRP_REL WHERE (BUSINESS_UNIT = :businessUnit) AND LOGINID IN (SELECT LOGINID FROM AC_IDS WHERE SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM G_SEC_TO_APPR_GRP WHERE APPROVAL_GROUP = :approvalGroup AND BUSINESS_UNIT = :businessUnit)))");
+            }
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -321,9 +327,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
 
             sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
-                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
-                " AND AC.R_STATUS = 'A'\n " +
-                " ORDER BY ab.dept_num, ac.loginid  ");
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n ");
+        if (!req.getIncludeInactive()) {
+            sql.append(" AND AC.R_STATUS = 'A'\n ");
+        }
+        sql.append(" ORDER BY ab.dept_num, ac.loginid  ");
 
 
         Session session = sessionFactory.getCurrentSession();
@@ -379,9 +387,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
 
         sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
-                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
-                " AND AC.R_STATUS = 'A'\n " +
-                " ORDER BY ac.loginid  ");
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n ");
+        if (!req.getIncludeInactive()) {
+            sql.append(" AND AC.R_STATUS = 'A'\n ");
+        }
+        sql.append(" ORDER BY ac.loginid  ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -407,9 +417,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append(" AND (AC.LOGINID = :loginid) \n" );
         }
         sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
-                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
-                " AND AC.R_STATUS = 'A'\n " +
-                " ORDER BY ab.dept_num, ac.loginid  ");
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n ");
+        if (!req.getIncludeInactive()) {
+            sql.append(" AND AC.R_STATUS = 'A'\n ");
+        }
+        sql.append(" ORDER BY ab.dept_num, ac.loginid  ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -441,7 +453,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "                 SUP.APPROVAL_GROUP)\n " +
             "                AND (G_APPR_GROUPS.BUSINESS_UNIT =\n " +
             "                 SUP.BUSINESS_UNIT)\n " +
-            "WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
+            "WHERE  1=1\n ");
+        if (!req.getIncludeInactive()) {
+            sql.append("AND (G_APPR_GROUPS.R_STATUS = 'A')\n ");
+        }
 
         if(!isNullorEmpty(req.getApprGrp())){
             if(req.getApprGrp().contains("%")){
@@ -508,11 +523,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 "         FROM G_MODEL_TO_LOGINID_REL  LEFT JOIN AC_IDS  ON AC_IDS.LOGINID = G_MODEL_TO_LOGINID_REL.LOGINID\n "+
                 " LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID = G_MODEL_TO_LOGINID_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT \n" +
                 " LEFT JOIN G_MODEL_NUMBER ON G_MODEL_NUMBER.MODEL_NUMBER = G_MODEL_TO_LOGINID_REL.MODEL_NUMBER AND G_MODEL_NUMBER.BUSINESS_UNIT = G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT \n"+
-                " WHERE    (G_MODEL_NUMBER.R_STATUS = 'A') \n"+
-                " AND (AC_IDS.R_STATUS = 'A') \n"+
-                "         AND (G_MODEL_NUMBER.R_STATUS = 'A')\n" +
-                "         AND (AC_IDS.R_STATUS = 'A')\n" +
-                "         AND (G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT = :businessUnit)\n" );
+                " WHERE 1=1 \n");
+        if (!req.getIncludeInactive()) {
+            sql.append(" AND (G_MODEL_NUMBER.R_STATUS = 'A') \n");
+            sql.append(" AND (AC_IDS.R_STATUS = 'A') \n");
+        }
+        sql.append(" AND (G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT = :businessUnit)\n" );
         if(!isNullorEmpty(req.getEndUsePartNum())){
             if(req.getEndUsePartNum().contains("%")){
                 sql.append(" AND (G_MODEL_TO_LOGINID_REL.MODEL_NUMBER like :endUserPartModelNum)\n ");
@@ -556,7 +572,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append("FROM G_COMM_CODE_TO_LOGIN_REL \n");
         sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID \n");
         sql.append("LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n");
-        sql.append("WHERE (AC_IDS.R_STATUS = 'A') \n");
+        sql.append("WHERE 1=1 \n");
+        if (!req.getIncludeInactive()) {
+            sql.append("AND (AC_IDS.R_STATUS = 'A') \n");
+        }
         if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%")){
                 sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM like :commodityCode) \n");
