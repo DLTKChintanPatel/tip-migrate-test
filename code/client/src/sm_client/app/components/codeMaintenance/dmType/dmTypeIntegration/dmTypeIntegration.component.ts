@@ -8,6 +8,7 @@ import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeIntegrationService } from './dmTypeIntegration.service';
 import { DmTypeService } from '../dmType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-type-integration',
@@ -15,7 +16,8 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],  })
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
     nmpOptions: string[];
