@@ -46,8 +46,8 @@ export class AmTypeUiConfigComponent extends AmTypeCommonController implements O
         super("amTypeUiConfig", domain, tipSharedService, amTypeService, navigationService, router);
         
         // Initialize audit process domain with user data from amtype domain
-        if (this.domain.queryData) {
-            this.auditProcessDomain.onBusinessUnitUpdated(this.domain.queryData);
+        if (this.domain.userData) {
+            this.auditProcessDomain.onBusinessUnitUpdated(this.domain.userData);
         }
     }
 

@@ -7,11 +7,11 @@ export const AuditProcessRoute: Routes = [
     children: [
       {
         path: "",
-        redirectTo: "list",
+        redirectTo: "auditlist",
         pathMatch: "full"
       },
       {
-        path: "list",
+        path: "auditlist",
         loadComponent: () => import("./auditList/auditList.component").then(m => m.AuditListComponent)
       },
       {
