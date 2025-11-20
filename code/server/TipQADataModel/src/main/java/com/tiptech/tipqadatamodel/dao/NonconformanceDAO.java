@@ -3447,7 +3447,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines, BigDecimal totalOrderQtyToAdd) throws Exception {
+    public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines, BigDecimal totalOrderQtyToAdd, String workOrder) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         try {
@@ -3472,6 +3472,7 @@ public class NonconformanceDAO extends BaseDAO {
             //nonconform.setNcQtyInsp(newCount);
             newCount = nonconform.getNcQtyNc().add(transQty);
             nonconform.setNcQtyNc(newCount);
+            nonconform.setWorkOrder(workOrder);
             session.update(nonconform);
 
             NonconformHist ncHist = new NonconformHist();

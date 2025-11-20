@@ -26,6 +26,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Enums } from '../../common/enums-angular';
 import { GenericCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model';
+import { RiAuditTrailService } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.service';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -78,7 +79,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
-  constructor(private readonly tipSharedService: TipSharedService) {
+  constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService) {
     this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
   }
 
@@ -87,7 +88,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   ngAfterViewInit() {
-    console.log("audit view init: ngAfterViewInit")
     if (this.auditGridComponents) {
       this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
     }
@@ -97,7 +97,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       }
     })
     this.subscriptions.push(subscription);
-    //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
     $(this.auditTrailGridModal.nativeElement).on('shown.bs.collapse', '.panel', (e) => {
       this.refreshGrids();
     });
@@ -198,7 +197,17 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       } else {
         this.auditTrailWarningMessage = "";
       }
-      showModal(this.auditTrailGridModal.nativeElement)
+
+      // Open the modal with extremely high z-index to ensure visibility
+      const modalElement = this.auditTrailGridModal.nativeElement;
+
+      // Move modal to body to escape any stacking context issues
+      if (modalElement.parentElement !== document.body) {
+        document.body.appendChild(modalElement);
+      }
+
+      showModal(modalElement);
+
       this.allAuditTrails = response.auditTrailRecords;
 
       if (this.allAuditTrails && moduleName === 'CA') {
@@ -217,20 +226,40 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
           }
         }
       }
+
+      if (this.allAuditTrails && moduleName === 'RI' && this.allAuditTrails.length > 0) {
+        // Rename the first audit trail section to have a more descriptive name
+        this.allAuditTrails[0].tableName = 'Receiving Inspection Identification Audit Trail';
+        // Rename the second audit trail section
+        if (this.allAuditTrails.length > 1) {
+          this.allAuditTrails[1].tableName = 'Receiving Inspection Result Audit Trail';
+        }
+        // Rename the third audit trail section
+        if (this.allAuditTrails.length > 2) {
+          this.allAuditTrails[2].tableName = 'Receiving Inspection Criteria Audit Trail';
+        }
+      }
     });
   }
   private initAuditTrailGridHeader() {
     this.auditTrailGridHeaders = [];
     this.auditTrailGridHeaderStrings = {};
     for (let i = 0; i < this.allAuditTrails.length; i++) {
-      this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
+      const tableName = this.allAuditTrails[i].tableName;
+      this.auditTrailGridHeaders[i] = tableName ? tableName.toUpperCase() : '';
+
+      if (tableName === 'Receiving Inspection Identification Audit Trail' ||
+          tableName === 'Receiving Inspection Result Audit Trail' ||
+          tableName === 'Receiving Inspection Criteria Audit Trail') {
+        this.auditTrailGridHeaderStrings[i] = tableName;
+      }
     }
   }
 
   private initAuditTrailGridContainers() {
     this.auditTrailGridContainers = [];
     for (let i = 0; i < this.allAuditTrails.length; i++) {
-      this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
+      this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
     }
   }
 
@@ -285,7 +314,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     gridConfig.onSelectionChanged = (e) => {
       $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);
-      this.loadAuditResultRemark(e.selectedRowsData[0]);
       this.loadAuditDataSegments(e, tableName);
       if(e?.selectedRowsData?.length > 0 && e.selectedRowsData[0].editReversalMtsn) {
         this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit)
@@ -342,13 +370,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       let params = {
         "businessUnit": businessUnit,
         "moduleType": this.memoAttachModule,
-        // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
         "mtsn": value
       };
       this.tipSharedService.angularDataService.getMemoText(params).subscribe(res => {
         if (res.body.message) {
-          // this.warningMessage = data.data.message; //may need to change later
-          // angular.element( '#warningMessNcIdent' ).modal( 'show' );
         } else if (res.body) {
           attachment.memoText = res.body.text;
         }
@@ -373,6 +398,19 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
   private getAuditTrailGridColumns(index) {
     let dataFromDb = this.allAuditTrails[index];
+
+    if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Identification Audit Trail') {
+      return this.riAuditTrailService.getRiIdentAuditTrailListGridColumns(this.vari[0]);
+    }
+
+    if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Result Audit Trail') {
+      return this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.vari[0]);
+    }
+
+    if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Criteria Audit Trail') {
+      return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.vari[0]);
+    }
+
     return this.getAuditTrailCaptions(dataFromDb.columnNames);
   }
 

@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseWithPickListDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
@@ -1545,6 +1546,8 @@ public class ItemDAO extends BaseDAO {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
@@ -1632,6 +1635,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1695,6 +1702,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
         }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
+        }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
             query.setParameter("altMfgPart", altMfgPart);
@@ -1720,15 +1731,17 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
-        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
+        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId, customerNumber);
     }
 
     public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request,
-                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         Long skipRows = 0L;
         Long takeRows =  0L;
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1746,10 +1759,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = PartNumberFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
         }
         if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -1765,6 +1781,19 @@ public class ItemDAO extends BaseDAO {
             }
             supplierRestricted = true;
         }
+
+        // Customer filtering logic - ensures customers only see parts they are authorized to access
+        if (!isNullorEmpty(customerNumber)) {
+            partWithCustRel = getPartNumberListHavingRelWithCustomer(buList, customerNumber);
+            if(isNull(partWithCustRel) || partWithCustRel.isEmpty()) {
+                // Customer has no parts - return empty result
+                logger.debug("Customer " + customerNumber + " has no part number relationships. Returning empty result.");
+                return new HashMap();
+            }
+            customerRestricted = true;
+            logger.debug("Customer restriction applied: " + customerNumber + " has access to " + partWithCustRel.size() + " parts");
+        }
+
         if (request.isIsTypeAhead()) {
             partNumber = partNumber + "%";  //When using with auto complete text box
         }
@@ -1872,6 +1901,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PN.PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PN.PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PN.PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1977,6 +2010,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
         }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
+        }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
             query.setParameter("altMfgPart", altMfgPart);
@@ -2002,6 +2039,11 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getBusinessUnit() )) {
             query.setParameter("businessUnit", request.getBusinessUnit());
         }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
         query.setParameter("loginId", loginId);
         if(exportingData != null && !exportingData) {
             query.setParameter("skipRows", skipRows);
@@ -2284,6 +2326,31 @@ public class ItemDAO extends BaseDAO {
         query.setParameterList("businessUnits", businessUnits);
 
         List<String> partList =  query.list();
+
+        return partList;
+    }
+
+    /**
+     * Get list of part numbers that have relationship with the given customer
+     * This ensures customers can only see parts they are authorized to access
+     * @param businessUnits - List of business units to search within
+     * @param customerNumber - Customer number to filter by
+     * @return List of part numbers related to the customer
+     */
+    public List<String> getPartNumberListHavingRelWithCustomer(List<String> businessUnits, String customerNumber) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT DISTINCT PART_NUMBER ");
+        sb.append(" FROM G_CUSTOMER_PARTS ");
+        sb.append(" WHERE ");
+        sb.append(" CUSTOMER_NUMBER = :customerNumber ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnits) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("customerNumber", customerNumber);
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<String> partList = query.list();
 
         return partList;
     }
@@ -4739,10 +4806,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ItemMasterListColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         Map<Long, List<GetItemMasterQueryResponseObject>> resultMap = new HashMap<>();
@@ -4756,7 +4826,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(businessUnitsCte.getQueryString()).append(",");
 
         // Create ItemMaster CTE using PaginationUtilDAO  
-        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "AM_AUDIT_TO_PN", "PART_NUMBER", true, businessUnitsCte.getCteName());
+        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, null, null, true, businessUnitsCte.getCteName());
         sql.append(itemMasterInfoCte.getQueryString()).append(",");
 
         CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
@@ -5891,8 +5961,6 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("partType", request.getPartType());
         }
 
-//        query.setParameter("rStatus", request.getrStatus());
-
         query.setParameter("loginId", loginId);
         query.setParameterList("buList", businessUnitList); // For BusinessUnitsCTE
         
@@ -5907,6 +5975,9 @@ public class ItemDAO extends BaseDAO {
                 query.setParameter("takeRows", takeRows);
             }
         }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
 
         List<Object[]> resultList = query.list();
 
@@ -5920,84 +5991,4 @@ public class ItemDAO extends BaseDAO {
         resultMap.put(totalCount, itemMasterList);
         return resultMap;
     }
-
-    private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() && isComparisonOperator(filterOptions.get(1).asText())) {
-            String dbColumnInfo = "";
-            StringBuilder baseResultInfo = new StringBuilder();
-            String column = filterOptions.get(0).asText();
-            String operator = filterOptions.get(1).asText();
-            String value = "";
-            String[] splitValue = null;
-
-            Map<String, String> mappedColumn = ItemMasterListColumns.getMappedColumn(column);
-
-
-            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
-                dbColumnInfo = "CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("
-                        +mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))";
-            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
-                dbColumnInfo = mappedColumn.get("dbName") +"." + mappedColumn.get("columnName1");
-            }
-
-            // Handle numbers and strings
-            if (filterOptions.get(2).isNumber()) {
-                if("contains".equals(operator)){
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
-                }else{
-                    value = filterOptions.get(2).asText();
-                }
-            } else if (dateUtils.isValidDate(filterOptions.get(2).asText())) {
-                // Handle date values
-                boolean skipConvert = Set.of("hostLastImportDate").contains(column);
-                String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert);
-                value = isMSSQLDatabase() ? "'" + filterValue + "'" :
-                        "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
-            } else {
-                if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
-                } else if ("startswith".equals(operator)) {
-                    value = "'" + filterOptions.get(2).asText() + "%'";
-                } else if ("endswith".equals(operator)) {
-                    value = "'%" + filterOptions.get(2).asText() + "'";
-                } else {
-                    value = "'" + filterOptions.get(2).asText() + "'";
-                }
-                if (!isMSSQLDatabase()) {
-                    dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
-                    value = "UPPER(" + value + ")";
-                }
-            }
-
-            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
-                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
-            } else if ("notcontains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
-            } else {
-                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
-            }
-
-            return baseResultInfo.toString();
-        }
-        StringBuilder filterString = new StringBuilder();
-        filterOptions = paginationUtilDAO.removeNullFromFilterOption(filterOptions);
-        for (int i = 0; i < filterOptions.size(); i++) {
-            JsonNode element = filterOptions.get(i);
-
-            if (element.isTextual() && isLogicalOperator(element.asText())) {
-                // Logical operator (and/or)
-                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
-            } else if (element.isArray()) {
-                // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
-            }
-        }
-
-        return filterString.toString();
-    }
-
-    private static boolean isLogicalOperator(String operator) {
-        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
-    }
-
 }

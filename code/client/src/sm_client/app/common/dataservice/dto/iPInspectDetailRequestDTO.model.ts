@@ -4,4 +4,5 @@ export interface IPInspectDetailRequestDTO {
     lockRecord?: boolean;
     businessUnit?: string;
     ipsn?: number;
+    restrictAttachmentLoading?: boolean;
 }

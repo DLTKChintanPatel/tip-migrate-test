@@ -45,4 +45,5 @@ export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO, Paginate
     fromScreen?: string;
     routeNumber?: number
     psupplierSiteCodeMap?: Map<string, Set<string>>
+    requiresSerial?: boolean;
 }

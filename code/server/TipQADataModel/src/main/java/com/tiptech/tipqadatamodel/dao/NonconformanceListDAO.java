@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.NcRecordColumns;
@@ -541,6 +542,7 @@ public class NonconformanceListDAO extends BaseDAO {
         Long takeRows = 0L;
         Long totalCount = 0L;
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         String currentDate = "";
         boolean applyCauseCodeFiltering = hasRestrictedSupplier && !isSupplierRestricted;
@@ -569,7 +571,9 @@ public class NonconformanceListDAO extends BaseDAO {
                     .append("HAVING SUM(NC_AGING.DELAY_MIN)");
 
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
 
             filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
@@ -699,6 +703,10 @@ public class NonconformanceListDAO extends BaseDAO {
             Map<String, Date> dates = qOptions.getDates();
             for (String key : dates.keySet()) {
                 query.setParameter(key, dates.get(key));
+            }
+
+            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+                query.setParameter(entry.getKey(), entry.getValue());
             }
 
             if (exportingData == null || !exportingData) {

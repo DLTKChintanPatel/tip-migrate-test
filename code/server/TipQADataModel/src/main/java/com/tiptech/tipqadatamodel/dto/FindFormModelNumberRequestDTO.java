@@ -10,9 +10,10 @@ package com.tiptech.tipqadatamodel.dto;
  * @author rs
  */
 public class FindFormModelNumberRequestDTO extends BaseRequestDTO{
-    
+
     private String modelNumber;
     private String modelDesc;
+    private boolean includeInactive;
 
     public String getModelNumber() {
         return modelNumber;
@@ -28,5 +29,13 @@ public class FindFormModelNumberRequestDTO extends BaseRequestDTO{
 
     public void setModelDesc(String modelDesc) {
         this.modelDesc = modelDesc;
+    }
+
+    public boolean getIncludeInactive() {
+        return includeInactive;
+    }
+
+    public void setIncludeInactive(boolean includeInactive) {
+        this.includeInactive = includeInactive;
     }
 }

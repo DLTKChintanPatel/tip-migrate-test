@@ -359,27 +359,27 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'newLifeLimitExpDate',
                 "dataType":  'date',
-                "caption":   'New Life Limit Expiration Date'
+                "caption":   lang.NEW_LIFE_LIMIT_EXP_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'handlingLifeMinutes',
-                "caption":   'Handling Life Minutes'
+                "caption":   lang.HANDLING_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
-                "dataField": 'mechanicalLifeMinutes',
-                "caption":   'Mechanical Life Minutes'
+                "dataField": 'roomLifeMinutes',
+                "caption":   lang.MECHANICAL_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
                 "dataField": 'stagingLifeMinutes',
-                "caption":   'Staging Life Minutes'
+                "caption":   lang.STAGING_LIFE_MINUTES
             },
             {
                 "alignment": 'center',
                 "dataField": 'accumulatedTime',
-                "caption":   'Accumulated Time'
+                "caption":   lang.ACCUMULATED_TIME
             }
         ];
     }

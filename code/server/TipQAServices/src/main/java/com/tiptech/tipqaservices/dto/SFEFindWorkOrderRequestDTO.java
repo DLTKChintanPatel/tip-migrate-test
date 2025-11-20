@@ -62,6 +62,7 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
     private String fromScreen;
     private Long routeNumber;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean requiresSerial;
 
 
 
@@ -410,6 +411,14 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public boolean isRequiresSerial() {
+        return requiresSerial;
+    }
+
+    public void setRequiresSerial(boolean requiresSerial) {
+        this.requiresSerial = requiresSerial;
     }
 
 }

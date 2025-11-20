@@ -360,6 +360,15 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         }
     }
 
+    isFirstRecordDisabled(): boolean {
+        return !this.currentGridResults || this.currentGridResults.length <= 1 || this.currentRecordIndex === 0;
+    }
+
+    isLastRecordDisabled(): boolean {
+        return !this.currentGridResults || this.currentGridResults.length <= 1 ||
+               this.currentRecordIndex === this.currentGridResults.length - 1;
+    }
+
     generateAcModuleAccessListForSave() {
         let acModuleAccessList: ExtendedAcMenuItemDTO[] = [];
         let unChangedMenuItemById: {[key: number]: ExtendedAcMenuItemDTO} = {};
@@ -429,9 +438,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     cancelAccessTypeChanges() {
         this.menuItemAccessGridData = lodash.cloneDeep(this.unChangedMenuItemAccessData);
-        this.currentGridResults = this.unChangedMenuItemAccessData;
+        this.currentGridResults = lodash.cloneDeep(this.unChangedMenuItemAccessData);
         this.domain.accessTypeChanged = false;
         this.menuItemAccessGridDataSource.refreshMapSource();
+        // Force grid to reload with original data
+        if (this.dataGrid && this.dataGrid.getGridInstance()) {
+            this.dataGrid.getGridInstance().refresh();
+        }
     }
 
     loadMenuItemAccessList() {
@@ -582,6 +595,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 				}, 50);
             }
         }
+
+        // Add state storing for grid configuration save/load
+        gridConfig.stateStoring = this.menuItemAccessGridHelper.initGridStateStoring(this.getGridSetting());
+
+        // Add toolbar with save configuration option
+        gridConfig.toolbar = this.menuItemAccessGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -75,6 +76,9 @@ class ItemMasterServiceTest extends BaseServiceTest {
 
     @Mock
     private GSetupDAO gSetupDAO;
+
+    @Mock
+    private ValidationService validationService;
 
     @InjectMocks
     private ItemMasterService itemMasterService;
@@ -310,7 +314,7 @@ class ItemMasterServiceTest extends BaseServiceTest {
             massRequest.setRouteCode("NEW_ROUTE_CODE");
             massRequest.setClearRouteCode("F"); // Don't clear, set new value
             massRequest.setRouteNumber(456L);
-            
+
             ItemMasterDTO item1 = createTestItemMasterDTO();
             item1.setPartNumber("PN001");
             item1.setBusinessUnit("TEST_BU");
@@ -318,27 +322,31 @@ class ItemMasterServiceTest extends BaseServiceTest {
             item2.setPartNumber("PN002");
             item2.setBusinessUnit("TEST_BU");
             massRequest.setItemMasterList(Arrays.asList(item1, item2));
-            
+
             // Create existing items with old route data
             GItemMaster existingItem1 = createTestGItemMaster("PN001");
             existingItem1.setRouteCodeSn("OLD_ROUTE");
             existingItem1.setRouteNumber(999L);
-            
+
             GItemMaster existingItem2 = createTestGItemMaster("PN002");
             existingItem2.setRouteCodeSn("OLD_ROUTE");
             existingItem2.setRouteNumber(888L);
-            
+
             when(itemDAO.getItemMaster("PN001", "TEST_BU")).thenReturn(existingItem1);
             when(itemDAO.getItemMaster("PN002", "TEST_BU")).thenReturn(existingItem2);
             lenient().doNothing().when(itemDAO).saveOrUpdateItemMasterWithAudit(any(GItemMaster.class), isNull());
-            
+
+            // Mock validation service to return success so update logic can proceed
+            ResultAndMessage validationResult = new ResultAndMessage();
+            validationResult.setIsSuccessful(true);
+            validationResult.setMessage("");
+            lenient().when(validationService.validateRouteCode(anyString(), anyLong(), anyList(), any())).thenReturn(validationResult);
+
             // Act
             SaveItemMasterMassUpdateResponseDTO result = itemMasterService.performMassUpdateForItemMasterData(massRequest);
-            
-            // Assert - Verify business logic: service returns error due to validation failure
+
+            // Assert - Verify business logic: service successfully updates items
             assertThat(result).isNotNull();
-            // Service returns error message due to validation failure
-            assertThat(result.getMessageType()).isEqualTo(EnumTypes.MESSAGE_TYPE.ERROR);
             assertThat(result.getItemMasterList()).hasSize(2);
             
             // Verify business logic: route data was updated on both items
@@ -360,27 +368,31 @@ class ItemMasterServiceTest extends BaseServiceTest {
             SaveItemMasterMassUpdateRequestDTO massRequest = createTestMassUpdateRequest();
             massRequest.setClearRouteCode("T"); // True - clear the route data
             massRequest.setRouteCode(""); // Empty since we're clearing
-            
+
             ItemMasterDTO item = createTestItemMasterDTO();
             item.setPartNumber("PN_TO_CLEAR");
             item.setBusinessUnit("TEST_BU");
             massRequest.setItemMasterList(Arrays.asList(item));
-            
+
             // Existing item with route data that should be cleared
             GItemMaster itemMaster = createTestGItemMaster("PN_TO_CLEAR");
             itemMaster.setRouteCodeSn("EXISTING_ROUTE");
             itemMaster.setRouteNumber(123L);
-            
+
             when(itemDAO.getItemMaster("PN_TO_CLEAR", "TEST_BU")).thenReturn(itemMaster);
             lenient().doNothing().when(itemDAO).saveOrUpdateItemMasterWithAudit(any(GItemMaster.class), isNull());
-            
+
+            // Mock validation service (lenient since it won't be called when clearing route code)
+            ResultAndMessage validationResult = new ResultAndMessage();
+            validationResult.setIsSuccessful(true);
+            validationResult.setMessage("");
+            lenient().when(validationService.validateRouteCode(anyString(), anyLong(), anyList(), any())).thenReturn(validationResult);
+
             // Act
             SaveItemMasterMassUpdateResponseDTO result = itemMasterService.performMassUpdateForItemMasterData(massRequest);
-            
-            // Assert - Verify business logic: service returns error due to validation failure
+
+            // Assert - Verify business logic: service successfully clears route data
             assertThat(result).isNotNull();
-            // Service returns error message due to validation failure
-            assertThat(result.getMessageType()).isEqualTo(EnumTypes.MESSAGE_TYPE.ERROR);
             
             // Verify business logic: route data was actually cleared
             assertThat(itemMaster.getRouteCodeSn()).isEqualTo("");

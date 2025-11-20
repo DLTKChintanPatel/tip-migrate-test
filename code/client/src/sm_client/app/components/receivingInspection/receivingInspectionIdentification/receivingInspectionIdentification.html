@@ -10,7 +10,8 @@
                         <div class="col-md-12 text-right">
                             <button id='receivingInspectionIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
                                 (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                            <button id='receivingInspectionIdentificationButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+                            <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
+                            <!-- <button id='receivingInspectionIdentificationButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button> -->
                         </div>
                     </div>
                     <div>
