@@ -21,6 +21,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -30,7 +31,8 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule,
-        CommonCriteriaFindFormComponent
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule,
     ]
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

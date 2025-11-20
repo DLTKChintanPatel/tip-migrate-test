@@ -23,6 +23,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
 import { AmCommodityToCommonRealtionDomain } from '../amCommodityToCommonRelation.domain';
 import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'am-commodity-to-common-crit',
@@ -32,6 +33,7 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
         CommonModule,
         GridComponent,
         FormsModule,
+        DxTextBoxModule,
         CommonCriteriaFindFormComponent
     ]
 })
