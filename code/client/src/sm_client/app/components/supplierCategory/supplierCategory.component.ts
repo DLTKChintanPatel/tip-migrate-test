@@ -1578,7 +1578,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     goingToSelfState(): boolean {
-        return this.goingToState.includes('app.suppliercategory');
+        return this.goingToState.includes('/app/suppliercategory');
     }
 
     checkSupplierCategoryName(): void {
@@ -1947,7 +1947,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
-                if(!this.domain.saveDataDisable && (transitionInfo.leavingState.includes("app.suppliercategory.suppliercategoryuiconfig") || !transitionInfo.goingToState.includes("app.suppliercategory"))) {
+                if(!this.domain.saveDataDisable && (transitionInfo.leavingState.includes("/app/suppliercategory/suppliercategoryuiconfig") || !transitionInfo.goingToState.includes("/app/suppliercategory"))) {
                     if(transitionInfo.goingToState !== transitionInfo.leavingState) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
                     }

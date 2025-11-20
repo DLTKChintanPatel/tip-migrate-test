@@ -42,7 +42,8 @@ enum reportOptionEnum {
         CommonModule,
         RouterModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        SupplierMasterAuditTrailComponent
     ],    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -170,7 +171,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.suppliermaster.supplierquery";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/suppliermaster/supplierquery";
 	}
     
     setDataOnNavigation(data: TipNavigationEvent): void {
