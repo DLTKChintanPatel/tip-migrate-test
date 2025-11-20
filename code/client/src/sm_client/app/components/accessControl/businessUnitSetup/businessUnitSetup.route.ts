@@ -33,7 +33,7 @@ export const BusinessUnitSetupRoute: Routes = [
         children: [
           {
             path: '',
-            redirectTo: 'businessunitautosampling',
+            redirectTo: 'businessunitsrmonthlyresult',
             pathMatch: 'full'
           },
           {
@@ -210,7 +210,7 @@ export const BusinessUnitSetupRoute: Routes = [
             children: [
               {
                 path: '',
-                redirectTo: 'schedule',
+                redirectTo: 'agentlog',
                 pathMatch: 'full'
               },
               {

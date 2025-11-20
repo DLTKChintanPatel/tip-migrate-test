@@ -73,7 +73,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         super.onInit();
         this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceServer = [];
-        this.userData = this.domain.agentData ? lodash.cloneDeep(this.domain.agentData) : {};
+        this.queryData = this.domain.agentData ? lodash.cloneDeep(this.domain.agentData) : {};
         this.gridLabel = new Map();
         this.totalCountList = new Map();
         this.allSelected = false;
@@ -117,13 +117,13 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getAgentMaintenanceGridColumns(lang) {
-        if (!this.userData) {
+        if (!this.queryData) {
             return;
         }
         let params: GetAgentMaintenanceGridColumnsRequestDTO = {
-            "agentType":    this.userData.agentType,
-            "businessUnit": this.userData.businessUnit,
-            "hostMrpType":  this.userData.mrpType,
+            "agentType":    this.queryData.agentType,
+            "businessUnit": this.queryData.businessUnit,
+            "hostMrpType":  this.queryData.mrpType,
             "boundType":    this.getBoundType(),
         };
       
@@ -266,7 +266,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getBoundType() {
-        let interfaceType = this.userData && this.userData.interfaceType ? this.userData.interfaceType : "";
+        let interfaceType = this.queryData && this.queryData.interfaceType ? this.queryData.interfaceType : "";
         if (interfaceType.includes("QATO")) {
             return "out";
         } else if (interfaceType.includes("TOQA")) {
@@ -276,7 +276,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getAgentGridComponents() {
-        let agentType = this.userData ? this.userData.agentType : "";
+        let agentType = this.queryData ? this.queryData.agentType : "";
         this.agentMaintenanceGrid = new Map();
         this.agentGrids = [];
         this.agentParentGrids = [];
@@ -311,13 +311,13 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     saveAgentGridMaintenanceData(fromResend: boolean, fromPurge: boolean) {
         let saveRequest: any = {};
         let toBeSavedOrUpdatedRows = this.getToBeSavedOrUpdatedRows(fromResend, fromPurge);
-        if (this.userData.agentType == "LaborDataSync") {
+        if (this.queryData.agentType == "LaborDataSync") {
             saveRequest.externalClockDataList = toBeSavedOrUpdatedRows[0];
         }
         let params: SaveAgentGridMaintenanceDataRequestDTO = {
             "savedOrUpdatedObj": saveRequest,
-            "agentType":         this.userData.agentType,
-            "businessUnit":      this.userData.businessUnit
+            "agentType":         this.queryData.agentType,
+            "businessUnit":      this.queryData.businessUnit
         };
 
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
@@ -536,7 +536,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         for (let i = 0; i < this.agentParentGrids.length; i++) {
             this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new CustomStore({
                 "load": (loadOptions: LoadOptions) => {
-                    if (objectIsEmpty(this.userData)) {
+                    if (objectIsEmpty(this.queryData)) {
                         return Promise.resolve({
                             "data":       [],
                             "totalCount": 0
@@ -602,10 +602,10 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     getPaginatedAgentMaintenanceGridData(paginateParams: any) {
         let params: GetAgentMaintenanceGridDataRequestDTO = {
             ...paginateParams,
-            "agentType":        this.userData ? this.userData.agentType : "",
+            "agentType":        this.queryData ? this.queryData.agentType : "",
             "filteredStatuses": this.getFilteredStatuses(),
             "boundType":        this.boundType,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.queryData.businessUnit
         };
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
@@ -643,7 +643,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     distributePaginatedAgentGridData(agentGridData: GetAgentMaintenanceGridGenericDataDTO) {
-        switch (this.userData.agentType) {
+        switch (this.queryData.agentType) {
             case "LaborDataSync":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.externalClockDataList ? agentGridData.externalClockDataList : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
