@@ -11,6 +11,7 @@ import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GSetupModule} from "src/sm_client/app/common/dataservice/dto/gSetupModule.model";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
 	selector: 'GPP-company-setup',
@@ -19,7 +20,8 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {

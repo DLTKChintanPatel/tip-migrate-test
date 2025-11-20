@@ -10,6 +10,7 @@ import {
     LoginIdFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'GPP-activation',
@@ -17,7 +18,9 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
