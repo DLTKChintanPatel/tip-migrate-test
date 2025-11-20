@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
@@ -61,7 +60,6 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";

@@ -28,6 +28,8 @@ import { copyProperties, isNullOrUndefined } from 'src/sm_client/app/utils/objec
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -38,7 +40,9 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         GridComponent,
         FormsModule,
         DmNumberFindFormComponent,
-        TipAuditTrailComponent
+        TipAuditTrailComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
     ],})
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {

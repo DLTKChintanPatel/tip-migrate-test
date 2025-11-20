@@ -13,7 +13,7 @@ import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBa
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxNumberBoxModule, DxTextBoxModule } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
@@ -61,7 +61,9 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DmTaskCodeFindFormComponent,
-        TipTaskPlanCommonComponent
+        TipTaskPlanCommonComponent,
+        DxTextBoxModule,
+        DxNumberBoxModule
     ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	

@@ -46,6 +46,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html',
@@ -65,7 +67,8 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         ReceiverFindFormComponent,
         DmSubscriptionComponent,
         TipNavigationBarComponent,
-        TipAttachmentBarComponent
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     
