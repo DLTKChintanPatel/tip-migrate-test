@@ -996,18 +996,7 @@ export const routes: Routes = [
       },
       {
         path: 'auditmanagement',
-        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'audit-process',
-            pathMatch: 'full'
-          },
-          {
-            path: 'audit-process',
-            loadComponent: () => import('./components/auditProcess/auditProcess.component').then(m => m.AuditProcessComponent)
-          }
-        ]
+        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent)
       },
       {
         path: 'changemanagement',
@@ -1487,6 +1476,10 @@ export const routes: Routes = [
       {
         path: 'amtype',
         loadChildren: () => import('./components/auditAdministration/amType/amType.route').then(m => m.AmTypeRoute)
+      },
+      {
+        path: 'amnotificationtemplate',
+        loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
       },
       {
         path: 'ampassfailcode',
