@@ -51,7 +51,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	parentScope: CaTypeRelCorrectiveAction;
 
 	@ViewChild("caTypeRelCorrectCodeGrid") dataGrid: GridComponent;
-	@ViewChild(CaCodeFindFormComponent) caCodeFindFormComponent: CaCodeFindFormComponent;
+	@ViewChild(CaCodeFindFormComponent, { static: false }) caCodeFindFormComponent: CaCodeFindFormComponent;
 	userData: any;
 
 	constructor(relationService: CaTypeRelCorrectiveActionService, caTypeDomain: CaTypeDomain,
@@ -164,7 +164,9 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 		// TODO: Fix hlog usage - $log.info('openGridCorrectiveActionFindForm');
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation, "CA");
+			if (this.caCodeFindFormComponent) {
+				this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation, "CA");
+			}
         }
 	}
 
@@ -215,7 +217,9 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
 	insertMultipleRelation() {
 		this.selectMultipleRelation = true;
-		this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation);
+		if (this.caCodeFindFormComponent) {
+			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation);
+		}
 	}
 
 	addRelation() {
