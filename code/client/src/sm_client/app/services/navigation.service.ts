@@ -939,8 +939,7 @@ export class NavigationService {
     
     // Documentmanagement module
     'app.documentmanagement': '/app/documentmanagement',
-    'app.documentmanagement.dmnotificationtemplate': '/app/documentmanagement/notificationtemplate',
-    'app.documentmanagement.dmprocess': '/app/documentmanagement/process',
+    'app.documentmanagement.dmprocess': '/app/documentmanagement/dmprocess',
     'app.documentmanagement.dmprocess.dmactionhistory': '/app/documentmanagement/dmprocess/dmactionhistory',
     'app.documentmanagement.dmprocess.dmapprovals': '/app/documentmanagement/dmprocess/dmapprovals',
     'app.documentmanagement.dmprocess.dmevaluation': '/app/documentmanagement/dmprocess/dmevaluation',
@@ -950,7 +949,7 @@ export class NavigationService {
     'app.documentmanagement.dmprocess.dmevaluation.dmassociatedsuppliers': '/app/documentmanagement/dmprocess/dmevaluation/dmassociatedsuppliers',
     'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument': '/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument',
     'app.documentmanagement.dmprocess.dmevaluation.dmsecondarydocument': '/app/documentmanagement/dmprocess/dmevaluation/dmsecondarydocument',
-    'app.documentmanagement.dmprocess.dmlist': '/app/documentmanagement/process/list',
+    'app.documentmanagement.dmprocess.dmlist': '/app/documentmanagement/dmprocess/dmlist',
     'app.documentmanagement.dmprocess.dmrelease': '/app/documentmanagement/dmprocess/dmrelease',
     'app.documentmanagement.dmprocess.dmreleaseddocument': '/app/documentmanagement/dmprocess/dmreleaseddocument',
     'app.documentmanagement.dmprocess.dmtaskplan': '/app/documentmanagement/dmprocess/dmtaskplan',

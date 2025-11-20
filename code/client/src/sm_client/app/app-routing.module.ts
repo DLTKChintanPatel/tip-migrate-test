@@ -737,8 +737,27 @@ export const routes: Routes = [
         loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
+        path: 'dmnotificationtemplate',
+        loadComponent: () => import('./components/documentManagement/dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
+      },
+      {
         path: 'documentmanagement',
-        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement)
+        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement),
+        children: [
+          {
+            path: '',
+            redirectTo: 'dmprocess',
+            pathMatch: 'full'
+          },
+          {
+            path: 'dmprocess',
+            loadChildren: () => import('./components/documentManagement/dmProcess/dmProcess.route').then(m => m.dmProcessRoute)
+          },
+          {
+            path: 'sessionvariables',
+            loadComponent: () => import('./components/documentManagement/sessionVariables/sessionVariables.component').then(m => m.SessionVariables)
+          }
+        ]
       },
       {
         path: 'masterdata',

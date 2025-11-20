@@ -30,6 +30,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
@@ -37,9 +38,11 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     templateUrl: './dmAssociatedPartNumbers.html',
     standalone: true,
     imports: [
+        DxTextBoxModule,
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        PartNumberFindFormComponent
     ],})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
@@ -96,7 +99,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         super.recordLockCheck();
@@ -515,7 +518,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -524,7 +527,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;

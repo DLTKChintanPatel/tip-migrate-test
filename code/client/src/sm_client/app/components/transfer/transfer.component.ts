@@ -354,7 +354,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         //}
 
-        this.stateParams = this.route.snapshot.queryParams || {};
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 
         //SAML SETUP
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
@@ -460,18 +460,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.documentmanagement.dmprocess")) {
+                if (state?.includes("/app/documentmanagement/dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
-                            this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: params, skipLocationChange: false });
+                            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], params);
                             return;
                         }
                     } else {
 						showModal('#warningBasicModal');
-                        this.router.navigate(['/app/dashboard']);
+                        this.navigate(['/app/dashboard']);
                         return;
                     }
                 }
@@ -555,7 +555,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (this.stateParams.state && this.stateParams.state.includes("app.complainthandling")) {
             this.stateParams.chsn = url.searchParams.get("chsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.documentmanagement.dmprocess")) {
+        if (this.stateParams.state?.includes("/app/documentmanagement/dmprocess")) {
             this.stateParams.dmsn = url.searchParams.get("dmsn");
         }
         if (this.stateParams.state && this.stateParams.state.includes("app.auditprocess")) {
@@ -924,14 +924,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                        this.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
                         let sParams = {
                             "dmsn":          params.dmsn,
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: sParams, skipLocationChange: false });
+                        this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], { queryParams: sParams, skipLocationChange: false });
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {

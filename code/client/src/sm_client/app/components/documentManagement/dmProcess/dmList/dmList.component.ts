@@ -390,7 +390,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -399,7 +399,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess")) {
                     this.unlockDocument(false);
                 }
                 break;
