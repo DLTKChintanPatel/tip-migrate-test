@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'trace-element-status-query',
@@ -50,7 +51,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         WorkCenterFindFormComponent,
         ReassigneeFindFormComponent,
         ProjectFindFormComponent,
-        RouteCodeFindFormComponent
+        RouteCodeFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {

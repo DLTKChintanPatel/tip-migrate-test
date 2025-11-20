@@ -17,6 +17,7 @@ import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',
@@ -24,9 +25,10 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        
+        DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipTrueFalseValueDirective
     ]
 })
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

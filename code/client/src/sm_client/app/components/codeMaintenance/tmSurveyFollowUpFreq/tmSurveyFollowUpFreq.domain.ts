@@ -34,7 +34,7 @@ export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollow
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmTMSurveyFrequency575';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.tmsurveyfollowupfreq", "SURVEY_FOLLOWUP_FREQUENCY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/tmsurveyfollowupfreq", "SURVEY_FOLLOWUP_FREQUENCY");
         this.clear();
     }
 

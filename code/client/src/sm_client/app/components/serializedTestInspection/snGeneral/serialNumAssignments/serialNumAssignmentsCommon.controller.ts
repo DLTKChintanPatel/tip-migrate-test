@@ -108,12 +108,12 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                                 }
                                 this.domain.selectedListRow = null;
                                 this.domain.originalRecord = null;
-                                this.router.navigate(["/app/serial-number-assignments/list"]).then(() => window.location.reload());
+                                this.navigateWithReload("/app/serialnumassignments/serialnumassignmentslist", {});
                                 return;
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             if (!this.domain.serialNumAssignmentsGridData || this.domain.serialNumAssignmentsGridData.length == 0) {
-                                this.router.navigate(['/app/serialnumassignments/serialnumassignmentsquery']);
+                                this.navigate(['/app/serialnumassignments/serialnumassignmentsquery'], {});
                             }
                             return;
                         }

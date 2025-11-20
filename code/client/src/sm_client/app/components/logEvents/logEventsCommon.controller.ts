@@ -18,12 +18,12 @@ export class LogEventsCommonController extends BaseComponentController {
     }
 
     navToTab(url: string, reload?: boolean): void {
+        // MIGRATION: Replaced router.navigate with navigate, removed queryParams wrapper
         if (reload) {
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {reload:url} });
+            this.navigate([url], {reload: url});
         } else {
-            this.router.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url]);
         }
-
     }
 
     isFieldReadOnly(): boolean {
@@ -54,16 +54,17 @@ export class LogEventsCommonController extends BaseComponentController {
         return this.domain.accessType != 'E';
     }
 
+    // MIGRATION: Replaced legacy state URLs with mapped route URLs
     navToListTab() : void {
-        this.navToTab('app.logevents.logeventslist');
+        this.navToTab('/app/logevents/logeventslist');
     }
 
     navToQueryTab() : void {
-        this.navToTab('app.logevents.logeventsquery');
+        this.navToTab('/app/logevents/logeventsquery');
     }
 
     navToFormViewTab() : void {
-        this.navToTab('app.logevents.logeventsformview');
+        this.navToTab('/app/logevents/logeventsformview');
     }
 
 }

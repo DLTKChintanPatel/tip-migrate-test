@@ -17,15 +17,17 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'events-query',
     templateUrl: './eventsQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
-        GenericCodeMaintenanceQueryComponent, 
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipInfoDrilldownComponent
     ]
@@ -49,21 +51,33 @@ export class EventsQueryComponent extends EventsCommonController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: EventListRequestDTO = {
-            businessUnit: this.userData.businessUnit
-        };
-
-        this.eventsQueryService.getEventList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.eventList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
+    
+    ngOnInit(): void {
+        super.onInit();
     }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData() : void {
+        let params : EventListRequestDTO = {
+            "eventType":    this.domain.queryData.eventType,
+            "description":  this.domain.queryData.description,
+            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.eventsQueryService.getEventList(params).subscribe( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.eventList;
+                this.domain.currentRecordIndex = null;
+                this.domain.currentSelectedRecord = null;
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+
 }

@@ -23,20 +23,22 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-dpm-results-query',
 	templateUrl: './viewDpmResultsQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
     CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
+    TipDateFieldModule,
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     PartGroupFindFormComponent,
-    OperationFindFormComponent,
-    GenericCodeMaintenanceQueryComponent
+    OperationFindFormComponent
   ]
   })
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -66,10 +68,10 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.partNumberFindForm.componentSetter(element);
     }
 
-    constructor(viewDpmResultsQueryService: ViewDpmResultsQueryService, 
+    constructor(viewDpmResultsQueryService: ViewDpmResultsQueryService,
             viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService, router: Router) {
         super("viewDpmResultsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService, router);
-        
+
         this.viewDpmResultsQueryService = viewDpmResultsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = viewDpmResultsDomain;
@@ -80,6 +82,9 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmViewDPMResults5?.accessType;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+
+        // Initialize lookupParams to prevent undefined errors
+        this.lookupParams = {};
     }
 
     ngOnInit(): void {
@@ -116,23 +121,23 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         let params: ViewDPMResultsQueryRequestDTO = {
             "businessUnit":       this.userData.businessUnit,
-            "partNumber":         this.domain.userData.partNumber,
-            "partGrp":            this.domain.userData.partGrp,
-            "operationCode":      this.domain.userData.operationCode,
-            "opportunities":      this.domain.userData.opportunities,
-            "defects":            this.domain.userData.defects,
-            "onePointDpm":        this.domain.userData.onePointDpm,
-            "threePointDpm":      this.domain.userData.threePointDpm,
-            "appliesToAll":       this.domain.userData.appliesToAll == true ? "T" : "F",
-            "appliesToIp":        this.domain.userData.appliesToIp == true ? "T" : "F",
-            "appliesToSn":        this.domain.userData.appliesToSn == true ? "T" : "F",
-            "dateCalculatedFrom": this.domain.userData.dateCalculatedFrom ? dateToFrmtDate(this.domain.userData.dateCalculatedFrom) : this.domain.userData.dateCalculatedFrom,
-            "dateCalculatedTo":   this.domain.userData.dateCalculatedTo ? dateToFrmtDate(this.domain.userData.dateCalculatedTo) : this.domain.userData.dateCalculatedTo,
+            "partNumber":         this.domain.queryData.partNumber,
+            "partGrp":            this.domain.queryData.partGrp,
+            "operationCode":      this.domain.queryData.operationCode,
+            "opportunities":      this.domain.queryData.opportunities,
+            "defects":            this.domain.queryData.defects,
+            "onePointDpm":        this.domain.queryData.onePointDpm,
+            "threePointDpm":      this.domain.queryData.threePointDpm,
+            "appliesToAll":       this.domain.queryData.appliesToAll == true ? "T" : "F",
+            "appliesToIp":        this.domain.queryData.appliesToIp == true ? "T" : "F",
+            "appliesToSn":        this.domain.queryData.appliesToSn == true ? "T" : "F",
+            "dateCalculatedFrom": this.domain.queryData.dateCalculatedFrom ? dateToFrmtDate(this.domain.queryData.dateCalculatedFrom) : this.domain.queryData.dateCalculatedFrom,
+            "dateCalculatedTo":   this.domain.queryData.dateCalculatedTo ? dateToFrmtDate(this.domain.queryData.dateCalculatedTo) : this.domain.queryData.dateCalculatedTo,
         };
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).subscribe(data =>{
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -158,7 +163,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.partNumber = selectedRows[0].partNumber;
+            this.domain.queryData.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -170,7 +175,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
     partGroupFindFormGridClickOK(selectedRows: PartGroupFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.partGrp = selectedRows[0].partGroup;
+            this.domain.queryData.partGrp = selectedRows[0].partGroup;
         }
     }
 
@@ -183,7 +188,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
     operationFindFormGridClickOK(selectedRows: OperationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.userData.operationCode = selectedRows[0].operationCode;
+            this.domain.queryData.operationCode = selectedRows[0].operationCode;
         }
     }
 

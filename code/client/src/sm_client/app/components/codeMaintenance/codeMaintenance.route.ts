@@ -807,6 +807,10 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'events',
+            loadChildren: () => import('./events/events.route').then(m => m.eventsRoute)
+        },
+        {
             path: 'eventlocation',
             loadComponent: () => import('./eventLocation/eventLocation.component').then(m => m.EventLocation),
             children: [
@@ -963,6 +967,38 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: "potentialareasofimpact",
             loadChildren: () => import("./potentialAreasOfImpact/potentialAreasOfImpact.route").then(m => m.potentialAreasOfImpactRoute)
-        }
+        },
+        {
+            path: 'tmskillclassification',
+            loadChildren: () => import('./tmSkillClassification/tmSkillClassification.route').then(m => m.TmSkillClassificationRoutes)
+        },
+        {
+            path: 'tmsurveyfollowupfreq',
+            loadChildren: () => import('./tmSurveyFollowUpFreq/tmSurveyFollowUpFreq.route').then(m => m.TmSurveyFollowUpFreqRoutes)
+        },
+        {
+            path: 'tmtrainingmethod',
+            loadChildren: () => import('./tmTrainingMethod/tmTrainingMethod.route').then(m => m.TmTrainingMethodRoutes)
+        },
+        {
+            path: 'tmroomsetup',
+            loadChildren: () => import('./tmRoomSetup/tmRoomSetup.route').then(m => m.TmRoomSetupRoutes)
+        },
+        {
+            path: 'tmtrainingtype',
+            loadChildren: () => import('./tmTrainingType/tmTrainingType.route').then(m => m.TmTrainingTypeRoutes)
+        },
+        {
+            path: 'detectioncontrol',
+            loadChildren: () => import('./detectionControl/detectionControl.route').then(m => m.detectionControlRoute)
+        },
+        {
+            path: 'failuremode',
+            loadChildren: () => import('./failureMode/failureMode.route').then(m => m.failureModeRoute)
+        },
+        {
+            path: 'preventioncontrol',
+            loadChildren: () => import('./preventionControl/preventionControl.route').then(m => m.preventionControlRoute)
+        },
     ]
 }];

@@ -28,25 +28,27 @@ import { Router } from '@angular/router';import { GenericCodeMaintenanceComponen
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'trace-element-status-form-view',
     templateUrl: './traceElementStatusFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    PartNumberFindFormComponent,
-    WorkOrderFindFormComponent,
-    OperationFindFormComponent,
-    FactoryFindFormComponent,
-    LocationFindFormComponent,
-    WorkCenterFindFormComponent,
-    GridComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        WorkCenterFindFormComponent,
+        GridComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;

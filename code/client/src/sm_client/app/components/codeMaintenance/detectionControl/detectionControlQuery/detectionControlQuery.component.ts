@@ -12,13 +12,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { Router } from '@angular/router';
 @Component({
 	selector: 'detection-control-query',
 	templateUrl: './detectionControlQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [CommonModule, FormsModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class DetectionControlQuery extends BaseComponentController {
     detectionControlQueryService: DetectionControlQueryService;
@@ -39,22 +40,39 @@ export class DetectionControlQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
-    queryData() {
-        let params: DetectionControlListRequestDTO = {
-            detectionControl: this.domain.userData.detectionControl,
-            businessUnit: this.userData.businessUnit
-        };
+    
+    ngOnInit(): void {
+        super.onInit();
+    }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData() {
+        // Add your query logic here
+        if (this.domain.queryData.detectionControl) {
+            this.angularDataService.addMRUEntry('detectionControlMRU', this.domain.queryData.detectionControl);
+        }
+        let params = {
+            "detectionControl": this.domain.queryData.detectionControl,
+            "rStatus": this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.queryData.usingChildren
+        };
         this.detectionControlQueryService.getDetectionControlList(params)
             .subscribe(data => {
                 if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.detectionControlList || [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
+                    this.domain.queryData.activeQuery = this.domain.queryData.active;
+                    this.domain.originalGridData = data?.detectionControlList;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
+
     }
+
+
 }

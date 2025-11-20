@@ -21,6 +21,9 @@ import {EventsSegmentRelationModule} from "./eventsSegmentRelation/eventsSegment
 import {EventsPartNumberRelationModule} from "./eventsPartNumberRelation/eventsPartNumberRelation.module";
 import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
 
+// MIGRATION: EventsComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -33,9 +36,16 @@ import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
         EventsUiConfigModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        EventsComponent
+        GenericCodeMaintenanceTabsModule
+        // MIGRATION: EventsComponent is now standalone and loaded via routes
+        // EventsComponent removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsModule { }
 

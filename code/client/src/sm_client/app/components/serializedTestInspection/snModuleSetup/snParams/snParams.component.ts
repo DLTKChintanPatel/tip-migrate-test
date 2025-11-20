@@ -52,7 +52,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.snparams.snparamsuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/snparams/snparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -116,15 +116,15 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 });
             } else {
                 this.dataChanged();
-                if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.router.navigate([this.convertStateToRoute("app.snparams.snparamsvalidation")]);
+                if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/snparams/snparamshistlist") {
+                    this.navigate(['/app/snparams/snparamsvalidation'], {});
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
-            if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.router.navigate([this.convertStateToRoute("app.snparams.snparamsvalidation")]);
+            if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/snparams/snparamshistlist") {
+                this.navigate(['/app/snparams/snparamsvalidation'], {});
             }
         }
     }
@@ -198,8 +198,8 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
-                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
-                            this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: { "reload": this.tipSharedService.stateInfoService.getCurrentState() } });
+                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/snparams/snparamsuiconfig')) {
+                            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
                         }
                     }
                 });

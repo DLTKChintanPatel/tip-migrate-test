@@ -6,9 +6,8 @@ import { RouterModule } from "@angular/router";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { SnParams }  from './snParams.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { SnparamsvalidationModule } from "./snParamsValidation/snParamsValidation.module";
 import { SnParamsTraceableConfigModule } from "./snParamsTraceableConfig/snParamsTraceableConfig.module";
@@ -21,6 +20,9 @@ import { SnparamscommentsModule } from "./snParamsComments/snParamsComments.modu
 import { UiConfigurationModule } from "./snParamsUiConfig/uiConfiguration.module";
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
+// MIGRATION: SnParams is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -36,9 +38,16 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         SnparamsoperationroutesModule,
         SnparamscommentsModule,
         UiConfigurationModule,
-        DownloadModuleTypeSettingsModule,
-        SnParams
+        DownloadModuleTypeSettingsModule
+        // MIGRATION: SnParams is now standalone and loaded via routes
+        // SnParams removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SnParamsModule { }
 

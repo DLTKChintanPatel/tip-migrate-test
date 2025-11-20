@@ -8,6 +8,8 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCodeUsageService } from './snParamsCodeUsage.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'sn-params-code-usage',
@@ -15,7 +17,9 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective,
+        CapitalizeDirective
     ]
 })
 export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
