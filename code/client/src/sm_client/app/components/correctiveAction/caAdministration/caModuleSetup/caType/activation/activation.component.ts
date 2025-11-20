@@ -14,6 +14,7 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'activation',
@@ -24,8 +25,9 @@ import { Router } from '@angular/router';import { LoginIdFindFormModule } from '
         FormsModule,
         NotificationTemplateFindFormComponent,
         LoginIdFindFormComponent,
-        ReassigneeFindFormComponent
-    ],    
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeActivationService: CaTypeActivationService;

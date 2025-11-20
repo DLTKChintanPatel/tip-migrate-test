@@ -22,7 +22,6 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
     queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -38,7 +37,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
         this.buIndependent = true;
         this.menuAccessKey = 'CAfrmCaVoid160';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.cavoid", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/cavoid", this.customTabSettings);
         this.clear();
     }
 
@@ -71,10 +70,6 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     }
 
     clear () {
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
         this.queryData = {
             active: true,
             usingChildren: false
@@ -182,10 +177,6 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.userData = {
-            active: true,
-            usingChildren : false
-        };
         this.queryData = {
             active: true,
             usingChildren : false

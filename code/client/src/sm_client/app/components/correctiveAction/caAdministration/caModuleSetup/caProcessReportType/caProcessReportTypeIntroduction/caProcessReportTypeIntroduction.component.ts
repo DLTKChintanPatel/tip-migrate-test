@@ -20,6 +20,7 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // import Delta from 'quill-delta'
 
 @Component({
@@ -30,8 +31,9 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ],
   })
 export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService;

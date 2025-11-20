@@ -73,7 +73,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
+			this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
 		}
 
 		if (this.caRecordRec) {
@@ -292,7 +292,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				super.cleanup();
 				// TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
 				// this.saveData();
-				if ((!transitionInfo.goingToState.includes("app.correctiveaction") || transitionInfo.goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+				if ((!transitionInfo.goingToState.includes("/app/correctiveaction") || transitionInfo.goingToState.includes("/app/correctiveaction/calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
 					super.unlockCa(this.domain.selectedListRow.casn);
 					this.domain.setCaReturnState(null);
 				}
