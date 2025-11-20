@@ -52,16 +52,12 @@ import { ChNotificationTemplateModule } from "./complaintHandling/chNotification
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
 import { CanotificationtemplateModule } from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate.module";
-import { DmNotificationTemplateModule } from "./documentManagement/dmNotificationTemplate/dmNotificationTemplate.module";
 import { NcNotificationTemplateModule } from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate.module";
-// MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
-// import { DmTaskPlanTemplateModule } from "./codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.module";
 import { ChLetterTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType.module";
 import { NcProcessReportTypeModule } from "./nonconformance/ncAdministration/ncProcessReportType/ncProcessReportType.module";
 import { CaTaskPlanTemplateModule } from "./correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate.module";
 import { SnNotificationTemplateModule } from "./serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.module";
 import { TemperatureControllerMaterialModule } from "./temperatureControlledMaterial/temperatureControllerMaterial.module";
-import { DocumentManagementModule } from "./documentManagement/documentManagement.module";
 import { ErrorModule } from "./error/error.module";
 import { TcsessionvariablesModule } from "./traceableConfiguration/tcSessionVariables/tcSessionVariables.module";
 import { FailureModeEffectsModule } from "./failureModeEffects/failureModeEffects.module";
@@ -104,7 +100,6 @@ import { ApprovalGroupModule } from "./codeMaintenance/approvalGroup/approvalGro
 import { RiParametersModule } from "./riAdministration/riParameters/riParameters.module";
 import { RiSpecificCriteriaModule } from "./riAdministration/riSpecificCriteria/riSpecificCriteria.module";
 import { ChangeManagementModule } from "./changeManagement/changeManagement.module";
-import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
 import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
@@ -211,15 +206,11 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     AmNotificationTemplateModule,
     ApqNotificationTemplateModule,
     CanotificationtemplateModule,
-    DmNotificationTemplateModule,
     NcNotificationTemplateModule,
-    // MIGRATION: DmTaskPlanTemplateModule removed - components are now standalone
-    // DmTaskPlanTemplateModule,
     NcProcessReportTypeModule,
     CaTaskPlanTemplateModule,
     SnNotificationTemplateModule,
     TemperatureControllerMaterialModule,
-    DocumentManagementModule,
     ErrorModule,
     TcsessionvariablesModule,
     FailureModeEffectsModule,
@@ -264,7 +255,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     CmTypeModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
-    DmProcessModule,
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
