@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
@@ -15,8 +16,9 @@ import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInte
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

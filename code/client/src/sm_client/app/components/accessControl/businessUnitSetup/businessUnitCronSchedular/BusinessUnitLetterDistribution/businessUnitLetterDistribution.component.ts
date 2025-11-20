@@ -46,7 +46,7 @@ export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterD
 
     onConstructor(): void {
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling") && this.name == 'businessUnitAutoSamplingController') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitautosampling") && this.name == 'businessUnitAutoSamplingController') {
             this.domain.clear();
         }      
         this.initializeComponent();

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 import { BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.controller";
@@ -17,8 +18,9 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
         CommonModule,
         RouterModule,
         FormsModule,
-        GridComponent
-    ],    
+        GridComponent,
+        CapitalizeDirective
+    ],
 })
 export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 
