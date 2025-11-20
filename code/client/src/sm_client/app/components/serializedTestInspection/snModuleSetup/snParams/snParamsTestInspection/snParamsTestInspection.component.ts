@@ -9,6 +9,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { SnParamsService } from '../snParams.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SnParamsTestInspectionService } from './snParamsTestInspection.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-test-inspection',
@@ -16,7 +17,8 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class SnParamsTestInspection extends SnParamsCommonController implements OnInit, OnDestroy {

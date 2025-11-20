@@ -16,11 +16,17 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {SnLogEventSummaryDTO} from "src/sm_client/app/common/dataservice/domain/snLogEventSummaryDTO.model";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'log-events-list',
 	templateUrl: './logEventsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipInfoDrilldownComponent
+    ]
   })
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {

@@ -6,11 +6,13 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 // import { SnParamsTraceableConfigReportModule } from './snParamsTraceableConfig.component';
-import { SnParamsTraceableConfig } from './snParamsTraceableConfig.component';
 
+// MIGRATION: SnParamsTraceableConfig is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -22,9 +24,16 @@ import { SnParamsTraceableConfig } from './snParamsTraceableConfig.component';
     path: '',
     children: []
   }
-]),
-        SnParamsTraceableConfig
+])
+        // MIGRATION: SnParamsTraceableConfig is now standalone and loaded via routes
+        // SnParamsTraceableConfig removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SnParamsTraceableConfigModule { }
 

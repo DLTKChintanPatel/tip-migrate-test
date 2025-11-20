@@ -753,6 +753,10 @@ export const routes: Routes = [
         loadChildren: () => import("./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.route").then(m => m.TraceableBomRoute)
       },
       {
+        path: 'tcsessionvariables',
+        loadChildren: () => import('./components/traceableConfiguration/tcSessionVariables/tcSessionVariables.route').then(m => m.tcSessionVariablesRoute)
+      },
+      {
         path: 'traceableconfiguration',
         loadComponent: () => import('./components/traceableConfiguration/traceableConfiguration.component').then(m => m.TraceableConfiguration),
         children: [
@@ -1656,6 +1660,10 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'viewdpmresults',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.route').then(m => m.viewDpmResultsRoute)
+      },
+      {
         path: 'commoncalibration',
         loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibration.component').then(m => m.CommonCalibrationComponent),
         children: [
@@ -1695,7 +1703,7 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processmonthlyresults',
@@ -1950,10 +1958,6 @@ export const routes: Routes = [
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
-      },
-      {
         path: 'shop-floor-execution',
         children: [
           {
@@ -1964,7 +1968,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2052,108 +2056,20 @@ export const routes: Routes = [
         path: 'suppliermaster',
         loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
       },
+      // ===== Training Management MODULE =====
       {
         path: 'trainingmanagement',
-        loadComponent: () => import('./components/trainingManagement/trainingManagement.component').then(m => m.TrainingManagementComponent),
-        children: [
-          {
-            path: 'tmjobtype',
-            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.component').then(m => m.TmJobType),
-            children: [
-              {
-                path: '',
-                redirectTo: 'tmjobtypequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'tmjobtypequery',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeQuery/tmJobTypeQuery.component').then(m => m.TmJobTypeQuery)
-              },
-              {
-                path: 'tmjobtypelist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeList/tmJobTypeList.component').then(m => m.TmJobTypeList)
-              },
-              {
-                path: 'tmjobtypeformview',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobTypeFormView/tmJobTypeFormView.component').then(m => m.TmJobTypeFormView)
-              }
-            ]
-          },
-          {
-            path: 'tmpersonnelclass',
-            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.component').then(m => m.TmPersonnelClassComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'tmpersonnelclassquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'tmpersonnelclassquery',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassQuery/tmPersonnelClassQuery.component').then(m => m.TmPersonnelClassQuery)
-              },
-              {
-                path: 'tmpersonnelclasslist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassList/tmPersonnelClassList.component').then(m => m.TmPersonnelClassList)
-              },
-              {
-                path: 'tmpersonnelclassformview',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClassFormView/tmPersonnelClassFormView.component').then(m => m.TmPersonnelClassFormView)
-              }
-            ]
-          },
-          {
-            path: 'tmpersonneltype',
-            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.component').then(m => m.TmPersonnelType),
-            children: [
-              {
-                path: '',
-                redirectTo: 'tmpersonneltypequery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'tmpersonneltypequery',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeQuery/tmPersonnelTypeQuery.component').then(m => m.TmPersonnelTypeQuery)
-              },
-              {
-                path: 'tmpersonneltypelist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeList/tmPersonnelTypeList.component').then(m => m.TmPersonnelTypeList)
-              },
-              {
-                path: 'tmpersonneltypeformview',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelTypeFormView/tmPersonnelTypeFormView.component').then(m => m.TmPersonnelTypeFormView)
-              }
-            ]
-          },
-          {
-            path: 'tmsetup',
-            loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetup.component').then(m => m.TmSetupComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'tmsetuplist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'tmsetuplist',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupList/tmSetupList.component').then(m => m.TmSetupList)
-              },
-              {
-                path: 'tmsetupcomments',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupComments/tmSetupComments.component').then(m => m.TmSetupComments)
-              },
-              {
-                path: 'tmsetupescalation',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupEscalation/tmSetupEscalation.component').then(m => m.TmSetupEscalation)
-              },
-              {
-                path: 'tmsetupvalidation',
-                loadComponent: () => import('./components/trainingManagement/tmAdministration/tmSetup/tmSetupValidation/tmSetupValidation.component').then(m => m.TmSetupValidation)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import('./components/trainingManagement/trainingManagement.route').then(m => m.TrainingManagementRoutes)
       },
+      {
+        path: 'tmcoursetemplate',
+        loadChildren: () => import('./components/trainingManagement/tmCourseTemplate/tmCourseTemplate.route').then(m => m.TmCourseTemplateRoutes)
+      },
+      {
+        path: 'tmescalation',
+        loadChildren: () => import('./components/codeMaintenance/tmEscalation/tmEscalation.route').then(m => m.TmEscalationRoutes)
+      },
+      // ===== End of Training Management MODULE =====
       {
         path: 'temperaturecontrolledmaterial',
         loadComponent: () => import('./components/temperatureControlledMaterial/temperatureControlledMaterial.component').then(m => m.TemperatureControlledMaterialComponent)
@@ -2196,6 +2112,10 @@ export const routes: Routes = [
             loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
           }
         ]
+      },
+      {
+        path: 'internalcustserialnumrel',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.route').then(m => m.internalCustSerialNumRelRoute)
       },
       {
         path: 'ipinspect',
@@ -2342,7 +2262,7 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processmonthlyresults',
@@ -2365,12 +2285,24 @@ export const routes: Routes = [
         loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
       },
       {
+        path: 'snnotificationtemplate',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.route').then(m => m.snNotificationTemplateRoute)
+      },
+      {
+        path: 'snprocreporttype',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.route').then(m => m.snProcessReportTypeRoute)
+      },
+      {
+        path: 'snparams',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snParams/snParams.route').then(m => m.snParamsRoute)
+      },
+      {
         path: 'sfedashboard',
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
+        path: 'serialnumassignments',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.route').then(m => m.serialNumAssignmentsRoute)
       },
       {
         path: 'shop-floor-execution',
@@ -2557,7 +2489,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2641,36 +2573,15 @@ export const routes: Routes = [
       },
       {
         path: 'testinspect',
-        children: [
-          {
-            path: 'testinspectcreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate',
-            pathMatch: 'full'
-          },
-          {
-            path: 'testinspectnccreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate',
-            pathMatch: 'full'
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/TestInspect/testInspect.route').then(m => m.testInspectRoute)
+      },
+      {
+        path: 'traceelementstatus',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.route').then(m => m.traceElementStatusRoute)
       },
       {
         path: 'traceableelementtransactions',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
-        children: [
-          {
-            path: 'traceableelementtransactionsformview',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component').then(m => m.TraceableElementTransactionsFormView)
-          },
-          {
-            path: 'traceableelementtransactionslist',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component').then(m => m.TraceableElementTransactionsList)
-          },
-          {
-            path: 'traceableelementtransactionsquery',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsQuery/traceableElementTransactionsQuery.component').then(m => m.TraceableElementTransactionsQuery)
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.route').then(m => m.traceableElementTransactionsRoute)
       },
       {
         path: 'workordertraveller',

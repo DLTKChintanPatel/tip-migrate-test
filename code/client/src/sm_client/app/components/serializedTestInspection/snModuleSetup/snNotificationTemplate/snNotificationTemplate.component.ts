@@ -35,4 +35,4 @@ export class SnNotificationTemplate extends BaseComponentController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}

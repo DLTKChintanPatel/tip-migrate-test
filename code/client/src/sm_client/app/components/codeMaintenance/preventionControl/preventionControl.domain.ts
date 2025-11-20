@@ -26,11 +26,6 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
         active: boolean,
         [key: string]: any;
     };
-    userData: {
-        usingChildren: boolean,
-        active: boolean,
-        [key: string]: any;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +38,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'FMEfrmFmePreventionControl1103';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.preventioncontrol", "PREVENTION_CONTROL");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/preventioncontrol", "PREVENTION_CONTROL");
         this.clear();
     }
 
@@ -57,11 +52,6 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
-            preventionControl: null
-        };
-        this.userData = {
             usingChildren: false,
             active: true,
             preventionControl: null

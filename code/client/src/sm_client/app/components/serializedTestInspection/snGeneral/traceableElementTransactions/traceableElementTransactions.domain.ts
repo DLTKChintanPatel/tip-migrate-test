@@ -32,8 +32,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     originalRecord: TraceElemTransactionsQueryResponseObj;
     originalGridData: (TraceElemTransactionsQueryResponseObj) [];
     newRecord: boolean;
-    queryData: any; //Add properties, or create a separate type for queryData
-    userData: any;
+    queryData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -70,7 +69,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         }else{
             this.menuAccessKey = 'SNfrmSnTransHist214';
         }
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceableelementtransactions");
         this.clear();
         this.clearQueryData();
     }
@@ -188,10 +187,10 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
 
     updateTabInfo() {
         if (this.isShopFloorTransaction) {
-            this.tabInfoList = this.getTabInfoForSfe("app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist", 
-                    "app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview");
+            this.tabInfoList = this.getTabInfoForSfe("/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist", 
+                    "/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionsformview");
         } else {
-            this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
+            this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/traceableelementtransactions");
         }
     }
 

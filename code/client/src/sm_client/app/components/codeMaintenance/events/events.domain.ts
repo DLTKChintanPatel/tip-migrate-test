@@ -58,32 +58,32 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         return [
             {
                 "name": "query",
-                "url": "app.codemaintenance.events.eventsquery",
+                "url": "/app/codemaintenance/events/eventsquery",
                 "title": "QUERY"
             },
             {
                 "name": "list",
-                "url": "app.codemaintenance.events.eventslist",
+                "url": "/app/codemaintenance/events/eventslist",
                 "title": "LIST"
             },
             {
                 "name": "formView",
-                "url": "app.codemaintenance.events.eventsformview",
+                "url": "/app/codemaintenance/events/eventsformview",
                 "title": "EVENTS"
             },
             {
                 "name": "partNumberRelation",
-                "url": "app.codemaintenance.events.eventspartnumberrelation",
+                "url": "/app/codemaintenance/events/eventspartnumberrelation",
                 "title": "PART_NUMBER_RELATION"
             },
             {
                 "name": "segmentRelation",
-                "url": "app.codemaintenance.events.eventssegmentrelation",
+                "url": "/app/codemaintenance/events/eventssegmentrelation",
                 "title": "SEGMENT_RELATION"
             },
             {
                 "name": "eventsUiConfig",
-                "url": "app.codemaintenance.events.eventsuiconfig",
+                "url": "/app/codemaintenance/events/eventsuiconfig",
                 "title": "UI_CONFIG"
             }
         ]

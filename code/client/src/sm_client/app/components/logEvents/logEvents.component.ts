@@ -28,16 +28,22 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'log-events',
     templateUrl: './logEvents.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
+    TipAttributeDirectivesModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
-    CommonModule,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
     GridComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    LogEventsViewEventComponent
   ]
 })
 

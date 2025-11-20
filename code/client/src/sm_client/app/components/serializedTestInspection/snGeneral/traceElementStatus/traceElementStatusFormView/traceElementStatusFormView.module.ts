@@ -22,6 +22,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
+// MIGRATION: TraceElementStatusFormView component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -39,9 +42,16 @@ import { CommonModule } from '@angular/common';
         WorkCenterFindFormModule,
         TipDateFieldModule,
         TipAttributeDirectivesModule,
-        GridModule,
-        TraceElementStatusFormView
+        GridModule
+        // MIGRATION: TraceElementStatusFormView is now standalone and loaded via routes
+        // TraceElementStatusFormView removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class TraceElementStatusFormViewModule { }
 

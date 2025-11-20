@@ -25,6 +25,7 @@ import {
     GetEventPartNumberRelListRequestDTO
 } from "src/sm_client/app/common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
+import {TipTrueFalseValueDirective} from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 @Component({
     selector: 'events-part-number-relation',
@@ -32,8 +33,10 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         GridComponent,
-        FormsModule
+        PartNumberFindFormComponent,
+        TipTrueFalseValueDirective
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;

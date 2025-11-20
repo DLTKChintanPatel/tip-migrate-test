@@ -25,8 +25,8 @@ export class SnParamsCommonController extends BaseComponentController {
     }
 
     allowStateChange(goingToState: string): boolean {
-        let notAllowedStateWithoutSave = ["app.snparams.snparamshistlist", "app.snparams.snparamsuiconfig.tcdetail"];
-        return this.domain.saveDataDisable || (goingToState.includes("app.snparams") && !notAllowedStateWithoutSave.includes(goingToState));
+        let notAllowedStateWithoutSave = ["/app/snparams/snparamshistlist", "/app/snparams/snparamsuiconfig/tcdetail"];
+        return this.domain.saveDataDisable || (goingToState.includes("/app/snparams") && !notAllowedStateWithoutSave.includes(goingToState));
     }
 
     dataChanged(): void {

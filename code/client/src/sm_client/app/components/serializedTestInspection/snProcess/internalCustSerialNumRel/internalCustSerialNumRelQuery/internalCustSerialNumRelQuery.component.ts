@@ -20,14 +20,20 @@ import {ContractFindFormComponent} from "src/sm_client/app/components/common/fin
 import {CustomerFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {dateToFrmtDate} from "../../../../../utils/dateUtils";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'internal-cust-serial-num-rel-query',
     templateUrl: './internalCustSerialNumRelQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,
+        TipDateFieldComponent,
+        TipTrimSpaceDirective,
+        CapitalizeDirective,
+        ValidateNumber,
         FormsModule,
         PartNumberFindFormComponent,
         OperationFindFormComponent,
@@ -176,7 +182,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.router.navigate([this.convertStateToRoute('app.internalcustserialnumrel.internalcustserialnumrellist')]);
+                this.navigate(['/app/internalcustserialnumrel/internalcustserialnumrellist'], {});
             }
         });
     }

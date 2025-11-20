@@ -56,7 +56,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', ( ) => {
-            this.router.navigate([this.convertStateToRoute("app.snparams.snparamsvalidation")]);
+            this.navigate(['/app/snparams/snparamsvalidation'], {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( ) => {
@@ -90,8 +90,8 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 	}
 
     loadListData() {
-        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0 
-            || !this.tipSharedService.stateInfoService.getPreviousState().includes('app.snparams')) {
+        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0
+            || !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/snparams')) {
             this.snParamsHistListService.getSnParamsHistList().subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -157,7 +157,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     navigateToValidationPage() {
-        this.router.navigate([this.convertStateToRoute('app.snparams.snparamsvalidation')]);
+        this.navigate(['/app/snparams/snparamsvalidation'], {});
     }
 
     getLatestSnSetupSn() {
@@ -184,7 +184,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && (!transitionInfo.goingToState.includes("snparams") || transitionInfo.goingToState.includes("snparamsuiconfig"))) {
+                    if (this.domain.dataChanged && (!transitionInfo.goingToState.includes("/app/snparams") || transitionInfo.goingToState.includes("/app/snparams/snparamsuiconfig"))) {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;

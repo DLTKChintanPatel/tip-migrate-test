@@ -10,6 +10,8 @@ import { SnParamsService } from '../snParams.service';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { SnParamsDeviceApprService } from './snParamsDeviceAppr.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-device-appr',
@@ -17,7 +19,10 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        SkillLevelFindFormComponent
     ]
 })
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {

@@ -67,6 +67,8 @@ import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/datas
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { ValidateNumber } from "src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive";
+import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 
 @Component({
     selector: 'test-inspect-create',
@@ -76,10 +78,22 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        DxCheckBoxModule,        GridComponent,
+        DxCheckBoxModule,
+        GridComponent,
         FormsModule,
-        TipDownloadFileComponent
-    ],    styleUrls: ['./testInspectCreate.css']
+        TipDownloadFileComponent,
+        ValidateNumber,
+        CapitalizeDirective,
+        WorkOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderOperationStepsFindFormComponent,
+        PartNumberFindFormComponent,
+        WorkCenterFindFormComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        TipInfoDrilldownComponent
+    ],
+    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 
@@ -473,8 +487,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
             this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
-            if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") ||
-                this.tipSharedService.stateInfoService.getPreviousState().includes("app.testinspect.testinspectnccreate")) {
+            if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance") ||
+                this.tipSharedService.stateInfoService.getPreviousState().includes("/app/testinspect/testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.operation = this.domain.operation;
@@ -1415,11 +1429,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         let params = {
-            "fromState": 'app.testinspect.testinspectcreate',
+            "fromState": '/app/testinspect/testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
         // TODO: Fix hlog usage - $log.info('navigateToTCList');
-        this.router.navigate([this.convertStateToRoute('app.traceableconfiguration.tclist')], { queryParams: { "data": params } });
+        this.navigate(['/app/traceableconfiguration/tclist'], { "data": params });
     }
 
     navToTCDetail(): void {
@@ -1606,7 +1620,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.saveCurrentState();
         //this.saveCurrentState();
         // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.router.navigate([this.convertStateToRoute('app.testinspect.testinspectnccreate')], { queryParams: { "data": params } });
+        this.navigate(['/app/testinspect/testinspectnccreate'], { "data": params });
     }
 
     saveCurrentState(): void {
@@ -1695,7 +1709,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         };
 
         setTimeout(() => {
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null, '/app/testinspect/testinspectcreate');
             this.skipRetestValidation = false;
         }, 250);
     }
@@ -3082,7 +3096,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams })
+                        this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams)
                     });
                     return false;
                 } else {

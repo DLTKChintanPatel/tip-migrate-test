@@ -32,7 +32,8 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
     children: []
   }
 ]),
-        ViewDpmResults
+        // MIGRATION: ViewDpmResults is now standalone and loaded via routes
+        // ViewDpmResults removed from imports
     ],
 })
 class ViewDpmResultsModule { }

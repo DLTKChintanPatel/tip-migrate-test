@@ -11,6 +11,9 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
+// MIGRATION: SnParamsHistList is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -21,7 +24,15 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   {
     path: '',
   }
-]),
+])
+        // MIGRATION: SnParamsHistList is now standalone and loaded via routes
+        // SnParamsHistList removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 export class SnparamshistlistModule {}

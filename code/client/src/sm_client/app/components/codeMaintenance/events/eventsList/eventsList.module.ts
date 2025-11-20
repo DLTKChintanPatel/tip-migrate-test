@@ -11,6 +11,9 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
+// MIGRATION: EventsListComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
@@ -19,8 +22,14 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
   {
     path: '',
   }
-]),
+])
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsListModule { }
 
