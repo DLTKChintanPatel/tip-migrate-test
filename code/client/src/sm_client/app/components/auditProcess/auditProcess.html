@@ -6,7 +6,7 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/auditprocess/list']">{{vari[0].AUDIT_MANAGEMENT}}</a>
+            <a [routerLink]="['/app/auditprocess/auditlist']">{{vari[0].AUDIT_MANAGEMENT}}</a>
         </li>
     </ul>
 </div>
@@ -98,7 +98,7 @@
     <ul class="nav nav-tabs" role="tablist">
         <!-- UI Config was moved to Type -->
         <li id="auditList" role="presentation" routerLinkActive="active" style="max-width:7em">
-            <a id="audits" attr.title="{{vari[0].AUDITS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/auditprocess/list']" aria-controls="tab_disposition"
+            <a id="audits" attr.title="{{vari[0].AUDITS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/auditprocess/auditlist']" aria-controls="tab_disposition"
                 role="tab" >
                     {{vari[0].AUDITS}}
                 </a>

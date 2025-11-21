@@ -1317,7 +1317,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 								} else {
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
-									if (this.caRecord.casn && ((this.tipSharedService.stateInfoService.getPreviousState() as any).name != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
+									if (this.caRecord.casn && (this.tipSharedService.stateInfoService.getPreviousState() != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
 										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
 										this.domain.setHeaderInfo(this.caRecord);
 										this.caRecord.siteCodeList = lodash.clone(siteCodeList);
@@ -1387,7 +1387,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 										this.unlockCa(this.domain.getCaRecord().casn);
 									}
-									if (coRecordParams.isCaCreating || (this.tipSharedService.stateInfoService.getPreviousState() as any).name == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "/app/correctiveaction/cadiscrepancy") {
+									if (coRecordParams.isCaCreating || this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "/app/correctiveaction/cadiscrepancy") {
 										this.domain.isCAFromAM = false;
 										if (this.stateParams.isCreateFromOtherMod) {
 											this.handleCreatedCaRecordFromNC(this.caRecord);
