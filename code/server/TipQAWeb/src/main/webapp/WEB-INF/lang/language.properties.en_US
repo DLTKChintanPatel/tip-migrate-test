@@ -12408,3 +12408,19 @@ NC_DRAWING_NUMBER=Nc Drawing Number
 NC_DRAWING_REVISION=Nc Drawing Revision
 NEW_LIFE_LIMIT_EXPIRATION_DATE=New Life Limit Expiration Date
 RECALCULATE_NEW_VALUES_BASED_ON_UPDATED=Do you wish to recalculate new values on the form based on updated values provided?
+# SQL Security - Detailed URL Pattern Validation Messages (TFS 2442543)
+SQL_SECURITY_URL_MISSING_JDBC_PREFIX=Connection URL must start with 'jdbc:' prefix
+SQL_SECURITY_URL_INVALID_PROTOCOL_FORMAT=Connection URL has invalid protocol format. Expected 'jdbc:protocol:details' with no spaces in protocol. Got: %1%
+SQL_SECURITY_URL_DANGEROUS_MYSQL_PARAMETER=Connection URL contains dangerous MySQL parameter 'allowLoadLocalInfile=true' which can enable local file loading attacks
+SQL_SECURITY_URL_DANGEROUS_AUTODESERIALIZATION=Connection URL contains dangerous parameter 'autoDeserialize=true' which can enable deserialization attacks
+SQL_SECURITY_URL_PATH_TRAVERSAL_DETECTED=Connection URL contains path traversal sequences ('../' or '..\') which can enable directory traversal attacks
+SQL_SECURITY_URL_COMMAND_INJECTION_CHARS=Connection URL contains command injection characters (|, `, or $) which can enable command execution attacks
+SQL_SECURITY_URL_SPACE_IN_PROTOCOL_OR_HOST=Connection URL contains spaces in protocol or host portion. Spaces are not allowed before parameters (before ';' or '?') as they can enable injection attacks. Got: %1%
+
+# Enhanced detailed error messages with specific locations and characters
+SQL_SECURITY_URL_SPACE_FOUND_IN_PROTOCOL=Connection URL contains space character in protocol portion at position %1%. Protocol portion '%2%' must not contain spaces. Expected format: jdbc:protocol:details (no spaces in protocol).
+SQL_SECURITY_URL_SPACE_FOUND_IN_HOST=Connection URL contains space character in host portion at position %1%. Host portion '%2%' must not contain spaces. Spaces in host can enable injection attacks.
+SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR=Connection URL contains invalid character '%1%' in protocol portion '%2%'. Protocol must only contain lowercase letters, numbers, and colons (e.g., jdbc:datadirect:ddhybrid).
+SQL_SECURITY_URL_DANGEROUS_CHAR_FOUND=Connection URL contains dangerous character '%1%' at position %2%. This character (%3%) can enable command injection attacks and must not be used in JDBC URLs.
+SQL_SECURITY_URL_PATH_TRAVERSAL_AT=Connection URL contains path traversal sequence '%1%' at position %2%. Path traversal (../ or ..\) can enable directory traversal attacks.
+SQL_SECURITY_URL_DANGEROUS_PARAM_AT=Connection URL contains dangerous parameter '%1%' starting at position %2%. This parameter (%3%) and must be removed for security.
