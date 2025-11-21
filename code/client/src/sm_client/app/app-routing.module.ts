@@ -1005,7 +1005,7 @@ export const routes: Routes = [
       },
       {
         path: 'auditmanagement',
-        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent)
+        loadChildren: () => import('./components/auditAdministration/auditAdministration.route').then(m => m.AuditAdministrationRoutes)
       },
       {
         path: 'changemanagement',

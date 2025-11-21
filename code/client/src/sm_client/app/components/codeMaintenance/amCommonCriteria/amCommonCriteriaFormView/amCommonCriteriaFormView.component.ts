@@ -561,7 +561,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
     }
     getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
-        this.domain.userData.critCode = this.record.critCode;
+        this.domain.queryData.critCode = this.record.critCode;
         return this.getCommonCriteriaList(true).then(critList => {
             if(listNullOrEmpty(critList)) {
                 return null;

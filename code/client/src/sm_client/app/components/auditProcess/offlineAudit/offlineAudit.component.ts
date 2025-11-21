@@ -215,7 +215,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('Received: ', data);
                             if (data.message && data.messageType == 'ERROR') {
-                                this.navigate(['error'], { "data": data.message });
+                                this.navigate(['/error'], { "data": data.message });
                             } else {
                                 if (data.amRecord.revision <= getIdentification.result.amRecord.revision) {
                                     _this.saveCriteriaRows(amsn);

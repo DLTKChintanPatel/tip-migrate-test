@@ -325,7 +325,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -1319,7 +1319,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     // TODO: Fix hlog usage - $log.info('Received getCriteria: ', data);
 
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigate(['error'], {"data": data.message});
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -1917,7 +1917,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigate(['error'], {"data": data.message});
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -2009,7 +2009,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Ident Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigate(['error'], {"data": data.message});
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');

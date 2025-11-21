@@ -59,7 +59,8 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         TipEmailReportComponent,
-        TipPopupComponent
+        TipPopupComponent,
+        TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
@@ -296,7 +297,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigate(['error'], {'data': data.message});
+                    this.navigate(['/error'], {'data': data.message});
                 } else {
                     this.reloadList(data);
                     this.navigate(['/app/auditprocess/auditlist']);
@@ -616,7 +617,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigate(['error'], {"data": data.message});
+                    this.navigate(['/error'], {"data": data.message});
                 } else {
                     let auditList = this.domain.getAuditList();
                     auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
