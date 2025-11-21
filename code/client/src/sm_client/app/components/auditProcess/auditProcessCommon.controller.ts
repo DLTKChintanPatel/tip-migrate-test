@@ -59,7 +59,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
                 // TODO: Fix hlog usage - $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
-                    this.navigate(['error'], { "data": data.message});
+                    this.navigate(['/error'], { "data": data.message});
                 } else {
                     this.domain.setAmPwadmin(data.pwadmin);
                     this.isAmSchedulingDisabled = true;

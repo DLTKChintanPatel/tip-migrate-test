@@ -25,29 +25,3 @@ export const AmSpecificCriteriaRoute: Routes = [
     ]
   }
 ];
-
-export const AmSpecificCriteriaRouteShort: Routes = [
-  {
-    path: '',
-    loadComponent: () => import("./amSpecificCriteria.component").then(m => m.AmSpecificCriteria),
-    children: [
-      {
-        path: "",
-        redirectTo: "query",
-        pathMatch: "full"
-      },
-      {
-        path: "query",
-        loadComponent: () => import("./amSpecificCriteriaQuery/amSpecificCriteriaQuery.component").then(m => m.AmSpecificCriteriaQuery)
-      },
-      {
-        path: "list",
-        loadComponent: () => import("./amSpecificCriteriaList/amSpecificCriteriaList.component").then(m => m.AmSpecificCriteriaList)
-      },
-      {
-        path: "formview",
-        loadComponent: () => import("./amSpecificCriteriaFormView/amSpecificCriteriaFormView.component").then(m => m.AmSpecificCriteriaFormView)
-      }
-    ]
-  }
-];
