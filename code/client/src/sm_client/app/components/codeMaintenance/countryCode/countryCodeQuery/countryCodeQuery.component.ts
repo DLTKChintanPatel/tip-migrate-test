@@ -19,18 +19,22 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html',
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent, 
-        FormsModule, 
-        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CountryCodeFindFormComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ]
 })
 export class CountryCodeQuery extends BaseComponentController {
@@ -54,9 +58,9 @@ export class CountryCodeQuery extends BaseComponentController {
 
     queryData() {
         let params: CountryCodeQueryRequestDTO = {
-            countryCode: this.domain.userData.countryCode,
-            countryName: this.domain.userData.countryName,
-            rstatus: this.domain.userData.rstatus
+            countryCode: this.domain.queryData.countryCode,
+            countryName: this.domain.queryData.countryName,
+            rstatus: this.domain.queryData.active ? 'A' : 'I'
         };
 
         this.countryCodeQueryService.getCountryCodeList(params)

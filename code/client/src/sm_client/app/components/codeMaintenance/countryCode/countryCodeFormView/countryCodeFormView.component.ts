@@ -17,6 +17,8 @@ import { Router } from '@angular/router';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'country-code-form-view',
     templateUrl: './countryCodeFormView.html',
@@ -26,6 +28,8 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
+    TipAttributeDirectivesModule,
+    TipTrimSpaceModule
   ]
 })
 export class CountryCodeFormView extends BaseComponentController {

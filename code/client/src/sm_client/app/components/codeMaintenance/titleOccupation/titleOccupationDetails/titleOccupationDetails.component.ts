@@ -16,13 +16,16 @@ import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/ac
 import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
     selector: 'defect-code-form-view',
     templateUrl: './titleOccupationDetails.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective
     ]
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {

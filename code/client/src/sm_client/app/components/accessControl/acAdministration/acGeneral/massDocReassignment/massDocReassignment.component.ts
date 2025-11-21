@@ -17,7 +17,6 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -28,7 +27,6 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
-    LoginIdFindFormModule,
     FormsModule,
     CommonModule,
     ReassigneeFindFormComponent,
@@ -109,9 +107,9 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
 
     loginIdFindFormGridClickOK(data: FindFormLoginIdDTO[]) {
         if (data && data[0].loginId) {
-            if (this.domain.userData.queryBy == 'AUTHOR') {
+            if (this.domain.queryData.queryBy == 'AUTHOR') {
                 this.domain.newAuthor = data[0].loginId;
-            } else if (this.domain.userData.queryBy == 'SUPERVISOR') {
+            } else if (this.domain.queryData.queryBy == 'SUPERVISOR') {
                 this.domain.newSupervisor = data[0].loginId;
             }
         }

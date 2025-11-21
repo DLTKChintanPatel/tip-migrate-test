@@ -16,18 +16,26 @@ import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'export-license-query',
 	templateUrl: './exportLicenseQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule, 
+    DxCheckBoxModule
   ]
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController {
@@ -60,7 +68,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
             "exportLicense":          queryDataCopy.exportLicense,

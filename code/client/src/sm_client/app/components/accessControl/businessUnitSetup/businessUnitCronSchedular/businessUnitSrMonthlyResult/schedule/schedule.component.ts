@@ -58,7 +58,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_SR_MONTHLY_RESULT_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
-            this.userData = lodash.cloneDeep(this.domain.agentData);
+            this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_SR_MONTHLY_RESULT_CHANGES', () => {
@@ -66,7 +66,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_SR_MONTHLY_RESULT_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
-            this.userData = lodash.cloneDeep(this.domain.agentData);
+            this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
     }
@@ -83,7 +83,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
 
@@ -189,18 +189,18 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
     }
 
     saveScheduleData(): void {
-        let agentOptionsString = this.userData.agentOptionsString;
+        let agentOptionsString = this.queryData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsJson[AGENT_OPTION_KEY].ScheduleInterval = this.convertScheduleTimeToString();
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
-            "agentServer":    this.userData.agentServer
+            "agentServer":    this.queryData.agentServer
         };
         this.scheduleService.saveAgentsInfo(params)
             .subscribe(data => {
@@ -210,7 +210,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
             });
@@ -263,7 +263,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
 
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.userData.agentStatusPk,
+            "agentStatusPk": this.queryData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.scheduleService.getAgentInfo(params)
@@ -273,7 +273,7 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
                 } else {
                     this.domain.agentData = data.agentInfoList ? data.agentInfoList[0] : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }

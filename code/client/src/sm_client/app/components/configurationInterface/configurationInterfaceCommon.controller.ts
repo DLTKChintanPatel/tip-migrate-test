@@ -117,16 +117,16 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
             this.domain.disableAgent = (lodash.get(this.domain.currentSelectedAgent, "enableAgent") == 'F') ? true : false;
             let nameToUrl = {
-                "agentLog":          'app.configurationinterface.agentlog',
-                "schedule":          'app.configurationinterface.schedule',
-                "options":           'app.configurationinterface.options',
-                "maintainence":      'app.configurationinterface.maintainence',
-                "overwriteSettings": 'app.configurationinterface.overwritesettings',
-                "hostMapping":       'app.configurationinterface.hostmapping',
+                "agentLog":          '/app/configurationinterface/agentlog',
+                "schedule":          '/app/configurationinterface/schedule',
+                "options":           '/app/configurationinterface/options',
+                "maintainence":      '/app/configurationinterface/maintainence',
+                "overwriteSettings": '/app/configurationinterface/overwritesettings',
+                "hostMapping":       '/app/configurationinterface/hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.router.navigate([this.convertStateToRoute(url)], { queryParams: {
-                'listData':  this.domain.originalGridDataFromInterface }});
+            this.navigate([url], {
+                'listData':  this.domain.originalGridDataFromInterface });
 
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
@@ -135,11 +135,11 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
-            if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/configurationinterface/hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.router.navigate(['/app/configurationinterface/agentlog']);
+                this.navigate(['/app/configurationinterface/agentlog']);
             } else {
-                this.router.navigate(['/app/access-control/business-unit-setup/businessunitinterface/businessunitgeneralinterface']);
+                this.navigate(['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']);
             }
         }
     }
@@ -147,7 +147,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.router.navigate(['/app/configurationinterface/hostmapping']);
+            this.navigate(['/app/configurationinterface/hostmapping']);
         }
     }
 

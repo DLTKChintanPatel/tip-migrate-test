@@ -13,6 +13,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'motd-query',
@@ -22,7 +23,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        TipDateFieldModule
+        TipDateFieldModule,
+        TipTrimSpaceModule
     ],    
 })
 
@@ -49,7 +51,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     }
 
     clearQuery() {
-        this.domain.userData = {
+        this.domain.queryData = {
             "motdTitle":       null,
             "expireDateFrom":  null,
             "expireDateTo":    null,
@@ -117,11 +119,11 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     convertBooleanQueryDataToString(params, booleanFields, booleanExtFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] =  isNullOrUndefined(this.domain.userData[dataField]) ? null : (this.domain.userData[dataField] ? 'T' : 'F');
+            params[dataField] =  isNullOrUndefined(this.domain.queryData[dataField]) ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
         });
 
         booleanExtFields.forEach(dataField => {
-            params[dataField] =  isNullOrUndefined(this.domain.userData[dataField]) ? null : (this.domain.userData[dataField] ? 'T' : 'F');
+            params[dataField] =  isNullOrUndefined(this.domain.queryData[dataField]) ? null : (this.domain.queryData[dataField] ? 'T' : 'F');
         });
     }
 
@@ -181,12 +183,12 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     dateChanged(dateField) {
         let checkDate = null;
-        if (this.domain.userData && this.domain.userData[dateField]) {
-            checkDate = new Date(this.domain.userData[dateField]);
+        if (this.domain.queryData && this.domain.queryData[dateField]) {
+            checkDate = new Date(this.domain.queryData[dateField]);
         }
         if (checkDate && checkDate.getFullYear() > 1903) {
             if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
-                this.domain.userData[dateField] = null;
+                this.domain.queryData[dateField] = null;
                 let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }

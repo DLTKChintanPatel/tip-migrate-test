@@ -7,6 +7,7 @@ import { TSRLetterDistributionOptions } from "src/sm_client/app/common/dataservi
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -26,8 +27,10 @@ const NAN_VALUE = NaN;
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class ScheduleComponent extends BusinessUnitLetterDistributionCommonController implements  OnInit, OnDestroy {
 
@@ -59,7 +62,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_LETTER_DISTRIBUTION_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRLetterDistOptions.Data']);
-            this.userData = lodash.cloneDeep(this.domain.agentData);
+            this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_LETTER_DISTRIBUTION_CHANGES', () => {
@@ -67,7 +70,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_LETTER_DISTRIBUTION_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRLetterDistOptions.Data']);
-            this.userData = lodash.cloneDeep(this.domain.agentData);
+            this.queryData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
     }
@@ -84,7 +87,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
 
@@ -195,12 +198,12 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         agentOptionsJson[AGENT_OPTION_KEY].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
-            "agentServer":    this.userData.agentServer
+            "agentServer":    this.queryData.agentServer
         };
         this.scheduleService.saveAgentsInfo(params)
             .subscribe(data => {
@@ -210,7 +213,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRLetterDistOptions.Data']);
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
             });
@@ -262,7 +265,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
 
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.userData.agentStatusPk,
+            "agentStatusPk": this.queryData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.scheduleService.getAgentInfo(params)
@@ -272,7 +275,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
                 } else {
                     this.domain.agentData = data.agentInfoList ? data.agentInfoList[0] : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRLetterDistOptions.Data']);
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }

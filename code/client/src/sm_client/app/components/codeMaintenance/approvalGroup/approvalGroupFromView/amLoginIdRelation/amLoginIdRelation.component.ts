@@ -29,6 +29,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Router } from '@angular/router';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DevExtremeModule, DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'am-login-id-relation',
@@ -37,7 +38,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DevExtremeModule,
+        DxTextBoxModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class AmLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,

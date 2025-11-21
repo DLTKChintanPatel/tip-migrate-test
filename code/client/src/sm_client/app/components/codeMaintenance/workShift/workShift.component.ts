@@ -41,7 +41,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
         this.vari = this.angularDataService.returnLanguage();
         console.log("WorkShift:", this);
 
-		if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.workshift")) {
+		if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/workshift")) {
             this.domain.clear();
         }
         // this.showTest = false;
@@ -176,7 +176,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 
     createNewWorkShift() {
         this.domain.newRecord = true;
-		this.router.navigate([this.convertStateToRoute('app.codemaintenance.workshift.workshiftformview')]);
+		this.navigate(['/app/codemaintenance/workshift/workshiftformview']);
         this.domain.dispatchEvent('CREATE_WORK_SHIFT_RECORD');
     }
 

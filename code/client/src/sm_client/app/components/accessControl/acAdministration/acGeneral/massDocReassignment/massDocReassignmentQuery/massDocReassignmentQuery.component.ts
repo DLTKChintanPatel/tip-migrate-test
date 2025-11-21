@@ -91,15 +91,15 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
 
     initializeVariables() {
-        this.domain.userData.selectionLabel = this.vari[0].CLEAR;
-        this.domain.userData.queryBy = "ASSIGNED";
-        this.domain.userData.seqNumber = null;
-        this.domain.userData.assignedTo = "";
-        this.domain.userData.author = "";
-        this.domain.userData.supervisor = "";
-        this.domain.userData.moduleList = lodash.clone(this.moduleListForAssignedTo);
-        this.domain.userData.moduleListLocal = lodash.clone(this.moduleListForAssignedTo);
-        this.domain.userData.usingChildren = false;
+        this.domain.queryData.selectionLabel = this.vari[0].CLEAR;
+        this.domain.queryData.queryBy = "ASSIGNED";
+        this.domain.queryData.seqNumber = null;
+        this.domain.queryData.assignedTo = "";
+        this.domain.queryData.author = "";
+        this.domain.queryData.supervisor = "";
+        this.domain.queryData.moduleList = lodash.clone(this.moduleListForAssignedTo);
+        this.domain.queryData.moduleListLocal = lodash.clone(this.moduleListForAssignedTo);
+        this.domain.queryData.usingChildren = false;
     }
 
     ngOnInit(): void {
@@ -115,16 +115,16 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
 
     queryData(){
-        if (this.domain.userData.moduleList && this.domain.userData.moduleList.length > 0) {
+        if (this.domain.queryData.moduleList && this.domain.queryData.moduleList.length > 0) {
             let params : MassDocReassignQueryRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                seqNumber:    this.domain.userData.seqNumber,
-                assignedTo:   this.domain.userData.assignedTo,
-                author:       this.domain.userData.author,
-                supervisor:   this.domain.userData.supervisor,
-                moduleList:   this.domain.userData.moduleList.map(element => element.value),
-                queryLbu:     this.domain.userData.usingChildren,
-                queryBy:      this.domain.userData.queryBy
+                seqNumber:    this.domain.queryData.seqNumber,
+                assignedTo:   this.domain.queryData.assignedTo,
+                author:       this.domain.queryData.author,
+                supervisor:   this.domain.queryData.supervisor,
+                moduleList:   this.domain.queryData.moduleList.map(element => element.value),
+                queryLbu:     this.domain.queryData.usingChildren,
+                queryBy:      this.domain.queryData.queryBy
             };
             this.massDocReassignmentQueryService.getMassDocReassignmentQueryList(params).subscribe(data =>{
                 if (data?.message) {
@@ -146,14 +146,14 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
 
     openAssignedToFindForm() {
-        if (this.domain.userData.queryBy == 'ASSIGNED') {
+        if (this.domain.queryData.queryBy == 'ASSIGNED') {
             this.reassigneeFindForm.showPersonApprovalFindForm();
         }
     }
     
     approvalGroupFindFormGridClickOK(data) {
         if (data) {
-            this.domain.userData.assignedTo = data;
+            this.domain.queryData.assignedTo = data;
         }
     }
 
@@ -163,37 +163,37 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
 
     loginIdFindFormGridClickOK(data: FindFormLoginIdDTO[]) {
         if (data && data[0].loginId) {
-            if (this.domain.userData.queryBy == 'AUTHOR') {
-                this.domain.userData.author = data[0].loginId;
-            } else if (this.domain.userData.queryBy == 'SUPERVISOR') {
-                this.domain.userData.supervisor = data[0].loginId;
+            if (this.domain.queryData.queryBy == 'AUTHOR') {
+                this.domain.queryData.author = data[0].loginId;
+            } else if (this.domain.queryData.queryBy == 'SUPERVISOR') {
+                this.domain.queryData.supervisor = data[0].loginId;
             }
         }
     }
 
     queryByChanged() {
-        if (this.domain.userData.queryBy == "ASSIGNED") {
-            this.domain.userData.moduleListLocal = lodash.clone(this.moduleListForAssignedTo);
-            this.domain.userData.moduleList = lodash.clone(this.moduleListForAssignedTo);
+        if (this.domain.queryData.queryBy == "ASSIGNED") {
+            this.domain.queryData.moduleListLocal = lodash.clone(this.moduleListForAssignedTo);
+            this.domain.queryData.moduleList = lodash.clone(this.moduleListForAssignedTo);
             this.domain.newAuthor = "";
-        } else if(this.domain.userData.queryBy == 'AUTHOR') {
-            this.domain.userData.moduleListLocal = lodash.clone(this.moduleListForAuthor);
-            this.domain.userData.moduleList = lodash.clone(this.moduleListForAuthor);
+        } else if(this.domain.queryData.queryBy == 'AUTHOR') {
+            this.domain.queryData.moduleListLocal = lodash.clone(this.moduleListForAuthor);
+            this.domain.queryData.moduleList = lodash.clone(this.moduleListForAuthor);
             this.domain.newAssignedTo = "";
         } else {
-            this.domain.userData.moduleListLocal = lodash.clone(this.moduleListForSupervisor);
-            this.domain.userData.moduleList = lodash.clone(this.moduleListForSupervisor);
+            this.domain.queryData.moduleListLocal = lodash.clone(this.moduleListForSupervisor);
+            this.domain.queryData.moduleList = lodash.clone(this.moduleListForSupervisor);
             this.domain.newSupervisor = "";
         }
     }
 
     selectionButtonClick() {
-        if (this.domain.userData.selectionLabel == this.vari[0].CLEAR) {
-            this.domain.userData.selectionLabel = this.vari[0].ALL_OPEN;
-            this.domain.userData.moduleList = [];
+        if (this.domain.queryData.selectionLabel == this.vari[0].CLEAR) {
+            this.domain.queryData.selectionLabel = this.vari[0].ALL_OPEN;
+            this.domain.queryData.moduleList = [];
         } else {
-            this.domain.userData.selectionLabel = this.vari[0].CLEAR;
-            this.domain.userData.moduleList = lodash.clone(this.domain.userData.moduleListLocal);
+            this.domain.queryData.selectionLabel = this.vari[0].CLEAR;
+            this.domain.queryData.moduleList = lodash.clone(this.domain.queryData.moduleListLocal);
         }
     }
 

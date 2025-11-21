@@ -18,6 +18,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./apprReject/apprReject.route').then(m => m.ApprRejectRoute)
         },
         {
+            path: 'approvalgroup',
+            loadChildren: () => import('./approvalGroup/approvalGroup.route').then(m => m.ApprovalGroupRoute)
+        },
+        {
             path: 'assetfamily',
             loadComponent: () => import('./assetFamily/assetFamily.component').then(m => m.AssetFamily),
             children: [
@@ -351,27 +355,8 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
         },
         {
-            path: 'recordlock',
-            loadComponent: () => import('./recordlock/recordLock.component').then(m => m.RecordLock),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'recordlockquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'recordlockquery',
-                    loadComponent: () => import('./recordlock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
-                },
-                {
-                    path: 'recordlocklist',
-                    loadComponent: () => import('./recordlock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
-                },
-                {
-                    path: 'recordlockformview',
-                    loadComponent: () => import('./recordlock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
-                }
-            ]
+            path: "recordlock",
+            loadChildren: () => import("./recordLock/recordLock.route").then(m => m.RecordLockRoute)
         },
         {
             path: 'repairorder',
@@ -576,26 +561,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'department',
-            loadComponent: () => import('./department/department.component').then(m => m.Department),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'departmentquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'departmentquery',
-                    loadComponent: () => import('./department/departmentQuery/departmentQuery.component').then(m => m.DepartmentQuery)
-                },
-                {
-                    path: 'departmentlist',
-                    loadComponent: () => import('./department/departmentList/departmentList.component').then(m => m.DepartmentList)
-                },
-                {
-                    path: 'departmentformview',
-                    loadComponent: () => import('./department/departmentFormView/departmentFormView.component').then(m => m.DepartmentFormView)
-                }
-            ]
+            loadChildren: () => import('./department/department.route').then(m => m.departmentRoute)
         },
         {
             path: 'exportclassification',
@@ -622,84 +588,15 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'exportlicense',
-            loadComponent: () => import('./exportLicense/exportLicense.component').then(m => m.ExportLicense),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'exportlicensequery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'exportlicensequery',
-                    loadComponent: () => import('./exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
-                },
-                {
-                    path: 'exportlicenselist',
-                    loadComponent: () => import('./exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
-                },
-                {
-                    path: 'exportlicenseformview',
-                    loadComponent: () => import('./exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
-                },
-                {
-                    path: 'exportlicensepartnumberrel',
-                    loadComponent: () => import('./exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
-                },
-                {
-                    path: 'exportlicenseloginidrel',
-                    loadComponent: () => import('./exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
-                },
-                {
-                    path: 'exportlicensecountrycoderel',
-                    loadComponent: () => import('./exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
-                }
-            ]
+            loadChildren: () => import('./exportLicense/exportLicense.route').then(m => m.ExportLicenseRoute)
         },
         {
             path: 'subscriptionidentifier',
-            loadComponent: () => import('./subscriptionIdentifier/subscriptionIdentifier.component').then(m => m.SubscriptionIdentifier),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'subscriptionidentifierquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'subscriptionidentifierquery',
-                    loadComponent: () => import('./subscriptionIdentifier/subscriptionIdentifierQuery/subscriptionIdentifierQuery.component').then(m => m.SubscriptionIdentifierQuery)
-                },
-                {
-                    path: 'subscriptionidentifierlist',
-                    loadComponent: () => import('./subscriptionIdentifier/subscriptionIdentifierList/subscriptionIdentifierList.component').then(m => m.SubscriptionIdentifierList)
-                },
-                {
-                    path: 'subscriptionidentifierformview',
-                    loadComponent: () => import('./subscriptionIdentifier/subscriptionIdentifierFormView/subscriptionIdentifierFormView.component').then(m => m.SubscriptionIdentifierFormView)
-                }
-            ]
+            loadChildren: () => import('./subscriptionIdentifier/subscriptionIdentifier.route').then(m => m.SubscriptionIdentifierRoute)
         },
         {
             path: 'titleoccupation',
-            loadComponent: () => import('./titleOccupation/titleOccupation.component').then(m => m.TitleOccupation),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'titleoccupationquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'titleoccupationquery',
-                    loadComponent: () => import('./titleOccupation/titleOccupationQuery/titleOccupationQuery.component').then(m => m.TitleOccupationQuery)
-                },
-                {
-                    path: 'titleoccupationlist',
-                    loadComponent: () => import('./titleOccupation/titleOccupationList/titleOccupationList.component').then(m => m.TitleOccupationList)
-                },
-                {
-                    path: 'titleoccupationdetails',
-                    loadComponent: () => import('./titleOccupation/titleOccupationDetails/titleOccupationDetails.component').then(m => m.TitleOccupationDetails)
-                }
-            ]
+            loadChildren: () => import('./titleOccupation/titleOccupation.route').then(m => m.titleOccupationRoute)
         },
         {
             path: 'workordertype',
@@ -715,26 +612,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'workshift',
-            loadComponent: () => import('./workShift/workShift.component').then(m => m.WorkShift),
-            children: [
-                {
-                    path: '',
-                    redirectTo: 'workshiftquery',
-                    pathMatch: 'full'
-                },
-                {
-                    path: 'workshiftquery',
-                    loadComponent: () => import('./workShift/workShiftQuery/workShiftQuery.component').then(m => m.WorkShiftQuery)
-                },
-                {
-                    path: 'workshiftlist',
-                    loadComponent: () => import('./workShift/workShiftList/workShiftList.component').then(m => m.WorkShiftList)
-                },
-                {
-                    path: 'workshiftformview',
-                    loadComponent: () => import('./workShift/workShiftFormView/workShiftFormView.component').then(m => m.WorkShiftFormView)
-                }
-            ]
+            loadChildren: () => import('./workShift/workShift.route').then(m => m.WorkShiftRoute)
         },
         // CH Administration Code Maintenance modules
         {

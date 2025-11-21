@@ -12,6 +12,8 @@ import {ExportClassificationQueryService} from "./exportClassificationQuery.serv
 import {AcExportClassificationRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'export-classification-query',
@@ -20,7 +22,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        TipTrimSpaceModule
     ]
 })
 
@@ -55,7 +59,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.userData = {
+        this.domain.queryData = {
             exportClassification: "",
             exportClassificationDesc: ""
         };
@@ -66,8 +70,8 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : AcExportClassificationRequestDTO = {
-            "exportClassification":     this.domain.userData.exportClassification,
-            "exportClassificationDesc": this.domain.userData.exportClassificationDesc,
+            "exportClassification":     this.domain.queryData.exportClassification,
+            "exportClassificationDesc": this.domain.queryData.exportClassificationDesc,
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
             "includeChild":             this.domain.includeChild
