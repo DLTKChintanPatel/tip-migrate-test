@@ -337,10 +337,11 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 return;
             }
             let SubtierSupplierDeleteDTO: SubtierSupplierDeleteDTO = {
-                "supplierNumber":   this.domain.currentSupplierNumber,
-                "businessUnit":     this.userData.businessUnit,
-                "siteCode":         this.currentSiteCode,
-                "delSubtierNumber": rdata[0].supplierNumber
+                "supplierNumber":      this.domain.currentSupplierNumber,
+                "businessUnit":        this.userData.businessUnit,
+                "siteCode":            this.currentSiteCode,
+                "delSubtierNumber":    rdata[0].supplierNumber,
+                "delSubtierSiteCode":  rdata[0].siteCode
             };
             this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {
                 $log.info('Received: ', data);
