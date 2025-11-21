@@ -171,15 +171,34 @@ public class LicenseService {
         String viewOnlySecurityGroup = getViewOnlySecurityGroupValue();
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
-        if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) && Boolean.FALSE.equals(isOverageCountExceeded) &&
-             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup))) {
-                licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
-                return licenseResponseDTO;
+        if (shouldSyncAudit(moduleId, sessionId, client, isOverageCountExceeded)) {
+            // Currently syncAudit always returns true and we do not prevent login/logout if syncing fails.
+            licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout, sessionId, viewOnlySecurityGroup);
         }
        
         return licenseResponseDTO;
-    }    
+    }
+
+    /**
+     * Determines whether audit synchronization should be performed for the current session.
+     *
+     * Audit synchronization is skipped when:
+     * - The module is an interface agent (e.g., IDeltek, IOracle, ISAP, etc.)
+     * - The overage count has been exceeded (feature currently disabled as of TFS-2445695)
+     * - The client or session ID is null (e.g., system-initiated calls from AC > Global Product Parameters import/export)
+     *
+     * @param moduleId The module identifier making the request
+     * @param sessionId The current session identifier
+     * @param client The client machine identifier
+     * @param isOverageCountExceeded Flag indicating if license overage has been exceeded (currently always FALSE per TFS-2445695)
+     * @return true if audit should be synchronized, false otherwise
+     */
+    private boolean shouldSyncAudit(String moduleId, String sessionId, String client, Boolean isOverageCountExceeded)
+    {
+        return (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId))
+                && Boolean.FALSE.equals(isOverageCountExceeded)
+                && (!StringHelper.isNullorEmpty(client) && !StringHelper.isNullorEmpty(sessionId));
+    }
 
     public LicenseResponseDTO removeAudit(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath, String sessionId) throws Exception {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();

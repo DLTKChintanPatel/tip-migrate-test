@@ -7054,7 +7054,7 @@ export class AngularDataService {
     }
 
     getPopupListData(params: GDllFormsRequestDTO) {
-        return this.doPut<GDllFormsResponseDTO>('nc/getPopupListData', params);
+        return this.doPut<GDllFormsResponseDTO>(`nc/getPopupListData`, params);
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
@@ -10909,6 +10909,10 @@ export class AngularDataService {
 
     getIpInspectionDetails(qryParms: IPInspectDetailRequestDTO) {
         return this.doPut<IPInspectionResponseDTO>('ip/inspectDetail', qryParms);
+    }
+
+    loadIpAttachments(qryParms: IPInspectionResponseDTO) {
+        return this.doPut<IPInspectionResponseDTO>('ip/loadAttachments', qryParms, true);
     }
 
     getIPInstructionsTextList(qryParms: IPInstructionsListRequestDTO) {

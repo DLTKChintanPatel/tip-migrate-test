@@ -54,6 +54,7 @@ import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGrou
 import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 import { populateCustomerName } from "../../utils/customerUtils";
+import { IPInspectionResponseDTO } from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -980,6 +981,7 @@ export class IpInspectCommonController extends BaseComponentController {
             let params: IPInspectDetailRequestDTO = {
                 "lockRecord": this.canEditIP(),
                 "businessUnit": this.userData.businessUnit,
+                "restrictAttachmentLoading": true
             };
             if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
                 params.ipRecordPk = this.domain.ipSelectRow.ipRecordPk;
@@ -995,6 +997,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
+
+                    // Load attachments asynchronously in background (non-blocking)
+                    this.loadAttachmentsInBackground();
+
                     if (params.ipRecordPk == null) {
                         this.domain.ipSelectRow = lodash.cloneDeep(this.domain.inspectDetails.ipRec);
                     }
@@ -1039,6 +1045,38 @@ export class IpInspectCommonController extends BaseComponentController {
 
     getIPInspectDTO (params: IPInspectDetailRequestDTO) {
         return firstValueFrom(this.ipInspectService.getIpInspectionDetails( params )).then( data => data );
+    }
+
+    loadAttachmentsInBackground() {
+        // Load attachments in background
+        if (this.domain.inspectDetails.specificCriteriaDTOList &&
+            this.domain.inspectDetails.specificCriteriaDTOList.length > 0) {
+
+            this.loadAttachmentsAsync(this.domain.inspectDetails).then(response => {
+                if (response && response.specificCriteriaDTOList) {
+                    // Build a map of attachments by composite key
+                    const attachmentMap = new Map();
+                    response.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        attachmentMap.set(key, c.attachment);
+                    });
+
+                    // Update attachments in inspectDetails by looping through original list
+                    this.domain.inspectDetails.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        if (attachmentMap.has(key)) {
+                            c.attachment = attachmentMap.get(key);
+                        }
+                    });
+                }
+            }).catch(error => {
+                console.error('Error loading attachments:', error);
+            });
+        }
+    }
+
+    loadAttachmentsAsync (inspectDetails: IPInspectionResponseDTO) {
+        return firstValueFrom(this.ipInspectService.loadIpAttachments( inspectDetails )).then( data => data );
     }
 
     cleanup ( eventType?, transitionInfo? ) {
@@ -3329,6 +3367,8 @@ export class IpInspectCommonController extends BaseComponentController {
         if (rowData && rowData.length > 0) {
             if (rowData[0].appliesToIp == 'T') {
                 this.newRec.operationCode = rowData[0].operationCode;
+                this.newRec.stepOrder = null;
+                this.newRec.stepOrderSub = null;
                 this.autoFillProcessCodes();
                 this.populateStepSubStep();
             } else {
@@ -3551,6 +3591,8 @@ export class IpInspectCommonController extends BaseComponentController {
             this.previousOpCode = this.newRec.operationCode;
         }
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
+            this.newRec.stepOrder = null;
+            this.newRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit

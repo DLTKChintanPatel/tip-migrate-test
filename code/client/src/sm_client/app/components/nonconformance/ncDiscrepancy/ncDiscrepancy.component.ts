@@ -3927,6 +3927,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     selectedLetterSerialList.push(this.ncSerialMasterListBasedOnLetterForAssign[0].sn)
                 }
                 this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedDefectCode);
+            } else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_4) {
+                additionalParams.modalWidth = "1600px";
             }
             this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, this.isPopupRequired(), this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }

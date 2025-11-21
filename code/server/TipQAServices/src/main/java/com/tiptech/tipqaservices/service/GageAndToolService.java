@@ -3025,6 +3025,13 @@ public class GageAndToolService {
                     gtMasterUsage.setOperation(request.getOperationCode());
                     gtMasterUsage.setStepOrder(request.getStepOrder());
                     gtMasterUsage.setStepOrderSub(request.getStepOrderSub());
+                    // Populate matching fields from Work Order
+                    gtMasterUsage.setPartNumber(gWorkOrder.getPartNumber());
+                    gtMasterUsage.setProject(gWorkOrder.getProject());
+                    gtMasterUsage.setFactoryCode(gWorkOrder.getFactoryCode());
+                    gtMasterUsage.setContract(gWorkOrder.getContract());
+                    gtMasterUsage.setWorkCenter(gWorkOrderOperationSteps.getWorkCenter());
+                    gtMasterUsage.setDeptNumber(gWorkOrderOperationSteps.getDeptCode());
 
                     //Updateing GT_MASTER
                     oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);
