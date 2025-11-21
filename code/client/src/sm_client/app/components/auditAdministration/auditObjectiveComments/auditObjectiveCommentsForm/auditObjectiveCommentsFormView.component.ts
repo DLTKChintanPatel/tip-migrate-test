@@ -17,10 +17,11 @@ import * as lodash from 'lodash';
 import { AmObjectiveCommentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'audit-objective-comments-form-view',
@@ -28,9 +29,10 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
     FormsModule,
     CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
     TipDateFieldComponent,
     DxHtmlEditorModule
   ]

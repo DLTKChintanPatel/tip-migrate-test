@@ -22,7 +22,6 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     originalGridData: (GProcessCode) [];
     newRecord: boolean;
     queryData: { usingChildren: boolean; processCode: string; description: string;};
-    userData: { usingChildren: boolean; processCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,11 +49,6 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            processCode: "",
-            description: ""
-        };
-        this.userData = {
             usingChildren: false,
             processCode: "",
             description: ""
@@ -167,28 +161,23 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
             processCode: "",
             description: ""
         };
-        this.userData = {
-            usingChildren : false,
-            processCode: "",
-            description: ""
-        };
     }
 
     getDefaultTabInfoList( formViewTitle?: string) {
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.amprocesstocommonrelation.amprocessquery",
+                "url":      "/app/amprocesstocommonrelation/amprocessquery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.amprocesstocommonrelation.amprocesscodelist",
+                "url":      "/app/amprocesstocommonrelation/amprocesscodelist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.amprocesstocommonrelation.amprocesstocommoncrit",
+                "url":      "/app/amprocesstocommonrelation/amprocesstocommoncrit",
                 "title":    formViewTitle
             }
         ]

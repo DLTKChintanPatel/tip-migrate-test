@@ -27,23 +27,23 @@ import { AmCommonCriteriaService } from '../amCommonCriteria.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'am-common-criteria-form-view',
     templateUrl: './amCommonCriteriaFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
     DxHtmlEditorModule,
+    TipTrimSpaceModule,
     TipAttributeDirectivesModule
   ]
 })
@@ -561,7 +561,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
     }
     getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
-        this.domain.userData.critCode = this.record.critCode;
+        this.domain.queryData.critCode = this.record.critCode;
         return this.getCommonCriteriaList(true).then(critList => {
             if(listNullOrEmpty(critList)) {
                 return null;

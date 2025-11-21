@@ -26,11 +26,6 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
         active: boolean;
         [key: string]: any;
     };
-    userData: {
-        usingChildren: boolean,
-        active: boolean;
-        [key: string]: any;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +38,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmObjectiveComments398';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.auditobjectivecomments", "AUDIT_OBJECTIVE_COMMENTS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/auditobjectivecomments", "AUDIT_OBJECTIVE_COMMENTS");
         this.clear();
     }
 
@@ -57,10 +52,6 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -168,10 +159,6 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

@@ -74,7 +74,7 @@ export class AmTypeCommonController extends BaseComponentController {
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.navigationService.getCurrentState().name.includes('app.amtype.amtypeuiconfig')) {
+        if (!this.tipSharedService.navigationService.getCurrentState().name.includes('/app/amtype/amtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }

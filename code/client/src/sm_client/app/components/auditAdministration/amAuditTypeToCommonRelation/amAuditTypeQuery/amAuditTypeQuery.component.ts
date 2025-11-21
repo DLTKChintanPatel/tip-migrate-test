@@ -3,7 +3,6 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AmAuditTypeQueryService } from './amAuditTypeQuery.service';
@@ -16,12 +15,14 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import * as lodash from 'lodash';
 import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
 import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'am-audit-type-query',
 	templateUrl: './amAuditTypeQuery.html',
     standalone: true,
     imports: [
         FormsModule,
+        TipTrimSpaceModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
@@ -57,10 +58,10 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
 
     queryAuditTypeList() {
         let params: ViewableAuditTypeListRequestDTO = {
-            "typeDesc":      this.domain.userData.description,
-            "auditTypeCode": lodash.toUpper(this.domain.userData.auditTypeCode),
+            "typeDesc":      this.domain.queryData.description,
+            "auditTypeCode": lodash.toUpper(this.domain.queryData.auditTypeCode),
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "queryLbu":      this.domain.queryData.usingChildren
         };
         this.amAuditTypeQueryService.getAuditTypeViewList(params)
             .subscribe(data => {

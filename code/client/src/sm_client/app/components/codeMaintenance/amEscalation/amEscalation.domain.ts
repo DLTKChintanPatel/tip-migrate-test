@@ -23,7 +23,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     originalGridData: (AmEscalationDTO) [];
     newRecord: boolean;
     queryData: QueryType;
-    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,13 +35,13 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmEscalation389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amescalation", "FORM");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/amescalation", "FORM");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
@@ -67,7 +66,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
 
     clear () {
         this.queryData = {};
-        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -173,7 +171,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {};
-        this.userData = {};
     }
 
 }
