@@ -4,7 +4,7 @@ export interface StgRouting extends StgMasterBase {
     routeCode?: string;
     operationCode?: string;
     workOrder?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string; 
     routeDesc?: string;
     supersedePrev?: string;
     stepOrder?: number;

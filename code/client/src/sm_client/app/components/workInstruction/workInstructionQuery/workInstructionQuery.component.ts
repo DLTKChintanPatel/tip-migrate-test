@@ -268,8 +268,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "description":          this.domain.queryData.description,
             "routingNumber":        this.domain.queryData.routingNumber,
             "routingReleased":      this.domain.queryData.routingReleased === true ? 'T' : this.domain.queryData.routingReleased === false ? 'F' : null,
-            "routeRev":             this.domain.queryData.routeRev,
-            "mrpRevision":          this.domain.queryData.mrpRevision,
+            "auditTrailRevision":   this.domain.queryData.auditTrailRevision,
+            "routingRevision":      this.domain.queryData.routingRevision,
             "alternate":            this.domain.queryData.alternate,
             "hostOrganization":     this.domain.queryData.hostOrganization,
             "orgRouteCode":         this.domain.queryData.orgRouteCode,
@@ -390,10 +390,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.mdPartStandardCost = undefined;
         this.domain.dataObject.mdActualCost = undefined;
         this.domain.dataObject.mdTotalIncurCost = undefined;
-        this.domain.dataObject.mdRoutingTemplateUsed = "";
+        this.domain.dataObject.mdTemplateRouteCodeUsed = "";
         this.domain.dataObject.mdRoutingTemplateRev = undefined;
         this.domain.dataObject.mdRoutingNum = undefined;
-        this.domain.dataObject.mdMRPRev = "";
+        this.domain.dataObject.mdRoutingRev = "";  // TFS-2506384: Renamed from mdMRPRev
         this.domain.dataObject.mdWOTemplateUsed = "";
         this.domain.dataObject.mdWOTemplateRev = undefined;
         this.domain.dataObject.mdRoutingType = "";
@@ -488,13 +488,13 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "partStdCost":             this.domain.dataObject.mdPartStandardCost ? this.domain.dataObject.mdPartStandardCost : null,
             "actualCost":              this.domain.dataObject.mdActualCost ? this.domain.dataObject.mdActualCost : null,
             "totalIncurredCost":       this.domain.dataObject.mdTotalIncurCost ? this.domain.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed":   this.domain.dataObject.mdRoutingTemplateUsed ? this.domain.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteCodeUsed":   this.domain.dataObject.mdTemplateRouteCodeUsed ? this.domain.dataObject.mdTemplateRouteCodeUsed : null,
             "templateRouteRevUsed":    this.domain.dataObject.mdRoutingTemplateRev ? this.domain.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.domain.dataObject.mdRoutingNum ? this.domain.dataObject.mdRoutingNum : null,
-            "mrpRouteRev":             this.domain.dataObject.mdMRPRev ? this.domain.dataObject.mdMRPRev : null,
+            "routingRevision":         this.domain.dataObject.mdRoutingRev ? this.domain.dataObject.mdRoutingRev : null,  // TFS-2506384: Renamed from mdMRPRev
             "routeReleased":           this.domain.dataObject.routingReleased == true ? 'T' : (this.domain.dataObject.routingReleased == false ? 'F' : this.domain.dataObject.routingReleased),
             "routingFromHost":         this.domain.dataObject.fromHost == true ? 'T' : (this.domain.dataObject.fromHost == false ? 'F' : this.domain.dataObject.fromHost),
-            "woRoutingTemplate":       this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
+            "workOrderTemplateUsed":   this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,  // TFS-2506375: Renamed from woRoutingTemplate
             "woRoutingTemplateRev":    this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType":               this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
             "changeEventParent":       this.isNullOrUndefined(this.domain.queryData.changeEventParent) ? null : (this.domain.queryData.changeEventParent ? "T" : "F"),
@@ -582,7 +582,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
-        this.domain.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+        this.domain.dataObject.mdTemplateRouteCodeUsed = routeCodeSelectedRow.routeCode;
     }
 
     drilldownPlanner() {

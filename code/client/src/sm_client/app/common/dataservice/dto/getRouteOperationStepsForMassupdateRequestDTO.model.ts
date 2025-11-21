@@ -2,12 +2,12 @@ import { BaseRequestDTO } from "./baseRequestDTO.model";
 
 export interface GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDTO {
     routeCode?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     routeNumber?: number;
     routingSequenceId?: number;
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     alternate?: string;
     launchExternalTypeList?: string[];
 }

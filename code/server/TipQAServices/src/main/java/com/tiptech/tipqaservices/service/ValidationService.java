@@ -634,9 +634,12 @@ public class ValidationService {
         if(commonValidate(routeCode, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GRouteCode aRecord = gRouteCodeDAO.getRouteCode(routeCode, businessUnits, 0L,
-                routeNumber != null ? routeNumber : 0L, 0L, 0L, null, null, "A");
-            resultPair.isSuccessful = (aRecord != null && routeCode.equals(aRecord.getRouteCode()));
+            List<GRouteCode> aRecords = gRouteCodeDAO.getRouteCodeList(routeCode, null, routeNumber, businessUnits);
+            resultPair.isSuccessful = (aRecords != null && !aRecords.isEmpty() &&
+                aRecords.stream().anyMatch(record ->
+                    routeCode.equals(record.getRouteCode()) &&
+                    routeNumber.equals(record.getRouteNumber()) &&
+                    "A".equals(record.getRStatus())));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "route code/route number combination", routeCode);
             }

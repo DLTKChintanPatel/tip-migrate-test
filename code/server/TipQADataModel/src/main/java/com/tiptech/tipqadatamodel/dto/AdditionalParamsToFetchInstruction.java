@@ -17,7 +17,7 @@ public class AdditionalParamsToFetchInstruction {
     private boolean naRouteCodeAllowed;
     private boolean nullRouteCodeAllowed;
     private Long routeNumber;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String alternate;
 
     public AdditionalParamsToFetchInstruction() {
@@ -35,8 +35,9 @@ public class AdditionalParamsToFetchInstruction {
         routeCode = req.getRouteCode();
         routeNumber = req.getRouteNumber();
     }
-    public void setAlternateAndMrpRouteRev(SFEInstructionDataRequestDTO req) {
-        mrpRouteRev = req.getMrpRouteRev();
+      // TFS-2506375: Renamed from setAlternateAndMrpRouteRev
+    public void setAlternateAndRoutingRevision(SFEInstructionDataRequestDTO req) {
+        routingRevision = req.getRoutingRevision();
         alternate = req.getAlternate();
     }
 
@@ -160,12 +161,13 @@ public class AdditionalParamsToFetchInstruction {
         this.routeNumber = routeNumber;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

@@ -150,8 +150,8 @@ export class RepairOrderWorkOrdersService {
         },
         {
             "alignment": 'center',
-            "dataField": 'templateRouterCodeUsed',
-            "caption":   lang['ROUTE_TEMPLATE_USED']
+            "dataField": 'templateRouteCodeUsed',  // TFS-2506384: Fixed typo from templateRouterCodeUsed to templateRouteCodeUsed
+            "caption":   lang['TEMPLATE_ROUTE_CODE_USED']  // TFS-2506375: Updated caption key to match standard across modules
         },
         {
             "alignment": 'center',
@@ -165,14 +165,15 @@ export class RepairOrderWorkOrdersService {
         },
         {
             "alignment": 'center',
-            "dataField": 'woRoutingTemplate',
+            "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
             "caption":   lang['WO_TEMPLATE_USED']
         },
-        {
-            "alignment": 'center',
-            "dataField": 'woRoutingTemplateRev',
-            "caption":   lang['WO_TEMPLATE_REV']
-        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from repair order work orders grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment": 'center',
+        //     "dataField": 'woRoutingTemplateRev',
+        //     "caption":   lang['WO_TEMPLATE_REV']
+        // },
         {
             "alignment": 'center',
             "dataField": 'routeRev',
@@ -195,8 +196,8 @@ export class RepairOrderWorkOrdersService {
         },
         {
             "alignment": 'center',
-            "dataField": 'mrpRouteRev',
-            "caption":   lang['MRP_REVISION']
+            "dataField": 'routingRevision',
+            "caption":   lang['ROUTING_REVISION']
         },
       ];
       return columns;

@@ -13,7 +13,7 @@
                         <div class="panel panel-default panel-border" id="panel1{{i}}">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]] ? vari[0][auditTrailGridHeaders[i]] : auditTrailGridHeaders[i]}}</a>
+                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{auditTrailGridHeaderStrings[i] || vari[0][auditTrailGridHeaders[i]] || auditTrailGridHeaders[i]}}</a>
                                 </h4>
                             </div>
                             <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
@@ -35,14 +35,17 @@
                                             ></dx-html-editor>
                                         </div>
                                     </div>
-                                    <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
+                                    <div [ngClass]="auditTrailModule === 'RI' && i === 0 ? 'col-md-6' : 'col-md-12'" *ngFor="let memo of auditTrailMemoAttach[i]">
                                         <div class="slimAttachmentBar">
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <label>{{vari[0][memo.caption]}}</label>
-                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText" 
-                                                        class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
-                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText"
+                                                        class="form-control"
+                                                        [style.height]="auditTrailModule === 'RI' && i === 0 && memo.caption === 'REVERSAl_CLOSURE_EDIT_COMMENT' ? '108px' : '83px'"
+                                                        style="overflow: auto;" contenteditable="false"></div>
+                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"
+                                                        [hidden]="auditTrailModule === 'RI' && i === 0 && memo.caption === 'REVERSAl_CLOSURE_EDIT_COMMENT'"></tip-attachment-bar>
                                                 </div>
                                             </div>
                                         </div>

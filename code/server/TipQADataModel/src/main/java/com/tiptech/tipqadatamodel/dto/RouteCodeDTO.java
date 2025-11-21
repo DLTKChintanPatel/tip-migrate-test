@@ -15,7 +15,7 @@ public class RouteCodeDTO extends BaseDTO{
     private long GRouteCodePk;
     private String routeCode;
     private String routeDesc;
-    private long routeRev;
+    private long auditTrailRevision;
     private String RStatus;
     private String whoModified;
    @JsonSerialize(using=JsonDateDetailedSerializer.class)
@@ -28,7 +28,7 @@ public class RouteCodeDTO extends BaseDTO{
     private Long lineNumber;
     private String origRouteCode;
     private String workOrder;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String supersedePrev;
     private String hostMrpType;
     private String hostOrganization;
@@ -57,7 +57,7 @@ public class RouteCodeDTO extends BaseDTO{
         this.routeCode = (String)queryResult[0];
         this.routeDesc = (String)queryResult[1];
         if(queryResult[2] != null){
-            this.routeRev = ((BigDecimal)queryResult[2]).longValue();
+            this.auditTrailRevision = ((BigDecimal)queryResult[2]).longValue();
         }
         this.RStatus = queryResult[3] != null? queryResult[3].toString(): null;
         this.whoModified = (String)queryResult[4];
@@ -73,7 +73,7 @@ public class RouteCodeDTO extends BaseDTO{
         }
         this.origRouteCode = (String)queryResult[11];
         this.workOrder = (String)queryResult[12];
-        this.mrpRouteRev = (String)queryResult[13];
+        this.routingRevision = (String)queryResult[13];
         this.supersedePrev = (String)queryResult[14];
         this.hostMrpType = (String)queryResult[15];
         this.hostOrganization = (String)queryResult[16];
@@ -123,12 +123,12 @@ public class RouteCodeDTO extends BaseDTO{
         this.routeDesc = routeDesc;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getRStatus() {
@@ -211,12 +211,12 @@ public class RouteCodeDTO extends BaseDTO{
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getSupersedePrev() {

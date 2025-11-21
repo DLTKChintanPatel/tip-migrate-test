@@ -293,7 +293,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         if (Objects.isNull(routeCode)) {
             return null;
         } else {
-            return (Long) routeCode.getRouteRev();
+            return (Long) routeCode.getAuditTrailRevision();
         }
     }
 
