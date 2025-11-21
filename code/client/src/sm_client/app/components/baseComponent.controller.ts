@@ -481,7 +481,7 @@ class BaseComponentController {
         if(!isSamlUser) {
             this.springlogout();
         }
-        
+
     }
 
     samlUserLogout() {
@@ -1126,6 +1126,17 @@ class BaseComponentController {
         // Prevent re-entry if already processing logout
         if (BaseComponentController.isProcessingLogout) {
             $log.info("Already processing logout - ignoring duplicate call");
+            return;
+        }
+
+        // DM-specific fix: If we're in a DM state and this is NOT a DM component (e.g., app.component),
+        // let the DM component handle the logout exclusively
+        const currentState = this.uiRouter?.stateService?.current?.name || '';
+        const isDmState = currentState.includes('dmprocess') || currentState.includes('dm.');
+        const isDmComponent = this.constructor.name.toLowerCase().includes('dm');
+
+        if (isDmState && !isDmComponent) {
+            $log.info("In DM state but not DM component - deferring to DM component for logout handling");
             return;
         }
 
