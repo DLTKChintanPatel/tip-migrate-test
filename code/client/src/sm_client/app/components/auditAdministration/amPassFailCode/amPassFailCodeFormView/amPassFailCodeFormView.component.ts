@@ -14,6 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'am-pass-fail-code-form-view',
     templateUrl: './amPassFailCodeFormView.html',
@@ -21,7 +23,9 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule
+    CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule
   ]
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {

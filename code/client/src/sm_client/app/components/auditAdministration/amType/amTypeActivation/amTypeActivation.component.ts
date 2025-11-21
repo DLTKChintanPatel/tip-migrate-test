@@ -12,7 +12,8 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-activation',
@@ -20,7 +21,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent
     ]
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {

@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeValidationService } from './amTypeValidation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-validation',
@@ -16,7 +17,8 @@ import { AmTypeValidationService } from './amTypeValidation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class AmTypeValidationComponent extends AmTypeCommonController implements OnInit, OnDestroy {

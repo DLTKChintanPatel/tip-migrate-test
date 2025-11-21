@@ -15,6 +15,7 @@ import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-comments',
@@ -22,6 +23,7 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
     standalone: true,
     imports: [
         CommonModule,
+        TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
@@ -169,7 +171,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     let goingToStateParams = transitionInfo.goingToStateParams;
                     TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                        this.navigate([goingToState], {goingToStateParams});
                     });
                     doLogout = false;
                 } else {

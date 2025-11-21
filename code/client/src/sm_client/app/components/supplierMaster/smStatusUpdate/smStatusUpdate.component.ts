@@ -312,10 +312,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     handleStaeParams(): void {
         let promise: Promise<void>;
-        if (this.navigationService.getCurrentParams()?.data?.params?.amsn) {
+        const stateParams = this.navigationService.getCurrentParams();
+        if (stateParams?.amsn) {
             // get main record
-            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.navigationService.getCurrentParams().data.params.supplier ] };
-            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.navigationService.getCurrentParams().data.params.siteCode ] };
+            let supCond: any = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ stateParams.supplier ] };
+            let siteCond: any = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ stateParams.siteCode ] };
             let crit: any = null;
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                 crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
@@ -325,9 +326,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             let params: QueryRequestDTO = {};
             params.queryType = "SM";
             params.conditions = JSON.stringify(crit);
-            this.userCanEdit = this.userCanEdit && !this.navigationService.getCurrentParams().data.params.readOnly;
-            this.domain.fromSn = this.navigationService.getCurrentParams().data.params.amsn;
-            this.domain.doneReturn = this.navigationService.getCurrentParams().data.params.returnDest;
+            this.userCanEdit = this.userCanEdit && !stateParams.readOnly;
+            this.domain.fromSn = stateParams.amsn;
+            this.domain.doneReturn = stateParams.returnDest;
             
             if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
                 this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));

@@ -22,6 +22,9 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 @Component({
 	selector: 'am-specific-criteria-query',
 	templateUrl: './amSpecificCriteriaQuery.html',
@@ -29,6 +32,9 @@ import { CommonModule } from '@angular/common';
     imports: [
     FormsModule,
     CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
     PartNumberFindFormComponent,
@@ -79,31 +85,31 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.supplierNumber) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplierNumber);
+        if (this.domain.queryData.supplierNumber) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplierNumber);
         }
-        if ( this.domain.userData.siteCode ) {
-            this.angularDataService.addMRUEntry( "siteCodeMRU", this.domain.userData.siteCode );
+        if ( this.domain.queryData.siteCode ) {
+            this.angularDataService.addMRUEntry( "siteCodeMRU", this.domain.queryData.siteCode );
         }
-        if ( this.domain.userData.processCode ) {
-            this.angularDataService.addMRUEntry( "processCodeMRU", this.domain.userData.processCode );
+        if ( this.domain.queryData.processCode ) {
+            this.angularDataService.addMRUEntry( "processCodeMRU", this.domain.queryData.processCode );
         }
 
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "critCode":     this.domain.userData.critCode,
-            "partNumber":   this.domain.userData.partNumber,
-            "supplier":     this.domain.userData.supplierNumber,
-            "siteCode":     this.domain.userData.siteCode,
-            "location":     this.domain.userData.locationCode,
-            "auditType":    this.domain.userData.auditType,
-            "orderBy":      this.domain.userData.orderBy,
-            "rStatus":      this.domain.userData.active ? 'A' : 'I',
-            "queryLbu":     this.domain.userData.usingChildren,
-            "processCode":  this.domain.userData.processCode,
+            "critCode":     this.domain.queryData.critCode,
+            "partNumber":   this.domain.queryData.partNumber,
+            "supplier":     this.domain.queryData.supplierNumber,
+            "siteCode":     this.domain.queryData.siteCode,
+            "location":     this.domain.queryData.locationCode,
+            "auditType":    this.domain.queryData.auditType,
+            "orderBy":      this.domain.queryData.orderBy,
+            "rStatus":      this.domain.queryData.active ? 'A' : 'I',
+            "queryLbu":     this.domain.queryData.usingChildren,
+            "processCode":  this.domain.queryData.processCode,
         };
         this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
             .subscribe( data => {
@@ -125,20 +131,20 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
 
     updatedSupplier() {
-        this.domain.userData.siteCode = "";
+        this.domain.queryData.siteCode = "";
         this.validateSupplierAndGetSiteCodes();
     }
 
     validateSupplierAndGetSiteCodes() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.userData.supplierNumber
+            "supplier":     this.domain.queryData.supplierNumber
         };
         this.amSpecificCriteriaQueryService.getSupplierName(params)
             .subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.siteCodeList && this.siteCodeList.length == 1) {
-                    this.domain.userData.siteCode = this.siteCodeList[0];
+                    this.domain.queryData.siteCode = this.siteCodeList[0];
                 }
             });
     }
@@ -148,7 +154,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
      
     auditTypeFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.userData.auditType = rows[0].auditTypeCode;
+        this.domain.queryData.auditType = rows[0].auditTypeCode;
     }
 
     openLocationFindForm() {
@@ -156,7 +162,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
      
     locationFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.userData.locationCode = rows[0].locateCode;
+        this.domain.queryData.locationCode = rows[0].locateCode;
     }
 
     openSupplierFindForm() {
@@ -164,7 +170,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
      
     supplierFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.userData.supplierNumber = rows[0].supplierNumber;
+        this.domain.queryData.supplierNumber = rows[0].supplierNumber;
         this.updatedSupplier();
     }
 
@@ -173,7 +179,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
      
     partNumberFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        this.domain.userData.partNumber = rows[0].partNumber;
+        this.domain.queryData.partNumber = rows[0].partNumber;
     }
 
     openProcessFindForm() {
@@ -183,6 +189,6 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
      
     processFindFormGridClickOK(rows: ProcessFindFormEvent) {
-        this.domain.userData.processCode = rows[0].processCode;
+        this.domain.queryData.processCode = rows[0].processCode;
     }
 }

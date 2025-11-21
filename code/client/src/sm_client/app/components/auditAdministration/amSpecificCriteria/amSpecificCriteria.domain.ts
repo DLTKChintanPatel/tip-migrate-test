@@ -23,7 +23,6 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
     originalGridData: (AmCriteria) [];
     newRecord: boolean;
     queryData: AmSpecificCriteriaQueryData;
-    userData: AmSpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +42,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmCriteria389';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.amspecificcriteria", "SPECIFIC_CRITERIA");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/amspecificcriteria", "SPECIFIC_CRITERIA");
         this.clear();
     }
 
@@ -57,9 +56,6 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     clear () {
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -183,9 +179,6 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     clearQueryData(){
         this.queryData = {
-            active: true
-        };
-        this.userData = {
             active: true
         };
     }
