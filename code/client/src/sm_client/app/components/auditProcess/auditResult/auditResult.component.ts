@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxNumberBoxModule } from 'devextreme-angular';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -114,7 +113,6 @@ type CriteriaMemoType = {
         DxNumberBoxModule,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         StandardTextFindFormComponent,
         CommonCriteriaFindFormComponent,
         ReassigneeFindFormComponent,
@@ -327,7 +325,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            this.navigate([this.stateName]).then(() => window.location.reload());
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -925,7 +923,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "returnDest": "/app/auditprocess/auditresult",
             "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.navigate(['/app/suppliermaster/smstatusupdate'], {"data": { "params": params }});
+        this.navigate(['/app/suppliermaster/smstatusupdate'], params);
      }
 
     passFailWarnNo() {
@@ -2584,7 +2582,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     "caParams":               data,
                                     "amIdentificationParams": this.params
                                 };
-                                this.navigate(['/app/correctiveaction/caidentification'], { stateParams });
+                                this.navigate(['/app/correctiveaction/caidentification'], stateParams);
                             }
                         });
                     }

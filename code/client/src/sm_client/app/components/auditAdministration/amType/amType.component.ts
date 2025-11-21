@@ -24,7 +24,6 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent
     ]
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {

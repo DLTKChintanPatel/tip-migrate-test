@@ -2,7 +2,6 @@ import { Router, RouterModule } from '@angular/router';import * as lodash from '
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "./auditProcessCommon.controller";
 import { AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
@@ -60,7 +59,6 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipDownloadFileComponent,
         TipEmailReportComponent,
-        TipAttachmentBarComponent,
         TipPopupComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
@@ -465,7 +463,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.navigate(['/app/auditprocess.auditidentification'], newAuditParams );
+        this.navigate(['/app/auditprocess/auditidentification'], newAuditParams );
     }
 
     //unlockAudit
