@@ -544,7 +544,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         await this.loadAuxillaryData();
         this.domain.previewCriteria = false;
-        this.domain.initiationCriteria = false;
         
         // Reset the pending initialization flag after criteria is successfully loaded
         // This ensures we keep track of initialization state only until criteria is displayed
@@ -1164,7 +1163,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
             if ((currentRow != this.domain.selectedCriteriaIndex || this.firstLoad) && currentRow != -1) {
                 this.checkSkill(selectedRowsData[0]);
-                this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
+                // TFS-2500796: Use selectedRowsData[0] directly instead of searching in array
+                this.domain.selectedCriteria = selectedRowsData[0];
                 this.domain.selectedCriteriaIndex = currentRow;
                 this.loadInspectionData();
             }
@@ -1189,7 +1189,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                 this.handlingSelection = false;
                                 if (isSaved) {
                                     let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
-                                    this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
+                                    // TFS-2500796: Use selectedRowsData[0] directly instead of searching in array
+                                    this.domain.selectedCriteria = selectedRowsData[0];
                                     this.domain.selectedCriteriaIndex = currentRow;
                                     this.changeSelectedRow();
                                     this.checkSkill(selectedRowsData[0]);
@@ -1204,12 +1205,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         this.handlingSelection = false;
                     });
                 } else {
+                    // TFS-2500796: Assign selected row data directly
                     this.domain.selectedCriteria = selectedRowsData[0];
                     this.validateSingleRow(this.domain.selectedCriteria).then(data => {
                         $log.info("data: ", data);
                         if (data == true) {
                             let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
-                            this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
+                            // TFS-2500796: DO NOT overwrite selectedCriteria - it's already correctly assigned from selectedRowsData[0]
+                            // this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                             if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
                                 this.domain.selectedCriteriaIndex = currentRow;
                                 this.loadInspectionData();

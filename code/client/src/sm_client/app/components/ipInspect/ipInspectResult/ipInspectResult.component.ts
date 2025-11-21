@@ -2871,6 +2871,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     ncTypeSelectClickOk () {
+        hideModal(this.ncTypeSelectModal.nativeElement)
         if ( this.traceableRecord ) {
             this.onclickCreateNC();
         } else {

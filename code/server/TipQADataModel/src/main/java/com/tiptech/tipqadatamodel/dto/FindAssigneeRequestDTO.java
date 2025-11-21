@@ -38,6 +38,7 @@ public class FindAssigneeRequestDTO {
     private String supplier;
     private String siteCode;
     private boolean includeInternalContact;
+    private boolean includeInactive;
     private Map<String, Set<String>> supplierSiteCodeMap;
     private boolean activateSupplierBySiteCode;
 
@@ -235,6 +236,14 @@ public class FindAssigneeRequestDTO {
 
     public void setIncludeInternalContact(boolean includeInternalContact) {
         this.includeInternalContact = includeInternalContact;
+    }
+
+    public boolean getIncludeInactive() {
+        return includeInactive;
+    }
+
+    public void setIncludeInactive(boolean includeInactive) {
+        this.includeInactive = includeInactive;
     }
 
     public Map<String, Set<String>> getSupplierSiteCodeMap() {

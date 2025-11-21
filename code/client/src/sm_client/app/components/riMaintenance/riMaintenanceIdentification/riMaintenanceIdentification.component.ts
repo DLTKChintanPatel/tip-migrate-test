@@ -3388,8 +3388,19 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     getPoData() {
         let shouldDisplayValidation = [ "V", "N", "L" ].includes(this.domain.riSetup.poNumberValidate);
-        if (this.domain.modifiedRiIdentRec?.riRecord?.poNumber && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
-            && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0)) {
+
+        // Check if any PO fields have data entered
+        let hasPoNumber = this.domain.modifiedRiIdentRec?.riRecord?.poNumber &&
+                         !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber);
+        let hasLineNumber = this.domain.modifiedRiIdentRec?.riRecord?.lineNumber;
+        let hasReleaseNum = this.domain.modifiedRiIdentRec?.riRecord?.releaseNum ||
+                           this.domain.modifiedRiIdentRec?.riRecord?.releaseNum === 0;
+
+        // Check if user has started entering any PO data
+        let hasAnyPoData = hasPoNumber || hasLineNumber || hasReleaseNum;
+
+        if (hasPoNumber && hasLineNumber && hasReleaseNum) {
+            // All three PO fields are filled - proceed with validation
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
@@ -3425,8 +3436,6 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                         this.poValidationSuccess(data, false);
                     }
                 });
-        } else {
-           this.poValidationFailure();
         }
     }
 

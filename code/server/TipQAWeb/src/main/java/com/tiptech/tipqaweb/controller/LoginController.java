@@ -302,8 +302,8 @@ public class LoginController {
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice()) {
-                    record NotificationPayload(String sessionId, String action) {}
-                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), "signout");
+                    record NotificationPayload(String sessionId, String loginId, String action) {}
+                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), response.getLoginId(), "signout");
                     pushNotificationService.publish("signout", payload);
                 }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
@@ -441,18 +441,22 @@ public class LoginController {
             System.out.println("userParams: " + userParams);
             Map<String, String> userParamsResp = new HashMap<>();
             if(!isNullorEmpty(userParams)) {
+                String[] userParamTokens;
                 if(userParams.startsWith("?")) {
                     //Handle url parameters for record link via saml
                     userParamsResp.put("urlParams", userParams);
+                    userParamTokens = userParams.split("&");
+
                 } else {
                     //IP creation using SAML login
-                    String[] userParamTokens = userParams.split("\\?");
-                    for (String token : userParamTokens) {
-                        if(token.contains("=")) {
-                            String[] keyValue = token.split("=");
-                            if (keyValue.length > 1) {
-                                userParamsResp.put(keyValue[0], keyValue[1]);
-                            }
+                    userParamTokens = userParams.split("\\?");
+                }
+
+                for (String token : userParamTokens) {
+                    if(token.contains("=")) {
+                        String[] keyValue = token.split("=");
+                        if (keyValue.length > 1) {
+                            userParamsResp.put(keyValue[0], keyValue[1]);
                         }
                     }
                 }

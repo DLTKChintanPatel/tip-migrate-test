@@ -69,6 +69,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     containerQtyActionType: string = 'decrease';
     mechanicalLifeActionType: string = 'decrease';
     handlingLifeActionType: string = 'decrease';
+    
+
+    // Update amount properties for toggle functionality
+    mechanicalLifeUpdateAmount: number = 0;
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
     @ViewChild("inventoryMasterMemoContainer") inventoryMasterMemoContainerComponent: DxHtmlEditorComponent;
@@ -385,10 +389,82 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     selectMechanicalAction(action: string) {
         this.mechanicalLifeActionType = action;
+        // Trigger calculation when toggle state changes
+        this.calculateNewAccumulatedTimeFromUpdate();
     }
 
     selectHandlingAction(action: string) {
         this.handlingLifeActionType = action;
+    }
+
+    /**
+     * Handles changes to mechanical life update amount field
+     * Triggers recalculation of New Accumulated Time based on toggle state
+     */
+    onMechanicalLifeUpdateChange(): void {
+        this.calculateNewAccumulatedTimeFromUpdate();
+    }
+
+    /**
+     * Handles changes to New Life Limit Expiration Date field
+     * Updates the mass update grid data with the new value
+     */
+    onNewLifeLimitExpDateChange(): void {
+        this.updateGridDataWithNewLifeLimitExpDate();
+    }
+
+    /**
+     * Updates the mass update grid data with the current newLifeLimitExpDate value
+     */
+    private updateGridDataWithNewLifeLimitExpDate(): void {
+        // Update the selected rows in curretnlySelectedInventoryMasterRows
+        if (this.domain.curretnlySelectedInventoryMasterRows && this.domain.curretnlySelectedInventoryMasterRows.length > 0) {
+            this.domain.curretnlySelectedInventoryMasterRows.forEach((selectedRow) => {
+                selectedRow.newLifeLimitExpDate = this.newLifeLimitExpDate;
+            });
+        }
+
+        // Clear newLifeLimitExpDate from ALL grid rows first, then update only selected ones
+        if (this.domain.inventoryMasterListGridData && this.domain.curretnlySelectedInventoryMasterRows) {
+            // Clear all rows first
+            this.domain.inventoryMasterListGridData.forEach(row => {
+                row.newLifeLimitExpDate = null;
+            });
+
+            // Update only the currently selected rows
+            this.domain.curretnlySelectedInventoryMasterRows.forEach((selectedRow) => {
+                const gridRowIndex = this.domain.inventoryMasterListGridData.findIndex(gridRow =>
+                    gridRow.inventoryItemNumber === selectedRow.inventoryItemNumber &&
+                    gridRow.tcmInventoryPk === selectedRow.tcmInventoryPk
+                );
+
+                if (gridRowIndex !== -1) {
+                    this.domain.inventoryMasterListGridData[gridRowIndex].newLifeLimitExpDate = this.newLifeLimitExpDate;
+                }
+            });
+        }
+    }
+
+    /**
+     * Calculates New Accumulated Time based on update amount and toggle state
+     * Formula: New Accumulated Time = (New Mechanical Life Minutes - Remaining Mechanical Life Minutes Update)
+     */
+    private calculateNewAccumulatedTimeFromUpdate(): void {
+        if (this.mechanicalLifeUpdateValue > 0 && this.mechanicalLifeUpdateAmount > 0) {
+            if (this.mechanicalLifeActionType === 'decrease') {
+                // Decrease: New Remaining = Current Remaining - Update Amount
+                const newRemaining = Math.max(0, this.newRemainingMechanicalLifeMinutes - this.mechanicalLifeUpdateAmount);
+                // New Accumulated Time = New Mechanical Life Minutes - New Remaining
+                this.newAccumulatedTime = this.mechanicalLifeUpdateValue - newRemaining;
+                this.newRemainingMechanicalLifeMinutes = newRemaining;
+            } else if (this.mechanicalLifeActionType === 'increase') {
+                // Increase: New Remaining = Current Remaining + Update Amount
+                const newRemaining = this.newRemainingMechanicalLifeMinutes + this.mechanicalLifeUpdateAmount;
+                // New Accumulated Time = New Mechanical Life Minutes - New Remaining
+                this.newAccumulatedTime = Math.max(0, this.mechanicalLifeUpdateValue - newRemaining);
+                this.newRemainingMechanicalLifeMinutes = newRemaining;
+            }
+        }
     }
 
     openChangeStatusPrompt() {
@@ -1376,8 +1452,31 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.selection = {
-            "mode": 'multiple'
+        gridConfig.onSelectionChanged = (e) => {
+            // Clear newLifeLimitExpDate from ALL rows when selection changes
+            if (this.domain.inventoryMasterListGridData) {
+                this.domain.inventoryMasterListGridData.forEach((row) => {
+                    if (row.newLifeLimitExpDate) {
+                        row.newLifeLimitExpDate = null;
+                    }
+                });
+            }
+
+            // Update the domain selection data with current grid selection
+            this.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
+
+            // Apply current form field value to newly selected rows if form has value
+            if (this.newLifeLimitExpDate && e.selectedRowsData.length > 0) {
+                e.selectedRowsData.forEach((row) => {
+                    const gridRowIndex = this.domain.inventoryMasterListGridData.findIndex(gridRow =>
+                        gridRow.inventoryItemNumber === row.inventoryItemNumber &&
+                        gridRow.tcmInventoryPk === row.tcmInventoryPk
+                    );
+                    if (gridRowIndex !== -1) {
+                        this.domain.inventoryMasterListGridData[gridRowIndex].newLifeLimitExpDate = this.newLifeLimitExpDate;
+                    }
+                });
+            }
         };
         gridConfig.height = 300;
         return gridConfig;
@@ -1406,6 +1505,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         switch (fieldName) {
             case 'mechanicalLifeUpdateValue':
                 this.recalculateRemainingMechanicalLife();
+                // Also trigger the update-based calculation if amount is set
+                this.calculateNewAccumulatedTimeFromUpdate();
                 break;
             case 'handlingLifeUpdateValue':
                 this.recalculateHandlingLifeFields();
@@ -1415,7 +1516,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 break;
             case 'newRemainingHandlingLifeMinutes':
                 if (this.newRemainingHandlingLifeMinutes >= 0) {
-                    this.newStagingLifeMinutes = Math.max(0, this.newRemainingHandlingLifeMinutes - 60);
+                    // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+                    this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
                 }
                 break;
         }
@@ -1449,8 +1551,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             // New Remaining = New Handling Life - Current Accumulated Time
             this.newRemainingHandlingLifeMinutes = Math.max(0, this.handlingLifeUpdateValue - currentAccumulatedTime);
 
-            // New Staging Life = New Remaining Handling Life - 60 minutes (minimum 0)
-            this.newStagingLifeMinutes = Math.max(0, this.newRemainingHandlingLifeMinutes - 60);
+            // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+            this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - this.handlingLifeUpdateValue);
         } else {
             this.newRemainingHandlingLifeMinutes = 0;
             this.newStagingLifeMinutes = 0;
@@ -1461,7 +1563,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      * Recalculates accumulated time based on mechanical life values
      */
     private recalculateAccumulatedTime(): void {
-        const mechanicalLife = this.domain.currentSelectedIM?.mechanicalLifeMinutes || this.mechanicalLifeUpdateValue || 0;
+        const mechanicalLife = this.domain.currentSelectedIM?.roomLifeMinutes || this.mechanicalLifeUpdateValue || 0;
         if (mechanicalLife > this.newRemainingMechanicalLifeMinutes) {
             this.newAccumulatedTime = mechanicalLife - this.newRemainingMechanicalLifeMinutes;
         } else {
@@ -1479,7 +1581,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
         // Set modal properties for header launch (JMW requirement: Default to Requalification, read-only)
         this.modalMode = 'requalification';
-        this.isModalReadOnly = true; // Form fields are read-only when launched from header
+        this.isModalReadOnly = false; // Form fields are read-only when launched from header
         this.launchedFromHeader = true;
 
         // Populate with current data
@@ -1549,7 +1651,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             const currentIM = this.domain.currentSelectedIM;
 
             // Populate basic fields
-            this.mechanicalLifeUpdateValue = currentIM.mechanicalLifeMinutes || 0;
+            this.mechanicalLifeUpdateValue = currentIM.roomLifeMinutes || 0;
             this.handlingLifeUpdateValue = currentIM.handlingLifeMinutes || 0;
             this.newRemainingMechanicalLifeMinutes = currentIM.remaininingRoomMinutes || 0;
             this.newRemainingHandlingLifeMinutes = currentIM.remainingHandlingLifeMinutes || 0;
@@ -1568,7 +1670,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshValues(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1630,7 +1732,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
      */
     public refreshDateOfInvManRecShi(): void {
         this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('SOFT_UM_0001'),
+            this.getVariMessage('SHELF_LIFE_RECALCULATION_WARNING'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO
         ).then(response => {
             if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1697,7 +1799,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
         // Update enhanced fields in current record
         if (this.mechanicalLifeUpdateValue > 0) {
-            this.updateCurrentImAfterRequalification('mechanicalLifeMinutes', this.mechanicalLifeUpdateValue);
+            this.updateCurrentImAfterRequalification('roomLifeMinutes', this.mechanicalLifeUpdateValue);
             this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.newRemainingMechanicalLifeMinutes);
             this.updateCurrentImAfterRequalification('accumulatedTime', this.newAccumulatedTime);
         }
@@ -1861,7 +1963,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate) : null,
             "newStorageLifeExpirationDate": this.domain.newStorageLifeExpirationDate ? dateToFrmtDate(this.domain.newStorageLifeExpirationDate) : null,
             "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes || 0,
-            "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null
+            "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null,
+            "massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty
         };
     }
 

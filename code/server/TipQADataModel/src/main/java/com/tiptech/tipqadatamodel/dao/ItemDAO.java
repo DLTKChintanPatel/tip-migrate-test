@@ -4756,7 +4756,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(businessUnitsCte.getQueryString()).append(",");
 
         // Create ItemMaster CTE using PaginationUtilDAO  
-        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "AM_AUDIT_TO_PN", "PART_NUMBER", true, businessUnitsCte.getCteName());
+        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, null, null, true, businessUnitsCte.getCteName());
         sql.append(itemMasterInfoCte.getQueryString()).append(",");
 
         CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());

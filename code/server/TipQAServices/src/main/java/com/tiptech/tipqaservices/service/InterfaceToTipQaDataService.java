@@ -2711,7 +2711,7 @@ public class InterfaceToTipQaDataService {
                         itemMaster.setCustomerReportable("F");
                     } else {
                         String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
-                                , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
+                                , "itemCfeGfe", "traceByUid", "traceByWorkOrder", "configurationRequired",
                                 "timeControlledItem", "softwareRequired", "hazmatControlled",
                                "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                                 "externallyManaged"};
@@ -2735,7 +2735,6 @@ public class InterfaceToTipQaDataService {
                     }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
-                    itemMaster.setDesignAuthority("F");
                     itemMaster.setReceivingOpportunityCount(1L);
 
                     try {
@@ -2998,6 +2997,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                 "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
+                        workOrder.setWarehouse(null);
                     }
 
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,

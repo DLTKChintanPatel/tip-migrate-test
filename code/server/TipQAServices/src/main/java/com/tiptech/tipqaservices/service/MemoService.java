@@ -104,6 +104,7 @@ public class MemoService {
                     scrooge.setConvertTables(true);
                     scrooge.setDocumentType(DocumentType.HTML5);
                     htmlText = scrooge.convert(rtfText);
+                    htmlText = htmlText.replaceAll("(&nbsp;){8}", "&nbsp;&nbsp;&nbsp;&nbsp;");
                 } else {
                     htmlText = memoTextClob.getSubString(1, (int) memoTextClob.length());
                     text = htmlText;
