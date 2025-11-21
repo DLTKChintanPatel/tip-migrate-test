@@ -2921,35 +2921,7 @@ export const routes: Routes = [
           }
         ]
       },      
-      // Message of the Day
-      {
-          path: 'motd',
-          loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.component').then(m => m.Motd),
-          children: [
-            {
-              path: '',
-              redirectTo: 'motdquery',
-              pathMatch: 'full'
-            },
-            {
-              path: 'motdquery',
-              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdQuery/motdQuery.component').then(m => m.MotdQuery)
-            },
-            {
-              path: 'motdlist',
-              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.component').then(m => m.MotdList)
-            },
-            {
-              path: 'motddetail',
-              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component').then(m => m.MotdDetail)
-            },
-            {
-              path: 'motdpopup',
-              loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
-            }
-          ]
-        },
-
+      
       // CM Reports - Change Management Reports
       {
         path: 'cmreports/cmtrackingreport',
@@ -3254,6 +3226,12 @@ export const routes: Routes = [
       {
         path: 'massdocreassignment',
         loadChildren: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.route').then(m => m.MassDocReassignmentRoute)
+      },
+      
+      // Message of the Day
+      {
+        path: 'motd',
+        loadChildren: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.route').then(m => m.MotdRoute)
       },
     ]
   },

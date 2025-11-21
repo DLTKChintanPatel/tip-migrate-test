@@ -13,6 +13,7 @@ import {AcExportClassificationRequestDTO} from "src/sm_client/app/common/dataser
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'export-classification-query',
@@ -22,7 +23,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        CapitalizeDirective
+        CapitalizeDirective,
+        TipTrimSpaceModule
     ]
 })
 

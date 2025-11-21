@@ -22,6 +22,7 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { SecGrpToApprDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToApprDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'ac-security-group-approval-rel',
@@ -31,7 +32,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         FormsModule,
         GridComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        DxTextBoxModule
     ],    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {

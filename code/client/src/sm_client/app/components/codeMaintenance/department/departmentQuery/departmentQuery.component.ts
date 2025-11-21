@@ -13,6 +13,7 @@ import {DepartmentCommonController} from "../departmentCommon.controller";
 import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
 import { Router } from '@angular/router';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'department-query',
@@ -22,7 +23,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        CapitalizeDirective
+        CapitalizeDirective,
+        TipTrimSpaceModule
     ]
 })
 

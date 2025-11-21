@@ -20,6 +20,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html',
@@ -32,7 +33,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GenericCodeMaintenanceQueryButtonRowComponent,
         CountryCodeFindFormComponent,
         TipInfoDrilldownComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ]
 })
 export class CountryCodeQuery extends BaseComponentController {

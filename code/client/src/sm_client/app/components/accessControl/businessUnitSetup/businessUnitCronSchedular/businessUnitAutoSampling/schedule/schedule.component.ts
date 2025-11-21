@@ -16,6 +16,8 @@ import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.ser
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ScheduleService } from "./schedule.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
 
@@ -25,7 +27,10 @@ const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
 })
 export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController implements  OnInit, OnDestroy {

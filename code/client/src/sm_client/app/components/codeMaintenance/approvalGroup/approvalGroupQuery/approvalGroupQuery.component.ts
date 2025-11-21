@@ -13,6 +13,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'approval-group-query',
@@ -21,7 +22,9 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        SupplierFindFormComponent,
+        TipTrimSpaceModule
     ]
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {

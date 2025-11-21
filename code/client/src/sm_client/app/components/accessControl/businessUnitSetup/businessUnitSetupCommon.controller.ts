@@ -173,7 +173,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.currentBuRecord = {};
                 }
-                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }
@@ -349,7 +349,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     createBusinessUnit() {
-        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation'], {});
+        this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']);
         this.domain.createNewRecord(this.addBusinessUnit);
     }
 
@@ -408,7 +408,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.businessUnitList = [];
                 }
-                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }
@@ -425,7 +425,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.businessUnitList = [];
 
                 }
-                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist', {});
+                this.navigateWithReload('/app/accesscontrol/businessunitsetup/businessunitlist');
             }
         });
     }
