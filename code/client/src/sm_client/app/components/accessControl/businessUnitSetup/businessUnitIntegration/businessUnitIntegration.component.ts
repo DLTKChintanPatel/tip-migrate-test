@@ -12,8 +12,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitIntegrationService } from "./businessUnitIntegration.service";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
@@ -25,8 +23,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        LoginIdFindFormModule,
-        SkillLevelFindFormModule,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
         TipAttributeDirectivesModule
     ],    
 })

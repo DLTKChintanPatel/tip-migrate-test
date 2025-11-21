@@ -92,7 +92,6 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     active: boolean;
     includeChild: boolean;
     queryData: QueryDataType;
-    userData: QueryDataType;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -139,8 +138,6 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         this.includeChild = false;
         this.queryData = {} as QueryDataType;
         this.queryData.toggledCheck = true;
-        this.userData = {} as QueryDataType;
-        this.userData.toggledCheck = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

@@ -12,6 +12,7 @@ import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'export-classification-form-view',
@@ -20,7 +21,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     imports: [
         CommonModule,
         FormsModule,
-        CapitalizeDirective
+        CapitalizeDirective,
+        TipTrimSpaceModule
     ]
 })
 

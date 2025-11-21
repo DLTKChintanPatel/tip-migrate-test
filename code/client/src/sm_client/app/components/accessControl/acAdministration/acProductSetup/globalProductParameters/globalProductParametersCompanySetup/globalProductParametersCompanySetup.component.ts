@@ -12,6 +12,7 @@ import {GSetupModule} from "src/sm_client/app/common/dataservice/dto/gSetupModul
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { Router } from '@angular/router';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'GPP-company-setup',
@@ -21,7 +22,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         CommonModule,
         GridComponent,
         FormsModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+		TipTrimSpaceModule
     ],    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {

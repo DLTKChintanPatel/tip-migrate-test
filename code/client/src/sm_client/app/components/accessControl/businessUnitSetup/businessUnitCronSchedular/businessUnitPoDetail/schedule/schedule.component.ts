@@ -15,7 +15,8 @@ import { BusinessUnitPoDetailDomain } from "../businessUnitPoDetail.domain";
 import { BusinessUnitPoDetailService } from "../businessUnitPoDetail.service";
 import { BusinessUnitPoDetailCommonController } from "../businessUnitPoDetailCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 
@@ -25,7 +26,10 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
 })
 export class ScheduleComponent extends BusinessUnitPoDetailCommonController implements  OnInit, OnDestroy {

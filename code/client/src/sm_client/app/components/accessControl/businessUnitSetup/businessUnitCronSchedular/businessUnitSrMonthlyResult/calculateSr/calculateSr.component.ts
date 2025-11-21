@@ -20,6 +20,8 @@ import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResul
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { CalculateSrService } from "./calculateSr.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'calculate-sr',
@@ -27,7 +29,12 @@ import { CalculateSrService } from "./calculateSr.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent
     ],    
 
 })

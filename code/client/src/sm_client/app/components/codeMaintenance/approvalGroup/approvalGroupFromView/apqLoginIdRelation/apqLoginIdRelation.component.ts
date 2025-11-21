@@ -32,6 +32,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DevExtremeModule, DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'apq-login-id-relation',
@@ -40,7 +41,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DevExtremeModule,
+        DxTextBoxModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
