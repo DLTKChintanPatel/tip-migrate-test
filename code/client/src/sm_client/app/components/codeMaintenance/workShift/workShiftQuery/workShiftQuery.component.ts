@@ -54,7 +54,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
-        this.domain.userData = {
+        this.domain.queryData = {
             usingChildren: false
         };
     }
@@ -62,11 +62,11 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: WorkShiftListRequestDTO = {
-            workShift: this.domain.userData.workShift,
-            workShiftDesc: this.domain.userData.workShiftDesc,
+            workShift: this.domain.queryData.workShift,
+            workShiftDesc: this.domain.queryData.workShiftDesc,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.userData.usingChildren
+            includeChild: this.domain.queryData.usingChildren
         };
         this.workShiftQueryService.getWorkShiftList(params)
             .subscribe( data => {
@@ -79,7 +79,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-					this.router.navigate([this.convertStateToRoute('app.codemaintenance.workshift.workshiftlist')]);
+					this.navigate(['/app/codemaintenance/workshift/workshiftlist']);
                 }
             });
     }

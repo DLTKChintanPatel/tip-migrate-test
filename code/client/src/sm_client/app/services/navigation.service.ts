@@ -242,23 +242,23 @@ export class NavigationService {
     'app.amtype.amtypevalidation': '/app/amtype/amtypevalidation',
     
     // Approvalgroup module
-    'app.approvalgroup': '/app/approvalgroup',
-    'app.approvalgroup.approvalgroupformview': '/app/approvalgroup/approvalgroupformview',
-    'app.approvalgroup.approvalgroupformview.amloginidrelation': '/app/approvalgroup/approvalgroupformview/amloginidrelation',
-    'app.approvalgroup.approvalgroupformview.apprgrprelationoverview': '/app/approvalgroup/approvalgroupformview/apprgrprelationoverview',
-    'app.approvalgroup.approvalgroupformview.apqloginidrelation': '/app/approvalgroup/approvalgroupformview/apqloginidrelation',
-    'app.approvalgroup.approvalgroupformview.caloginidrelation': '/app/approvalgroup/approvalgroupformview/caloginidrelation',
-    'app.approvalgroup.approvalgroupformview.chloginidrelation': '/app/approvalgroup/approvalgroupformview/chloginidrelation',
-    'app.approvalgroup.approvalgroupformview.cmloginidrelation': '/app/approvalgroup/approvalgroupformview/cmloginidrelation',
-    'app.approvalgroup.approvalgroupformview.dmloginidrelation': '/app/approvalgroup/approvalgroupformview/dmloginidrelation',
-    'app.approvalgroup.approvalgroupformview.fmeloginidrelation': '/app/approvalgroup/approvalgroupformview/fmeloginidrelation',
-    'app.approvalgroup.approvalgroupformview.ncloginidrelation': '/app/approvalgroup/approvalgroupformview/ncloginidrelation',
-    'app.approvalgroup.approvalgroupformview.rskloginidrelation': '/app/approvalgroup/approvalgroupformview/rskloginidrelation',
-    'app.approvalgroup.approvalgroupformview.sfeloginidrelation': '/app/approvalgroup/approvalgroupformview/sfeloginidrelation',
-    'app.approvalgroup.approvalgroupformview.tmloginidrelation': '/app/approvalgroup/approvalgroupformview/tmloginidrelation',
-    'app.approvalgroup.approvalgrouplist': '/app/approvalgroup/approvalgrouplist',
-    'app.approvalgroup.approvalgroupquery': '/app/approvalgroup/approvalgroupquery',
-    'app.approvalgroup.approvalgroupsupplieraccess': '/app/approvalgroup/approvalgroupsupplieraccess',
+    'app.codemaintenance.approvalgroup': '/app/codemaintenance/approvalgroup',
+    'app.codemaintenance.approvalgroup.approvalgroupformview': '/app/codemaintenance/approvalgroup/approvalgroupformview',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.amloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.apprgrprelationoverview': '/app/codemaintenance/approvalgroup/approvalgroupformview/apprgrprelationoverview',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.apqloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/apqloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.caloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/caloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.chloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/chloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.cmloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/cmloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.dmloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/dmloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.fmeloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/fmeloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.ncloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/ncloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.rskloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/rskloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.sfeloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/sfeloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgroupformview.tmloginidrelation': '/app/codemaintenance/approvalgroup/approvalgroupformview/tmloginidrelation',
+    'app.codemaintenance.approvalgroup.approvalgrouplist': '/app/codemaintenance/approvalgroup/approvalgrouplist',
+    'app.codemaintenance.approvalgroup.approvalgroupquery': '/app/codemaintenance/approvalgroup/approvalgroupquery',
+    'app.codemaintenance.approvalgroup.approvalgroupsupplieraccess': '/app/codemaintenance/approvalgroup/approvalgroupsupplieraccess',
     
     // Apqescalation module
     'app.apqescalation': '/app/apqescalation',
@@ -962,16 +962,7 @@ export class NavigationService {
     'app.documentviewer.documentviewerlist': '/app/documentviewer/documentviewerlist',
     'app.documentviewer.documentviewerquery': '/app/documentviewer/documentviewerquery',
     'app.documentviewer.dvquery': '/app/documentviewer/query',
-    
-    // Exportlicense module
-    'app.exportlicense': '/app/exportlicense',
-    'app.exportlicense.exportlicensecountrycoderel': '/app/exportlicense/exportlicensecountrycoderel',
-    'app.exportlicense.exportlicenseformview': '/app/exportlicense/exportlicenseformview',
-    'app.exportlicense.exportlicenselist': '/app/exportlicense/exportlicenselist',
-    'app.exportlicense.exportlicenseloginidrel': '/app/exportlicense/exportlicenseloginidrel',
-    'app.exportlicense.exportlicensepartnumberrel': '/app/exportlicense/exportlicensepartnumberrel',
-    'app.exportlicense.exportlicensequery': '/app/exportlicense/exportlicensequery',
-    
+        
     // Factorytodefectrelation module
     'app.factorytodefectrelation': '/app/factorytodefectrelation',
     'app.factorytodefectrelation.factorytodefectrelationdefectcode': '/app/factorytodefectrelation/factorytodefectrelationdefectcode',
@@ -1214,10 +1205,10 @@ export class NavigationService {
     'app.loggedinusers.loggedinuserschart': '/app/accesscontrol/loggedinusers/loggedinuserschart',
 
     // Massdocreassignment module
-    'app.massdocreassignment': '/app/accesscontrol/massdocreassignment',
-    'app.massdocreassignment.massdocreassignmentformview': '/app/accesscontrol/massdocreassignment/massdocreassignmentformview',
-    'app.massdocreassignment.massdocreassignmentlist': '/app/accesscontrol/massdocreassignment/massdocreassignmentlist',
-    'app.massdocreassignment.massdocreassignmentquery': '/app/accesscontrol/massdocreassignment/massdocreassignmentquery',
+    'app.massdocreassignment': '/app/massdocreassignment',
+    'app.massdocreassignment.massdocreassignmentformview': '/app/massdocreassignment/massdocreassignmentformview',
+    'app.massdocreassignment.massdocreassignmentlist': '/app/massdocreassignment/massdocreassignmentlist',
+    'app.massdocreassignment.massdocreassignmentquery': '/app/massdocreassignment/massdocreassignmentquery',
     
     // Masterdata module
     'app.masterdata': '/app/masterdata',
@@ -1278,10 +1269,10 @@ export class NavigationService {
     'app.mdriskassessmentlevel.mdriskassessmentlevelquery': '/app/mdriskassessmentlevel/mdriskassessmentlevelquery',
     
     // Motd module
-    'app.motd': '/app/accesscontrol/motd',
-    'app.motd.motddetail': '/app/accesscontrol/motd/motddetail',
-    'app.motd.motdlist': '/app/accesscontrol/motd/motdlist',
-    'app.motd.motdquery': '/app/accesscontrol/motd/motdquery',
+    'app.motd': '/app/motd',
+    'app.motd.motddetail': '/app/motd/motddetail',
+    'app.motd.motdlist': '/app/motd/motdlist',
+    'app.motd.motdquery': '/app/motd/motdquery',
     
     // Ncescalation module
     'app.ncescalation': '/app/ncescalation',

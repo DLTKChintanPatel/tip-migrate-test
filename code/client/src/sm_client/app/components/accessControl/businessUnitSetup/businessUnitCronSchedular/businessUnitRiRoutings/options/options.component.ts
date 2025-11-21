@@ -40,14 +40,14 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_ROUTINGS_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_RI_ROUTINGS_CHANGES', () => {
             this.saveScheduleData();
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_RI_ROUTINGS_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
         });
 
     }
@@ -59,7 +59,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     onConstructor() {
 
         this.interfaceAgentOptionsData = {};
-        this.userData = {};
+        this.queryData = {};
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.TRIRoutingsOptions = {};
 
@@ -72,19 +72,19 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
 
     activate() {
         this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-        this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        this.queryData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
     }
 
     addInterfaceProfile() {
-        this.userData = {};
+        this.queryData = {};
         showModal("#interfaceProfileModal")
     }
 
     testConnection() {
         const params = {
-            "dbConnUrl":      this.userData.DbConnUrl,
-            "schemaName":     this.userData.SchemaName,
-            "schemaPassword": this.userData.SchemaPassword
+            "dbConnUrl":      this.queryData.DbConnUrl,
+            "schemaName":     this.queryData.SchemaName,
+            "schemaPassword": this.queryData.SchemaPassword
         };
 
         this.optionsService.testDbConnection(params).subscribe(data => {
@@ -100,19 +100,19 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     }
 
     editProfile(query) {
-        this.userData = query;
+        this.queryData = query;
         showModal("#interfaceProfileModal");
     }
 
     saveScheduleData() {
         let agentOptionsJson = {};
         this.TRIRoutingsOptions = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-        this.TRIRoutingsOptions.InterfaceDbType = this.userData.InterfaceDbType;
-        this.TRIRoutingsOptions.DbConnUrl = this.userData.DbConnUrl;
-        this.TRIRoutingsOptions.SchemaName = this.userData.SchemaName;
-        this.TRIRoutingsOptions.Password = this.userData.SchemaPassword;
-        if (this.userData.HostProfileName) {
-            this.TRIRoutingsOptions.HostProfileName = this.userData.HostProfileName;
+        this.TRIRoutingsOptions.InterfaceDbType = this.queryData.InterfaceDbType;
+        this.TRIRoutingsOptions.DbConnUrl = this.queryData.DbConnUrl;
+        this.TRIRoutingsOptions.SchemaName = this.queryData.SchemaName;
+        this.TRIRoutingsOptions.Password = this.queryData.SchemaPassword;
+        if (this.queryData.HostProfileName) {
+            this.TRIRoutingsOptions.HostProfileName = this.queryData.HostProfileName;
         }
         agentOptionsJson["TRIRoutingsOptions.Data"] = lodash.cloneDeep(this.TRIRoutingsOptions);
         let agentOptionsString = JSON.stringify(agentOptionsJson);
@@ -133,7 +133,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
                 } else {
                     // this.recordEdited = false;
                     this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
-                    this.userData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
+                    this.queryData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
                     hideModal("#interfaceProfileModal")
                 }
             });

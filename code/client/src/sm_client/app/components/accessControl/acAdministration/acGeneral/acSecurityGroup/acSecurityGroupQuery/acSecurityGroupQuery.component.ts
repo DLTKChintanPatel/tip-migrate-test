@@ -36,7 +36,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.acsecuritygroup")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/acsecuritygroup")) {
             this.domain.clear();
         }
     }
@@ -50,35 +50,35 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
     }
 
     clearQuery() {
-        this.domain.userData = {};
+        this.domain.queryData = {};
     }
 
     queryData() {
         let params = {
-            "securityGroup":               this.domain.userData.securityGroup,
-            "securityDesc":                this.domain.userData.securityDesc,
-            "itarAllowFindPartForm":       this.domain.userData.itarAllowFindPartForm == true ? "T" : this.domain.userData.itarAllowFindPartForm == false ? "F" : null,
-            "itarAllowFindProcessForm":    this.domain.userData.itarAllowFindProcessForm == true ? "T" : this.domain.userData.itarAllowFindProcessForm == false ? "F" : null,
-            "allowDashboardConfig":        this.domain.userData.allowDashboardConfig == true ? "T" : this.domain.userData.allowDashboardConfig == false ? "F" : null,
-            "allowProprietaryAttachments": this.domain.userData.allowProprietaryAttachments == true ? "T" : this.domain.userData.allowProprietaryAttachments == false ? "F" : null,
-            "allowEnterpriseIdChange":     this.domain.userData.allowEnterpriseIdChange == true ? "T" : this.domain.userData.allowEnterpriseIdChange == false ? "F" : null,
-            "allowToReprintSerialnum":     this.domain.userData.allowToReprintSerialnum == true ? "T" : this.domain.userData.allowToReprintSerialnum == false ? "F" : null,
-            "enablePartControl":           this.domain.userData.enablePartControl == true ? "T" : this.domain.userData.enablePartControl == false ? "F" : null,
-            "allowPartHoldRelease":        this.domain.userData.allowPartHoldRelease == true ? "T" : this.domain.userData.allowPartHoldRelease == false ? "F" : null,
-            "allowCombAccessToTooltypes":  this.domain.userData.allowCombAccessToTooltypes == true ? "T" : this.domain.userData.allowCombAccessToTooltypes == false ? "F" : null,
-            "allowWoCloseVerification":    this.domain.userData.allowWoCloseVerification == true ? "T" : this.domain.userData.allowWoCloseVerification == false ? "F" : null,
-            "allowAmUseCriteriaStatus":    this.domain.userData.allowAmUseCriteriaStatus == true ? "T" : this.domain.userData.allowAmUseCriteriaStatus == false ? "F" : null,
-            "allowGtUseCriteriaStatus":    this.domain.userData.allowGtUseCriteriaStatus == true ? "T" : this.domain.userData.allowGtUseCriteriaStatus == false ? "F" : null,
-            "allowIpUseCriteriaStatus":    this.domain.userData.allowIpUseCriteriaStatus == true ? "T" : this.domain.userData.allowIpUseCriteriaStatus == false ? "F" : null,
-            "allowRiUseCriteriaStatus":    this.domain.userData.allowRiUseCriteriaStatus == true ? "T" : this.domain.userData.allowRiUseCriteriaStatus == false ? "F" : null,
-            "allowViewArchive":            this.domain.userData.allowViewArchive == true ? "T" : this.domain.userData.allowViewArchive == false ? "F" : null,
-            "allowQueryLbuCodeMaint":      this.domain.userData.allowQueryLbuCodeMaint == true ? "T" : this.domain.userData.allowQueryLbuCodeMaint == false ? "F" : null,
-            "allowModifyAltOperation":     this.domain.userData.allowModifyAltOperation == true ? "T" : this.domain.userData.allowModifyAltOperation == false ? "F" : null,
-            "limitUserToCurrOp":           this.domain.userData.limitUserToCurrOp == true ? "T" : this.domain.userData.limitUserToCurrOp == false ? "F" : null,
+            "securityGroup":               this.domain.queryData.securityGroup,
+            "securityDesc":                this.domain.queryData.securityDesc,
+            "itarAllowFindPartForm":       this.domain.queryData.itarAllowFindPartForm == true ? "T" : this.domain.queryData.itarAllowFindPartForm == false ? "F" : null,
+            "itarAllowFindProcessForm":    this.domain.queryData.itarAllowFindProcessForm == true ? "T" : this.domain.queryData.itarAllowFindProcessForm == false ? "F" : null,
+            "allowDashboardConfig":        this.domain.queryData.allowDashboardConfig == true ? "T" : this.domain.queryData.allowDashboardConfig == false ? "F" : null,
+            "allowProprietaryAttachments": this.domain.queryData.allowProprietaryAttachments == true ? "T" : this.domain.queryData.allowProprietaryAttachments == false ? "F" : null,
+            "allowEnterpriseIdChange":     this.domain.queryData.allowEnterpriseIdChange == true ? "T" : this.domain.queryData.allowEnterpriseIdChange == false ? "F" : null,
+            "allowToReprintSerialnum":     this.domain.queryData.allowToReprintSerialnum == true ? "T" : this.domain.queryData.allowToReprintSerialnum == false ? "F" : null,
+            "enablePartControl":           this.domain.queryData.enablePartControl == true ? "T" : this.domain.queryData.enablePartControl == false ? "F" : null,
+            "allowPartHoldRelease":        this.domain.queryData.allowPartHoldRelease == true ? "T" : this.domain.queryData.allowPartHoldRelease == false ? "F" : null,
+            "allowCombAccessToTooltypes":  this.domain.queryData.allowCombAccessToTooltypes == true ? "T" : this.domain.queryData.allowCombAccessToTooltypes == false ? "F" : null,
+            "allowWoCloseVerification":    this.domain.queryData.allowWoCloseVerification == true ? "T" : this.domain.queryData.allowWoCloseVerification == false ? "F" : null,
+            "allowAmUseCriteriaStatus":    this.domain.queryData.allowAmUseCriteriaStatus == true ? "T" : this.domain.queryData.allowAmUseCriteriaStatus == false ? "F" : null,
+            "allowGtUseCriteriaStatus":    this.domain.queryData.allowGtUseCriteriaStatus == true ? "T" : this.domain.queryData.allowGtUseCriteriaStatus == false ? "F" : null,
+            "allowIpUseCriteriaStatus":    this.domain.queryData.allowIpUseCriteriaStatus == true ? "T" : this.domain.queryData.allowIpUseCriteriaStatus == false ? "F" : null,
+            "allowRiUseCriteriaStatus":    this.domain.queryData.allowRiUseCriteriaStatus == true ? "T" : this.domain.queryData.allowRiUseCriteriaStatus == false ? "F" : null,
+            "allowViewArchive":            this.domain.queryData.allowViewArchive == true ? "T" : this.domain.queryData.allowViewArchive == false ? "F" : null,
+            "allowQueryLbuCodeMaint":      this.domain.queryData.allowQueryLbuCodeMaint == true ? "T" : this.domain.queryData.allowQueryLbuCodeMaint == false ? "F" : null,
+            "allowModifyAltOperation":     this.domain.queryData.allowModifyAltOperation == true ? "T" : this.domain.queryData.allowModifyAltOperation == false ? "F" : null,
+            "limitUserToCurrOp":           this.domain.queryData.limitUserToCurrOp == true ? "T" : this.domain.queryData.limitUserToCurrOp == false ? "F" : null,
             "RStatus":                     this.domain.active == true ? "A" : "I",
-            "viewOnlySecurityGroup":       this.domain.userData.viewOnlySecurityGroup == true ? "T" : this.domain.userData.viewOnlySecurityGroup == false ? "F" : null,
+            "viewOnlySecurityGroup":       this.domain.queryData.viewOnlySecurityGroup == true ? "T" : this.domain.queryData.viewOnlySecurityGroup == false ? "F" : null,
             "businessUnit":                this.userData.businessUnit,
-            "allowFreeformToUser":         this.domain.userData.allowDashboardConfig == true ? "T" : this.domain.userData.allowDashboardConfig == false ? "F" : null
+            "allowFreeformToUser":         this.domain.queryData.allowDashboardConfig == true ? "T" : this.domain.queryData.allowDashboardConfig == false ? "F" : null
         };
         this.acSecurityGroupQueryService.getSecurityGroupQueryResult(params).subscribe(data => {
             if (data.securityGroupList) {
@@ -92,7 +92,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
             });
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.acsecuritygroup.acsecuritygrouplist')]);
+            this.navigate(['/app/accesscontrol/acsecuritygroup/acsecuritygrouplist']);
         });
     }
 

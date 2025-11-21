@@ -17,7 +17,6 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
 
     mapSource: DataSource;
     queryData: QueryType;
-    userData: QueryType;
     active: boolean;
     isNew: boolean;
     approvalGroupGridData: GApprGroups[];
@@ -51,7 +50,6 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     clear() {
         this.mapSource = null;
         this.queryData = {};
-        this.userData = {};
         this.active = true;
         this.isNew = false;
         this.approvalGroupGridData = [];
@@ -62,7 +60,6 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     }
     clearQueryData() {
         this.queryData = {};
-        this.userData = {};
     }
 
 }

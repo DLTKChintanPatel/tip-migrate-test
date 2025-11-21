@@ -12,6 +12,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
 import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuery.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'subscription-identifier-query',
@@ -20,7 +21,8 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
@@ -51,7 +53,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
-        this.domain.userData = {
+        this.domain.queryData = {
             includeChild: false,
             subscriptionIdent: null,
             subscriptionDesc: null,
@@ -61,11 +63,11 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            subscriptionIdent: this.domain.userData.subscriptionIdent,
-            subscriptionDesc: this.domain.userData.subscriptionDesc,
+            subscriptionIdent: this.domain.queryData.subscriptionIdent,
+            subscriptionDesc: this.domain.queryData.subscriptionDesc,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.userData.includeChild,
+            includeChild: this.domain.queryData.includeChild,
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)
             .subscribe(data => {
@@ -78,7 +80,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist')]);
+                    this.navigate(['/app/codemaintenance/subscriptionidentifier/subscriptionidentifierlist'], {});
                 }
             });
     }

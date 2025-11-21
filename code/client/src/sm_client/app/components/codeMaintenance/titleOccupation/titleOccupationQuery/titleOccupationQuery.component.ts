@@ -11,14 +11,18 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { TitleOccupationQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';@Component({
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
+@Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
     standalone: true,
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective
     ]
 })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {

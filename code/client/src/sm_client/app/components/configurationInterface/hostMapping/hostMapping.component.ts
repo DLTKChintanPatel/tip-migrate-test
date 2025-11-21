@@ -26,7 +26,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     hostOrganization: string;
@@ -338,7 +339,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
     goBackToLogScreen() {
         this.domain.recordEdited = false;
         this.domain.hostOrganizationMapOpen = false;
-        this.router.navigate([this.convertStateToRoute('app.configurationinterface.agentlog')]);
+        this.navigate(['/app/configurationinterface/agentlog']);
     }
 
 }

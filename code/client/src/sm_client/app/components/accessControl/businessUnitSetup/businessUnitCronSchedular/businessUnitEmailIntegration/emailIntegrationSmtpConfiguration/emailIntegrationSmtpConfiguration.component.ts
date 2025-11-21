@@ -11,6 +11,7 @@ import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservi
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -26,8 +27,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {
@@ -100,7 +103,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
             let agentOptionsString = JSON.stringify(agentOptionsJson);
             let params: UpdateAgentStatusViewRequestDTO = {
-                "agentStatusPk":  this.userData.agentStatusPk,
+                "agentStatusPk":  this.queryData.agentStatusPk,
                 "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
                 "agentOptions":   agentOptionsString,
                 "updateSchedule": true,
@@ -113,7 +116,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                         this.showWarningMessage(data.message);
                     } else {
                         this.recordEdited = false;
-                        this.userData = lodash.cloneDeep(data.agentInfo);
+                        this.queryData = lodash.cloneDeep(data.agentInfo);
                         this.agentInfoListEmail = lodash.cloneDeep(data.agentInfo);
                         this.TEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
                         this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
@@ -127,7 +130,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     cancelSaving() {
         this.recordEdited = false;
         this.TEmailOptions = lodash.cloneDeep(this.OriginalTEmailOptions);
-        this.agentInfoListEmail = lodash.cloneDeep(this.userData);
+        this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
     }
@@ -153,7 +156,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             let p = 1;
             if (data.agentInfoList && data.agentInfoList.length > 0) {
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
-                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.TEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
