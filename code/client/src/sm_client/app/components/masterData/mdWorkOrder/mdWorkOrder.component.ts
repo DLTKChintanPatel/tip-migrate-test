@@ -222,7 +222,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 this.domain.selectedListRow.partStdCost = null;
                 this.domain.selectedListRow.actualCost = null;
                 this.domain.selectedListRow.totalIncurredCost = null;
-                this.domain.selectedListRow.routeRev = null;
+                this.domain.selectedListRow.auditTrailRevision = null;
                 this.domain.selectedListRow.planNumber = null;
                 this.domain.selectedListRow.planRevision = null;
             }

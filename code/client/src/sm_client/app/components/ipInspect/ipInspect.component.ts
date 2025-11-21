@@ -1024,9 +1024,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (lodash.isEqual("T", this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) ) {
             let openParams = {
                 "workOrder":    this.domain.selectedWorkOrderData,
-                "routeRev":     this.domain.selectedWorkOrderDatarouteRev,
+                "auditTrailRevision": this.domain.selectedWorkOrderDatarouteRev,
                 "businessUnit": this.userData.businessUnit,
-
                 "serialNumList": this.domain.assigned,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,

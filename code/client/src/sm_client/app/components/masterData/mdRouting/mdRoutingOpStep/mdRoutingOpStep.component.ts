@@ -1087,13 +1087,19 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "dataField":    'origBusinessUnit',
                 "allowEditing": false,
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'auditTrailRevision',
+                "allowEditing": false,
+                "caption":      lang["AUDIT_TRAIL_REVISION"]
             }
         ];
         return columns;
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.auditTrailRevision, true);
     }
 
     openOperationFindForm(index) {

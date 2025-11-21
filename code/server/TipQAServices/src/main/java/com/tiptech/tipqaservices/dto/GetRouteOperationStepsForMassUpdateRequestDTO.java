@@ -8,12 +8,12 @@ import java.util.List;
 public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDTO {
 
     private String routeCode;
-    private Long routeRev;
+    private Long auditTrailRevision;
     private Long routeNumber;
     private Long routingSequenceId;
     private long planNumber;
     private long planRevision;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String alternate;
     private List<String> launchExternalTypeList;
 
@@ -45,12 +45,12 @@ public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDT
         this.routeCode = routeCode;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public Long getRouteNumber() {
@@ -69,12 +69,12 @@ public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDT
         this.routingSequenceId = routingSequenceId;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

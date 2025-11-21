@@ -35,7 +35,9 @@ public class GManufacturingPlan extends DomainBase{
     private Date dateModified;
     private Long approvalMtsn;
     private Long attachGrpAppr;
-    private String mrpRouteRev;
+    // TFS-2506384: Commented out old property - replaced by routingRevision
+    // private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506384: New property name (renamed from mrpRouteRev)
     private Long cmRecordPk;
     private String cmNumber;
     @JsonSerialize(using= UTCDateSerializer.class)
@@ -218,12 +220,23 @@ public class GManufacturingPlan extends DomainBase{
         this.attachGrpAppr = attachGrpAppr;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506384: Commented out old getter/setter - replaced by getRoutingRevision/setRoutingRevision
+    // public String getMrpRouteRev() {
+    //     return mrpRouteRev;
+    // }
+    //
+    // public void setMrpRouteRev(String mrpRouteRev) {
+    //     this.mrpRouteRev = mrpRouteRev;
+    // }
+
+    // TFS-2506384: New getter for routingRevision property
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    // TFS-2506384: New setter for routingRevision property
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getCmNumber() {
@@ -322,7 +335,9 @@ public class GManufacturingPlan extends DomainBase{
                 ", dateModified=" + dateModified +
                 ", approvalMtsn=" + approvalMtsn +
                 ", attachGrpAppr=" + attachGrpAppr +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                // TFS-2506384: Commented out old field - replaced by routingRevision
+                // ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506384: New field (renamed from mrpRouteRev)
                 '}';
     }
 }

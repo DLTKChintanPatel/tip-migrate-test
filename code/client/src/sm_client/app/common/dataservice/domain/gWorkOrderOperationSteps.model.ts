@@ -4,7 +4,7 @@ export interface GWorkOrderOperationSteps extends DomainBase {
     workOrder?: string;
     stepSn?: number;
     groupId?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev
     operationCode?: string;
     stepOrder?: number;
     altOperation?: string;

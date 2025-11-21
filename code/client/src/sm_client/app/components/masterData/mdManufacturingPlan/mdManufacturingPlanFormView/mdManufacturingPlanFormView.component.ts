@@ -436,7 +436,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         let message = data.message;
         const messageToDiv = new Map();
         messageToDiv.set('ENTER_VALID_PART_NUMBER', 'partNumber');
-        messageToDiv.set('ENTER_MRP_REVISION', 'mrpRouteRev');
+        messageToDiv.set('ENTER_ROUTING_REVISION', 'routingRevision');  // TFS-2506384: Changed from ENTER_MRP_REVISION and mrpRouteRev
         messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'mfgRouteNumber');
         messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
         if (messageToDiv.has(message)) {
@@ -748,6 +748,15 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
         this.enableDisableAttachSetting(this.changeCommentsAttachmentSettings);
         this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
+    }
+
+     // TFS-2506384: Handle Part Revision change - auto-populate Routing Revision for DELTEK during initial insert
+    onPartRevisionChange() {
+        // For DELTEK interface during initial insert: Auto-populate Routing Revision from Part Revision
+        if (this.doesBuHaveDeltekInterfaceProfile() && this.domain.newRecord && this.domain.currentSelectedRecord.partRevision) {
+            this.domain.currentSelectedRecord.routingRevision = this.domain.currentSelectedRecord.partRevision;
+        }
+        this.recordChanged();
     }
 }
 

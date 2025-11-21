@@ -111,7 +111,7 @@ class ShopFloorServiceTest extends BaseServiceTest {
         parentWorkOrder.setAttachGrpChangeComments(456L);
         parentWorkOrder.setChangeEventNum(1L);
         parentWorkOrder.setPlanApprovalStatus("PENDING");
-        parentWorkOrder.setRouteRev(1L);
+        parentWorkOrder.setAuditTrailRevision(1L);
         parentWorkOrder.setWorkOrderRevision(1L);
 
         // Create child work order
@@ -120,7 +120,7 @@ class ShopFloorServiceTest extends BaseServiceTest {
         childWorkOrder.setBusinessUnit(businessUnit);
         childWorkOrder.setChangeEventNum(2L);
         childWorkOrder.setPlanApprovalStatus("PENDING");
-        childWorkOrder.setRouteRev(1L);
+        childWorkOrder.setAuditTrailRevision(1L);
         childWorkOrder.setWorkOrderRevision(1L);
 
         childWorkOrderList = Arrays.asList(childWorkOrder);
@@ -343,7 +343,7 @@ class ShopFloorServiceTest extends BaseServiceTest {
             secondChildWorkOrder.setBusinessUnit(businessUnit);
             secondChildWorkOrder.setChangeEventNum(2L);
             secondChildWorkOrder.setPlanApprovalStatus("PENDING");
-            secondChildWorkOrder.setRouteRev(1L);
+            secondChildWorkOrder.setAuditTrailRevision(1L);
             secondChildWorkOrder.setWorkOrderRevision(1L);
 
             List<GWorkOrders> multipleChildWorkOrders = Arrays.asList(childWorkOrder, secondChildWorkOrder);

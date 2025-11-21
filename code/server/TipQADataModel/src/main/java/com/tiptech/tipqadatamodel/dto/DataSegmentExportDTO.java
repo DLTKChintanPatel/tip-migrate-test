@@ -15,7 +15,7 @@ public class DataSegmentExportDTO {
     private String workOrder;
     private String partNumber;
     private String partRev;
-    private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String alternate;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -72,7 +72,7 @@ public class DataSegmentExportDTO {
         this.workOrder = (String) element[i++];
         this.partNumber = (String) element[i++];
         this.partRev = (String) element[i++];
-        this.mrpRouteRev = (String) element[i++];
+        this.routingRevision = (String) element[i++];  // TFS-2506375: Renamed from mrpRouteRev
         this.alternate = (String) element[i++];
         this.stepOrder = element[i] != null ? ((BigDecimal) element[i]).longValue() : null;
         i++;
@@ -156,12 +156,13 @@ public class DataSegmentExportDTO {
         this.partRev = partRev;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {

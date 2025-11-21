@@ -3,7 +3,7 @@ export interface RoutingListDTO {
     grouteCodePk?: number;
     routeCode?: string;
     routeDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     rstatus?: string;
     whoModified?: string;
     dateModified?: string;
@@ -14,7 +14,7 @@ export interface RoutingListDTO {
     lineNumber?: number;
     origRouteCode?: string;
     workOrder?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     supersedePrev?: string;
     hostMrpType?: string;
     hostOrganization?: string;

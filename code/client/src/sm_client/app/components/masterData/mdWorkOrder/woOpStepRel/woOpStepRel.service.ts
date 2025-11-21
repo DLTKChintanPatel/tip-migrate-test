@@ -386,8 +386,8 @@ export class WOOpStepRelService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang.ROUTE_REVISION,
+                "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev
+                "caption":      lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Re-labeled from "Route Revision" to "Audit Trail Revision"
                 "allowEditing": false,
                 "dataType":     'number',
                 "cssClass":     'readonly'
