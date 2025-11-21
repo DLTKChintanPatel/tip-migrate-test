@@ -1148,10 +1148,21 @@ class BaseComponentController {
 
             if (!confirm(confirmationMessage)) {
                 $log.info("User cancelled logout due to unsaved changes");
-                // Reset flag and re-add listeners if user cancels
-                BaseComponentController.isProcessingLogout = false;
+
+                // Re-add listeners immediately
                 this.removeOrAddListeners(true);
-                $log.info("Reset isProcessingLogout flag to false and re-added listeners");
+
+                // Reset angularDataService flag to allow future logout attempts
+                this.angularDataService.setIsProcessingLogout(false);
+
+                // Delay resetting the flag to prevent other components from showing their dialogs
+                // This gives time for all pending event handlers to check the flag and skip
+                setTimeout(() => {
+                    BaseComponentController.isProcessingLogout = false;
+                    $log.info("Reset isProcessingLogout flag to false after delay");
+                }, 100);
+
+                $log.info("Re-added listeners and scheduled flag reset");
                 return;
             }
 
