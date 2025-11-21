@@ -176,12 +176,10 @@ public class GVendorDAO extends BaseDAO{
         sb.append("       v.issuing_agency_code, \n" );
         sb.append("       v.enterprise_identifier, \n");
         sb.append("       v.g_vendor_pk, \n");
-        sb.append("       vs2.site_code \n");
+        sb.append("       vst.subtier_site_code \n");
         sb.append("from g_vendor_sites vs \n");
         sb.append("inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK \n");
         sb.append("inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK \n");
-        sb.append("left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER \n");
-        sb.append("and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT \n");
         sb.append("where vs.v_number = :supplier \n");
         sb.append("and vs.business_unit = :bu \n");
         sb.append("and vs.site_code = :site");

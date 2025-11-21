@@ -58,7 +58,11 @@ public class SubtierSupplierListItemDTO {
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        int result = super.hashCode();
+        result = 31 * result + (supplierNumber != null ? supplierNumber.hashCode() : 0);
+        result = 31 * result + (siteCode != null ? siteCode.hashCode() : 0);
+        result = 31 * result + (int) (gVendorPk ^ (gVendorPk >>> 32));
+        return result;
     }
     
     @Override
@@ -107,6 +111,9 @@ public class SubtierSupplierListItemDTO {
             return false;
         }
         if ( this.gVendorPk != (dto.getgVendorPk()) ) {
+            return false;
+        }
+        if ( ! StringHelper.areEqual(this.siteCode, dto.getSiteCode()) ) {
             return false;
         }
         return true;
