@@ -139,7 +139,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 this.domain.hostOrganizationMapOpen = false;
                 this.navigate(['/app/configurationinterface/agentlog']);
             } else {
-                this.navigate(['/app/access-control/business-unit-setup/businessunitinterface/businessunitgeneralinterface']);
+                this.navigate(['/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface']);
             }
         }
     }
