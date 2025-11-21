@@ -520,9 +520,12 @@ public class SqlSecurityUtil {
                 }
             }
 
+            // Format character display - add "(space)" clarification if it's a space
+            String charDisplay = invalidChar == ' ' ? "' ' (space)" : "'" + invalidChar + "'";
+
             return new String[]{
                 "SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR",
-                String.valueOf(invalidChar),
+                charDisplay,
                 protocolPortion
             };
         }
@@ -591,9 +594,12 @@ public class SqlSecurityUtil {
         }
 
         if (dangerousChar != 0) {
+            // Format character display - add "(space)" clarification if it's a space
+            String charDisplay = dangerousChar == ' ' ? "' ' (space)" : "'" + dangerousChar + "'";
+
             return new String[]{
                 "SQL_SECURITY_URL_DANGEROUS_CHAR_FOUND",
-                String.valueOf(dangerousChar),
+                charDisplay,
                 String.valueOf(dangerousPos),
                 dangerousDesc
             };
