@@ -101,12 +101,12 @@
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_activation" [attr.title]="vari[0].AM_TYPE_RELATION" class="inner_tab wrap-label" [routerLink]="['/app/amtype/amtyperelations']" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="nav_tab_activation" [attr.title]="vari[0].AM_TYPE_RELATION" class="inner_tab wrap-label" 
+                    [routerLink]="['/app/amtype/amtyperelations']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].AM_TYPE_RELATION}}
                 </a>
             </li>
-            <li role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_activation" [attr.title]="vari[0].ESCALATION" class="inner_tab wrap-label" 
                     [routerLink]="['/app/amtype/amtypeescalation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ESCALATION}}
@@ -118,7 +118,7 @@
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
+            <li role="presentation" routerLinkActive="active">
                 <a id="tab_0" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" 
                     [routerLink]="['/app/amtype/amtypeuiconfig']" aria-controls="" role="tab">
                     {{vari[0].UI_CONFIG}}
