@@ -34,6 +34,7 @@ import { map } from 'rxjs/operators';
 import { popupOkClickType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { getCustomerName } from '../../utils/customerUtils';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -60,7 +61,8 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         TipEmailReportComponent,
         TipPopupComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipNavigationBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
