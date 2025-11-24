@@ -24,6 +24,7 @@ import {
     AllCommunityModule,
     SelectEditorModule,
     ITextFilterParams,
+    SideBarDef,
 } from "ag-grid-community";
 
 import {
@@ -69,7 +70,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import lodash from "lodash";
 
 LicenseManager.setLicenseKey(
-    "[TRIAL]_this_{AG_Charts_and_AG_Grid}_Enterprise_key_{AG-104792}_is_granted_for_evaluation_only___Use_in_production_is_not_permitted___Please_report_misuse_to_legal@ag-grid.com___For_help_with_purchasing_a_production_key_please_contact_info@ag-grid.com___You_are_granted_a_{Single_Application}_Developer_License_for_one_application_only___All_Front-End_JavaScript_developers_working_on_the_application_would_need_to_be_licensed___This_key_will_deactivate_on_{14 November 2025}____[v3]_[0102]_MTc2MzA3ODQwMDAwMA==4ecc55839c14ac311390c0d41b27422a"
+    "[TRIAL]_this_{AG_Charts_and_AG_Grid}_Enterprise_key_{AG-104897}_is_granted_for_evaluation_only___Use_in_production_is_not_permitted___Please_report_misuse_to_legal@ag-grid.com___For_help_with_purchasing_a_production_key_please_contact_info@ag-grid.com___You_are_granted_a_{Single_Application}_Developer_License_for_one_application_only___All_Front-End_JavaScript_developers_working_on_the_application_would_need_to_be_licensed___This_key_will_deactivate_on_{30 November 2025}____[v3]_[0102]_MTc2NDQ2MDgwMDAwMA==a97c0b249a2f0bd2a1ed2c10804b61b5"
 );
 
 /**
@@ -98,6 +99,8 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     columnDefs: (ColDef | ColGroupDef)[] = [];
     defaultColDef: ColDef = {};
     rowSelection: "single" | "multiple" = "single";
+    rowGroupPanelShow = 'always';
+    // sideBar: SideBarDef | string | string[] | boolean | null = "columns";
 
     // Pagination
     paginationPageSize = 20;
@@ -117,6 +120,38 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     onHeaderSelectionChangedFunc?: Function;
     performTaskAfterQueryFunc?: Function;
     isListGrid = false;
+
+    statusBar = {
+    statusPanels: [
+      // { statusPanel: 'agTotalAndFilteredRowCountComponent' },
+      { statusPanel: 'agTotalRowCountComponent' },
+      { statusPanel: 'agFilteredRowCountComponent' },
+      { statusPanel: 'agSelectedRowCountComponent' },
+      { statusPanel: 'agAggregationComponent' },
+        ],
+    };
+
+      sideBar: SideBarDef | string | string[] | boolean | null = {
+    toolPanels: [
+      {
+        id: 'columns',
+        labelDefault: 'Columns',
+        labelKey: 'columns',
+        iconKey: 'columns',
+        toolPanel: 'agColumnsToolPanel',
+        toolPanelParams: {
+          suppressValues: true,
+        },
+      },
+    //   {
+    //     id: 'filters',
+    //     labelDefault: 'Filters',
+    //     labelKey: 'filters',
+    //     iconKey: 'filter',
+    //     toolPanel: 'agNewFiltersToolPanel',
+    //   },
+    ],
+  };
 
     readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
@@ -220,122 +255,12 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     }
 
     /**
-     * Get default grid configuration with pagination support
-     * Used for list grids with server-side data
-     */
-    getDefaultGridConfigWithPagination<T>(
-        params: TipAgGridConfigPreparationParams
-    ): TipAgGridConfig<T> {
-        const {
-            dataSource,
-            gridContainer,
-            gridHelper,
-            isListGrid,
-            isMultiSelect,
-        } = params;
-        this.isListGrid = isListGrid || false;
-
-        if (params.onHeaderSelectionChangedFunc) {
-            this.onHeaderSelectionChangedFunc =
-                params.onHeaderSelectionChangedFunc;
-        }
-        if (params.performTaskAfterQueryFunc) {
-            this.performTaskAfterQueryFunc = params.performTaskAfterQueryFunc;
-        }
-
-        const config: TipAgGridConfig<T> = {
-            ...TipAgGridComponent.getGridDefaultConfig<T>(gridContainer, false),
-            dataSource: dataSource,
-            columnAutoWidth: true,
-            wordWrapEnabled: true,
-            height: 500,
-
-            remoteOperations: {
-                paging: true,
-                filtering: true,
-                sorting: true,
-            },
-
-            paging: {
-                enabled: true,
-                pageSize: 20,
-                pageSizeOptions: [20, 50, 100],
-            },
-
-            scrolling: {
-                infiniteScroll: false,
-            },
-
-            onGridReady: (event) => {
-                if (gridHelper) {
-                    gridHelper.getGridLayout().then((state) => {
-                        if (!isNullOrUndefined(state)) {
-                            this.restoreGridState(state);
-                        }
-                    });
-                }
-            },
-
-            onExporting: (params) => {
-                const selectedRows = this.gridApi.getSelectedRows();
-                const hasData = this.gridApi.getDisplayedRowCount() > 0;
-
-                if (
-                    params.selectedOnly &&
-                    (!selectedRows || selectedRows.length === 0)
-                ) {
-                    this.messageDialogBoxService.show(
-                        "RECORD_SELECTION_REQUIRED_TO_EXPORT",
-                        MESSAGE_DIALOG_BOX.OK
-                    );
-                    params.cancel = true;
-                } else if (!hasData) {
-                    const msg = params.selectedOnly
-                        ? "RECORD_SELECTION_REQUIRED_TO_EXPORT"
-                        : "NO_DATA_TO_EXPORT";
-                    this.messageDialogBoxService.show(
-                        msg,
-                        MESSAGE_DIALOG_BOX.OK
-                    );
-                    params.cancel = true;
-                } else {
-                    this.shouldCancelExporting = false;
-                    TipAgGridHelper.handleExporting(
-                        this.gridApi,
-                        params,
-                        (value) => (this.isExporting = value),
-                        () => this.shouldCancelExporting
-                    );
-                }
-            },
-        };
-
-        if (isMultiSelect) {
-            config.selection = {
-                mode: "multiple",
-                enableClickSelection: true,
-                checkboxes: true,
-                headerCheckbox: true,
-            };
-        }
-
-        if (gridHelper) {
-            this.gridHelper = gridHelper;
-            config.stateStoring =
-                gridHelper.initGridStateStoringForPagination();
-        }
-
-        return config;
-    }
-
-    /**
      * Setup grid configuration from input config
      */
     private setupGridConfiguration(): void {
-        console.log("setupGridConfiguration called");
 
         if (!this.gridConfig) {
-            console.warn("Grid configuration is not defined");
+
             return;
         }
 
@@ -365,8 +290,11 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 // floatingFilter:
                 //     this.gridConfig.filtering?.enableFloatingFilter !== false,
                 editable: true,
+                // rowGroup: true,
+                enableRowGroup: true,
                 singleClickEdit: true,
                 floatingFilter: true,
+                spanRows: true
             };
 
             // Only set flex if columnAutoWidth is enabled
@@ -402,7 +330,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                     headerClass: col.headerClass,
                     children: this.buildColumnDefs(col.children as TipAgGridColumn[]),
                 };
-                console.log('Created column group:', colGroupDef.headerName, 'with', colGroupDef.children.length, 'children');
                 return colGroupDef;
             }
 
@@ -424,6 +351,7 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 editable: column.editable !== undefined ? column.editable : undefined,
                 cellClass: column.cellClass,
                 cellClassRules: column.cellClassRules,
+                cellStyle: column.cellStyle,
                 headerClass: column.headerClass,
                 valueGetter: column.valueGetter,
                 valueFormatter: column.valueFormatter,
@@ -471,26 +399,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
         if (this.gridConfig && this.gridConfig.onGridReady) {
             this.gridConfig.onGridReady(params);
         }
-
-        // Setup server-side datasource if using remote operations
-        if (
-            this.gridConfig &&
-            this.gridConfig.remoteOperations?.paging &&
-            this.gridConfig.dataSource
-        ) {
-            this.setupServerSideDatasource();
-        }
-    }
-
-    /**
-     * Setup server-side datasource for pagination
-     */
-    private setupServerSideDatasource(): void {
-        // This would integrate with the custom store pattern
-        // Implementation depends on the specific query function setup
-        console.log(
-            "Server-side datasource setup - to be implemented based on query builder"
-        );
     }
 
     /**
@@ -786,29 +694,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
         }
     }
 
-    /**
-     * Export grid to Excel
-     */
-    exportToExcel(selectedOnly: boolean = false): void {
-        const params: TipAgGridExportParams = {
-            fileName: this.gridConfig.export?.fileName || "DataFile",
-            selectedOnly: selectedOnly,
-            cancel: false,
-        };
-
-        if (this.gridConfig.onExporting) {
-            this.gridConfig.onExporting(params);
-        }
-
-        if (!params.cancel) {
-            TipAgGridHelper.handleExporting(
-                this.gridApi,
-                params,
-                (value) => (this.isExporting = value),
-                () => this.shouldCancelExporting
-            );
-        }
-    }
 
     /**
      * Clear grid settings (filters, sorting, grouping)
