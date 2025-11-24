@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
+import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';

@@ -13,7 +13,7 @@ import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { TaskPlanTemplateForNcTypeDTO } from 'src/sm_client/app/common/dataservice/dto/TaskPlanTemplateForNcTypeDTO.model';
+import { TaskPlanTemplateForNcTypeDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateForNcTypeDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/gAqlSample.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";

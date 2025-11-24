@@ -21,7 +21,7 @@ import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBa
 import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { CaTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
+import { CaTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateResponseDTO.model";
 import { CaTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateLower.model";
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

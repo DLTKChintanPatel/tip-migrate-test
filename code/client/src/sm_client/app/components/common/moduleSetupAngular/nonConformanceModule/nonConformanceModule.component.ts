@@ -5,7 +5,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';

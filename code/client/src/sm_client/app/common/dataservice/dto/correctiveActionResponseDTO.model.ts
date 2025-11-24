@@ -3,7 +3,7 @@ import { Correct } from '../domain/correct.model';
 import { CaTypeHist } from '../domain/caTypeHist.model';
 import { CaLinkedDocuments } from '../domain/caLinkedDocuments.model';
 import { CaCategory } from '../domain/caCategory.model';
-import { GCategory } from '../domain/GCategory.model';
+import { GCategory } from '../domain/gCategory.model';
 
 export interface CorrectiveActionResponseDTO extends BaseDTO {
     caResults?: Correct;

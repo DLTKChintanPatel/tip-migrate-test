@@ -11,7 +11,7 @@ import {NotificationService} from "src/sm_client/app/common/notification/notific
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import {RICriteriaRecordDTO} from "src/sm_client/app/common/dataservice/dto/RICriteriaRecordDTO.model";
+import {RICriteriaRecordDTO} from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";

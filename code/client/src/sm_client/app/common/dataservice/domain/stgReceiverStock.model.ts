@@ -1,4 +1,4 @@
-import { StgMasterBase } from '../domain/stgMasterBase.model';
+import { StgMasterBase } from '../domain/StgMasterBase.model';
 export interface StgReceiverStock extends StgMasterBase {
     stgReceiverStockId?: number;
     receiverNum?: string;

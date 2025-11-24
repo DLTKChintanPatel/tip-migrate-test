@@ -15,7 +15,7 @@ import { ExtendedNonconform } from "../nonconformanceCommon.controller";
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
-import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
+import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model";
 
 @Injectable({
     providedIn: "root"

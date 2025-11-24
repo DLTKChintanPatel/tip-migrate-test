@@ -14,8 +14,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/FmeRecord.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 @Component({
 	selector: 'fme-escalation-list',
 	templateUrl: './fmeEscalationList.html',

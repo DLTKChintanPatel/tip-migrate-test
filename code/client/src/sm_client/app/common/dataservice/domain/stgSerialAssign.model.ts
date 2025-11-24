@@ -1,4 +1,4 @@
-import { StgMasterBase } from '../domain/stgMasterBase.model';
+import { StgMasterBase } from '../domain/StgMasterBase.model';
 import { Buffer } from 'exceljs';
 export interface StgSerialAssign extends StgMasterBase {
     stgSerialAssignPk?: number;

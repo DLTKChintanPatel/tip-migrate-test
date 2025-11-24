@@ -9,7 +9,7 @@ import { ChTypeRelCaTypeService } from './ChTypeRelCaType.service';
 // Module Specific common controler that extends BaseComponentController can be used
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ChTypeCaTypeDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeCaTypeDTO.model';
+import { ChTypeCaTypeDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeCaTypeDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

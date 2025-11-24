@@ -19,13 +19,15 @@
       "prefix": "",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/tipiframe",
+            "outputPath": {
+              "base": "dist/tipiframe"
+            },
             "baseHref": "/TipQAWeb/views/",
             "index": "src/sm_client/index.spa.html",
-            "main": "src/sm_client/main.ts",
-            "polyfills": "src/sm_client/polyfills.ts",
+            "browser": "src/sm_client/main.ts",
+            "polyfills": ["src/sm_client/polyfills.ts"],
             "tsConfig": "tsconfig.json",
             "assets": [
               {
@@ -115,16 +117,6 @@
             ],
             "scripts": [
               "node_modules/tinymce/tinymce.min.js"
-            ],
-            "allowedCommonJsDependencies": [
-              "lodash",
-              "panzoom",
-              "stompjs",
-              "exceljs",
-              "tesseract.js",
-              "qrcode",
-              "raf",
-			  "file-saver"
             ]
           },
           "configurations": {

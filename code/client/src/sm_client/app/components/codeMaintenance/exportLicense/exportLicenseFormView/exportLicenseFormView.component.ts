@@ -14,7 +14,7 @@ import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { Router } from '@angular/router';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
+import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { openTabFunction, showModal } from './../../../../utils/htmlComponentUtils';
 import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

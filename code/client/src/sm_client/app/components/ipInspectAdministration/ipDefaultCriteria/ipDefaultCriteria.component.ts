@@ -10,7 +10,7 @@ import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";

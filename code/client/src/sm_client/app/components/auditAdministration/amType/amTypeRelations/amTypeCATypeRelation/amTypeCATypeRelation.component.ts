@@ -11,7 +11,7 @@ import { AmTypeService } from './../../amType.service';
 import { AmTypeDomain } from './../../amType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { CaTypeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/CaTypeRelationDTO.model';
+import { CaTypeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRelationDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { AmTypeCommonController } from './../../amTypeCommon.controller';

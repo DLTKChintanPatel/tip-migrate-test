@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/RiMaintainLocByInspDTO.model';
+import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riMaintainLocByInspDTO.model';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';

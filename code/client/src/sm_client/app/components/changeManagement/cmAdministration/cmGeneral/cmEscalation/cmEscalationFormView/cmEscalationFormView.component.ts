@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/CmRecord.model';
+import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';

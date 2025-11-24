@@ -141,15 +141,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'assetcriticalitycodequery',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeQuery/assetCriticalityCodeQuery.component').then(m => m.AssetCriticalityCodeQuery)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeQuery/assetCriticalityCodeQuery.component').then(m => m.AssetCriticalityCodeQuery)
                 },
                 {
                     path: 'assetcriticalitycodelist',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeList/assetCriticalityCodeList.component').then(m => m.AssetCriticalityCodeList)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeList/assetCriticalityCodeList.component').then(m => m.AssetCriticalityCodeList)
                 },
                 {
                     path: 'assetcriticalitycodeformview',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeFormView/assetCriticalityCodeFormView.component').then(m => m.AssetCriticalityCodeFormView)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeFormView/assetCriticalityCodeFormView.component').then(m => m.AssetCriticalityCodeFormView)
                 }
             ]
         },
@@ -213,7 +213,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'cahumanfactorycategory',
-            loadChildren: () => import('./cahumanfactorycategory/cahumanfactorycategory.route').then(m => m.cahumanfactorycategoryRoute)
+            loadChildren: () => import('./caHumanFactoryCategory/caHumanFactoryCategory.route').then(m => m.cahumanfactorycategoryRoute)
         },
         {
             path: 'causecode',
@@ -352,7 +352,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'productsubgroup',
-            loadChildren: () => import('./productSubGroup/productSubgroup.routes').then(m => m.ProductSubgroupRoutes)
+            loadChildren: () => import('./productSubgroup/productSubgroup.routes').then(m => m.ProductSubgroupRoutes)
         },
         {
             path: 'project',
@@ -368,7 +368,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'recordlock',
-            loadComponent: () => import('./recordlock/recordLock.component').then(m => m.RecordLock),
+            loadComponent: () => import('./recordLock/recordLock.component').then(m => m.RecordLock),
             children: [
                 {
                     path: '',
@@ -377,15 +377,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'recordlockquery',
-                    loadComponent: () => import('./recordlock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
+                    loadComponent: () => import('./recordLock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
                 },
                 {
                     path: 'recordlocklist',
-                    loadComponent: () => import('./recordlock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
+                    loadComponent: () => import('./recordLock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
                 },
                 {
                     path: 'recordlockformview',
-                    loadComponent: () => import('./recordlock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
+                    loadComponent: () => import('./recordLock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
                 }
             ]
         },
@@ -528,15 +528,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'stockroomquery',
-                    loadComponent: () => import('./stockRoom/stockRoomQuery/stockroomQuery.component').then(m => m.StockroomQuery)
+                    loadComponent: () => import('./stockRoom/stockroomQuery/stockroomQuery.component').then(m => m.StockroomQuery)
                 },
                 {
                     path: 'stockroomlist',
-                    loadComponent: () => import('./stockRoom/stockRoomList/stockroomList.component').then(m => m.StockroomList)
+                    loadComponent: () => import('./stockRoom/stockroomList/stockroomList.component').then(m => m.StockroomList)
                 },
                 {
                     path: 'stockroomformview',
-                    loadComponent: () => import('./stockRoom/stockRoomFormView/stockroomFormView.component').then(m => m.StockroomFormView)
+                    loadComponent: () => import('./stockRoom/stockroomFormView/stockroomFormView.component').then(m => m.StockroomFormView)
                 }
             ]
         },

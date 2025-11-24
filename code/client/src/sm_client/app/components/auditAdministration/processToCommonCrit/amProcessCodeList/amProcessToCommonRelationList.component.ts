@@ -10,7 +10,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/GProcessCode.model';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';

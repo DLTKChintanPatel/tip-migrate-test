@@ -30,7 +30,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
-import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
+import { AcIds } from "src/sm_client/app/common/dataservice/domain/acIds.model";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent,gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

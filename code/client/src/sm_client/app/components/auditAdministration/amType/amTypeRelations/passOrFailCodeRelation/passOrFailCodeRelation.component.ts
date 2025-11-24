@@ -16,8 +16,8 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model";
-import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/amPfCodes.model";
+import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/AmPassFailCodesRequestDTO.model";
+import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/AmPfCodes.model";
 import { AmTypeToPfCodeRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelListRequestDTO.model";
 import { AmTypeToPfCodeRelDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelDTO.model";
 import { GenericRelationTabUtils } from "src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils";

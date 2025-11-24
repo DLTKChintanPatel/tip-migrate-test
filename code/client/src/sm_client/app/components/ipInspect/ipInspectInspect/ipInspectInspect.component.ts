@@ -27,7 +27,7 @@ import {TipSkillLevelOverrideComponent} from "src/sm_client/app/components/commo
 import {IpNumCustDataCalcHistDTO} from "src/sm_client/app/common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
 import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty} from "src/sm_client/app/utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/SerialDTO.model";
+import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import {AssetNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";

@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
-import {CaProcessReportFullDTO} from "src/sm_client/app/common/dataservice/dto/CaProcessReportFullDTO.model";
+import {CaProcessReportFullDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportFullDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaProcessReportTypeDomainEventTypes =

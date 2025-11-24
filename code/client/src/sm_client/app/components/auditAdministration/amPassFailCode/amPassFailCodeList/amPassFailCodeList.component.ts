@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component'; 
 import BaseComponentController from '../../../baseComponent.controller';
-import { AmPfCodes } from 'src/sm_client/app/common/dataservice/domain/amPfCodes.model';
+import { AmPfCodes } from 'src/sm_client/app/common/dataservice/domain/AmPfCodes.model';
 @Component({
 	selector: 'am-pass-fail-code-list',
 	templateUrl: './amPassFailCodeList.html',
