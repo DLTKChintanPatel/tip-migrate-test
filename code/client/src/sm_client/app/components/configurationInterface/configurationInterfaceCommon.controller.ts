@@ -125,9 +125,12 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 "hostMapping":       '/app/configurationinterface/hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.navigate([url], {
-                'listData':  this.domain.originalGridDataFromInterface });
-
+            this.navigateWithReload(url, 
+                {
+                    'listData':  this.domain.originalGridDataFromInterface,
+                    'agentData': params 
+                }
+            );
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
         }
