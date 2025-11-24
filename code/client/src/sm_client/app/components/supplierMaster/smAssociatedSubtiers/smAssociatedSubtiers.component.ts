@@ -305,6 +305,10 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.subtAdd = false;
                     this.subtDel = false;
                 }
+                // Remove the temporary row that was added optimistically
+                this.smAssociatedSubtiersGridData.shift();
+                this.selectedSubtierSiteCode = null; // Clear the selected site code
+                this.subtAdd = true; // Re-enable the Add button after validation error
                 this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return;
             } else {
