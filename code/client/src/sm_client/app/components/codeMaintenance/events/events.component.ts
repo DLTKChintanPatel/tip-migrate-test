@@ -5,7 +5,9 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {EventsService} from './events.service';
 import {EventsDomain} from './events.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -21,6 +23,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './events.html',
     standalone: true,
     imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent

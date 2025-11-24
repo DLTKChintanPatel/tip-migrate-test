@@ -17,6 +17,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.contr
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { DmTypeService } from "../dmType.service";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-type-activation',
@@ -25,7 +26,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule
+        FormsModule,
+        ReassigneeFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
     ],  })
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;

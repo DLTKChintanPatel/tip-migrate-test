@@ -8,9 +8,10 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
-import { AmTypeEscalationService } from './amTypeEscalation.service';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-escalation',
@@ -18,7 +19,10 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
     ]
 })
 export class AmTypeEscalationComponent extends AmTypeCommonController implements OnInit, OnDestroy {

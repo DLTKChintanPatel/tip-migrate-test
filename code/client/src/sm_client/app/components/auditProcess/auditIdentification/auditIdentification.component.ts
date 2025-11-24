@@ -3,7 +3,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
 import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
@@ -49,7 +48,6 @@ import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
@@ -71,6 +69,8 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { AmRecordAndDescriptionDTO } from 'src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 type SetParamsType = {
     supplier?: string,
@@ -89,10 +89,8 @@ type SetParamsType = {
         GridComponent,
         FormsModule,
         TipQaUiComponent,
-        TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         CommodityFindFormComponent,
         CustomerFindFormComponent,
         DataSegmentFindFormComponent,
@@ -106,10 +104,11 @@ type SetParamsType = {
         ReassigneeFindFormComponent,
         SupplierFindFormComponent,
         MemoTextFindFormComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
     auditParams: any;
     auditamsn: string;
@@ -1563,7 +1562,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataChanged = false;
         hideModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
-            this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -1577,10 +1576,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
-                            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+                            this.navigate(['/error'], { "data": this.warningMessage });
                         });
                     } else {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['/error'], { "data": data.message });
                     }
                 } else {
                     this.domain.auditResults = [];
@@ -2732,7 +2731,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.router.navigate([this.convertStateToRoute('app.auditprocess.auditresult')]);
+                    this.navigate(['/app/auditprocess/auditresult']);
                 }
             }
         });

@@ -9,26 +9,29 @@ import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/f
 import {SupplierFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import {CommodityFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from '../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
     selector: 'process-monthly-results',
     templateUrl: './processMonthlyResults.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CommonModule,
-    RouterModule,
-    SupplierFindFormComponent,
-    PartNumberFindFormComponent,
-    CommodityFindFormComponent
-  ]
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        GenericCodeMaintenanceTabsComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
     processMonthlyResultsService: ProcessMonthlyResultsService;

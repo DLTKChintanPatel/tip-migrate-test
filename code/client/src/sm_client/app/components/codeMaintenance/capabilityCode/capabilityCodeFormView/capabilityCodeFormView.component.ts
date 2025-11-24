@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CapabilityCodeFormViewService } from './capabilityCodeFormView.service';
@@ -11,20 +11,27 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { CodeUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'capability-code-form-view',
     templateUrl: './capabilityCodeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeFormViewService: CapabilityCodeFormViewService;
     angularDataService: AngularDataService;
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     newCapabilityCodeRecord: any;
     record: any;
     vari: any[];
@@ -81,7 +88,6 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
         this.capabilityCodeFormViewService.createCapability( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
@@ -105,7 +111,6 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
         this.capabilityCodeFormViewService.updateCapability( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);

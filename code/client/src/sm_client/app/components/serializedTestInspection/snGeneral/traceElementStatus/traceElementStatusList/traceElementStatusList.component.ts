@@ -1,8 +1,11 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { TraceElementStatusListService } from './traceElementStatusList.service';
+import { Router } from '@angular/router';
+import { TraceElementStatusListService } from './traceElementStatusList.service';
 import {TraceElementStatusDomain, TraceElementStatusDomainEventTypes} from '../traceElementStatus.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -16,8 +19,13 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'trace-element-status-list',
 	templateUrl: './traceElementStatusList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;

@@ -10,6 +10,8 @@ import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogB
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import { NavigationService } from '../../../../../services/navigation.service';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'sn-process-report-type-general',
@@ -17,7 +19,9 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective
     ]
 })
 export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonController implements OnInit, OnDestroy {

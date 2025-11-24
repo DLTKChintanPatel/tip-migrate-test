@@ -21,6 +21,8 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { DxTextBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -30,7 +32,9 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule,
-        CommonCriteriaFindFormComponent
+        TipAttributeDirectivesModule,
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule,
     ]
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -232,7 +236,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
                 "activatedCriterias":     !this.queryInactiveCriterias,
                 "getAllRecords":          true,
-                "queryLbu":               this.domain.userData.usingChildren,
+                "queryLbu":               this.domain.queryData.usingChildren,
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
                 .subscribe(data => {

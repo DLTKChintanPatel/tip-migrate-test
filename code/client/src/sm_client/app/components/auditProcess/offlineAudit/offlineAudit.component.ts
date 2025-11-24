@@ -68,7 +68,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     cancelAudit() {
-        this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
+        this.navigate(['/app/auditprocess/auditlist']);
     }
 
     saveAudit() {
@@ -130,7 +130,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')])
+                        this.navigate(['/app/auditprocess/auditlist'])
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
@@ -215,7 +215,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('Received: ', data);
                             if (data.message && data.messageType == 'ERROR') {
-                                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                                this.navigate(['/error'], { "data": data.message });
                             } else {
                                 if (data.amRecord.revision <= getIdentification.result.amRecord.revision) {
                                     _this.saveCriteriaRows(amsn);
@@ -223,7 +223,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                                 } else {
                                     if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
                                         _this.appendResultText(amsn);
-                                        this.router.navigate([this.convertStateToRoute('app.auditprocess.auditlist')]);
+                                        this.navigate(['/app/auditprocess/auditlist']);
                                     } else {
                                     //do nothing
                                     }
@@ -300,8 +300,8 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 switch (transitionInfo.goingToState) {
-                    case "app.auditprocess.auditidentification":
-                    case "app.auditprocess.offlineAudit":
+                    case "/app/auditprocess/auditidentification":
+                    case "/app/auditprocess/offlineAudit":
                         break;
                     default:
                         this.unlockAudit(false);

@@ -31,6 +31,8 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CaListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caListingReportRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-listing',
@@ -52,7 +54,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         CustomerFindFormComponent,
         WorkCenterFindFormComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsListing extends CaReportsCommonController implements OnInit, OnDestroy {

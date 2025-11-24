@@ -14,12 +14,13 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 @Component({
 	selector: 'detection-control-list',
 	templateUrl: './detectionControlList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [CommonModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     detectionControlListService: DetectionControlListService;

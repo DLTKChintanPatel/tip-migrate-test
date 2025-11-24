@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierStatusFormViewService } from './supplierStatusFormView.service';
@@ -7,25 +7,26 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
-import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model";
 import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
 import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCreateRequestDTO.model";
-import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
     selector: 'supplier-status-form-view',
     templateUrl: './supplierStatusFormView.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         FormsModule,
-        CommonModule
+        CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -117,7 +118,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
         this.supplierStatusFormViewService.createSupplierStatus( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
@@ -146,7 +146,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
         this.supplierStatusFormViewService.updateSupplierStatus( params )
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);

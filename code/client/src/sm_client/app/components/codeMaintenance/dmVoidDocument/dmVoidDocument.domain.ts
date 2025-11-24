@@ -24,7 +24,6 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
     originalGridData: (DmDocument) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +47,7 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
         this.buIndependent = true;
         this.menuAccessKey = 'DMfrmDmVoid657';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.dmvoiddocument", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/dmvoiddocument", this.customTabSettings);
         this.clear();
     }
 
@@ -82,10 +81,6 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -193,11 +188,6 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            selectedStatus: [ "WE", "WA", "WR" ],
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             selectedStatus: [ "WE", "WA", "WR" ],

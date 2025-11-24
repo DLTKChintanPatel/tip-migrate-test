@@ -43,7 +43,6 @@ import { CustomerTypeModule } from "./customerType/customerType.module";
 import { TitleOccupationModule } from "./titleOccupation/titleOccupation.module";
 import { DetectionControlModule } from "./detectionControl/detectionControl.module";
 import { MdTaskCodeModule } from './mdTaskCode/mdTaskCode.module';
-import { AmPassFailCodeModule } from '../auditAdministration/amPassFailCode/amPassFailCode.module';
 import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./PreventionControl/preventionControl.module";
@@ -181,7 +180,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         WorkShiftModule,
         TitleOccupationModule,
         CustomerTypeModule,
-        AmPassFailCodeModule,
         MdTaskCodeModule,
         DetectionControlModule,
         FailureModeModule,

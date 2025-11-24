@@ -8,7 +8,6 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { TraceableElementTransactionsFormView } from './traceableElementTransactionsFormView.component';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
@@ -35,6 +34,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { CommonModule } from '@angular/common';
 // Removed duplicate RouterModule import
 
+// MIGRATION: TraceableElementTransactionsFormView is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -64,9 +66,16 @@ import { CommonModule } from '@angular/common';
         TipAttachmentBarModule,
         TipDateFieldModule,
         TipQaUiModule,
-        GridModule,
-        TraceableElementTransactionsFormView
+        GridModule
+        // MIGRATION: TraceableElementTransactionsFormView is now standalone and loaded via routes
+        // TraceableElementTransactionsFormView removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class TraceableElementTransactionsFormViewModule { }
 

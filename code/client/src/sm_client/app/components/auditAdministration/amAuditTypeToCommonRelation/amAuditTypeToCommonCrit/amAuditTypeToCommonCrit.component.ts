@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.service';
@@ -31,6 +32,7 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule,
+        DxTextBoxModule,
         CommonCriteriaFindFormComponent
     ]
 })
@@ -114,7 +116,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
                 "getAllRecords":      true,
-                "queryLbu":           this.domain.userData.usingChildren,
+                "queryLbu":           this.domain.queryData.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data =>{

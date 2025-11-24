@@ -37,6 +37,7 @@ import { Router } from '@angular/router';import { GenericCodeMaintenanceComponen
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'ca-task-plan-template-form-view',
     templateUrl: './caTaskPlanTemplateFormView.html',
@@ -46,14 +47,15 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    DxHtmlEditorModule,    
+    DxHtmlEditorModule,
     DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
-    CaCodeFindFormComponent
+    CaCodeFindFormComponent,
+    TipAttributeDirectivesModule
   ]
-    
+
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;
@@ -439,7 +441,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             taskPlanTemplateLowerData:      [],
             templateUlsn:                   this.domain.currentSelectedRecord.templateUlsn,
             businessUnit:                   this.userData.businessUnit,
-            queryLbu:                       this.domain.userData.usingChildren,
+            queryLbu:                       this.domain.queryData.usingChildren,
         }
         let invalid = false;
         let warningMessage = "";
@@ -722,8 +724,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "templateName":            this.record.templateName,
                 "templateDesc":            this.record.templateDesc,
                 "businessUnit":            this.userData.businessUnit,
-                "LastQueriedTemplateName": this.domain.userData.templateName,
-                "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
+                "LastQueriedTemplateName": this.domain.queryData.templateName,
+                "LastQueriedTemplateDesc": this.domain.queryData.templateDesc,
             };
             this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params)
                 .subscribe(data => {

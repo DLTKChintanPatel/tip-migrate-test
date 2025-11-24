@@ -9,6 +9,8 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AmCommodityToCommoncritCommonController } from "../amCommdityToCommonCritCommon.controller";
 import { AmCommodityToCommonRealtionDomain } from "../amCommodityToCommonRelation.domain";
 import { AmCommodityQueryService } from "./amCommodityQuery.service";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'am-commodity-query',
@@ -16,7 +18,9 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {

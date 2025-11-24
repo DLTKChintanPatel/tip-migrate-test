@@ -25,7 +25,9 @@ import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/
 import * as lodash from 'lodash';
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+  })
 export  class ReceivingInspectionCriteriaService {
     constructor ( public angularDataService: AngularDataService) {}
 

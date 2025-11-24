@@ -22,7 +22,6 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     originalGridData: (GKeyword) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; keyword: string;};
-    userData: { active: boolean; usingChildren: boolean; keyword: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -35,7 +34,7 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'DMfrmGKeyword649';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.keyword", "KEYWORD");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/keyword", "KEYWORD");
         this.clear();
     }
 
@@ -49,11 +48,6 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            keyword: ""
-        };
-        this.userData = {
             active: true,
             usingChildren: false,
             keyword: ""
@@ -166,11 +160,6 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren : false,
-            keyword: ""
-        };
-        this.userData = {
             active: true,
             usingChildren : false,
             keyword: ""

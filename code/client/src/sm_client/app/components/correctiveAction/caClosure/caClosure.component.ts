@@ -18,6 +18,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -29,6 +30,9 @@ import { firstValueFrom } from "../../../utils/observableUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { DxHtmlEditorComponent, DxHtmlEditorModule, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
 
 @Component({
 	selector: 'ca-follow-up',
@@ -41,9 +45,15 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         TipAdminUiDrawerComponent,     // For drawer functionality
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
+        TipValidationTypeInfoComponent, // CRITICAL - for validation type info display
         GridComponent,
         TipAttachmentBarComponent,
-        DataSegmentFindFormComponent   // For find form functionality
+        DataSegmentFindFormComponent,
+		TipInfoDrilldownComponent,
+		ReassigneeFindFormComponent,
+		DxTextBoxModule,
+		DxHtmlEditorModule
+		
     ],    
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -123,7 +133,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+				this.navigateWithReload(this.stateName, {});
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -131,14 +141,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+				this.navigateWithReload(this.stateName, {});
 			});
 
 			this.setLanguageFromUiConfiguration();
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+			this.navigateWithReload(this.stateName, {});
 			this.domain.clearMemoText();
 			this.activate();
 		});
@@ -163,7 +173,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_REASSIGNED", () => {
-			this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+			this.navigateWithReload(this.stateName, {});
 		});
 
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -171,7 +181,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.stateName, {});
 			this.domain.clearMemoText();
 			this.activate();
         });
@@ -904,7 +914,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_CLS;
-				this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+				this.navigate(['error'], { "data": this.warningMessage });
 			}
 		}
 	}
@@ -1445,7 +1455,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                this.router.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1523,12 +1533,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", event.goingToState );
                 // this.saveData();
-                if ( ( !event?.goingToState.includes( "app.correctiveaction" ) || event.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if ( ( !event?.goingToState.includes( "/app/correctiveaction" ) || event.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                if ( !event?.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !event?.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
@@ -1587,16 +1597,5 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		return false;
 	}
-
-    /**
-     * Convert UI-Router state names to Angular Router paths
-     * Converts dots to slashes following the directive pattern
-     */
-    protected convertStateToRoute(stateName: string): string {
-        if (!stateName) return '';
-        
-        // Convert dots to slashes and ensure it starts with /
-        return stateName.replace(/\./g, '/').replace(/^(?!\/)/, '/');
-    }
 
 }// Missing CommonModule export

@@ -4,7 +4,6 @@ import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from '../baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcApprovalsService } from '../nonconformance/ncApprovals/ncApprovals.service';
 import { TransferDomain } from './transfer.domain';
 import { NcAppr } from 'src/sm_client/app/common/dataservice/domain/ncAppr.model';
@@ -354,7 +353,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         //}
 
-        this.stateParams = this.route.snapshot.queryParams || {};
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 
         //SAML SETUP
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
@@ -460,18 +459,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.documentmanagement.dmprocess")) {
+                if (state?.includes("/app/documentmanagement/dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
-                            this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: params, skipLocationChange: false });
+                            this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], params);
                             return;
                         }
                     } else {
 						showModal('#warningBasicModal');
-                        this.router.navigate(['/app/dashboard']);
+                        this.navigate(['/app/dashboard']);
                         return;
                     }
                 }
@@ -481,13 +480,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
                 console.log("Transfer audit process - state:", state, "stateParams:", this.stateParams);
-                if (state && state.includes("app.auditprocess")) {
+                if (state?.includes("/app/auditprocess")) {
                     console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
                     };
                     if (state !== "" && params.amsn !== "") {
-                        this.router.navigate(['/app/audit-process/identification'], { queryParams: params, skipLocationChange: false });
+                        this.navigate(['/app/auditprocess/identification'], params);
                         return;
                     }
                 }
@@ -555,10 +554,10 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (this.stateParams.state && this.stateParams.state.includes("app.complainthandling")) {
             this.stateParams.chsn = url.searchParams.get("chsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.documentmanagement.dmprocess")) {
+        if (this.stateParams.state?.includes("/app/documentmanagement/dmprocess")) {
             this.stateParams.dmsn = url.searchParams.get("dmsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.auditprocess")) {
+        if (this.stateParams.state?.state.includes("/app/auditprocess")) {
             this.stateParams.amsn = url.searchParams.get("amsn");
         }
         if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
@@ -924,14 +923,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                        this.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
                         let sParams = {
                             "dmsn":          params.dmsn,
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.router.navigate(['/app/document-management/process/evaluation/parent-document'], { queryParams: sParams, skipLocationChange: false });
+                        this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], { queryParams: sParams, skipLocationChange: false });
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {
@@ -1350,30 +1349,4 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
         }
     }
-
-	/**
-	 * Converts UI-Router state names to Angular routes
-	 * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
-	 * @returns Angular route path (e.g., '/app/shopfloorexecution/sfelist')
-	 */
-	protected convertStateToRoute(stateName: string): string {
-		// Convert dots to slashes and handle common state mappings
-		const route = stateName.replace(/\./g, '/');
-		
-		// Handle specific state mappings
-		const mappings: { [key: string]: string } = {
-			'app/shopfloorexecution/sfelist': 'app/shopfloorexecution/sfelist',
-			'app/correctiveaction/caidentification': 'app/correctiveaction/caidentification',
-			'app/auditprocess/auditresult': 'app/auditprocess/auditresult',
-			'app/complainthandling/chidentification': 'app/complainthandling/chidentification',
-			'app/complainthandling/chevaluation': 'app/complainthandling/chevaluation',
-			'app/complainthandling/chcausecorrectiveaction': 'app/complainthandling/chcausecorrectiveaction',
-			'app/complainthandling/chclosure': 'app/complainthandling/chclosure',
-			'app/nonconformance/ncidentification': 'app/nonconformance/ncidentification',
-			'app/dashboard': 'app/dashboard',
-			'app/riskmanagement/rsklist': 'app/riskmanagement/rsklist'
-		};
-		
-		return mappings[route] || ('/' + route.replace(/_/g, '-'));
-	}
 }// Missing CommonModule export

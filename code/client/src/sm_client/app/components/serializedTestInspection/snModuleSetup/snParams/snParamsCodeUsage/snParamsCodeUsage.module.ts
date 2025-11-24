@@ -11,6 +11,9 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State import disabled
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
+// MIGRATION: SnParamsCodeUsage is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,
@@ -21,7 +24,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   {
     path: '',
   }
-]),
+])
+        // MIGRATION: SnParamsCodeUsage is now standalone and loaded via routes
+        // SnParamsCodeUsage removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 export class SnparamscodeusageModule {}

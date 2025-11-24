@@ -18,6 +18,10 @@ import {LogEventsListModule} from "./logEventsList/logEventsList.module";
 import {LogEventsQueryModule} from "./logEventsQuery/logEventsQuery.module";
 import {LogEventsLogEventModule} from "./logEventsLogEvent/logEventsLogEvent.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
+// MIGRATION: LogEvents component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         CommonModule,

@@ -24,6 +24,7 @@ import { Router } from '@angular/router';import { GenericCodeMaintenanceComponen
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'md-task-code-form-view',
     templateUrl: './mdTaskCodeFormView.html',
@@ -34,7 +35,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule
   ]
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

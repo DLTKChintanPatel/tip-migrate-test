@@ -31,16 +31,6 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         appliesToPart: boolean;
         appliesToCommodity: boolean;
     };
-    userData: {
-        active: boolean;
-        usingChildren: boolean;
-        statusCode: string;
-        supplierStatus: string;
-        statusDesc: string;
-        appliesToSupplier: boolean;
-        appliesToPart: boolean;
-        appliesToCommodity: boolean;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +44,7 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
 
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSrStatus467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.supplierstatus", "SUPPLIER_STATUS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/supplierstatus", "SUPPLIER_STATUS");
         this.clear();
     }
 
@@ -66,27 +56,8 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
-            appliesToSupplier: null,
-            appliesToPart: null,
-            appliesToCommodity: null,
-        };
-        this.userData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
-            appliesToSupplier: null,
-            appliesToPart: null,
-            appliesToCommodity: null,
-        };
+    clear() {
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -190,7 +161,7 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,

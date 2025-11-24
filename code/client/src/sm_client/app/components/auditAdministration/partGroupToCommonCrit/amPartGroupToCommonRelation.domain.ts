@@ -23,7 +23,6 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     originalGridData: (GPartGroup) [];
     newRecord: boolean;
     queryData: PartGroupToCommonCritQuery;
-    userData: PartGroupToCommonCritQuery; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,12 +41,12 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.ampartgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/ampartgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = "ampartgroup";
-        baseUrl = baseUrl + "." + baseScreenName;
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
@@ -181,11 +180,6 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
     clearQueryData(){
         this.queryData = {
-            partGroup: "",
-            partGroupDesc: "",
-            usingChildren: false
-        };
-        this.userData = {
             partGroup: "",
             partGroupDesc: "",
             usingChildren: false

@@ -11,20 +11,29 @@ import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/g
 // 
 // MIGRATION: State import disabled
 // import {eventsPartNumberRelationState} from [state file];
-import {EventsPartNumberRelationComponent} from "./eventsPartNumberRelation.component";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {PartNumberFindFormModule} from '../../../../components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
 
+// MIGRATION: EventsPartNumberRelationComponent is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule, TipAttributeDirectivesModule,
-        PartNumberFindFormModule,
-        EventsPartNumberRelationComponent
+        GridModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormModule
+        // MIGRATION: EventsPartNumberRelationComponent is now standalone and loaded via routes
+        // EventsPartNumberRelationComponent removed from imports
     ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class EventsPartNumberRelationModule {
 }

@@ -31,9 +31,10 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
+        FormsModule,
         TipAttachmentBarComponent,
-        GridComponent,        FormsModule
-    ],    
+        GridComponent,
+    ]
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -81,7 +82,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.qic == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -115,7 +116,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -137,7 +138,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.convertStateToRoute(this.stateName)], { queryParams: { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -228,7 +229,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         this.smQAService.getQualitativeAnalysisData(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('getQualitativeAnalysisData', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -273,7 +273,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if(lodash.size(this.smQAGridData)) {
                 let keys: SrQicRanks[] = e.component.getSelectedRowKeys();
@@ -288,7 +287,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onCellClick = (e: CellClickEvent<SrQicRanks, SrQicRanks>) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
             this.selectedQaRowIndex = e.rowIndex ? e.rowIndex : -1;
             e.component.selectRows([e.key], false);
         };
@@ -305,7 +303,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SrQicRanks, SrQicRanks>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             e.cancel = true;
             if (e.newData.rank != null && e.newData.rank > 0 && e.newData.rank <= 100) {
                 e.cancel = false;
@@ -318,7 +315,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrQicRanks, SrQicRanks>) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.recordEdited = true;
         };
         gridConfig.stateStoring = this.smQAGridHelper.initGridStateStoring();
@@ -418,7 +414,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         params.qicCode = rows[0].qicCode;
 
         this.smQAService.getSrQicRanksAudit(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('getSrQicRanksAudit', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -436,7 +431,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: SrQicRanksAudit[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -444,17 +438,14 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onCellClick = (e: CellClickEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
             e.component.selectRows([e.key], false);
         };
         gridConfig.onRowClick = (e: RowClickEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows([e.key], true);
             }
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.getMemoAndAttachmentAudit();
         };
         gridConfig.stateStoring = this.smQAAuditGridHelper.initGridStateStoring();
@@ -514,7 +505,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                this.router.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });
@@ -528,4 +519,4 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         }
         return true;
     }
-}// Missing CommonModule export
+}

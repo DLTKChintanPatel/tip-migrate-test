@@ -216,8 +216,16 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import('./dispositionCode/dispositionCode.route').then(m => m.dispositionCodeRoute)
         },
         {
+            path: 'cahumanfactorycategory',
+            loadChildren: () => import('./cahumanfactorycategory/cahumanfactorycategory.route').then(m => m.cahumanfactorycategoryRoute)
+        },
+        {
             path: 'causecode',
             loadChildren: () => import('./causeCode/causeCode.route').then(m => m.CauseCodeRoute)
+        },
+        {
+            path: 'capabilitycode',
+            loadChildren: () => import('./capabilityCode/capabilityCode.routes').then(m => m.CapabilityCodeRoute)
         },
         {
             path: 'commoditycode',
@@ -327,6 +335,10 @@ export const CodeMaintenanceRoute: Routes = [{
             loadChildren: () => import("./manufacturer/manufacturer.route").then(m => m.ManufacturerRoute)
         },
         {
+            path: 'mdtaskcode',
+            loadChildren: () => import('./mdTaskCode/mdTaskCode.route').then(m => m.MdTaskCodeRoute)
+        },
+        {
             path: 'partcriticalitycode',
             loadChildren: () => import('./partCriticalityCode/partCriticalityCode.routes').then(m => m.PartCriticalityCodeRoutes)
         },
@@ -353,6 +365,10 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'programcode',
             loadChildren: () => import('./programCode/programCode.routes').then(m => m.ProgramCodeRoutes)
+        },
+        {
+            path: 'qualitativeindicator',
+            loadChildren: () => import('./qualitativeIndicator/qualitativeIndicator.routes').then(m => m.QualitativeIndicatorRoute)
         },
         {
             path: "recordlock",
@@ -533,6 +549,18 @@ export const CodeMaintenanceRoute: Routes = [{
             ]
         },
         {
+            path: 'supplierstatus',
+            loadChildren: () => import('./supplierStatus/supplierStatus.routes').then(m => m.SupplierStatusRoute)
+        },
+        {
+            path: 'suppliertype',
+            loadChildren: () => import('./supplierType/supplierType.routes').then(m => m.SupplierTypeRoute)
+        },
+        {
+            path: 'surveyapproval',
+            loadChildren: () => import('./surveyApproval/surveyApproval.routes').then(m => m.SurveyApprovalRoute)
+        },
+        {
             path: 'taskcode',
             loadChildren: () => import("./taskCode/taskCode.route").then(m => m.TaskCodeRoute)
         },
@@ -683,6 +711,10 @@ export const CodeMaintenanceRoute: Routes = [{
                     loadComponent: () => import('./environment/environmentFormView/environmentFormView.component').then(m => m.EnvironmentFormView)
                 }
             ]
+        },
+        {
+            path: 'events',
+            loadChildren: () => import('./events/events.route').then(m => m.eventsRoute)
         },
         {
             path: 'eventlocation',
@@ -861,6 +893,18 @@ export const CodeMaintenanceRoute: Routes = [{
         {
             path: 'tmtrainingtype',
             loadChildren: () => import('./tmTrainingType/tmTrainingType.route').then(m => m.TmTrainingTypeRoutes)
+        },
+        {
+            path: 'detectioncontrol',
+            loadChildren: () => import('./detectionControl/detectionControl.route').then(m => m.detectionControlRoute)
+        },
+        {
+            path: 'failuremode',
+            loadChildren: () => import('./failureMode/failureMode.route').then(m => m.failureModeRoute)
+        },
+        {
+            path: 'preventioncontrol',
+            loadChildren: () => import('./preventionControl/preventionControl.route').then(m => m.preventionControlRoute)
         },
     ]
 }];

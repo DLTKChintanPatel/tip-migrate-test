@@ -19,9 +19,14 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
+// MIGRATION: SerialNumAssignments component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
+    imports: [
+        TipTrimSpaceModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
         RouterModule,
         SerialNumAssignmentsQueryModule,
         SerialNumAssignmentsListModule,
@@ -30,7 +35,16 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         FormsModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
-        DxHtmlEditorModule, SerialNumAssignments],
+        DxHtmlEditorModule
+        // MIGRATION: SerialNumAssignments is now standalone and loaded via routes
+        // SerialNumAssignments removed from imports
+    ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SerialNumAssignmentsModule { }
 

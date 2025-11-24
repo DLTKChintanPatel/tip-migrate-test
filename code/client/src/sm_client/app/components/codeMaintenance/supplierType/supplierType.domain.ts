@@ -34,7 +34,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSrVendorType467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.suppliertype", "SUPPLIER_TYPE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/suppliertype", "SUPPLIER_TYPE");
         this.clear();
     }
 
