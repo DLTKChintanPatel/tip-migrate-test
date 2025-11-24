@@ -20,7 +20,7 @@ export interface ManufacturingPlanDTO {
     dateModified?: any;
     alternate?: string;
     latestPlanRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506384: New property name (renamed from mrpRouteRev)
     cmRecordPk?: number;
     shopFloorHeaderMtsn?: number;
     shopFloorHeaderAttachGrp?: number;

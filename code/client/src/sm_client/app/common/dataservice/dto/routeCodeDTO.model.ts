@@ -4,7 +4,7 @@ export interface RouteCodeDTO extends BaseInterface {
     GRouteCodePk?: number;
     routeCode?: string;
     routeDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     RStatus?: string;
     whoModified?: string;
     dateModified?: string;
@@ -15,7 +15,7 @@ export interface RouteCodeDTO extends BaseInterface {
     lineNumber?: number;
     origRouteCode?: string;
     workOrder?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     supersedePrev?: string;
     hostMrpType?: string;
     hostOrganization?: string;

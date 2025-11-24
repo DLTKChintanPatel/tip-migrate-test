@@ -73,7 +73,6 @@ public class TcmInventoryRequalification extends DomainBase {
     private Long mechanicalLifeUpdateValue;
     private String handlingLifeUpdateType;
     private Long handlingLifeUpdateValue;
-    private String reasonForAdjustment;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfInvManRecShi;
@@ -376,14 +375,6 @@ public class TcmInventoryRequalification extends DomainBase {
 
     public void setHandlingLifeUpdateValue(Long handlingLifeUpdateValue) {
         this.handlingLifeUpdateValue = handlingLifeUpdateValue;
-    }
-
-    public String getReasonForAdjustment() {
-        return reasonForAdjustment;
-    }
-
-    public void setReasonForAdjustment(String reasonForAdjustment) {
-        this.reasonForAdjustment = reasonForAdjustment;
     }
 
     public Date getDateOfInvManRecShi() {

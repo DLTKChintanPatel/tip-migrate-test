@@ -3673,7 +3673,15 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     insertPartNumber(): void {
         this.partNumberFindFormComponent.loadComponent().then(partNumberFindForm => {
-            partNumberFindForm.showFindForm(false)
+            // Pass the customer number from the current complaint being edited
+            // This ensures part numbers are filtered based on the complaint's customer
+            let params = {};
+            if (this.chRecord?.customerNumber) {
+                params = {
+                    "customerNumber": this.chRecord.customerNumber
+                };
+            }
+            partNumberFindForm.showFindForm(false, params);
         });
     }
 

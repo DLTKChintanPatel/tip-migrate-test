@@ -354,8 +354,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "dataField": 'routingRevision',  // TFS-2506384: Changed from mrpRouteRev
+                "caption":   lang["ROUTING_REVISION"]  // TFS-2506384: Changed from MRP_REVISION
             },
             {
                 "alignment": 'center',

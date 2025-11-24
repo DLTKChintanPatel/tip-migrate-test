@@ -186,8 +186,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "fromHost":               'F',
             "reworkStep":             'F',
             "businessUnit":           this.userData.businessUnit,
-            "addedAt":                new Date().getTime() // this is a unique id for the step without pk
-
+            "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
+            "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {

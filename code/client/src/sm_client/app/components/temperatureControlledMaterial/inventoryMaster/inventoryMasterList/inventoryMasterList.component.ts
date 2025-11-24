@@ -83,7 +83,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     remainingContainerQtyUpdate: number;
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
-	massReasonForAdjustmentOfContainerQty: string;
+	
 	manufactureDateToCalculateShelfExpDate: string;
 
 	// Enhanced Modal Fields (Bug TFS-2331817) - These work with parent component's modal
@@ -518,9 +518,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow);
 
             // Populate new Enhanced Modal fields for grid display (JMW-0001.15)
-            element.mechanicalLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
+            element.roomLifeMinutes = element.remainingRoomMinutes; // Current mechanical life from inventory
             element.handlingLifeMinutes = element.remainingHandlingLifeMinutes; // Current handling life from inventory
-            element.accumulatedTime = element.mechanicalLifeMinutes ? (element.mechanicalLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
+            element.accumulatedTime = element.roomLifeMinutes ? (element.roomLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
             element.stagingLifeMinutes = element.handlingLifeMinutes ? Math.floor(element.handlingLifeMinutes * 0.1) : 0;
             element.newLifeLimitExpDate = null; // Will be calculated when refresh is clicked
         });
@@ -547,9 +547,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             launchedFromHeader: false,
             selectedRows: this.selectedRowsDataForMassUpdate
         });
-
-        // Open the modal directly since both components reference the same modal (JMW-0001.01)
-        showModal('#inventoryMassUpdateModal');
 
         this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
 		this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].manufactureDate);

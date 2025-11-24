@@ -1824,10 +1824,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getFmeType()?.poNumberValidate));
-            } else {
-                this.fmeRecord.fmeSupplier = "";
-                this.fmeRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
             }
         }
     }

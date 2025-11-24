@@ -140,11 +140,17 @@
                     IP and CH.</comment>
             </column>
         </property>
-        <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
+        <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
+        <property name="routingRevision" type="string">
+            <column length="20" name="ROUTING_REVISION">
+                <comment>Routing Revision: The revision of the routing associated with this work order. Previously named MRP_ROUTE_REV.</comment>
+            </column>
         </property>
-        <property name="woRoutingTemplate" type="string">
-            <column length="50" name="WO_ROUTING_TEMPLATE"/>
+        <!-- TFS-2506375: Renamed property from woRoutingTemplate to workOrderTemplateUsed, and column from WO_ROUTING_TEMPLATE to WORK_ORDER_TEMPLATE_USED -->
+        <property name="workOrderTemplateUsed" type="string">
+            <column length="50" name="WORK_ORDER_TEMPLATE_USED">
+                <comment>Work Order Template Used: The routing template code that was used to create this work order's routing.</comment>
+            </column>
         </property>
         <property name="woRoutingTemplateRev" type="java.lang.Long">
             <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>
@@ -155,9 +161,10 @@
         <property name="dateModifiedRouting" type="timestamp">
             <column length="7" name="DATE_MODIFIED_ROUTING"/>
         </property>
-        <property name="routeRev" type="java.lang.Long">
-            <column name="ROUTE_REV" precision="10" scale="0">
-                <comment>Route Revision: Routing Revision for that part number.</comment>
+        <!-- TFS-2506375: Renamed property from routeRev to auditTrailRevision, and column from ROUTE_REV to AUDIT_TRAIL_REVISION -->
+        <property name="auditTrailRevision" type="java.lang.Long">
+            <column name="AUDIT_TRAIL_REVISION" precision="10" scale="0">
+                <comment>Audit Trail Revision: The current routing header revision number. This is an incrementing counter that tracks changes to the work order routing.</comment>
             </column>
         </property>
         <property name="routingFromHost" type="string">

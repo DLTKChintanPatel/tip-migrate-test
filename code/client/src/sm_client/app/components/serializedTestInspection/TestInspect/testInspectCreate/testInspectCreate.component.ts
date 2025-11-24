@@ -1944,7 +1944,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if ("T" == this.operation?.preventIfPriorIncomplete) {
             let openParams: WorkOrderSnOperationsListRequestDTO = {
                 "workOrder":     this.dataObject.workOrder,
-                "routeRev":      this.routeRev,
+                "auditTrailRevision": this.routeRev,
                 "businessUnit":  this.userData.businessUnit,
                 "serialNumList": this.assignedSerialNumbers,
                 "operationCode": this.dataObject.operationCode,

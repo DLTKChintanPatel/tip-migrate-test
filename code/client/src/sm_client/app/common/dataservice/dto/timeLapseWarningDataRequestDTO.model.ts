@@ -1,7 +1,7 @@
 import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
 export interface TimeLapseWarningDataRequestDTO extends BaseRequestDTO {
     workOrder?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     moduleName?: string;
     snsn?: number;
     operationStepPk?: number;

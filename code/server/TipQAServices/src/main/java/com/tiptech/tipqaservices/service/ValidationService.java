@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
@@ -129,6 +130,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
@@ -180,7 +182,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -273,6 +274,9 @@ public class ValidationService {
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
+
+    @Autowired
+    private GRouteCodeDAO gRouteCodeDAO;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -618,6 +622,26 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aCommodityCode.equals(aRecord.getCommRefNum()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "commodity code", aCommodityCode);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateRouteCode(String routeCode, Long routeNumber, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(routeCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<GRouteCode> aRecords = gRouteCodeDAO.getRouteCodeList(routeCode, null, routeNumber, businessUnits);
+            resultPair.isSuccessful = (aRecords != null && !aRecords.isEmpty() &&
+                aRecords.stream().anyMatch(record ->
+                    routeCode.equals(record.getRouteCode()) &&
+                    routeNumber.equals(record.getRouteNumber()) &&
+                    "A".equals(record.getRStatus())));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "route code/route number combination", routeCode);
             }
         }
 

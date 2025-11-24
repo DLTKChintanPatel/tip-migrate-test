@@ -299,6 +299,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                             this.smSupplierStatusGridData[index] = data.supplierStatusList[0];
                             this.domain.dataEdited = false;
+                            if (this.domain.currentSupplier) {
+                                this.domain.currentSupplier.supplierStatus = rowData.supplierStatus;
+                                if (rowData.newStatus) {
+                                    this.domain.currentSupplier.mrp_Status = rowData.newStatus;
+                                }
+                            }
                             this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                         }
                     });

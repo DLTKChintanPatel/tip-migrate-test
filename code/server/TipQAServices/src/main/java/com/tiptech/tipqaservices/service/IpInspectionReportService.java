@@ -300,7 +300,11 @@ public class IpInspectionReportService {
                         request.isPrintAttachment());
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
                 ipCriteriaRecord.setResultContent(ipCriteria.getResultContent());
-
+                if ("A".equals(ipCriteria.getMeasurementType())) {
+                    ipCriteriaRecord.setResult(ipCriteria.getAttribute());
+                } else if ("V".equals(ipCriteria.getMeasurementType())) {
+                    ipCriteriaRecord.setResult(ipCriteria.getMeasure() != null ? ipCriteria.getMeasure().toString() : null);
+                }
                 // num results
                 List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(),
                         ipRecord.getBusinessUnit(), ipCriteria.getCritCode(), ipCriteria.getCritSN(),
