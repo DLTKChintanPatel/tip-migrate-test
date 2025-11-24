@@ -31,7 +31,7 @@ public class OperationStepBatchDTO {
     private long gOperationPk;
     private long opcodeRevision;
     private String businessUnit;
-    private long routeRev;
+    private long auditTrailRevision;
     private String opControlManufacturing;
     private String launchExternalType;
     private String allowProcessPreReleaseTcm; //op
@@ -82,9 +82,9 @@ public class OperationStepBatchDTO {
     private long planNumber;
     private long planRevision;
     private String partRevision;
-    private String templateRouterCodeUsed;
+    private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
-    private Long templateRouteNumberUsed;
+    private Long routingNumber;
     private String hostOrganization;
 
 
@@ -230,12 +230,12 @@ public class OperationStepBatchDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public long getRevision() {
@@ -490,12 +490,12 @@ public class OperationStepBatchDTO {
         this.consumedSerialPks = consumedSerialPks;
     }
 
-    public String getTemplateRouterCodeUsed() {
-        return templateRouterCodeUsed;
+    public String getTemplateRouteCodeUsed() {
+        return templateRouteCodeUsed;
     }
 
-    public void setTemplateRouterCodeUsed(String templateRouterCodeUsed) {
-        this.templateRouterCodeUsed = templateRouterCodeUsed;
+    public void setTemplateRouteCodeUsed(String templateRouteCodeUsed) {
+        this.templateRouteCodeUsed = templateRouteCodeUsed;
     }
 
     public Long getTemplateRouteRevUsed() {
@@ -506,12 +506,12 @@ public class OperationStepBatchDTO {
         this.templateRouteRevUsed = templateRouteRevUsed;
     }
 
-    public Long getTemplateRouteNumberUsed() {
-        return templateRouteNumberUsed;
+    public Long getRoutingNumber() {
+        return routingNumber;
     }
 
-    public void setTemplateRouteNumberUsed(Long templateRouteNumberUsed) {
-        this.templateRouteNumberUsed = templateRouteNumberUsed;
+    public void setRoutingNumber(Long routingNumber) {
+        this.routingNumber = routingNumber;
     }
 
 

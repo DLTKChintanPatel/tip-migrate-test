@@ -24,5 +24,6 @@ export interface FindAssigneeRequestDTO {
     supplier?: string;
     siteCode?: string;
     includeInternalContact?: boolean;
+    includeInactive?: boolean;
     supplierSiteCodeMap?: { [key: string]: string[] };
 }

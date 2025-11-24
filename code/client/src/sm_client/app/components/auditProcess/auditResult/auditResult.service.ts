@@ -163,6 +163,9 @@ export class AuditResultService {
     }
 
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
+        // Check if audit is completed with editCompletedAudit set to false
+        let isCompletedNotEditable = auditCriteriaAndDetails?.auditRecord?.auditStatus == "C" &&
+                                      (!thisScope.domain?.getAmPwadmin() || thisScope.domain?.getAmPwadmin()?.editCompletedAudit == 'F');
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -200,7 +203,7 @@ export class AuditResultService {
                 "caption":      lang.WEIGHT
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.score',
                 "editCellTemplate": 'scoreEditTemplate',
@@ -222,7 +225,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":    'center',
                 "dataField":    'amResult.pfCode',
                 "caption":      lang.PASS_OR_FAIL,
@@ -239,7 +242,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing":  !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment":          'center',
                 "dataField":          'amResult.caRequired',
                 "caption":            lang.CA_REQUIRED,
@@ -257,7 +260,7 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": !isCompletedNotEditable && thisScope.params?.auditApproved == 'F' ? true : false,
                 "alignment": 'center',
                 "dataField": 'amResult.operationStatus',
                 "caption":   lang.CRITERIA_STATUS,

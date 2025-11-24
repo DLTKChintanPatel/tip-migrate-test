@@ -2824,12 +2824,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (!listNullOrEmpty(this.associatedWoListGridData) || this.ncRecord.modLinkFrom == "IP") {
             this.lookUpUIElementById.get("workOrder").isReadOnly = true;
         }
-        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
+        this.lookUpUIElementById.get("workOrder").isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating ? true : false;
         if (this.lookUpUIElementById.get("workOrder").isAddButtonEnable) {
             this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = true;
-            if (!this.ncRecord || (this.ncRecord && (
-                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
-                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+            if (!this.ncRecord || (this.ncRecord && this.ncRecord.ncStatus != 'NEW')) {
                 this.lookUpUIElementById.get("workOrder").isAssociatedAddDeleteEnable = false;
             }
         }
@@ -3089,7 +3087,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     } else if (data.workOrder) {
                         let workOrder = data.workOrder;
                         this.workOrder = workOrder;
-                        this.ncRecord.ncLotQty = null;
+                        if (listNullOrEmpty(this.associatedWoListGridData)) {
+                            this.ncRecord.ncLotQty = null;
+                        }
+                        
                         this.stepQty = workOrder.orderQty;
                         if (this.ncRecord.stepOrder) {
                             this.getRouting().then(() => {
@@ -3180,7 +3181,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkNcQuantity(): void {
-        if (this.workOrder && this.stepQty > 0) {
+        if (this.workOrder && this.stepQty > 0 && listNullOrEmpty(this.associatedWoListGridData)) {
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.stepQty;
@@ -4654,6 +4655,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen(): void {
         this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
+        if(this.ncRecord.workOrder){
+            this.oldWorkOrder = this.ncRecord.workOrder;
+        }
+        if(this.ncRecord.ncRecNum){
+            this.loadedRecNum = this.ncRecord.ncRecNum;
+        }
+        if(this.ncRecord.ncPo){
+            this.oldPoNumber = this.ncRecord.ncPo;
+        }
         this.loadedPn = this.ncRecord.ncPn;        
         this.populateCodes();
         // getDefaultContacts
@@ -4817,6 +4827,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         // Only load PO and associated details if all three PO fields are populated
         if (this.ncRecord.ncPo && this.ncRecord.ncLn != null && this.ncRecord.releaseNum != null) {
+            // All three PO fields filled - proceed with validation
             this.loadPOAndAssociatedDetails([ "V", "N", "L" ].includes(this.ncType.poNumberValidate));
         }
         // Do not clear part fields when PO fields are incomplete - only load new data when all fields are complete
@@ -4857,6 +4868,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+            // Validate PO fields to prevent API call with null/undefined values
+            if (!this.userData?.businessUnit || !this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+                return;
+            }
+
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -4865,34 +4881,41 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
 
             this.ncIdentificationService.validatePO(params)
-                .subscribe(data => {
-                    let message = data.message;
-                    if (message && shouldDisplayValidation) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            this.poValidationFailure();
-                        } else {
-                            this.clearPartNumberAndRelatedFields();
-
-                            if (this.ncType.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
-                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                            this.poValidationSuccess(data);
-                                        } else {
-                                            this.poValidationFailure();
-                                            this.isPoValid = true;
-                                        }
-                                    });
-                            } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                .subscribe({
+                    next: (data) => {
+                        let message = data.message;
+                        if (message && shouldDisplayValidation) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
+                            } else {
+                                this.clearPartNumberAndRelatedFields();
+
+                                if (this.ncType.poNumberValidate === 'L') {
+                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                        .then(response => {
+                                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                                this.poValidationSuccess(data);
+                                            } else {
+                                                this.poValidationFailure();
+                                                this.isPoValid = true;
+                                            }
+                                        });
+                                } else {
+                                    this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.poValidationFailure();
+                                }
                             }
+                        } else {
+                            this.poValidationSuccess(data);
                         }
-                    } else {
-                        this.poValidationSuccess(data);
+                    },
+                    error: (error) => {
+                        // Handle API errors to prevent unhandled console errors
+                        console.error('Error validating PO:', error);
+                        this.poValidationFailure();
                     }
                 });
     }
@@ -6774,8 +6797,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addAssocWO() {
         this.addingAssociatedWO = true;
         this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
+        const findFormParams = this.ncRecord.ncSerials == 'T' ? { requiresSerial: true } : undefined;
         this.workOrderFindForm.loadComponent().then(element => {
-            element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
+            element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn, undefined, findFormParams);
         });
     }
 
@@ -6930,6 +6954,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (!this.validateWorkOrderSerialAllocation(data)) {
+                return;
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.traceGridContainer);
                 this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode, this.assignGridContainer);
@@ -6981,6 +7007,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             for (let i = 0; i < selectedNcLineRows.length; i++) {
                 selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
             }
+
+            // Filtering out duplicate Letters
+            selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
         }
 
         let serialNumbers = [];
@@ -7015,6 +7044,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.tipSharedService.angularDataService.findSerialAssignList(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (!this.validateWorkOrderSerialAllocation(data)) {
+                return;
             } else {
                 let serials = data.serialAssignList;
                 let serialNumbers = [];
@@ -7047,15 +7078,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
+        selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
         let params: NcAssocWorkOrdersListRequestDTO = {
-            "ncsn":                  this.ncRecord.ncsn,
-            "businessUnit":          this.userData.businessUnit,
-            "workOrder":             this.assocWo.workOrder,
-            "workOrderList":         this.associatedWoListGridData,
-            "selectedNcLetterLines": selectedNcLetterLines,
-            "traceabilityList":      serialNumbers,
-            "isSerialized":          (this.ncRecord.ncSerials == 'T'),
-            "ncQtyToAddOrRemove":    this.ncQtyToAddOrRemove
+            "ncsn":                           this.ncRecord.ncsn,
+            "businessUnit":                   this.userData.businessUnit,
+            "associatedWorkOrder":             this.assocWo.workOrder,
+            "workOrderList":                  this.associatedWoListGridData,
+            "selectedNcLetterLines":          selectedNcLetterLines,
+            "traceabilityList":               serialNumbers,
+            "isSerialized":                   (this.ncRecord.ncSerials == 'T'),
+            "ncQtyToAddOrRemove":             this.ncQtyToAddOrRemove,
+            "workOrder":                      this.ncRecord.workOrder
         };
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
@@ -8316,9 +8349,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 	}
 	
     isValidPo(): Promise<boolean> {
+		// Validate required fields before making API call
+		if (!this.userData?.businessUnit || !this.ncRecord?.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+			return Promise.resolve(false);
+		}
+
 		let params = {
 			"businessUnit": this.userData.businessUnit,
-			"poNumber":     (this.ncRecord.ncPo)?.toUpperCase(),
+			"poNumber":     (this.ncRecord.ncPo).toUpperCase(),
 			"poLine":       this.ncRecord.ncLn,
 			"releaseNum":   this.ncRecord.releaseNum
 		};
@@ -8327,10 +8365,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 			.then(data => {
 				if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
 					isValidPoNumber = false;
-				} 
+				}
 				return isValidPoNumber;
 			})
-		 
+			.catch(error => {
+				// Handle API errors to prevent unhandled promise rejections
+				console.error('Error validating PO:', error);
+				return false;
+			});
 	}
 
     updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
@@ -8496,5 +8538,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.isNcUpdating = true;
             this.saveData();
         }
+    }
+
+    /**
+     * Validates if the work order has all serial numbers allocated.
+     * Checks if serialAssignList.length is less than woQtyToAdd.
+     * If validation fails, shows a warning message and returns false.
+     * @param data - Response data from findSerialAssignList
+     * @returns true if validation passes, false if validation fails
+     */
+    validateWorkOrderSerialAllocation(data: any): boolean {
+        if (data && data.serialAssignList && data.serialAssignList.length < this.woQtyToAdd) {
+            this.tipSharedService.messageDialogBoxService.show(
+                this.getVariMessage("WORK_ORDER_SERIAL_NUMBERS_NOT_ALL_ALLOCATED"),
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
+            return false;
+        }
+        return true;
     }
 }

@@ -70,9 +70,9 @@
             (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
-            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].AUDIT_TRAIL_REVISION}}">{{vari[0].AUDIT_TRAIL_REVISION}}</label>
+            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.auditTrailRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].AUDIT_TRAIL_REVISION, 'Audit_Trail_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
@@ -80,9 +80,9 @@
             (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
-            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label>
+            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routingRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
@@ -273,10 +273,10 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vari[0].OLD_MRP_REVISION }}</label>
+                        <label>{{ vari[0].OLD_ROUTING_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routingRevision" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="margin-btn-rows">
@@ -308,10 +308,10 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vari[0].NEW_MRP_REVISION }}</label>
+                        <label>{{ vari[0].NEW_ROUTING_REVISION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="routingRevision" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

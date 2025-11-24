@@ -191,7 +191,7 @@ public class WorkOrderController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 logger.debug("TWJ-8149: Started Fetching Operation List.");
-                if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
+                if (request.getWorkOrder() != null && request.getAuditTrailRevision() != 0 && request.validate()) {
                     response = workOrderService.getWorkOrderOperationsList(request);
                 }
             }else{
@@ -900,7 +900,7 @@ public class WorkOrderController {
                 payload.setFromChangeEvent(true);
                 payload.setAuthorInfo(userInfo);
                 payload.setBusinessUnit(req.getBusinessUnit());
-                payload.setRoutingRev(req.getQryResult().getRouteRev() == null? 0: req.getQryResult().getRouteRev());
+                payload.setRoutingRev(req.getQryResult().getAuditTrailRevision() == null? 0: req.getQryResult().getAuditTrailRevision());
                 payload.setWorkOrderRevision(req.getQryResult().getWorkOrderRevision());
                 payload.setChangeEventNum(response.getWorkOrder().getChangeEventNum());
                 payload.setHoldStepOrder(response.getWorkOrder().getHoldStepOrder());
@@ -1082,7 +1082,7 @@ public class WorkOrderController {
                     payload.setFromChangeEvent(true);
                     payload.setAuthorInfo(userInfo);
                     payload.setBusinessUnit(workOrders.getBusinessUnit());
-                    payload.setRoutingRev(workOrders.getRouteRev() == null? 0: workOrders.getRouteRev());
+                    payload.setRoutingRev(workOrders.getAuditTrailRevision() == null? 0: workOrders.getAuditTrailRevision());
                     payload.setWorkOrderRevision(workOrders.getWorkOrderRevision());
                     payload.setChangeEventNum(workOrders.getChangeEventNum());
                     payload.setHoldStepOrder(workOrders.getHoldStepOrder());

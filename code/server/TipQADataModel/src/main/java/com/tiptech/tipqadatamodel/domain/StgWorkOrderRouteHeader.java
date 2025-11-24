@@ -12,8 +12,7 @@ import lombok.AllArgsConstructor;
 public class StgWorkOrderRouteHeader extends StgMasterBase {
     private long workOrderRouteHeaderId;
     private String workOrder;
-    private String mrpRouteRev;
-    
+    private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
     private Long templateRouteNumberUsed;
@@ -38,12 +37,13 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506375: Renamed from getMrpRouteRev/setMrpRouteRev
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getTemplateRouteCodeUsed() {
@@ -83,7 +83,7 @@ public class StgWorkOrderRouteHeader extends StgMasterBase {
         return "StgWorkOrderRouteHeader{" +
                 "workOrderRouteHeaderId=" + workOrderRouteHeaderId +
                 ", workOrder='" + workOrder + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +  // TFS-2506375: Renamed from mrpRouteRev
                 ", templateRouteCodeUsed='" + templateRouteCodeUsed + '\'' +
                 ", templateRouteRevUsed=" + templateRouteRevUsed +
                 ", templateRouteNumberUsed=" + templateRouteNumberUsed +

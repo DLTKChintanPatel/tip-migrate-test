@@ -39,7 +39,9 @@ public class ManufacturingPlanDTO {
     private Date dateModified;
     private String alternate;
     private long latestPlanRevision;
-    private String mrpRouteRev;
+    // TFS-2506384: Commented out old property - replaced by routingRevision
+    // private String mrpRouteRev;
+    private String routingRevision;  // TFS-2506384: New property name (renamed from mrpRouteRev)
     private Long cmRecordPk;
     private Long shopFloorHeaderMtsn;
     private long shopFloorHeaderAttachGrp;
@@ -109,7 +111,7 @@ public class ManufacturingPlanDTO {
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
         this.alternate = (String)element[i++];
-        this.mrpRouteRev = (String)element[i++];
+        this.routingRevision = (String)element[i++];  // TFS-2506384: Changed from mrpRouteRev
         this.latestPlanRevision =  element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
         this.partDesc = (String)element[i++];
@@ -216,12 +218,23 @@ public class ManufacturingPlanDTO {
         this.latestPlanRevision = latestPlanRevision;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    // TFS-2506384: Commented out old getter/setter - replaced by getRoutingRevision/setRoutingRevision
+    // public String getMrpRouteRev() {
+    //     return mrpRouteRev;
+    // }
+    //
+    // public void setMrpRouteRev(String mrpRouteRev) {
+    //     this.mrpRouteRev = mrpRouteRev;
+    // }
+
+    // TFS-2506384: New getter for routingRevision property
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    // TFS-2506384: New setter for routingRevision property
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public void setPartDesc(String partDesc) {

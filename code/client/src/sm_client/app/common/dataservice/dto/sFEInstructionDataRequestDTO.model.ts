@@ -15,7 +15,7 @@ export interface SFEInstructionDataRequestDTO extends BaseRequestDTO {
     routeNumber?: number;
     planNumber?: number;
     planRevision?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     alternate?: string;
     isFromSFEInstruction?: boolean;
     operator?: string;

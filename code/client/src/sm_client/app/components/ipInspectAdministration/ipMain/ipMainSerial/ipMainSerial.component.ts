@@ -47,6 +47,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     traceBySerialGridSelectedData: SerialDTO;
     invalidSerialRange: boolean;
     disOkRemoveSerialBtn: boolean;
+    skipNextSelectionChanged: boolean;
 
     @ViewChild(GridComponent) serialGridComponent: GridComponent;
     @ViewChild(GridComponent) traceBySerialGridComponent: GridComponent;
@@ -236,6 +237,11 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            // Skip if we're handling selection manually (from keyboard or click)
+            if (this.skipNextSelectionChanged) {
+                this.skipNextSelectionChanged = false;
+                return;
+            }
             if (e.selectedRowsData.length > 0) {
                 e.component.saveEditData();
                 this.selectedRowIndex =  e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -244,8 +250,13 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (e.rowIndex >= 0) {
+            if (e.rowIndex >= 0 && e.data) {
+                // Set flag to skip onSelectionChanged event
+                this.skipNextSelectionChanged = true;
                 e.component.selectRowsByIndexes([e.rowIndex]);
+                // Directly update selection state to ensure consistency
+                this.selectedRowIndex = e.rowIndex;
+                this.traceBySerialGridSelectedData = e.data.serialNum as SerialDTO;
             }
         };
         gridConfig.onKeyDown = (e) => {
@@ -253,7 +264,16 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 setTimeout(() => {
                     const focusedRowIndex = e.component.option('focusedRowIndex');
                     if (focusedRowIndex !== undefined && focusedRowIndex >= 0) {
+                        // Set flag to skip onSelectionChanged event
+                        this.skipNextSelectionChanged = true;
                         e.component.selectRowsByIndexes([focusedRowIndex]);
+                        // Directly update selection state using the actual grid data
+                        this.selectedRowIndex = focusedRowIndex;
+                        // Get data directly from the grid's data source
+                        const rowData = this.traceBySerialGridData[focusedRowIndex];
+                        if (rowData) {
+                            this.traceBySerialGridSelectedData = rowData.serialNum as SerialDTO;
+                        }
                     }
                 }, 0);
             }

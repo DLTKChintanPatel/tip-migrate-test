@@ -193,6 +193,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.domain.setRecordEdited(true);
         this.changeRecordTo(this.domain.getNewRecord(this.userData));
         this.copyHeaderFromCurrentRecord(copyRecord);
+        this.domain.dispatchEvent("COPY_HEADER");
     }
 
     deleteSelectedRecord() {

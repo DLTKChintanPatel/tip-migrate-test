@@ -11,7 +11,8 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     private String routeCode;
     private String routeDesc;
     private String whoModified;
-    private long routeRev;
+    // TFS-2434522 / TFS-2506384: Renamed from routeRev to auditTrailRevision to match GRouteCode entity
+    private long auditTrailRevision;
     private Date dateModified;
     private String businessUnit;
     private String ncnumber;
@@ -54,12 +55,13 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
         this.whoModified = whoModified;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    // TFS-2434522 / TFS-2506384: Renamed from getRouteRev/setRouteRev to match GRouteCode entity
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public Date getDateModified() {

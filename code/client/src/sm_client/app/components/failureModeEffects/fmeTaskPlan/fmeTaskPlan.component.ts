@@ -1563,9 +1563,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let copiedRecord = lodash.cloneDeep(this.fmeRecord);
         copiedRecord.fmeTaskPlanGridData = this.fmeTaskPlanGridData;
         const selectedFmeTaskPlanForCa = this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance().getSelectedRowsData();
+        // Use CA Required filtered list as fallback instead of main grid selection
         copiedRecord.fmeTaskPlanRecordsForCaList = selectedFmeTaskPlanForCa.length > 0
                                                     ? selectedFmeTaskPlanForCa
-                                                    : this.fmeTaskPlanGridComponent.getGridInstance().getSelectedRowsData();
+                                                    : this.fmeTaskPlanRecordsForCaList;
         Promise.all(list).then(lines => {
             let params: LinkedCaCreationParams = {
                 "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification

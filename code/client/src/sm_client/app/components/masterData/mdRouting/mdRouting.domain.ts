@@ -110,9 +110,9 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     emptyHeader() {
         this.routingData.routeCode = {
             routeCode: null,
-            routeRev: null,
+            auditTrailRevision: null,
             routeNumber: null,
-            mrpRouteRev: null,
+            routingRevision: null,
             planNumber: null,
             routeDesc: null,
             alternate: null,
