@@ -4,15 +4,15 @@
         <!-- Grid Action Buttons -->
         <div class="tipitem" style="margin-bottom: 10px;">
             <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
-                (click)="insertTask()">Add New Row</button>
+                (click)="insertTask()">{{vari[0].ADD_NEW_ROW}}</button>
             <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
-                (click)="insertRowAbove()" style="margin-left: 5px;">Insert Above</button>
+                (click)="insertRowAbove()" style="margin-left: 5px;">{{vari[0].INSERT_ABOVE}}</button>
             <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly"
-                (click)="insertRowBelow()" style="margin-left: 5px;">Insert Below</button>
+                (click)="insertRowBelow()" style="margin-left: 5px;">{{vari[0].INSERT_BELOW}}</button>
             <button class="btn btn-primary btn-md" type="button" [disabled]="deleteDisable()"
-                (click)="clickDelete()" style="margin-left: 5px;">Delete Selected Rows</button>
+                (click)="clickDelete()" style="margin-left: 5px;">{{vari[0].DELETE_SELECTED_ROWS}}</button>
             <button class="btn btn-primary btn-md" type="button" [disabled]="!canCreateCa()"
-                (click)="openFmeTaskPlanRecordsForCaModal()" style="margin-left: 5px;">Create CA</button>
+                (click)="openFmeTaskPlanRecordsForCaModal()" style="margin-left: 5px;">{{vari[0].CREATE_CA}}</button>
             <button class="btn btn-primary btn-md" type="button" [disabled]="isScreenViewOnly || isTaskPlanRestrictToClose"
                 (click)="clickComplete()" style="margin-left: 5px;">{{vari[0].COMPLETE_REOPEN}}</button>
         </div>

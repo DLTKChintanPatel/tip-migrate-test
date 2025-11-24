@@ -81,13 +81,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     fmeTaskPlanGridData:  FmeTaskPlanDTO[];
     fmeTaskPlanGridHelper: TipAgGridHelper;
 
-    // Selection-aware editing state tracking
     private lastEditedRowIndex: number = -1;
     private selectedRowIndicesBeforeEdit: Set<number> = new Set();
     private oldValueBeforeEdit: any = null;
     private editedField: string = '';
 
-    // @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;  // Commented out - migrating to AG Grid
+    // @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGrid: TipAgGridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
 
@@ -144,7 +143,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_GRID_GENERIC_NAME;
         this.fmeTaskPlanRecordsForCaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER;
         this.fmeTaskPlanRecordsForCaGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME;
-        // CRITICAL: Initialize grid config and data BEFORE ngAfterViewInit
         this.initializeGrid();
         // Initialize empty data array
         if (!this.fmeTaskPlanGridData) {
@@ -160,8 +158,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
-            // If isFmeUpdating is false, it means Cancel was clicked (not navigation)
-            // In that case, just reset and reload without saving
             if (!this.domain.isFmeUpdating) {
                 this.isModified = false;
                 this.activate(true);
@@ -232,12 +228,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     initializeGrid() {
-        // Create grid configuration
         this.fmeTaskPlanGridConfig = TipAgGridComponent.getGridDefaultConfig(
             this.fmeTaskPlanGridContainer
         );
 
-        // Define all columns based on DevExtreme config
         this.fmeTaskPlanGridConfig.columns = [
             {
                 field: "rowDrag",
@@ -330,7 +324,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // singleClickEdit: true,
                 cellEditor: "agSelectCellEditor",
                 cellEditorParams: (params: any) => {
-                    // Return the actual severity value to the editor, not the composite value
                     return {
                         values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
                         value: params.data.severity
@@ -345,7 +338,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 filter: 'agSetColumnFilter',
                 filterParams: {
                     keyCreator: (params: any) => {
-                        // Extract severity from composite value: "effects__SPAN__severity"
                         if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                             const parts = params.value.split('__SPAN__');
                             return parts.length > 1 ? parts[1] : '';
@@ -353,7 +345,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         return params.value ? params.value.toString() : '';
                     },
                     valueFormatter: (params: any) => {
-                        // Display the severity value in filter
                         if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                             const parts = params.value.split('__SPAN__');
                             return parts.length > 1 ? parts[1] : params.value;
@@ -364,7 +355,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 valueFormatter: (params: any) => {
                     if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                         const parts = params.value.split('__SPAN__');
-                        // Return the part after __SPAN__, even if it's an empty string
                         return parts.length > 1 ? parts[1] : '';
                     }
                     return params.value ? params.value.toString() : '';
@@ -403,12 +393,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         width: 150,
                         columnGroupShow: "open",
                         singleClickEdit: true,
-                        // Use valueGetter to create composite value for AG Grid's automatic spanning
-                        // This matches the POC approach and enables proper cell spanning based on causes
                         valueGetter: (params: any) => {
                             // Create spanning value: cause + prevention control
                             if (params.data) {
-                                // Handle null/undefined by using empty string to avoid "null"/"undefined" strings
                                 const preventionControl = params.data.preventionControl ?? '';
                                 return `${params.data.causes}__SPAN__${preventionControl}`;
                             }
@@ -417,7 +404,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         filter: 'agSetColumnFilter',
                         filterParams: {
                             keyCreator: (params: any) => {
-                                // Extract preventionControl from composite value: "causes__SPAN__preventionControl"
                                 if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                     const parts = params.value.split('__SPAN__');
                                     return parts.length > 1 ? parts[1] : '';
@@ -425,7 +411,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                // Display the preventionControl value in filter
                                 if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                     const parts = params.value.split('__SPAN__');
                                     return parts.length > 1 ? parts[1] : params.value;
@@ -434,10 +419,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             }
                         },
                         valueFormatter: (params: any) => {
-                            // Display only the prevention control value for editing
                             if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                 const parts = params.value.split('__SPAN__');
-                                // Return the part after __SPAN__, even if it's an empty string
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value || '';
@@ -445,13 +428,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         cellRenderer: (params: any) => {
                             if (!params.data) return '';
 
-                            // Extract the actual prevention control value (after __SPAN__)
                             let actualValue = params.value || '';
                             if (typeof actualValue === 'string' && actualValue.includes('__SPAN__')) {
                                 actualValue = actualValue.split('__SPAN__')[1] || '';
                             }
 
-                            const rowData = params.data; // Capture the row data object
+                            const rowData = params.data;
 
                             // Create container with find form icon
                             const container = document.createElement('div');
@@ -480,8 +462,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             container.appendChild(icon);
                             return container;
                         },
-                        // Use text editor and tell it to use the formatter
-                        // This ensures the editor shows only the prevention control value, not the composite with __SPAN__
                         cellEditor: 'agTextCellEditor',
                         cellEditorParams: {
                             useFormatter: true,
@@ -519,7 +499,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         filter: 'agSetColumnFilter',
                         filterParams: {
                             keyCreator: (params: any) => {
-                                // Extract occurrence from composite value: "causes__SPAN__occurrence"
                                 if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                     const parts = params.value.split('__SPAN__');
                                     return parts.length > 1 ? parts[1] : '';
@@ -527,7 +506,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                // Display the occurrence value in filter
                                 if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                     const parts = params.value.split('__SPAN__');
                                     return parts.length > 1 ? parts[1] : params.value;
@@ -538,7 +516,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         valueFormatter: (params: any) => {
                             if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                 const parts = params.value.split('__SPAN__');
-                                // Return the part after __SPAN__, even if it's an empty string
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value ? params.value.toString() : '';
@@ -557,7 +534,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             if (!params.data) return '';
 
                             const value = params.value || '';
-                            const rowData = params.data; // Capture the row data object
+                            const rowData = params.data;
 
                             // Create container with find form icon
                             const container = document.createElement('div');
@@ -570,7 +547,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             textSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px;';
                             container.appendChild(textSpan);
 
-                            // Find form icon button (3 vertical dots) - positioned absolutely on the right
                             const icon = document.createElement('span');
                             icon.className = 'cell-findform glyphicon glyphicon-option-vertical';
                             icon.title = 'Find Detection Control';
@@ -578,7 +554,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                             icon.addEventListener('click', (e) => {
                                 e.stopPropagation();
-                                // Find the row index dynamically from the data array
                                 const rowIndex = this.fmeTaskPlanGridData.findIndex(row => row === rowData);
                                 this.openDetectionControlFindForm(rowIndex);
                             });
@@ -603,7 +578,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         singleClickEdit: true,
                         cellEditor: "agSelectCellEditor",
                         cellEditorParams: (params: any) => {
-                            // Return the actual detection value to the editor, not a composite value
                             return {
                                 values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
                                 value: params.data.detection
@@ -1056,9 +1030,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 width: 110,
                 spanRows: false,
                 editable: (params: any) => {
-                    // Date Completed is editable only if:
-                    // 1. FME type allows editing date completed
-                    // 2. Task is NOT completed (will be handled by applyEditableLogicToColumns wrapper)
                     const fmeType = this.domain.getFmeType();
                     if (!fmeType || fmeType.editTaskPlanDateComplete !== 'T') {
                         return false;
@@ -1089,7 +1060,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             this.isModified = true;
                             this.dataModified();
 
-                            // CRITICAL: Create NEW array reference to trigger Angular change detection
                             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
 
                             return true;
@@ -1134,7 +1104,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         // Key expression for row identification
         this.fmeTaskPlanGridConfig.keyExpr = 'fmeTaskPlanPk';
 
-        // Wire up selection-aware editing event handlers
         this.fmeTaskPlanGridConfig.onCellEditingStarted = (event: any) => {
             this.onCellEditingStarted(event);
         };
@@ -1154,8 +1123,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Grid ready handler - set up auto-sizing listener
         this.fmeTaskPlanGridConfig.onGridReady = (params: any) => {
-            // Listen to modelUpdated event which fires after any data change
-            // This is cleaner than calling autoSizeColumns in multiple event handlers
             params.api.addEventListener('modelUpdated', () => {
                 // Exclude rowDrag and checkbox columns from auto-sizing
                 const allColumnIds = params.api.getAllGridColumns()
@@ -1206,13 +1173,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     if (params.data && this.isTaskCompleted(params.data)) {
                         return false;
                     }
-
-                    // If original editable was a function, call it
                     if (typeof originalEditable === 'function') {
                         return originalEditable(params);
                     }
 
-                    // Otherwise return the original boolean value (or default to true)
                     return originalEditable !== false;
                 };
             }
@@ -1220,7 +1184,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     activate(isLockingFmeRecord?: boolean) {
-        // Save current selection before reloading
         const selectedRowKeys: number[] = [];
         if (this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
             const selectedNodes = this.fmeTaskPlanGrid.agGrid.api.getSelectedNodes();
@@ -1267,10 +1230,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         ];
 
         Promise.all([promises]).then(() => {
-            // TODO: AG Grid migration - getFmeTaskPlanGridConfig() returns TipGridConfig, needs conversion to TipAgGridConfig
-            // if (!this.fmeTaskPlanGridConfig) {
-            //     this.fmeTaskPlanGridConfig = this.getFmeTaskPlanGridConfig();
-            // }
             if (!this.fmeTaskPlanRecordsForCaGridConfig) {
                 this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig();
             }
@@ -1479,9 +1438,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }
             }
         };
-
-        // TODO: AG Grid migration - TipAgGridHelper doesn't have initGridStateStoring, use initGridStateStoringForPagination
-        // gridConfig.stateStoring = this.fmeTaskPlanGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.fmeTaskPlanRecordsForCaGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
@@ -2420,20 +2376,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if (selectedIndex === -1) return;
 
         const newRow = this.createNewTaskObject();
+        // Set taskSequence to be same as selected row so it inserts at correct position
+        newRow.taskSequence = selectedRow.taskSequence;
 
         // Insert above the selected row
         const newData = [...this.fmeTaskPlanGridData];
         newData.splice(selectedIndex, 0, newRow);
         this.fmeTaskPlanGridData = newData;
-
-        // Resequence taskSequence values after insertion
         this.resequence();
-
-        // Trigger dirty state and record locking
         this.dataModified();
         this.isModified = true;
-
-        // Select the newly inserted row
         setTimeout(() => {
             this.fmeTaskPlanGridComponent.getGridInstance().selectRowsByIndexes([selectedIndex]);
         }, 100);
@@ -2456,19 +2408,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         const newRow = this.createNewTaskObject();
 
+        // Set taskSequence to be slightly higher than selected row so it inserts below
+        newRow.taskSequence = selectedRow.taskSequence + 0.5;
+
         // Insert below the selected row
         const newData = [...this.fmeTaskPlanGridData];
         newData.splice(selectedIndex + 1, 0, newRow);
         this.fmeTaskPlanGridData = newData;
-
-        // Resequence taskSequence values after insertion
         this.resequence();
-
-        // Trigger dirty state and record locking
         this.dataModified();
         this.isModified = true;
-
-        // Select the newly inserted row
         setTimeout(() => {
             this.fmeTaskPlanGridComponent.getGridInstance().selectRowsByIndexes([selectedIndex + 1]);
         }, 100);
@@ -3136,7 +3085,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
 
         // Trigger dirty state and record locking when rows are reordered
-        // This enables save/cancel buttons
         this.dataModified();
         this.isModified = true;
     }

@@ -157,7 +157,7 @@ export class FmeListService {
                 "alignment": 'center',
                 "dataField": 'fmeStyle',
                 "dataType":  'string',
-                "caption":   'FME Style'
+                "caption":   lang.FME_STYLE
             },
             {
                 "alignment": 'center',
