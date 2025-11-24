@@ -45,3 +45,20 @@
   color: #ff0000 !important;
   font-weight: bold !important;
 }
+
+/* Center checkbox in CA Required column */
+::ng-deep .ag-cell-center-checkbox {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-checkbox {
+  margin: 0 !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-checkbox-input-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}

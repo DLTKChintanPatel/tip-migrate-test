@@ -208,7 +208,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // All other FMEA styles (DFMEA, SFMEA, SWFMEA, SEFMEA, FFMEA, LFMEA) use same headers
         const standardHeaders: { [key: string]: string } = {
-            'taskSequence': 'Line #',
+            'taskSequence': 'Doc (Line) Number',
             'item': 'Item',
             'functions': 'Function'
         };
@@ -237,8 +237,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.fmeTaskPlanGridContainer
         );
 
-        console.log('Grid config created:', this.fmeTaskPlanGridConfig);
-
         // Define all columns based on DevExtreme config
         this.fmeTaskPlanGridConfig.columns = [
             {
@@ -250,6 +248,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 sortable: false,
                 filter: false,
                 editable: false,
+                spanRows: false
             },
             {
                 field: "checkbox",
@@ -261,13 +260,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 sortable: false,
                 filter: false,
                 editable: false,
+                spanRows: false
             },
             {
                 field: this.domain.getFmeType()?.fmeStyle === 'PFMEA' ? "operation" : "taskSequence",
                 headerName: this.getColumnHeaderByFmeStyle('taskSequence'),
                 headerClass: this.getColumnHeaderClass('taskSequence'),
                 cellClass: "text-center",
-                width: 80,
+                width: 100,
                 sortable: this.domain.getFmeType()?.fmeStyle != 'PFMEA',
                 spanRows:  this.domain.getFmeType()?.fmeStyle === 'PFMEA',
                 editable: this.domain.getFmeType()?.fmeStyle === 'PFMEA',
@@ -279,8 +279,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: this.domain.getFmeType()?.fmeStyle === 'PFMEA' ? "step" : "item",
                 headerName:  this.getColumnHeaderByFmeStyle('item'),
                 headerClass: this.getColumnHeaderClass('item'),
-                width: 150,
-                spanRows: true,
+                width: 120,
                 sortable: true,
                 valueSetter: (params: any) => {
                     return true;
@@ -290,7 +289,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "functions",
                 headerName: this.getColumnHeaderByFmeStyle('functions'),
                 width: 150,
-                spanRows: true,
                 valueSetter: (params: any) => {
                     return true;
                 }
@@ -299,7 +297,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "requirements",
                 headerName: "Requirements",
                 width: 150,
-                spanRows: true,
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -308,7 +305,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "failureMode",
                 headerName: "Potential Failure Mode",
                 width: 150,
-                spanRows: true,
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -317,7 +313,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "effects",
                 headerName: "Potential Effect(s) of Failure",
                 width: 150,
-                spanRows: true,
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -326,7 +321,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "severity",
                 headerName: "Severity",
                 width: 100,
-                spanRows: true,
                 cellClass: "text-center",
                 cellClassRules: {
                     'rpn-contributing-value': (params: any) => {
@@ -348,6 +342,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     }
                     return '';
                 },
+                filter: 'agSetColumnFilter',
+                filterParams: {
+                    keyCreator: (params: any) => {
+                        // Extract severity from composite value: "effects__SPAN__severity"
+                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                            const parts = params.value.split('__SPAN__');
+                            return parts.length > 1 ? parts[1] : '';
+                        }
+                        return params.value ? params.value.toString() : '';
+                    },
+                    valueFormatter: (params: any) => {
+                        // Display the severity value in filter
+                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                            const parts = params.value.split('__SPAN__');
+                            return parts.length > 1 ? parts[1] : params.value;
+                        }
+                        return params.value ? params.value.toString() : '';
+                    }
+                },
                 valueFormatter: (params: any) => {
                     if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                         const parts = params.value.split('__SPAN__');
@@ -365,7 +378,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "klass",
                 headerName: "Class",
                 headerClass: "vertical-header",
-                spanRows: true,
+                cellEditor: 'agTextCellEditor',
+                cellEditorParams: {
+                    maxLength: 1
+                },
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -374,20 +390,17 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "causes",
                 headerName: "Potential Cause(s) of Failure",
                 width: 150,
-                spanRows: true,
                 valueSetter: (params: any) => {
                     return true;
                 },
             },
             {
                 headerName: "Current Process",
-                headerClass: "text-center",
                 children: [
                     {
                         field: "preventionControl",
                         headerName: "Prevention Control",
                         width: 150,
-                        spanRows: true,
                         columnGroupShow: "open",
                         singleClickEdit: true,
                         // Use valueGetter to create composite value for AG Grid's automatic spanning
@@ -400,6 +413,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 return `${params.data.causes}__SPAN__${preventionControl}`;
                             }
                             return '';
+                        },
+                        filter: 'agSetColumnFilter',
+                        filterParams: {
+                            keyCreator: (params: any) => {
+                                // Extract preventionControl from composite value: "causes__SPAN__preventionControl"
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : '';
+                                }
+                                return params.value ? params.value.toString() : '';
+                            },
+                            valueFormatter: (params: any) => {
+                                // Display the preventionControl value in filter
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : params.value;
+                                }
+                                return params.value ? params.value.toString() : '';
+                            }
                         },
                         valueFormatter: (params: any) => {
                             // Display only the prevention control value for editing
@@ -442,7 +474,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 e.stopPropagation();
                                 // Find the row index dynamically from the data array
                                 const rowIndex = this.fmeTaskPlanGridData.findIndex(row => row === rowData);
-                                console.log('Icon clicked, found rowIndex:', rowIndex);
                                 this.openPreventionControlFindForm(rowIndex);
                             });
 
@@ -456,9 +487,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             useFormatter: true,
                         },
                         valueSetter: (params: any) => {
-                            // DON'T update params.data here!
-                            // The propagation logic in onCellValueChanged will handle ALL updates
-                            // Just return true to indicate the edit was accepted
                             return true;
                         },
                     },
@@ -466,7 +494,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "occurrence",
                         headerName: "Occurrence",
                         width: 100,
-                        spanRows: true,
                         cellClass: "text-center",
                         cellClassRules: {
                             'rpn-contributing-value': (params: any) => {
@@ -489,6 +516,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             }
                             return '';
                         },
+                        filter: 'agSetColumnFilter',
+                        filterParams: {
+                            keyCreator: (params: any) => {
+                                // Extract occurrence from composite value: "causes__SPAN__occurrence"
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : '';
+                                }
+                                return params.value ? params.value.toString() : '';
+                            },
+                            valueFormatter: (params: any) => {
+                                // Display the occurrence value in filter
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : params.value;
+                                }
+                                return params.value ? params.value.toString() : '';
+                            }
+                        },
                         valueFormatter: (params: any) => {
                             if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
                                 const parts = params.value.split('__SPAN__');
@@ -504,6 +550,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     {
                         field: "detectionControl",
                         headerName: "Detection Control",
+                        spanRows: false,
                         width: 150,
                         columnGroupShow: "open",
                         cellRenderer: (params: any) => {
@@ -543,7 +590,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     {
                         field: "detection",
                         headerName: "Detection",
-                        width: 100,
+                        spanRows: false,
+                        width: 110,
                         cellClass: "text-center",
                         cellClassRules: {
                             'rpn-contributing-value': (params: any) => {
@@ -554,15 +602,79 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         editable: true,
                         singleClickEdit: true,
                         cellEditor: "agSelectCellEditor",
-                        cellEditorParams: {
-                            values: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+                        cellEditorParams: (params: any) => {
+                            // Return the actual detection value to the editor, not a composite value
+                            return {
+                                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                                value: params.data.detection
+                            };
                         },
                         valueFormatter: (params: any) => {
                             return params.value ? params.value.toString() : '';
-                        },
-                        valueParser: (params: any) => {
-                            return params.newValue ? parseInt(params.newValue, 10) : null;
                         }
+                    },
+                    {
+                        field: "caRequired",
+                        headerName: "CA Required",
+                        spanRows: false,
+                        width: 120,
+                        editable: false,
+                        columnGroupShow: "open",
+                        cellClass: "ag-cell-center-checkbox",
+                        cellRenderer: 'agCheckboxCellRenderer',
+                        cellRendererParams: (params: any) => ({
+                            disabled: params.data && params.data.taskComplete === 'T'
+                        }),
+                        cellEditor: 'agCheckboxCellEditor',
+                        // Convert 'T'/'F' to boolean for display
+                        valueGetter: (params: any) => {
+                            if (params.data) {
+                                return params.data.caRequired === 'T';
+                            }
+                            return false;
+                        },
+                        // Convert boolean back to 'T'/'F' for storage
+                        valueSetter: (params: any) => {
+                            if (params.data) {
+                                const oldValue = params.data.caRequired;
+                                const newValue = params.newValue ? 'T' : 'F';
+
+                                if (oldValue !== newValue) {
+                                    params.data.caRequired = newValue;
+                                    this.isModified = true;
+                                    this.dataModified();
+
+                                    // Select row when CA Required is checked
+                                    if (newValue === 'T') {
+                                        const rowNode = params.node;
+                                        rowNode.setSelected(true);
+                                    } else {
+                                        // Optionally deselect when unchecked
+                                        const rowNode = params.node;
+                                        rowNode.setSelected(false);
+                                    }
+
+                                    return true;
+                                }
+                            }
+                            return false;
+                        },
+                    },
+                    {
+                        field: "canumber",
+                        headerName: "CA Number",
+                        spanRows: false,
+                        width: 120,
+                        columnGroupShow: "open",
+                        editable: false,
+                    },
+                    {
+                        field: "caStatus",
+                        headerName: "CA Status",
+                        spanRows: false,
+                        width: 120,
+                        columnGroupShow: "open",
+                        editable: false,
                     },
                 ]
             },
@@ -571,28 +683,19 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 headerName: "RPN",
                 width: 80,
                 editable: false,
-                spanRows: true,
                 cellClass: "text-center",
                 valueGetter: (params: any) => {
                     return this.calculateGroupRPN(params.data);
                 },
-                cellClassRules: {
-                    'rpn-critical': (params: any) => {
-                        const calculatedRpn = this.calculateGroupRPN(params.data);
-                        return calculatedRpn >= 200;
-                    },
-                    'rpn-high': (params: any) => {
-                        const calculatedRpn = this.calculateGroupRPN(params.data);
-                        return calculatedRpn >= 120 && calculatedRpn < 200;
-                    },
-                    'rpn-medium': (params: any) => {
-                        const calculatedRpn = this.calculateGroupRPN(params.data);
-                        return calculatedRpn >= 80 && calculatedRpn < 120;
-                    },
-                    'rpn-low': (params: any) => {
-                        const calculatedRpn = this.calculateGroupRPN(params.data);
-                        return calculatedRpn < 80;
-                    },
+                cellStyle: (params: any) => {
+                    if (!params.data) {
+                        return {};
+                    }
+                    const calculatedRpn = this.calculateGroupRPN(params.data);
+                    const backgroundColor = this.getRpnColor(calculatedRpn);
+                    return {
+                        backgroundColor: backgroundColor,
+                    };
                 },
                 cellRenderer: (params: any) => {
                     if (!params.data) {
@@ -603,101 +706,365 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     return `<span title="RPN for '${currentRow.causes}': Max Severity (from '${currentRow.failureMode}') × Max Occurrence × Min Detection = ${calculatedRpn}">${calculatedRpn}</span>`;
                 },
             },
+
             {
-                field: "caRequired",
-                headerName: "CA Required",
-                width: 100,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "canumber",
-                headerName: "CA Number",
-                width: 120,
-                editable: false,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "action",
-                headerName: "Action",
-                width: 150,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "assignTo",
-                headerName: "Assign To",
-                width: 120,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "dateActionDue",
-                headerName: "Date Action Due",
-                width: 120,
-                cellEditor: 'agDateCellEditor',
-                cellEditorParams: {
-                    min: '1900-01-01',
-                    max: '2099-12-31',
-                },
-                filter: 'agMultiColumnFilter',
-                filterParams: {
-                    filters: [
+                headerName: "Recommended Action",
+                children: [
                     {
-                        filter: 'agDateColumnFilter',
+                        field: "action",
+                        headerName: "Action",
+                        width: 150,
+                        spanRows: false,
+                        columnGroupShow: "open",
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
                     },
                     {
+                        field: "assignTo",
+                        headerName: "Assign To",
+                        width: 120,
+                        spanRows: false,
+                        columnGroupShow: "open",
+                        cellRenderer: (params: any) => {
+                            if (!params.data) return '';
+
+                            const value = params.value || '';
+                            const rowData = params.data; // Capture the row data object
+
+                            // Create container with find form icon
+                            const container = document.createElement('div');
+                            container.className = 'cell-findform-editbox';
+                            container.style.cssText = 'position: relative; min-height: 15px; width: 100%; display: flex; align-items: center;';
+
+                            // Text span (takes remaining space)
+                            const textSpan = document.createElement('span');
+                            textSpan.textContent = value;
+                            textSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px;';
+                            container.appendChild(textSpan);
+
+                            // Only show find form icon if assignTo is editable
+                            if (this.isAssignToEditable(rowData)) {
+                                // Find form icon button (3 vertical dots) - positioned absolutely on the right
+                                const icon = document.createElement('span');
+                                icon.className = 'cell-findform glyphicon glyphicon-option-vertical';
+                                icon.title = 'Find Person/Approval Group';
+                                icon.style.cssText = 'position: absolute; right: 5px; top: 85%; transform: translateY(-50%); cursor: pointer; color: #3a3b3bff; font-size: 12px;';
+
+                                icon.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    // Find the row index dynamically from the data array
+                                    const rowIndex = this.fmeTaskPlanGridData.findIndex(row => row === rowData);
+                                    this.openPersonApprovalGroupModal(rowIndex);
+                                });
+
+                                container.appendChild(icon);
+                            }
+
+                            return container;
+                        },
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
+                    },
+                    {
+                        field: "dateActionDue",
+                        headerName: "Date Action Due",
+                        width: 120,
+                        spanRows: false,
+                        columnGroupShow: "open",
+                        cellEditor: 'agDateCellEditor',
+                        cellEditorParams: {
+                            min: '1900-01-01',
+                            max: '2099-12-31',
+                        },
+                        filter: 'agMultiColumnFilter',
+                        filterParams: {
+                            filters: [
+                            {
+                                filter: 'agDateColumnFilter',
+                            },
+                            {
+                                filter: 'agSetColumnFilter',
+                            },
+                            ],
+                        },
+                        valueFormatter: (params: any) => {
+                            if (params.value) {
+                                const date = new Date(params.value);
+                                if (!isNaN(date.getTime())) {
+                                    return date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+                                }
+                            }
+                            return params.value;
+                        },
+                        valueSetter: (params: any) => {
+                            params.data.dateActionDue = params.newValue;
+                            return true;
+                        },
+                    },
+                    {
+                        field: "dateExtended",
+                        headerName: "Date Extended",
+                        width: 120,
+                        spanRows: false,
+                        columnGroupShow: "open",
+                        editable: false,
+                        cellEditor: 'agDateCellEditor',
+                        cellEditorParams: {
+                            min: '1900-01-01',
+                            max: '2099-12-31',
+                        },
+                        valueFormatter: (params: any) => {
+                            if (params.value) {
+                                const date = new Date(params.value);
+                                if (!isNaN(date.getTime())) {
+                                    return date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+                                }
+                            }
+                            return params.value;
+                        },
+                        valueSetter: (params: any) => {
+                            params.data.dateExtended = params.newValue;
+                            return true;
+                        },
+                    },
+                    {
+                        field: "reasonDateExtended",
+                        headerName: "Reason Date Extended",
+                        editable: false,
+                        spanRows: false,
+                        width: 150,
+                        columnGroupShow: "open",
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
+                    },
+                ]
+            },
+            {
+                headerName: "Re-Evaluation",
+                children: [
+                    {
+                        field: "reEvalSeverity",
+                        headerName: "Severity",
+                        width: 120,
+                        cellClass: "text-center",
+                        columnGroupShow: "open",
+                        cellClassRules: {
+                            'rpn-contributing-value': (params: any) => {
+                                return this.isMaxSeverityForFailureModeGeneric(params.data, 'reEvalSeverity');
+                            },
+                        },
+                        cellEditor: "agSelectCellEditor",
+                        cellEditorParams: (params: any) => {
+                            return {
+                                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                                value: params.data.reEvalSeverity
+                            };
+                        },
+                        valueGetter: (params: any) => {
+                            if (params.data) {
+                                return `${params.data.effects}__SPAN__${params.data.reEvalSeverity ?? ''}`;
+                            }
+                            return '';
+                        },
                         filter: 'agSetColumnFilter',
+                        filterParams: {
+                            keyCreator: (params: any) => {
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : '';
+                                }
+                                return params.value ? params.value.toString() : '';
+                            },
+                            valueFormatter: (params: any) => {
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : params.value;
+                                }
+                                return params.value ? params.value.toString() : '';
+                            }
+                        },
+                        valueFormatter: (params: any) => {
+                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                const parts = params.value.split('__SPAN__');
+                                return parts.length > 1 ? parts[1] : '';
+                            }
+                            return params.value ? params.value.toString() : '';
+                        },
+                        valueSetter: (params: any) => {
+                            if (params.data) {
+                                const oldValue = params.data.reEvalSeverity;
+                                const newValue = params.newValue;
+
+                                if (oldValue !== newValue) {
+                                    params.data.reEvalSeverity = newValue;
+                                    this.isModified = true;
+                                    this.dataModified();
+
+                                    // Create NEW array reference to trigger Angular change detection
+                                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+                                    return true;
+                                }
+                            }
+                            return false;
+                        },
                     },
-                    ],
-                },
-                valueFormatter: (params: any) => {
-                    if (params.value) {
-                        const date = new Date(params.value);
-                        if (!isNaN(date.getTime())) {
-                            return date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+                    {
+                        field: "reEvalOccurrence",
+                        headerName: "Occurrence",
+                        width: 120,
+                        cellClass: "text-center",
+                        columnGroupShow: "open",
+                        cellClassRules: {
+                            'rpn-contributing-value': (params: any) => {
+                                return this.isMaxOccurrenceForCauseGeneric(params.data, 'reEvalOccurrence');
+                            },
+                        },
+                        editable: true,
+                        cellEditor: "agSelectCellEditor",
+                        cellEditorParams: (params: any) => {
+                            return {
+                                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                                value: params.data.reEvalOccurrence
+                            };
+                        },
+                        valueGetter: (params: any) => {
+                            if (params.data) {
+                                return `${params.data.causes}__SPAN__${params.data.reEvalOccurrence ?? ''}`;
+                            }
+                            return '';
+                        },
+                        filter: 'agSetColumnFilter',
+                        filterParams: {
+                            keyCreator: (params: any) => {
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : '';
+                                }
+                                return params.value ? params.value.toString() : '';
+                            },
+                            valueFormatter: (params: any) => {
+                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                    const parts = params.value.split('__SPAN__');
+                                    return parts.length > 1 ? parts[1] : params.value;
+                                }
+                                return params.value ? params.value.toString() : '';
+                            }
+                        },
+                        valueFormatter: (params: any) => {
+                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                                const parts = params.value.split('__SPAN__');
+                                return parts.length > 1 ? parts[1] : '';
+                            }
+                            return params.value ? params.value.toString() : '';
+                        },
+                        valueSetter: (params: any) => {
+                            if (params.data) {
+                                const oldValue = params.data.reEvalOccurrence;
+                                const newValue = params.newValue;
+
+                                if (oldValue !== newValue) {
+                                    params.data.reEvalOccurrence = newValue;
+                                    this.isModified = true;
+                                    this.dataModified();
+
+                                    // Create NEW array reference to trigger Angular change detection
+                                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+                                    return true;
+                                }
+                            }
+                            return false;
+                        },
+                    },
+                    {
+                        field: "reEvalDetection",
+                        headerName: "Detection",
+                        spanRows: false,
+                        width: 120,
+                        cellClass: "text-center",
+                        columnGroupShow: "open",
+                        cellClassRules: {
+                            'rpn-contributing-value': (params: any) => {
+                                return this.isMinDetectionForCauseGeneric(params.data, 'reEvalDetection', 'reEvalOccurrence');
+                            },
+                        },
+                        editable: true,
+                        singleClickEdit: true,
+                        cellEditor: "agSelectCellEditor",
+                        cellEditorParams: (params: any) => {
+                            return {
+                                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                                value: params.data.reEvalDetection
+                            };
+                        },
+                        valueFormatter: (params: any) => {
+                            return params.value ? params.value.toString() : '';
+                        },
+                        valueSetter: (params: any) => {
+                            if (params.data) {
+                                const oldValue = params.data.reEvalDetection;
+                                const newValue = params.newValue;
+
+                                if (oldValue !== newValue) {
+                                    params.data.reEvalDetection = newValue;
+                                    this.isModified = true;
+                                    this.dataModified();
+
+                                    // Create NEW array reference to trigger Angular change detection
+                                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+                                    return true;
+                                }
+                            }
+                            return false;
                         }
-                    }
-                    return params.value;
-                },
-                valueSetter: (params: any) => {
-                    params.data.dateActionDue = params.newValue;
-                    return true;
-                },
-            },
-            {
-                field: "dateExtended",
-                headerName: "Date Extended",
-                width: 120,
-                cellEditor: 'agDateCellEditor',
-                cellEditorParams: {
-                    min: '1900-01-01',
-                    max: '2099-12-31',
-                },
-                valueFormatter: (params: any) => {
-                    if (params.value) {
-                        const date = new Date(params.value);
-                        if (!isNaN(date.getTime())) {
-                            return date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
-                        }
-                    }
-                    return params.value;
-                },
-                valueSetter: (params: any) => {
-                    params.data.dateExtended = params.newValue;
-                    return true;
-                },
+                    },
+                    {
+                        field: "reEvalRpn",
+                        headerName: "RPN",
+                        width: 100,
+                        cellClass: "text-center",
+                        columnGroupShow: "open",
+                        editable: false,
+                        valueGetter: (params: any) => {
+                            return this.calculateGroupReEvalRPN(params.data);
+                        },
+                        cellStyle: (params: any) => {
+                            if (!params.data) {
+                                return {};
+                            }
+                            const calculatedReEvalRpn = this.calculateGroupReEvalRPN(params.data);
+                            const backgroundColor = this.getRpnColor(calculatedReEvalRpn);
+                            return {
+                                backgroundColor: backgroundColor,
+                                color: '#000000'
+                            };
+                        },
+                        valueSetter: (params: any) => {
+                            return true;
+                        },
+                    },
+                ]
             },
             {
                 field: "dateCompleted",
                 headerName: "Date Completed",
-                width: 120,
-                editable: false,
+                width: 110,
+                spanRows: false,
+                editable: (params: any) => {
+                    // Date Completed is editable only if:
+                    // 1. FME type allows editing date completed
+                    // 2. Task is NOT completed (will be handled by applyEditableLogicToColumns wrapper)
+                    const fmeType = this.domain.getFmeType();
+                    if (!fmeType || fmeType.editTaskPlanDateComplete !== 'T') {
+                        return false;
+                    }
+                    return true;
+                },
                 cellEditor: 'agDateCellEditor',
                 cellEditorParams: {
                     min: '1900-01-01',
@@ -713,53 +1080,38 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     return params.value;
                 },
                 valueSetter: (params: any) => {
-                    params.data.dateCompleted = params.newValue;
-                    return true;
+                    if (params.data) {
+                        const oldValue = params.data.dateCompleted;
+                        const newValue = params.newValue;
+
+                        if (oldValue !== newValue) {
+                            params.data.dateCompleted = newValue;
+                            this.isModified = true;
+                            this.dataModified();
+
+                            // CRITICAL: Create NEW array reference to trigger Angular change detection
+                            this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+                            return true;
+                        }
+                    }
+                    return false;
                 },
             },
             {
-                field: "reEvalSeverity",
-                headerName: "Re-Eval Severity",
-                width: 120,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "reEvalOccurrence",
-                headerName: "Re-Eval Occurrence",
-                width: 120,
-                editable: true,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "reEvalDetection",
-                headerName: "Re-Eval Detection",
-                width: 120,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "reEvalRpn",
-                headerName: "Re-Eval RPN",
-                width: 100,
+                field: "completedBy",
+                headerName: "Completed By",
+                width: 150,
                 editable: false,
-                valueSetter: (params: any) => {
-                    return true;
-                },
-            },
-            {
-                field: "klass",
-                headerName: "Class",
-                width: 100,
+                spanRows: false,
                 valueSetter: (params: any) => {
                     return true;
                 },
             },
         ];
+
+        // Apply editable logic to all columns to prevent editing completed rows
+        this.applyEditableLogicToColumns(this.fmeTaskPlanGridConfig.columns);
 
         // Configure grid settings
         this.fmeTaskPlanGridConfig.height = 580;
@@ -797,11 +1149,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Row click handler to display metadata in console
         this.fmeTaskPlanGridConfig.onRowClick = (event: any) => {
-            console.log('=== Row Click Event ===');
             console.log('Row Data:', event.data);
-            console.log('Row Node:', event.node);
-            console.log('Row Index:', event.rowIndex);
-            console.log('=======================');
         };
 
         // Grid ready handler - set up auto-sizing listener
@@ -812,7 +1160,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Exclude rowDrag and checkbox columns from auto-sizing
                 const allColumnIds = params.api.getAllGridColumns()
                     .map((col: any) => col.getColId())
-                    .filter((colId: string) => colId !== 'rowDrag' && colId !== 'checkbox');
+                    .filter((colId: string) => colId !== 'rowDrag' && colId !== 'checkbox' && colId !== 'taskSequence');
                 params.api.autoSizeColumns(allColumnIds, false);
             });
         };
@@ -822,14 +1170,70 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             // Exclude rowDrag and checkbox columns from auto-sizing
                 const allColumnIds = params.api.getAllGridColumns()
                     .map((col: any) => col.getColId())
-                    .filter((colId: string) => colId !== 'rowDrag' && colId !== 'checkbox');
+                    .filter((colId: string) => colId !== 'rowDrag' && colId !== 'checkbox' && colId !== 'taskSequence');
                 params.api.autoSizeColumns(allColumnIds, false);
         };
     }
 
+    /**
+     * Apply editable logic to all columns to prevent editing completed rows
+     * Recursively processes column groups and their children
+     */
+    applyEditableLogicToColumns(columns: any[]): void {
+        if (!columns) return;
+
+        columns.forEach((col: any) => {
+            // Handle column groups (with children)
+            if (col.children && Array.isArray(col.children)) {
+                this.applyEditableLogicToColumns(col.children);
+            } else {
+                // For regular columns, wrap existing editable setting
+                const originalEditable = col.editable;
+
+                // Skip columns that are explicitly non-editable
+                if (originalEditable === false) {
+                    return;
+                }
+
+                // Skip dateCompleted column - it has its own editable logic based on FME type setting
+                if (col.field === 'dateCompleted') {
+                    return;
+                }
+
+                // Set editable as a function that checks task completion
+                col.editable = (params: any) => {
+                    // Don't allow editing if the task is completed
+                    if (params.data && this.isTaskCompleted(params.data)) {
+                        return false;
+                    }
+
+                    // If original editable was a function, call it
+                    if (typeof originalEditable === 'function') {
+                        return originalEditable(params);
+                    }
+
+                    // Otherwise return the original boolean value (or default to true)
+                    return originalEditable !== false;
+                };
+            }
+        });
+    }
 
     activate(isLockingFmeRecord?: boolean) {
+        // Save current selection before reloading
+        const selectedRowKeys: number[] = [];
+        if (this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
+            const selectedNodes = this.fmeTaskPlanGrid.agGrid.api.getSelectedNodes();
+            selectedNodes.forEach(node => {
+                if (node.data && node.data.fmeTaskPlanPk) {
+                    selectedRowKeys.push(node.data.fmeTaskPlanPk);
+                }
+            });
+        }
         this.fmeRecord = this.domain.getFmeRecord();
+        if (this.fmeRecord.fmeTaskPlanList && this.fmeRecord.fmeTaskPlanList.length > 0) {
+            const recordsWithCA = this.fmeRecord.fmeTaskPlanList.filter(tp => tp.canumber);
+        }
         this.detectionControlList = [];
         this.preventionControlList = [];
         this.failureModeList = [];
@@ -869,6 +1273,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             // }
             if (!this.fmeTaskPlanRecordsForCaGridConfig) {
                 this.fmeTaskPlanRecordsForCaGridConfig = this.getFmeTaskPlanRecordsForCaGridConfig();
+            }
+
+            if (selectedRowKeys.length > 0 && !this.domain.isFmeUpdating && this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
+                setTimeout(() => {
+                    // Ensure grid has data before restoring selection
+                    if (this.fmeTaskPlanGridData && this.fmeTaskPlanGridData.length > 0) {
+                        let restoredCount = 0;
+                        this.fmeTaskPlanGrid.agGrid.api.forEachNode((node) => {
+                            if (node.data && selectedRowKeys.includes(node.data.fmeTaskPlanPk)) {
+                                node.setSelected(true);
+                                restoredCount++;
+                            }
+                        });
+                    }
+                }, 300);
             }
         });
     }
@@ -1163,6 +1582,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 "moduleSn":            this.fmeRecord.fmesn,
                 "screenName":          "fmeProcessing",
                 "skipLetterSelection": true,
+                "stateToReturnFromParent": 'app.failuremodeeffects.fmeprocessing',  // Navigate back to FME Processing after CA creation
             };
 
             if (lines.length == 1) {
@@ -1315,6 +1735,23 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     this.isModified = true;
                     row.taskReopening = row.taskComplete;
                     row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+
+                    // If completing the task, set dateCompleted and completedBy immediately
+                    if (row.taskCompleting === 'T') {
+                        const now = new Date();
+                        row.dateCompleted = now.toISOString();
+                        row.completedBy = this.userData.loginId;
+                        row.taskComplete = 'T';
+                    } else {
+                        // If reopening, clear dateCompleted and completedBy
+                        row.dateCompleted = null;
+                        row.completedBy = null;
+                        row.taskComplete = 'F';
+                    }
+
+                    // CRITICAL: Create NEW array reference to trigger Angular change detection
+                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
                     // Don't save immediately - let user click Save or Cancel
                 }
             });
@@ -1753,16 +2190,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData)
         };
 
-        request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
+        console.log('=== saveTaskPlans() - Sending Request ===');
+        console.log('Request PKs before formatting:', request.fmeTaskPlans.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
 
-        console.log('=== SAVE REQUEST - Sending to server ===');
-        console.log('PFMEA operation/step data:', request.fmeTaskPlans.map(tp => ({
-            pk: tp.fmeTaskPlanPk,
-            operation: tp.operation,
-            step: tp.step,
-            taskSequence: tp.taskSequence,
-            item: tp.item
-        })));
+        request.fmeTaskPlans.forEach(taskPlan => {
+      this.formatTaskPlanDatesToString(taskPlan);
+
+      // Calculate and set RPN values before saving (since they use valueGetter)
+      taskPlan.rpn = this.calculateGroupRPN(taskPlan);
+      taskPlan.reEvalRpn = this.calculateGroupReEvalRPN(taskPlan);
+     });
+
+        console.log('Request PKs after formatting:', request.fmeTaskPlans.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
 
         return firstValueFrom(this.fmeTaskPlanService.saveFmeTaskPlans(request)).then(data => {
             this.isSaving = false;
@@ -1774,17 +2213,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 let savedData = data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
 
-                console.log('=== SAVE RESPONSE - Received from server ===');
-                console.log('PFMEA operation/step data:', savedData.map(tp => ({
-                    pk: tp.fmeTaskPlanPk,
-                    operation: tp.operation,
-                    step: tp.step,
-                    taskSequence: tp.taskSequence,
-                    item: tp.item
-                })));
+                console.log('=== saveTaskPlans() - Backend Response ===');
+                console.log('Saved data PKs:', savedData.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
+
+                // Save current selection before updating data
+                const selectedRowKeys: number[] = [];
+                if (this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
+                    const selectedNodes = this.fmeTaskPlanGrid.agGrid.api.getSelectedNodes();
+                    selectedNodes.forEach(node => {
+                        if (node.data && node.data.fmeTaskPlanPk) {
+                            selectedRowKeys.push(node.data.fmeTaskPlanPk);
+                        }
+                    });
+                }
 
                 // Sort by taskSequence to preserve user's drag-and-drop order
                 savedData = lodash.sortBy(savedData, 'taskSequence');
+
+                // Format dates from server for display
+                savedData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
 
                 // Ensure operation and step fields exist for all rows
                 savedData.forEach(row => {
@@ -1800,6 +2247,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.fmeTaskPlanGridData = [...savedData];
                 this.resequence();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
+
+                console.log('After resequence, grid data PKs:', this.fmeTaskPlanGridData.map(tp => ({pk: tp.fmeTaskPlanPk, tpsn: tp.tpsn, seq: tp.taskSequence})));
+                console.log('=== saveTaskPlans() - Complete ===');
+
+                // Restore selection after data update
+                if (selectedRowKeys.length > 0 && this.fmeTaskPlanGrid && this.fmeTaskPlanGrid.agGrid && this.fmeTaskPlanGrid.agGrid.api) {
+                    setTimeout(() => {
+                        this.fmeTaskPlanGrid.agGrid.api.forEachNode((node) => {
+                            if (node.data && selectedRowKeys.includes(node.data.fmeTaskPlanPk)) {
+                                node.setSelected(true);
+                            }
+                        });
+                    }, 100);
+                }
+
                 this.unlockFme(this.fmeRecord.fmesn);
                 return true;
             }
@@ -2100,7 +2562,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
         return firstValueFrom(this.fmeTaskPlanService.getFmeTaskPlanList(params)).then(data => {
             $log.info( 'Received: ', data );
-            console.log('=== loadFmeTaskPlanGrid - data received ===', data);
+            if (data.fmeTaskPlanList && data.fmeTaskPlanList.length > 0) {
+                const recordsWithCA = data.fmeTaskPlanList.filter(tp => tp.canumber);
+            }
 
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2126,13 +2590,17 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.fmeTaskPlanGridData = [...newFmeTaskPlanGridData];
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(newFmeTaskPlanGridData);
 
-                console.log('=== Grid data loaded - rows:', this.fmeTaskPlanGridData.length);
-                console.log('Grid data:', this.fmeTaskPlanGridData);
+                const gridRecordsWithCA = this.fmeTaskPlanGridData.filter(tp => tp.canumber);
             }
         });
     }
 
     openPersonApprovalGroupModal(index: number) {
+        // Don't allow editing if task is completed
+        if (this.fmeTaskPlanGridData[index] && this.isTaskCompleted(this.fmeTaskPlanGridData[index])) {
+            return;
+        }
+
         this.loginIdFindFormClickIndex = index;
         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getFmeRecord().fmeSupplier, this.domain.getFmeRecord().siteCode, true, true, true);
         this.reassignFindForm.loadComponent().then((element) => {
@@ -2141,23 +2609,29 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
-        this.isModified = true;
-        this.lockFmeRecord(this.fmeRecord.fmesn);
-        let datagrid = this.fmeTaskPlanGridComponent.getGridInstance();
-        let key = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
-        if (rows && rows[0]) {
-            let index = this.fmeTaskPlanGridData.findIndex(row => row.fmeTaskPlanPk === key.fmeTaskPlanPk);
-            if (index > -1) {
-                if (rows[0].apprGrp || rows[0].description) {
-                    this.fmeTaskPlanGridData[index].assignTo = rows[0].apprGrp;
-                } else if (rows[0].loginId) {
-                    this.fmeTaskPlanGridData[index].assignTo = rows[0].loginId;
-                }
-            }
+        if (rows && rows[0] && this.loginIdFindFormClickIndex >= 0) {
+            const newValue = rows[0].apprGrp || rows[0].description || rows[0].loginId;
+
+            // Update the assignTo value for the specific row
+            this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex] = {
+                ...this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex],
+                assignTo: newValue
+            };
+
+            // Create NEW array reference to trigger Angular change detection
+            this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+            this.isModified = true;
+            this.lockFmeRecord(this.fmeRecord.fmesn);
         }
     }
 
     openDetectionControlFindForm(rowIndex: number) {
+        // Don't allow editing if task is completed
+        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+            return;
+        }
+
         this.rowIndexForFindForm = rowIndex;
         this.detectionControlFindForm.loadComponent().then(component => {
             component.showFindForm()
@@ -2177,11 +2651,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             // Create NEW array reference to trigger Angular change detection
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
 
-            console.log('Updated Detection Control (single cell):', {
-                rowIndex: this.rowIndexForFindForm,
-                newValue: newValue
-            });
-
             this.isModified = true;
             // Enable Save/Cancel buttons and acquire lock
             this.dataModified();
@@ -2189,6 +2658,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openPreventionControlFindForm(rowIndex: number) {
+        // Don't allow editing if task is completed
+        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+            return;
+        }
+
         this.rowIndexForFindForm = rowIndex;
         this.preventionControlFindForm.loadComponent().then(component => {
             component.showFindForm()
@@ -2219,6 +2693,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openFailureModeFindForm(rowIndex: number) {
+        // Don't allow editing if task is completed
+        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+            return;
+        }
+
         this.rowIndexForFindForm = rowIndex;
         this.failureModeFindForm.loadComponent().then(component => {
             component.showFindForm();
@@ -2244,13 +2723,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
             // Create NEW array reference to trigger Angular change detection
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
-
-            console.log('Updated Failure Mode spanning across rows:', {
-                item: editedRow.item,
-                oldValue: oldValue,
-                newValue: newValue,
-                updatedRows: updatedIndices.length
-            });
 
             this.isModified = true;
             // Enable Save/Cancel buttons and acquire lock
@@ -2409,13 +2881,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.lastEditedRowIndex = event.node.rowIndex ?? -1;
         }
 
-        console.log('onCellEditingStarted:', {
-            field: this.editedField,
-            oldValue: this.oldValueBeforeEdit,
-            editedRowIndex: this.lastEditedRowIndex,
-            selectedIndices: Array.from(this.selectedRowIndicesBeforeEdit)
-        });
-
         // Trigger dirty state and record locking when user starts editing
         // This enables save/cancel buttons immediately when editing begins
         this.dataModified();
@@ -2462,18 +2927,23 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             requirements: this.createStepGroupPropagationRule('requirements', event, actualOldValue),
             failureMode: this.createStepGroupPropagationRule('failureMode', event, actualOldValue),
             effects: this.createStepGroupPropagationRule('effects', event, actualOldValue),
+            klass: this.createStepGroupPropagationRule('klass', event, actualOldValue),  // Classification propagates same as effects
             causes: this.createStepGroupPropagationRule('causes', event, actualOldValue),
 
             // Severity and Occurrence (simpler rules from POC)
             severity: (row) => row.effects === event.data.effects,
             occurrence: (row) => row.causes === event.data.causes,
+
+            // Re-Evaluation columns (same propagation logic as original columns)
+            reEvalSeverity: (row) => row.effects === event.data.effects,
+            reEvalOccurrence: (row) => row.causes === event.data.causes,
         };
 
         // Handle special cases for fields that don't propagate
-        if (changedField === 'detection') {
-            // Detection has no propagation - just refresh RPN and detection columns
+        if (changedField === 'detection' || changedField === 'reEvalDetection') {
+            // Detection and reEvalDetection have no propagation - just refresh RPN columns
             this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
-                columns: ['rpn', 'detection'],
+                columns: ['rpn', 'detection', 'reEvalRpn', 'reEvalDetection'],
                 force: true,
             });
         } else if (propagationRules[changedField]) {
@@ -2481,13 +2951,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             const viewport = document.querySelector('.ag-body-viewport');
             const scrollTop = viewport?.scrollTop || 0;
 
-            console.log('onCellValueChanged - before propagation:', {
-                field: changedField,
-                oldValue: actualOldValue,
-                newValue: actualNewValue,
-                lastEditedRowIndex: this.lastEditedRowIndex,
-                eventData: event.data
-            });
 
             // Apply propagation using the defined rule
             const updatedIndices: number[] = [];
@@ -2509,13 +2972,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }
             }, 0);
 
-            console.log('onCellValueChanged propagation:', {
-                field: changedField,
-                oldValue: actualOldValue,
-                newValue: actualNewValue,
-                updatedRows: updatedIndices.length,
-                updatedIndices: updatedIndices
-            });
         }
 
         // Mark as modified for save tracking
@@ -2600,17 +3056,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     rowValue === oldValue &&
                     this.selectedRowIndicesBeforeEdit.has(currentRowIndex)
                 );
-                if (currentRowIndex === this.lastEditedRowIndex) {
-                    console.log('Prevention Control - edited row check (with selection):', {
-                        rowIndex: currentRowIndex,
-                        rowCauses: row.causes,
-                        editedCauses: actualEditedRow.causes,
-                        rowValue: rowValue,
-                        oldValue: oldValue,
-                        isSelected: this.selectedRowIndicesBeforeEdit.has(currentRowIndex),
-                        matches: matches
-                    });
-                }
                 return matches;
             }
 
@@ -2623,16 +3068,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 row.causes === actualEditedRow.causes &&
                 rowValue === oldValue
             );
-            if (currentRowIndex === this.lastEditedRowIndex) {
-                console.log('Prevention Control - edited row check (no selection):', {
-                    rowIndex: currentRowIndex,
-                    rowCauses: row.causes,
-                    editedCauses: actualEditedRow.causes,
-                    rowValue: rowValue,
-                    oldValue: oldValue,
-                    matches: matches
-                });
-            }
             return matches;
         };
     }
@@ -2673,8 +3108,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
      * Updates the rowData array to reflect the new order after drag-and-drop
      */
     onRowDragEnd(event: any) {
-        console.log('=== Row Drag End ===');
-        console.log('Event:', event);
 
         // Get grid API from the component
         const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
@@ -2692,7 +3125,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
 
         this.fmeTaskPlanGridData = newRowData;
-        console.log('Updated row order:', this.fmeTaskPlanGridData.length, 'rows');
 
         // Resequence taskSequence values based on new order
         this.fmeTaskPlanGridData.forEach((task, index) => {
@@ -2783,7 +3215,82 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return groupRPN;
     }
 
-    isMaxSeverityForFailureMode(data: any): boolean {
+    /**
+     * Calculate Re-Evaluation RPN for the current row using group-based logic
+     * Same logic as calculateGroupRPN but uses reEvalSeverity, reEvalOccurrence, reEvalDetection
+     */
+    calculateGroupReEvalRPN(currentRowData: any): number {
+        if (!currentRowData) return 0;
+
+        const allCurrentData = this.fmeTaskPlanGridData;
+        if (!allCurrentData || allCurrentData.length === 0) return 0;
+
+        const step = currentRowData.item;
+        const processFunction = currentRowData.functions;
+        const potentialFailureMode = currentRowData.failureMode;
+        const potentialEffect = currentRowData.effects;
+        const potentialCause = currentRowData.causes;
+
+        // Step 1: Find highest Re-Eval Severity for the Potential Failure Mode group
+        const sameFailureModeRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode
+        );
+        if (sameFailureModeRows.length === 0) return 0;
+
+        const severityValues = sameFailureModeRows.map(
+            (row) => Number(row.reEvalSeverity) || 1
+        );
+        const maxSeverityFromFailureMode = Math.max(...severityValues);
+
+        // Step 2: Find highest Re-Eval Occurrence for the Potential Cause group
+        const sameCauseRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode &&
+                row.effects === potentialEffect &&
+                row.causes === potentialCause
+        );
+        if (sameCauseRows.length === 0) return 0;
+
+        const occurrenceValues = sameCauseRows.map(
+            (row) => Number(row.reEvalOccurrence) || 1
+        );
+        const maxOccurrenceFromCause = Math.max(...occurrenceValues);
+
+        // Step 3: Find lowest Re-Eval Detection for rows with the same occurrence value
+        const currentOccurrence = Number(currentRowData.reEvalOccurrence) || 1;
+        const sameCauseOccurrenceRows = allCurrentData.filter(
+            (row) =>
+                row.item === step &&
+                row.functions === processFunction &&
+                row.failureMode === potentialFailureMode &&
+                row.causes === potentialCause &&
+                Number(row.reEvalOccurrence) === currentOccurrence
+        );
+
+        const detectionValues = sameCauseOccurrenceRows.map(
+            (row) => Number(row.reEvalDetection) || 1
+        );
+        const minDetectionFromCause = Math.min(...detectionValues);
+
+        // Step 4: Calculate Re-Eval RPN = Max Re-Eval Severity × Max Re-Eval Occurrence × Min Re-Eval Detection
+        const groupReEvalRPN =
+            maxSeverityFromFailureMode *
+            maxOccurrenceFromCause *
+            minDetectionFromCause;
+
+        return groupReEvalRPN;
+    }
+
+    /**
+     * Generic helper to check if severity field is maximum for failure mode group
+     * Works for both 'severity' and 'reEvalSeverity' fields
+     */
+    isMaxSeverityForFailureModeGeneric(data: any, severityField: string = 'severity'): boolean {
         if (!data) return false;
 
         const allCurrentData = this.fmeTaskPlanGridData;
@@ -2804,12 +3311,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if (sameFailureModeRows.length === 0) return false;
 
         const maxSeverity = Math.max(
-            ...sameFailureModeRows.map((row) => Number(row.severity) || 1)
+            ...sameFailureModeRows.map((row) => Number(row[severityField]) || 1)
         );
-        return Number(data.severity) === maxSeverity;
+        return Number(data[severityField]) === maxSeverity;
     }
 
-    isMaxOccurrenceForCause(data: any): boolean {
+    isMaxSeverityForFailureMode(data: any): boolean {
+        return this.isMaxSeverityForFailureModeGeneric(data, 'severity');
+    }
+
+    /**
+     * Generic helper to check if occurrence field is maximum for cause group
+     * Works for both 'occurrence' and 'reEvalOccurrence' fields
+     */
+    isMaxOccurrenceForCauseGeneric(data: any, occurrenceField: string = 'occurrence'): boolean {
         if (!data) return false;
 
         const allCurrentData = this.fmeTaskPlanGridData;
@@ -2834,12 +3349,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if (sameCauseRows.length === 0) return false;
 
         const maxOccurrence = Math.max(
-            ...sameCauseRows.map((row) => Number(row.occurrence) || 1)
+            ...sameCauseRows.map((row) => Number(row[occurrenceField]) || 1)
         );
-        return Number(data.occurrence) === maxOccurrence;
+        return Number(data[occurrenceField]) === maxOccurrence;
     }
 
-    isMinDetectionForCause(data: any): boolean {
+    isMaxOccurrenceForCause(data: any): boolean {
+        return this.isMaxOccurrenceForCauseGeneric(data, 'occurrence');
+    }
+
+    /**
+     * Generic helper to check if detection field is minimum for cause group
+     * Works for both 'detection'/'occurrence' and 'reEvalDetection'/'reEvalOccurrence' fields
+     */
+    isMinDetectionForCauseGeneric(data: any, detectionField: string = 'detection', occurrenceField: string = 'occurrence'): boolean {
         if (!data) return false;
 
         const allCurrentData = this.fmeTaskPlanGridData;
@@ -2851,22 +3374,26 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         const cause = data.causes;
 
         // Filter by same occurrence value within the same cause group
-        const currentOccurrence = Number(data.occurrence) || 1;
+        const currentOccurrence = Number(data[occurrenceField]) || 1;
         const sameCauseOccurrenceRows = allCurrentData.filter(
             (row) =>
                 row.item === step &&
                 row.functions === processFunction &&
                 row.failureMode === failureMode &&
                 row.causes === cause &&
-                Number(row.occurrence) === currentOccurrence
+                Number(row[occurrenceField]) === currentOccurrence
         );
 
         if (sameCauseOccurrenceRows.length === 0) return false;
 
         const minDetection = Math.min(
-            ...sameCauseOccurrenceRows.map((row) => Number(row.detection) || 1)
+            ...sameCauseOccurrenceRows.map((row) => Number(row[detectionField]) || 1)
         );
 
-        return Number(data.detection) === minDetection;
+        return Number(data[detectionField]) === minDetection;
+    }
+
+    isMinDetectionForCause(data: any): boolean {
+        return this.isMinDetectionForCauseGeneric(data, 'detection', 'occurrence');
     }
 }

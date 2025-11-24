@@ -4515,12 +4515,34 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 foundItem.canumber = caRecord.canumber;
             }
         });
+
+        // Clean the grid data before sending - remove AG Grid internal properties and format dates properly
+        const cleanedFmeTaskPlans = this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData.map(taskPlan => {
+            // Create a clean copy without AG Grid internal properties
+            const cleaned: any = {};
+            const dateFields = ['dateActionDue', 'dateCompleted', 'dateExtended', 'nextEscDate', 'dateModified'];
+            // Copy all properties except AG Grid internals
+            for (const key in taskPlan) {
+                if (taskPlan.hasOwnProperty(key) && !key.startsWith('__') && !key.startsWith('ag-')) {
+                    const value = taskPlan[key];
+                    // Convert Date objects to formatted strings using the same format as saveTaskPlans
+                    if (dateFields.includes(key) && value instanceof Date) {
+                        cleaned[key] = dateToFrmtDateDetailed (value);
+                    } else {
+                        cleaned[key] = value;
+                    }
+                }
+            }
+
+            return cleaned;
+        });
+
         let request = {
             "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
-            "fmeTaskPlans":       this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData,
+            "fmeTaskPlans":       cleanedFmeTaskPlans,
         };
         return this.caIdentificationService.saveFmeTaskPlans(request).subscribe(data => {
             if (data.message) {

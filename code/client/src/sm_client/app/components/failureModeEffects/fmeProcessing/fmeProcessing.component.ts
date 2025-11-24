@@ -75,11 +75,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             this.setLanguageFromUiConfiguration();
         }
 
-        // Auto-navigate to Failure Mode & Affects sub-tab
-        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-        if (currentState === 'app.failuremodeeffects.fmeprocessing') {
-            this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing.failuremodeaffects');
-        }
 
         this.subscribeToEventQueueService(this.fmeTypeDomain, "FME_TYPE_RECORD_CHANGED", (event) => {
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
@@ -117,6 +112,21 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        // Handle return from CA creation - reload FME record to refresh task plan grid with CA numbers
+        this.tipSharedService.uiRouter.transitionService.onSuccess({}, (transition) => {
+            const toState = transition.to();
+            const fromState = transition.from();
+
+            // If returning from CA creation to FME Processing
+            if ((toState.name === 'app.failuremodeeffects.fmetaskplan' ||
+                 toState.name === 'app.failuremodeeffects.fmeprocessing') &&
+                (fromState.name && fromState.name.startsWith('app.correctiveaction'))) {
+                // Trigger FME_RECORD_CHANGED broadcast to reload all child components including task plan grid
+                this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+            }
+        });
+
         this.domain.currentTab = this.name;
         if (this.domain.editAfterNavigation) {
             this.domain.editAfterNavigation = false;
@@ -620,6 +630,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "category",
                 "dropdownselection":       "categoryList",
+                // "width":                   "col-md-2 col-sm-6",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -674,6 +685,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "drawRedBorder":           false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "owner",
+                // "width":                   "col-md-3",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngBlurEvent":             this.validateOwner.bind(this),
                 "ngClickEvent":            this.openPersonApprovalGroupModal.bind(this),

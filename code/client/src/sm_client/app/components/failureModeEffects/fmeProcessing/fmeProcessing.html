@@ -50,20 +50,18 @@
             </tip-ui-sortable>
         </div>
 
-        <!-- Sub-tabs (only shown when NOT in UI Config mode) -->
         <div class="Header-drawable-wrapper" *ngIf="!isFromUIConfig">
             <ul class="nav nav-tabs" role="tablist">
                 <li
                     id="failureModeAffects"
                     role="presentation"
-                    uiSrefActive="active"
+                    class="active"
                     style="max-width: 20em"
                 >
                     <a
                         id="tab_failure_mode_affects"
                         attr.title="Failure Mode & Affects"
                         class="inner_tab wrap-lablel"
-                        uiSref="app.failuremodeeffects.fmeprocessing.failuremodeaffects"
                         aria-controls="tab_failure_mode_affects"
                         role="tab"
                     >
@@ -71,7 +69,9 @@
                     </a>
                 </li>
             </ul>
-            <ui-view></ui-view>
+            <div class="white-bk" style="padding: 15px 0;">
+                <fme-task-plan></fme-task-plan>
+            </div>
         </div>
 
         <tip-validation-type-info [vari]="vari" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
