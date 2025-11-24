@@ -23,10 +23,6 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         usingChildren: boolean,
         [key: string]: any;
     };
-    userData: {
-        usingChildren: boolean,
-        [key: string]: any;
-    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -51,7 +47,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmPassFailCodes398';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.ampassfailcode", "PASS_FAIL_CODES");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/ampassfailcode", "PASS_FAIL_CODES");
         this.statusOptions = [{
             "id": '',
             "name": ''
@@ -79,10 +75,6 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
     clear () {
         AP.set(this, {});
         this.queryData = {
-            usingChildren: false,
-            active: true
-        };
-        this.userData = {
             usingChildren: false,
             active: true
         };
@@ -195,10 +187,6 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true
-        };
-        this.userData = {
             usingChildren: false,
             active: true
         };

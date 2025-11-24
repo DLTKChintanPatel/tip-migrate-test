@@ -26,11 +26,6 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         active: boolean,
         [key: string]: any;
     };
-    userData: {
-        usingChildren: boolean,
-        active: boolean,
-        [key: string]: any;
-    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,7 +39,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         this.buIndependent = false;
         // Set your menu access param key here
         this.menuAccessKey = 'FMEfrmFmeFailureMode1103';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.failuremode", "FAILURE_MODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/failuremode", "FAILURE_MODE");
         this.clear();
     }
 
@@ -58,11 +53,6 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
-            failureMode: null
-        };
-        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null
@@ -171,11 +161,6 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true,
-            failureMode: null
-        };
-        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null

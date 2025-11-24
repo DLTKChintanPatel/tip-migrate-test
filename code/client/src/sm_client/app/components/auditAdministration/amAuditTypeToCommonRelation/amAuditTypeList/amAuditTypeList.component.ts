@@ -5,7 +5,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmAuditTypeListService } from './amAuditTypeList.service';
 import {AmAuditTypeToCommonRelationDomain, AmAuditTypeToCommonRelationDomainEventTypes} from '../amAuditTypeToCommonRelation.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 

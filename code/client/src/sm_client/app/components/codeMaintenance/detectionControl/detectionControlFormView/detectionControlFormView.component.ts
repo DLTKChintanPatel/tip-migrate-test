@@ -13,16 +13,18 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { Router } from '@angular/router';
 @Component({
     selector: 'detection-control-form-view',
     templateUrl: './detectionControlFormView.html',
     standalone: true,
     imports: [
+    CommonModule,
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
+    CapitalizeDirective
   ]
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {

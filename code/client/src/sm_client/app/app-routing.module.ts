@@ -57,6 +57,34 @@ export const routes: Routes = [
         loadChildren: () => import('./components/dashboard/dashboard.route').then(m => m.dataManagerRoute)
       },
       {
+        path: 'dmcategory',
+        loadChildren: () => import('./components/codeMaintenance/dmCategory/dmCategory.route').then(m => m.DmCategoryRoute)
+      },
+      {
+        path: 'dmdepartmenttoapprovalrelation',
+        loadChildren: () => import('./components/codeMaintenance/dmDepartmentToApprovalRelation/dmDepartmentToApprovalRelation.route').then(m => m.DmDepartmentToApprovalRelationRoute)
+      },
+      {
+        path: 'dmescalation',
+        loadChildren: () => import('./components/codeMaintenance/dmEscalation/dmEscalation.route').then(m => m.DmEscalationRoute)
+      },
+      {
+        path: 'dmheaderpage',
+        loadChildren: () => import('./components/codeMaintenance/dmHeaderPage/dmHeaderPage.route').then(m => m.DmHeaderPageRoute)
+      },
+      {
+        path: 'dmvoiddocument',
+        loadChildren: () => import('./components/codeMaintenance/dmVoidDocument/dmVoidDocument.route').then(m => m.DmVoidDocumentRoute)
+      },
+      {
+        path: 'dmtype',
+        loadChildren: () => import('./components/codeMaintenance/dmType/dmType.route').then(m => m.DmTypeRoute)
+      },
+      {
+        path: 'keyword',
+        loadChildren: () => import('./components/codeMaintenance/keyWord/keyWord.route').then(m => m.KeyWordRoute)
+      },
+      {
         path: 'dayofweek',
         loadComponent: () => import('./components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.component').then(m => m.DayOfWeek)
       },
@@ -106,49 +134,7 @@ export const routes: Routes = [
       },
       {
         path: 'correctiveaction',
-        loadComponent: () => import('./components/correctiveAction/correctiveAction.component').then(m => m.CorrectiveActionComponent),
-        children: [
-          {
-            path: 'caactionhistory',
-            loadComponent: () => import('./components/correctiveAction/caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
-          },
-          {
-            path: 'administration',
-            loadComponent: () => import('./components/correctiveAction/caAdministration/caReports/caReports.component').then(m => m.CaReports)
-          },
-          {
-            path: 'caapprovals',
-            loadComponent: () => import('./components/correctiveAction/caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
-          },
-          {
-            path: 'cacausecorrectiveaction',
-            loadComponent: () => import('./components/correctiveAction/caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
-          },
-          {
-            path: 'caclosure',
-            loadComponent: () => import('./components/correctiveAction/caClosure/caClosure.component').then(m => m.CaClosureComponent)
-          },
-          {
-            path: 'cadiscrepancy',
-            loadComponent: () => import('./components/correctiveAction/caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
-          },
-          {
-            path: 'cafollowup',
-            loadComponent: () => import('./components/correctiveAction/caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
-          },
-          {
-            path: 'caidentification',
-            loadComponent: () => import('./components/correctiveAction/caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
-          },
-          {
-            path: 'calist',
-            loadComponent: () => import('./components/correctiveAction/caList/caList.component').then(m => m.CaListComponent)
-          },
-          {
-            path: 'cataskplan',
-            loadComponent: () => import('./components/correctiveAction/caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
-          }
-        ]
+        loadChildren: () => import('./components/correctiveAction/correctiveAction.route').then(m => m.correctiveActionRoute)
       },
       {
         path: 'careports',
@@ -745,8 +731,27 @@ export const routes: Routes = [
         loadComponent: () => import('./components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplate)
       },
       {
+        path: 'dmnotificationtemplate',
+        loadComponent: () => import('./components/documentManagement/dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplate)
+      },
+      {
         path: 'documentmanagement',
-        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement)
+        loadComponent: () => import('./components/documentManagement/documentManagement.component').then(m => m.DocumentManagement),
+        children: [
+          {
+            path: '',
+            redirectTo: 'dmprocess',
+            pathMatch: 'full'
+          },
+          {
+            path: 'dmprocess',
+            loadChildren: () => import('./components/documentManagement/dmProcess/dmProcess.route').then(m => m.dmProcessRoute)
+          },
+          {
+            path: 'sessionvariables',
+            loadComponent: () => import('./components/documentManagement/sessionVariables/sessionVariables.component').then(m => m.SessionVariables)
+          }
+        ]
       },
       {
         path: 'masterdata',
@@ -759,6 +764,10 @@ export const routes: Routes = [
       {
         path: 'traceablebom',
         loadChildren: () => import("./components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.route").then(m => m.TraceableBomRoute)
+      },
+      {
+        path: 'tcsessionvariables',
+        loadChildren: () => import('./components/traceableConfiguration/tcSessionVariables/tcSessionVariables.route').then(m => m.tcSessionVariablesRoute)
       },
       {
         path: 'traceableconfiguration',
@@ -1004,18 +1013,7 @@ export const routes: Routes = [
       },
       {
         path: 'auditmanagement',
-        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'audit-process',
-            pathMatch: 'full'
-          },
-          {
-            path: 'audit-process',
-            loadComponent: () => import('./components/auditProcess/auditProcess.component').then(m => m.AuditProcessComponent)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/auditAdministration.route').then(m => m.AuditAdministrationRoutes)
       },
       {
         path: 'changemanagement',
@@ -1409,395 +1407,55 @@ export const routes: Routes = [
       },
       {
         path: 'auditprocess',
-        loadComponent: () => import('./components/auditProcess/auditProcess.component').then(m => m.AuditProcessComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'auditlist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'auditlist',
-            loadComponent: () => import('./components/auditProcess/auditList/auditList.component').then(m => m.AuditListComponent)
-          },
-          {
-            path: 'auditidentification',
-            loadComponent: () => import('./components/auditProcess/auditIdentification/auditIdentification.component').then(m => m.AuditIdentificationComponent)
-          },
-          {
-            path: 'auditresult',
-            loadComponent: () => import('./components/auditProcess/auditResult/auditResult.component').then(m => m.AuditResultComponent)
-          },
-          {
-            path: 'offlineaudit',
-            loadComponent: () => import('./components/auditProcess/offlineAudit/offlineAudit.component').then(m => m.OfflineAuditComponent)
-          }
-        ]
+        loadChildren: () => import('./components/auditProcess/auditProcess.route').then(m => m.AuditProcessRoute)
       },
       {
         path: 'auditadministration',
-        loadComponent: () => import('./components/auditAdministration/auditAdministration.component').then(m => m.AuditAdministrationComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amtocarelationreport',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amtocarelationreport',
-            loadComponent: () => import('./components/auditAdministration/amToCaRelationReport/amToCaRelationReport.component').then(m => m.AmToCaRelationReport)
-          },
-          {
-            path: 'auditcompletionreport',
-            loadComponent: () => import('./components/auditAdministration/auditCompletionReport/auditCompletionReport.component').then(m => m.AuditCompletionReport)
-          },
-          {
-            path: 'auditschedulereport',
-            loadComponent: () => import('./components/auditAdministration/auditScheduleReport/auditScheduleReport.component').then(m => m.AuditScheduleReport)
-          },
-          {
-            path: 'auditschedulecalendarreport',
-            loadComponent: () => import('./components/auditAdministration/auditScheduleCalendarReport/auditScheduleCalendarReport.component').then(m => m.AuditScheduleCalendarReport)
-          },
-          {
-            path: 'audittypecommonrelation',
-            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.component').then(m => m.AmAuditTypeToCommonRelation)
-          },
-          {
-            path: 'notificationtemplate',
-            loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
-          },
-          {
-            path: 'passfailcode',
-            loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCode.component').then(m => m.AmPassFailCode),
-            children: [
-              {
-                path: '',
-                redirectTo: 'query',
-                pathMatch: 'full'
-              },
-              {
-                path: 'query',
-                loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeQuery/amPassFailCodeQuery.component').then(m => m.AmPassFailCodeQuery)
-              },
-              {
-                path: 'list',
-                loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeList/amPassFailCodeList.component').then(m => m.AmPassFailCodeList)
-              },
-              {
-                path: 'formview',
-                loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeFormView/amPassFailCodeFormView.component').then(m => m.AmPassFailCodeFormView)
-              }
-            ]
-          },
-          {
-            path: 'specificcriteria',
-            loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteria.component').then(m => m.AmSpecificCriteria),
-            children: [
-              {
-                path: '',
-                redirectTo: 'query',
-                pathMatch: 'full'
-              },
-              {
-                path: 'query',
-                loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaQuery/amSpecificCriteriaQuery.component').then(m => m.AmSpecificCriteriaQuery)
-              },
-              {
-                path: 'list',
-                loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaList/amSpecificCriteriaList.component').then(m => m.AmSpecificCriteriaList)
-              },
-              {
-                path: 'formview',
-                loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaFormView/amSpecificCriteriaFormView.component').then(m => m.AmSpecificCriteriaFormView)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/auditAdministration.route').then(m => m.AuditAdministrationRoutes)
       },
       {
         path: 'amtype',
-        loadComponent: () => import('./components/auditAdministration/amType/amType.component').then(m => m.AmTypeComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amtypelist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amtypelist',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeList/amTypeList.component').then(m => m.AmTypeListComponent)
-          },
-          {
-            path: 'amtypecomments',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeComments/amTypeComments.component').then(m => m.AmTypeCommentsComponent)
-          },
-          {
-            path: 'amtypeactivation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeActivation/amTypeActivation.component').then(m => m.AmTypeActivationComponent)
-          },
-          {
-            path: 'amtypeintegration',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeIntegration/amTypeIntegration.component').then(m => m.AmTypeIntegrationComponent)
-          },
-          {
-            path: 'amtypecriteria',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeCriteria/amTypeCriteria.component').then(m => m.AmTypeCriteriaComponent)
-          },
-          {
-            path: 'amtypeescalation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeEscalation/amTypeEscalation.component').then(m => m.AmTypeEscalationComponent)
-          },
-          {
-            path: 'amtypevalidation',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeValidation/amTypeValidation.component').then(m => m.AmTypeValidationComponent)
-          },
-          {
-            path: 'amtypepopup',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypePopUp/amTypePopUp.component').then(m => m.AmTypePopUpComponent)
-          },
-          {
-            path: 'amtyperelations',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/amTypeRelations.component').then(m => m.AmTypeRelations),
-            children: [
-              {
-                path: '',
-                redirectTo: 'amtypecatyperelation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'amtypecatyperelation',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/amTypeCATypeRelation/amTypeCATypeRelation.component').then(m => m.AmTypeCATypeRelationComponent)
-              },
-              {
-                path: 'passorfailcoderelation',
-                loadComponent: () => import('./components/auditAdministration/amType/amTypeRelations/passOrFailCodeRelation/passOrFailCodeRelation.component').then(m => m.PassOrFailCodeRelationComponent)
-              }
-            ]
-          },
-          {
-            path: 'amtypeuiconfig',
-            loadComponent: () => import('./components/auditAdministration/amType/amTypeUiConfig/amTypeUiConfig.component').then(m => m.AmTypeUiConfigComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'identification',
-                pathMatch: 'full'
-              },
-              {
-                path: 'identification',
-                loadComponent: () => import('./components/auditProcess/auditIdentification/auditIdentification.component').then(m => m.AuditIdentificationComponent)
-              },
-              {
-                path: 'result',
-                loadComponent: () => import('./components/auditProcess/auditResult/auditResult.component').then(m => m.AuditResultComponent)
-              }
-            ]
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/amType/amType.route').then(m => m.AmTypeRoute)
+      },
+      {
+        path: 'amnotificationtemplate',
+        loadComponent: () => import('./components/auditAdministration/amNotificationTemplate/amNotificationTemplate.component').then(m => m.AmNotificationTemplate)
       },
       {
         path: 'ampassfailcode',
-        loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCode.component').then(m => m.AmPassFailCode),
-        children: [
-          {
-            path: '',
-            redirectTo: 'ampassfailcodequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'ampassfailcodequery',
-            loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeQuery/amPassFailCodeQuery.component').then(m => m.AmPassFailCodeQuery)
-          },
-          {
-            path: 'ampassfailcodelist',
-            loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeList/amPassFailCodeList.component').then(m => m.AmPassFailCodeList)
-          },
-          {
-            path: 'ampassfailcodeformview',
-            loadComponent: () => import('./components/auditAdministration/amPassFailCode/amPassFailCodeFormView/amPassFailCodeFormView.component').then(m => m.AmPassFailCodeFormView)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/amPassFailCode/amPassFailCode.route').then(m => m.AmPassFailCodeRoute)
       },
       {
         path: 'amspecificcriteria',
-        loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteria.component').then(m => m.AmSpecificCriteria),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amspecificcriteriaquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amspecificcriteriaquery',
-            loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaQuery/amSpecificCriteriaQuery.component').then(m => m.AmSpecificCriteriaQuery)
-          },
-          {
-            path: 'amspecificcriterialist',
-            loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaList/amSpecificCriteriaList.component').then(m => m.AmSpecificCriteriaList)
-          },
-          {
-            path: 'amspecificcriteriaformview',
-            loadComponent: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteriaFormView/amSpecificCriteriaFormView.component').then(m => m.AmSpecificCriteriaFormView)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/amSpecificCriteria/amSpecificCriteria.route').then(m => m.AmSpecificCriteriaRoute)
       },
       {
         path: 'amcommoditytocommonrelation',
-        loadComponent: () => import('./components/auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation.component').then(m => m.CommodityToCommonRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amcommodityquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amcommodityquery',
-            loadComponent: () => import('./components/auditAdministration/commodityToCommonCrit/amCommodityQuery/amCommodityQuery.component').then(m => m.AmCommodityQuery)
-          },
-          {
-            path: 'amcommoditycodelist',
-            loadComponent: () => import('./components/auditAdministration/commodityToCommonCrit/amCommodityCodeList/amCommodityCodeList.component').then(m => m.AmCommodityCodeList)
-          },
-          {
-            path: 'amcommoditytocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/commodityToCommonCrit/amCommodityToCommonCrit/amCommodityToCommonCrit.component').then(m => m.AmCommodityToCommonCrit)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/commodityToCommonCrit/commodityToCommonCrit.route').then(m => m.CommodityToCommonCritRoute)
       },
       {
         path: 'ampartgrouptocommonrelation',
-        loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupToCommonRelation.component').then(m => m.PartGroupToCommonCrit),
-        children: [
-          {
-            path: '',
-            redirectTo: 'ampartgroupquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'ampartgroupquery',
-            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupQuery/amPartGroupQuery.component').then(m => m.PartGroupToCommonCritQuery)
-          },
-          {
-            path: 'ampartgrouplist',
-            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupList/amPartGroupList.component').then(m => m.AmPartGroupList)
-          },
-          {
-            path: 'ampartgrouptocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/partGroupToCommonCrit/amPartGroupToCommonCrit/amPartGroupToCommonCrit.component').then(m => m.PartGroupToCommonCritFormView)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/partGroupToCommonCrit/partGroupToCommonCrit.route').then(m => m.PartGroupToCommonCritRoute)
       },
       {
         path: 'amprocesstocommonrelation',
-        loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessToCommonRelation.component').then(m => m.ProcessToCommonRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amprocessquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amprocessquery',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessQuery/amProcessToCommonRelationQuery.component').then(m => m.ProcessToCommonRelationQuery)
-          },
-          {
-            path: 'amprocesscodelist',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessCodeList/amProcessToCommonRelationList.component').then(m => m.ProcessToCommonRelationList)
-          },
-          {
-            path: 'amprocesstocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit.component').then(m => m.amProcessToCommonCritComponent)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/processToCommonCrit/processToCommonCrit.route').then(m => m.ProcessToCommonCritRoute)
       },
       {
         path: 'auditobjectivecomments',
-        loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveComments.component').then(m => m.AuditObjectiveComments),
-        children: [
-          {
-            path: '',
-            redirectTo: 'auditobjectivecommentsquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'auditobjectivecommentsquery',
-            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsQuery/auditObjectiveCommentsQuery.component').then(m => m.AuditObjectiveCommentsQuery)
-          },
-          {
-            path: 'auditobjectivecommentslist',
-            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsList/auditObjectiveCommentsList.component').then(m => m.AuditObjectiveCommentsList)
-          },
-          {
-            path: 'auditobjectivecommentsformview',
-            loadComponent: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveCommentsForm/auditObjectiveCommentsFormView.component').then(m => m.AuditObjectiveCommentsFormView)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/auditObjectiveComments/auditObjectiveComments.route').then(m => m.AuditObjectiveCommentsRoute)
       },
       {
         path: 'amaudittypetocommonrelation',
-        loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.component').then(m => m.AmAuditTypeToCommonRelation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amaudittypequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amaudittypequery',
-            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeQuery/amAuditTypeQuery.component').then(m => m.AmAuditTypeQuery)
-          },
-          {
-            path: 'amaudittypelist',
-            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeList/amAuditTypeList.component').then(m => m.AmAuditTypeList)
-          },
-          {
-            path: 'amaudittypetocommoncrit',
-            loadComponent: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit.component').then(m => m.AmAuditTypeToCommonCrit)
-          }
-        ]
+        loadChildren: () => import('./components/auditAdministration/amAuditTypeToCommonRelation/amAuditTypeToCommonRelation.route').then(m => m.AmAuditTypeToCommonRelationRoute)
       },
       {
         path: 'amcommoncriteria',
-        loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteria.component').then(m => m.AmCommonCriteria),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amcommoncriteriaquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amcommoncriteriaquery',
-            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaQuery/amCommonCriteriaQuery.component').then(m => m.AmCommonCriteriaQuery)
-          },
-          {
-            path: 'amcommoncriterialist',
-            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaList/amCommonCriteriaList.component').then(m => m.AmCommonCriteriaList)
-          },
-          {
-            path: 'amcommoncriteriadetail',
-            loadComponent: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteriaFormView/amCommonCriteriaFormView.component').then(m => m.AmCommonCriteriaFormView)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/amCommonCriteria/amCommonCriteria.route').then(m => m.AmCommonCriteriaRoute)
       },
       {
         path: 'amescalation',
-        loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalation.component').then(m => m.AmEscalation),
-        children: [
-          {
-            path: '',
-            redirectTo: 'amescalationlist',
-            pathMatch: 'full'
-          },
-          {
-            path: 'amescalationlist',
-            loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalationList/amEscalationList.component').then(m => m.AmEscalationList)
-          },
-          {
-            path: 'amescalationform',
-            loadComponent: () => import('./components/codeMaintenance/amEscalation/amEscalationFormView/amEscalationFormView.component').then(m => m.AmEscalationFormView)
-          }
-        ]
+        loadChildren: () => import('./components/codeMaintenance/amEscalation/amEscalation.route').then(m => m.AmEscalationRoute)
       },
       {
         path: 'charmanagement',
@@ -1938,6 +1596,10 @@ export const routes: Routes = [
         ]
       },
       {
+        path: 'viewdpmresults',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.route').then(m => m.viewDpmResultsRoute)
+      },
+      {
         path: 'commoncalibration',
         loadComponent: () => import('./components/codeMaintenance/commonCalibration/commonCalibration.component').then(m => m.CommonCalibrationComponent),
         children: [
@@ -1977,11 +1639,11 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
+        loadChildren: () => import('./components/processMonthlyResults/processMonthlyResults.routes').then(m => m.ProcessMonthlyResultsRoute)
       },
       {
         path: 'processtocommonrelation',
@@ -2232,10 +1894,6 @@ export const routes: Routes = [
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
-      },
-      {
         path: 'shop-floor-execution',
         children: [
           {
@@ -2246,7 +1904,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2318,21 +1976,15 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
+        loadChildren: () => import('./components/supplierManagement/supplierManagement.route').then(m => m.SupplierManagementRoute)
       },
       {
         path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierMaster/supplierMaster.routes').then(m => m.SupplierMasterRoute)
       },
       // ===== Training Management MODULE =====
       {
@@ -2390,6 +2042,10 @@ export const routes: Routes = [
             loadComponent: () => import('./components/gtProcess/gtResults/gtProcessPmResults/gtProcessPmResults.component').then(m => m.GtProcessPmResultsComponent)
           }
         ]
+      },
+      {
+        path: 'internalcustserialnumrel',
+        loadChildren: () => import('./components/serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel.route').then(m => m.internalCustSerialNumRelRoute)
       },
       {
         path: 'ipinspect',
@@ -2536,11 +2192,7 @@ export const routes: Routes = [
       },
       {
         path: 'logevents',
-        loadComponent: () => import('./components/logEvents/logEvents.component').then(m => m.LogEvents)
-      },
-      {
-        path: 'processmonthlyresults',
-        loadComponent: () => import('./components/processMonthlyResults/processMonthlyResults.component').then(m => m.ProcessMonthlyResults)
+        loadChildren: () => import('./components/logEvents/logEvents.route').then(m => m.logEventsRoute)
       },
       {
         path: 'processcommonrelation',
@@ -2559,12 +2211,24 @@ export const routes: Routes = [
         loadComponent: () => import('./components/serialAssign/serialAssign.component').then(m => m.SerialAssignComponent)
       },
       {
+        path: 'snnotificationtemplate',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate.route').then(m => m.snNotificationTemplateRoute)
+      },
+      {
+        path: 'snprocreporttype',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.route').then(m => m.snProcessReportTypeRoute)
+      },
+      {
+        path: 'snparams',
+        loadChildren: () => import('./components/serializedTestInspection/snModuleSetup/snParams/snParams.route').then(m => m.snParamsRoute)
+      },
+      {
         path: 'sfedashboard',
         loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
       },
       {
-        path: 'serialnumberassignments',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.component').then(m => m.SerialNumAssignments)
+        path: 'serialnumassignments',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments.route').then(m => m.serialNumAssignmentsRoute)
       },
       {
         path: 'shop-floor-execution',
@@ -2751,7 +2415,7 @@ export const routes: Routes = [
       },
       {
         path: 'snreports',
-        loadComponent: () => import('./components/snReports/snReports.component').then(m => m.SnReports)
+        loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
         path: 'sourceinspection',
@@ -2773,21 +2437,7 @@ export const routes: Routes = [
       },
       {
         path: 'suppliercategory',
-        loadComponent: () => import('./components/supplierCategory/supplierCategory.component').then(m => m.SupplierCategoryComponent)
-      },
-      {
-        path: 'suppliermanagement',
-        loadComponent: () => import('./components/supplierManagement/supplierManagement.component').then(m => m.SupplierManagementComponent),
-        children: [
-          {
-            path: 'purchasingdetail',
-            loadChildren: () => import('./components/supplierManagement/purchasingDetail/purchasingDetail.route').then(m => m.purchasingDetailRoute)
-          }
-        ]
-      },
-      {
-        path: 'suppliermaster',
-        loadComponent: () => import('./components/supplierMaster/supplierMaster.component').then(m => m.SupplierMasterComponent)
+        loadChildren: () => import('./components/supplierCategory/supplierCategory.routes').then(m => m.SupplierCategoryRoute)
       },
       {
         path: 'temperaturecontrolledmaterial',
@@ -2835,36 +2485,15 @@ export const routes: Routes = [
       },
       {
         path: 'testinspect',
-        children: [
-          {
-            path: 'testinspectcreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate',
-            pathMatch: 'full'
-          },
-          {
-            path: 'testinspectnccreate',
-            redirectTo: '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate',
-            pathMatch: 'full'
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/TestInspect/testInspect.route').then(m => m.testInspectRoute)
+      },
+      {
+        path: 'traceelementstatus',
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.route').then(m => m.traceElementStatusRoute)
       },
       {
         path: 'traceableelementtransactions',
-        loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component').then(m => m.TraceableElementTransactions),
-        children: [
-          {
-            path: 'traceableelementtransactionsformview',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component').then(m => m.TraceableElementTransactionsFormView)
-          },
-          {
-            path: 'traceableelementtransactionslist',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component').then(m => m.TraceableElementTransactionsList)
-          },
-          {
-            path: 'traceableelementtransactionsquery',
-            loadComponent: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsQuery/traceableElementTransactionsQuery.component').then(m => m.TraceableElementTransactionsQuery)
-          }
-        ]
+        loadChildren: () => import('./components/serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.route').then(m => m.traceableElementTransactionsRoute)
       },
       {
         path: 'workordertraveller',

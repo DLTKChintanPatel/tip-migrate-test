@@ -5,7 +5,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import {PreventionControlService} from './preventionControl.service';
+import { Router } from '@angular/router';
+import {PreventionControlService} from './preventionControl.service';
 import {PreventionControlDomain} from './preventionControl.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -13,12 +14,14 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'prevention-control',
     templateUrl: './preventionControl.html',
     standalone: true,
     imports: [
+        CommonModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent

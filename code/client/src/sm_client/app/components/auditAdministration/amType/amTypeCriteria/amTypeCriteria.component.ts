@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCriteriaService } from './amTypeCriteria.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-criteria',
@@ -16,7 +17,8 @@ import { AmTypeCriteriaService } from './amTypeCriteria.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class AmTypeCriteriaComponent extends AmTypeCommonController implements OnInit, OnDestroy {

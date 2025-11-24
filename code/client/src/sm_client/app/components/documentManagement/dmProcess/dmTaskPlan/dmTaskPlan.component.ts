@@ -13,7 +13,7 @@ import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBa
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxNumberBoxModule, DxTextBoxModule } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
@@ -61,7 +61,9 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DmTaskCodeFindFormComponent,
-        TipTaskPlanCommonComponent
+        TipTaskPlanCommonComponent,
+        DxTextBoxModule,
+        DxNumberBoxModule
     ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	
@@ -477,7 +479,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     saveButtonClick(): void {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            this.router.navigate([this.fromState.replace(/\./g, '/')]);
+            this.navigate([this.fromState]);
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
@@ -502,7 +504,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     cancelAndNavBack(): void {
         this.isRowUpdated = false;
-        this.router.navigate([this.fromState.replace(/\./g, '/')]);
+        this.navigate([this.fromState]);
     }
 
     closeAndNavBack(): void {
@@ -510,9 +512,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.router.navigate(['app/documentmanagement/dmprocess/dmrelease']);
+                this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
             } else {
-                this.router.navigate([this.fromState.replace(/\./g, '/')]);
+                this.navigate([this.fromState]);
             }  
         }
     }
@@ -1147,7 +1149,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.router.navigate([this.goingToStateWithoutSaving.replace(/\./g, '/')]);
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -1161,7 +1163,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 }
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                     this.dmRecordLocked = false;
                 }

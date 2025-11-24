@@ -32,6 +32,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { CaHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caHistoryReportRequestDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-history',
@@ -53,7 +54,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         CustomerFindFormComponent,
         WorkCenterFindFormComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
   })
 export class CaReportsHistory extends CaReportsCommonController implements OnInit, OnDestroy {

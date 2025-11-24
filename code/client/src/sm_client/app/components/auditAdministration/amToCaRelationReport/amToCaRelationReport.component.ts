@@ -25,6 +25,7 @@ import { ProjectFindFormComponent } from "src/sm_client/app/components/common/fi
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'am-to-ca-relation-report',
@@ -34,6 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
+        TipTrimSpaceModule,
         TipDownloadFileComponent,
         SupplierFindFormComponent,
         FactoryFindFormComponent,

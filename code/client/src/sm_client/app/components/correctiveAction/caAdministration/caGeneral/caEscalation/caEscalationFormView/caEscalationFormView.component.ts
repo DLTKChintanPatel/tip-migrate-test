@@ -27,6 +27,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { DevExtremeModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ca-escalation-form-view',
@@ -35,16 +39,19 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
+    GenericCodeMaintenanceListComponent,
+    TipDateFieldComponent,
     FormsModule,
     CommonModule,
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipTrimSpaceModule,
+    DevExtremeModule,
+    TipAttributeDirectivesModule
   ],
-    
+
 })
 export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
     domain: CaEscalationDomain;
@@ -224,11 +231,11 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     this.prepareDateFieldsForServer(recordServ);
                     let params = {
                         "correct":          recordServ,
-                        "caType":           this.domain.userData.caType ? this.domain.userData.caType : null,
-                        "canumber":         this.domain.userData.canumber ? this.domain.userData.canumber : null,
-                        "nextEscDate":      this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                        "caType":           this.domain.queryData.caType ? this.domain.queryData.caType : null,
+                        "canumber":         this.domain.queryData.canumber ? this.domain.queryData.canumber : null,
+                        "nextEscDate":      this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
                         "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain.userData.selectedStatus,
+                        "selectedNcStatus": this.domain.queryData.selectedStatus,
                         "caTaskPlans":      this.caTaskPlanGridData
                     };
                     this.caEscalationFormViewService.saveCaEscalationData(params)

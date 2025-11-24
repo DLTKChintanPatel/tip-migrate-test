@@ -23,6 +23,7 @@ import { MtbfReportingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'mtbf-reporting',
@@ -38,7 +39,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProductGroupFindFormComponent,
         CommodityFindFormComponent,
         PartCriticalityFindFormComponent,
-        PartNumberFindFormComponent
+        PartNumberFindFormComponent,
+        CapitalizeDirective
     ],})
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
     mtbfReportingService: MtbfReportingService;

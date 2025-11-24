@@ -33,6 +33,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-action-pending',
@@ -54,7 +55,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SupplierFindFormComponent,
         CustomerFindFormComponent,
         WorkCenterFindFormComponent,
-        ReassigneeFindFormComponent
+        ReassigneeFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
   })
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{

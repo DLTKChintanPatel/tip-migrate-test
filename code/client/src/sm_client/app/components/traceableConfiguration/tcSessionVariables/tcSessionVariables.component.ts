@@ -9,6 +9,8 @@ import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_clien
 import { TcSessionVariablesService } from "./tcSessionVariables.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'tc-session-variables',
     templateUrl: './tcSessionVariables.html',
@@ -16,7 +18,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         FormsModule,
-        OperationFindFormComponent
+        OperationFindFormComponent,
+        TipTrueFalseValueDirective,
+        CapitalizeDirective
     ],  })
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 

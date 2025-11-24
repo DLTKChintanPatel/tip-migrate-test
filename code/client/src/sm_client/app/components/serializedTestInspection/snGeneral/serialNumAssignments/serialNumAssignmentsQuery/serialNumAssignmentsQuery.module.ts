@@ -22,9 +22,14 @@ import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
+// MIGRATION: SerialNumAssignmentsQuery component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
+    imports: [
+        TipTrimSpaceModule,
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FormsModule,
         TipAttributeDirectivesModule,
@@ -36,7 +41,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormModule,
         ModelNumberFindFormModule,
         SerialAssignFindFormModule,
-        ProjectFindFormModule, SerialNumAssignmentsQuery],
+        ProjectFindFormModule
+        // MIGRATION: SerialNumAssignmentsQuery is now standalone and loaded via routes
+        // SerialNumAssignmentsQuery removed from imports
+    ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
 })
 class SerialNumAssignmentsQueryModule { }
 

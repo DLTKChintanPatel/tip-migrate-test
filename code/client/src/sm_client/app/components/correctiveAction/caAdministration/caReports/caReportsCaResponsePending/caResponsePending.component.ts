@@ -33,6 +33,8 @@ import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { CaResponsePendingService } from './caResponsePending.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-response-pending',
@@ -55,7 +57,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CustomerFindFormComponent,
         WorkCenterFindFormComponent,
         ReassigneeFindFormComponent,
-        DepartmentFindFormComponent
+        DepartmentFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaResponsePending extends CaReportsCommonController implements OnInit, OnDestroy{

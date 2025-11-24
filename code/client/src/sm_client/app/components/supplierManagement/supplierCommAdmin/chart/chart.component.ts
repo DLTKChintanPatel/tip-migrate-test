@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'supplier-comm-admin-chart',
@@ -11,8 +13,11 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class Chart extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     domain: SupplierCommAdminDomain;
 

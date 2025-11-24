@@ -3,6 +3,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SupplierCommAdminDomain} from "./supplierCommAdmin.domain";
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class SupplierCommAdminCommonController extends BaseComponentController {
     domain: SupplierCommAdminDomain;
@@ -16,14 +17,14 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.router.navigate([this.convertStateToRoute(tab.url)]);
+            this.navigate([tab.url]);
         }
     }
 
     isFieldReadOnly() {
         return this.domain.isViewOnly() ||
             (this.domain.newRecord == false &&
-                (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
+                (isObjectNullOrEmpty(this.domain.currentSelectedRecord) ||
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
@@ -51,8 +52,13 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
         let supplierLetterTabList = ['commLetterList', 'commHeader', 'commIntro', 'commBody',
             'commChart', 'commClosing'];
         if (supplierLetterTabList.indexOf(this.name) != -1) {
-            let allowedState = ['app.suppliermanagement.suppliercommadmin.header', 'app.suppliermanagement.suppliercommadmin.introduction',
-                'app.suppliermanagement.suppliercommadmin.bodytext', 'app.suppliermanagement.suppliercommadmin.chart', 'app.suppliermanagement.suppliercommadmin.closing'];
+            let allowedState = [
+                '/app/suppliermanagement/suppliercommadmin/header',
+                '/app/suppliermanagement/suppliercommadmin/introduction',
+                '/app/suppliermanagement/suppliercommadmin/bodytext',
+                '/app/suppliermanagement/suppliercommadmin/chart',
+                '/app/suppliermanagement/suppliercommadmin/closing'
+            ];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

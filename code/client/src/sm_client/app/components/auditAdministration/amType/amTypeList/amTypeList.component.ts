@@ -10,7 +10,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
@@ -26,7 +25,6 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]
 })
@@ -173,7 +171,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.amtype.amtypeactivation')])
+                    this.navigate(['/app/amtype/amtypeactivation'])
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);

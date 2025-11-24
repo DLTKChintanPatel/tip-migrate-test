@@ -34,6 +34,8 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { CaParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caParetoRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-pareto',
@@ -57,7 +59,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         WorkCenterFindFormComponent,
         ReassigneeFindFormComponent,
         ReceiverFindFormComponent,
-        DepartmentFindFormComponent
+        DepartmentFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
     ],    
   })
 export class CaReportsPareto extends CaReportsCommonController implements OnInit, OnDestroy {

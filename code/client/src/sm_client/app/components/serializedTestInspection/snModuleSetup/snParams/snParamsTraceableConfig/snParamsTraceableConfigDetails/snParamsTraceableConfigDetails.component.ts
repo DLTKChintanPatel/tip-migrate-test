@@ -13,6 +13,9 @@ import { SnParamsCommonController } from "../../snParamsCommon.controller";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-traceable-config-details',
@@ -20,7 +23,12 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        OperationFindFormComponent,
+        NotificationTemplateFindFormComponent
     ]
 })
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
@@ -143,4 +151,4 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
         }
         return doLogout;
     }
-}// Missing CommonModule export
+}

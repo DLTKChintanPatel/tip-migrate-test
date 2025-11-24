@@ -267,19 +267,19 @@ class CaTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
-                } else if (this.navigationService.getCurrentState().name.includes('catypecomments')) {
+                } else if (this.navigationService.getCurrentState().name.includes('/app/catype/catypecomments')) {
                     //this.stateInfoService.getCurrentState()
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([goingToState], goingToStateParams);
                         });
-                        return false; 
+                        return false;
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.catype")) {
+                if (!transitionInfo.goingToState.includes("/app/catype")) {
                     this.domain.caTypeGridData = [];
                 }
                 break;
@@ -296,12 +296,12 @@ class CaTypeCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
         let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
-        let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
+        let allowedState = [ '/app/catype/activation', '/app/catype/integration', '/app/catype/codeusage', '/app/catype/capopup', '/app/catype/escalation', '/app/catype/validation', '/app/catype/voidrevisionreassignment', '/app/catype/catypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.catype.catypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('/app/catype/catypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;

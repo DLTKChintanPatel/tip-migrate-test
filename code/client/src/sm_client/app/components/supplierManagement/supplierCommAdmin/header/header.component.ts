@@ -7,6 +7,8 @@ import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'supplier-comm-admin-header',
@@ -15,8 +17,11 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 

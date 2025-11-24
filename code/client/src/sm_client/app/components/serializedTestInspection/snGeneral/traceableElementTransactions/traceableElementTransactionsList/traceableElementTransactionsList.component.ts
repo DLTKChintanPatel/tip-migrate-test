@@ -13,11 +13,18 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'traceable-element-transactions-list',
 	templateUrl: './traceableElementTransactionsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ]
   })
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
@@ -28,7 +35,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService, 
+    constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, router: Router) {
         super("traceableElementTransactionsList", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
 
@@ -42,6 +49,11 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
         this.vari = this.angularDataService.languageObject;
         this.sfeDomain = sfeDomain;
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
     
     ngOnInit(): void {

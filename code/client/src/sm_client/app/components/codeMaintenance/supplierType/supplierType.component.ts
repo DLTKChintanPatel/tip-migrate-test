@@ -1,9 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {SupplierTypeService} from './supplierType.service';
 import {SupplierTypeDomain} from './supplierType.domain';
@@ -24,15 +22,14 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-  ]
-  })
+    ]
+})
 export class SupplierType extends BaseComponentController implements OnInit, OnDestroy{
     supplierTypeService: SupplierTypeService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(supplierTypeService: SupplierTypeService, angularDataService: AngularDataService,
@@ -46,7 +43,6 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.supplierTypeService = supplierTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

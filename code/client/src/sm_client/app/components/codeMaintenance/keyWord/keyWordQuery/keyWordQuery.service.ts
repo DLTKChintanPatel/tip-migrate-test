@@ -16,8 +16,6 @@ export class KeyWordQueryService {
   }
 
   getKeywordList(params: KeywordRequestDTO) {
-    return this.angularDataService.getKeywordList(params).pipe(
-      map(response => response.body)
-    );
+    return this.angularDataService.getKeywordList(params);
   }
 }

@@ -8,6 +8,7 @@ import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeVoidRevReassignService } from './dmTypeVoidRevReassign.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeService } from '../dmType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-type-void-rev-reassign',
@@ -15,7 +16,8 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ],  })
 export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

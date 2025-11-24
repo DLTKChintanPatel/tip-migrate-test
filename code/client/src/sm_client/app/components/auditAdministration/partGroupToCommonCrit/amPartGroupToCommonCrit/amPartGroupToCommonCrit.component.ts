@@ -24,6 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'part-group-to-common-crit-form-view',
     templateUrl: './amPartGroupToCommonCrit.html',
@@ -32,6 +33,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
+    TipAttributeDirectivesModule,
     GridComponent,
     CommonCriteriaFindFormComponent
   ]
@@ -148,7 +150,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "activatedCriterias": !this.queryInactiveCriterias,
                 "getAllRecords":      true,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":           this.domain.userData.usingChildren,
+                "queryLbu":           this.domain.queryData.usingChildren,
             };
             this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {

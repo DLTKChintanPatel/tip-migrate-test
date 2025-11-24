@@ -163,15 +163,20 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.nonconformanceFindForm.componentSetter(element);
     }
 
-    constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService, 
+    constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, router: Router) {
         super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceableElementTransactionsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.queryData) {
+            this.domain.queryData = {};
+        }
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -530,7 +535,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.userData && this.domain.queryData.supplier) {
+        if (this.domain.queryData && this.domain.queryData.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.domain.queryData.supplier

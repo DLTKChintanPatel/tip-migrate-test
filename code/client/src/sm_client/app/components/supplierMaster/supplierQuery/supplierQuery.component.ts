@@ -1,7 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { Router } from '@angular/router';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -28,10 +29,13 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 
 @Component({
     templateUrl: './supplierQuery.html',
-    standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'supplier-query',
-    
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        GridComponent
+    ]
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

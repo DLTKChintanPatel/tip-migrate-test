@@ -15,9 +15,9 @@ export class AmCommodityToCommoncritCommonController extends BaseComponentContro
     }
 
     navToList(){
-        this.router.navigate(['/app/amcommoditytocommonrelation/amcommoditycodelist']);
+        this.navigate(['/app/amcommoditytocommonrelation/amcommoditycodelist']);
     }
     navToCommonCrit() {
-        this.router.navigate(['/app/amcommoditytocommonrelation/amcommoditytocommoncrit']);
+        this.navigate(['/app/amcommoditytocommonrelation/amcommoditytocommoncrit']);
     }
 }

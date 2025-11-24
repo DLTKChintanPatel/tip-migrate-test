@@ -14,6 +14,7 @@ import * as lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'serial-num-assignments-transactions',
@@ -22,8 +23,10 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    })
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     transGenericName: GRID_CONTAINERS_GENERIC_NAMES;

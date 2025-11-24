@@ -20,6 +20,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-escalation-form-view',
@@ -33,7 +34,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
   ]
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
