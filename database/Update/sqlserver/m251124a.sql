@@ -3,52 +3,11 @@
        Quality Database Modification SQL Script
        Copyright (C) TIP Technologies, Inc. 1989-2025
         mods by: TIP Technologies
-           date: 11/06/2025
+           date: 11/24/2025
        versions: 10.20.0
           issue: 2439453
            desc: Add FME Style field to FME tables and Query Builder
   */
-
-  -- =====================================================================
-  -- PART 1: Add FME_STYLE column to database tables
-  -- =====================================================================
-
-  -- Add FME_STYLE to FME_TYPE table
-  ALTER TABLE FME_TYPE ADD FME_STYLE VARCHAR(50);
-
-  -- Add FME_STYLE to FME_RECORD table
-  ALTER TABLE FME_RECORD ADD FME_STYLE VARCHAR(50);
-
-  -- Add FME_STYLE to FME_TYPE_HIST table
-  ALTER TABLE FME_TYPE_HIST ADD FME_STYLE VARCHAR(50);
-
-  ALTER TABLE FME_TASK_PLAN ADD OPERATION VARCHAR(255);
-
-  ALTER TABLE FME_TASK_PLAN ADD STEP VARCHAR(255);
-
-  ALTER TABLE FME_TASK_PLAN_HIST ADD OPERATION VARCHAR(255);
-
-  ALTER TABLE FME_TASK_PLAN_HIST ADD STEP VARCHAR(255);
-
-
-  -- Populate FME_STYLE in FME_TYPE with default value (adjust as needed)
-  UPDATE FME_TYPE
-  SET FME_STYLE = 'DFMEA'
-  WHERE FME_STYLE IS NULL;
-
-  -- Populate FME_STYLE in FME_TYPE_HIST from FME_TYPE
-  UPDATE FME_TYPE_HIST
-  SET FME_STYLE = (
-      SELECT TOP 1 FME_STYLE
-      FROM FME_TYPE
-      WHERE FME_TYPE.TYPE = FME_TYPE_HIST.TYPE
-      AND FME_TYPE.BUSINESS_UNIT = FME_TYPE_HIST.BUSINESS_UNIT
-  )
-  WHERE FME_STYLE IS NULL;
-
-  -- =====================================================================
-  -- PART 2: Configure Query Builder (m250106a.sql)
-  -- =====================================================================
 
   DECLARE @filename varchar(10);
   DECLARE @res int;
@@ -57,22 +16,59 @@
   DECLARE @opId int;
   DECLARE @opId2 int;
 
-  SELECT @filename = 'm250106a';
+  SELECT @filename = 'm251124a';
 
   EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
+    -- =====================================================================
+    -- PART 1: Add FME_STYLE and OPERATION, STEP column to database tables
+    -- =====================================================================
+   BEGIN 
 
-  IF @res = 1
-  BEGIN
-      PRINT 'skipped ' + @filename;
-      RETURN;
-  END;
-  ELSE
-  BEGIN
-      PRINT 'execute ' + @filename;
+        ALTER TABLE FME_TYPE ADD FME_STYLE VARCHAR(50);
 
-      -- ----------------------------------------------------------------------
-      --                      Configure Query Builder
-      -- ----------------------------------------------------------------------
+        ALTER TABLE FME_RECORD ADD FME_STYLE VARCHAR(50);
+
+        ALTER TABLE FME_TYPE_HIST ADD FME_STYLE VARCHAR(50);
+
+
+
+        ALTER TABLE FME_TASK_PLAN ADD OPERATION VARCHAR(255);
+
+        ALTER TABLE FME_TASK_PLAN ADD STEP VARCHAR(255);
+
+        ALTER TABLE FME_TASK_PLAN_HIST ADD OPERATION VARCHAR(255);
+
+        ALTER TABLE FME_TASK_PLAN_HIST ADD STEP VARCHAR(255);
+
+
+        -- Populate FME_STYLE in FME_TYPE with default value 
+        UPDATE FME_TYPE
+        SET FME_STYLE = 'DFMEA'
+        WHERE FME_STYLE IS NULL;
+
+        -- Populate FME_STYLE in FME_TYPE_HIST from FME_TYPE
+        UPDATE FME_TYPE_HIST
+        SET FME_STYLE = (
+            SELECT TOP 1 FME_STYLE
+            FROM FME_TYPE
+            WHERE FME_TYPE.TYPE = FME_TYPE_HIST.TYPE
+            AND FME_TYPE.BUSINESS_UNIT = FME_TYPE_HIST.BUSINESS_UNIT
+        )
+        WHERE FME_STYLE IS NULL;
+   END
+
+    IF @res = 1
+    BEGIN
+        PRINT 'skipped ' + @filename;
+        RETURN;
+    END;
+    ELSE
+    BEGIN
+        PRINT 'execute ' + @filename;
+
+    -- =====================================================================
+    -- PART 2: Configure Query Builder
+    -- =====================================================================
 
       -- Step 1: Create Q_OP_GROUP (points to FME_TYPE_HIST for dropdown values)
       SELECT @cnt = COUNT(*) FROM Q_OP_GROUP WHERE NAME = 'fmeStyle';
@@ -125,7 +121,6 @@
       END;
 
       -- Step 5: Create Q_FIELD with correct ID (< 100000)
-      -- CRITICAL: DB_FIELD must point to FME_TYPE_HIST.FME_STYLE (not FME_RECORD.FME_STYLE)
       SELECT @fieldId = ISNULL(MAX(ID), 0) + 1 FROM Q_FIELD WHERE ID < 100000;
       SELECT @cnt = COUNT(*) FROM Q_FIELD WHERE DISPLAY_KEY = 'FME Style';
       IF @cnt < 1
