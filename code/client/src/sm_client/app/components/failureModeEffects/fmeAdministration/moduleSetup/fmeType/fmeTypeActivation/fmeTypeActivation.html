@@ -21,17 +21,17 @@
                         (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label title="FME Style">FME Style</label>
+                        <label [attr.title]="vari[0].FME_STYLE">{{vari[0].FME_STYLE}}</label>
                     </div>
                     <div class="col-sm-5">
                         <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
-                            <option value="DFMEA">Design Failure Mode & Affects</option>
-                            <option value="PFMEA">Process Failure Mode & Affects</option>
-                            <option value="SFMEA">System Failure Mode & Affects</option>
-                            <option value="SWFMEA">Software Failure Mode & Affects</option>
-                            <option value="SEFMEA">Service Failure Mode & Affects</option>
-                            <option value="FFMEA">Functional Failure Mode & Affects</option>
-                            <option value="LFMEA">Logistics Failure Mode and Affects</option>
+                            <option value="DFMEA">{{vari[0].FME_DFMEA}}</option>
+                            <option value="PFMEA">{{vari[0].FME_PFMEA}}</option>
+                            <option value="SFMEA">{{vari[0].FME_SFMEA}}</option>
+                            <option value="SWFMEA">{{vari[0].FME_SWFMEA}}</option>
+                            <option value="SEFMEA">{{vari[0].FME_SEFMEA}}</option>
+                            <option value="FFMEA">{{vari[0].FME_FFMEA}}</option>
+                            <option value="LFMEA">{{vari[0].FME_LFMEA}}</option>
                         </select>
                     </div>
                 </div>

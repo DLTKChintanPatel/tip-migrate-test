@@ -32,7 +32,7 @@ export class FmeTypeListService {
             {
                 alignment: 'center',
                 dataField: 'fmeStyle',
-                caption:   'FME Style'
+                caption:   lang["FME_STYLE"]
             },
             {
                 alignment: 'center',

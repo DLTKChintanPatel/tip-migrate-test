@@ -100,7 +100,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         };
 
         this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.FME_RECORD_CHANGED, () => {
-            this.changeSelectedRow(true); // Pass true to show selection when returning to list tab
+            this.changeSelectedRow(true);
             this.subscribeForRecordLockNotification();
         } );
 
@@ -155,7 +155,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 let lastSelectedRow = this.domain.selectedFmeListRow;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
-                    // Suppress onSelectionChanged for initial selection
                     this.shouldTriggerSelectionChange = false;
                     e.component.selectRowsByIndexes([0]);
                     if (e.component.getSelectedRowsData()[0]) {
@@ -197,14 +196,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // Skip processing if we're programmatically updating selections
-            // This matches CA/NC behavior (shouldTriggerGridSelectionChange flag)
             if (!this.shouldTriggerSelectionChange) {
                 this.shouldTriggerSelectionChange = true;
                 return;
             }
 
-            // Skip processing if a row click is in progress to prevent race conditions
             if (this.clickTimer) {
                 return;
             }
@@ -294,9 +290,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } else if ( data ) {
                 this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn && item.businessUnit == source.businessUnit);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
-                // Update originalCurrentSelectedRow so cancel returns to the correct record
-                // This is needed because double-click cancels the single-click timeout
-                // which would have called setCurrentRecord and updated this
                 this.setOriginalCurrentFmeRecord();
                 if(!this.domain.isRecordRefreshing) {
                     this.navigateToIdentification();

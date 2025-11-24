@@ -17,10 +17,6 @@
         [rowMultiSelectWithClick]="false"
         [suppressRowClickSelection]="true"
 
-        [pagination]="pagination"
-        [paginationPageSize]="paginationPageSize"
-        [cacheBlockSize]="cacheBlockSize"
-
         [enableRangeSelection]="true"
         [enableFillHandle]="true"
         [undoRedoCellEditing]="true"
@@ -57,18 +53,4 @@
         (rowDragEnd)="onRowDragEnd($event)"
     >
     </ag-grid-angular>
-
-    <!-- Record count display (if configured) -->
-    <div *ngIf="gridContainer" [attr.id]="gridContainer + 'recordNumInfo'" class="record-num-info" style="display: none;">
-        <span>Records: </span>
-        <input type="text" [attr.id]="gridContainer + 'recordNum'" readonly class="record-num-display" />
-    </div>
-
-    <!-- Loading indicator -->
-    <div *ngIf="isExporting" class="grid-loading-overlay">
-        <div class="loading-spinner">
-            <i class="fa fa-spinner fa-spin"></i>
-            <span>Exporting...</span>
-        </div>
-    </div>
 </div>
