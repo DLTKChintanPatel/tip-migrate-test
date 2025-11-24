@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
+import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({

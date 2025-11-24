@@ -12,7 +12,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { MDCategoryCodeQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
-import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
+import { GCategory } from 'src/sm_client/app/common/dataservice/domain/gCategory.model';
 
 @Component({
   selector: 'tip-category-code-find-form',

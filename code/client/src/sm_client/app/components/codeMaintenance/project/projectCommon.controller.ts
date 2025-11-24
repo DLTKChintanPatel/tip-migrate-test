@@ -2,7 +2,7 @@ import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import {ProjectDomain} from './Project.domain';
+import {ProjectDomain} from './project.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 

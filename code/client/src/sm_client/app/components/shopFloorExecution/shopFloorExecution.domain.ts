@@ -59,7 +59,7 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
 import { GWorkOrderOperationSteps } from "src/sm_client/app/common/dataservice/domain/gWorkOrderOperationSteps.model";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import DataSource from "devextreme/data/data_source";
-import { SfeClockSubDTO } from "src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model";
+import { SfeClockSubDTO } from "src/sm_client/app/common/dataservice/domain/sfeClockSubDTO.model";
 import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model";

@@ -11,7 +11,7 @@ import { ChTypeDomain } from '../../chType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ChTypeToSourceDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeToSourceDTO.model';
+import { ChTypeToSourceDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

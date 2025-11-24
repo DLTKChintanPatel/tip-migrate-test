@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
-import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.component';
+import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubGroup.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled

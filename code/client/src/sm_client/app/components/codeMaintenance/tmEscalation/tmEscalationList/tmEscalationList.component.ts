@@ -13,8 +13,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/GSkillsToEmp.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model';
 @Component({
 	selector: 'tm-escalation-list',
 	templateUrl: './tmEscalationList.html',

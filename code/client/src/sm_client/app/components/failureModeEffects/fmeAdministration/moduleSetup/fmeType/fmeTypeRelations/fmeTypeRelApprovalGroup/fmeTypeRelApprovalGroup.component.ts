@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { Router } from '@angular/router';import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/FmeTypeApprGroupRelDTO.model';
+import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

@@ -13,8 +13,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domain/SfeWorkOrderPriority.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model';
 @Component({
 	selector: 'sfe-work-order-priority-list',
 	templateUrl: './sfeWorkOrderPriorityList.html',

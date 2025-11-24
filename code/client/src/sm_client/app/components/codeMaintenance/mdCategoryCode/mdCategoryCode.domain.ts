@@ -1,6 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
+import { GCategory } from 'src/sm_client/app/common/dataservice/domain/gCategory.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";

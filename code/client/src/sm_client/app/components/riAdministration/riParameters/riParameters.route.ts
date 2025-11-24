@@ -17,7 +17,7 @@ export const riParametersRoute: Routes = [
       },
       {
         path: 'codeusage',
-        loadComponent: () => import('./codeusage/codeusage.component').then(m => m.Codeusage)
+        loadComponent: () => import('./codeUsage/codeUsage.component').then(m => m.Codeusage)
       },
       {
         path: 'comments',

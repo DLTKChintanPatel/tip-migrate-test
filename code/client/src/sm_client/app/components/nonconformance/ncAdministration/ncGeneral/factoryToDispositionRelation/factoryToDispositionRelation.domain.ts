@@ -6,7 +6,7 @@ import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCod
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/FactoryDisposionCommentRelDTO.model';
+import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDisposionCommentRelDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | 'RECORD_CHANGED';

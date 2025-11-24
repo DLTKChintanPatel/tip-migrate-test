@@ -7,7 +7,7 @@ import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRel
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
+import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritRequestDTO.model';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';

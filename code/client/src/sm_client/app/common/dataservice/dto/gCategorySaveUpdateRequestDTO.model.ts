@@ -1,4 +1,4 @@
-import { GCategory } from '../domain/GCategory.model';
+import { GCategory } from '../domain/gCategory.model';
 import { BaseRequestDTO } from './baseRequestDTO.model';
 
 export interface GCategorySaveUpdateRequestDTO extends BaseRequestDTO{

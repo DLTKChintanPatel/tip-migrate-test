@@ -14,8 +14,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/TmTrainingType.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
 @Component({
 	selector: 'tm-training-type-list',
 	templateUrl: './tmTrainingTypeList.html',

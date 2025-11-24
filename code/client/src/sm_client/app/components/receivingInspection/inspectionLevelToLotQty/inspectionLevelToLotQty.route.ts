@@ -16,7 +16,7 @@ export const InspectionLevelToLotQtyRoute: Routes = [
       },
       {
         path: "inspectionlevellotqtyrel",
-        loadComponent: () => import("./inspectionLevelLotQtyRel/inspectionlevellotqtyrel.component").then(m => m.Inspectionlevellotqtyrel)
+        loadComponent: () => import("./inspectionlevellotqtyrel/inspectionlevellotqtyrel.component").then(m => m.Inspectionlevellotqtyrel)
       }
     ]
   }

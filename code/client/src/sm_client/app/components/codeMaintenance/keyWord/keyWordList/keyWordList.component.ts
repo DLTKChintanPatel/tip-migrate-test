@@ -13,8 +13,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/GKeyword.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.model';
 import { Router } from '@angular/router';
 @Component({
 	selector: 'key-word-list',
