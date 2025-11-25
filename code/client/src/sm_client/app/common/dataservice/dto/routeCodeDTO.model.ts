@@ -30,6 +30,7 @@ export interface RouteCodeDTO extends BaseInterface {
     planApprovalStatus?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;
+    hostManaged?: string;
     partNumber?: string;
     partRevision?: string;
 }
