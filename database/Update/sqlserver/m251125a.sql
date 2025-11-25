@@ -15,7 +15,7 @@ DECLARE @cex int;
 DECLARE @idx_exists int;
 SELECT @filename = 'm251125a';
 
-EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.7';
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
 
 IF @res = 1
 BEGIN

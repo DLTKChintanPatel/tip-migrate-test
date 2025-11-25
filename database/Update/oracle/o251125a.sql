@@ -20,7 +20,7 @@ DECLARE
     PRAGMA EXCEPTION_INIT(index_not_exists, -1418);
 BEGIN
     filename := 'o251125a';
-    res := update_begin_step(filename, '10.19.7');
+    res := update_begin_step(filename, '10.20');
 
     IF res = 1 THEN
     BEGIN
