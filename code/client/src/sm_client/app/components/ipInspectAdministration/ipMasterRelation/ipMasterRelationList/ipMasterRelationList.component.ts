@@ -12,14 +12,14 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.controller';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'ip-master-relation-list',
 	templateUrl: './ipMasterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipMasterRelationListService: IpMasterRelationListService;
     domain: IpMasterRelationDomain;

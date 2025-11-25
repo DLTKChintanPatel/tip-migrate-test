@@ -11,13 +11,14 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ViewDpmResultsResponse } from 'src/sm_client/app/common/dataservice/dto/viewDpmResultsResponse.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'view-dpm-results-list',
 	templateUrl: './viewDpmResultsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;
     domain: ViewDpmResultsDomain;

@@ -27,8 +27,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
-        TipAttachmentBarComponent
+        FormsModule
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

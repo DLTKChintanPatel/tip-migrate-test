@@ -5,7 +5,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiPriorityByPoLineNumberListService } from './riPriorityByPoLineNumberList.service';
 import {RiPriorityByPoLineNumberDomain, RiPriorityByPoLineNumberDomainEventTypes} from '../riPriorityByPoLineNumber.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
@@ -14,13 +13,14 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'ri-priority-by-po-line-number-list',
 	templateUrl: './riPriorityByPoLineNumberList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;
     domain: RiPriorityByPoLineNumberDomain;

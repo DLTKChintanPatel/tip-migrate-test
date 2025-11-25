@@ -13,8 +13,6 @@ import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { FindFormComponent } from '../genericFindForm/findForm.component';
-import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
@@ -23,14 +21,11 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
     standalone: true,
     imports: [
         CommonModule,
-        FindFormComponent,
-        FindFormGridComponent,
         FormsModule,
         FindFormTextAttachmentComponent,
         TipInfoDrilldownComponent
     ]
 })
-
 export class ItemMasterControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() loginId: string;

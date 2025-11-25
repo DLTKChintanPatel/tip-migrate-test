@@ -11,7 +11,6 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -20,10 +19,9 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
-  })
+})
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;

@@ -11,16 +11,7 @@ import {CaReportsDomain} from './caReports.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CaReportsCommonController} from "./caReportsCommon.controller";
-import { CaReportsHistory } from './caReportsHistory/caReportsHistory.component';
-import { CaReportsListing } from './caReportsListing/caReportsListing.component';
-import { CaReportsAging } from './caReportsAging/caReportsAging.component';
-import { CaReportsLateLetter } from './caReportsLateLetter/caReportsLateLetter.component';
-import { CaReportsToChRelation } from './caReportsToChRelation/caReportsToChRelation.component';
-import { CaReportsToAmRelation } from './caReportsToAmRelation/caReportsToAmRelation.component';
-import { CaReportsToNcRelation } from './caReportsToNcRelation/caReportsToNcRelation.component';
-import { CaResponsePending } from './caReportsCaResponsePending/caResponsePending.component';
 import { CaReportsPareto } from './caReportsPareto/caReportsPareto.component';
-import { CaReportsActionPending } from './caReportsActionPending/caReportsActionPending.component';
 
 @Component({
 	selector: 'ca-reports',
@@ -29,17 +20,7 @@ import { CaReportsActionPending } from './caReportsActionPending/caReportsAction
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
-        CaReportsHistory,
-        CaReportsToNcRelation,
-        CaReportsListing,
-        CaReportsAging,
-        CaReportsLateLetter,
-        CaReportsToChRelation,
-        CaReportsToAmRelation,
-        CaResponsePending,
-        CaReportsPareto,
-        CaReportsActionPending
+        FormsModule
     ],    
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{

@@ -1,11 +1,10 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSkipLotGeneralListService } from './riSkipLotGeneralList.service';
 import {RiSkipLotGeneralDomain, RiSkipLotGeneralDomainEventTypes} from '../riSkipLotGeneral.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -13,7 +12,6 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSkipLotTmpl.model';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -22,7 +20,6 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
 })

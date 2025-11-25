@@ -1,4 +1,5 @@
-import { Router, RouterModule } from '@angular/router';import * as lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -61,7 +62,6 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         TipEmailReportComponent,
         TipPopupComponent,
-        TipAttachmentBarComponent,
         TipNavigationBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {

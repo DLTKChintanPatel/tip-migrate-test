@@ -16,7 +16,6 @@ import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -26,7 +25,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 	templateUrl: './processToDefectRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,

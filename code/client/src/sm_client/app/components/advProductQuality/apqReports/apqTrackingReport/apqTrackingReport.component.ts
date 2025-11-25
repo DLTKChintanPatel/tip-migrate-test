@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from "@ang
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { ApqTrackingReportService } from "./apqTrackingReport.service";
@@ -64,13 +63,8 @@ import {GModelNumber} from "src/sm_client/app/common/dataservice/domain/gModelNu
 import {LoginIdFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {RiskAssessmentLevelListRequestDTO} from "src/sm_client/app/common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
-import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 
 @Component({
     selector: 'apq-tracking-report',
@@ -93,11 +87,7 @@ import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicC
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         LoginIdFindFormComponent,
-        TipQaUiComponent,
-        TipQaUiLabelComponent,
-        ValidationSetupComponent,
-        TipAttributeDirectivesModule,
-        TipQaUiDropDownComponent
+        TipAttributeDirectivesModule
     ],    
 })
 

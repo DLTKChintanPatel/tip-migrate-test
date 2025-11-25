@@ -21,7 +21,6 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSampLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -29,7 +28,6 @@ import { CommonModule } from '@angular/common';
     templateUrl: './ipMasterRelationSampling.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,

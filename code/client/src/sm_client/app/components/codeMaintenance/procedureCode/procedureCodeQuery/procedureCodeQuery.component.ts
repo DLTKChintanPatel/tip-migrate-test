@@ -2,7 +2,6 @@
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
 import {ProcedureCodeDomain} from '../procedureCode.domain';
@@ -11,7 +10,6 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -23,7 +21,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent,
         FormsModule,
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,

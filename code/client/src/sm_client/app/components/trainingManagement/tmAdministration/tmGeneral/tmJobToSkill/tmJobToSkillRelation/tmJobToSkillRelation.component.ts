@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
@@ -19,22 +19,21 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+
 @Component({
     selector: 'tm-job-to-skill-form-view',
     templateUrl: './tmJobToSkillRelation.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    DxTextBoxModule,
-    GridComponent,
-    SkillLevelFindFormComponent
-  ],
-    
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        SkillLevelFindFormComponent
+    ]
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillRelationService: TmJobToSkillRelationService;

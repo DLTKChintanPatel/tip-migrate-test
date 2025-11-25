@@ -21,7 +21,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -38,8 +37,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GenericCodeMaintenanceFormViewComponent,
     TipQaUiComponent,
     TipAttachmentBarComponent,
-    DxHtmlEditorModule,
-    TipInfoDrilldownComponent
+    DxHtmlEditorModule
   ]
 })
 export class FmeVoidFormView extends BaseComponentController {

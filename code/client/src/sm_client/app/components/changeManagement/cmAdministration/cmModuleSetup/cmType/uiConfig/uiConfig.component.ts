@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { CmTypeDomain } from "../cmType.domain";
 import { CmTypeService } from "../cmType.svc";
@@ -18,7 +17,6 @@ import { CmTypeCommonController } from "../cmTypeCommon.controller";
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent,
         LanguageOptionsComponent
     ],    
   })

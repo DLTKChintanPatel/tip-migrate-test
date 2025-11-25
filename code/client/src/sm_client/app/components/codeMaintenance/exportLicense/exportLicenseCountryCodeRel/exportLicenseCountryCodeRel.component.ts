@@ -16,7 +16,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
@@ -24,7 +23,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './exportLicenseCountryCodeRel.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,

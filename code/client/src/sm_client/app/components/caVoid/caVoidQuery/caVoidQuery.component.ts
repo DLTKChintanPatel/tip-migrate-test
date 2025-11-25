@@ -22,7 +22,6 @@ import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/f
 import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
@@ -30,7 +29,6 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './caVoidQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,

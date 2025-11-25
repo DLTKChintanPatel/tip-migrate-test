@@ -11,7 +11,6 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { RiRecordPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordPriorityUpdateRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
@@ -23,7 +22,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         ValidateNumber
     ]

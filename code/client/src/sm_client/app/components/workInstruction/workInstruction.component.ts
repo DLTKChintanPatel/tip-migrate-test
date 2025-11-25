@@ -17,8 +17,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { StepOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import { TipDownloadFileComponent} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/WorkOrderQueryRequestDTO.model";
-import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/GPlanningApprovalTypeListRequestDTO.model";
+import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";

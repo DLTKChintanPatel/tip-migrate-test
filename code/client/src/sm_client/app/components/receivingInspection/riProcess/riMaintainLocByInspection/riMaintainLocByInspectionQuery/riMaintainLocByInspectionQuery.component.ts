@@ -21,7 +21,6 @@ import {FactoryFindFormComponent} from "src/sm_client/app/components/common/find
 import {RiMaintainLocByInspListRequestDTO} from "src/sm_client/app/common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
 import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -33,7 +32,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 	templateUrl: './riMaintainLocByInspectionQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         TipDateFieldModule,
         FormsModule,
         CommonModule,

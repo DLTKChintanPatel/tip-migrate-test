@@ -9,17 +9,18 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/RiCriteria.model';
+import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'specific-criteria-list',
 	templateUrl: './riSpecificCriteriaList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaListService: RiSpecificCriteriaListService;
     domain: RiSpecificCriteriaDomain;

@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -61,7 +61,6 @@ import { NonconformanceListDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { IpTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
 import { AlternatePartFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { FracasIdentifierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
@@ -75,7 +74,6 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
 import { IpReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReportRequestDTO.model';
 import { QueryBuilderQueryType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
@@ -90,7 +88,6 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         FormsModule,
         TipEmailReportComponent,
         TipDownloadFileComponent,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         PartNumberFindFormComponent,
         ProcessFindFormComponent,
@@ -109,7 +106,6 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         StepOrderFindFormComponent,
         ItemMasterControlFindFormComponent,
         CustomerFindFormComponent,
-        ManufacturerFindFormComponent,
         TipSfeClockComponent,
         TipTwoPaneFormComponent,
         IpTypeFindFormComponent,
@@ -123,7 +119,8 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         TipSfeIncompleteOperationComponent,
         TipNavigationBarComponent,
         TipQaUiComponent
-    ],  })
+    ]
+})
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

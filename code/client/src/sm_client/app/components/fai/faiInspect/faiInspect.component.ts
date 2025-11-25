@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, Q
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
@@ -44,7 +43,6 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dat
         CommonModule,
         FormsModule,
         TipQaUiComponent,
-        TipAttachmentBarComponent,
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         OperationFindFormComponent,
@@ -52,8 +50,8 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dat
         LoginIdFindFormComponent,
         StandardTextFindFormComponent,
         TipZoomMemoFormComponent
-    ],})
-
+    ]
+})
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     userCanEdit: boolean;
     userViewOnly: boolean;

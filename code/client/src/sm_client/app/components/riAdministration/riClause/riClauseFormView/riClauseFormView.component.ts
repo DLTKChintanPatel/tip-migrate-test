@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseFormViewService } from './riClauseFormView.service';
@@ -19,23 +19,23 @@ import * as lodash from 'lodash';
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
     selector: 'ri-clause-form-view',
     templateUrl: './riClauseFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipAttachmentBarComponent,
-    DxHtmlEditorModule,
-    CapitalizeDirective
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        CapitalizeDirective
+    ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;

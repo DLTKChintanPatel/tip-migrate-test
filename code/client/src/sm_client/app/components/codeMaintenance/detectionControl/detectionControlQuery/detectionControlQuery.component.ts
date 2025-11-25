@@ -7,10 +7,8 @@ import { DetectionControlQueryService } from './detectionControlQuery.service';
 import {DetectionControlDomain} from '../detectionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import {DetectionControlListRequestDTO} from "src/sm_client/app/common/dataservice/dto/detectionControlListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -19,7 +17,12 @@ import { Router } from '@angular/router';
 	selector: 'detection-control-query',
 	templateUrl: './detectionControlQuery.html',
     standalone: true,
-    imports: [CommonModule, FormsModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class DetectionControlQuery extends BaseComponentController {
     detectionControlQueryService: DetectionControlQueryService;
@@ -73,6 +76,5 @@ export class DetectionControlQuery extends BaseComponentController {
             });
 
     }
-
 
 }

@@ -46,8 +46,6 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 
 @Component({
     selector: 'fme-identification',
@@ -71,8 +69,7 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
         LoginIdFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
-        TipAttachmentBarComponent,
+        TipQaUiComponent
     ],
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

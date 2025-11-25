@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -57,12 +57,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
         AssetNumberFindFormComponent,
         TipAttributeDirectivesModule,
         LoginIdFindFormComponent,
         MaintenanceDetailsComponent
-    ],
+    ]
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

@@ -11,7 +11,6 @@ import { ProgramToNotificationRelationQueryService } from './programToNotificati
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -21,7 +20,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 	templateUrl: './programToNotificationRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -53,10 +53,8 @@ import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/sn
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
@@ -66,35 +64,33 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     templateUrl: './traceableElementTransactionsFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-    TipDateFieldComponent,
-    TipAttachmentBarComponent,
-    GridComponent,
-    PartNumberFindFormComponent,
-    WorkOrderFindFormComponent,
-    OperationFindFormComponent,
-    LocationFindFormComponent,
-    WorkShiftFindFormComponent,
-    ProjectFindFormComponent,
-    WorkCenterFindFormComponent,
-    FactoryFindFormComponent,
-    RouteCodeFindFormComponent,
-    SupplierFindFormComponent,
-    ReassigneeFindFormComponent,
-    DefectCodeFindFormComponent,
-    AssetNumberFindFormComponent,
-    NonconformanceFindFormComponent,
-    TipLinkedNcCreationPromptComponent,
-    TipInfoDrilldownComponent,
-    LanguageOptionsComponent,
-    DxHtmlEditorModule,
-    CapitalizeDirective,
-    ValidateNumber,
-    TipTrueFalseValueDirective
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldComponent,
+        TipAttachmentBarComponent,
+        GridComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        WorkShiftFindFormComponent,
+        ProjectFindFormComponent,
+        WorkCenterFindFormComponent,
+        FactoryFindFormComponent,
+        RouteCodeFindFormComponent,
+        SupplierFindFormComponent,
+        ReassigneeFindFormComponent,
+        DefectCodeFindFormComponent,
+        AssetNumberFindFormComponent,
+        NonconformanceFindFormComponent,
+        TipLinkedNcCreationPromptComponent,
+        TipInfoDrilldownComponent,
+        DxHtmlEditorModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        TipTrueFalseValueDirective
+    ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;

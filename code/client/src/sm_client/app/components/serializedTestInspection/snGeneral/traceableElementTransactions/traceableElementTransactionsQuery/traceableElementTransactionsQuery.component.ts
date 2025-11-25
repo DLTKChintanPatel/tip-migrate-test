@@ -32,7 +32,6 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -46,7 +45,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 	templateUrl: './traceableElementTransactionsQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         TipDateFieldComponent,
         FormsModule,
         CommonModule,

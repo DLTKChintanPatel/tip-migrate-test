@@ -18,9 +18,6 @@ import { IpMasterRelationQueryDTO } from 'src/sm_client/app/common/dataservice/d
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpMasterRelationCommonController } from '../ipMasterRelationCommon.controller';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
@@ -33,19 +30,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	templateUrl: './ipMasterRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    LoginIdFindFormComponent,
-    TipAttributeDirectivesModule
-  ],
-    
-  })
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
     ipMasterRelationQueryService: IpMasterRelationQueryService;
     angularDataService: AngularDataService;

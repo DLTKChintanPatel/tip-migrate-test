@@ -1,9 +1,8 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
 import {StockRoomLocationDomain} from '../stockRoomLocation.domain';
@@ -13,7 +12,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -25,16 +23,15 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 	templateUrl: './stockRoomLocationQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    GenericCodeMaintenanceQueryComponent,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    CapitalizeDirective
-  ]
-  })
+        CommonModule,
+        LoginIdFindFormModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        LoginIdFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;
     angularDataService: AngularDataService;

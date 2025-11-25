@@ -29,8 +29,7 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
         CommonModule,
         RouterModule,
         GridComponent,
-        FormsModule,
-        TipAttachmentBarComponent
+        FormsModule
     ]
 })
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

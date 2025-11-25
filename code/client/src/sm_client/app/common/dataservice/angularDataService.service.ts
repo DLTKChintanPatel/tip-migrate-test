@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 // MIGRATION: Replaced hlog with custom logger service
 // MIGRATION: Added jQuery import for $.param usage
-import * as $ from 'jquery';
+import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { ModalService } from '../services/modal.service';

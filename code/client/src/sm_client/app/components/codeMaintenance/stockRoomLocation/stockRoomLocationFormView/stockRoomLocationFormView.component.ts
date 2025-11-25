@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockRoomLocationFormViewService } from './stockRoomLocationFormView.service';
@@ -16,7 +16,7 @@ import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -28,15 +28,14 @@ import { ToLowerCaseDirective } from 'src/sm_client/app/common/tipAttributeDirec
     templateUrl: './stockRoomLocationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    LoginIdFindFormComponent,
-    CapitalizeDirective,
-    ToLowerCaseDirective
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        LoginIdFindFormComponent,
+        CapitalizeDirective,
+        ToLowerCaseDirective
+    ]
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationFormViewService: StockRoomLocationFormViewService;

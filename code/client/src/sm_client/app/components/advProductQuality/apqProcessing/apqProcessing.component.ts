@@ -55,7 +55,6 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,

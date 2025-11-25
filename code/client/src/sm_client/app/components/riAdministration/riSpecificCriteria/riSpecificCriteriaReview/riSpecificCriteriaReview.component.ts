@@ -12,7 +12,6 @@ import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriter
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -23,8 +22,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         DxHtmlEditorModule
     ]

@@ -14,7 +14,6 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -22,11 +21,10 @@ import { CommonModule } from '@angular/common';
     templateUrl: './countryCodeFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-  ]
+    CommonModule
+    ]
 })
 export class CountryCodeFormView extends BaseComponentController {
     countryCodeFormViewService: CountryCodeFormViewService;

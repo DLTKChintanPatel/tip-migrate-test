@@ -4,7 +4,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
@@ -41,14 +40,13 @@ import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-val
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipQaUiComponent,
         TipValidationTypeInfoComponent,
-        ReassigneeFindFormComponent,
+        ReassigneeFindFormComponent
     ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

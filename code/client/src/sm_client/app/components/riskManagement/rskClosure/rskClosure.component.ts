@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { Router } from '@angular/router';import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { Router } from '@angular/router';
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -15,7 +16,7 @@ import { RiskManagementDomain, ExtendedRskRecord } from "../riskManagement.domia
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import { RskClosureService } from "./rskClosure.svc";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
@@ -39,7 +40,6 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
