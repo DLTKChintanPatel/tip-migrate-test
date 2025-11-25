@@ -688,6 +688,25 @@ public class CustomDataCaptureService {
         }
     }
 
+    /**
+     * Public wrapper for updateQueryBuilder to be called during data segment imports.
+     * This ensures imported data segments are properly registered with Query Builder.
+     *
+     * Bug Fix: Imported Data Segments were not appearing in Query Builder because
+     * the import process was not calling updateQueryBuilder(), which creates the
+     * Q_TYPE_FIELDS entries required for Query Builder to recognize the segments.
+     *
+     * @param session Hibernate session
+     * @param elementID The data segment element ID
+     * @param moduleName The module name (NC, CA, AM, etc.)
+     * @param screenName The screen name (shopData, identification, etc.)
+     * @param maxRev The maximum revision (can be null)
+     * @throws Throwable if query builder update fails
+     */
+    public void registerElementWithQueryBuilder(Session session, long elementID, String moduleName, String screenName, Long maxRev) throws Throwable {
+        this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev);
+    }
+
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
 
