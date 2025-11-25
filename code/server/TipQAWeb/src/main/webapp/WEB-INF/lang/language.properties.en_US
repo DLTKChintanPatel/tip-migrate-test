@@ -12441,3 +12441,5 @@ ADD_NEW_ROW=Add New Row
 INSERT_ABOVE=Insert Above
 INSERT_BELOW=Insert Below
 DELETE_SELECTED_ROWS=Delete Selected Rows
+OPERATION=Operation
+STEP=Step

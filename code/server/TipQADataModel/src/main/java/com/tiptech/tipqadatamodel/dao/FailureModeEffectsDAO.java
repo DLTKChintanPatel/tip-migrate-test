@@ -149,6 +149,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
             sql.append("    FME_TASK_PLAN.LAST_ESC_LOGINID AS FME_TASK_PLAN_LAST_ESC_L, \n");
             sql.append("    FME_TASK_PLAN.LAST_ESC_DATE AS FME_TASK_PLAN_LAST_ESC_D, \n");
             sql.append("    FME_TASK_PLAN.TASK_SEQUENCE, \n");
+            sql.append("    FME_TASK_PLAN.OPERATION, \n");
+            sql.append("    FME_TASK_PLAN.STEP, \n");
             sql.append("    FME_TASK_PLAN.ESCSN, \n");
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_MED_THRES, \n");
             sql.append("    FME_TYPE_HIST.RISK_PRIORITY_HIGH_THRES, \n");

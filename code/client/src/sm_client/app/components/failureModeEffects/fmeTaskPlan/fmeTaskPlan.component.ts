@@ -783,7 +783,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         width: 120,
                         spanRows: false,
                         columnGroupShow: "open",
-                        editable: false,
+                        editable: (params: any) => {
+                            return !!params.data.dateActionDue;
+                        },
                         cellEditor: 'agDateCellEditor',
                         cellEditorParams: {
                             min: '1900-01-01',
@@ -806,9 +808,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     {
                         field: "reasonDateExtended",
                         headerName: "Reason Date Extended",
-                        editable: false,
                         spanRows: false,
                         width: 150,
+                        editable: false,
                         columnGroupShow: "open",
                         valueSetter: (params: any) => {
                             return true;
@@ -2845,6 +2847,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         const changedField = event.colDef.field;
         const newValue = event.newValue;
         const oldValue = event.oldValue;
+
+        // Handle Date Extended changes - mark for validation
+        if (changedField === 'dateExtended') {
+            event.data.isDateExtendedUpdated = true;
+            this.isModified = true;
+            this.lockFmeRecord(this.fmeRecord.fmesn);
+            return;
+        }
 
         // Extract actual values from composite values (handling __SPAN__ delimiter)
         const getActualValue = (value: any) => {
