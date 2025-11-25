@@ -1,15 +1,20 @@
-import { Injectable } from "@angular/core";
+import { Injectable, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { ImSetup } from "src/sm_client/app/common/dataservice/domain/imSetup.model";
 import { TCMInventoryStatus } from "src/sm_client/app/common/dataservice/domain/tcmInventoryStatus.model";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
 import { TCMInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model";
 import { QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { CopyInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model";
+import { keyValueType } from "./inventoryMasterCommon.controller";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED";
 
@@ -58,8 +63,8 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     duplicateAssociatedContainerQty: number;
     grandTotal: number;
     dateOfRequalification: Date;
-    newShelfLifeExpirationDate: string;
-    newRemainingRoomMinutes: number;
+    newShelfLifeExpirationDateReq: string;
+    newRemainingRoomMinutesReq: number;
     requalifiedBy: string;
     authorizingDocument: string;
     requalificationAttachmentGrp: number;
@@ -71,7 +76,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     supplierRestricted: boolean;
     gtLocationList: GtLocationResponseDTO[];
     requalificationCommentText: string;
-    newShelfLifeWipExpirationDate: string;
+    newShelfLifeWipExpirationDateReq: string;
     newLifeLimitExpDate: string;
     requalificationCommentUpdated: boolean;
     copyPRNtoNewRecord: boolean;
@@ -84,6 +89,52 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     allAttachmentBarSettings: any[];
     risn: number;
     moduleSetup: boolean;
+    
+    //Moved from List for mass update
+    attachmentSettings: TipAttachmentSettings;
+    requalificationEnabled: boolean;
+    increaseRemRoomMins: boolean;
+    decreaseRemRoomMins: boolean;
+    increaseRemHandlingLifeMins: boolean;
+    decreaseRemHandlingLifeMins: boolean;
+    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
+    newInvnStatus: string;
+    massCommentsText: string;
+    statusUpdateOnly: boolean;
+    massUpdateType: string;
+    allowShelfLifeExpEdit: boolean;
+    newShelfLifeExpirationDateMass: string;
+    newStorageLifeExpirationDate: string;
+    newShelfLifeWipExpirationDateMass: string;
+    newRemainingRoomMinutesMass: number;
+    newRemainingHandlingLifeMinutes: number;
+    remainingRoomMinutesUpdate: number;
+    remainingHandlingLifeMinutesUpdate: number;
+    allowEditRemainingRoomMinutes: boolean;
+    showWarningMsgForRequalification: boolean;
+    preReleaseNumberUpdate: string;
+    clearPreReleaseNumber: string;
+    shelfLifeCalcDateType: string;
+    shelfLifeCalcDateTypeOptions: keyValueType[];
+    dateOfInvManRecShi: string;
+    dateOfInvManRecShiUpdated: boolean;
+    newRemainingContainerQty: number;
+    remainingContainerQtyUpdate: number;
+    increaseRemContainerQty: boolean;
+    decreaseRemContainerQty: boolean;
+    massReasonForAdjustmentOfContainerQty: string;
+    massAttachmentGrp: number;
+    allowShelfLifeWipExpEdit: boolean;
+    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[];
+    manufactureDateToCalculateShelfExpDate: string;
+    inventoryMasterMassListGridContainer: string;
+    inventoryMasterMassListGenericName: string;
+    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
+    inventoryMasterMassListGridHelper: GridHelper;
+    massCommentsEditorComponent: DxHtmlEditorComponent;
+    inventoryMassUpdateAttachementComponent: TipAttachmentBarComponent;
+    inventoryMasterListGridComponent: GridComponent;
+    inventoryMasterMassListGridComponent: GridComponent;
 
     constructor() {
         super();
@@ -147,8 +198,8 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
 
     clearRequalificationData() {
         this.dateOfRequalification = new Date();
-        this.newShelfLifeExpirationDate = '';
-        this.newRemainingRoomMinutes = null;
+        this.newShelfLifeExpirationDateReq= '';
+        this.newRemainingRoomMinutesReq = null;
         this.requalifiedBy = '';
         this.authorizingDocument = '';
         this.requalificationAttachmentGrp = 0;
