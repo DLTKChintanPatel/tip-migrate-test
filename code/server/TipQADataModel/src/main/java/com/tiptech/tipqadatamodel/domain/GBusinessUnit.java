@@ -197,6 +197,7 @@ public class GBusinessUnit  extends DomainBase {
     private String mrpDispositionCode;
     private Long purgeDbRecordsOlderThan;
     private String allowClockMultipleOp;
+    private String createOutboundHostRoutingRecords;
      
      //Non DB
      private String isCommentRevised;
@@ -1433,6 +1434,14 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setAllowClockMultipleOp(String allowClockMultipleOp) {
         this.allowClockMultipleOp = allowClockMultipleOp;
+    }
+
+    public String getCreateOutboundHostRoutingRecords() {
+        return createOutboundHostRoutingRecords;
+    }
+
+    public void setCreateOutboundHostRoutingRecords(String createOutboundHostRoutingRecords) {
+        this.createOutboundHostRoutingRecords = createOutboundHostRoutingRecords;
     }
 
     public GBusinessUnitExt getgBusinessUnitExt() {

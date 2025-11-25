@@ -21,6 +21,7 @@ import { TemperatureControlledInventoryModuleModule } from "../../../common/modu
 import { RiskManagementModuleModule } from "../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.module";
 import { GageAndToolModuleModule } from "../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.module";
 import { InProcessInspectionModuleModule } from "../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.module";
+import { MasterDataModuleModule } from "../../../common/moduleSetupAngular/masterDataModule/masterDataModule.module";
 import { NonConformanceModuleModule } from "../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.module";
 import { SerialNumberModuleModule } from "../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.module";
 import { ReceivingInspectionModuleModule } from "../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.module";
@@ -47,6 +48,7 @@ import { ShopFloorExecutionModuleModule } from "../../../common/moduleSetupAngul
     RiskManagementModuleModule,
     GageAndToolModuleModule,
     InProcessInspectionModuleModule,
+    MasterDataModuleModule,
     NonConformanceModuleModule,
     SerialNumberModuleModule,
     ReceivingInspectionModuleModule,

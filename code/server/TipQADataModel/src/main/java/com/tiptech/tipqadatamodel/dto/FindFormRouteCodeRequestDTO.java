@@ -29,6 +29,7 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String partNumber;
     private String partRevision;
     private String planApprovalStatus;
+    private String hostManaged;
     
     public FindFormRouteCodeRequestDTO(){
         this.parentPlanNumber = -1L;
@@ -178,6 +179,14 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
     }
 
     @Override

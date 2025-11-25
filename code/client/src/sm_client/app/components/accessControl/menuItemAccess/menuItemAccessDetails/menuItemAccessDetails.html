@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row">
         <div class="col-md-2">
-            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn" [hidden]="domain.currentSelectedModule == 'MD'">{{vari[0].MODULE_SETUP}}</button>
+            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn">{{vari[0].MODULE_SETUP}}</button>
         </div>
         <div class="col-md-3">
             <div class="row">
@@ -78,6 +78,7 @@
 <audit-management-Module [lang]="vari" *ngIf="auditManagementModule.componentLoaded"></audit-management-Module>
 <change-management-module  [lang]="vari" *ngIf="changeManagementModule.componentLoaded"></change-management-module>
 <non-conformance-module [lang]="vari" *ngIf="nonConformanceModule.componentLoaded"></non-conformance-module>
+<master-data-module [lang]="vari" *ngIf="masterDataModule.componentLoaded"></master-data-module>
 <gage-and-tool-module [lang]="vari" *ngIf="gageAndToolModule.componentLoaded"></gage-and-tool-module>
 <corrective-action-module [lang]="vari" *ngIf="correctiveActionModule.componentLoaded" ></corrective-action-module>
 <complaint-handling-module [lang]="vari" *ngIf="complaintHandlingModule.componentLoaded"></complaint-handling-module>

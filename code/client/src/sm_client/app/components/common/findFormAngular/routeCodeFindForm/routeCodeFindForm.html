@@ -92,7 +92,15 @@
             <div class="col-sm-9">
                 <dx-check-box id="routeReleased" [(ngModel)]="findFormData.routingReleased" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
             </div>
-        </div>    
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label>{{lang.HOST_MANAGED}}</label>
+            </div>
+            <div class="col-sm-9">
+                <dx-check-box id="hostManaged" [(ngModel)]="findFormData.hostManaged" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+            </div>
+        </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label>{{lang.PLAN_NUMBER}}</label>

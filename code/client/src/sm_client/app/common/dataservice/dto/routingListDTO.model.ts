@@ -18,6 +18,7 @@ export interface RoutingListDTO {
     supersedePrev?: string;
     hostMrpType?: string;
     hostOrganization?: string;
+    hostManaged?: string;
     hostLastImportDate?: string;
     routeType?: string;
     routeReleased?: string;

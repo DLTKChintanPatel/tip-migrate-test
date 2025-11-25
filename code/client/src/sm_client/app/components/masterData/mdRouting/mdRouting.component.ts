@@ -13,6 +13,7 @@ import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { isNullOrEmptyString } from '../../../utils/objectUtils';
 import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -39,6 +40,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     copyRoute: any;
     newRouteCodeDesc: any;
     routingRevision: string;
+    showRoutingRevisionRedBorder: boolean = false;
+    focusId: string;
     historyRouteCodeGridData: any[];
     historyRouteCodeGridContainer: string;
     historyRouteCodeGenericName: string;
@@ -77,6 +80,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
         if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
             this.getSfeSetup();
+            this.getMdSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
@@ -143,6 +147,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
     }
 
+    // TFS-2093935-JMW-0003.01: Check if current tab is Query tab
+    isQueryTab() {
+        return this.tipSharedService.stateInfoService.getCurrentState() === 'app.masterdata.mdrouting.mdroutingquery';
+    }
+
     setRecord(routingRecord: any, navigateToRecord = false): void {
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
@@ -203,6 +212,22 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 if (isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
+    }
+
+    getMdSetup() {
+        let params: ModuleSetupRequestDTO = {
+            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'MD'
+        };
+        return this.angularDataService.getModuleSetupDataForMD(params).pipe(map(response => response.body))
+            .subscribe(data => {
+                if (data && !isNullOrEmptyString(data.message)) {
+                    // Handle any error messages if needed
+                } else if (data && data.mdPwadmin) {
+                    this.domain.mdSetup = data.mdPwadmin;
                 }
             });
     }
@@ -269,6 +294,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_CODE_BEFORE;
         } else if (!this.newRouteCodeNumber) {
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
+        } else if (this.showRoutingRevisionRedBorder && (!this.routingRevision || !this.routingRevision.trim())) {
+            // TFS-2093935-JMW-0012.03: If old routing has hostOrganization, require new routingRevision
+            warningMessage = this.vari[0].ROUTING_REVISION_REQUIRED;
+            // TFS-2093935-JMW-0012.04: Set focus to return to routingRevision field
+            this.focusId = "mdRouting17";
         }
         if (warningMessage) {
             this.warningMessage = warningMessage;
@@ -276,6 +306,20 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             return false;
         }
         return true;
+    }
+
+    // TFS-2093935-JMW-0012.04: Set focus to field after warning
+    doFocus() {
+        if (this.focusId) {
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
+    // TFS-2093935-JMW-0012.04: Close warning modal and return focus
+    genWarnOK() {
+        hideModal("#generalRoutingWarningModal");
+        this.doFocus();
     }
 
     copyRouting() {
@@ -309,6 +353,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
         this.copyRoute.planNumber = null;
         this.copyRoute.planRevision = null;
+
+        // TFS-2093935-JMW-0012.01: If hostOrganization is NOT populated, do NOT show red border
+        // TFS-2093935-JMW-0012.02: If hostOrganization IS populated, show red border
+        const hostOrg = this.domain.routingData.routeCode.hostOrganization;
+        this.showRoutingRevisionRedBorder = (hostOrg != null && hostOrg.trim() !== "");
+
         showModal("#copyRouteCodeModal");
        // angular.element('#copyRouteCodeModal').modal('show');
     }
@@ -316,9 +366,18 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     saveCopy () {
         let copyOperationSteps = lodash.cloneDeep(this.domain.routingData.operationSteps);
         if (copyOperationSteps != null && copyOperationSteps.length > 0) {
+            // Check if new routing is Host Managed
+            const isHostManaged = this.copyRoute.hostManaged === 'T';
+
             copyOperationSteps.forEach(item => {
                 item.planNumber = null;
                 item.planRevision = null;
+
+                // TFS-2093935-JMW-0012.08: Set fromHost to match new routing's hostManaged status
+                item.fromHost = isHostManaged ? 'T' : 'F';
+
+                // TFS-2093935-JMW-0012.09: Set transtat='A' for host-managed routings (new records)
+                item.transtat = isHostManaged ? 'A' : null;
             });
         }
         let params = {
@@ -345,9 +404,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     this.domain.routingData = data;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
+                    // TFS-2093935-JMW-0012.05: Keep Apply button enabled after copy
+                    this.domain.applyOrCancelShow = true;
                     hideModal("#copyRouteCodeModal");
-                    const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-                    this.uiRouter.stateService.go(currentState, {}, {"reload": currentState});
+                    // TFS-2093935-JMW-0012.05: Navigate to Operation Step Relation tab after copy
+                    // preserve domain state (applyOrCancelShow and routingData)
+                    this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
                 }
             } );
     }
@@ -368,9 +430,57 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeType":          "S",
             "routeReleased":      "T",
             "routeNumber":        1,
-            "planApprovalStatus": "APPROVED"
+            "planApprovalStatus": "APPROVED",
+            "hostManaged":        "F"
         };
-        this.domain.dispatchEvent("ROUTING_CREATE");
+
+        // TFS-2093935-JMW-0005.01: Evaluate BU parameter for host routing enablement
+        // If "Create Outbound Host Routing Records" parameter is NOT selected,
+        // ignore AC Module Setup parameter and use existing functionality
+        const createOutboundEnabled = this.userData.businessUnitObj?.createOutboundHostRoutingRecords === 'T';
+
+        if (!createOutboundEnabled) {
+            // BU parameter NOT enabled - use existing flow, hostManaged remains 'F'
+            this.navigateToRouteTab();
+            this.domain.dispatchEvent("ROUTING_CREATE");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.02: BU parameter IS enabled - check AC Module Setup
+        // If "Allow user to Manage Host Routings" parameter is NOT selected,
+        // use existing functionality and do not prompt user
+        const allowManageHostRouting = this.domain.mdSetup?.alwManageHostRouting === 'T';
+
+        if (!allowManageHostRouting) {
+            // AC Module Setup NOT enabled - use existing flow, hostManaged remains 'F'
+            this.navigateToRouteTab();
+            this.domain.dispatchEvent("ROUTING_CREATE");
+            return;
+        }
+
+        // TFS-2093935-JMW-0005.03: Both parameters enabled - show prompt to user
+        // Prompt: "Do you wish to make this routing a Host Managed Routing?"
+        // with Yes, No, and Cancel buttons
+        this.warningMessage = this.vari[0].HOST_MANAGED_ROUTING_PROMPT;
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                // TFS-2093935-JMW-0005.06: User selected Yes - enable host managed
+                this.domain.routingData.routeCode.hostManaged = 'T';
+                this.navigateToRouteTab();
+                this.domain.dispatchEvent("ROUTING_CREATE");
+            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                // TFS-2093935-JMW-0005.05: User selected No - continue as non-host routing
+                // hostManaged remains 'F' (already set at line 386)
+                this.navigateToRouteTab();
+                this.domain.dispatchEvent("ROUTING_CREATE");
+            } else if (response == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                // TFS-2093935-JMW-0005.04: User selected Cancel - abort insert
+                // Reset flags that were set by createRouting() to cancel the operation
+                this.domain.recordEdited = false;
+                this.domain.newRecord = false;
+                // Do not dispatch ROUTING_CREATE - routing creation is aborted
+            }
+        });
     }
 
     requestSave() {
