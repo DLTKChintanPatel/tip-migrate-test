@@ -38,8 +38,7 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         DxCheckBoxModule,
-        TipConditionFormatModule,
-        CommonModule
+        TipConditionFormatModule
     ],
     declarations: [InventoryMasterComponent]
 })
