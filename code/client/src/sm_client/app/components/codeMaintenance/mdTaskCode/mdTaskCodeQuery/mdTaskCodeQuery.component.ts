@@ -13,7 +13,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -24,7 +23,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	templateUrl: './mdTaskCodeQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
     DxCheckBoxModule,

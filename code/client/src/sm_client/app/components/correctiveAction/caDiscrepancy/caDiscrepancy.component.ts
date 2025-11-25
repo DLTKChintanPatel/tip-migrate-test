@@ -3,7 +3,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -35,7 +34,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent,gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { DxHtmlEditorComponent, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxTextBoxModule } from "devextreme-angular";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -48,9 +47,7 @@ import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHi
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
 	selector: 'ca-discrepancy',
@@ -59,8 +56,8 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
@@ -72,13 +69,11 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
         TipValidationTypeInfoComponent,
 		TipQaUiComponent,
 		TipUiSortableComponent,
-		TipInfoDrilldownComponent,
 		TipValidationTypeInfoComponent,
 		TipAttachmentBarComponent,
 		DataSegmentFindFormComponent,
 		DxTextBoxModule
-
-    ],    
+    ]
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

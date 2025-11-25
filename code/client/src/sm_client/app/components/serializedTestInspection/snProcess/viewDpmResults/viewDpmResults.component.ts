@@ -2,9 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterOutlet } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ViewDpmResultsService} from './viewDpmResults.service';
 import {ViewDpmResultsDomain} from './viewDpmResults.domain';
@@ -13,7 +11,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'view-dpm-results',
@@ -22,12 +20,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
         CommonModule,
         FormsModule,
-        RouterOutlet,
-        GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent
+        GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;
     angularDataService: AngularDataService;
@@ -47,7 +42,6 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.viewDpmResultsService = viewDpmResultsService;
         this.vari = this.angularDataService.returnLanguage();
-        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {

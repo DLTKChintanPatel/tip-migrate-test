@@ -4,7 +4,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,7 +18,6 @@ import * as lodash from 'lodash';
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
-import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -133,7 +131,6 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         WorkOrderFindFormComponent,
         TipUiSortableComponent,
         PartNumberFindFormComponent,
-        TipInfoDrilldownComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
@@ -147,9 +144,8 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         ContractFindFormComponent,
         AlternatePartFindFormComponent,
         ProgramFindFormComponent,
-        ManufacturerFindFormComponent,
-        LoginIdFindFormComponent
-    ],    
+        ManufacturerFindFormComponent
+    ]
 })
 export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

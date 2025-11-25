@@ -20,7 +20,6 @@ import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { CategoryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -33,7 +32,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	templateUrl: './assetRepairQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,

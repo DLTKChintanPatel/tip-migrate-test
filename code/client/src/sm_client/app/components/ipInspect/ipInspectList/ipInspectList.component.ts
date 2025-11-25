@@ -46,9 +46,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     QueryBuilderComponent,
     CommonModule,
     DxCheckBoxModule,
-    GridComponent,
-    ItemMasterControlFindFormComponent,
-    TipSfeClockComponent
+    GridComponent
   ],
     selector: 'ip-inspect-list'
 })

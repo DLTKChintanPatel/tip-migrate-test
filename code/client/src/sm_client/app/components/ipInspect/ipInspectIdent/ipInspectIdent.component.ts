@@ -54,7 +54,6 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         CommonModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipAdminUiDrawerComponent,
@@ -74,7 +73,8 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         FactoryFindFormComponent,
         LocationFindFormComponent,
         TipQaUiLabelComponent
-    ],})
+    ]
+})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];
     criticalView: TipQaUiElement[] = [];

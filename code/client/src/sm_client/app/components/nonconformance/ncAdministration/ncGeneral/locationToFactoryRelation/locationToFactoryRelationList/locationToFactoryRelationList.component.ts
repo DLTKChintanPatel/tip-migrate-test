@@ -9,13 +9,13 @@ import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/component
 import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'location-to-factory-relation-list',
     templateUrl: './locationToFactoryRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class LocationToFactoryRelationListComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

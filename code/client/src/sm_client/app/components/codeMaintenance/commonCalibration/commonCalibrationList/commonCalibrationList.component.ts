@@ -11,16 +11,13 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { Router } from '@angular/router';
 @Component({
     selector: 'common-calibration-list',
     templateUrl: './commonCalibrationList.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        GridComponent
+        GenericCodeMaintenanceListComponent
     ]
 })
 export class CommonCalibrationListComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

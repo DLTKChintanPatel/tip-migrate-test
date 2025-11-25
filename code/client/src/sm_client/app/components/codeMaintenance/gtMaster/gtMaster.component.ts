@@ -1,10 +1,9 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -39,7 +38,6 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        TipAttachmentBarComponent,
         TipEmailReportComponent,
         TipInfoDrilldownComponent
     ]

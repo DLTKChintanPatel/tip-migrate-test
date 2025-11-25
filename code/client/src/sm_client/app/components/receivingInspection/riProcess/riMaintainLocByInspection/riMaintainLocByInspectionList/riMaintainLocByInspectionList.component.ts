@@ -13,14 +13,12 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/RiMaintainLocByInspDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riMaintainLocByInspDTO.model';
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-list',
 	templateUrl: './riMaintainLocByInspectionList.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
 })

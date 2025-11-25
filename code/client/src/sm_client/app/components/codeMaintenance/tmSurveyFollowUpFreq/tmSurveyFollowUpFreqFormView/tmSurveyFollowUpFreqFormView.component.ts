@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmSurveyFollowUpFreqFormViewService } from './tmSurveyFollowUpFreqFormView.service';
 import { TmSurveyFollowUpFreqDomain } from '../tmSurveyFollowUpFreq.domain';
@@ -11,7 +11,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import { TmSurveyFreq } from 'src/sm_client/app/common/dataservice/domain/tmSurveyFreq.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -19,11 +19,10 @@ import { CommonModule } from '@angular/common';
     templateUrl: './tmSurveyFollowUpFreqFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule
+    ]
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;

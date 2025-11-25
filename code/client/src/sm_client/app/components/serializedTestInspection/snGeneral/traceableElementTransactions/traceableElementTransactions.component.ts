@@ -1,7 +1,6 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
@@ -14,7 +13,6 @@ import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAd
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -27,12 +25,10 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         FormsModule,
         RouterModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipAttachmentBarComponent
+        GenericCodeMaintenanceTabsComponent
     ]
-  })
+})
 export class TraceableElementTransactions extends BaseComponentController {
     traceableElementTransactionsService: TraceableElementTransactionsService;
     angularDataService: AngularDataService;

@@ -23,7 +23,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RiCommodityToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
 import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
@@ -31,14 +31,13 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './riCommodityToCommonCrit.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    DxTextBoxModule,
-    GridComponent,
-    CommonCriteriaFindFormComponent,
-    WarehouseFindFormComponent
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        CommonCriteriaFindFormComponent,
+        WarehouseFindFormComponent
+    ]
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;

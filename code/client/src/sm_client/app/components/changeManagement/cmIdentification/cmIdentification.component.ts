@@ -7,7 +7,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ChangeManagementService } from "../changeManagement.svc";
@@ -40,10 +40,8 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
-import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
     siteCodeList?: string[],
@@ -72,7 +70,6 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent

@@ -14,7 +14,6 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DmTypeService } from '../dmType.service';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'dm-type-list',
@@ -24,7 +23,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
     ]
 })

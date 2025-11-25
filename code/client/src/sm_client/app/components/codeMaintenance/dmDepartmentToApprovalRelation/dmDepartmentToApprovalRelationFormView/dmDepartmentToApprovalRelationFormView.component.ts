@@ -20,7 +20,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import DataSource from 'devextreme/data/data_source';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -31,7 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './dmDepartmentToApprovalRelationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,

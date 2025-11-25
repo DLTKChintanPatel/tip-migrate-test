@@ -19,7 +19,6 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/
 import { RiFaiService } from '../riFai.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
@@ -31,7 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         DxCheckBoxModule,
         FormsModule,
-        TipInfoDrilldownComponent,
         TipAttributeDirectivesModule,
         ManufacturerFindFormComponent,
         PartNumberFindFormComponent,

@@ -8,13 +8,12 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../utils/observableUtils';
-import { getVariMessage, buildfailedOpCode } from '../../../utils/tipUtils';
+import { getVariMessage } from '../../../utils/tipUtils';
 import { Enums } from '../enums-angular';
 import { TipTwoPaneFormComponent } from '../tipTwoPaneForm/tipTwoPaneForm.component';
 import { NonconformanceFindFormComponent } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { Subject } from 'rxjs';
 import { SfeClockOnOffResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfeClockOnOffResponseDTO.model';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { Column } from 'devextreme/ui/data_grid';
@@ -23,7 +22,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSfeIncompleteOperationComponent } from '../tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
-import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
   selector: 'tip-sfe-clock',
@@ -35,7 +33,6 @@ import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.
         FormsModule,
         NonconformanceFindFormComponent,
         TipSfeIncompleteOperationComponent,
-        TipInfoDrilldownComponent,
         TipTwoPaneFormComponent
     ]
 })

@@ -51,7 +51,6 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { TipQaUiCheckBoxComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
 type cureType = {
     displayValue: string,
@@ -79,7 +78,6 @@ type cureType = {
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipQaUiComponent,
-        TipQaUiCheckBoxComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
     ]

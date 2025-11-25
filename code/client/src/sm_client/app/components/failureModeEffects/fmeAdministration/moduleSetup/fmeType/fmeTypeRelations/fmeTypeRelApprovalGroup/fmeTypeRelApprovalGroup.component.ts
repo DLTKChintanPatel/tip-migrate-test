@@ -18,7 +18,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { FmeTypeService } from './../../fmeType.service';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -34,7 +33,6 @@ import { DevExtremeModule } from 'devextreme-angular';
         FormsModule,
         DxTextBoxModule,
         ReassigneeFindFormComponent,
-        LocationFindFormComponent,
         DevExtremeModule
     ]
 })

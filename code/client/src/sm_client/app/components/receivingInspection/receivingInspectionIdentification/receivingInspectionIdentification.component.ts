@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -43,15 +43,9 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
@@ -63,11 +57,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        PoNumberFindFormComponent,
         LocationFindFormComponent,
-        PartNumberFindFormComponent,
-        ManufacturerFindFormComponent,
-        SupplierFindFormComponent,
         LoginIdFindFormComponent,
         PartCriticalityFindFormComponent,
         ProjectFindFormComponent,
@@ -81,7 +71,6 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         RiAuditTrail,
         RISerialNumber,

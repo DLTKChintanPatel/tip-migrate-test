@@ -12,7 +12,6 @@ import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { TipQaUiDropDownComponent } from '../tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { ValidationSetupComponent } from '../tip-qa-ui/validation-setup/validation-setup.component';
 import { TipQaUiLabelComponent } from '../tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 import { TipDateFieldComponent } from '../tip-date-field/tip-date-field.component';
@@ -27,13 +26,11 @@ import { DxTextAreaModule } from 'devextreme-angular/ui/text-area';
         TipDateFieldModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipAttributeDirectivesModule,
         DxTextAreaModule,
         TipQaUiLabelComponent,
         TipDateFieldComponent,
         TipAttributeDirectivesModule,
-        TipQaUiDropDownComponent,
         ValidationSetupComponent
     ],})
 

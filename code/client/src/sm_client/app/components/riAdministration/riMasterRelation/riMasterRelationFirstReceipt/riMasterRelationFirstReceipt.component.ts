@@ -15,7 +15,6 @@ import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common
 import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riFirstRcptHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -27,7 +26,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
     templateUrl: './riMasterRelationFirstReceipt.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         TipDateFieldComponent,
         FormsModule,

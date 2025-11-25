@@ -39,7 +39,6 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
         CommonModule,
         FormsModule,
         RouterModule,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,

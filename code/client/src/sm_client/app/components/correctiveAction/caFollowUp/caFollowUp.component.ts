@@ -5,7 +5,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -40,7 +39,6 @@ import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
 	selector: 'ca-follow-up',
@@ -49,19 +47,17 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
         GridComponent,
         DataSegmentFindFormComponent,
-        ReassigneeFindFormComponent,
         Ca6mPopUpComponent,
         TipValidationTypeInfoComponent,
-        TipUiSortableComponent,
-        TipInfoDrilldownComponent
-    ],    
+        TipUiSortableComponent
+    ]
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

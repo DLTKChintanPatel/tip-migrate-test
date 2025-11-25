@@ -1,8 +1,9 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { ProgramToNcrApprovalRelationListService } from './programToNcrApprovalRelationList.service';
+import { Router } from '@angular/router';
+import { ProgramToNcrApprovalRelationListService } from './programToNcrApprovalRelationList.service';
 import {ProgramToNcrApprovalRelationDomain, ProgramToNcrApprovalRelationDomainEventTypes} from '../programToNcrApprovalRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -11,19 +12,16 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'program-to-ncr-approval-relation-list',
 	templateUrl: './programToNcrApprovalRelationList.html',
     standalone: true,
     imports: [
-    CommonModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceListComponent
-  ],
-    
-  })
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ProgramToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToNcrApprovalRelationListService: ProgramToNcrApprovalRelationListService;
     domain: ProgramToNcrApprovalRelationDomain;

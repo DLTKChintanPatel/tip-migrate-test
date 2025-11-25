@@ -24,7 +24,6 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
@@ -36,7 +35,6 @@ import { DxTextBoxModule } from 'devextreme-angular';
         FormsModule,
         DxTextBoxModule,
         GridComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
     ]
 })

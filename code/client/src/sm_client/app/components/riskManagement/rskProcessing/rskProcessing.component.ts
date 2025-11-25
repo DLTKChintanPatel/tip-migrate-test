@@ -4,7 +4,6 @@ import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -47,7 +46,6 @@ interface RskProcessingRecord extends ExtendedRskRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         DataSegmentFindFormComponent,
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
