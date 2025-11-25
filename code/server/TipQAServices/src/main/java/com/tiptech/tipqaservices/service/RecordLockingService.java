@@ -100,8 +100,10 @@ public class RecordLockingService {
             if(lockedResponse == null) {
                 lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, businessUnit);
             }
-            RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true);
-            recordLockingResponse.setLockStatus(lockStatus);
+            if(lockedResponse!=null) {
+                RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date) lockedResponse[1], (String) lockedResponse[2], true);
+                recordLockingResponse.setLockStatus(lockStatus);
+            }
             //Init Time Tracking
             if(isActivateTimeTrac){
                 Date startDate = null;
@@ -178,8 +180,10 @@ public class RecordLockingService {
             if(lockedResponse == null) {
                 lockedResponse = recordLockingDAO.determineRecordLockWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit);
             }
-            RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date)lockedResponse[1], (String)lockedResponse[2], true, lockValue);
-            recordLockingResponse.setLockStatus(lockStatus);
+            if(lockedResponse!=null) {
+                RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, loginId, (Date) lockedResponse[1], (String) lockedResponse[2], true, lockValue);
+                recordLockingResponse.setLockStatus(lockStatus);
+            }
             //Init Time Tracking
             if(isActivateTimeTrac){
                 Date startDate = null;
