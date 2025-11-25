@@ -612,7 +612,7 @@ export class RiAuditTrailService {
         {
             "alignment": 'center',
             "dataField": 'operationStatus',
-            "caption":   lang['OPERATION_STATUS']
+            "caption":   lang['CRITERIA_STATUS']
         },
         {
             "alignment": 'center',
