@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.persistence.LockTimeoutException;
+import jakarta.persistence.PessimisticLockException;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
@@ -57,6 +59,7 @@ import jakarta.persistence.criteria.Root;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.sql.SQLException;
+import java.sql.SQLTimeoutException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -1056,7 +1059,7 @@ public class InterfaceDAO extends BaseDAO {
                                    boolean childTableExist, Date purgeDate, int batchSize) {
         int totalDeleted = 0;
         int currentBatch = 0;
-        boolean isMSSQL =  ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        boolean isMSSQL =  ConnectionStats.SUPPORTED_DATABASES.MSSQL.equals(ConnectionStats.USED_DATABASE);
 
         do {
             // Create batched query based on database type
@@ -1089,10 +1092,12 @@ public class InterfaceDAO extends BaseDAO {
                 // Commit batch to release locks
                 session.flush();
 
-            } catch (Exception e) {
-                // Log the error but don't fail completely - may be temporary lock
-                logger.warn("Batch delete failed, possibly due to concurrent operations: " + e.getMessage());
+            } catch (PessimisticLockException | LockTimeoutException  e) {
+                logger.warn("Batch delete failed due to lock contention: " + e.getMessage());
                 break;
+            } catch (Exception e) {
+                logger.error("Unexpected error during batch delete: " + e.getMessage(), e);
+                throw new RuntimeException("Purge operation failed", e);
             }
 
             // Small delay between batches to allow other processes to acquire locks
@@ -1133,22 +1138,6 @@ public class InterfaceDAO extends BaseDAO {
                 // No WHERE clause, add one with ROWNUM
                 return modifiedSql + " WHERE ROWNUM <= :batchSize";
             }
-        }
-    }
-
-    private String extractTableNameFromDelete(String sql) {
-        // Extract table name from "DELETE FROM table_name WHERE..."
-        String upperSql = sql.toUpperCase().trim();
-        int fromIndex = upperSql.indexOf("DELETE FROM ") + "DELETE FROM ".length();
-        int whereIndex = upperSql.indexOf(" WHERE ", fromIndex);
-
-        if (whereIndex > fromIndex) {
-            return sql.substring(fromIndex, whereIndex).trim();
-        } else {
-            // Handle case where there might not be a WHERE clause
-            String remaining = sql.substring(fromIndex).trim();
-            int spaceIndex = remaining.indexOf(" ");
-            return spaceIndex > 0 ? remaining.substring(0, spaceIndex) : remaining;
         }
     }
 
