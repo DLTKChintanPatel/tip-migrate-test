@@ -370,7 +370,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
         // If Host Managed is checked, Host Organization is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
-            this.warningMessage = this.vari[0].PREVENT_UM_0005;
+            this.warningMessage = this.vari[0].HOST_ORG_REQUIRED;
             this.focusId = "hostOrganizationDropdown";
             showModal("#generalRoutingRouteWarningModal");
             return;
@@ -379,7 +379,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.16: PREVENT-UM-0006
         // If Host Managed is checked, Routing Revision (MRP Revision) is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.routingRevision || !this.routeCode.routingRevision.trim())) {
-            this.warningMessage = this.vari[0].PREVENT_UM_0006;
+            this.warningMessage = this.vari[0].ROUTING_REVISION_REQUIRED;
             this.focusId = "mdRoutingRoute5";
             showModal("#generalRoutingRouteWarningModal");
             return;

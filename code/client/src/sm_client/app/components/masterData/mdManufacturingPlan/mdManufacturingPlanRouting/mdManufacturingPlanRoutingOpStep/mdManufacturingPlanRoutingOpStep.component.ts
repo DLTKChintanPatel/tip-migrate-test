@@ -263,7 +263,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     validateOperationStepDates(data): boolean {
         // // PREVENT-UM-0002: Start Date is required
         if( !data.startDate || data.startDate === null || data.startDate === '' ) {
-            this.warningMessage = this.vari[0].PREVENT_UM_0002;
+            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
             // TFS-2093935-JMW-0014.05: Focus to Start Date after modal closes
             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                 this.setFocusToDateField(data, 'startDate');
@@ -276,7 +276,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             let startTime = new Date(data.startDate).getTime();
             let endTime = new Date(data.endDate).getTime();
             if ( endTime <startTime ) {
-                this.warningMessage = this.vari[0].PREVENT_UM_0004;
+                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
                 // TFS-2093935-JMW-0014.10: Focus to End Date after modal closes
                 $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                     this.setFocusToDateField(data, 'endDate');
@@ -302,7 +302,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     if ( childStep.startDate ) {
                         const childStepTime = new Date(childStep.startDate).getTime();
                         if(currentStepTime > childStepTime) {
-                            this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
                             // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                                 this.setFocusToDateField(data, 'startDate');
@@ -317,7 +317,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 if ( parentSubStep.startDate ) {
                     const parentStepTime = new Date(parentSubStep.startDate).getTime();
                     if( parentStepTime > currentStepTime ) {
-                        this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
                         // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                         $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                             this.setFocusToDateField(data, 'startDate');

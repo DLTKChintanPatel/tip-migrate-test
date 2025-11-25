@@ -296,7 +296,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             warningMessage = this.vari[0].PLEASE_ENTER_NEW_ROUTE_NUMBER_BEFORE;
         } else if (this.showRoutingRevisionRedBorder && (!this.routingRevision || !this.routingRevision.trim())) {
             // TFS-2093935-JMW-0012.03: If old routing has hostOrganization, require new routingRevision
-            warningMessage = this.vari[0].PREVENT_UM_0006;
+            warningMessage = this.vari[0].ROUTING_REVISION_REQUIRED;
             // TFS-2093935-JMW-0012.04: Set focus to return to routingRevision field
             this.focusId = "mdRouting17";
         }
