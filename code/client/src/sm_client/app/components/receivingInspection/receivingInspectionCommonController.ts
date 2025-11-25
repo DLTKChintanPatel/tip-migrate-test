@@ -36,7 +36,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     selectSIDeferResolve: any;
     autoFillWithSelectedSI: boolean;
     selectedSIRecord: any;
-    riSelectSIModalHasClosed: boolean;
     canCreateSiModule: boolean;
     canCreateSiSetup: boolean;
     isCustomElementUpdated: boolean;
@@ -1899,7 +1898,6 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 }
 
                 this.domain.riAssociatedSubTierSuppliersGridData = [];
-                this.riSelectSIModalHasClosed = false;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
 
