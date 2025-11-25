@@ -1670,7 +1670,13 @@ public class CustomDataCaptureService {
         GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
+            // TFS-2445402: Detach the entity from Hibernate session and create a new instance
+            // This ensures Hibernate INSERTs a new row instead of UPDATing the existing one
+            session.evict(uiElement);  // Detach from session
+            long oldElementId = uiElement.getElementId();
+            uiElement.setGUiElementsPk(0);  // Force Hibernate to INSERT new row instead of UPDATE
             this.setElementProperties(uiElement, request);
+            uiElement.setElementId(oldElementId);  // Keep same ELEMENT_ID across revisions
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
