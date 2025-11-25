@@ -37,7 +37,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     colsrc: any;
     inventoryMasterListGridHelper: GridHelper;
 
-    @ViewChild(GridComponent) set _listGridComponent(value: GridComponent) {
+    @ViewChild(GridComponent) set initListGridComponent(value: GridComponent) {
         this.domain.inventoryMasterListGridComponent = value;
     }
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
