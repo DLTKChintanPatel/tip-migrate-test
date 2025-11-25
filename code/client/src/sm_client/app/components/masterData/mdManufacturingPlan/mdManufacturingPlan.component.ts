@@ -284,7 +284,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 this.domain.currentSelectedRecord.partRevision !== this.domain.currentSelectedRecord.routingRevision) {
 
                 // Show PREVENT-UM-0003 message
-                let message = this.getVariMessage('PREVENT_UM_0003')
+                let message = this.getVariMessage('PART_REV_MISMATCH_WITH_ROUTING_REV_PREVENT')
                     .replace('%1%', this.domain.currentSelectedRecord.partRevision)
                     .replace('%2%', this.domain.currentSelectedRecord.routingRevision);
 

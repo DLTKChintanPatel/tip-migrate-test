@@ -199,7 +199,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
             if ((!nonDeletedSteps || nonDeletedSteps.length === 0)) {
                 // TFS-2093935-JMW-0005.19: Show PREVENT-UM-0001 warning
-                self.warningMessage = self.vari[0].PREVENT_UM_0001;
+                self.warningMessage = self.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 $log.info('TFS-2093935-JMW-0005.19: PREVENT-UM-0001 warning shown - no non-deleted operation steps exist (non-Host-Managed routing)');
                 // TFS-2093935-JMW-0005.20: Cancel save attempt, stay on OpStep tab (implicit by returning)
@@ -453,7 +453,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     validateOperationStepDates(data): boolean {
         // PREVENT-UM-0002: Start Date is required
         if (!data.startDate || data.startDate === null || data.startDate === '') {
-            this.warningMessage = this.vari[0].PREVENT_UM_0002;
+            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
             // TFS-2093935-JMW-0013.05: Focus to Start Date after modal closes
             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                 this.setFocusToDateField(data, 'startDate');
@@ -468,7 +468,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             const endTime = new Date(data.endDate).getTime();
 
             if (endTime < startTime) {
-                this.warningMessage = this.vari[0].PREVENT_UM_0004;
+                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
                 // TFS-2093935-JMW-0013.10: Focus to End Date after modal closes
                 $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                     this.setFocusToDateField(data, 'endDate');
@@ -494,7 +494,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     if (childStep.startDate) {
                         const childStepTime = new Date(childStep.startDate).getTime();
                         if (currentStepTime > childStepTime) {
-                            this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
                             // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
                             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                                 this.setFocusToDateField(data, 'startDate');
@@ -509,7 +509,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 if (parentSubStep.startDate) {
                     const parentStepTime = new Date(parentSubStep.startDate).getTime();
                     if (parentStepTime > currentStepTime) {
-                        this.warningMessage = this.vari[0].PREVENT_UM_0003_DATE;
+                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
                         // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
                         $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                             this.setFocusToDateField(data, 'startDate');
@@ -719,7 +719,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         if (!nonDeletedSteps || nonDeletedSteps.length === 0) {
             
-            this.warningMessage = this.vari[0].PREVENT_UM_0001;
+            this.warningMessage = this.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             $log.info('Preventing save - no non-deleted operation steps exist (non-Host-Managed routing)');
             return; // TFS-2093935-JMW-0005.20: Cancel save, stay on OpStep tab
