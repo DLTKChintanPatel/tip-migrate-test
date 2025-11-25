@@ -22,6 +22,9 @@ import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.UiLayoutService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -42,6 +45,8 @@ import static java.util.Objects.isNull;
 
 @Service(value = "CustomElementMigrationService")
 public class CustomElementMigrationService extends BaseMigrationService {
+    private static final Logger LOGGER = LogManager.getLogger(CustomElementMigrationService.class);
+
     final String recordType = "Custom Elements (Data Segments)";
     final String ImportExportKeyForList = "customElementsList";
 
@@ -230,6 +235,32 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 recToElem.setgUiElementsRevision(Arrays.stream(modulesToSaveRevision).anyMatch(recToElem.getScreenName()::equals) ? 1L : null);
                                 recToElem.setGUiCustomRecordsPk(gUiCustomRecords.getGUiCustomRecordsPk());
                                 customElementDAO.saveOrUpdate(recToElem);
+
+                                // BUG FIX: Register imported data segments with Query Builder
+                                // Without this, imported segments won't appear in Query Builder because
+                                // Q_TYPE_FIELDS entries are not created during import
+                                if ("T".equals(gUiCustomRecords.getEnableCustomDataCapture())) {
+                                    try {
+                                        Session session = customElementDAO.getSessionFactory().getCurrentSession();
+                                        customDataCaptureService.registerElementWithQueryBuilder(
+                                            session,
+                                            newID,  // elementID
+                                            gUiCustomRecords.getModuleName(),  // module name (NC, CA, AM, etc.)
+                                            recToElem.getScreenName(),  // screen name (shopData, identification, etc.)
+                                            recToElem.getgUiElementsRevision()  // max revision
+                                        );
+                                        LOGGER.debug("Successfully registered element {} with Query Builder for module {}",
+                                            newID, gUiCustomRecords.getModuleName());
+                                    } catch (Throwable qbEx) {
+                                        // Log but don't fail the entire import if Query Builder registration fails
+                                        LOGGER.error("Failed to register element {} with Query Builder: {}",
+                                            newID, qbEx.getMessage(), qbEx);
+                                        importTracker.getMigrationLoggerService().error(
+                                            "Query Builder registration failed for element " + newID + ": " + qbEx.getMessage()
+                                        );
+                                    }
+                                }
+
                                 skipped = false;
                                 importTracker.logSaveSuccessful("UI Records To Element", oldUiElementPkAsString, ImportTracker.OPERATION_TYPE.INSERT);
                             }
