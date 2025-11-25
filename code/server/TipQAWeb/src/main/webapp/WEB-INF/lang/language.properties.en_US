@@ -6807,6 +6807,7 @@ OPERATION_NOTES_MODIFIED=The Operation Notes have been modified. Do you want to 
 OPERATION_NOT_POSSIBLE=Delete/Reactivate Operation Failed.
 OPERATION_STATE=Operation State
 OPERATION_STATUS=Operation Status
+CRITERIA_STATUS=Criteria Status
 OPERATION_STEP=Operation Step
 OPERATION_STEPS_HAVE_CHANGED=Operation Steps have changed
 OPERATION_STEP_APPLIED_WO=The Operation steps from Work Order (%1%) have been applied to this Work Order
