@@ -2942,9 +2942,7 @@ public class ReceivingInspectionService {
                         buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
 
                 if (!curList.isEmpty()) {
-                    if ("M".equals(riSetup.getCheckDupPnSn())) {
-                        response.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                    } else {
+                    if (!"M".equals(riSetup.getCheckDupPnSn())) {
                         response.setMessage("DUP_SN_FOR_INSPECT");
                     }
                     return response;
