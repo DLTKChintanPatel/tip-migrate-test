@@ -6,7 +6,6 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.KeyHolder;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
 
 import javax.sql.DataSource;
 import java.nio.ByteBuffer;
@@ -16,6 +15,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1285,47 +1285,210 @@ public class DelaSQLiteRepository {
                .append("LIMIT ?");
 
             // Prepare parameters
-            Object[] params;
+            final Object[] params;
             if (businessUnit != null && !businessUnit.trim().isEmpty()) {
                 params = new Object[]{embeddingBlob, topK, embeddingBlob, topK, businessUnit, topK};
             } else {
                 params = new Object[]{embeddingBlob, topK, embeddingBlob, topK, topK};
             }
 
-            // Execute query
+            // CRITICAL FIX: Load vectorlite extension on this connection before executing search
+            // SQLite extensions are connection-specific and must be loaded per connection
+            return jdbcTemplate.execute((Connection connection) -> {
+                logger.debug("SEARCH: Loading vectorlite extension on connection...");
+
+                if (extensionPath == null || extensionPath.isEmpty()) {
+                    throw new RuntimeException("Vectorlite extension path not initialized. Database may not be initialized.");
+                }
+
+                // Load extension using single statement to keep it active
+                try (Statement stmt = connection.createStatement()) {
+                    String loadExtensionSql = "SELECT load_extension('" +
+                        extensionPath.replace("\\", "\\\\").replace("'", "''") + "')";
+                    ResultSet rs = stmt.executeQuery(loadExtensionSql);
+                    rs.close();
+                }
+
+                // Verify extension is loaded
+                try (PreparedStatement verifyStmt = connection.prepareStatement("SELECT vectorlite_info()")) {
+                    ResultSet rs = verifyStmt.executeQuery();
+                    if (rs.next()) {
+                        logger.debug("SEARCH: ✓ Vectorlite verified: {}", rs.getString(1));
+                    }
+                    rs.close();
+                }
+
+                // Execute vector search query
+                logger.debug("SEARCH: Executing vector search query...");
+                List<Map<String, Object>> results;
+                try (PreparedStatement pstmt = connection.prepareStatement(sql.toString())) {
+                    // Set parameters
+                    for (int i = 0; i < params.length; i++) {
+                        pstmt.setObject(i + 1, params[i]);
+                    }
+
+                    // Execute and map results
+                    results = new ArrayList<>();
+                    try (ResultSet rs = pstmt.executeQuery()) {
+                        while (rs.next()) {
+                            Map<String, Object> result = new HashMap<>();
+                            result.put("chunkId", rs.getString("chunk_id"));
+                            result.put("dmsn", rs.getString("dmsn"));
+                            result.put("chunkIndex", rs.getInt("chunk_index"));
+                            result.put("chunkText", rs.getString("chunk_text"));
+                            result.put("chunkSize", rs.getInt("chunk_size"));
+                            result.put("documentTitle", rs.getString("document_title"));
+                            result.put("fileName", rs.getString("file_name"));
+                            result.put("documentPath", rs.getString("document_path"));
+                            result.put("businessUnit", rs.getString("business_unit"));
+                            result.put("uploadedBy", rs.getString("uploaded_by"));
+                            result.put("fileType", rs.getString("file_type"));
+
+                            // Convert distance to similarity score (1 - distance for cosine)
+                            double distance = rs.getDouble("distance");
+                            double similarity = 1.0 - distance;
+                            result.put("similarityScore", similarity);
+                            result.put("distance", distance);
+
+                            results.add(result);
+                        }
+                    }
+                }
+
+                // Filter by similarity threshold
+                results.removeIf(r -> ((Double) r.get("similarityScore")) < similarityThreshold);
+
+                logger.info("Vector search found {} results (after threshold filter)", results.size());
+
+                return results;
+            });
+
+        } catch (Exception e) {
+            logger.error("Vector search failed: {}", e.getMessage(), e);
+            throw new RuntimeException("Vector search failed", e);
+        }
+    }
+
+    /**
+     * Search for similar document chunks using Python vectorlite service
+     *
+     * This method uses Python instead of JDBC to avoid Windows JNI crash issues.
+     * It calls the Python vector service which performs the vector search,
+     * then joins the results with document metadata using JDBC.
+     *
+     * @param queryEmbedding The query embedding vector (3072 dimensions)
+     * @param topK Number of results to return
+     * @param similarityThreshold Minimum similarity score (0.0 to 1.0)
+     * @param businessUnit Filter by business unit (null for no filter)
+     * @return List of search results with chunk text and metadata
+     */
+    public List<Map<String, Object>> vectorSearchViaPython(List<Double> queryEmbedding, int topK,
+                                                           double similarityThreshold, String businessUnit) {
+        try {
+            logger.debug("Performing Python-based vector search: topK={}, threshold={}, businessUnit={}",
+                topK, similarityThreshold, businessUnit);
+
+            // Step 1: Call Python service to get rowids and similarity scores
+            List<Map<String, Object>> pythonResults = pythonVectorService.searchVectors(
+                queryEmbedding, topK, similarityThreshold
+            );
+
+            if (pythonResults.isEmpty()) {
+                logger.info("Python vector search found 0 results");
+                return new ArrayList<>();
+            }
+
+            logger.debug("Python vector search returned {} results", pythonResults.size());
+
+            // Step 2: Extract rowids from Python results
+            List<Long> rowids = new ArrayList<>();
+            Map<Long, Double> rowidToSimilarity = new HashMap<>();
+            for (Map<String, Object> pyResult : pythonResults) {
+                Long rowid = (Long) pyResult.get("rowid");
+                Double similarity = (Double) pyResult.get("similarity");
+                rowids.add(rowid);
+                rowidToSimilarity.put(rowid, similarity);
+            }
+
+            // Step 3: Build SQL to fetch document metadata for these rowids
+            StringBuilder sql = new StringBuilder();
+            sql.append("SELECT ")
+               .append("  c.chunk_id, ")
+               .append("  c.dmsn, ")
+               .append("  c.chunk_index, ")
+               .append("  c.chunk_text, ")
+               .append("  c.chunk_tokens, ")
+               .append("  c.vector_id, ")
+               .append("  d.document_title, ")
+               .append("  d.file_name, ")
+               .append("  d.document_path, ")
+               .append("  d.business_unit, ")
+               .append("  d.file_type ")
+               .append("FROM dela_document_chunks c ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("WHERE c.vector_id IN (");
+
+            // Add placeholders for rowids
+            for (int i = 0; i < rowids.size(); i++) {
+                if (i > 0) sql.append(", ");
+                sql.append("?");
+            }
+            sql.append(")");
+
+            // Add business unit filter if provided
+            if (businessUnit != null && !businessUnit.trim().isEmpty()) {
+                sql.append(" AND d.business_unit = ?");
+            }
+
+            // Step 4: Execute query to fetch document metadata
+            Object[] params;
+            if (businessUnit != null && !businessUnit.trim().isEmpty()) {
+                params = new Object[rowids.size() + 1];
+                for (int i = 0; i < rowids.size(); i++) {
+                    params[i] = rowids.get(i);
+                }
+                params[rowids.size()] = businessUnit;
+            } else {
+                params = rowids.toArray();
+            }
+
             List<Map<String, Object>> results = jdbcTemplate.query(sql.toString(), params, (rs, rowNum) -> {
+                String vectorIdStr = rs.getString("vector_id");
+                Long vectorId = vectorIdStr != null ? Long.parseLong(vectorIdStr) : null;
+                Double similarity = rowidToSimilarity.get(vectorId);
+                Double distance = similarity != null ? (1.0 - similarity) : 0.0;
+
                 Map<String, Object> result = new HashMap<>();
                 result.put("chunkId", rs.getString("chunk_id"));
                 result.put("dmsn", rs.getString("dmsn"));
                 result.put("chunkIndex", rs.getInt("chunk_index"));
                 result.put("chunkText", rs.getString("chunk_text"));
-                result.put("chunkSize", rs.getInt("chunk_size"));
+                result.put("chunkTokens", rs.getInt("chunk_tokens"));
+                result.put("vectorId", vectorId);
                 result.put("documentTitle", rs.getString("document_title"));
                 result.put("fileName", rs.getString("file_name"));
                 result.put("documentPath", rs.getString("document_path"));
                 result.put("businessUnit", rs.getString("business_unit"));
-                result.put("uploadedBy", rs.getString("uploaded_by"));
                 result.put("fileType", rs.getString("file_type"));
-
-                // Convert distance to similarity score (1 - distance for cosine)
-                double distance = rs.getDouble("distance");
-                double similarity = 1.0 - distance;
                 result.put("similarityScore", similarity);
                 result.put("distance", distance);
 
                 return result;
             });
 
-            // Filter by similarity threshold
-            results.removeIf(r -> ((Double) r.get("similarityScore")) < similarityThreshold);
+            // Step 5: Sort by similarity score (descending)
+            results.sort((a, b) -> Double.compare(
+                (Double) b.get("similarityScore"),
+                (Double) a.get("similarityScore")
+            ));
 
-            logger.info("Vector search found {} results (after threshold filter)", results.size());
+            logger.info("Python-based vector search completed: {} results with metadata", results.size());
 
             return results;
 
         } catch (Exception e) {
-            logger.error("Vector search failed: {}", e.getMessage(), e);
-            throw new RuntimeException("Vector search failed", e);
+            logger.error("Python-based vector search failed: {}", e.getMessage(), e);
+            throw new RuntimeException("Python-based vector search failed", e);
         }
     }
 

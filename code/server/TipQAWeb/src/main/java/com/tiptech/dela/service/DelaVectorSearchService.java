@@ -32,9 +32,9 @@ public class DelaVectorSearchService {
     private DGPTService dgptService;
     private DelaSQLiteRepository sqliteRepository;
 
-    // Configuration
-    private int topK = 5;
-    private double similarityThreshold = 0.7;
+    // Configuration (Phase 1: Improved for better recall with questions)
+    private int topK = 10;  // Increased from 5 for better coverage
+    private double similarityThreshold = 0.5;  // Lowered from 0.7 for question-statement matching
 
     // Setters for Spring injection
 
@@ -79,9 +79,9 @@ public class DelaVectorSearchService {
 
             logger.debug("Query embedding generated in {}ms", embeddingTime);
 
-            // Step 2: Perform vector search using HNSW
+            // Step 2: Perform vector search using Python (bypasses Windows JDBC/JNI crash)
             startTime = System.currentTimeMillis();
-            List<Map<String, Object>> rawResults = sqliteRepository.vectorSearch(
+            List<Map<String, Object>> rawResults = sqliteRepository.vectorSearchViaPython(
                 queryEmbedding,
                 topK,
                 similarityThreshold,
@@ -132,6 +132,197 @@ public class DelaVectorSearchService {
      */
     public List<SearchResult> searchDocuments(String userEmail, String query, String businessUnit) {
         return searchDocuments(userEmail, query, this.topK, businessUnit);
+    }
+
+    // ===== PHASE 2: ENHANCED SEARCH WITH QUERY PREPROCESSING =====
+
+    /**
+     * Preprocess query: normalize whitespace and punctuation
+     */
+    private String preprocessQuery(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return query;
+        }
+
+        String processed = query;
+
+        // 1. Normalize whitespace
+        processed = processed.trim().replaceAll("\\s+", " ");
+
+        // 2. Remove redundant punctuation
+        processed = processed.replaceAll("[!]{2,}", "!");
+        processed = processed.replaceAll("[?]{2,}", "?");
+        processed = processed.replaceAll("\\.{2,}", ".");
+
+        if (!processed.equals(query)) {
+            logger.debug("Query preprocessing: '{}' → '{}'", query, processed);
+        }
+
+        return processed;
+    }
+
+    /**
+     * Rewrite questions to statement form for better semantic matching
+     *
+     * Examples:
+     *  "Is Deltek product-based?" → "Deltek product-based"
+     *  "Does X do Y?" → "X do Y"
+     *  "What is X?" → "X"
+     */
+    private String rewriteQuestionToStatement(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return query;
+        }
+
+        String rewritten = query.trim();
+
+        // Pattern 1: "Is/Are/Was/Were X Y?" → "X Y"
+        if (rewritten.matches("(?i)^(is|are|was|were)\\s+.+\\?$")) {
+            rewritten = rewritten.replaceFirst("(?i)^(is|are|was|were)\\s+", "");
+            rewritten = rewritten.replaceFirst("\\?$", "");
+        }
+
+        // Pattern 2: "Does/Do/Did X do Y?" → "X do Y"
+        else if (rewritten.matches("(?i)^(does|do|did)\\s+.+\\?$")) {
+            rewritten = rewritten.replaceFirst("(?i)^(does|do|did)\\s+", "");
+            rewritten = rewritten.replaceFirst("\\?$", "");
+        }
+
+        // Pattern 3: "What is/are X?" → "X"
+        else if (rewritten.matches("(?i)^what\\s+(is|are|was|were)\\s+.+\\?$")) {
+            rewritten = rewritten.replaceFirst("(?i)^what\\s+(is|are|was|were)\\s+", "");
+            rewritten = rewritten.replaceFirst("\\?$", "");
+        }
+
+        // Pattern 4: "How does/do X work?" → "X work"
+        else if (rewritten.matches("(?i)^how\\s+(does|do|did)\\s+.+\\?$")) {
+            rewritten = rewritten.replaceFirst("(?i)^how\\s+(does|do|did)\\s+", "");
+            rewritten = rewritten.replaceFirst("\\?$", "");
+        }
+
+        // Pattern 5: "Why is/are X Y?" → "X Y"
+        else if (rewritten.matches("(?i)^why\\s+(is|are|was|were)\\s+.+\\?$")) {
+            rewritten = rewritten.replaceFirst("(?i)^why\\s+(is|are|was|were)\\s+", "");
+            rewritten = rewritten.replaceFirst("\\?$", "");
+        }
+
+        rewritten = rewritten.trim();
+
+        if (!rewritten.equals(query.trim())) {
+            logger.info("Query rewriting: '{}' → '{}'", query, rewritten);
+        }
+
+        return rewritten;
+    }
+
+    /**
+     * Enhanced search with query preprocessing and multi-query strategy
+     *
+     * This method:
+     * 1. Preprocesses the query (normalize whitespace, punctuation)
+     * 2. Rewrites questions to statement form
+     * 3. Searches with BOTH original and rewritten queries
+     * 4. Merges results, keeping highest similarity scores
+     * 5. Returns deduplicated, sorted results
+     *
+     * @param userEmail User email for DGPT authentication
+     * @param query User's search query
+     * @param topK Number of results to return
+     * @param businessUnit Filter by business unit
+     * @return Enhanced search results with better recall
+     */
+    public List<SearchResult> searchDocumentsEnhanced(
+        String userEmail,
+        String query,
+        int topK,
+        String businessUnit
+    ) {
+        try {
+            long startTime = System.currentTimeMillis();
+            logger.info("Enhanced vector search: query='{}', topK={}", query, topK);
+
+            // Step 1: Preprocess query
+            String preprocessed = preprocessQuery(query);
+
+            // Step 2: Generate rewritten version (question → statement)
+            String rewritten = rewriteQuestionToStatement(preprocessed);
+
+            // Step 3: Search with original/preprocessed query
+            List<SearchResult> results1 = searchDocuments(userEmail, preprocessed, topK, businessUnit);
+            logger.debug("Search with preprocessed query: {} results", results1.size());
+
+            // Step 4: Search with rewritten query (if different)
+            List<SearchResult> results2 = new ArrayList<>();
+            if (!rewritten.equals(preprocessed)) {
+                results2 = searchDocuments(userEmail, rewritten, topK, businessUnit);
+                logger.debug("Search with rewritten query: {} results", results2.size());
+            }
+
+            // Step 5: Merge and deduplicate results
+            java.util.Map<String, SearchResult> merged = new java.util.LinkedHashMap<>();
+
+            // Add results from first search
+            for (SearchResult r : results1) {
+                merged.put(r.getChunkId(), r);
+            }
+
+            // Add results from second search, keeping higher scores
+            for (SearchResult r : results2) {
+                String chunkId = r.getChunkId();
+                if (merged.containsKey(chunkId)) {
+                    SearchResult existing = merged.get(chunkId);
+                    // Keep the result with higher similarity score
+                    if (r.getSimilarityScore() > existing.getSimilarityScore()) {
+                        merged.put(chunkId, r);
+                    }
+                } else {
+                    merged.put(chunkId, r);
+                }
+            }
+
+            // Step 6: Sort by similarity score (descending)
+            List<SearchResult> finalResults = new ArrayList<>(merged.values());
+            finalResults.sort((a, b) -> Double.compare(
+                b.getSimilarityScore(),
+                a.getSimilarityScore()
+            ));
+
+            // Step 7: Limit to topK
+            if (finalResults.size() > topK) {
+                finalResults = finalResults.subList(0, topK);
+            }
+
+            long totalTime = System.currentTimeMillis() - startTime;
+            logger.info("Enhanced search completed in {}ms: {} unique results (from {} + {})",
+                totalTime, finalResults.size(), results1.size(), results2.size());
+
+            // Log top results
+            if (!finalResults.isEmpty()) {
+                logger.info("Top enhanced search results:");
+                for (int i = 0; i < Math.min(3, finalResults.size()); i++) {
+                    SearchResult r = finalResults.get(i);
+                    logger.info("  {}. {} (score: {:.3f})",
+                        i + 1, r.getDocumentTitle(), r.getSimilarityScore());
+                }
+            }
+
+            return finalResults;
+
+        } catch (Exception e) {
+            logger.error("Enhanced vector search failed for query: {}", query, e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * Enhanced search with default topK
+     */
+    public List<SearchResult> searchDocumentsEnhanced(
+        String userEmail,
+        String query,
+        String businessUnit
+    ) {
+        return searchDocumentsEnhanced(userEmail, query, this.topK, businessUnit);
     }
 
     /**

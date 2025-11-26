@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -233,55 +234,39 @@ public class DelaController {
             // Build response message
             StringBuilder responseText = new StringBuilder();
 
+            // Classify user intent to determine how to handle the message
+            MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
+            logger.info("User message intent classified as: {}", intent);
+
+            // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
-                // User uploaded documents
-                responseText.append("I've received and indexed your document(s):\n\n");
-
-                for (Map<String, Object> doc : processedDocs) {
-                    String fileName = (String) doc.get("fileName");
-                    Boolean indexed = (Boolean) doc.get("indexed");
-
-                    if (Boolean.TRUE.equals(indexed)) {
-                        Integer chunks = (Integer) doc.get("chunksIndexed");
-                        String dmsn = (String) doc.get("dmsn");
-                        responseText.append(String.format("✅ **%s**\n", fileName));
-                        responseText.append(String.format("   - Status: Successfully indexed\n"));
-                        responseText.append(String.format("   - Chunks: %d\n", chunks));
-                        responseText.append(String.format("   - DMSN: %s\n\n", dmsn));
-                    } else {
-                        String error = (String) doc.get("error");
-                        responseText.append(String.format("❌ **%s**\n", fileName));
-                        responseText.append(String.format("   - Status: Failed to index\n"));
-                        if (error != null) {
-                            responseText.append(String.format("   - Error: %s\n\n", error));
-                        }
-                    }
-                }
-
-                // Only show success message if at least one document was indexed
                 long successCount = processedDocs.stream()
                     .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
                     .count();
 
                 if (successCount > 0) {
-                    responseText.append("These documents are now part of my knowledge base and I can answer questions about them!\n\n");
+                    responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
                 } else {
-                    responseText.append("Please upload text files (.txt, .md, .json, .xml, .csv) for indexing.\n\n");
+                    responseText.append("❌ Document indexing failed. ");
                 }
+            }
 
-                if (userMessage != null && !userMessage.trim().isEmpty()) {
-                    responseText.append("Regarding your message: \"").append(userMessage).append("\"\n\n");
-                    responseText.append("I'm currently in development mode. Full AI integration is coming soon!");
-                }
-            } else {
-                // No documents, just a message - use RAG to answer
-                if (userMessage != null && !userMessage.trim().isEmpty()) {
+            // Now handle the user's message based on intent
+            if (userMessage != null && !userMessage.trim().isEmpty()) {
+
+                if (intent == MessageIntent.GENERAL_CHAT || intent == MessageIntent.SYSTEM_HELP) {
+                    // General conversation or system help - no document search needed
+                    responseText.append(handleChatWithoutDocuments(userMessage, conversationId, intent));
+
+                } else {
+                    // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
-                        // Step 1: Search for relevant document chunks
-                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocuments(
+                        // Step 1: Search for relevant document chunks using ENHANCED search
+                        // (includes query preprocessing and question-to-statement rewriting)
+                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                             userInfo.getLoginId(),
                             userMessage,
-                            5, // top 5 results
+                            10, // top 10 results (increased from 5 for better recall)
                             userInfo.getBusinessUnit()
                         );
 
@@ -360,7 +345,10 @@ public class DelaController {
                         responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
                         responseText.append("Please try again or upload documents for me to search.");
                     }
-                } else {
+                } // end DOCUMENT_SEARCH intent
+            } else {
+                // No user message provided (only document upload)
+                if (processedDocs.isEmpty()) {
                     responseText.append("Hello! I'm Dela, your AI assistant integrated with TIP. " +
                             "I can answer questions about your uploaded documents. " +
                             "How can I help you with your quality assurance tasks today?");
@@ -440,55 +428,39 @@ public class DelaController {
             // Build response message
             StringBuilder responseText = new StringBuilder();
 
+            // Classify user intent to determine how to handle the message
+            MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
+            logger.info("User message intent classified as: {}", intent);
+
+            // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
-                // User uploaded documents
-                responseText.append("I've received and indexed your document(s):\n\n");
-
-                for (Map<String, Object> doc : processedDocs) {
-                    String fileName = (String) doc.get("fileName");
-                    Boolean indexed = (Boolean) doc.get("indexed");
-
-                    if (Boolean.TRUE.equals(indexed)) {
-                        Integer chunks = (Integer) doc.get("chunksIndexed");
-                        String dmsn = (String) doc.get("dmsn");
-                        responseText.append(String.format("✅ **%s**\n", fileName));
-                        responseText.append(String.format("   - Status: Successfully indexed\n"));
-                        responseText.append(String.format("   - Chunks: %d\n", chunks));
-                        responseText.append(String.format("   - DMSN: %s\n\n", dmsn));
-                    } else {
-                        String error = (String) doc.get("error");
-                        responseText.append(String.format("❌ **%s**\n", fileName));
-                        responseText.append(String.format("   - Status: Failed to index\n"));
-                        if (error != null) {
-                            responseText.append(String.format("   - Error: %s\n\n", error));
-                        }
-                    }
-                }
-
-                // Only show success message if at least one document was indexed
                 long successCount = processedDocs.stream()
                     .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
                     .count();
 
                 if (successCount > 0) {
-                    responseText.append("These documents are now part of my knowledge base and I can answer questions about them!\n\n");
+                    responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
                 } else {
-                    responseText.append("Please upload text files (.txt, .md, .json, .xml, .csv) for indexing.\n\n");
+                    responseText.append("❌ Document indexing failed. ");
                 }
+            }
 
-                if (userMessage != null && !userMessage.trim().isEmpty()) {
-                    responseText.append("Regarding your message: \"").append(userMessage).append("\"\n\n");
-                    responseText.append("I'm currently in development mode. Full AI integration is coming soon!");
-                }
-            } else {
-                // No documents, just a message - use RAG to answer
-                if (userMessage != null && !userMessage.trim().isEmpty()) {
+            // Now handle the user's message based on intent
+            if (userMessage != null && !userMessage.trim().isEmpty()) {
+
+                if (intent == MessageIntent.GENERAL_CHAT || intent == MessageIntent.SYSTEM_HELP) {
+                    // General conversation or system help - no document search needed
+                    responseText.append(handleChatWithoutDocuments(userMessage, conversationId, intent));
+
+                } else {
+                    // DOCUMENT_SEARCH intent - try to answer using documents
                     try {
-                        // Step 1: Search for relevant document chunks
-                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocuments(
+                        // Step 1: Search for relevant document chunks using ENHANCED search
+                        // (includes query preprocessing and question-to-statement rewriting)
+                        List<com.tiptech.dela.dto.SearchResult> searchResults = vectorSearchService.searchDocumentsEnhanced(
                             userInfo.getLoginId(),
                             userMessage,
-                            5, // top 5 results
+                            10, // top 10 results (increased from 5 for better recall)
                             userInfo.getBusinessUnit()
                         );
 
@@ -567,7 +539,10 @@ public class DelaController {
                         responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
                         responseText.append("Please try again or upload documents for me to search.");
                     }
-                } else {
+                } // end DOCUMENT_SEARCH intent
+            } else {
+                // No user message provided (only document upload)
+                if (processedDocs.isEmpty()) {
                     responseText.append("Hello! I'm Dela, your AI assistant integrated with TIP. " +
                             "I can answer questions about your uploaded documents. " +
                             "How can I help you with your quality assurance tasks today?");
@@ -1151,5 +1126,229 @@ public class DelaController {
         response.put("id", id);
 
         return response;
+    }
+
+    /**
+     * Message Intent Classification
+     * Determines whether a message requires document search or can be handled as general chat
+     */
+    private enum MessageIntent {
+        DOCUMENT_SEARCH,    // User wants to search/query documents
+        GENERAL_CHAT,       // Simple greeting or general conversation
+        SYSTEM_HELP         // Help about using the system
+    }
+
+    /**
+     * Classify user intent to determine if vector search is needed
+     * This is more sophisticated than just checking for greetings
+     */
+    private MessageIntent classifyMessageIntent(String message, boolean hasDocumentAttachments) {
+        if (message == null || message.trim().isEmpty()) {
+            // No message text - if they uploaded docs, it's about documents
+            return hasDocumentAttachments ? MessageIntent.DOCUMENT_SEARCH : MessageIntent.GENERAL_CHAT;
+        }
+
+        String lower = message.toLowerCase().trim();
+
+        // 1. Simple greetings without document context - general chat
+        if (lower.matches("^(hi|hello|hey|greetings|good morning|good afternoon|good evening|" +
+                "bye|goodbye|thanks|thank you|ok|okay|yes|no)!?$")) {
+            return MessageIntent.GENERAL_CHAT;
+        }
+
+        // 2. System help questions - don't need document search
+        if (lower.contains("how do i") || lower.contains("how can i") ||
+            lower.contains("how to use") || lower.contains("what can you do") ||
+            lower.contains("help me") || lower.contains("show me how")) {
+            return MessageIntent.SYSTEM_HELP;
+        }
+
+        // 3. Document-related keywords - definitely need search
+        if (lower.contains("document") || lower.contains("file") ||
+            lower.contains("upload") || lower.contains("index") ||
+            lower.contains("search") || lower.contains("find") ||
+            lower.contains("show me") || lower.contains("tell me about") ||
+            lower.contains("what is") || lower.contains("explain") ||
+            lower.contains("according to") || lower.contains("based on") ||
+            lower.contains("in the document") || lower.contains("from the file")) {
+            return MessageIntent.DOCUMENT_SEARCH;
+        }
+
+        // 4. Questions (?) usually indicate information seeking - try document search
+        if (lower.contains("?")) {
+            return MessageIntent.DOCUMENT_SEARCH;
+        }
+
+        // 5. If user just uploaded documents, treat message as related to those documents
+        if (hasDocumentAttachments) {
+            return MessageIntent.DOCUMENT_SEARCH;
+        }
+
+        // 6. Short messages without clear indicators - general chat
+        if (lower.length() <= 20) {
+            return MessageIntent.GENERAL_CHAT;
+        }
+
+        // 7. Default: Try document search (better to search and find nothing than miss relevant docs)
+        return MessageIntent.DOCUMENT_SEARCH;
+    }
+
+    /**
+     * Handle general chat or system help without vector search
+     * Uses DGPT for conversation without document retrieval
+     */
+    private String handleChatWithoutDocuments(String userMessage, String conversationId, MessageIntent intent) {
+        try {
+            logger.info("Handling {} - no vector search needed", intent);
+
+            String systemPrompt;
+            if (intent == MessageIntent.SYSTEM_HELP) {
+                systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                    "Help the user understand how to use the system. You can: " +
+                    "1) Answer questions about uploaded documents (users need to upload documents first) " +
+                    "2) Search through previously uploaded document content " +
+                    "3) Provide information from the knowledge base " +
+                    "4) Have general conversations about quality assurance topics. " +
+                    "Be helpful and guide users on how to get the most out of Dela.";
+            } else {
+                systemPrompt = "You are Dela, an AI assistant integrated with TIP Quality Assurance system. " +
+                    "You help users with quality assurance tasks and can answer questions about uploaded documents. " +
+                    "Be friendly, helpful, and professional. Maintain context from the conversation.";
+            }
+
+            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
+            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+
+            // Load conversation history (last 10 messages for context)
+            List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
+                conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
+
+            for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
+                if (!"system".equals(msg.getRole())) {
+                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                        msg.getRole(), msg.getContent()));
+                }
+            }
+
+            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userMessage));
+
+            com.tiptech.dela.model.dgpt.DGPTCompletionResponse completionResponse = dgptService.getCompletion(
+                userInfo.getLoginId(),
+                messages,
+                conversationId,
+                1,
+                intent == MessageIntent.SYSTEM_HELP ? "dela-system-help" : "dela-general-chat"
+            );
+
+            if (completionResponse != null && completionResponse.getCompletion() != null &&
+                !completionResponse.getCompletion().getChoices().isEmpty()) {
+
+                return completionResponse.getCompletion().getChoices().get(0)
+                    .getMessage().getContent();
+            } else {
+                return "Hello! I'm Dela. How can I help you today?";
+            }
+
+        } catch (Exception e) {
+            logger.error("Error in chat without documents", e);
+            return "Hello! I'm Dela, your AI assistant. I can answer questions about your uploaded documents. How can I help you today?";
+        }
+    }
+
+    /**
+     * Get list of conversations for the current user
+     * GET /sm/dela/conversations
+     *
+     * Returns: List of conversation summaries with ID, title, timestamps
+     */
+    @RequestMapping(value = "/sm/dela/conversations", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getUserConversations(HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+            logger.info("Fetching conversation list for user: {}", userLoginId);
+
+            List<Map<String, Object>> conversations = conversationService.getUserConversations(userLoginId);
+
+            logger.debug("Retrieved {} conversations for user: {}", conversations.size(), userLoginId);
+
+            return ResponseEntity.ok(conversations);
+
+        } catch (Exception e) {
+            logger.error("Error retrieving conversations for user", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to retrieve conversations: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Get full conversation history with all messages
+     * GET /sm/dela/conversations/{conversationId}/messages
+     *
+     * Returns: List of all messages in the conversation
+     */
+    @RequestMapping(value = "/sm/dela/conversations/{conversationId}/messages", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getConversationMessages(
+            @PathVariable("conversationId") String conversationId,
+            HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+            logger.info("Fetching messages for conversation: {} (user: {})", conversationId, userLoginId);
+
+            // Security check: Verify conversation belongs to user
+            if (!conversationService.getUserConversations(userLoginId).stream()
+                    .anyMatch(conv -> conversationId.equals(conv.get("conversationId")))) {
+                logger.warn("User {} attempted to access conversation {} they don't own", userLoginId, conversationId);
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(Map.of("error", "Unauthorized access to conversation"));
+            }
+
+            // Get all messages (no limit for full history retrieval)
+            List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> messages =
+                    conversationService.getConversationHistory(conversationId, userLoginId, 1000);
+
+            // Convert to API response format
+            List<Map<String, Object>> messageList = messages.stream()
+                    .map(msg -> {
+                        Map<String, Object> m = new HashMap<>();
+                        m.put("role", msg.getRole());
+                        m.put("content", msg.getContent());
+                        m.put("createdAt", msg.getCreatedAt().toString());
+                        m.put("metadata", msg.getMetadata());
+                        return m;
+                    })
+                    .collect(java.util.stream.Collectors.toList());
+
+            logger.debug("Retrieved {} messages for conversation: {}", messageList.size(), conversationId);
+
+            return ResponseEntity.ok(messageList);
+
+        } catch (Exception e) {
+            logger.error("Error retrieving conversation messages", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to retrieve messages: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Delete a conversation
+     * DELETE /sm/dela/conversations/{conversationId}
+     */
+    @RequestMapping(value = "/sm/dela/conversations/{conversationId}", method = RequestMethod.DELETE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> deleteConversation(
+            @PathVariable("conversationId") String conversationId,
+            HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+            logger.info("Deleting conversation: {} (user: {})", conversationId, userLoginId);
+
+            conversationService.deleteConversation(conversationId, userLoginId);
+
+            return ResponseEntity.ok(Map.of("success", true, "message", "Conversation deleted"));
+
+        } catch (Exception e) {
+            logger.error("Error deleting conversation", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to delete conversation: " + e.getMessage()));
+        }
     }
 }
