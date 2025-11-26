@@ -3,7 +3,6 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardDispositionListService } from './standardDispositionList.service';
 import {StandardDispositionDomain, StandardDispositionDomainEventTypes} from '../standardDisposition.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -12,13 +11,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'standard-disposition-list',
 	templateUrl: './standardDispositionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardDispositionListService: StandardDispositionListService;
     domain: StandardDispositionDomain;

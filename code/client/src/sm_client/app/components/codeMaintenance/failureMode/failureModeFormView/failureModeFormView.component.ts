@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FailureModeFormViewService } from './failureModeFormView.service';
@@ -12,7 +12,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
@@ -21,12 +20,11 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     templateUrl: './failureModeFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    CapitalizeDirective
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CapitalizeDirective
+    ]
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;

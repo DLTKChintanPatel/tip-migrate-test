@@ -22,23 +22,17 @@ import { RiSpecCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
-import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
-import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
 
 @Component({
 	selector: 'specific-criteria-query',
 	templateUrl: './riSpecificCriteriaQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         LoginIdFindFormModule,
         TipDateFieldModule,
         FormsModule,
@@ -50,11 +44,7 @@ import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicC
         CustomerFindFormComponent,
         ManufacturerFindFormComponent,
         LoginIdFindFormComponent,
-        SkillLevelFindFormComponent,
-        TipQaUiComponent,
-        TipQaUiLabelComponent,
-        TipQaUiDropDownComponent,
-        ValidationSetupComponent
+        SkillLevelFindFormComponent
     ]
 })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {

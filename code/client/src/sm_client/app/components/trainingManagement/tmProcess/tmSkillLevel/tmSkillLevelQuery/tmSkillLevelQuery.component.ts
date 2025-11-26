@@ -18,7 +18,6 @@ import { TmSkillLevelService } from '../tmSkillLevel.service';
 import { InspectionSkillLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionSkillLevelResponseDTO.model';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
@@ -26,7 +25,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 	templateUrl: './tmSkillLevelQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,

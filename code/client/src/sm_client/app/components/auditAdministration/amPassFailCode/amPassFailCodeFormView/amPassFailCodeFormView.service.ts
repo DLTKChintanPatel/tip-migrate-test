@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/AmPassFailCodeSaveRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

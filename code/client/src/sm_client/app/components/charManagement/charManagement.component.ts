@@ -38,8 +38,7 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
         PartNumberFindFormComponent,
         PoNumberFindFormComponent,
         ProcessFindFormComponent,
-        SupplierFindFormComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent
+        SupplierFindFormComponent
     ]
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{

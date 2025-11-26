@@ -12,7 +12,7 @@ import { CmTypeValidationModule } from "./cmTypeValidation/cmTypeValidation.modu
 import { CmTypeIntegrationModule } from "./cmTypeIntegration/cmTypeIntegration.module";
 import { CmTypeVoidRevisionReassignModule } from "./cmTypeVoidRevisionReassign/cmTypeVoidRevisionReassign.module";
 import { CmTypeRelationsModule } from "./cmTypeRelations/cmTypeRelations.module";
-import { CmTypeNotificationsModule } from "./cmtypenotifications/cmTypeNotifications.module";
+import { CmTypeNotificationsModule } from "./cmTypeNotifications/cmTypeNotifications.module";
 import { CmTypeCommentsModule } from "./cmTypeComments/cmTypeComments.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

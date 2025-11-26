@@ -17,8 +17,6 @@ import * as lodash from 'lodash';
 import { ChangeManagementFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 @Component({
@@ -26,14 +24,12 @@ import { Router } from '@angular/router';
 	templateUrl: './cmVoidQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     CommonModule,
     TipQaUiComponent,
     GenericCodeMaintenanceQueryComponent,
     ChangeManagementFindFormComponent,
     PartNumberFindFormComponent,
-    PoNumberFindFormComponent,
-    LoginIdFindFormComponent
+    PoNumberFindFormComponent
   ]
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

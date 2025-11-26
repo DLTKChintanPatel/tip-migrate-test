@@ -1,5 +1,5 @@
 'use strict';
-import { BinLocationCommonController } from '../binLocationCommon.controller';
+import { BinLocationCommonController } from '../BinLocationCommon.controller';
 import {  Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

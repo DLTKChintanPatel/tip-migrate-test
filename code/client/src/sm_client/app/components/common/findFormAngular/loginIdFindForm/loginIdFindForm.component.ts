@@ -1,7 +1,7 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -17,7 +17,6 @@ import {FindFormLoginIdRequestDTO} from "src/sm_client/app/common/dataservice/dt
 import BaseComponentController from "../../../baseComponent.controller";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
-import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-login-id-find-form',
@@ -29,11 +28,9 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
         FormsModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormTextAttachmentComponent,
         TipInfoDrilldownComponent
     ]
 })
-
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();

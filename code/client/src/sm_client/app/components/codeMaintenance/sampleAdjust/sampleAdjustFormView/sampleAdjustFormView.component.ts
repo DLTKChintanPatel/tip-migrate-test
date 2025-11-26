@@ -1,7 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
 import {SampleAdjustDomain, SampleMethod} from '../sampleAdjust.domain';
@@ -13,8 +12,6 @@ import * as lodash from 'lodash';
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {GSamplePlans} from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
 import {GAutoLevelDTO} from "src/sm_client/app/common/dataservice/dto/gAutoLevelDTO.model";
-import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -26,11 +23,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './sampleAdjustFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
     ]

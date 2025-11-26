@@ -17,7 +17,6 @@ import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTyp
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -26,15 +25,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     templateUrl: './ncVoidFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipQaUiComponent,
-    TipAttachmentBarComponent,
-    DxHtmlEditorModule
-  ],
-    
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipQaUiComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule
+    ]
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidFormViewService: NcVoidFormViewService;

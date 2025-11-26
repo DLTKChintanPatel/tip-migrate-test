@@ -3,8 +3,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { ExportLicenseFormViewService } from './exportLicenseFormView.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { StateTransitionInfo } from '../../../baseComponent.controller';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -14,9 +12,9 @@ import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { Router } from '@angular/router';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
+import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { openTabFunction, showModal } from './../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
@@ -25,35 +23,29 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetRequestDTO.model';
 import { AcExportLicenseAudit } from 'src/sm_client/app/common/dataservice/domain/acExportLicenseAudit.model';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { AcExportClassificationFindFormEvent, ExportClassificationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
-import dxDataGrid from 'devextreme/ui/data_grid';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
     selector: 'export-license-form-view',
     templateUrl: './exportLicenseFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    TipAttachmentBarComponent,
-    GridComponent,
-    ExportClassificationFindFormComponent,
-    DxHtmlEditorModule,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipInfoDrilldownComponent
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent,
+        GridComponent,
+        ExportClassificationFindFormComponent,
+        DxHtmlEditorModule,
+        TipInfoDrilldownComponent
+    ]
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

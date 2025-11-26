@@ -1,6 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/GdProgramToLoginDTO.model';
+import { GdProgramToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginDTO.model';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';

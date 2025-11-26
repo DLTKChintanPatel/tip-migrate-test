@@ -4,9 +4,6 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {EventsFormViewService} from './eventsFormView.service';
 import {EventsDomain} from '../events.domain';
-import {
-    GenericCodeMaintenanceFormViewComponent
-} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import {CleanUpEvents, StateTransitionInfo} from '../../../baseComponent.controller';
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import {EventsCommonController} from "../eventsCommon.controller";
@@ -21,7 +18,7 @@ import {showModal} from "../../../../utils/htmlComponentUtils";
 import * as lodash from 'lodash';
 import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUtils';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 
 @Component({
     selector: 'events-form-view',
@@ -31,8 +28,6 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
         GridComponent
     ]
 })

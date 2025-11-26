@@ -2,9 +2,7 @@
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { Router } from '@angular/router';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import {EventsDomain} from "src/sm_client/app/components/codeMaintenance/events/events.domain";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -52,7 +50,6 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {AttachmentModuleName} from "../../baseComponent.controller";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -77,14 +74,12 @@ interface LooseObject {
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
-        LoginIdFindFormComponent,
         DataSegmentFindFormComponent,
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         SerialAssignFindFormComponent
     ]
 })
-
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService : LogEventsViewEventService;
     angularDataService : AngularDataService;

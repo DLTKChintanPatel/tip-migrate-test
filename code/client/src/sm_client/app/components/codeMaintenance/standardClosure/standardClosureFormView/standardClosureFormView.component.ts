@@ -16,7 +16,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -25,13 +25,12 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     templateUrl: './standardClosureFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-    TipAttachmentBarComponent,
-    DxHtmlEditorModule
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule
+    ]
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

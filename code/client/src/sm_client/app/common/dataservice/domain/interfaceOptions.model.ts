@@ -1,4 +1,4 @@
-import { SAPOptions } from '../domain/sAPOptions.model';
+import { SAPOptions } from '../domain/sapOptions.model';
 import { HostToQAOptions } from '../domain/hostToQAOptions.model';
 import { DeltekToQAOptions } from '../domain/deltekToQAOptions.model';
 import { QAToDeltekOptions } from '../domain/qAToDeltekOptions.model';

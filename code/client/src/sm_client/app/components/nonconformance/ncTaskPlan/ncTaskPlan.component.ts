@@ -42,7 +42,7 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import DataSource from "devextreme/data/data_source";
 import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPlan.model";
-import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
+import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model";
 
 @Component({
     selector: 'nc-task-plan',

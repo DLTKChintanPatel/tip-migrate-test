@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/ChIdentification.model';
+import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';

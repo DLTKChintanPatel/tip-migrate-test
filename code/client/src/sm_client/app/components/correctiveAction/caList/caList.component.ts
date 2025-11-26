@@ -6,7 +6,7 @@ import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -15,7 +15,6 @@ import { CAListResultDTO } from 'src/sm_client/app/common/dataservice/dto/cAList
 import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MassReassCommForNcCaComponent } from 'src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
@@ -33,7 +32,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -42,20 +40,18 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    selector: 'ca-list',
     templateUrl: './caList.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
         TipPivotGridComponent,
         QueryBuilderComponent,
         GridComponent,
         TipConditionFormatComponent,
         MassReassCommForNcCaComponent
-    ],
-    selector: 'ca-list',
-    
+    ]
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route

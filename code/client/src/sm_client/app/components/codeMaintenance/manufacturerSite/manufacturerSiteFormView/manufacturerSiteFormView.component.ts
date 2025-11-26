@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ManufacturerSiteFormViewService } from './manufacturerSiteFormView.service';
 import { ManufacturerSiteDomain } from '../manufacturerSite.domain';
@@ -11,13 +11,16 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'manufacturer-site-form-view',
     templateUrl: './manufacturerSiteFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteFormViewService: ManufacturerSiteFormViewService;

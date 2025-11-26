@@ -169,8 +169,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   templateUrl: './tip-attachment-bar.component.html',
   standalone: true,
   imports: [
-        CommonModule, TipAttachmentBarCoreComponent,
-        TipAttachmentBarComponent
+        CommonModule, TipAttachmentBarCoreComponent
     ]
 })
 export class TipAttachmentBarComponent implements OnChanges {

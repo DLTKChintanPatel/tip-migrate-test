@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {TrainingMethodUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/trainingMethodUpdateRequestDTO.model";
 import {map} from "rxjs/operators";
-import {SampleAdjustRequestDTO} from "src/sm_client/app/common/dataservice/dto/SampleAdjustRequestDTO.model";
+import {SampleAdjustRequestDTO} from "src/sm_client/app/common/dataservice/dto/sampleAdjustRequestDTO.model";
 
 @Injectable({
   providedIn: 'root',

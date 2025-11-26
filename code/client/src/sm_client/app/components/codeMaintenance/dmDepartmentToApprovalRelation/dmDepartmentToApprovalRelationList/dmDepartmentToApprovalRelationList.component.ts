@@ -6,21 +6,21 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DmDepartmentToApprovalRelationListService } from './dmDepartmentToApprovalRelationList.service';
 import {DmDepartmentToApprovalRelationDomain, DmDepartmentToApprovalRelationDomainEventTypes} from '../dmDepartmentToApprovalRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-department-to-approval-relation-list',
 	templateUrl: './dmDepartmentToApprovalRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;

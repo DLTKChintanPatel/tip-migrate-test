@@ -5,9 +5,6 @@ import { Router } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
-import {
-    GenericCodeMaintenanceHeaderButtonRowComponent
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import {LogEventsDomain} from "./logEvents.domain";
 import {LogEventsService} from "./logEvents.service";
 import {LogEventsCommonController} from "./logEventsCommon.controller";
@@ -24,10 +21,9 @@ import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice
 import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
 import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEvent.components";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
@@ -35,16 +31,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './logEvents.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GridComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    LogEventsViewEventComponent
-  ]
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceTabsComponent,
+        GridComponent
+    ]
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

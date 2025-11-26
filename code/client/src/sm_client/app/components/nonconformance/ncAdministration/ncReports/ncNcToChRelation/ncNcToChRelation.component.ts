@@ -26,8 +26,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     imports: [
         CommonModule,
         FormsModule,
-        LocationFindFormComponent,
-        TipDownloadFileComponent
+        LocationFindFormComponent
     ],    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{

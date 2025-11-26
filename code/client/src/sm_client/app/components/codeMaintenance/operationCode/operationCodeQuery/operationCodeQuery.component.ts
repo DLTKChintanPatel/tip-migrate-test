@@ -33,8 +33,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule,
         RouteCodeFindFormComponent,
         ReassigneeFindFormComponent,
-        OperationFindFormComponent,
-        GenericCodeMaintenanceFormViewComponent
+        OperationFindFormComponent
     ],  })
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 

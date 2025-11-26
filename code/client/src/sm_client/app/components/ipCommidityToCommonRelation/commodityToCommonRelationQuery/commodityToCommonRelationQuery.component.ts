@@ -10,12 +10,10 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonRelationQueryService } from './commodityToCommonRelationQuery.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -24,15 +22,13 @@ import { Router } from '@angular/router';
 	templateUrl: './commodityToCommonRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    GenericCodeMaintenanceQueryComponent,
-    CommodityFindFormComponent
-  ],
-    
-  })
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryComponent,
+        CommodityFindFormComponent
+    ]
+})
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;
     angularDataService: AngularDataService;

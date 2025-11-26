@@ -3,17 +3,14 @@ import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
-import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ModifyKeyDataSnAssignmentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -32,7 +29,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent,
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         TipAttributeDirectivesModule

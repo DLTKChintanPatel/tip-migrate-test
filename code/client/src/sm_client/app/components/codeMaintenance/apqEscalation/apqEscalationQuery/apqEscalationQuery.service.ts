@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
+import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqListEscalationRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 

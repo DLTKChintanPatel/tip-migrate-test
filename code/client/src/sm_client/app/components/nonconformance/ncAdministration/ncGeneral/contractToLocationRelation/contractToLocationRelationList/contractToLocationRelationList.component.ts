@@ -15,13 +15,11 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { ContractToLocationRelationCommonController } from '../contractToLocationRelationCommon.controller';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'contract-to-location-relation-list',
 	templateUrl: './contractToLocationRelationList.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
 })

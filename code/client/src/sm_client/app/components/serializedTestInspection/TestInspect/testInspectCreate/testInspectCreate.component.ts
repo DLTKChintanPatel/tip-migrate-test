@@ -67,12 +67,12 @@ import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/datas
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { ValidateNumber } from "src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive";
 import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html',
+    styleUrls: ['./testInspectCreate.css'],
     standalone: true,
     imports: [
         CommonModule,
@@ -82,7 +82,6 @@ import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirect
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        ValidateNumber,
         CapitalizeDirective,
         WorkOrderFindFormComponent,
         AssetNumberFindFormComponent,
@@ -92,8 +91,7 @@ import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirect
         WorkCenterFindFormComponent,
         NcWorkFlowHoldStatusPromptComponent,
         TipInfoDrilldownComponent
-    ],
-    styleUrls: ['./testInspectCreate.css']
+    ]
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 

@@ -16,7 +16,6 @@ import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
 import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
@@ -60,7 +59,6 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         PoNumberFindFormComponent,

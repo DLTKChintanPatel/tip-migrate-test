@@ -3,7 +3,6 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -60,12 +59,10 @@ export interface ChCcaExtendedDTO extends ChCca {
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent,
-        DataSegmentFindFormComponent,
-        TipInfoDrilldownComponent
-    ],    
+        DataSegmentFindFormComponent
+    ]
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     

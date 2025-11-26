@@ -44,7 +44,6 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         CommonModule,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipQaUiComponent,

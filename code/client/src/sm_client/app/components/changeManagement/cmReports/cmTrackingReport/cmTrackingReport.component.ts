@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CmTrackingReportService } from "./cmTrackingReport.service";
@@ -64,9 +63,7 @@ import {GModelNumber} from "src/sm_client/app/common/dataservice/domain/gModelNu
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import {LoginIdFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 
 @Component({
     selector: 'cm-tracking-report',
@@ -76,7 +73,6 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipProcessSubscriptionComponent,
         TipDownloadFileComponent,
         PartNumberFindFormComponent,
         CommodityFindFormComponent,
@@ -90,9 +86,8 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         LoginIdFindFormComponent
-    ],    
+    ]
 })
-
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{
     record: QueryValues;
     cmTypes: string[] = [];

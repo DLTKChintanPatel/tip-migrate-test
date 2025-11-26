@@ -1,5 +1,5 @@
 import { BaseInterface } from './baseInterface.model';
-import { StgMasterBase } from './stgMasterBase.model';
+import { StgMasterBase } from './StgMasterBase.model';
 
 export class GProject extends StgMasterBase {
     gProjectPK?: number;

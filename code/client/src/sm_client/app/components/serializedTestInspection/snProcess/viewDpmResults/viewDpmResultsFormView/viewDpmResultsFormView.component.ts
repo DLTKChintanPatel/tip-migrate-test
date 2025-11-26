@@ -13,7 +13,6 @@ import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
@@ -24,7 +23,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent
     ]
 })

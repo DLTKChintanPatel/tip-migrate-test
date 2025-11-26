@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -33,18 +32,16 @@ import { Router } from '@angular/router';
     templateUrl: './gageRR.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    GenericCodeMaintenanceQueryComponent,
-    FormsModule,
-    CommonModule,
-    CustomerFindFormComponent,
-    AssetNumberFindFormComponent,
-    AssetFamilyFindFormComponent,
-    PartNumberFindFormComponent,
-    TipDownloadFileComponent
-  ],
-    
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        CustomerFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDownloadFileComponent
+    ]
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{

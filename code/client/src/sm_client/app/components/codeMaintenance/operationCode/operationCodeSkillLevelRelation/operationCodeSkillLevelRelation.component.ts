@@ -1,29 +1,24 @@
 'use strict';
 import * as lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { map } from 'rxjs/operators';
-import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
 import { OperationSkillRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.component';
-//import SkillLevelFindFormController from 'src/sm_client/app/common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
@@ -35,9 +30,9 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         CommonModule,
         GridComponent,
         FormsModule,
-        InspectionSkillLevelFindFormComponent,
-        SkillLevelFindFormComponent
-    ],  })
+        InspectionSkillLevelFindFormComponent
+    ]
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService; 

@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
@@ -8,7 +8,6 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import * as lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
@@ -51,7 +50,6 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 @Component({
     selector: 'receiving-inspection',
@@ -74,8 +72,6 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
-        DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
         TipEmailReportComponent,
         RIInitiation,
         RISerialNumber,
@@ -210,7 +206,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     constructor(public receivingInspectionService: ReceivingInspectionService, public receivingInspectionDomain : ReceivingInspectionDomain, public notificationService: NotificationService, public tipShardService: TipSharedService, router: Router) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false, router);
     }
-
 
     ngOnInit(): void {
     super.onInit();

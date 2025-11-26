@@ -10,7 +10,6 @@ import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
@@ -19,12 +18,11 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     templateUrl: './assetCategoryFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
-    CommonModule,
-    CapitalizeDirective
-  ]
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        CapitalizeDirective
+    ]
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

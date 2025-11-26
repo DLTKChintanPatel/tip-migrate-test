@@ -18,7 +18,7 @@ import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dat
 import { SmPartStatusComponent } from './smPartStatus.component';
 import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
-import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestFromSmDTO.model';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';

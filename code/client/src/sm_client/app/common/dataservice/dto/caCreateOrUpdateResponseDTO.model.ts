@@ -7,7 +7,7 @@ import { GCaCode } from '../domain/gCaCode.model';
 import { GCauseCodes } from '../domain/gCauseCodes.model';
 import { GRiskAssessmentLevel } from '../domain/gRiskAssessmentLevel.model';
 import { CaLinkedDocuments } from '../domain/caLinkedDocuments.model';
-import { GCategory } from '../domain/GCategory.model';
+import { GCategory } from '../domain/gCategory.model';
 export interface CaCreateOrUpdateResponseDTO extends BaseDTO {
 	gcategories: GCategory[];
     isSuccess?: boolean;

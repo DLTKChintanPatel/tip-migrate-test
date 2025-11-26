@@ -13,7 +13,7 @@ import { GPartCriticality } from "src/sm_client/app/common/dataservice/domain/gP
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { GProcessCodes } from "src/sm_client/app/common/dataservice/domain/gProcessCodes.model";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
 import { GRiskAssessmentLevel } from "src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model";
 import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";

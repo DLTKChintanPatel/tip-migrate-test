@@ -9,7 +9,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriteria.model';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';

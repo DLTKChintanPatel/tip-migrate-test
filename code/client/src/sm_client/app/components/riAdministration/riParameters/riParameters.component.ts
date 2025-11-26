@@ -1,12 +1,11 @@
+'use strict';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
-'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiParametersService} from './riParameters.service';
 import {RiParametersDomain} from './riParameters.domain';
@@ -28,7 +27,6 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent
     ]
 })

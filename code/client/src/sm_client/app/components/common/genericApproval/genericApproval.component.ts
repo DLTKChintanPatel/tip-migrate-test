@@ -15,7 +15,7 @@ import * as lodash from 'lodash';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CreateUpdatePlanApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/createUpdatePlanApprovalRequestDTO.model";
 import { SavePlanApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/savePlanApprovalCommentsRequestDTO.model";
-import * as $ from 'jQuery';
+import $ from 'jquery';
 import { MfgPlanApplyRoutingStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model";
 import { GPlanApprListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanApprListRequestDTO.model";
 import { UpdateReadyForApprovalStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateReadyForApprovalStatusRequestDTO.model";

@@ -7,7 +7,7 @@ import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
 import { IpGlobalParamsService } from "./ipGlobalParams.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import { GAutoLevel } from "src/sm_client/app/common/dataservice/domain/gAutoLevel.model";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";

@@ -1,5 +1,6 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+
+import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -51,14 +52,13 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     standalone: true,
     imports: [
         TipTreeListComponent,
-    FormsModule,
-    CommonModule,
+        FormsModule,
+        CommonModule,
         RouterModule,
         RouterOutlet,
-    DxCheckBoxModule,
-    TipNodeViewComponent,
-    TipConditionFormatComponent,
-        TipAttachmentBarComponent,
+        DxCheckBoxModule,
+        TipNodeViewComponent,
+        TipConditionFormatComponent,
         TipDownloadFileComponent
     ]
 })
@@ -148,7 +148,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             this.ncNodeView(this.showNc);
         }
     }
-
 
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {

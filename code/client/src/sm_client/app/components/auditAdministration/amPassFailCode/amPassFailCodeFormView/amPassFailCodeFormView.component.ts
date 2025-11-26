@@ -8,7 +8,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular'; 
-import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodeSaveRequestDTO.model';
+import { AmPassFailCodeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/AmPassFailCodeSaveRequestDTO.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';

@@ -15,7 +15,6 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_cli
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ChPersonListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListRequestDTO.model';
 import { ChApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -25,7 +24,6 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './chPersonOrApprovalGroupQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         LoginIdFindFormModule,
         FormsModule,
         CommonModule,

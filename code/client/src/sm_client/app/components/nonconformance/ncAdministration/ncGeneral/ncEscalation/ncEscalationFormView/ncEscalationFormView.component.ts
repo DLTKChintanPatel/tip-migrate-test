@@ -12,7 +12,6 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -22,15 +21,13 @@ import { CommonModule } from '@angular/common';
     templateUrl: './ncEscalationFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormComponent,
-    TipInfoDrilldownComponent,
-    TipDateFieldComponent
-  ],
-    
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipDateFieldComponent
+    ]
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

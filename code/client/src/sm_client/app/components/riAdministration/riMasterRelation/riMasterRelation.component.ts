@@ -1,7 +1,6 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiMasterRelationDomain} from './riMasterRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-master-relation',
@@ -44,7 +42,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     PartFamilyFindFormComponent,
     SupplierFindFormComponent,
     ManufacturerFindFormComponent,
-    LanguageOptionsComponent,
     TipInfoDrilldownComponent,
     CapitalizeDirective
   ]

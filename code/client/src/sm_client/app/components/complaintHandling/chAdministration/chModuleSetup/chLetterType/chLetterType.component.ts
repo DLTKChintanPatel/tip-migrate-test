@@ -1,5 +1,4 @@
-import { Component, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { Component } from "@angular/core";
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -11,7 +10,6 @@ import { GenericCodeMaintenanceTabsComponent } from "src/sm_client/app/component
 import * as lodash from 'lodash';
 import { SaveOrUpdateChLetterTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
@@ -21,12 +19,9 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceTabsComponent
-    ],
-    
+    ]
 })
-
 export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     chLetterTypeService: ChLetterTypeService;
     angularDataService: AngularDataService;

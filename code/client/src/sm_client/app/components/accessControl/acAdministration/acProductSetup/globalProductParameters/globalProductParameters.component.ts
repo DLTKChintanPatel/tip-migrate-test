@@ -4,9 +4,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {GlobalProductParametersCommonController} from "./globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
 import {GlobalProductParametersService} from "./globalProductParameters.service";
-import {
-    TipAttachmentBarComponent
-} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import * as lodash from 'lodash';
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
@@ -22,10 +20,8 @@ import { Router } from '@angular/router';
         GenericCodeMaintenanceTabsComponent,
         FormsModule,
         CommonModule,
-        TipAttachmentBarComponent,
-        DownloadModuleTypeSettingsComponent,
-    ],
-    
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     globalProductParametersService: GlobalProductParametersService;

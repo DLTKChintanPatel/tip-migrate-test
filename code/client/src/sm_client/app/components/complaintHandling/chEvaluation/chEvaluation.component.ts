@@ -3,11 +3,8 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { ChSerialEvaluation } from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
-import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
@@ -51,7 +48,6 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
 import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -75,14 +71,12 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
         CorrectiveActionFindFormComponent,
-        TipInfoDrilldownComponent,
         DefectCodeFindFormComponent
-    ],    
+    ]
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 

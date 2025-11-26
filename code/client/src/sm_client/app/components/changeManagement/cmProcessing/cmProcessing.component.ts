@@ -3,7 +3,6 @@ import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, View
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import moment from "moment";
 import { CmEngChngReqRelDTO } from "src/sm_client/app/common/dataservice/domain/cmEngChngReqRelDTO.model";
@@ -59,7 +58,6 @@ import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.mod
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import { FindFormDmNumberRecordDTO } from "src/sm_client/app/common/dataservice/dto/findFormDmNumberRecordDTO.model";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import DxDataGrid, { CellPreparedEvent, Column } from 'devextreme/ui/data_grid';
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
@@ -89,9 +87,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         CommonModule,
         FormsModule,
         GridComponent,
-        TipDownloadFileComponent,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
@@ -105,7 +101,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         ComplaintFindFormComponent,
         ChangeManagementFindFormComponent,
         TipValidationTypeInfoComponent
-    ],    
+    ]
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmProcessingRecord;
