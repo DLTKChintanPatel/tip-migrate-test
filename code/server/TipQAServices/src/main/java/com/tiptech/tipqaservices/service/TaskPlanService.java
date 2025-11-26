@@ -1,9 +1,14 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
+import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.domain.ApqRecord;
+import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
+import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
@@ -42,6 +47,15 @@ public class TaskPlanService {
     @Autowired
     private CaTypeDAO caTypeDAO;
 
+    @Autowired
+    private AdvProductQualityDAO advProductQualityDAO;
+
+    @Autowired
+    private ApqTypeDAO apqTypeDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
     public BaseDTO sendEmailsForTaskPlans(TaskPlanEmailRequestDTO request) {
         BaseDTO response = new BaseDTO();
 
@@ -52,6 +66,10 @@ public class TaskPlanService {
 
         if (!ListUtils.isListNullOrEmpty(request.getCaTaskPlans())) {
             sendTaskPlanAssigneeEmailForCa(request);
+        }
+
+        if (!ListUtils.isListNullOrEmpty(request.getApqTaskPlans())) {
+            sendTaskPlanAssigneeEmailForApq(request);
         }
 
         return response;
@@ -98,6 +116,36 @@ public class TaskPlanService {
                     taskCodeList.add(caTaskPlan.getCorrectCode());
                 }
                 notificationTemplateService.sendSingleTaskPlanEmailForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
+            });
+        }
+    }
+
+    public void sendTaskPlanAssigneeEmailForApq(TaskPlanEmailRequestDTO request) {
+        System.out.println("🔔 sendTaskPlanAssigneeEmailForApq CALLED at " + new java.util.Date());
+        System.out.println("📊 Number of task plans in request: " + request.getApqTaskPlans().size());
+
+        List<ApqTaskPlan> selectedTaskPlansForAssignedEmail = request.getApqTaskPlans();
+        ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqTaskPlans().get(0).getApqsn(), request.getApqTaskPlans().get(0).getBusinessUnit());
+
+        if (apqRecord == null) {
+            return;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(apqRecord.getBusinessUnit());
+        ApqTypeHist apqTypeHistObj = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
+
+        if (apqTypeHistObj != null && "T".equals(apqTypeHistObj.getSendTaskEmailAssigned())) {
+
+            selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(ApqTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(ApqTaskPlan::getTaskCode));
+            selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(ApqTaskPlan::getAssignTo)).forEach((assignTo, apqTaskPlanGroup) -> {
+                List<String> taskCodeList = new ArrayList<>();
+                for (ApqTaskPlan apqTaskPlan : apqTaskPlanGroup) {
+                    taskCodeList.add(apqTaskPlan.getTaskCode());
+                }
+                System.out.println("✉️ SENDING EMAIL to: " + assignTo + " for tasks: " + taskCodeList);
+                System.out.println("📧 Template: " + apqTypeHistObj.getNotiTempltAssigned());
+                notificationTemplateService.sendSingleTaskPlanEmailForApq(apqRecord, apqTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
+                System.out.println("✅ Email sent successfully");
             });
         }
     }
