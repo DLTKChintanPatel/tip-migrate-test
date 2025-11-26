@@ -25,6 +25,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -67,6 +68,9 @@ public class CustomElementMigrationService extends BaseMigrationService {
 
     @Autowired
     UiLayoutDAO uiLayoutDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
 
     public static String getKey(CustomElementDTO dto) {
         return Long.toString(dto.getElementId());
@@ -241,7 +245,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 // Q_TYPE_FIELDS entries are not created during import
                                 if ("T".equals(gUiCustomRecords.getEnableCustomDataCapture())) {
                                     try {
-                                        Session session = customElementDAO.getSessionFactory().getCurrentSession();
+                                        Session session = sessionFactory.getCurrentSession();
                                         customDataCaptureService.registerElementWithQueryBuilder(
                                             session,
                                             newID,  // elementID
@@ -255,9 +259,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                         // Log but don't fail the entire import if Query Builder registration fails
                                         LOGGER.error("Failed to register element {} with Query Builder: {}",
                                             newID, qbEx.getMessage(), qbEx);
-                                        importTracker.getMigrationLoggerService().error(
-                                            "Query Builder registration failed for element " + newID + ": " + qbEx.getMessage()
-                                        );
+                                        importTracker.logException(
+                                            "Query Builder registration for element ", newID.toString(), ImportTracker.OPERATION_TYPE.PROCESS, qbEx);
                                     }
                                 }
 
