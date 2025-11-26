@@ -939,6 +939,32 @@ public class NotificationTemplateService {
         }
     }
 
+    public void sendSingleTaskPlanEmailForCm(CmRecord cmRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            System.out.println("📝 sendSingleTaskPlanEmailForCm - CM Number: " + cmRecord.getCmnumber());
+            System.out.println("📝 sendSingleTaskPlanEmailForCm - CM Type: " + cmRecord.getCmType());
+            System.out.println("📝 sendSingleTaskPlanEmailForCm - Template: " + notifiTemplate);
+            System.out.println("📝 sendSingleTaskPlanEmailForCm - Assign To: " + assignTo);
+            System.out.println("📝 sendSingleTaskPlanEmailForCm - Task Codes: " + String.join(",", taskCodeList));
+
+            // Create a minimal CmTaskPlan with just the task codes for template population
+            CmTaskPlan cmTaskPlan = new CmTaskPlan();
+            cmTaskPlan.setTaskCode(String.join(",", taskCodeList));
+            cmTaskPlan.setAssignTo(assignTo);
+            cmTaskPlan.setWhoModified(cmRecord.getWhoModified());
+
+            System.out.println("📝 Calling writeEmailRecordForCm with cmRecord.cmsn=" + cmRecord.getCmsn());
+
+            writeEmailRecordForCm(cmRecord, notifiTemplate, null,
+                    assignTo, null, false, true, cmTaskPlan, false);
+        } catch (Exception ex) {
+            System.out.println("❌ EXCEPTION in sendSingleTaskPlanEmailForCm: " + ex.getMessage());
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: CM record (%s) , Task Codes (%s)", cmRecord.getCmsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
@@ -4605,6 +4631,11 @@ public class NotificationTemplateService {
     public String populateFieldsForCm(String text, CmRecord cmRecord, boolean forSubject, String comments,
                                        TEmailOptions emailOptions, String formattedWhoResp, CmTaskPlan taskPlanRecord) {
 
+        System.out.println("🔧 populateFieldsForCm - forSubject: " + forSubject);
+        System.out.println("🔧 generateKeyForFields('CM Number') = '" + generateKeyForFields("CM Number") + "'");
+        System.out.println("🔧 text.contains('<CM Number>'): " + text.contains("<CM Number>"));
+        System.out.println("🔧 text.contains('&lt;CM Number&gt;'): " + text.contains("&lt;CM Number&gt;"));
+
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.changemanagement" +
@@ -4683,7 +4714,16 @@ public class NotificationTemplateService {
             formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
             //Format assigned to ends
 
+            System.out.println("🔍 BEFORE populateTemplateFieldsForCm:");
+            System.out.println("   Template contentText length: " + (notificationTemplate.getContentText() != null ? notificationTemplate.getContentText().length() : "NULL"));
+            System.out.println("   Template contentText preview: " + (notificationTemplate.getContentText() != null ? notificationTemplate.getContentText().substring(0, Math.min(200, notificationTemplate.getContentText().length())) : "NULL"));
+            System.out.println("   TaskPlanRecord taskCode: " + (taskPlanRecord != null ? taskPlanRecord.getTaskCode() : "NULL"));
+
             populateTemplateFieldsForCm(notificationTemplate, cmRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            System.out.println("🔍 AFTER populateTemplateFieldsForCm:");
+            System.out.println("   Template contentText length: " + (notificationTemplate.getContentText() != null ? notificationTemplate.getContentText().length() : "NULL"));
+            System.out.println("   Template contentText preview: " + (notificationTemplate.getContentText() != null ? notificationTemplate.getContentText().substring(0, Math.min(200, notificationTemplate.getContentText().length())) : "NULL"));
 
             //removing inactive logins from primary logins
             processInactiveLoginsForShowingLog("CM", primaryLogins, true, escalation, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), rtype, notificationTemplate, emailByLogin);
@@ -6186,8 +6226,17 @@ public class NotificationTemplateService {
                     templateDescription, "CM", businessUnitList);
             GNotificationTemplate notificationTemplate = new GNotificationTemplate();
             if (notificationTemplateDb != null) {
+                System.out.println("📋 Template retrieved from DB:");
+                System.out.println("   DB Template contentText length: " + (notificationTemplateDb.getContentText() != null ? notificationTemplateDb.getContentText().length() : "NULL"));
+                System.out.println("   DB Template content length: " + (notificationTemplateDb.getContent() != null ? notificationTemplateDb.getContent().length() : "NULL"));
+
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+
+                System.out.println("📋 After BeanUtils.copyProperties:");
+                System.out.println("   New Template contentText length: " + (notificationTemplate.getContentText() != null ? notificationTemplate.getContentText().length() : "NULL"));
+                System.out.println("   New Template content length: " + (notificationTemplate.getContent() != null ? notificationTemplate.getContent().length() : "NULL"));
             } else {
+                System.out.println("❌ Template NOT FOUND in database!");
                 notificationTemplate.setBusinessUnit(cmRecord.getBusinessUnit());
                 notificationTemplate.setContent("");
                 notificationTemplate.setContentText("");
