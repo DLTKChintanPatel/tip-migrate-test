@@ -39,7 +39,6 @@ export class InventoryMasterCommonController extends BaseComponentController {
     record: TcmInventoryRecordType;
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
-    massReasonForAdjustmentOfContainerQty: string;
 
     constructor(public name: string, 
         public inventoryMasterService: InventoryMasterService,

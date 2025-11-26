@@ -30,8 +30,7 @@ import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'inventory-master-list',
-    templateUrl: './inventoryMasterList.html',
-    styleUrls: ['./revised-modal.css']
+    templateUrl: './inventoryMasterList.html'
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;
@@ -83,24 +82,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     remainingContainerQtyUpdate: number;
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
-	
+	massReasonForAdjustmentOfContainerQty: string;
 	manufactureDateToCalculateShelfExpDate: string;
-
-	// Enhanced Modal Fields (Bug TFS-2331817) - These work with parent component's modal
-	newLifeLimitExpDate: string;
-	newMechanicalLifeMinutes: number;
-	newHandlingLifeMinutes: number;
-	newAccumulatedTime: number;
-	newStagingLifeMinutes: number;
-	isRequalificationModeReadOnly: boolean;
-	isUpdateModeReadOnly: boolean;
-	launchedFromHeader: boolean;
-
-	// New properties for enhanced modal UI
-	dateOfRequalification: string;
-	mechanicalLifeActionType: string = 'decrease';
-	handlingLifeActionType: string = 'decrease';
-	containerQtyActionType: string = 'decrease';
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -341,11 +324,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         };
         gridConfig.onSelectionChanged = (e) => {
             this.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
-            // Notify parent component about selection changes to update header button state
-            this.domain.dispatchEvent('INVENTORY_MASTER_SELECTION_CHANGED', {
-                selectedRowsCount: e.selectedRowsData.length,
-                selectedRows: e.selectedRowsData
-            });
         };
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
@@ -451,16 +429,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.increaseRemContainerQty = false;
         this.decreaseRemContainerQty = true;
 		this.massReasonForAdjustmentOfContainerQty = null;
-
-		// Enhanced Modal Fields initialization
-		this.newLifeLimitExpDate = null;
-		this.newMechanicalLifeMinutes = null;
-		this.newHandlingLifeMinutes = null;
-		this.newAccumulatedTime = null;
-		this.newStagingLifeMinutes = null;
-		this.isRequalificationModeReadOnly = false;
-		this.isUpdateModeReadOnly = false;
-		this.launchedFromHeader = false;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -516,36 +484,15 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             element.reqLimitByPerformed = this.calculateLimitByPerformedRequalification(element);
             element.disableRow = this.disableRowForMassUpdate(element);
             this.showWarningMsgForRequalification = (this.showWarningMsgForRequalification || element.disableRow);
-
-            // Populate new Enhanced Modal fields for grid display (JMW-0001.15)
-            element.accumulatedTime = element.roomLifeMinutes ? (element.roomLifeMinutes - (element.remainingRoomMinutes || 0)) : 0;
-            // Calculate: Staging Life = Mechanical Life - Handling Life
-            element.stagingLifeMinutes = Math.max(0, (element.roomLifeMinutes || 0) - (element.handlingLifeMinutes || 0));
-            element.newLifeLimitExpDate = null; // Will be calculated when refresh is clicked
         });
         this.enabledSelectedRowsForMassReqalification = this.selectedRowsDataForMassUpdate.filter(row => !row.disableRow );
     }
 
     massUpdateOpen() {
         this.resetMassUpdateData();
-        // Set mode based on requirements JMW-0001.04 - Default to Update mode for Mass Update
-        this.massUpdateType = "update";
-        this.isUpdateModeReadOnly = false;
-        this.isRequalificationModeReadOnly = false;
-		this.launchedFromHeader = false;
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         this.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
-
-        // Set selected rows in domain for parent component access (JMW-0001.06)
-        this.domain.curretnlySelectedInventoryMasterRows = this.selectedRowsDataForMassUpdate;
-
-        // Notify parent component to set up enhanced modal for mass update (JMW-0001.04)
-        this.domain.dispatchEvent('OPEN_ENHANCED_MASS_UPDATE_MODAL', {
-            mode: 'update',
-            launchedFromHeader: false,
-            selectedRows: this.selectedRowsDataForMassUpdate
-        });
 
         this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
 		this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].manufactureDate);
@@ -632,14 +579,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                                                      null : (this.increaseRemContainerQty ?
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
 					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
-					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate),
-
-					// Enhanced Modal Fields (Bug TFS-2331817)
-					"newLifeLimitExpDate": dateToFrmtDate(this.newLifeLimitExpDate),
-					"newMechanicalLifeMinutes": this.newMechanicalLifeMinutes,
-					"newHandlingLifeMinutes": this.newHandlingLifeMinutes,
-					"newAccumulatedTime": this.newAccumulatedTime,
-					"newStagingLifeMinutes": this.newStagingLifeMinutes
+					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate)
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -696,7 +636,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 		obj.remainingContainerQty = element.remainingContainerQty;
 		obj.manufactureDate = dateToFrmtDateYyyyMmDd(element.dateOfInvManRecShi);
 		obj.shelfLifeCalcDateType = element.shelfLifeCalcDateType;
-		obj.newLifeLimitExpDate = element.newLifeLimitExpDate;
 	}
 
     getEditorConfig() {
@@ -764,9 +703,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.dateOfInvManRecShiUpdated = true;
 		this.manufactureDateToCalculateShelfExpDate = this.dateOfInvManRecShi;
 
-        // JMW-0001.16: Calculate new shelf life expiration date for modal display
-        this.updateNewShelfLifeExpirationDate();
-
         this.selectedRowsDataForMassUpdate.forEach(row => {
             row.manufactureDate = this.dateOfInvManRecShi;
             row.shelfLifeCalcDateType = this.shelfLifeCalcDateType;
@@ -788,22 +724,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 row.lifeLimitExpDate = null;
             }
         });
-    }
-
-    // JMW-0001.16: Update the 'New Shelf Life Expiration Date' when refresh icon is selected
-    updateNewShelfLifeExpirationDate(): void {
-        if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
-            const firstRecord = this.selectedRowsDataForMassUpdate[0];
-
-            // Use shelf life from the first selected record
-            if (firstRecord.shelfLife != null && firstRecord.shelfLife != undefined && this.dateOfInvManRecShi) {
-                let calculatedDate = new Date(this.dateOfInvManRecShi);
-                calculatedDate.setDate(calculatedDate.getDate() + firstRecord.shelfLife);
-                this.newShelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(calculatedDate);
-            } else {
-                this.newShelfLifeExpirationDate = null;
-            }
-        }
     }
 
     updateDmWhereUsedList(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
@@ -835,74 +755,5 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     triggerContainerQtyIncDec() {
         this.increaseRemContainerQty = !this.increaseRemContainerQty;
         this.decreaseRemContainerQty = !this.decreaseRemContainerQty;
-    }
-
-    // Enhanced Modal Methods (Bug TFS-2331817)
-    onMechanicalLifeMinutesChange() {
-        this.calculateAccumulatedTime();
-    }
-
-    onHandlingLifeMinutesChange() {
-        this.calculateStagingLifeMinutes();
-    }
-
-    calculateAccumulatedTime() {
-        if (this.selectedRowsDataForMassUpdate && this.selectedRowsDataForMassUpdate.length > 0) {
-            const inventoryRecord = this.selectedRowsDataForMassUpdate[0];
-            if (this.newMechanicalLifeMinutes) {
-                this.newAccumulatedTime = this.newMechanicalLifeMinutes - (inventoryRecord.remainingRoomMinutes || 0);
-            }
-        }
-    }
-
-    calculateStagingLifeMinutes() {
-        if (this.newHandlingLifeMinutes) {
-            // Calculate: New Staging Life = Mechanical Life - Handling Life
-            const mechanicalLife = this.newMechanicalLifeMinutes || 0;
-            this.newStagingLifeMinutes = Math.max(0, mechanicalLife - this.newHandlingLifeMinutes);
-        }
-    }
-
-    refreshFormCalculations() {
-        this.tipSharedService.messageDialogBoxService.show(
-            "Do you wish to recalculate new values on the form based updated values provided?",
-            this.enums.MESSAGE_DIALOG_BOX.YESNO
-        ).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.performCalculationRefresh();
-            }
-        });
-    }
-
-    performCalculationRefresh() {
-        if (this.newMechanicalLifeMinutes) {
-            this.calculateAccumulatedTime();
-        }
-        if (this.newHandlingLifeMinutes) {
-            this.calculateStagingLifeMinutes();
-        }
-        this.updateExpirationDatesForMassUpdateModal();
-    }
-
-
-    // JMW-0001.07: Launch revised modal for header requalification
-    openRequalificationModalFromHeader(selectedRecord: any) {
-        this.resetMassUpdateData();
-
-        // Set mode to requalification and lock radio button (JMW-0001.03)
-        this.massUpdateType = "requalification";
-        this.isRequalificationModeReadOnly = true;
-        this.isUpdateModeReadOnly = true;
-        this.launchedFromHeader = true;
-
-        // Create single-item array for current selected record
-        this.selectedRowsDataForMassUpdate = [selectedRecord];
-
-        // Initialize calculation fields
-        this.processSelectedListForRequalification();
-        this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
-
-        // Show the revised modal
-        showModal('#inventoryMassUpdateModal');
     }
 }
