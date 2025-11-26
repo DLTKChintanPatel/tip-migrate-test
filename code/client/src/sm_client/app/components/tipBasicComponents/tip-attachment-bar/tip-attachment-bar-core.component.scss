@@ -1,4 +1,4 @@
-@import '../../../sass/variables.scss';
+@use '../../../sass/variables' as *;
 
 .centerText {
     text-align: center;
