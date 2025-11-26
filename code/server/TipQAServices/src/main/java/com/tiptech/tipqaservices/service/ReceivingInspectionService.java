@@ -9772,11 +9772,11 @@ public class ReceivingInspectionService {
                         riCriteriaResp.getRiCriteriaRecords() != null && !riCriteriaResp.getRiCriteriaRecords().isEmpty()) {
                     Map<String, RICriteriaRecordDTO> critByRev = new HashMap<>();
                     for(RICriteriaRecordDTO siCriteria : siCriteriaResp.getRiCriteriaRecords()) {
-                        critByRev.put(siCriteria.getCritCode()+"%"+siCriteria.getCritRev(), siCriteria);
+                        critByRev.put(siCriteria.getCritCode()+"%"+siCriteria.getCritRev()+"%"+siCriteria.getSerialNum(), siCriteria);
                     }
                     Date currentDBDate = dateUtils.getCurrentUTCDate();
                     for(RICriteriaRecordDTO riCriteria : riCriteriaResp.getRiCriteriaRecords()) {
-                        RICriteriaRecordDTO siCriteria = critByRev.get(riCriteria.getCritCode() + "%" + riCriteria.getCritRev());
+                        RICriteriaRecordDTO siCriteria = critByRev.get(riCriteria.getCritCode() + "%" + riCriteria.getCritRev() +"%" + riCriteria.getSerialNum());
                         if(siCriteria != null) {
                             matchingCriteriaFound = true;
                             if(riCriteria.getSampleSize() != null && siCriteria.getPassQty() != null) {
@@ -9795,7 +9795,6 @@ public class ReceivingInspectionService {
                                 riCriteria.setMeasure(siCriteria.getMeasure());
                             }
                             riCriteria.setOperationStatus("SOURCE");
-                            riCriteria.setSerialNum(siCriteria.getSerialNum());
 
                             RiResult riResult = riResult = riResultDAO.getRiResult(riCriteria.getRiResultPk());
                             copyProperties(riCriteria, riResult);
