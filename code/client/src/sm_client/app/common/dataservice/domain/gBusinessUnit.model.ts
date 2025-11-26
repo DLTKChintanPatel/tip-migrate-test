@@ -172,5 +172,6 @@ export interface GBusinessUnit extends DomainBase {
     allowClockMultipleOp?: string;
     isCommentRevised?: string;
     commentText?: string;
+    createOutboundHostRoutingRecords?: string;
     gBusinessUnitExt?: GBusinessUnitExt;
 }
