@@ -31,6 +31,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
 import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -73,6 +74,15 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
+    @ViewChild('massCommentsEditor') set initMassCommentsEditor(value: DxHtmlEditorComponent) {
+        this.domain.massCommentsEditorComponent = value;
+    }
+    @ViewChild('inventoryMassUpdateAttachement') set initInventoryMassUpdateAttachement(value: TipAttachmentBarComponent) {
+        this.domain.inventoryMassUpdateAttachementComponent = value;
+    }
+    @ViewChild(GridComponent) set initMassListGridComponent(value: GridComponent) {
+        this.domain.inventoryMasterMassListGridComponent = value;
+    }
     
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain, 
         public tipSharedService: TipSharedService) {
@@ -87,7 +97,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
         this.inventoryMasterListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.copyRecordGeneratorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COPY_RECORD_GENERATOR_GRID_CONTAINER;
-
+        
+        this.domain.inventoryMasterMassListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
+        this.domain.inventoryMasterMassListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
+        this.domain.massAttachmentGrp = 0;
         if (!this.vari) {
             this.initLanguage();
         }
@@ -105,7 +118,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.getActiveStatuses();
         this.prepareWarningMessageList();
     }
-
+    
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -118,6 +131,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.getEditorConfigInvMasMemo();
         this.getEditorConfigChangeStatusMemo();
         this.auditTrailComponent.loadComponent();
+        this.domain.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
+            this.domain.inventoryMasterMassListGridContainer,
+            this.domain.inventoryMasterMassListGenericName,
+            this.domain.inventoryMasterMassListGridComponent.getGridInstance());
+        this.loadAttachmentSettings();
     }
 
     prepareWarningMessageList() {
@@ -186,10 +204,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "receiverNumber":               this.selectedInventoryData[inventoryItem].receiverNumber ?? '',
                 "requalificationLimit":         this.selectedInventoryData[inventoryItem].requalificationLimit ? this.selectedInventoryData[inventoryItem].requalificationLimit.toString() : null,
                 "requalificationPerformed":     this.selectedInventoryData[inventoryItem].reqLimitByPerformed ? this.selectedInventoryData[inventoryItem].reqLimitByPerformed.toString() : '0',
-                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
+                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
                 "remainingHandlingLifeMinutes": this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes.toString() : '',
                 "remainingContainerQty":        this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
-                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '',
+                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '', 
                 "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
@@ -488,11 +506,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         showModal('#requalification');
     }
 
-    resetRequalificationData(): void {
+    resetRequalificationData(): void { 
         this.domain.newLifeLimitExpDate = "";
-        this.domain.newShelfLifeWipExpirationDate = undefined;
-        this.domain.newRemainingRoomMinutes = undefined;
-        this.domain.newShelfLifeExpirationDate = undefined;
+        this.domain.newShelfLifeWipExpirationDateReq = undefined;
+        this.domain.newRemainingRoomMinutesReq = undefined;
+        this.domain.newShelfLifeExpirationDateReq = undefined;
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
@@ -549,9 +567,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "authorizingDocument":            this.domain.authorizingDocument,
                     "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM.shelfLifeExpirationDate),
                     "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM.remaininingRoomMinutes,
-                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDate),
-                    "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDate,
-                    "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutes,
+                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDateReq),
+                    "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDateReq,
+                    "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutesReq,
                     "newLifeLimitExpDate":            dateToFrmtDate(this.domain.newLifeLimitExpDate),
                     "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM.lifeLimitExpDate),
                     "commentsMtsn":                   0,
@@ -559,7 +577,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "businessUnit":                   this.userData.businessUnit,
                     "attachmentGrp":                  this.domain.requalificationAttachmentGrp
                 },
-                "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate),
+                "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateReq),
                 "commentText":                   this.requalificationCommentText,
                 "commentUpdated":                true,
                 "businessUnit":                  this.userData.businessUnit,
@@ -587,9 +605,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                                     hideModal('#requalification');
                                     const newRequalificationPerformed = this.domain.currentSelectedIM.requalificationPerformed + 1;
                                     this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
-                                    this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDate);
-                                    this.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', this.domain.newShelfLifeWipExpirationDate);
-                                    this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.domain.newRemainingRoomMinutes);
+                                    this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDateReq);
+                                    this.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', this.domain.newShelfLifeWipExpirationDateReq);
+                                    this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.domain.newRemainingRoomMinutesReq);
                                     this.updateCurrentImAfterRequalification('lifeLimitExpDate', this.domain.newLifeLimitExpDate);
                                     this.updateCurrentImAfterRequalification('dateRevised', new Date());
                                     this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM.revision + 1);
@@ -919,7 +937,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 hideModal('#copyRecordModal');
                 this.domain.copyRecordWIP = true;
                 this.createIm();
-
+            
             } else {
                 hideModal('#copyRecordModal');
                 this.tipSharedService.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
