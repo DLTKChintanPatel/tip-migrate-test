@@ -886,7 +886,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (this.domain.isInitiationStarted) {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 promise = this.selectSI().then(() => {
-                    this.processAfterSelectingSI();
+                    return this.processAfterSelectingSI();
                 });
             }
         
