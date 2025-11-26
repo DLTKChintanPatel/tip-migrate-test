@@ -26,6 +26,7 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String routingRevision;
     private String alternate;
     private String hostOrganization;
+    private String hostManaged;
     private String orgRouteCode;
     private String ncNumber;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -156,6 +157,14 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
     }
 
     public String getOrgRouteCode() {

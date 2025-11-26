@@ -475,7 +475,7 @@ public class AccessService {
         if (request.getSecurityGroup() == null ) {
             securityGroupList = userInfo.getSecurityGroups();
         } else {
-            securityGroupList.add((String) request.getSecurityGroup());
+            securityGroupList.add(request.getSecurityGroup());
         }
         MdPwadmin mdPwadmin = securityDAO.getPwadmin(securityGroupList, request.getBusinessUnit(), MdPwadmin.class);
         // set default if not found
@@ -483,13 +483,7 @@ public class AccessService {
             mdPwadmin = new MdPwadmin();
             mdPwadmin.setBusinessUnit(request.getBusinessUnit());
             mdPwadmin.setSecurityGroup(request.getSecurityGroup());
-//            mdPwadmin.setAlwEditMfgPlan("F");
-//            mdPwadmin.setAlwPriorRlsPlan("F");
-//            mdPwadmin.setAlwRmvHold("F");
-//            mdPwadmin.setAlwAssocMfgPlan("F");
-            mdPwadmin.setAlwAddRequirement("F");
-            mdPwadmin.setAllowApprovalOverride("F");
-            mdPwadmin.setAlwEditWorkOrder("F");
+            mdPwadmin.setAlwManageHostRouting("F");
             mdPwadmin.setMdPwadminPk(0);
         }
         response.setMdPwadmin(mdPwadmin);

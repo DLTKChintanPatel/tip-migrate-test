@@ -393,7 +393,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
 
             if (currentPartRevision !== currentRoutingRevision) {
-                let preventMessage = this.getVariMessage('PREVENT_UM_0003')
+                let preventMessage = this.getVariMessage('PART_REV_MISMATCH_WITH_ROUTING_REV_PREVENT')
                     .replace('%1%', currentPartRevision)
                     .replace('%2%', currentRoutingRevision);
 
