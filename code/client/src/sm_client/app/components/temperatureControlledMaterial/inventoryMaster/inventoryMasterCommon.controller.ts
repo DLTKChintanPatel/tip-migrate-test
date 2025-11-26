@@ -6,13 +6,18 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
 
@@ -208,5 +213,373 @@ export class InventoryMasterCommonController extends BaseComponentController {
                 "displayKey": 'S'
             }
         ];
+    }
+
+    //Moved from List for mass update
+    massUpdateOpen() {
+        this.resetMassUpdateData();
+        let dataGrid = this.domain.inventoryMasterListGridComponent.getGridInstance();
+        let rows = dataGrid.getSelectedRowsData();
+        this.domain.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
+
+        this.domain.shelfLifeCalcDateType = this.domain.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
+        this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].manufactureDate);
+
+        if (this.validateAllStatusTypeEqual(this.domain.selectedRowsDataForMassUpdate)) {
+            let outStatus = this.domain.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
+            if (outStatus.length > 0) {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.outStatusListForChangeStatus;
+            } else {
+                this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
+            }
+            if (this.domain.selectedRowsDataForMassUpdate && this.domain.selectedRowsDataForMassUpdate.length > 0) {
+                this.processSelectedListForRequalification();
+                this.domain.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
+                showModal("#inventoryMassUpdateModal");
+            } else {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    validateAllStatusTypeEqual(selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[]) {
+        for (let element = 0; element < selectedRowsDataForMassUpdate.length; element++) {
+            if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    processSelectedListForRequalification() {
+        this.domain.selectedRowsDataForMassUpdate.forEach((element) => {
+            element.reqLimitByPerformed = this.calculateLimitByPerformedRequalification(element);
+            element.disableRow = this.disableRowForMassUpdate(element);
+            this.domain.showWarningMsgForRequalification = (this.domain.showWarningMsgForRequalification || element.disableRow);
+        });
+        this.domain.enabledSelectedRowsForMassReqalification = this.domain.selectedRowsDataForMassUpdate.filter(row => !row.disableRow );
+    }
+
+    calculateLimitByPerformedRequalification(element: TCMInventoryRecordDTOExtenedType): string {
+        let limitByPerform = '';
+        if (!isNullOrEmptyZeroAsNotNull(element.requalificationLimit)) {
+            limitByPerform = limitByPerform + element.requalificationLimit;
+        }
+        limitByPerform = limitByPerform + '/';
+        if (!isNullOrEmptyZeroAsNotNull(element.requalificationPerformed)) {
+            limitByPerform = limitByPerform + element.requalificationPerformed;
+        }
+        if (limitByPerform == '/' ) {
+            limitByPerform = '';
+        }
+        return limitByPerform;
+    }
+
+    disableRowForMassUpdate(element: TCMInventoryRecordDTOExtenedType): boolean {
+        if (isNullOrEmpty(element.requalificationLimit) || isNullOrEmpty(element.requalificationPerformed)) {
+            return false;
+        }
+        return element.requalificationLimit <= element.requalificationPerformed;
+    }
+
+    getInventoryMasterMassUpdateListGridConfig(self) {
+        //Load default config from Grid Component
+        let inventoryMasterMassUpdateListGridConfig = GridComponent.getGridDefaultConfig(this.domain.inventoryMasterMassListGridContainer);
+        inventoryMasterMassUpdateListGridConfig.columns = this.inventoryMasterService.getInventoryMasterMassGridColumns(self.vari[0]);
+        inventoryMasterMassUpdateListGridConfig.wordWrapEnabled = true;
+        inventoryMasterMassUpdateListGridConfig.height = 400;
+        inventoryMasterMassUpdateListGridConfig.scrolling = {
+            "mode": 'infinite',
+            "showScrollbar": 'always',
+            "useNative": false,
+            "scrollByContent": true,
+            "scrollByThumb": true
+
+        };
+        inventoryMasterMassUpdateListGridConfig.columnAutoWidth = true;
+        inventoryMasterMassUpdateListGridConfig.onRowPrepared = ( e ) => {
+            if ( e.rowType == 'data' && e.data.disableRow) {
+                $(e.rowElement).css('background', '#ababab');
+            }
+        };
+
+        inventoryMasterMassUpdateListGridConfig.stateStoring = this.domain.inventoryMasterMassListGridHelper.initGridStateStoring();
+        inventoryMasterMassUpdateListGridConfig.toolbar = this.domain.inventoryMasterMassListGridHelper.getToolBarConfig(inventoryMasterMassUpdateListGridConfig.columns);
+        return inventoryMasterMassUpdateListGridConfig;
+    }
+
+    loadAttachmentSettings() {
+        this.domain.attachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TCM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.domain.attachmentSettings );
+        this.domain.allAttachmentBarSettingsComponent = [this.domain.inventoryMassUpdateAttachementComponent];
+    }
+
+    getEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.domain.massCommentsEditorComponent, editorConfig);
+    }
+
+    triggerRoomMinIncDec() {
+        this.domain.increaseRemRoomMins = !this.domain.increaseRemRoomMins;
+        this.domain.decreaseRemRoomMins = !this.domain.decreaseRemRoomMins;
+    }
+
+    triggerHandlingLifeMinIncDec() {
+        this.domain.increaseRemHandlingLifeMins =!this.domain.increaseRemHandlingLifeMins;
+        this.domain.decreaseRemHandlingLifeMins =!this.domain.decreaseRemHandlingLifeMins;
+    }
+
+    resetMassUpdateData() {
+        this.domain.selectedRowsDataForMassUpdate = [];
+        this.domain.massAttachmentGrp = 0;
+        this.domain.newInvnStatus = "";
+        this.domain.massCommentsText = "";
+        this.domain.attachmentSettings.attachmentGrp = 0;
+        this.allowRequalification();
+        this.domain.statusUpdateOnly = this.domain.pwAdmin.limitChangeInventoryStatusOnly == "T";
+        this.domain.massUpdateType = "update";
+        this.domain.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
+        this.domain.newShelfLifeExpirationDateMass = null;
+        this.domain.newStorageLifeExpirationDate = null;
+        this.domain.newShelfLifeWipExpirationDateMass = null;
+        this.domain.allowShelfLifeWipExpEdit = this.domain.allowShelfLifeExpEdit;
+        this.domain.newRemainingRoomMinutesMass = null;
+        this.domain.newRemainingHandlingLifeMinutes = null;
+        this.domain.remainingRoomMinutesUpdate = null;
+        this.domain.remainingHandlingLifeMinutesUpdate = null;
+        this.domain.allowEditRemainingRoomMinutes = this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
+        this.domain.showWarningMsgForRequalification = false;
+        this.domain.increaseRemRoomMins = false;
+        this.domain.decreaseRemRoomMins = true;
+        this.domain.increaseRemHandlingLifeMins = false;
+        this.domain.decreaseRemHandlingLifeMins = true;
+        this.domain.preReleaseNumberUpdate = null;
+        this.domain.clearPreReleaseNumber = "F";
+        this.domain.shelfLifeCalcDateTypeOptions = this.getShelfLifeCalcDateTypeOptions();
+        this.domain.shelfLifeCalcDateType = 'I';
+        this.domain.dateOfInvManRecShi = null;
+        this.domain.dateOfInvManRecShiUpdated = false;
+        this.domain.newRemainingContainerQty = null;
+        this.domain.remainingContainerQtyUpdate = null;
+        this.domain.increaseRemContainerQty = false;
+        this.domain.decreaseRemContainerQty = true;
+        this.domain.massReasonForAdjustmentOfContainerQty = null;
+    }
+
+    handleMassUpdateShelfLifeCalcDateTypeChange() {
+		if(this.domain.shelfLifeCalcDateType == 'I') {
+			this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].dateOfInventory);
+		} else if(this.domain.shelfLifeCalcDateType == 'R') {
+			this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].dateOfReceiver);
+		} else {
+			this.domain.dateOfInvManRecShi = null;
+		}
+	}
+
+    attachmentSaveEvent(massAttachmentGrp: number) {
+        this.domain.massAttachmentGrp = massAttachmentGrp;
+    }
+
+    massUpdateClickOk() {
+        if (this.isReasonForAdjustmentRequired() && isNullOrEmptyString(this.domain.massReasonForAdjustmentOfContainerQty)) {
+            let warningMessage: string = this.getVariMessage("PLEASE_ENTER_REASON_FOR_ADJUSTMENT");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.domain.massCommentsEditorComponent.instance.focus();
+            });
+            return;
+        }
+        let warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params: TCMInventoryMassUpdateRequestDTO = {
+                    "newInvnStatus":                 this.domain.newInvnStatus,
+                    "massComments":                  this.domain.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.domain.massCommentsText) : "",
+                    "inverntoryPkList":              this.domain.massUpdateType == "update" ? this.domain.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk)
+                                                        : this.domain.enabledSelectedRowsForMassReqalification.map(row=> row.tcmInventoryPk),
+                    "businessUnit":                  this.userData.businessUnit,
+                    "attachmentGroup":               this.domain.massAttachmentGrp,
+                    "newShelfLifeExpirationDate":    dateToFrmtDate(this.domain.newShelfLifeExpirationDateMass),
+                    "newStorageLifeExpirationDate":  dateToFrmtDate(this.domain.newStorageLifeExpirationDate),
+                    "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateMass),
+                    "newRemainingRoomMinutes":       this.domain.newRemainingRoomMinutesMass,
+                    "newRemainingHandlingLifeMinutes": this.domain.newRemainingHandlingLifeMinutes,
+                    "remainingRoomMinutesUpdate":    this.domain.remainingRoomMinutesUpdate ?
+                                                        (this.domain.increaseRemRoomMins ? this.domain.remainingRoomMinutesUpdate : (-1 * this.domain.remainingRoomMinutesUpdate))
+                                                        : this.domain.remainingRoomMinutesUpdate,
+                    "remainingHandlingLifeMinutesUpdate":    this.domain.remainingHandlingLifeMinutesUpdate ?
+                        (this.domain.increaseRemHandlingLifeMins ? this.domain.remainingHandlingLifeMinutesUpdate : (-1 * this.domain.remainingHandlingLifeMinutesUpdate))
+                        : this.domain.remainingHandlingLifeMinutesUpdate,
+                    "massUpdateType":                this.domain.massUpdateType,
+                    "commentUpdated":                true,
+                    "preReleaseNumber":              this.domain.preReleaseNumberUpdate,
+                    "clearPreReleaseNumber":         this.domain.clearPreReleaseNumber,
+                    "shelfLifeCalcDateType":         this.domain.shelfLifeCalcDateType,
+                    "manufactureDate":               dateToFrmtDate(this.domain.dateOfInvManRecShi),
+                    "newRemainingContainerQty":      this.domain.newRemainingContainerQty,
+                    "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.domain.remainingContainerQtyUpdate) ?
+                                                        null : (this.domain.increaseRemContainerQty ? 
+                                                        Number(this.domain.remainingContainerQtyUpdate) : (-1 * Number(this.domain.remainingContainerQtyUpdate))),
+                    "massReasonForAdjustmentOfContainerQty": this.domain.massReasonForAdjustmentOfContainerQty,
+                    "manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.domain.manufactureDateToCalculateShelfExpDate)
+                };
+                this.inventoryMasterService.massUpdateInventoryList(params).subscribe(data =>{
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.updateDmWhereUsedListMass(data.updatedInfo);
+                        this.updateGridData(data.updatedInfo);
+                        hideModal("#inventoryMassUpdateModal");
+                        this.resetMassUpdateData();
+                        this.tipSharedService
+                            .messageDialogBoxService
+                            .show(this.getVariMessage(this.domain.massUpdateType == "update" ? 
+                                "MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY" : "MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY"), 
+                                this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            }
+        });
+    }
+
+    onKeyPress(e: KeyboardEvent) {
+        return parseInt(e.key) >= 0 && parseInt(e.key) <= 9;
+    }
+
+    confirmShelfLifeExpirationRecalculation(): void {
+        this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.updateExpirationDatesForMassUpdateModal();
+            }
+        });
+    }
+
+    isReasonForAdjustmentRequired(): boolean {
+		return !isNullOrEmptyZeroAsNotNull(this.domain.newRemainingContainerQty) || !isNullOrEmptyZeroAsNotNull(this.domain.remainingContainerQtyUpdate);
+	}
+
+    triggerContainerQtyIncDec() {
+        this.domain.increaseRemContainerQty = !this.domain.increaseRemContainerQty;
+        this.domain.decreaseRemContainerQty = !this.domain.decreaseRemContainerQty;
+    }
+
+    allowRequalification() {
+        this.domain.requalificationEnabled = this.domain.pwAdmin.limitChangeInventoryStatusOnly != "T" &&
+                    this.domain.pwAdmin.allowInventoryRequalification == "T";
+    }
+
+    prepareWarningMessageForMassUpdateOrReq() {
+        let warningMessage = this.domain.massUpdateType == "update" ? "MASS_UPDATE_SAVE_WARNING" : "MASS_REQUALIFICATION_SAVE_WARNING";
+        let replaceString = (this.domain.massUpdateType == "update" ? this.domain.selectedRowsDataForMassUpdate.length
+            : this.domain.enabledSelectedRowsForMassReqalification.length) as unknown as string;
+        warningMessage = this.getVariMessage(warningMessage);
+        warningMessage = warningMessage.replace("%1%", replaceString);
+        return warningMessage;
+    }
+
+    updateExpirationDatesForMassUpdateModal(): void {
+        this.domain.newShelfLifeWipExpirationDateMass = null;
+        this.domain.dateOfInvManRecShiUpdated = true;
+		this.domain.manufactureDateToCalculateShelfExpDate = this.domain.dateOfInvManRecShi;
+
+        this.domain.selectedRowsDataForMassUpdate.forEach(row => {
+            row.manufactureDate = this.domain.dateOfInvManRecShi;
+            row.shelfLifeCalcDateType = this.domain.shelfLifeCalcDateType;
+
+            if (row.shelfLife != null && row.shelfLife != undefined) {
+                    let d = new Date(this.domain.dateOfInvManRecShi);
+                    d.setDate((d.getDate() + row.shelfLife));
+                    row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+                
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+
+            if (row.lifeLimitDays != null && row.lifeLimitDays != undefined) {
+                    let d = new Date(dateToFrmtDate(this.domain.dateOfInvManRecShi));
+                    d.setDate((d.getDate() + row.lifeLimitDays));
+                    row.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(d);
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+        });
+    }
+
+    updateDmWhereUsedListMass(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
+        if (lodash.size(updatedInfo)) {
+            this.domain.inventoryMassUpdateAttachementComponent.settings.prevAttachGrp = this.domain.inventoryMassUpdateAttachementComponent.settings.attachmentGrp;
+            this.domain.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            for (let savedRow of updatedInfo) {
+                let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
+                if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
+                    this.domain.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                        attachmentGrp: savedRow.attachmentGrp ?? 0,
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
+                        moduleType:    this.domain.inventoryMassUpdateAttachementComponent.settings.moduleType,
+                        businessUnit:  this.domain.inventoryMassUpdateAttachementComponent.settings.businessUnit,
+                        seqSuppNum:    prevRow.inventoryItemNumber,
+                        partAssetNum:  prevRow.partNumber,
+                        attachBarName: "Requal/Mass Update Comments"
+                    });
+                }
+            }
+            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.inventoryMassUpdateAttachementComponent]);
+        }
+    }
+
+    updateGridData(updatedInfo: TcmInventoryMassUpdateRespObj[]) {
+        if (this.domain.currentInventoryMasterListGridResults && updatedInfo) {
+            updatedInfo.forEach((element) => {
+                let index = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
+                if (index != -1) {
+                    this.assignUpdatedGridData(this.domain.currentInventoryMasterListGridResults[index], element)
+                }
+
+                index = this.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
+                if (index != -1) {
+                    this.assignUpdatedGridData(this.domain.inventoryMasterListGridData[index], element);
+                    if (this.domain.currentSelectedIM.tcmInventoryPk ==  this.domain.inventoryMasterListGridData[index].tcmInventoryPk) {
+                        this.domain.currentSelectedIM = this.domain.inventoryMasterListGridData[index];
+                    }
+                }
+            });
+        }
+    }
+
+    assignUpdatedGridData(obj: TCMInventoryRecordDTOExtenedType, element: TcmInventoryMassUpdateRespObj) {
+        obj.inventoryStatus = element.inventoryStatus;
+        obj.commentMtsn = element.commentMtsn;
+        obj.attachmentGrp = element.attachmentGrp;
+        obj.dateRevised = element.dateRevised;
+        obj.revisedBy = element.revisedBy;
+        obj.revision = element.revision;
+        obj.shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+        obj.storageLifeExpirationDate = element.storageLifeExpirationDate;
+        obj.shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+        obj.remainingRoomMinutes = element.remainingRoomMinutes;
+        obj.remainingHandlingLifeMinutes = element.remainingHandlingLifeMinutes;
+        obj.requalificationPerformed = element.requalificationPerformed;
+        obj.preReleaseNumber = element.preReleaseNumber;
+        obj.remainingContainerQty = element.remainingContainerQty;
+        obj.manufactureDate = dateToFrmtDateYyyyMmDd(element.dateOfInvManRecShi);
+        obj.shelfLifeCalcDateType = element.shelfLifeCalcDateType;
     }
 }
