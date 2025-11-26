@@ -27,7 +27,7 @@ public class DelaSQLiteDataSource implements DataSource {
         SQLiteConfig config = new SQLiteConfig();
         config.enableLoadExtension(true);
         config.setJournalMode(SQLiteConfig.JournalMode.WAL);
-        config.setBusyTimeout(10000);
+        config.setBusyTimeout(30000);  // Increased to 30 seconds to match Python script
 
         this.delegate = new SQLiteDataSource(config);
 
@@ -35,7 +35,7 @@ public class DelaSQLiteDataSource implements DataSource {
         System.out.println("DelaSQLiteDataSource initialized");
         System.out.println("Extension loading: ENABLED");
         System.out.println("Journal mode: WAL");
-        System.out.println("Busy timeout: 10000ms");
+        System.out.println("Busy timeout: 30000ms");
         System.out.println("========================================");
     }
 
@@ -50,7 +50,6 @@ public class DelaSQLiteDataSource implements DataSource {
     @Override
     public Connection getConnection() throws SQLException {
         Connection conn = delegate.getConnection();
-        System.out.println("New connection obtained with extension loading enabled");
         return conn;
     }
 

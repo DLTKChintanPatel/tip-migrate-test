@@ -32,6 +32,8 @@ export class Assistant extends HTMLElement {
   root;
 
   #currenttask;
+  #hasLoadedHistory = false;
+  #hasMessages = false;
 
   constructor() {
     super();
@@ -261,8 +263,6 @@ export class Assistant extends HTMLElement {
 
     this.sessionStart = Date.now();
 
-    this.conversation.startMessage(this.sessionStart, {}, "ai");
-
     let tokens;
 
     try {
@@ -271,7 +271,16 @@ export class Assistant extends HTMLElement {
           Authorization: `Bearer ${this.getToken()}`,
         };
       });
-      this.#contextId = crypto.randomUUID();
+
+      // TIP Integration: Load most recent conversation or create new one
+      await this.#loadMostRecentConversation();
+
+      // TIP Integration: Only start AI message bubble if we haven't loaded history
+      // If history was loaded, messages are already displayed
+      if (!this.#hasMessages) {
+        this.conversation.startMessage(this.sessionStart, {}, "ai");
+      }
+
     } catch (err) {
       return this.onerror(err);
     }
@@ -309,6 +318,202 @@ export class Assistant extends HTMLElement {
 
     this.conversation.clear();
     this.#active = false;
+
+    // TIP Integration: Reset history flags when closing
+    // This ensures welcome message can show again on next open if appropriate
+    this.#hasLoadedHistory = false;
+    this.#hasMessages = false;
+  }
+
+  /**
+   * TIP Integration: Load recent conversations and build conversation history
+   * Loads messages from the last 5 conversations to provide rich context
+   */
+  async #loadMostRecentConversation() {
+    try {
+      console.log('[Dela] Loading conversation history...');
+
+      // Fetch user's conversations
+      const conversations = await this.#client.getConversations();
+
+      if (conversations && conversations.length > 0) {
+        // Sort by lastMessageAt descending (most recent first)
+        conversations.sort((a, b) =>
+          new Date(b.lastMessageAt) - new Date(a.lastMessageAt)
+        );
+
+        const mostRecent = conversations[0];
+        console.log(`[Dela] Found most recent conversation: ${mostRecent.conversationId}`);
+
+        // Use the most recent conversation ID for new messages
+        this.#contextId = mostRecent.conversationId;
+
+        // Load messages from last 5 conversations (or fewer if less exist)
+        const conversationsToLoad = conversations.slice(0, 5);
+        console.log(`[Dela] Loading messages from ${conversationsToLoad.length} recent conversation(s)`);
+
+        await this.#loadConversationHistoryFromMultiple(conversationsToLoad);
+
+      } else {
+        console.log('[Dela] No existing conversations, creating new one');
+        // No conversations exist, create new one
+        this.#contextId = crypto.randomUUID();
+        this.#hasLoadedHistory = false;
+        this.#hasMessages = false;
+      }
+
+    } catch (error) {
+      console.error('[Dela] Failed to load conversations:', error);
+      // Fallback: create new conversation
+      this.#contextId = crypto.randomUUID();
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;
+    }
+  }
+
+  /**
+   * TIP Integration: Load messages from multiple conversations and merge them chronologically
+   * @param {Array} conversations - Array of conversation objects to load messages from
+   */
+  async #loadConversationHistoryFromMultiple(conversations) {
+    try {
+      console.log(`[Dela] Fetching messages from ${conversations.length} conversation(s)...`);
+
+      // Fetch messages from all conversations in parallel
+      const messagePromises = conversations.map(conv =>
+        this.#client.getConversationMessages(conv.conversationId)
+          .then(messages => ({
+            conversationId: conv.conversationId,
+            messages: messages || []
+          }))
+          .catch(error => {
+            console.error(`[Dela] Failed to load messages from conversation ${conv.conversationId}:`, error);
+            return { conversationId: conv.conversationId, messages: [] };
+          })
+      );
+
+      const results = await Promise.all(messagePromises);
+
+      // Merge all messages and add conversation metadata
+      let allMessages = [];
+      for (const result of results) {
+        const messagesWithMeta = result.messages.map(msg => ({
+          ...msg,
+          conversationId: result.conversationId,
+          // Parse createdAt to Date for sorting
+          createdAtDate: new Date(msg.createdAt)
+        }));
+        allMessages = allMessages.concat(messagesWithMeta);
+      }
+
+      // Sort all messages by creation time (chronological order - oldest first)
+      allMessages.sort((a, b) => a.createdAtDate - b.createdAtDate);
+
+      console.log(`[Dela] Total messages loaded: ${allMessages.length}`);
+      console.log(`[Dela] Message timeline:`, allMessages.map(m => ({
+        role: m.role,
+        time: m.createdAt,
+        preview: m.content.substring(0, 30) + '...'
+      })));
+
+      // Render messages in chronological order
+      if (allMessages.length > 0) {
+        for (let i = 0; i < allMessages.length; i++) {
+          const msg = allMessages[i];
+          const timestamp = Date.now() + i; // Unique timestamp for each message
+
+          console.log(`[Dela] Rendering message ${i+1}/${allMessages.length}:`, {
+            role: msg.role,
+            content: msg.content.substring(0, 50) + '...',
+            createdAt: msg.createdAt,
+            conversationId: msg.conversationId
+          });
+
+          if (msg.role === 'user') {
+            this.conversation.startMessage(timestamp, {}, "you");
+            this.conversation.appendMessage(timestamp, msg.content);
+            this.conversation.finishMessage(timestamp);
+          } else if (msg.role === 'assistant') {
+            this.conversation.startMessage(timestamp, {}, "ai");
+            this.conversation.appendMessage(timestamp, msg.content);
+            this.conversation.finishMessage(timestamp);
+          }
+        }
+
+        this.#hasLoadedHistory = true;
+        this.#hasMessages = true;
+        console.log(`[Dela] Successfully loaded and rendered ${allMessages.length} messages from ${conversations.length} conversation(s)`);
+      } else {
+        console.log('[Dela] No messages found in conversations');
+        this.#hasLoadedHistory = false;
+        this.#hasMessages = false;
+      }
+
+    } catch (error) {
+      console.error('[Dela] Failed to load conversation history:', error);
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;
+    }
+  }
+
+  /**
+   * TIP Integration: Load conversation history and display messages (single conversation)
+   * This method is kept for backward compatibility
+   */
+  async #loadConversationHistory(conversationId) {
+    try {
+      console.log(`[Dela] Loading messages for conversation: ${conversationId}`);
+
+      // Fetch messages
+      const messages = await this.#client.getConversationMessages(conversationId);
+
+      // TIP: Enhanced logging for Issue #2 diagnosis
+      console.log(`[Dela] Raw messages received:`, messages);
+      console.log(`[Dela] Message count: ${messages ? messages.length : 0}`);
+
+      if (messages && messages.length > 0) {
+        console.log(`[Dela] Loaded ${messages.length} messages`);
+
+        // Display each message in chronological order
+        for (let i = 0; i < messages.length; i++) {
+          const msg = messages[i];
+          const timestamp = Date.now() + i; // Unique timestamp for each message
+
+          console.log(`[Dela] Rendering message ${i+1}/${messages.length}:`, {
+            role: msg.role,
+            content: msg.content.substring(0, 50) + '...',
+            createdAt: msg.createdAt
+          });
+
+          if (msg.role === 'user') {
+            // User message
+            this.conversation.startMessage(timestamp, {}, "you");
+            this.conversation.appendMessage(timestamp, msg.content);
+            this.conversation.finishMessage(timestamp);
+
+          } else if (msg.role === 'assistant') {
+            // Assistant message
+            this.conversation.startMessage(timestamp, {}, "ai");
+            this.conversation.appendMessage(timestamp, msg.content);
+            this.conversation.finishMessage(timestamp);
+          }
+        }
+
+        this.#hasLoadedHistory = true;
+        this.#hasMessages = true;  // Mark that we have messages
+        console.log(`[Dela] Conversation history loaded successfully - ${messages.length} messages rendered`);
+
+      } else {
+        console.log('[Dela] No messages in conversation');
+        this.#hasLoadedHistory = false;
+        this.#hasMessages = false;  // No messages to show
+      }
+
+    } catch (error) {
+      console.error('[Dela] Failed to load conversation history:', error);
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;  // Error means no messages
+    }
   }
 
   showConversation() {
@@ -393,6 +598,13 @@ export class Assistant extends HTMLElement {
   }
 
   onopen(event) {
+    // TIP Integration: Only skip welcome message if we've loaded conversation history AND have messages
+    // If conversation exists but is empty, still show welcome message
+    if (this.#hasLoadedHistory && this.#hasMessages) {
+      this.prompt.enable();
+      return;
+    }
+
     const message =
       "Hi! I'm Dela! I can help you with any questions related to DM Document content, just ask."
         .split(" ")

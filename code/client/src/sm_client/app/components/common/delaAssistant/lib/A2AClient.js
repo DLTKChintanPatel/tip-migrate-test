@@ -497,5 +497,112 @@ var A2AClient = class {
   isErrorResponse(response) {
     return "error" in response;
   }
+  /**
+   * TIP Integration: Get list of conversations for the current user
+   * @returns A Promise resolving to an array of conversation objects
+   */
+  async getConversations() {
+    const endpoint = await this._getServiceEndpoint();
+    const conversationsUrl = endpoint.replace(/\/sm\/dela$/, '/sm/dela/conversations');
+
+    const headers = {
+      Accept: "application/json",
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        }
+      }
+    }
+
+    const response = await fetch(conversationsUrl, {
+      method: "GET",
+      headers: headers,
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch conversations: ${response.status} ${response.statusText}`);
+    }
+
+    return await response.json();
+  }
+  /**
+   * TIP Integration: Get all messages for a specific conversation
+   * @param conversationId The conversation ID
+   * @returns A Promise resolving to an array of message objects
+   */
+  async getConversationMessages(conversationId) {
+    const endpoint = await this._getServiceEndpoint();
+    const messagesUrl = endpoint.replace(/\/sm\/dela$/, `/sm/dela/conversations/${conversationId}/messages`);
+
+    const headers = {
+      Accept: "application/json",
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        }
+      }
+    }
+
+    const response = await fetch(messagesUrl, {
+      method: "GET",
+      headers: headers,
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch conversation messages: ${response.status} ${response.statusText}`);
+    }
+
+    return await response.json();
+  }
+  /**
+   * TIP Integration: Delete a conversation
+   * @param conversationId The conversation ID to delete
+   * @returns A Promise resolving to the delete response
+   */
+  async deleteConversation(conversationId) {
+    const endpoint = await this._getServiceEndpoint();
+    const deleteUrl = endpoint.replace(/\/sm\/dela$/, `/sm/dela/conversations/${conversationId}`);
+
+    const headers = {
+      Accept: "application/json",
+    };
+
+    // Add Authorization header if authStrategy provides a token
+    if (this.authStrategy) {
+      const authHeaders = await this.authStrategy(this);
+      if (authHeaders && Object.keys(authHeaders).length > 0) {
+        const authValue = authHeaders.Authorization;
+        if (authValue && authValue !== 'Bearer null' && authValue !== 'Bearer undefined') {
+          Object.assign(headers, authHeaders);
+        }
+      }
+    }
+
+    const response = await fetch(deleteUrl, {
+      method: "DELETE",
+      headers: headers,
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to delete conversation: ${response.status} ${response.statusText}`);
+    }
+
+    return await response.json();
+  }
 };
 export { A2AClient };

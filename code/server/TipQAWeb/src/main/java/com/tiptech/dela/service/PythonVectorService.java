@@ -240,10 +240,21 @@ public class PythonVectorService {
      */
     public List<Map<String, Object>> searchVectors(List<Double> queryEmbedding, int limit, double similarityThreshold) {
         try {
+            // Validate input
+            if (queryEmbedding == null) {
+                logger.error("Query embedding is null");
+                return new ArrayList<>();
+            }
+            if (queryEmbedding.size() != 3072) {
+                logger.error("Query embedding has wrong dimensions: expected 3072, got " + queryEmbedding.size());
+                return new ArrayList<>();
+            }
+
             // Convert query embedding to JSON string
             String queryJson = objectMapper.writeValueAsString(queryEmbedding);
 
             logger.info("Searching vectors via Python (limit=" + limit + ", threshold=" + similarityThreshold + ")");
+            logger.debug("Query embedding JSON length: " + queryJson.length() + " chars, first 100 chars: " + queryJson.substring(0, Math.min(100, queryJson.length())));
 
             // Use STDIN to pass large query data (avoids Windows command-line length limit)
             ProcessBuilder pb = new ProcessBuilder(
@@ -382,11 +393,13 @@ public class PythonVectorService {
      * Execute Python command with data passed via STDIN (avoids Windows command-line length limit)
      */
     private JsonNode executePythonCommandWithStdin(ProcessBuilder pb, String stdinData) throws Exception {
-        pb.redirectErrorStream(true);
+        // DON'T redirect error stream - we want to capture stderr separately
+        pb.redirectErrorStream(false);
 
         // Log full command for easier debugging
         try {
-            logger.debug("Executing Python command with STDIN: " + String.join(" ", pb.command()));
+            logger.info("Executing Python command with STDIN: " + String.join(" ", pb.command()));
+            logger.debug("STDIN data length: " + stdinData.length() + " bytes");
         } catch (Exception ignored) {
         }
 
@@ -408,25 +421,51 @@ public class PythonVectorService {
 
         Process process = pb.start();
 
-        // Write data to STDIN
-        try {
-            process.getOutputStream().write(stdinData.getBytes("UTF-8"));
-            process.getOutputStream().flush();
-            process.getOutputStream().close();
-        } catch (Exception e) {
-            logger.error("Failed to write to Python process STDIN", e);
-            process.destroyForcibly();
-            throw new RuntimeException("Failed to write to Python process STDIN: " + e.getMessage());
-        }
+        // Start threads to capture stdout and stderr in parallel
+        StringBuilder stdoutBuilder = new StringBuilder();
+        StringBuilder stderrBuilder = new StringBuilder();
 
-        // Read output
-        StringBuilder output = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                output.append(line).append(System.lineSeparator());
+        Thread stdoutThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    stdoutBuilder.append(line).append(System.lineSeparator());
+                }
+            } catch (IOException e) {
+                logger.error("Error reading stdout", e);
             }
-        }
+        });
+
+        Thread stderrThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getErrorStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    stderrBuilder.append(line).append(System.lineSeparator());
+                }
+            } catch (IOException e) {
+                logger.error("Error reading stderr", e);
+            }
+        });
+
+        stdoutThread.start();
+        stderrThread.start();
+
+        // Write data to STDIN in a separate thread to avoid deadlock
+        Thread stdinThread = new Thread(() -> {
+            try {
+                process.getOutputStream().write(stdinData.getBytes("UTF-8"));
+                process.getOutputStream().flush();
+                process.getOutputStream().close();
+                logger.debug("Successfully wrote {} bytes to Python STDIN", stdinData.length());
+            } catch (Exception e) {
+                logger.error("Failed to write to Python process STDIN", e);
+            }
+        });
+
+        stdinThread.start();
+
+        // Wait for stdin thread to complete (should be fast)
+        stdinThread.join(5000);
 
         // Wait for process to complete (30 second timeout)
         if (!process.waitFor(30, TimeUnit.SECONDS)) {
@@ -434,17 +473,34 @@ public class PythonVectorService {
             throw new RuntimeException("Python process timed out");
         }
 
+        // Wait for output threads to complete
+        stdoutThread.join(1000);
+        stderrThread.join(1000);
+
         int exitCode = process.exitValue();
-        String jsonOutput = output.toString().trim();
+        String stdout = stdoutBuilder.toString().trim();
+        String stderr = stderrBuilder.toString().trim();
+
+        // Log stderr if present
+        if (!stderr.isEmpty()) {
+            logger.warn("Python stderr: " + stderr);
+        }
 
         if (exitCode != 0) {
-            throw new RuntimeException("Python process failed with exit code " + exitCode + ": " + jsonOutput);
+            String errorMsg = "Python process failed with exit code " + exitCode;
+            if (!stdout.isEmpty()) errorMsg += "\nStdout: " + stdout;
+            if (!stderr.isEmpty()) errorMsg += "\nStderr: " + stderr;
+            throw new RuntimeException(errorMsg);
+        }
+
+        if (stdout.isEmpty()) {
+            throw new RuntimeException("Python process produced no output. Stderr: " + stderr);
         }
 
         // Parse JSON output
-        logger.debug("Python output: " + jsonOutput);
+        logger.debug("Python output: " + stdout);
 
-        return objectMapper.readTree(jsonOutput);
+        return objectMapper.readTree(stdout);
     }
 
     /**
