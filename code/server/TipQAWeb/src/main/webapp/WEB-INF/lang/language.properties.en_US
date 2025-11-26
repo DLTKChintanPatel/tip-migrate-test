@@ -12410,3 +12410,4 @@ NC_DRAWING_NUMBER=Nc Drawing Number
 NC_DRAWING_REVISION=Nc Drawing Revision
 NEW_LIFE_LIMIT_EXPIRATION_DATE=New Life Limit Expiration Date
 RECALCULATE_NEW_VALUES_BASED_ON_UPDATED=Do you wish to recalculate new values on the form based on updated values provided?
+SI_CANNOT_BE_LINKED_WITH_RI_WITHOUT_SERIALS=A Serialized Source Inspection with Serialized Variable Actuals recorded cannot be linked to a Receiving Inspection with no matching Serial Numbers

@@ -2025,7 +2025,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         if (siSerials.length == 0 || receiverSerials.length == 0) {
-            return "";
+            return "SI_CANNOT_BE_LINKED_WITH_RI_WITHOUT_SERIALS";
         }
 
         return receiverSerials.every( serial => {
