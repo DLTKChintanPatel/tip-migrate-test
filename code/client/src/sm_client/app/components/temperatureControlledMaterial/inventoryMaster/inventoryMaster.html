@@ -581,21 +581,21 @@
                             <div class="row" style="margin-bottom: 8px;">
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}} <span style="color: red;">*</span></label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.dateOfRequalification"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.dateOfRequalification"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newShelfLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.newShelfLifeExpirationDate"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
                                 </div>
                             </div>
 
@@ -622,22 +622,22 @@
                             <div class="row" style="margin-bottom: 8px;">
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newStorageLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="domain.newStorageLifeExpirationDate"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="formText">{{vari[0].NEW_LIFE_LIMIT_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newLifeLimitExpDate"
-                                               (ngModelChange)="onNewLifeLimitExpDateChange()"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
+                                    <tip-date-field
+                                        type="date"
+                                        className="form-control"
+                                        [(value)]="newLifeLimitExpDate"
+                                        (valueChange)="onNewLifeLimitExpDateChange()"
+                                        [readOnly]="isModalReadOnly">
+                                    </tip-date-field>
                                 </div>
                             </div>
 
@@ -829,7 +829,8 @@
                                     <div class="col-md-12">
                                         <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
                                         <div style="display: flex; align-items: center; gap: 10px;">
-                                            <input type="text" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;">
+                                            <input type="number" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;"
+                                                   [(ngModel)]="handlingLifeUpdateAmount">
                                             <div style="display: flex; flex-direction: column; gap: 3px;">
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{vari[0].INCREASE}}</span>
