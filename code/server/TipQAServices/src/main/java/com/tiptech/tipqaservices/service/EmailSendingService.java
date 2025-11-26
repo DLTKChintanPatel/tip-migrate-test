@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.BufferedDataSource;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -250,10 +251,47 @@ public class EmailSendingService implements Callable<Boolean> {
             System.err.println(e.getMessage());
         }
     }
-    
+
+    private boolean validateSmtpConnection(jakarta.mail.Session session) {
+
+        String connectionStatus = NotificationService.testSmtpConnection(
+                session.getProperty("mail.smtp.host"),
+                session.getProperty("mail.smtp.port"),
+                session.getProperty("mail.smtp.user"),
+                session.getProperty("mail.smtp.password"),
+                "true".equalsIgnoreCase(session.getProperty("mail.smtp.auth")),
+                "true".equalsIgnoreCase(session.getProperty("mail.smtp.starttls.enable")));
+
+        if (!"CONNECTION_SUCCESS".equals(connectionStatus)) {
+            try {
+                Date now = new Date();
+                String smtpInfo = session.getProperty("mail.smtp.host") + ":" + session.getProperty("mail.smtp.port");
+                GEmailMsgWeb emailMsg = new GEmailMsgWeb();
+                emailMsg.setMessageType("SMTP");
+                emailMsg.setMessageText("SMTP Validation Failed: " + PropertyUtil.getString(connectionStatus));
+                emailMsg.setrStatus("E");
+                emailMsg.setEnteredDate(now);
+                emailMsg.setSentDate(now);
+                emailMsg.setBusinessUnit(this.emailInfoDto.getEmailMsgWeb().getBusinessUnit());
+                emailMsg.setRecipientCode("SMTP_VALIDATION");
+                emailMsg.setRecipientType("U");
+                emailMsg.setMessageMtsn(0);
+                emailMsg.setSubject("SMTP Validation Failure");
+                emailMsg.setFromEmail(smtpInfo);
+
+                emailMsgWebDAO.insertEmailMsgWebRecord(emailMsg);
+            } catch (Exception e) {
+                logger.error("Failed to log SMTP validation failure to Event View: {}", e.getMessage());
+            }
+            return true;
+        }
+        return false;
+    }
+
     public void sendEmail(jakarta.mail.Session emailSession, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String body,
                           boolean isHtmlContent) throws Exception {
         try {
+            if (validateSmtpConnection(emailSession)) {return;}
 
             MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(emailSession, fromEmail, userName, subject);
             
@@ -305,6 +343,7 @@ public class EmailSendingService implements Callable<Boolean> {
 
         boolean emailSentSuccessfully = false;
         try {
+            if (validateSmtpConnection(emailSession)) {return false;}
             Multipart multipart = getMultipartBodyContent(bytearray, title, bodyText, isHtmlContent);
             fromEmail = !isNullorEmpty(fromEmail) ? fromEmail : emailOptions.smtpUserName;
             MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(
