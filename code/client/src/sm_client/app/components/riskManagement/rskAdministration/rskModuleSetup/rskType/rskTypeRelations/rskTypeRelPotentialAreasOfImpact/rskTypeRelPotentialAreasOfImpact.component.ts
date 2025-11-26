@@ -11,7 +11,7 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypePotAreaOfImpactRelDTO } from 'src/sm_client/app/common/dataservice/dto/RskTypePotAreaOfImpactRelDTO.model';
+import { RskTypePotAreaOfImpactRelDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

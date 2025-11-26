@@ -39,7 +39,7 @@ export const WorkOrderRoute: Routes = [{
         },
         {
             path: 'wobom',
-            loadComponent: () => import('./woBOM/woBom.component').then(m => m.WOBomComponent)
+            loadComponent: () => import('./woBom/woBom.component').then(m => m.WOBomComponent)
         },
         {
             path: 'woopsteprel',

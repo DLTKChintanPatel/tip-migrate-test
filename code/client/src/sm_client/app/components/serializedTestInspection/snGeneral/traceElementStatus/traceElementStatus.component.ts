@@ -4,8 +4,6 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog'
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TraceElementStatusService} from './traceElementStatus.service';
 import {TraceElementStatusDomain} from './traceElementStatus.domain';
@@ -18,7 +16,6 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusUpdateDeleteRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'trace-element-status',
@@ -28,10 +25,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         CommonModule,
         FormsModule,
         RouterModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        GenericCodeMaintenanceQueryComponent
+        GenericCodeMaintenanceTabsComponent
     ]
 })
 export class TraceElementStatus extends BaseComponentController {

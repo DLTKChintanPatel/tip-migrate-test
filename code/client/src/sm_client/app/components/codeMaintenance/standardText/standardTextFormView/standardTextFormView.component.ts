@@ -16,7 +16,6 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -31,7 +30,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         TipAttachmentBarComponent,
         TipTrimSpaceModule,

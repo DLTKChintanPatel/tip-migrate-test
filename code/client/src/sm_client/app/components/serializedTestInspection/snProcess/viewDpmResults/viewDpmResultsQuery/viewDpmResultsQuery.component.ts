@@ -1,9 +1,7 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import $log from 'hlog'
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';import { ViewDpmResultsQueryService } from './viewDpmResultsQuery.service';
 import {ViewDpmResultsDomain} from '../viewDpmResults.domain';
@@ -19,7 +17,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ViewDPMResultsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewDPMResultsQueryRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -30,17 +27,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	templateUrl: './viewDpmResultsQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceQueryComponent,
-    PartNumberFindFormComponent,
-    PartGroupFindFormComponent,
-    OperationFindFormComponent
-  ]
-  })
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        GenericCodeMaintenanceQueryComponent,
+        PartNumberFindFormComponent,
+        PartGroupFindFormComponent,
+        OperationFindFormComponent
+    ]
+})
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;

@@ -1,4 +1,4 @@
-import { Component, Inject, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChVoidComplaintFormViewService } from './chVoidComplaintFormView.service';
@@ -14,7 +14,7 @@ import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { VoidChIdentificationStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -24,14 +24,12 @@ import { CommonModule } from '@angular/common';
     templateUrl: './chVoidComplaintFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    TipAttachmentBarComponent
-  ],
-    
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent
+    ]
 })
 export class ChVoidComplaintFormView extends BaseComponentController {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;

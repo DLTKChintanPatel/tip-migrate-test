@@ -5,7 +5,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChPersonOrApprovalGroupListService } from './chPersonOrApprovalGroupList.service';
 import {ChPersonOrApprovalGroupDomain, ChPersonOrApprovalGroupDomainEventTypes, RecordType} from '../chPersonOrApprovalGroup.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -14,14 +13,14 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'ch-person-or-approval-group-list',
 	templateUrl: './chPersonOrApprovalGroupList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
     domain: ChPersonOrApprovalGroupDomain;

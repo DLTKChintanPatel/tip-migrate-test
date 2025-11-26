@@ -14,11 +14,9 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -28,17 +26,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './fmeEscalationFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipInfoDrilldownComponent
-  ]
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewComponent,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationFormViewService: FmeEscalationFormViewService;

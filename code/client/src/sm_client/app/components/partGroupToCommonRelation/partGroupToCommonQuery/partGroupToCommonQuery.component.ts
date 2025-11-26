@@ -11,20 +11,18 @@ import {PartGroupToCommonQueryService} from './partGroupToCommonQuery.service';
 import {PartGroupToCommonRelationDomain} from '../partGroupToCommonRelation.domain';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from './../../../components/common/enums-angular';
-import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GetPartGroupForAMRequestDTO.model';
+import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'part-group-to-common-query',
 	templateUrl: './partGroupToCommonQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         PartGroupFindFormComponent,

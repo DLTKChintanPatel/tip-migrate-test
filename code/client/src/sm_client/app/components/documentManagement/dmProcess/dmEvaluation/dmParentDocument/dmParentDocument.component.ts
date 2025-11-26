@@ -113,8 +113,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DataSegmentFindFormComponent,
     TipLinkedNcCreationPromptComponent,
     TipDownloadFileComponent,
-    FileFormComponent,
-        TipAttachmentBarComponent
+    FileFormComponent
     ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

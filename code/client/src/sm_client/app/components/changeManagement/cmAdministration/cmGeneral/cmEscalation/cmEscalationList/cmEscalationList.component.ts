@@ -2,7 +2,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CmEscalationListService } from './cmEscalationList.service';
 import {CmEscalationDomain, CmEscalationDomainEventTypes} from '../cmEscalation.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -13,14 +12,14 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'cm-escalation-list',
 	templateUrl: './cmEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmEscalationListService: CmEscalationListService;
     domain: CmEscalationDomain;

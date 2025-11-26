@@ -12,15 +12,15 @@ export const ProductSubgroupRoutes: Routes = [
             },
             {
                 path: 'productsubgroupquery',
-                loadComponent: () => import('./productSubGroupQuery/productSubgroupQuery.component').then(m => m.ProductSubgroupQuery)
+                loadComponent: () => import('./productSubgroupQuery/productSubgroupQuery.component').then(m => m.ProductSubgroupQuery)
             },
             {
                 path: 'productsubgrouplist',
-                loadComponent: () => import('./productSubGroupList/productSubgroupList.component').then(m => m.ProductSubgroupList)
+                loadComponent: () => import('./productSubgroupList/productSubgroupList.component').then(m => m.ProductSubgroupList)
             },
             {
                 path: 'productsubgroupformview',
-                loadComponent: () => import('./productSubGroupFormView/productSubgroupFormView.component').then(m => m.ProductSubgroupFormView)
+                loadComponent: () => import('./productSubgroupFormView/productSubgroupFormView.component').then(m => m.ProductSubgroupFormView)
             }
         ]
     }

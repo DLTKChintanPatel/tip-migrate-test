@@ -23,7 +23,6 @@ import * as lodash from 'lodash';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -37,7 +36,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 	templateUrl: './specificCriteriaQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     TipDateFieldComponent,
     FormsModule,
     CommonModule,

@@ -1,33 +1,29 @@
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
+import { Router } from '@angular/router';
+import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
 import {TmSkillClassificationDomain} from '../tmSkillClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'tm-skill-classification-query',
 	templateUrl: './tmSkillClassificationQuery.html',
     standalone: true,
-        imports: [
-            GenericCodeMaintenanceComponent, 
-            FormsModule, 
-            GenericCodeMaintenanceQueryComponent, 
-            GenericCodeMaintenanceQueryButtonRowComponent,
-            GenericCodeMaintenanceFormViewComponent,
-            CommonModule
-        ]
-    })
+    imports: [
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CommonModule
+    ]
+})
 export class TmSkillClassificationQuery extends BaseComponentController {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;
     angularDataService: AngularDataService;

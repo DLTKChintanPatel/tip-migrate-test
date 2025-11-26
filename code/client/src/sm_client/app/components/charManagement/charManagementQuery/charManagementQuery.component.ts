@@ -2,7 +2,6 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { CharManagementQueryService } from './charManagementQuery.service';
@@ -14,7 +13,6 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { CharManagementService } from '../charManagement.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -22,7 +20,12 @@ import { CommonModule } from '@angular/common';
 	selector: 'char-management-query',
 	templateUrl: './charManagementQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;

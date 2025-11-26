@@ -1,10 +1,9 @@
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AssetRepairListService } from './assetRepairList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -13,15 +12,14 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { AssetRepairResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetRepairResponseDTO.model';
-import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'asset-repair-list',
 	templateUrl: './assetRepairList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
-
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetRepairListService: AssetRepairListService;
     domain: AssetRepairDomain;

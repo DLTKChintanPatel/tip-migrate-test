@@ -3,14 +3,14 @@ import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { StandardTextQueryService } from './standardTextQuery.service';
+import { Router } from '@angular/router';
+import { StandardTextQueryService } from './standardTextQuery.service';
 import {StandardTextDomain} from '../standardText.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { StandardTextCommonController } from '../standardTextCommon.controller';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -23,8 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     standalone: true,
     imports: [
         FormsModule, 
-        DxCheckBoxModule, 
-        GenericCodeMaintenanceComponent, 
+        DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipTrimSpaceModule,

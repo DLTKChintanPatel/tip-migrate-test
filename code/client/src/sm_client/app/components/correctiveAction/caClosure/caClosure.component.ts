@@ -3,7 +3,6 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -30,9 +29,7 @@ import { firstValueFrom } from "../../../utils/observableUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { DxHtmlEditorComponent, DxHtmlEditorModule, DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 
 @Component({
 	selector: 'ca-follow-up',
@@ -41,20 +38,16 @@ import { DxHtmlEditorComponent, DxHtmlEditorModule, DxTextBoxComponent, DxTextBo
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
-        TipValidationTypeInfoComponent, // CRITICAL - for validation type info display
+        TipValidationTypeInfoComponent,
         GridComponent,
-        TipAttachmentBarComponent,
         DataSegmentFindFormComponent,
-		TipInfoDrilldownComponent,
-		ReassigneeFindFormComponent,
 		DxTextBoxModule,
 		DxHtmlEditorModule
-		
-    ],    
+    ]
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

@@ -38,7 +38,7 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriter
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
-import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
+import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/gAqlSample.model';
 import * as pdfjsLib from 'pdfjs-dist';
 import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

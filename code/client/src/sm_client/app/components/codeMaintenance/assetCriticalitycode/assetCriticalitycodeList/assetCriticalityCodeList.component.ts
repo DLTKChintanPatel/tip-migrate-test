@@ -1,9 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AssetCriticalityCodeListService } from './assetCriticalityCodeList.service';
-import {AssetCriticalityCodeDomain, AssetCriticalityCodeDomainEventTypes} from '../assetCriticalityCode.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -13,13 +10,16 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriticalityResponseDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { AssetCriticalityCodeListService } from './assetCriticalityCodeList.service';
+import { AssetCriticalityCodeDomain, AssetCriticalityCodeDomainEventTypes } from '../assetCriticalityCode.domain';
 @Component({
 	selector: 'asset-criticality-code-list',
 	templateUrl: './assetCriticalityCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCriticalityCodeListService: AssetCriticalityCodeListService;
     domain: AssetCriticalityCodeDomain;

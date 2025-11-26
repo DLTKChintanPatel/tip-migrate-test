@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmTrainingMethodFormViewService } from './tmTrainingMethodFormView.service';
 import { TmTrainingMethodDomain } from '../tmTrainingMethod.domain';
@@ -11,13 +11,16 @@ import { TmTrainingMethod } from 'src/sm_client/app/common/dataservice/domain/tm
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'tm-training-method-form-view',
     templateUrl: './tmTrainingMethodFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class TmTrainingMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodFormViewService: TmTrainingMethodFormViewService;

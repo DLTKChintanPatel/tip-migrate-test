@@ -55,7 +55,6 @@ import { Router } from '@angular/router';
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        GenericCodeMaintenanceFormViewComponent,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent
     ]

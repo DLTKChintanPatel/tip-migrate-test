@@ -10,7 +10,7 @@ import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -23,7 +23,6 @@ import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
@@ -36,10 +35,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         DxCheckBoxModule,
         FormsModule,
-        TipTwoPaneFormComponent,
         DefectLocationFindFormComponent,
         TipAttributeDirectivesModule
-    ],    
+    ]
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 

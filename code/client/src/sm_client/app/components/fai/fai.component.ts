@@ -25,8 +25,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
         FormsModule,
         RouterModule,
         TipAuditTrailComponent,
-        TipDownloadFileComponent,
-        TipAttachmentBarComponent
+        TipDownloadFileComponent
     ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiWarningMessage: string;

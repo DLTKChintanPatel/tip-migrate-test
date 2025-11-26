@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/AmCommCrit.model';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 
 @Component({
 	selector: 'am-common-criteria-list',

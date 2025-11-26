@@ -71,7 +71,7 @@ export const ncTypeSetupRoute: Routes = [
       },
       {
         path: 'catyperelation',
-        loadComponent: () => import('./ncTypeSetupCATypeRelation/ncTypeSetupCaTypeRelation.component').then(m => m.NcTypeSetupCaTypeRelation)
+        loadComponent: () => import('./ncTypeSetupCaTypeRelation/ncTypeSetupCaTypeRelation.component').then(m => m.NcTypeSetupCaTypeRelation)
       },
       {
         path: 'history',
