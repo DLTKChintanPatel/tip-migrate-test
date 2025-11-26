@@ -923,6 +923,22 @@ public class NotificationTemplateService {
         }
     }
 
+    public void sendSingleTaskPlanEmailForApq(ApqRecord apqRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal ApqTaskPlan with just the task codes for template population
+            ApqTaskPlan apqTaskPlan = new ApqTaskPlan();
+            apqTaskPlan.setTaskCode(String.join(",", taskCodeList));
+            apqTaskPlan.setAssignTo(assignTo);
+            apqTaskPlan.setWhoModified(apqRecord.getWhoModified());
+
+            writeEmailRecordForApq(apqRecord, notifiTemplate, null,
+                    assignTo, null, false, true, apqTaskPlan, false);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: APQ record (%s) , Task Codes (%s)", apqRecord.getApqsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {

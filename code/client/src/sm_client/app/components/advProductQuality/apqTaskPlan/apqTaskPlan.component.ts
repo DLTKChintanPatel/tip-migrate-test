@@ -14,6 +14,7 @@ import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -117,6 +118,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
+    assignToChangedTaskPlanList: any = {apqTaskPlans: []};
+    apqTaskPlanListBeforeSendingEmail: ApqTaskPlanDTO[] = [];
     
     zoomDataSource: any = {
         "taskDescText": ""
@@ -724,6 +727,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
         this.updateTaskDataBeforeSave();
+
+        if(isSaveButtonClicked) {
+            this.sendApqTaskPlanAssigneeEmail();
+        }
+
         return TipAttachmentBarComponent.saveAttachmentBars(this.getAllEditableAttachmentComponents()).then(() => {
             let request: ApqTaskPlanSaveRequestDTO = {
                 "apqsn":              this.apqRecord.apqsn,
@@ -1478,6 +1486,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.isResultTextRevised = "F";
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.apqTaskPlanGridData);
+        this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
     }
 
     isAssociatedTaskPlansOfHeaderCompleted(headerRow: ApqTaskPlanDTO) {
@@ -1652,6 +1661,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
+        if (this.apqRecord) {
+            this.sendApqTaskPlanAssigneeEmail();
+        }
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1697,6 +1709,40 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.zoomResultDataSource.readOnly = isReadOnly;
             this.taskDescriptionAttachSettings.isViewOnly = isReadOnly;
             this.taskResultsAttachSettings.isViewOnly= isReadOnly;
+        }
+    }
+
+    sendApqTaskPlanAssigneeEmail(): void {
+        console.log('🔔 sendApqTaskPlanAssigneeEmail CALLED', new Date().toISOString());
+        console.log('📍 Called from:', new Error().stack);
+        console.log('📊 Current grid data count:', this.apqTaskPlanGridData?.length);
+        console.log('📋 Tracking list count:', this.apqTaskPlanListBeforeSendingEmail?.length);
+
+        const changedTaskPlans = this.apqTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.apqTaskPlanListBeforeSendingEmail.find(item2 => item1.apqTaskPlanPk === item2.apqTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        console.log('✉️ Changed task plans count:', changedTaskPlans.length);
+        console.log('📝 Changed tasks:', changedTaskPlans.map(t => ({pk: t.apqTaskPlanPk, assignTo: t.assignTo, taskCode: t.taskCode})));
+
+        this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            this.assignToChangedTaskPlanList.apqTaskPlans = changedTaskPlans.map(data => ({
+                tpsn: data.tpsn || 0,
+                apqsn: data.apqsn || 0,
+                businessUnit: data.businessUnit,
+                taskCode: data.taskCode,
+                assignTo: data.assignTo,
+                taskSequence: data.taskSequence
+            }));
+
+            this.apqTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }
